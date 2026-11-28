@@ -244,9 +244,94 @@ def generar(titulo, categoria, semilla, salida, foto=None, lista_globos=None, mu
     return salida / 'portada.jpg', salida / 'redes.jpg'
 
 
+def carrusel(laminas, categoria, semilla, salida, municipio='Celaya'):
+    """Carrusel para Facebook (regla de Brandon del 28 nov 2026): 3 láminas 4:5 con poco texto e integrado a la foto.
+    La foto REAL llena toda la lámina; abajo se oscurece y encima va un titular corto en blanco, con lo importante resaltado
+    como marcador en el color de la nota, y una sola línea de apoyo. Arriba, chiquito, la marca. Sin barras, íconos ni números.
+    laminas = [{"titulo": "UNI Celaya, **campeona del estado**", "texto": "Una línea con el dato.", "foto": "ruta.jpg", "foco": [0.5, 0.4]}]
+    Escribe carrusel-1.jpg, carrusel-2.jpg… en la carpeta de salida."""
+    n = int(hashlib.sha1(semilla.encode()).hexdigest(), 16)
+    fondo, claro = TONOS[n % len(TONOS)]
+    tono = hex_rgb(fondo)
+    salida = Path(salida)
+    salida.mkdir(parents=True, exist_ok=True)
+    S, W, H, M = 2, 1080, 1350, 72   # se dibuja al doble y se baja, para orillas suaves
+    rutas = []
+    for k, lam in enumerate(laminas, 1):
+        foto = Image.open(lam['foto']).convert('RGB')
+        base = ImageOps.fit(foto, (W * S, H * S), Image.LANCZOS, centering=tuple(lam.get('foco') or [0.5, 0.5]))
+        # Degradado: arriba una sombra leve para la marca; abajo, oscuro para el texto
+        sombra = Image.new('L', (1, H), 0)
+        for y in range(H):
+            f = y / H
+            a = 0.42 * max(0, 1 - f / 0.16) + 0.9 * max(0, (f - 0.38) / 0.62) ** 1.25
+            sombra.putpixel((0, y), int(255 * min(a, 0.9)))
+        sombra = sombra.resize((W * S, H * S))
+        base.paste(Image.new('RGB', base.size, (10, 10, 14)), (0, 0), sombra)
+        d = ImageDraw.Draw(base)
+        ancho = (W - 2 * M) * S
+        texto = lam.get('texto') or lam.get('bajada') or ''
+        ft = fuente(36 * S, 'Medium')
+        lt = partir(d, [(p, False) for p in texto.split()], ft, ft, ancho) if texto else []
+        pie = f'Lee la nota completa en vorka.mx/sparks/{municipio.lower().replace(" ", "-")}' if k == len(laminas) else ''
+        pals = palabras(lam['titulo'].replace(':', ''))
+        if '**' not in lam['titulo']:
+            pals = [(p, False) for p, _ in pals]
+        for tam in range(96, 50, -2):
+            fb = fuente(tam * S, 'Heavy')
+            lineas = partir(d, pals, fb, fb, ancho - 24 * S)
+            if len(lineas) <= 3:
+                break
+        salto = int(tam * 1.16) * S
+        y = H * S - 84 * S - (44 * S if pie else 0) - len(lt) * 48 * S - (28 * S if lt else 0) - len(lineas) * salto
+        esp = d.textlength(' ', font=fb)
+        asc, desc = fb.getmetrics()
+        for linea in lineas:
+            x = M * S
+            # Marcador detrás de las palabras resaltadas (seguidas = un solo bloque)
+            j = 0
+            while j < len(linea):
+                if linea[j][1]:
+                    x0 = x
+                    while j < len(linea) and linea[j][1]:
+                        x += linea[j][2] + esp
+                        j += 1
+                    d.rounded_rectangle([x0 - 12 * S, y + int(asc * 0.16), x - esp + 12 * S, y + asc + int(desc * 0.55)], radius=8 * S, fill=tono)
+                else:
+                    x += linea[j][2] + esp
+                    j += 1
+            x = M * S
+            for p, b, wp in linea:
+                d.text((x, y), p, font=fb, fill=(255, 255, 255))
+                x += wp + esp
+            y += salto
+        if lt:
+            y += 28 * S - int(tam * 0.1) * S
+            for linea in lt:
+                d.text((M * S, y), ' '.join(p for p, _, _ in linea), font=ft, fill=(236, 236, 240))
+                y += 48 * S
+        if pie:
+            d.text((M * S, y + 16 * S), pie, font=fuente(28 * S, 'Semibold'), fill=claro)
+        # Marca arriba, chiquita
+        logo = Image.open(AQUI / 'assets' / 'logo.png').convert('RGBA')
+        logo.thumbnail((44 * S, 44 * S))
+        alfa = logo.getchannel('A')
+        alfa = alfa.crop(alfa.getbbox() or (0, 0, logo.width, logo.height))
+        f1 = fuente(28 * S, 'Semibold')
+        t1 = f'Revista Sparks · {municipio}'
+        bb = d.textbbox((0, 0), t1, font=f1)
+        yl = 60 * S
+        base.paste(Image.new('RGB', alfa.size, (255, 255, 255)), (M * S, yl), alfa)
+        d.text((M * S + alfa.width + 16 * S, yl + (alfa.height - (bb[3] - bb[1])) // 2 - bb[1]), t1, font=f1, fill=(255, 255, 255))
+        ruta = salida / f'carrusel-{k}.jpg'
+        base.resize((W, H), Image.LANCZOS).save(ruta, quality=88, optimize=True, progressive=True)
+        rutas.append(ruta)
+    return rutas
+
 if __name__ == '__main__':
     a = argparse.ArgumentParser()
-    a.add_argument('--titulo', required=True)
+    a.add_argument('--titulo')
+    a.add_argument('--carrusel', help='JSON con las láminas del carrusel de Facebook (ver carrusel())')
     a.add_argument('--categoria', default='Comunidad')
     a.add_argument('--semilla', default='')
     a.add_argument('--salida', required=True)
@@ -254,6 +339,12 @@ if __name__ == '__main__':
     a.add_argument('--globos', help='JSON con globos de diálogo y datos (ver arriba)')
     a.add_argument('--municipio', default='Celaya')
     x = a.parse_args()
+    if x.carrusel:
+        for p in carrusel(json.loads(Path(x.carrusel).read_text()), x.categoria, x.semilla or x.carrusel, x.salida, x.municipio):
+            print(p)
+        raise SystemExit
+    if not x.titulo:
+        a.error('falta --titulo')
     lista = json.loads(Path(x.globos).read_text()) if x.globos else None
     for p in generar(x.titulo, x.categoria, x.semilla or x.titulo, x.salida, x.foto, lista, x.municipio):
         print(p)
