@@ -361,7 +361,7 @@ document.addEventListener('DOMContentLoaded',function(){
     .from(himg,{scale:1.35,duration:2.2},'<')
     .from(h1.querySelectorAll('.w>span'),{yPercent:120,duration:1.2},'-=1.05')
     .from(hero.querySelectorAll('.aparece'),{y:24,opacity:0,duration:1,stagger:.08},'-=.9')
-    .from('.cab .env',{y:-20,opacity:0,duration:1},'-=1');
+    .from('.cab .env',{y:-20,opacity:0,duration:1,clearProps:'transform,opacity'},'-=1');
   gsap.to(himg,{yPercent:10,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
   W.addEventListener('load',function(){ ST.refresh(); });
 });
