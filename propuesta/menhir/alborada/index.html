@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alborada Clúster Residencial · Menhir</title>
+<meta name="description" content="Alborada Clúster Residencial, de Menhir, en Celaya: casas inteligentes y ecológicas, 10 modelos, acceso controlado y financiamiento propio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alborada Clúster Residencial · Menhir">
+<meta property="og:description" content="Propuesta de subpágina para Menhir, preparada por Vorka México.">
+<meta property="og:url" content="https://vorka.mx/propuesta/menhir/alborada/">
+<meta property="og:image" content="https://vorka.mx/propuesta/menhir/img/alborada-acceso-900.webp">
+<meta name="theme-color" content="#F4F1EC">
+<link rel="icon" type="image/png" href="../img/menhir-simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/alborada-acceso.webp" imagesrcset="../img/alborada-acceso-900.webp 900w, ../img/alborada-acceso.webp 2048w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../menhir.css">
+<style>
+.miga{font-size:14px;color:var(--claro-2);margin-bottom:22px}
+.miga a{color:var(--claro);text-decoration:none;border-bottom:1px solid var(--claro-linea)}
+.hero h1{max-width:none}
+.datos-rapidos{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.datos-rapidos div{padding:26px 22px 26px 0}
+.datos-rapidos div+div{padding-left:22px;border-left:1px solid var(--linea)}
+.datos-rapidos strong{display:block;font-size:clamp(34px,3.4vw,52px);font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--menhir)}
+.datos-rapidos span{display:block;margin-top:10px;font-size:15.5px;color:var(--tinta-2)}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,120px);align-items:start;margin-top:clamp(70px,9vw,130px)}
+.intro h2{font-size:clamp(34px,4vw,64px);line-height:1.06}
+.incluye{list-style:none;margin-top:30px;border-top:1px solid var(--linea)}
+.incluye li{padding:15px 0;border-bottom:1px solid var(--linea);font-size:17px;display:flex;gap:14px;align-items:baseline}
+.incluye li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--menhir);flex:none;transform:translateY(-2px)}
+
+/* Perfiles y modelos */
+.perfiles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.perfiles button{border:1px solid var(--linea);padding:12px 20px;border-radius:40px;font-size:15.5px;color:var(--tinta-2);transition:all .25s}
+.perfiles button.on{background:var(--menhir);border-color:var(--menhir);color:var(--claro)}
+.perfil-txt{font-size:clamp(19px,1.6vw,23px);line-height:1.5;color:var(--tinta-2);max-width:56ch;min-height:3em;margin-bottom:34px}
+.modelos-rejilla{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.modelo{background:var(--hueso);border-radius:var(--r);padding:22px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;transition:opacity .4s,transform .4s var(--ease),background .3s}
+.modelo h3{font-size:26px;letter-spacing:-.025em}
+.modelo span{display:block;font-size:15px;color:var(--tinta-2);margin-top:6px}
+.modelo a{font-size:14.5px;color:var(--menhir);text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start;margin-top:22px}
+.modelo.apagado{opacity:.32;transform:scale(.97)}
+.modelo.prendido{background:#fff}
+.nota-planos{margin-top:18px;font-size:14px;color:var(--tinta-3)}
+
+/* Galería */
+.mosaico{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(150px,16vw,240px);gap:14px}
+.mosaico button{border-radius:var(--r);overflow:hidden;background:var(--hueso)}
+.mosaico img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:transform 1.2s var(--ease)}
+.mosaico button:hover img{transform:scale(1.04)}
+.m1{grid-column:span 8;grid-row:span 3}.m2{grid-column:span 4;grid-row:span 3}.m3,.m4,.m5{grid-column:span 4;grid-row:span 2}.m6{grid-column:span 5;grid-row:span 2}.m7{grid-column:span 7;grid-row:span 2}
+
+/* Sembrado */
+.sembrado{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(40px,6vw,100px);align-items:center}
+.sembrado-img{border-radius:var(--r);overflow:hidden;background:var(--hueso);aspect-ratio:1/1;position:relative;cursor:zoom-in}
+.sembrado-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.sembrado-img:hover img{transform:scale(1.03)}
+.sembrado-img em{font-style:normal;position:absolute;right:12px;bottom:12px;background:rgba(244,241,236,.94);border-radius:4px;font-size:13.5px;padding:7px 11px}
+
+/* Financiamiento y requisitos */
+.esquemas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(40px,5vw,70px)}
+.esquema{border:1px solid var(--claro-linea);border-radius:var(--r);padding:clamp(24px,3vw,40px)}
+.esquema h3{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.03em}
+.esquema p{color:var(--claro-2);font-size:16px;margin-top:12px}
+.esquema strong{display:block;font-size:clamp(48px,5vw,80px);font-weight:300;letter-spacing:-.05em;line-height:1;margin-top:20px}
+.requisitos{margin-top:clamp(40px,5vw,70px);border-top:1px solid var(--claro-linea)}
+.requisitos summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:clamp(20px,1.8vw,26px);font-weight:300;border-bottom:1px solid var(--claro-linea)}
+.requisitos summary::-webkit-details-marker{display:none}
+.requisitos summary i{font-style:normal;font-size:26px;transition:transform .3s}
+.requisitos details[open] summary i{transform:rotate(45deg)}
+.requisitos ul{columns:2;column-gap:40px;padding:22px 0 10px;list-style:none}
+.requisitos li{break-inside:avoid;padding:8px 0;color:var(--claro-2);font-size:16px}
+.requisitos .sub{color:var(--claro);font-weight:500;padding-top:14px}
+
+/* Renta */
+.renta-alb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center;background:var(--hueso);border-radius:var(--r);padding:clamp(28px,5vw,80px)}
+.renta-alb .foto{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden}
+.renta-alb .foto img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.renta-alb h3{font-size:clamp(30px,3vw,48px);letter-spacing:-.03em;line-height:1.05}
+
+/* Ubicación */
+.ubica{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(40px,6vw,100px);align-items:center}
+.ubica iframe{width:100%;height:clamp(320px,40vw,480px);border:0;border-radius:var(--r);filter:grayscale(.7) contrast(1.05)}
+.ubica .lead strong{color:var(--tinta);font-weight:400}
+
+@media (max-width:1180px){.modelos-rejilla{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){
+  .datos-rapidos{grid-template-columns:1fr 1fr}
+  .datos-rapidos div{padding:20px 12px 20px 0!important;border-left:0!important}
+  .datos-rapidos div:nth-child(even){padding-left:14px!important;border-left:1px solid var(--linea)!important}
+  .datos-rapidos div:nth-child(-n+2){border-bottom:1px solid var(--linea)}
+  .intro,.sembrado,.esquemas,.renta-alb,.ubica{grid-template-columns:minmax(0,1fr)}
+  .modelos-rejilla{grid-template-columns:1fr 1fr;gap:10px}
+  .modelo{min-height:160px;padding:18px 16px}
+  .modelo h3{font-size:22px}
+  .mosaico{grid-template-columns:1fr 1fr;grid-auto-rows:42vw;gap:8px}
+  .m1{grid-column:span 2;grid-row:span 2}.m2{grid-column:span 1;grid-row:span 2}.m3,.m4,.m5,.m6,.m7{grid-column:span 1;grid-row:span 1}.m7{grid-column:span 2}
+  .requisitos ul{columns:1}
+}
+</style>
+</head>
+<body>
+
+<div class="propuesta">Ejemplo de subpágina para Menhir, preparada por <a href="https://vorka.mx/" target="_blank" rel="noopener">Vorka México</a> · <a href="../">Volver a la portada</a></div>
+
+<header class="cab" id="cab">
+  <div class="env">
+    <a class="logo" href="../" aria-label="Menhir, inicio"><img class="l1" src="../img/menhir-h-blanco.png" alt="Menhir" width="928" height="186"><img class="l2" src="../img/menhir-h.png" alt="" width="928" height="186"></a>
+    <ul class="nav" id="nav">
+      <li><a href="../">Inicio</a></li>
+      <li><a href="#modelos">Modelos</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#sembrado">Sembrado</a></li>
+      <li><a href="#financiamiento">Financiamiento</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+      <li><a class="btn wa" data-msg="Hola, quiero agendar una visita a Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Agendar visita</a></li>
+    </ul>
+    <button class="hamb" id="hamb" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero" id="hero">
+  <div class="hero-media" id="heroMedia"><img src="../img/alborada-acceso.webp" srcset="../img/alborada-acceso-900.webp 900w, ../img/alborada-acceso.webp 2048w" sizes="100vw" alt="Acceso principal de Alborada Clúster Residencial" fetchpriority="high"></div>
+  <div class="hero-txt">
+    <div class="env">
+      <p class="miga aparece"><a href="../">Menhir</a> · <a href="../#alborada">Desarrollos</a> · Alborada</p>
+      <h1 data-split>Alborada</h1>
+      <div class="hero-baja">
+        <p class="aparece">Clúster residencial en Celaya. Casas inteligentes y ecológicas, construidas con la calidad de Menhir.</p>
+        <div class="acc aparece">
+          <a class="btn btn-claro" href="#modelos">Ver modelos</a>
+          <a class="btn btn-linea wa" data-msg="Hola, quiero agendar una visita a Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Agendar visita</a>
+        </div>
+      </div>
+      <div class="hero-pie aparece"><span class="desliza"><i></i>Desliza</span><span class="lugar">Av. Tierra y Libertad 1101, Celaya</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-bottom:0">
+  <div class="env">
+    <div class="datos-rapidos aparece">
+      <div><strong>10</strong><span>Modelos de casa y loft</span></div>
+      <div><strong>3 a 4</strong><span>Habitaciones, además de lofts</span></div>
+      <div><strong>Cerrado</strong><span>Clúster con acceso controlado</span></div>
+      <div><strong>Celaya</strong><span>Av. Tierra y Libertad 1101</span></div>
+    </div>
+    <div class="intro">
+      <h2 data-split>Un concepto innovador y lleno de posibilidades para ti y tu familia.</h2>
+      <div class="aparece">
+        <p class="lead">Cada modelo tiene opciones de espacios privados y comunes. Un lugar para que jueguen tus hijos, otro para tu creatividad, otro para disfrutar. Todo dentro de un clúster cerrado.</p>
+        <ul class="incluye">
+          <li>Tecnología en espacios inteligentes</li>
+          <li>Aire acondicionado en habitaciones</li>
+          <li>Energía solar para el consumo de luz y agua</li>
+          <li>Espacios comunes pensados en tu familia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="modelos">
+  <div class="env">
+    <div class="cabecera"><h2 data-split>Un modelo pensado en ti</h2><p class="lead aparece">Elige quién vivirá en casa y te mostramos los modelos pensados para esa etapa.</p></div>
+    <div class="perfiles aparece" id="perfiles">
+      <button type="button" class="on" data-p="todos">Todos</button>
+      <button type="button" data-p="parejas">Parejas</button>
+      <button type="button" data-p="familia">Familia</button>
+      <button type="button" data-p="solteros">Solteros</button>
+      <button type="button" data-p="mayores">Adultos mayores</button>
+    </div>
+    <p class="perfil-txt" id="perfilTxt">Diez modelos, desde lofts hasta casas de 4 habitaciones.</p>
+    <div class="modelos-rejilla" id="modelosRejilla">
+      <div class="modelo" data-p="parejas solteros mayores"><div><h3>Mercurio</h3><span>Para parejas, solteros y adultos mayores</span></div><a class="wa" data-msg="Hola, quiero los planos y el precio del modelo Mercurio de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir planos y precio</a></div>
+      <div class="modelo" data-p="mayores"><div><h3>Saturno</h3><span>3 habitaciones</span></div><a class="wa" data-msg="Hola, quiero los planos y el precio del modelo Saturno de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir planos y precio</a></div>
+      <div class="modelo" data-p="familia"><div><h3>Tierra</h3><span>3 habitaciones</span></div><a class="wa" data-msg="Hola, quiero los planos y el precio del modelo Tierra de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir planos y precio</a></div>
+      <div class="modelo" data-p="familia"><div><h3>Tierra con anexo</h3><span>3 habitaciones</span></div><a class="wa" data-msg="Hola, quiero los planos y el precio del modelo Tierra con anexo de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir planos y precio</a></div>
+      <div class="modelo" data-p="familia"><div><h3>Júpiter</h3><span>3 habitaciones</span></div><a class="wa" data-msg="Hola, quiero los planos y el precio del modelo Júpiter de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir planos y precio</a></div>
+      <div class="modelo" data-p="familia"><div><h3>Júpiter con anexo</h3><span>3 habitaciones</span></div><a class="wa" data-msg="Hola, quiero los planos y el precio del modelo Júpiter con anexo de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir planos y precio</a></div>
+      <div class="modelo" data-p="familia mayores"><div><h3>Marte</h3><span>4 habitaciones</span></div><a class="wa" data-msg="Hola, quiero los planos y el precio del modelo Marte de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir planos y precio</a></div>
+      <div class="modelo" data-p="parejas"><div><h3>Luna</h3><span>3 habitaciones</span></div><a class="wa" data-msg="Hola, quiero los planos y el precio del modelo Luna de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir planos y precio</a></div>
+      <div class="modelo" data-p="parejas solteros"><div><h3>Loft</h3><span>Para parejas y solteros</span></div><a class="wa" data-msg="Hola, quiero los planos y el precio del modelo Loft de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir planos y precio</a></div>
+      <div class="modelo" data-p="parejas solteros"><div><h3>Loft Ático</h3><span>Para parejas y solteros</span></div><a class="wa" data-msg="Hola, quiero los planos y el precio del modelo Loft Ático de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir planos y precio</a></div>
+    </div>
+    <p class="nota-planos">En el sitio final cada modelo lleva sus planos, medidas y fotos, con la información que nos comparta Menhir.</p>
+  </div>
+</section>
+
+<section class="sec" id="galeria" style="padding-top:0">
+  <div class="env">
+    <div class="cabecera"><h2 data-split>Así se vive en Alborada</h2><p class="lead aparece">Toca una foto para verla completa.</p></div>
+    <div class="mosaico">
+      <button class="m1" type="button" data-galeria="alborada" data-i="0"><img src="../img/alborada-acceso.webp" alt="Acceso principal" loading="lazy"></button>
+      <button class="m2" type="button" data-galeria="alborada" data-i="1"><img src="../img/alborada-casa109-900.webp" alt="Casa con muro de piedra" loading="lazy"></button>
+      <button class="m3" type="button" data-galeria="alborada" data-i="2"><img src="../img/alborada-cochera-900.webp" alt="Cochera techada" loading="lazy"></button>
+      <button class="m4" type="button" data-galeria="alborada" data-i="3"><img src="../img/alborada-calle-900.webp" alt="Calle interior" loading="lazy"></button>
+      <button class="m5" type="button" data-galeria="alborada" data-i="4"><img src="../img/alborada-andador-900.webp" alt="Andadores" loading="lazy"></button>
+      <button class="m6" type="button" data-galeria="alborada" data-i="5"><img src="../img/alborada-fachada-900.webp" alt="Fachada de dos plantas" loading="lazy"></button>
+      <button class="m7" type="button" data-galeria="alborada" data-i="6"><img src="../img/alborada-torre-900.webp" alt="Casas con muros de piedra" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sembrado" style="padding-top:0">
+  <div class="env sembrado">
+    <div>
+      <h2 data-split>El sembrado</h2>
+      <p class="lead aparece" style="margin-top:24px">Así está trazado el clúster: privadas con jardines y áreas de juego al centro, y el acceso controlado sobre Av. Tierra y Libertad.</p>
+      <div class="acc aparece" style="margin-top:30px"><a class="btn btn-tinta wa" data-msg="Hola, quiero saber qué lotes siguen disponibles en Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Preguntar disponibilidad</a></div>
+    </div>
+    <button class="sembrado-img aparece" type="button" data-galeria="sembrado" data-i="0"><img src="../img/alborada-sembrado-900.webp" alt="Plano del sembrado de Alborada" loading="lazy"><em>Toca para ampliar</em></button>
+  </div>
+</section>
+
+<section class="finan" id="financiamiento">
+  <div class="env finan-env">
+    <div class="finan-cab">
+      <h2 data-split>Financiamiento Menhir</h2>
+      <p class="aparece">En Alborada puedes usar el financiamiento propio de Menhir o un crédito del sistema financiero. Nuestros requisitos son mínimos y nunca revisamos tu buró de crédito.</p>
+    </div>
+    <div class="esquemas">
+      <div class="esquema aparece"><h3>En pesos, tasa fija</h3><p>Enganche mínimo de 21 % en 12 meses sin intereses, y el resto hasta 20 años en pagos iguales y fijos.</p><strong>9 %</strong><p>Anual sobre saldos insolutos.</p></div>
+      <div class="esquema aparece"><h3>Gradual</h3><p>El mismo enganche y plazo, con mensualidades que se ajustan poco a poco cada año, sin subir de precio.</p><strong>8.5 %</strong><p>Anual sobre saldos insolutos.</p></div>
+    </div>
+    <div class="requisitos aparece">
+      <details>
+        <summary>Requisitos para el financiamiento <i>+</i></summary>
+        <ul>
+          <li>Acta(s) de nacimiento, originales para cotejo</li>
+          <li>Acta de matrimonio, original para cotejo</li>
+          <li>Identificación oficial (credencial de elector o pasaporte)</li>
+          <li>Comprobante de domicilio (luz o teléfono)</li>
+          <li>Cédula de RFC</li>
+          <li>CURP</li>
+          <li>3 referencias personales como mínimo</li>
+          <li>3 referencias comerciales</li>
+          <li class="sub">Si trabajas para una empresa</li>
+          <li>Últimos 3 recibos de nómina, originales para cotejo</li>
+          <li>Carta de la empresa con puesto, antigüedad y sueldo</li>
+          <li class="sub">Si tienes negocio propio</li>
+          <li>Últimas declaraciones trimestrales y la última anual, con ingresos comprobables de 3 veces la mensualidad</li>
+        </ul>
+      </details>
+    </div>
+    <div class="acc aparece" style="margin-top:40px"><a class="btn btn-claro" href="../#financiamiento">Calcular mi mensualidad</a><a class="btn btn-linea wa" data-msg="Hola, quiero una corrida del financiamiento para Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir mi corrida</a></div>
+    <p class="aparece" style="margin-top:22px;font-size:13px;color:var(--claro-3)">Condiciones publicadas por Menhir; pueden cambiar sin previo aviso. Pregunta también por los precios de contado.</p>
+  </div>
+</section>
+
+<section class="sec" id="renta">
+  <div class="env">
+    <div class="renta-alb">
+      <button class="foto" type="button" data-galeria="alborada" data-i="5"><img src="../img/alborada-fachada-900.webp" alt="Casa en Alborada" loading="lazy"></button>
+      <div class="aparece">
+        <h3>También en renta: modelo Luna</h3>
+        <dl class="carac" style="margin-top:22px">
+          <div><dt>Recámaras</dt><dd>3</dd></div>
+          <div><dt>Baños</dt><dd>2.5</dd></div>
+          <div><dt>Espacios</dt><dd>Cocina integral, sala comedor y terraza</dd></div>
+          <div><dt>Incluye</dt><dd>Calentador solar</dd></div>
+        </dl>
+        <div class="acc"><a class="btn btn-tinta wa" data-msg="Hola, me interesa rentar una casa modelo Luna en Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Preguntar por la renta</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ubicacion" style="padding-top:0">
+  <div class="env ubica">
+    <div>
+      <h2 data-split>Ven a conocerla</h2>
+      <p class="lead aparece" style="margin-top:24px"><strong>Av. Tierra y Libertad 1101</strong><br>C.P. 38035, Celaya, Guanajuato</p>
+      <div class="acc aparece" style="margin-top:30px">
+        <a class="btn btn-tinta wa" data-msg="Hola, quiero agendar una visita a Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Agendar visita</a>
+        <a class="btn btn-borde" href="https://www.google.com/maps/search/?api=1&query=Avenida+Tierra+y+Libertad+1101+Celaya+Guanajuato" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn btn-borde" href="https://instagram.com/alboradacelhome" target="_blank" rel="noopener">@alboradacelhome</a>
+      </div>
+    </div>
+    <iframe class="aparece" title="Mapa de Alborada" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Avenida%20Tierra%20y%20Libertad%201101%2C%2038035%20Celaya%2C%20Guanajuato&output=embed"></iframe>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="env">
+    <div class="pie-cierre"><p>Innovación residencial en Celaya desde 1981.</p><div class="acc"><a class="btn btn-tinta wa" data-msg="Hola, quiero información de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><a class="btn btn-borde" href="../">Volver a la portada</a></div></div>
+    <div class="pie-in">
+      <div><img src="../img/menhir-h.png" alt="Menhir" width="928" height="186" loading="lazy"><p>Benito Juárez 803 int. 101, Col. Alameda, Celaya, Gto.</p></div>
+      <div><h4>Desarrollos</h4><ul><li><a href="./">Alborada</a></li><li><a href="../#kiin">K’iin Residencias</a></li><li><a href="../#financiamiento">Financiamiento</a></li><li><a href="../#rentas">Rentas</a></li></ul></div>
+      <div><h4>Menhir</h4><ul><li><a href="../#trayectoria">Trayectoria</a></li><li><a href="../#notas">Antes de comprar</a></li><li><a href="../#contacto">Contacto</a></li><li><a href="https://www.menhir.mx/img/aviso-de-privacidad.pdf" target="_blank" rel="noopener">Aviso de privacidad</a></li></ul></div>
+      <div><h4>Portales y redes</h4><ul><li><a href="http://menhir.mx/PortalMenhirColonos/WebForm/wfindex.aspx" target="_blank" rel="noopener">Portal de colonos</a></li><li><a href="http://proveedores.menhir.mx/" target="_blank" rel="noopener">Portal de proveedores</a></li><li><a href="https://www.facebook.com/pages/Menhir/134783643275875" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://instagram.com/alboradacelhome" target="_blank" rel="noopener">Instagram de Alborada</a></li></ul></div>
+    </div>
+    <div class="pie-fin"><span>© Menhir</span><span>Propuesta de diseño de Vorka México con textos, datos y fotos de menhir.mx y alboradacelaya.com</span></div>
+  </div>
+</footer>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Galería de fotos">
+  <div class="barra"><span id="vCuenta"></span><button type="button" id="vCerrar" aria-label="Cerrar galería"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="escena"><img id="vImg" alt=""><button type="button" class="ant" id="vAnt" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sig" id="vSig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="pv" id="vPie"></div>
+</div>
+
+<a class="wa-f wa" id="waF" data-msg="Hola, quiero información de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var d=document, W=window, WA='524611339196', reducido=W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function wa(m){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m); }
+  d.querySelectorAll('a.wa[data-msg]').forEach(function(a){ a.href=wa(a.dataset.msg); });
+
+  var cab=d.getElementById('cab'), hb=d.getElementById('hamb'), waF=d.getElementById('waF'), hero=d.getElementById('hero'), ultimoY=0;
+  function alScroll(){ var y=W.scrollY, h=hero.offsetHeight; cab.classList.toggle('lleno', y>h-100);
+    if(y>h && y>ultimoY+4 && !cab.classList.contains('menu-on')) cab.classList.add('oculto'); if(y<ultimoY-4 || y<h) cab.classList.remove('oculto');
+    waF.classList.toggle('on', y>h*.7); ultimoY=y; }
+  alScroll(); W.addEventListener('scroll',alScroll,{passive:true});
+  hb.addEventListener('click',function(){ var ab=cab.classList.toggle('menu-on'); hb.setAttribute('aria-expanded',ab); d.body.style.overflow=ab?'hidden':''; });
+  d.querySelectorAll('#nav a').forEach(function(a){ a.addEventListener('click',function(){ cab.classList.remove('menu-on'); d.body.style.overflow=''; }); });
+
+  // Perfiles
+  var textos={todos:'Diez modelos, desde lofts hasta casas de 4 habitaciones.',
+    parejas:'Espacios para que tú y tu pareja vivan con la comodidad y tranquilidad que desean, desde el primer día.',
+    familia:'Para familias con niños y jóvenes que quieren privacidad y comunicación dentro de su hogar.',
+    solteros:'Para jóvenes, empresarios y emprendedores que buscan detalles y confort en su día a día.',
+    mayores:'Un hogar con todas las comodidades y la tranquilidad que buscan, pensado en sus necesidades.'};
+  var pt=d.getElementById('perfilTxt'), modelos=d.querySelectorAll('.modelo');
+  d.querySelectorAll('#perfiles button').forEach(function(b){ b.addEventListener('click',function(){
+    d.querySelectorAll('#perfiles button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on');
+    var p=b.dataset.p; pt.textContent=textos[p];
+    modelos.forEach(function(m){ var si=p==='todos'||m.dataset.p.split(' ').indexOf(p)>-1; m.classList.toggle('apagado',!si); m.classList.toggle('prendido',si&&p!=='todos'); });
+  }); });
+
+  // Visor
+  var G={
+    alborada:[['alborada-acceso','Acceso principal'],['alborada-casa109','Casa con muro de piedra'],['alborada-cochera','Cochera techada'],['alborada-calle','Calle interior'],['alborada-andador','Andadores'],['alborada-fachada','Fachada de dos plantas'],['alborada-torre','Casas con muros de piedra']].map(function(x){ return ['../img/'+x[0]+'.webp',x[1]]; }),
+    sembrado:[['../img/alborada-sembrado.webp','Sembrado de Alborada, publicado por Menhir. Pregunta por la disponibilidad de cada lote.']]
+  };
+  var visor=d.getElementById('visor'), vImg=d.getElementById('vImg'), gal=[], gi=0;
+  function pinta(){ var f=gal[gi]; vImg.style.opacity=0; var n=new Image(); n.onload=function(){ vImg.src=f[0]; vImg.alt=f[1]; vImg.style.opacity=1; }; n.src=f[0]; d.getElementById('vPie').textContent=f[1]; d.getElementById('vCuenta').textContent=(gi+1)+' de '+gal.length; d.getElementById('vAnt').style.display=d.getElementById('vSig').style.display=gal.length>1?'':'none'; }
+  function abre(n,i){ gal=G[n]; gi=i||0; pinta(); visor.classList.add('on'); d.body.style.overflow='hidden'; }
+  function cierra(){ visor.classList.remove('on'); d.body.style.overflow=''; }
+  function mueve(k){ gi=(gi+k+gal.length)%gal.length; pinta(); }
+  d.querySelectorAll('[data-galeria]').forEach(function(b){ b.addEventListener('click',function(){ abre(b.dataset.galeria,+(b.dataset.i||0)); }); });
+  d.getElementById('vCerrar').addEventListener('click',cierra);
+  d.getElementById('vAnt').addEventListener('click',function(){ mueve(-1); });
+  d.getElementById('vSig').addEventListener('click',function(){ mueve(1); });
+  visor.addEventListener('click',function(e){ if(e.target===visor||e.target.classList.contains('escena')) cierra(); });
+  d.addEventListener('keydown',function(e){ if(!visor.classList.contains('on')) return; if(e.key==='Escape') cierra(); if(e.key==='ArrowRight') mueve(1); if(e.key==='ArrowLeft') mueve(-1); });
+  var tx=null; visor.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+  visor.addEventListener('touchend',function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) mueve(dx<0?1:-1); tx=null; });
+
+  if(reducido || !W.gsap || !W.ScrollTrigger) return;
+  var gsap=W.gsap, ST=W.ScrollTrigger; gsap.registerPlugin(ST);
+  d.querySelectorAll('[data-split]').forEach(function(el){ var partes=[];
+    Array.prototype.slice.call(el.childNodes).forEach(function(n){ if(n.nodeType===3){ n.textContent.split(/(\s+)/).forEach(function(t){ if(!t) return; if(/^\s+$/.test(t)) partes.push(d.createTextNode(' ')); else { var w=d.createElement('span'); w.className='w'; var s=d.createElement('span'); s.textContent=t; w.appendChild(s); partes.push(w); } }); } else { var w=d.createElement('span'); w.className='w'; var s=d.createElement('span'); s.appendChild(n.cloneNode(true)); w.appendChild(s); partes.push(w); } });
+    el.innerHTML=''; partes.forEach(function(p){ el.appendChild(p); }); });
+  var h1=hero.querySelector('h1');
+  d.querySelectorAll('[data-split]').forEach(function(el){ if(el===h1) return; gsap.from(el.querySelectorAll('.w>span'),{yPercent:115,duration:1.2,ease:'expo.out',stagger:.05,scrollTrigger:{trigger:el,start:'top 88%'}}); });
+  d.querySelectorAll('.aparece').forEach(function(el){ if(hero.contains(el)) return; gsap.from(el,{y:30,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}); });
+  gsap.from('#modelosRejilla',{y:30,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#modelosRejilla',start:'top 90%'}});
+  gsap.from('.mosaico button',{y:40,opacity:0,duration:1,ease:'power3.out',stagger:.07,scrollTrigger:{trigger:'.mosaico',start:'top 88%'}});
+  var hm=d.getElementById('heroMedia'), himg=hm.querySelector('img');
+  gsap.timeline({defaults:{ease:'expo.out'}})
+    .from(hm,{clipPath:'inset(24% 20% 24% 20% round 6px)',duration:1.6,ease:'expo.inOut'})
+    .from(himg,{scale:1.35,duration:2.2},'<')
+    .from(h1.querySelectorAll('.w>span'),{yPercent:120,duration:1.2},'-=1.05')
+    .from(hero.querySelectorAll('.aparece'),{y:24,opacity:0,duration:1,stagger:.08},'-=.9')
+    .from('.cab .env',{y:-20,opacity:0,duration:1},'-=1');
+  gsap.to(himg,{yPercent:10,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+  W.addEventListener('load',function(){ ST.refresh(); });
+});
+</script>
+</body>
+</html>
