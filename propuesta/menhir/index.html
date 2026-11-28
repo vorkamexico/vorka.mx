@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menhir · Innovación residencial en Celaya</title>
+<meta name="description" content="Propuesta de sitio para Menhir, constructora en Celaya desde 1981: Alborada Clúster Residencial, K'iin Residencias, financiamiento propio, rentas y trayectoria.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Menhir · Innovación residencial en Celaya">
+<meta property="og:description" content="Propuesta de sitio para Menhir, preparada por Vorka México.">
+<meta property="og:url" content="https://vorka.mx/propuesta/menhir/">
+<meta property="og:image" content="https://vorka.mx/propuesta/menhir/img/alborada-fachada-900.webp">
+<meta name="theme-color" content="#F4F1EC">
+<link rel="icon" type="image/png" href="img/menhir-simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/alborada-fachada.webp" imagesrcset="img/alborada-fachada-900.webp 900w, img/alborada-fachada.webp 2048w" imagesizes="100vw" fetchpriority="high">
+<style>
+:root{
+  --piedra:#F4F1EC;
+  --hueso:#EAE4DA;
+  --arena:#DDD4C6;
+  --tinta:#17163A;
+  --tinta-2:rgba(23,22,58,.68);
+  --tinta-3:rgba(23,22,58,.45);
+  --linea:rgba(23,22,58,.14);
+  --menhir:#262262;
+  --noche:#14132E;
+  --cantera:#8C6650;
+  --claro:#F4F1EC;
+  --claro-2:rgba(244,241,236,.72);
+  --claro-3:rgba(244,241,236,.48);
+  --claro-linea:rgba(244,241,236,.16);
+  --g:clamp(20px,4.6vw,64px);
+  --max:1440px;
+  --r:6px;
+  --ease:cubic-bezier(.2,.75,.1,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--piedra);color:var(--tinta);font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.env{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
+h1,h2,h3{font-weight:300;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(44px,6.4vw,104px)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .14em;margin:0 -.02em -.14em}
+.w>span{display:inline-block}
+p{max-width:58ch}
+.lead{font-size:clamp(19px,1.6vw,23px);line-height:1.5;color:var(--tinta-2)}
+.sec{padding:clamp(100px,13vw,190px) 0}
+.foto-tono{filter:saturate(.9)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-size:15.5px;font-weight:500;padding:16px 26px;border-radius:var(--r);transition:background .3s,color .3s,border-color .3s;white-space:nowrap;border:1px solid transparent}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-claro{background:var(--claro);color:var(--tinta)}
+.btn-claro:hover{background:#fff}
+.btn-linea{border-color:rgba(244,241,236,.5);color:var(--claro)}
+.btn-linea:hover{background:rgba(244,241,236,.1)}
+.btn-tinta{background:var(--menhir);color:var(--claro)}
+.btn-tinta:hover{background:var(--noche)}
+.btn-borde{border-color:var(--linea);color:var(--tinta)}
+.btn-borde:hover{border-color:var(--tinta)}
+
+/* Pantalla de carga */
+.carga{position:fixed;inset:0;z-index:100;background:var(--noche);color:var(--claro);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:clip-path 1.1s cubic-bezier(.77,0,.18,1);clip-path:inset(0 0 0 0)}
+.carga.fuera{clip-path:inset(0 0 100% 0)}
+.carga img{width:64px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s var(--ease)}
+.carga.ver img{opacity:1;transform:none}
+.carga .linea-c{width:180px;height:1px;background:var(--claro-linea);position:relative;overflow:hidden}
+.carga .linea-c i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--claro);transition:width .25s linear}
+.carga span{font-size:13px;color:var(--claro-3);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* Barra de propuesta y encabezado */
+.propuesta{position:relative;z-index:61;background:var(--noche);color:var(--claro-3);font-size:12.5px;text-align:center;padding:9px var(--g)}
+.propuesta a{color:var(--claro-2);text-decoration:none;border-bottom:1px solid var(--claro-linea)}
+.cab{position:fixed;left:0;right:0;top:36px;z-index:60;transition:background .5s var(--ease),box-shadow .5s,top .5s var(--ease),transform .5s var(--ease)}
+.cab .env{display:flex;align-items:center;justify-content:space-between;height:86px;transition:height .5s var(--ease)}
+.cab.lleno{top:0;background:rgba(244,241,236,.92);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);box-shadow:0 1px 0 var(--linea)}
+.cab.lleno .env{height:68px}
+.cab.oculto{transform:translateY(-100%)}
+.logo{position:relative;width:146px;height:30px;flex:none}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center;transition:opacity .4s}
+.logo .l2{opacity:0}
+.cab.lleno .logo .l1{opacity:0}.cab.lleno .logo .l2{opacity:1}
+.nav{display:flex;align-items:center;gap:30px;list-style:none}
+.nav>li>a,.nav>li>button{text-decoration:none;color:var(--claro);font-size:15px;opacity:.9;transition:opacity .2s,color .4s}
+.nav>li>a:hover,.nav>li>button:hover{opacity:1}
+.cab.lleno .nav>li>a,.cab.lleno .nav>li>button{color:var(--tinta)}
+.nav .btn{padding:11px 18px;opacity:1!important;background:var(--claro);color:var(--tinta)!important}
+.cab.lleno .nav .btn{background:var(--menhir);color:var(--claro)!important}
+.portales{position:relative}
+.portales ul{position:absolute;top:calc(100% + 16px);right:-12px;list-style:none;background:var(--piedra);min-width:220px;padding:8px;border-radius:var(--r);box-shadow:0 20px 50px -20px rgba(20,19,46,.35);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .25s}
+.portales.abierto ul{opacity:1;transform:none;pointer-events:auto}
+.portales ul a{display:block;text-decoration:none;color:var(--tinta);font-size:15px;padding:11px 14px;border-radius:4px}
+.portales ul a:hover{background:var(--hueso)}
+.hamb{display:none;width:44px;height:44px;color:var(--claro);position:relative;z-index:3}
+.cab.lleno .hamb{color:var(--tinta)}
+.hamb span{display:block;width:24px;height:1.5px;background:currentColor;margin:6px auto;transition:transform .35s var(--ease)}
+
+/* Portada */
+.hero{position:relative;height:100svh;min-height:640px;background:var(--noche);overflow:hidden;color:var(--claro);perspective:1400px}
+.hero-media{position:absolute;inset:-2%;will-change:transform,clip-path}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,20,.42) 0%,rgba(10,10,20,0) 24%,rgba(10,10,20,0) 46%,rgba(10,10,20,.66) 100%);pointer-events:none}
+.hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(30px,6vh,72px)}
+.hero h1{font-size:clamp(58px,11.6vw,200px);line-height:.9;letter-spacing:-.05em;max-width:9.5ch}
+.hero-baja{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-top:clamp(24px,4vh,44px)}
+.hero-baja p{font-size:clamp(17px,1.4vw,20px);color:var(--claro-2);max-width:40ch}
+.acc{display:flex;gap:12px;flex-wrap:wrap}
+.hero-pie{display:flex;justify-content:space-between;align-items:center;margin-top:clamp(24px,4vh,44px);padding-top:18px;border-top:1px solid var(--claro-linea);font-size:14px;color:var(--claro-2)}
+.desliza{display:flex;align-items:center;gap:12px}
+.desliza i{width:1px;height:28px;background:var(--claro-linea);position:relative;overflow:hidden}
+.desliza i:after{content:"";position:absolute;left:0;top:-100%;width:1px;height:100%;background:var(--claro);animation:baja 2s infinite}
+@keyframes baja{to{top:100%}}
+
+/* Manifiesto */
+.manif h2{font-size:clamp(36px,4.8vw,78px);line-height:1.05;max-width:17ch}
+.manif .bajo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);margin-top:clamp(56px,7vw,100px);align-items:end}
+.oficios{display:grid;grid-template-columns:repeat(7,1fr);margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--linea)}
+.oficios li{list-style:none;padding:18px 12px 0 14px;font-size:15.5px;color:var(--tinta-2);border-left:1px solid var(--linea)}
+.oficios li:first-child{border-left:0;padding-left:0}
+
+/* Cifras */
+.cifras{background:var(--noche);color:var(--claro);margin:0 var(--g);border-radius:var(--r);padding:clamp(48px,7vw,110px) clamp(28px,5vw,90px);display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden}
+.cifra{padding-right:28px}
+.cifra+.cifra{padding-left:clamp(20px,3vw,48px);border-left:1px solid var(--claro-linea)}
+.cifra strong{display:block;white-space:nowrap;font-size:clamp(68px,8vw,136px);font-weight:300;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.cifra strong small{font-size:.38em;letter-spacing:-.02em}
+.cifra>span{display:block;margin-top:18px;font-size:16.5px;color:var(--claro-2);max-width:24ch}
+
+/* Alborada */
+.cabecera{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,90px)}
+.cabecera p{max-width:44ch}
+.cabecera img{height:92px;width:auto}
+.relato{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,90px)}
+.relato-fotos{position:sticky;top:92px;height:calc(100svh - 120px);border-radius:var(--r);overflow:hidden;background:var(--hueso)}
+.relato-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;transform:scale(1.08);transition:opacity 1.1s var(--ease),transform 1.8s var(--ease);filter:saturate(.9)}
+.relato-fotos img.on{opacity:1;transform:scale(1)}
+.relato-fotos .lugar{position:absolute;left:16px;bottom:16px;z-index:2;background:rgba(244,241,236,.92);border-radius:4px;padding:9px 13px;font-size:14px}
+.paso{min-height:76svh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.paso h3{font-size:clamp(32px,3.4vw,54px);line-height:1.06;letter-spacing:-.03em;transition:color .6s}
+.paso p{margin-top:20px;font-size:18.5px;color:var(--tinta-2)}
+.paso:not(.on) h3{color:rgba(23,22,58,.25)}
+.paso .foto-movil{display:none}
+.modelos{line-height:1.7}
+
+/* Galería en 3D */
+.anillo-sec{background:var(--noche);color:var(--claro);overflow:hidden}
+.anillo-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-top:clamp(90px,11vw,160px)}
+.anillo-cab p{color:var(--claro-2)}
+.escena3d{height:clamp(460px,64vh,700px);perspective:1700px;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.escena3d.arrastra{cursor:grabbing}
+.anillo{position:relative;width:var(--cw,360px);height:calc(var(--cw,360px)*1.25);transform-style:preserve-3d;will-change:transform}
+.anillo button{position:absolute;inset:0;border-radius:var(--r);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.anillo img{width:100%;height:100%;object-fit:cover;pointer-events:none;filter:saturate(.9)}
+.anillo-pie{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:clamp(70px,9vw,130px);color:var(--claro-3);font-size:15px}
+
+/* K'iin */
+.zoom{position:relative;height:100svh;overflow:hidden;background:var(--piedra)}
+.zoom-media{position:absolute;inset:0;overflow:hidden}
+.zoom-media img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(.9)}
+.zoom-media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,20,.62),rgba(10,10,20,0) 55%)}
+.zoom-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;color:var(--claro);padding-bottom:clamp(36px,7vh,80px)}
+.zoom-txt h2{font-size:clamp(54px,9.4vw,160px);letter-spacing:-.05em}
+.zoom-txt p{margin-top:16px;font-size:clamp(17px,1.4vw,20px);color:var(--claro-2)}
+.kiin-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);align-items:end;padding:clamp(90px,11vw,160px) 0 clamp(60px,7vw,100px)}
+.kiin-intro h3{font-size:clamp(30px,3.2vw,50px);line-height:1.08;letter-spacing:-.03em}
+.profundidad{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,26px);padding-bottom:clamp(100px,12vw,180px)}
+.capa{text-align:left;display:block}
+.capa:nth-child(even){margin-top:clamp(60px,8vw,140px)}
+.capa .marco{aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--hueso)}
+.capa img{width:100%;height:118%;object-fit:cover;will-change:transform;filter:saturate(.9)}
+.capa h4{font-size:20px;font-weight:400;letter-spacing:-.01em;margin-top:18px}
+.capa p{font-size:15.5px;color:var(--tinta-2);margin-top:6px;line-height:1.5}
+
+/* Financiamiento */
+.finan{background:var(--noche);color:var(--claro);margin:0 var(--g);border-radius:var(--r);overflow:hidden}
+.finan-env{padding-top:clamp(80px,10vw,150px);padding-bottom:clamp(80px,10vw,150px)}
+.finan-cab{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,100px);align-items:end}
+.finan-cab p{color:var(--claro-2)}
+.terminos{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--claro-linea)}
+.terminos>div{padding:28px 28px 0 0}
+.terminos>div+div{padding-left:28px;border-left:1px solid var(--claro-linea)}
+.terminos strong{display:block;font-size:clamp(52px,5.6vw,96px);font-weight:300;letter-spacing:-.05em;line-height:.95}
+.terminos>div>span{display:block;margin-top:14px;color:var(--claro-2);font-size:16px;max-width:28ch}
+.calc{margin-top:clamp(64px,8vw,120px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:1px solid var(--claro-linea);border-radius:var(--r);overflow:hidden}
+.calc-in{padding:clamp(24px,4vw,56px);min-width:0;border-right:1px solid var(--claro-linea)}
+.calc-in h3{font-size:clamp(28px,2.6vw,40px);letter-spacing:-.03em}
+.calc-in>p{color:var(--claro-2);font-size:15.5px;margin:12px 0 34px}
+.campo{margin-bottom:28px}
+.campo label{display:flex;justify-content:space-between;font-size:14px;color:var(--claro-2);margin-bottom:10px}
+.campo label b{color:var(--claro);font-weight:400}
+.campo input[type=text]{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--claro-linea);color:var(--claro);font:inherit;font-size:clamp(34px,3.4vw,46px);font-weight:300;letter-spacing:-.03em;padding:2px 0 10px;outline:none;border-radius:0}
+.campo input[type=text]:focus{border-color:var(--claro)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:1px;background:var(--claro-3);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--claro);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--claro);border:0;cursor:pointer}
+.plazos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.plazos button{border:1px solid var(--claro-linea);color:var(--claro-2);padding:12px 0;border-radius:4px;font-size:15px;transition:all .25s}
+.plazos button.on{background:var(--claro);color:var(--tinta);border-color:var(--claro)}
+.calc-res{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-width:0}
+.res-gde span,.res-par span{display:block;font-size:14px;color:var(--claro-2)}
+.res-gde strong{display:block;font-size:clamp(60px,6.8vw,116px);font-weight:300;letter-spacing:-.05em;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.res-pares{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;border-top:1px solid var(--claro-linea);padding-top:20px}
+.res-par strong{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:300;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.res-par em{font-style:normal;display:block;font-size:14px;color:var(--claro-3);margin-top:2px}
+.calc-res .nota{font-size:13px;color:var(--claro-3);margin-top:14px;line-height:1.5}
+
+/* Trayectoria */
+.tray{overflow:hidden}
+.pista{display:flex;gap:clamp(28px,3vw,48px);padding:0 max(var(--g),calc((100vw - var(--max))/2 + var(--g)));width:max-content;will-change:transform}
+.etapa{width:clamp(300px,27vw,400px);flex:none}
+.etapa .anio{display:block;font-size:clamp(56px,5.6vw,92px);font-weight:300;letter-spacing:-.05em;line-height:.9;margin-bottom:22px;color:var(--menhir)}
+.etapa .anio small{font-size:.42em;color:var(--tinta-3);letter-spacing:-.02em}
+.etapa button{display:block;width:100%;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--hueso);position:relative}
+.etapa button img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease);filter:saturate(.85)}
+.etapa button:hover img{transform:scale(1.05)}
+.etapa button em{font-style:normal;position:absolute;right:10px;bottom:10px;background:rgba(244,241,236,.94);border-radius:4px;font-size:13px;padding:6px 10px}
+.etapa h3{font-size:22px;font-weight:400;letter-spacing:-.015em;line-height:1.2;margin-top:22px}
+.etapa p{font-size:15.5px;color:var(--tinta-2);margin-top:8px;line-height:1.5}
+.tray-barra{max-width:var(--max);margin:clamp(40px,5vw,64px) auto 0;padding:0 var(--g)}
+.tray-barra div{height:1px;background:var(--linea);position:relative}
+.tray-barra i{position:absolute;left:0;top:-.5px;height:2px;width:0;background:var(--menhir)}
+
+/* Gente */
+.gente-in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.gente-fotos{position:relative;aspect-ratio:1/.9}
+.gente-fotos figure{position:absolute;border-radius:var(--r);overflow:hidden;background:var(--hueso)}
+.gente-fotos img{width:100%;height:112%;object-fit:cover}
+.gente-fotos .f1{left:0;top:0;width:78%;aspect-ratio:3/2}
+.gente-fotos .f2{right:0;bottom:0;width:60%;aspect-ratio:3/2;box-shadow:0 0 0 10px var(--piedra)}
+.gente h2{font-size:clamp(38px,4.4vw,72px);line-height:1.05}
+.gente .lead{margin-top:28px}
+.valores{margin-top:24px;font-size:16px;color:var(--tinta-3)}
+
+/* Rentas */
+.rentas-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center;background:var(--hueso);border-radius:var(--r);padding:clamp(28px,5vw,80px)}
+.renta-fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.renta-fotos button{aspect-ratio:3/4;border-radius:var(--r);overflow:hidden}
+.renta-fotos button:nth-child(2){margin-top:22%}
+.renta-fotos img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);filter:saturate(.9)}
+.renta-fotos button:hover img{transform:scale(1.04)}
+.rentas h3{font-size:clamp(32px,3.2vw,52px);letter-spacing:-.03em;line-height:1.05}
+.rentas .dir{margin-top:12px;color:var(--tinta-2)}
+.carac{margin:26px 0;border-top:1px solid var(--linea)}
+.carac div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--linea);font-size:16px}
+.carac dt{color:var(--tinta-2)}
+.precio{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.precio strong{font-size:clamp(48px,4.6vw,72px);font-weight:300;letter-spacing:-.04em;line-height:1}
+.precio span{color:var(--tinta-2);font-size:15px;max-width:30ch}
+
+/* Notas */
+.notas-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.fila{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(var(--g),calc((100vw - var(--max))/2 + var(--g)));scroll-padding:0 max(var(--g),calc((100vw - var(--max))/2 + var(--g)))}
+.fila::-webkit-scrollbar{display:none}
+.nota{flex:none;width:clamp(290px,30vw,430px);scroll-snap-align:start;text-align:left}
+.nota .marco{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--hueso)}
+.nota img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);filter:saturate(.9)}
+.nota:hover img{transform:scale(1.04)}
+.nota h3{font-size:clamp(23px,2vw,28px);font-weight:400;letter-spacing:-.02em;line-height:1.15;margin-top:20px}
+.nota p{font-size:15.5px;color:var(--tinta-2);margin-top:8px;line-height:1.5}
+.flechas{display:flex;gap:8px}
+.flechas button{width:52px;height:52px;border-radius:50%;border:1px solid var(--linea);display:grid;place-items:center;transition:border-color .25s,background .25s}
+.flechas button:hover{border-color:var(--tinta);background:#fff}
+.flechas svg{width:18px;height:18px}
+dialog.lectura{border:0;padding:0;max-width:760px;width:calc(100% - 28px);max-height:calc(100dvh - 40px);margin:auto;border-radius:var(--r);background:var(--piedra);color:var(--tinta);box-shadow:0 40px 120px rgba(20,19,46,.4)}
+dialog.lectura::backdrop{background:rgba(20,19,46,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog.lectura img{width:100%;aspect-ratio:16/8;object-fit:cover}
+dialog.lectura .cont{padding:clamp(24px,5vw,52px)}
+dialog.lectura h3{font-size:clamp(32px,3.8vw,46px);letter-spacing:-.03em;line-height:1.05;margin-bottom:20px}
+dialog.lectura p,dialog.lectura li{font-size:17px;color:var(--tinta-2)}
+dialog.lectura p+p,dialog.lectura ul+p,dialog.lectura p+ul{margin-top:14px}
+dialog.lectura ul{padding-left:20px}
+dialog.lectura li+li{margin-top:6px}
+dialog.lectura strong{color:var(--tinta);font-weight:500}
+.cerrar{position:sticky;top:12px;float:right;margin:12px 12px -58px 0;width:46px;height:46px;border-radius:50%;background:var(--piedra);display:grid;place-items:center;z-index:2;box-shadow:0 6px 20px rgba(20,19,46,.2)}
+.cerrar svg{width:18px;height:18px}
+
+/* Contacto */
+.contacto{background:var(--menhir);color:var(--claro)}
+.contacto-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}
+.contacto h2{font-size:clamp(46px,6vw,100px)}
+.contacto .lead{color:var(--claro-2);margin-top:22px}
+.form{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.form .ancho{grid-column:1/-1}
+.form input,.form textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--claro-linea);color:var(--claro);font:inherit;font-size:17px;padding:18px 0 12px;outline:none;border-radius:0;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--claro)}
+.form input::placeholder,.form textarea::placeholder{color:var(--claro-3)}
+.form .error{border-color:#F2B6A3}
+.casilla{display:flex;gap:12px;align-items:center;font-size:15px;color:var(--claro-2);cursor:pointer;padding:20px 0 4px}
+.casilla input{width:18px;height:18px;accent-color:#F4F1EC;flex:none;padding:0}
+.form .acc{margin-top:22px}
+.form .aviso{font-size:13px;color:var(--claro-3);margin-top:16px}
+.form .aviso a{color:var(--claro-2)}
+.mapa{border-radius:var(--r);overflow:hidden;border:1px solid var(--claro-linea);align-self:start}
+.mapa-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--claro-linea)}
+.mapa-tabs button{padding:15px;color:var(--claro-3);font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.mapa-tabs button.on{color:var(--claro);border-color:var(--claro)}
+.mapa iframe{display:block;width:100%;height:320px;border:0;filter:grayscale(.75) contrast(1.05)}
+.datos{padding:8px 24px 18px}
+.datos div{padding:15px 0;border-bottom:1px solid var(--claro-linea);display:grid;grid-template-columns:100px 1fr;gap:14px}
+.datos div:last-child{border-bottom:0}
+.datos span{font-size:14px;color:var(--claro-3)}
+.datos a,.datos p{font-size:16px;color:var(--claro);text-decoration:none;overflow-wrap:anywhere}
+.datos a{border-bottom:1px solid var(--claro-linea)}
+
+/* Pie */
+.pie{background:var(--piedra);color:var(--tinta-2);font-size:15px;padding:64px 0 calc(32px + env(safe-area-inset-bottom));overflow:hidden}
+.pie-in{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.pie img{height:26px;width:auto;margin-bottom:16px}
+.pie h4{color:var(--tinta);font-size:15px;font-weight:400;margin-bottom:12px}
+.pie ul{list-style:none}
+.pie li+li{margin-top:8px}
+.pie a{text-decoration:none}
+.pie a:hover{color:var(--tinta)}
+.marca-gigante{font-size:clamp(90px,23vw,380px);font-weight:300;letter-spacing:-.07em;line-height:.8;margin-top:60px;color:var(--menhir);user-select:none}
+.pie-fin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid var(--linea);font-size:13px;color:var(--tinta-3)}
+
+/* Visor */
+.visor{position:fixed;inset:0;z-index:90;background:rgba(14,13,32,.97);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.visor.on{opacity:1;pointer-events:auto}
+.visor .barra{display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);color:var(--claro-2);font-size:14px}
+.visor .escena{flex:1;display:grid;place-items:center;padding:0 var(--g);min-height:0;position:relative}
+.visor img{max-width:100%;max-height:100%;object-fit:contain;transition:opacity .3s}
+.visor .pv{padding:16px var(--g) calc(22px + env(safe-area-inset-bottom));color:var(--claro-2);font-size:15px;text-align:center;min-height:56px}
+.visor button{width:50px;height:50px;border-radius:50%;border:1px solid var(--claro-linea);color:var(--claro);display:grid;place-items:center}
+.visor button:hover{background:rgba(244,241,236,.1)}
+.visor button svg{width:18px;height:18px}
+.visor .ant,.visor .sig{position:absolute;top:50%;transform:translateY(-50%)}
+.visor .ant{left:var(--g)}.visor .sig{right:var(--g)}
+
+.wa-f{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;width:58px;height:58px;border-radius:50%;background:var(--menhir);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(20,19,46,.3);transform:translateY(140px);transition:transform .5s var(--ease)}
+.wa-f.on{transform:none}
+.wa-f svg{width:26px;height:26px}
+
+@media (max-width:1180px){
+  .nav{position:fixed;inset:0;background:var(--piedra);flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:100px var(--g) 40px;opacity:0;pointer-events:none;transition:opacity .4s var(--ease);overflow-y:auto}
+  .nav>li>a,.nav>li>button{color:var(--tinta)!important;font-size:clamp(34px,8vw,52px);font-weight:300;letter-spacing:-.03em;line-height:1.2;opacity:1}
+  .nav .btn{font-size:17px!important;letter-spacing:0;margin-top:24px;background:var(--menhir)!important;color:var(--claro)!important;padding:16px 26px!important}
+  .portales ul{position:static;opacity:1;transform:none;pointer-events:auto;box-shadow:none;background:none;padding:4px 0 0;min-width:0}
+  .portales ul a{padding:5px 0;font-size:17px;color:var(--tinta-2)}
+  .portales>button{pointer-events:none}
+  .menu-on .nav{opacity:1;pointer-events:auto}
+  .menu-on .hamb{color:var(--tinta)}
+  .menu-on .hamb span:first-child{transform:translateY(3.75px) rotate(45deg)}
+  .menu-on .hamb span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  .menu-on .logo{z-index:3}.menu-on .logo .l1{opacity:0}.menu-on .logo .l2{opacity:1}
+  .hamb{display:block}
+  .profundidad{grid-template-columns:repeat(2,1fr)}
+  .oficios{grid-template-columns:repeat(4,1fr)}
+  .oficios li:nth-child(5){border-left:0;padding-left:0}
+  .pie-in{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  body{font-size:17px}
+  .cab .env{height:68px}
+  .logo{width:122px;height:26px}
+  .hero-baja{grid-template-columns:1fr;gap:22px}
+  .hero-pie .lugar{display:none}
+  .manif .bajo,.relato,.kiin-intro,.finan-cab,.calc,.gente-in,.rentas-in,.contacto-in{grid-template-columns:minmax(0,1fr)}
+  .oficios{grid-template-columns:repeat(2,1fr)}
+  .oficios li{border-left:0!important;padding:14px 0!important;border-bottom:1px solid var(--linea)}
+  .cifras{grid-template-columns:1fr}
+  .cifra,.cifra+.cifra{padding:26px 0;border-left:0;border-bottom:1px solid var(--claro-linea)}
+  .cifra:last-child{border-bottom:0}
+  .relato-fotos{display:none}
+  .paso{min-height:0;padding:0 0 56px}
+  .paso:not(.on) h3{color:var(--tinta)}
+  .paso .foto-movil{display:block;border-radius:var(--r);overflow:hidden;margin-bottom:22px;aspect-ratio:4/3}
+  .paso .foto-movil img{width:100%;height:100%;object-fit:cover}
+  .cabecera img{height:62px}
+  .terminos{grid-template-columns:1fr}
+  .terminos>div,.terminos>div+div{padding:24px 0;border-left:0;border-bottom:1px solid var(--claro-linea)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--claro-linea)}
+  .res-pares{grid-template-columns:1fr}
+  .plazos{grid-template-columns:repeat(2,1fr)}
+  .pista{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--g);scroll-padding:0 var(--g)}
+  .pista::-webkit-scrollbar{display:none}
+  .etapa{width:78vw;scroll-snap-align:start}
+  .tray-barra{display:none}
+  .profundidad{gap:12px}
+  .capa h4{font-size:18px}.capa p{font-size:14.5px}
+  .form{grid-template-columns:1fr}
+  .datos div{grid-template-columns:1fr;gap:2px}
+  .pie-in{grid-template-columns:1fr}
+  .visor .ant,.visor .sig{top:auto;bottom:-66px;transform:none}
+  .visor .escena{margin-bottom:66px}
+  .nota{width:80vw}
+  .gente-fotos .f2{box-shadow:0 0 0 6px var(--piedra)}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.carga{display:none}}
+</style>
+</head>
+<body>
+
+<div class="carga" id="carga" aria-hidden="true"><img src="img/menhir-simbolo-blanco.png" alt=""><div class="linea-c"><i id="cargaBarra"></i></div><span id="cargaNum">0</span></div>
+
+<div class="propuesta">Propuesta de sitio para Menhir, preparada por <a href="https://vorka.mx/" target="_blank" rel="noopener">Vorka México</a></div>
+
+<header class="cab" id="cab">
+  <div class="env">
+    <a class="logo" href="#inicio" aria-label="Menhir, inicio"><img class="l1" src="img/menhir-h-blanco.png" alt="Menhir" width="928" height="186"><img class="l2" src="img/menhir-h.png" alt="" width="928" height="186"></a>
+    <ul class="nav" id="nav">
+      <li><a href="#alborada">Desarrollos</a></li>
+      <li><a href="#kiin">K’iin</a></li>
+      <li><a href="#financiamiento">Financiamiento</a></li>
+      <li><a href="#trayectoria">Trayectoria</a></li>
+      <li><a href="#rentas">Rentas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li class="portales" id="portales"><button type="button" aria-expanded="false">Portales</button>
+        <ul><li><a href="http://menhir.mx/PortalMenhirColonos/WebForm/wfindex.aspx" target="_blank" rel="noopener">Portal de colonos</a></li><li><a href="http://proveedores.menhir.mx/" target="_blank" rel="noopener">Portal de proveedores</a></li></ul>
+      </li>
+      <li><a class="btn wa" data-msg="Hola, quiero información de Menhir." href="https://wa.me/524611339196" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+    <button class="hamb" id="hamb" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero" id="hero">
+  <div class="hero-media" id="heroMedia"><img src="img/alborada-fachada.webp" srcset="img/alborada-fachada-900.webp 900w, img/alborada-fachada.webp 2048w" sizes="100vw" alt="Casas de Alborada Clúster Residencial en Celaya" fetchpriority="high"></div>
+  <div class="hero-txt">
+    <div class="env">
+      <h1 data-split>Innovación residencial</h1>
+      <div class="hero-baja">
+        <p class="aparece">Desde 1981 diseñamos, construimos, financiamos y administramos desarrollos residenciales en Celaya.</p>
+        <div class="acc aparece">
+          <a class="btn btn-claro" href="#alborada">Conocer Alborada</a>
+          <a class="btn btn-linea wa" data-msg="Hola, quiero agendar una visita." href="https://wa.me/524611339196" target="_blank" rel="noopener">Agendar visita</a>
+        </div>
+      </div>
+      <div class="hero-pie aparece"><span class="desliza"><i></i>Desliza</span><span class="lugar">Alborada Clúster Residencial, Celaya</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec manif">
+  <div class="env">
+    <h2 data-split>Una empresa integral, del terreno a la vida diaria de cada desarrollo.</h2>
+    <div class="bajo">
+      <p class="lead aparece">En Menhir nos proponemos nuevos retos con cada proyecto. Planeamos con rigor y buscamos conceptos residenciales de vanguardia, con altos niveles de calidad.</p>
+      <p class="lead aparece">Hemos construido vivienda de interés social, departamentos, condominios verticales y horizontales, hoteles y fraccionamientos sustentables.</p>
+    </div>
+    <ul class="oficios aparece"><li>Construcción</li><li>Desarrollo</li><li>Comercialización</li><li>Venta</li><li>Financiamiento</li><li>Arrendamiento</li><li>Administración</li></ul>
+  </div>
+</section>
+
+<div class="cifras" id="cifras">
+  <div class="cifra"><strong data-count="1981" data-desde="1950">1981</strong><span>Año en que abrimos nuestras puertas en Celaya.</span></div>
+  <div class="cifra"><strong><span data-count="500">500</span>+</strong><span>Familias financiadas con crédito propio de Menhir.</span></div>
+  <div class="cifra"><strong><span data-count="20">20</span><small> años</small></strong><span>Plazo máximo de nuestro financiamiento.</span></div>
+</div>
+
+<section class="sec" id="alborada">
+  <div class="env">
+    <div class="cabecera">
+      <h2 data-split>Alborada Clúster Residencial</h2>
+      <img class="aparece" src="img/alborada-logo.png" alt="Logotipo de Alborada" width="500" height="447" loading="lazy">
+    </div>
+    <div class="relato">
+      <div class="relato-fotos" id="relatoFotos">
+        <img class="on" src="img/alborada-acceso.webp" alt="Acceso principal de Alborada" loading="lazy">
+        <img src="img/alborada-cochera.webp" alt="Casa con cochera techada en Alborada" loading="lazy">
+        <img src="img/alborada-casa109.webp" alt="Casa con muro de piedra en Alborada" loading="lazy">
+        <img src="img/alborada-calle.webp" alt="Calle interior de Alborada" loading="lazy">
+        <img src="img/alborada-andador.webp" alt="Andadores de Alborada" loading="lazy">
+        <span class="lugar" id="relatoLugar">Acceso principal</span>
+      </div>
+      <div>
+        <div class="paso on" data-f="0" data-l="Acceso principal"><div class="foto-movil"><img src="img/alborada-acceso-900.webp" alt="" loading="lazy"></div><h3>Un clúster cerrado con acceso controlado.</h3><p>Seguridad y tranquilidad para tu familia desde que llegas a casa.</p></div>
+        <div class="paso" data-f="1" data-l="Cochera techada"><div class="foto-movil"><img src="img/alborada-cochera-900.webp" alt="" loading="lazy"></div><h3>Espacios inteligentes, dentro y fuera de tu hogar.</h3><p>Casas inteligentes y ecológicas, construidas con la calidad de Menhir.</p></div>
+        <div class="paso" data-f="2" data-l="Fachada con muro de piedra"><div class="foto-movil"><img src="img/alborada-casa109-900.webp" alt="" loading="lazy"></div><h3>Un modelo pensado en ti.</h3><p class="modelos">Saturno, Tierra, Tierra con anexo, Júpiter, Júpiter con anexo, Luna, Marte, Loft y Loft Ático. De 3 a 4 habitaciones, además de lofts.</p></div>
+        <div class="paso" data-f="3" data-l="Calle interior"><div class="foto-movil"><img src="img/alborada-calle-900.webp" alt="" loading="lazy"></div><h3>Para parejas, familias, solteros y adultos mayores.</h3><p>Espacios comunes creados pensando en las necesidades de tu familia.</p></div>
+        <div class="paso" data-f="4" data-l="Andadores"><div class="foto-movil"><img src="img/alborada-andador-900.webp" alt="" loading="lazy"></div><h3>Av. Tierra y Libertad 1101, Celaya.</h3><p>Ven a conocer tu casa inteligente y ecológica.</p>
+          <div class="acc" style="margin-top:28px"><a class="btn btn-tinta wa" data-msg="Hola, me interesa conocer las casas de Alborada." href="https://wa.me/524611339196" target="_blank" rel="noopener">Agendar una visita</a><a class="btn btn-borde" href="https://instagram.com/alboradacelhome" target="_blank" rel="noopener">@alboradacelhome</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="anillo-sec" id="galeria3d">
+  <div class="env anillo-cab">
+    <h2 data-split>Recorre Alborada</h2>
+    <p class="aparece">Arrastra para girar. Toca una foto para verla completa.</p>
+  </div>
+  <div class="escena3d" id="escena3d">
+    <div class="anillo" id="anillo">
+      <button type="button" data-galeria="alborada" data-i="0"><img src="img/alborada-acceso-900.webp" alt="Acceso de Alborada" loading="lazy" draggable="false"></button>
+      <button type="button" data-galeria="alborada" data-i="1"><img src="img/alborada-casa109-900.webp" alt="Casa con muro de piedra" loading="lazy" draggable="false"></button>
+      <button type="button" data-galeria="alborada" data-i="2"><img src="img/alborada-cochera-900.webp" alt="Cochera techada" loading="lazy" draggable="false"></button>
+      <button type="button" data-galeria="alborada" data-i="3"><img src="img/alborada-calle-900.webp" alt="Calle interior" loading="lazy" draggable="false"></button>
+      <button type="button" data-galeria="alborada" data-i="4"><img src="img/alborada-andador-900.webp" alt="Andadores" loading="lazy" draggable="false"></button>
+      <button type="button" data-galeria="alborada" data-i="5"><img src="img/alborada-fachada-900.webp" alt="Fachada de dos plantas" loading="lazy" draggable="false"></button>
+      <button type="button" data-galeria="alborada" data-i="6"><img src="img/alborada-torre-900.webp" alt="Casas con muros de piedra" loading="lazy" draggable="false"></button>
+      <button type="button" data-galeria="kiin" data-i="5"><img src="img/kiin-casa-900.webp" alt="Casas de K'iin Residencias" loading="lazy" draggable="false"></button>
+    </div>
+  </div>
+  <div class="env anillo-pie"><span>Fotos reales de Alborada y K’iin Residencias</span><button class="btn btn-linea" type="button" data-galeria="alborada" data-i="0">Ver todas las fotos</button></div>
+</section>
+
+<section id="kiin">
+  <div class="zoom" id="zoom">
+    <div class="zoom-media" id="zoomMedia"><img src="img/kiin-casa.webp" srcset="img/kiin-casa-900.webp 900w, img/kiin-casa.webp 2400w" sizes="100vw" alt="Casas de K'iin Residencias" loading="lazy"></div>
+    <div class="zoom-txt"><div class="env"><h2 data-split>K’iin Residencias</h2><p class="aparece">Vivienda sustentable en la mejor zona residencial y comercial de Celaya.</p></div></div>
+  </div>
+  <div class="env">
+    <div class="kiin-intro">
+      <h3 data-split>Rodeado de árboles centenarios, con más del doble de áreas verdes que marca la ley.</h3>
+      <p class="lead aparece">Totalmente bardeado y con control de acceso. Calles amplias, andadores alrededor de los jardines y 8 modelos de casa, desde una planta hasta 3 recámaras con sala de juegos, jardín y alberca.</p>
+    </div>
+    <div class="profundidad">
+      <button class="capa" type="button" data-galeria="kiin" data-i="1"><div class="marco"><img data-vel="-8" src="img/kiin-paneles.webp" alt="Paneles solares en K'iin" loading="lazy"></div><h4>Energía solar</h4><p>Calentadores solares y paneles fotovoltaicos en cada casa.</p></button>
+      <button class="capa" type="button" data-galeria="kiin" data-i="3"><div class="marco"><img data-vel="-14" src="img/kiin-planta.webp" alt="Planta de tratamiento" loading="lazy"></div><h4>Agua tratada</h4><p>Planta propia que limpia el agua para regar los jardines.</p></button>
+      <button class="capa" type="button" data-galeria="kiin" data-i="4"><div class="marco"><img data-vel="-8" src="img/kiin-juegos.webp" alt="Área de juegos" loading="lazy"></div><h4>Para los niños</h4><p>Área de juegos y amplios jardines dentro del fraccionamiento.</p></button>
+      <button class="capa" type="button" data-galeria="kiin" data-i="5"><div class="marco"><img data-vel="-14" src="img/kiin-andadores.webp" alt="Andadores" loading="lazy"></div><h4>Agua de lluvia</h4><p>Pozo profundo que la regresa al subsuelo.</p></button>
+    </div>
+  </div>
+</section>
+
+<section class="finan" id="financiamiento">
+  <div class="env finan-env">
+    <div class="finan-cab">
+      <h2 data-split>Financiamiento propio</h2>
+      <p class="aparece">Te financiamos directamente, con requisitos mínimos y sin revisar tu buró de crédito. También aceptamos créditos del sistema financiero, siempre que el crédito más el enganche cubran el valor de la casa.</p>
+    </div>
+    <div class="terminos">
+      <div class="aparece"><strong><span data-count="21">21</span> %</strong><span>De enganche como mínimo, pagado en 12 meses sin intereses.</span></div>
+      <div class="aparece"><strong><span data-count="240">240</span></strong><span>Meses para pagar el resto, en pesos y sobre saldos insolutos.</span></div>
+      <div class="aparece"><strong><span data-count="9">9</span> %</strong><span>Tasa anual fija con pagos iguales. También hay opción gradual al 8.5 %.</span></div>
+    </div>
+    <div class="calc aparece">
+      <div class="calc-in">
+        <h3>Calcula tu mensualidad</h3>
+        <p>Estimación con el financiamiento Menhir en pesos, tasa fija.</p>
+        <div class="campo"><label for="precio">Precio de la casa <b>MXN</b></label><input type="text" id="precio" inputmode="numeric" value="2,000,000" autocomplete="off"></div>
+        <div class="campo"><label for="eng">Enganche <b id="engPct">21 %</b></label><input type="range" id="eng" min="21" max="60" step="1" value="21"></div>
+        <div class="campo" style="margin-bottom:0"><label>Plazo</label><div class="plazos" id="plazos"><button type="button" data-a="5">5 años</button><button type="button" data-a="10">10 años</button><button type="button" data-a="15">15 años</button><button type="button" data-a="20" class="on">20 años</button></div></div>
+      </div>
+      <div class="calc-res">
+        <div>
+          <div class="res-gde"><span>Mensualidad estimada</span><strong id="rMes">$0</strong></div>
+          <div class="res-pares">
+            <div class="res-par"><span>Enganche</span><strong id="rEng">$0</strong><em id="rEng12"></em></div>
+            <div class="res-par"><span>Monto financiado</span><strong id="rFin">$0</strong><em>Al 9 % anual fijo</em></div>
+          </div>
+        </div>
+        <div>
+          <a class="btn btn-claro" id="calcWa" href="https://wa.me/524611339196" target="_blank" rel="noopener">Pedir mi corrida por WhatsApp</a>
+          <p class="nota">El precio de arriba es de ejemplo. Condiciones publicadas por Menhir; pueden cambiar sin previo aviso y tu asesor te da la cifra final.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tray" id="trayectoria">
+  <div class="env cabecera">
+    <h2 data-split>Construyendo Celaya desde 1981</h2>
+    <p class="lead aparece">Cada etapa respondió a lo que la ciudad necesitaba en su momento. Toca una foto para ver la etapa completa.</p>
+  </div>
+  <div id="trayPin">
+    <div class="pista" id="pista">
+      <article class="etapa"><span class="anio">1981</span><button type="button" data-galeria="e1981"><img src="img/tr-1981-1.webp" alt="Obra de Menhir en 1981" loading="lazy" draggable="false"></button><h3>Viviendas de interés social</h3><p>Abrimos con 51 viviendas construidas, promovidas y vendidas en Celaya.</p></article>
+      <article class="etapa"><span class="anio">1981<small>–84</small></span><button type="button" data-galeria="e1984"><img src="img/tr-1981_1984-1.webp" alt="Casa unifamiliar de Menhir" loading="lazy" draggable="false"></button><h3>Casas en terreno del cliente</h3><p>Cientos de casas por toda la ciudad en solo tres años, con crédito bancario.</p></article>
+      <article class="etapa"><span class="anio">1984<small>–88</small></span><button type="button" data-galeria="e1988"><img src="img/tr-1984_1988-2.webp" alt="Edificio de departamentos" loading="lazy" draggable="false"><em>5 fotos</em></button><h3>Departamentos en condominio</h3><p>Edificios en lo que hoy son algunas de las zonas más preciadas de Celaya.</p></article>
+      <article class="etapa"><span class="anio">1989</span><button type="button" data-galeria="e1989"><img src="img/tr-1989-1.webp" alt="Hotel Villa Varadero" loading="lazy" draggable="false"><em>5 fotos</em></button><h3>Hotel Villa Varadero</h3><p>Nuestro primer desarrollo turístico, frente a la playa en Nuevo Vallarta.</p></article>
+      <article class="etapa"><span class="anio">1990<small>–93</small></span><button type="button" data-galeria="e1990"><img src="img/tr-1990_1993-2.webp" alt="Condominio vertical" loading="lazy" draggable="false"><em>5 fotos</em></button><h3>Condominios verticales</h3><p>La Capilla, Plaza Alameda, Quinta Boulevard, Paseo Floresta, Villas San Ángel y Villas Quetzal.</p></article>
+      <article class="etapa"><span class="anio">1994<small>–2011</small></span><button type="button" data-galeria="e1994"><img src="img/parque-verde.webp" alt="Parque Verde" loading="lazy" draggable="false"><em>8 fotos</em></button><h3>Condominios horizontales</h3><p>Villas de Benavente, Villas de Benavente 2 y Parque Verde, con financiamiento y administración propios.</p></article>
+      <article class="etapa"><span class="anio">1997</span><button type="button" data-galeria="e1997"><img src="img/tr-1997-2.webp" alt="Hotel Quinta Las Acacias" loading="lazy" draggable="false"><em>5 fotos</em></button><h3>Quinta Las Acacias</h3><p>El primer hotel boutique de la ciudad de Guanajuato.</p></article>
+      <article class="etapa"><span class="anio">2011</span><button type="button" data-galeria="kiin" data-i="2"><img src="img/kiin-arco.webp" alt="Acceso de K'iin" loading="lazy" draggable="false"><em>9 fotos</em></button><h3>K’iin Residencias</h3><p>Un hito de innovación: vivienda con energía solar y tratamiento de agua.</p></article>
+      <article class="etapa"><span class="anio">Hoy</span><button type="button" data-galeria="alborada"><img src="img/alborada-acceso-900.webp" alt="Acceso de Alborada" loading="lazy" draggable="false"><em>7 fotos</em></button><h3>Alborada</h3><p>Clúster residencial con casas inteligentes y acceso controlado.</p></article>
+    </div>
+  </div>
+  <div class="tray-barra"><div><i id="trayBarra"></i></div></div>
+</section>
+
+<section class="sec gente" style="padding-top:0">
+  <div class="env gente-in">
+    <div class="gente-fotos">
+      <figure class="f1"><img data-vel="-6" src="img/equipo-obra.webp" alt="Equipo de obra de Menhir" loading="lazy"></figure>
+      <figure class="f2"><img data-vel="-12" src="img/equipo-planos.webp" alt="Arquitectos e ingenieros de Menhir revisando planos" loading="lazy"></figure>
+    </div>
+    <div>
+      <h2 data-split>Un buen proyecto empieza con nuestra gente.</h2>
+      <p class="lead aparece">Siempre hemos tratado de ir un paso adelante. Nuestro equipo de arquitectos e ingenieros trabaja con cada cliente para adaptar los diseños a su gusto, y en obra nos capacitamos todos los días para mantener una cultura de calidad.</p>
+      <p class="valores aparece">Innovación, ética, disciplina, integridad, confianza y honestidad.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec rentas" id="rentas" style="padding-top:0">
+  <div class="env">
+    <div class="rentas-in">
+      <div class="renta-fotos">
+        <button type="button" data-galeria="renta" data-i="0"><img src="img/renta-1.webp" alt="Edificio del departamento en la Alameda" loading="lazy"></button>
+        <button type="button" data-galeria="renta" data-i="1"><img src="img/renta-2.webp" alt="Fachada del edificio" loading="lazy"></button>
+      </div>
+      <div class="aparece">
+        <h3>Departamento en renta en la Alameda</h3>
+        <p class="dir">20 de Noviembre 105, Col. Alameda, Celaya</p>
+        <dl class="carac">
+          <div><dt>Recámaras</dt><dd>3</dd></div>
+          <div><dt>Baños</dt><dd>1</dd></div>
+          <div><dt>Espacios</dt><dd>Sala comedor, cocina integral y patio de servicio</dd></div>
+          <div><dt>Estacionamiento</dt><dd>1 lugar</dd></div>
+        </dl>
+        <div class="precio"><strong>$4,800</strong><span>al mes. Incluye agua y mantenimiento de plomería y electricidad.</span></div>
+        <div class="acc">
+          <a class="btn btn-tinta wa" data-msg="Hola, me interesa el departamento en renta de 20 de Noviembre 105, Col. Alameda." href="https://wa.me/524611339196" target="_blank" rel="noopener">Preguntar disponibilidad</a>
+          <a class="btn btn-borde wa" data-msg="Hola, ¿qué otras casas o departamentos tienen en renta?" href="https://wa.me/524611339196" target="_blank" rel="noopener">Otras propiedades</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec notas" id="notas" style="padding-top:0">
+  <div class="env notas-cab">
+    <h2 data-split>Antes de comprar</h2>
+    <div class="flechas"><button type="button" data-fila="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-fila="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="fila" id="fila">
+    <button class="nota" type="button" data-nota="n-comprar"><div class="marco"><img src="img/parque-verde.webp" alt="" loading="lazy"></div><h3>¿Comprando casa en Celaya?</h3><p>Financiamiento, ubicación, fraccionamiento y diseño: qué revisar antes de decidir.</p></button>
+    <button class="nota" type="button" data-nota="n-venta"><div class="marco"><img src="img/kiin-casa-900.webp" alt="" loading="lazy"></div><h3>Cómo elegir tu casa en venta</h3><p>Presupuesto, necesidades de tu familia, ubicación y seguridad.</p></button>
+    <button class="nota" type="button" data-nota="n-agua"><div class="marco"><img src="img/kiin-planta.webp" alt="" loading="lazy"></div><h3>Planta de tratamiento de aguas</h3><p>Cómo limpiamos el agua de las casas para regar los jardines de K’iin.</p></button>
+    <button class="nota" type="button" data-nota="n-solar"><div class="marco"><img src="img/kiin-paneles.webp" alt="" loading="lazy"></div><h3>Sistema fotovoltaico</h3><p>Cuatro paneles por casa, y la energía que sobra se abona a tu recibo.</p></button>
+    <button class="nota" type="button" data-nota="n-juego"><div class="marco"><img src="img/kiin-juegos-red.webp" alt="" loading="lazy"></div><h3>Jugar al aire libre</h3><p>Por qué dejamos áreas verdes y de juego dentro del fraccionamiento.</p></button>
+    <button class="nota" type="button" data-nota="n-arq"><div class="marco"><img src="img/kiin-arco.webp" alt="" loading="lazy"></div><h3>Arquitectura sustentable</h3><p>Planear pensando en el agua, la energía, los residuos y el entorno.</p></button>
+  </div>
+</section>
+
+<section class="sec contacto" id="contacto">
+  <div class="env contacto-in">
+    <div>
+      <h2 data-split>Hablemos de tu próxima casa.</h2>
+      <p class="lead aparece">Déjanos tus datos y un ejecutivo te responde a la brevedad.</p>
+      <form class="form aparece" id="form" novalidate>
+        <input name="nombre" placeholder="Nombre completo" autocomplete="name" aria-label="Nombre completo">
+        <input name="tel" placeholder="Teléfono con lada" inputmode="tel" autocomplete="tel" aria-label="Teléfono con lada">
+        <input class="ancho" name="correo" type="email" placeholder="Correo electrónico" autocomplete="email" aria-label="Correo electrónico">
+        <input class="ancho" name="interes" placeholder="¿Qué te interesa? Alborada, K’iin, financiamiento, rentas…" aria-label="Qué te interesa">
+        <textarea class="ancho" name="comentario" rows="2" placeholder="Comentario" aria-label="Comentario"></textarea>
+        <label class="casilla ancho"><input type="checkbox" name="boletin"> Deseo recibir el boletín electrónico</label>
+        <div class="acc ancho">
+          <button class="btn btn-claro" type="submit" data-via="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Enviar por WhatsApp</button>
+          <button class="btn btn-linea" type="submit" data-via="correo">Enviar por correo</button>
+        </div>
+        <p class="aviso ancho">Al enviar aceptas nuestro <a href="https://www.menhir.mx/img/aviso-de-privacidad.pdf" target="_blank" rel="noopener">aviso de privacidad</a>.</p>
+      </form>
+    </div>
+    <div class="mapa aparece">
+      <div class="mapa-tabs" id="mapaTabs"><button type="button" class="on" data-q="Benito Juárez 803, Alameda, 38050 Celaya, Guanajuato">Oficinas</button><button type="button" data-q="Avenida Tierra y Libertad 1101, 38035 Celaya, Guanajuato">Alborada</button></div>
+      <iframe id="mapa" title="Mapa de Menhir" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Benito%20Ju%C3%A1rez%20803%2C%20Alameda%2C%2038050%20Celaya%2C%20Guanajuato&output=embed"></iframe>
+      <div class="datos">
+        <div><span>Oficinas</span><p>Benito Juárez 803 int. 101, Col. Alameda, C.P. 38050, Celaya, Gto.</p></div>
+        <div><span>Informes</span><a href="mailto:info@menhir.mx">info@menhir.mx</a></div>
+        <div><span>Ventas</span><a href="mailto:ventas@menhir.mx">ventas@menhir.mx</a></div>
+        <div><span>Rentas</span><a href="mailto:admon.fraccionamientos@menhir.mx">admon.fraccionamientos@menhir.mx</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="env">
+    <div class="pie-in">
+      <div><img src="img/menhir-h.png" alt="Menhir" width="928" height="186" loading="lazy"><p>Innovación residencial en Celaya, Guanajuato, desde 1981.</p></div>
+      <div><h4>Desarrollos</h4><ul><li><a href="#alborada">Alborada</a></li><li><a href="#kiin">K’iin Residencias</a></li><li><a href="#financiamiento">Financiamiento</a></li><li><a href="#rentas">Rentas</a></li></ul></div>
+      <div><h4>Menhir</h4><ul><li><a href="#trayectoria">Trayectoria</a></li><li><a href="#notas">Antes de comprar</a></li><li><a href="#contacto">Contacto</a></li><li><a href="https://www.menhir.mx/img/aviso-de-privacidad.pdf" target="_blank" rel="noopener">Aviso de privacidad</a></li></ul></div>
+      <div><h4>Portales y redes</h4><ul><li><a href="http://menhir.mx/PortalMenhirColonos/WebForm/wfindex.aspx" target="_blank" rel="noopener">Portal de colonos</a></li><li><a href="http://proveedores.menhir.mx/" target="_blank" rel="noopener">Portal de proveedores</a></li><li><a href="https://www.facebook.com/pages/Menhir/134783643275875" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://instagram.com/alboradacelhome" target="_blank" rel="noopener">Instagram de Alborada</a></li></ul></div>
+    </div>
+    <div class="marca-gigante" aria-hidden="true">Menhir</div>
+    <div class="pie-fin"><span>© Menhir</span><span>Propuesta de diseño de Vorka México con textos, datos y fotos de menhir.mx y alboradacelaya.com</span></div>
+  </div>
+</footer>
+
+<template id="n-comprar"><img src="img/parque-verde.webp" alt=""><div class="cont"><h3>¿Comprando casa en Celaya?</h3>
+<p><strong>Financiamiento.</strong> Antes de comprar, suma tus ingresos contra tus gastos y confirma que puedes pagar la mensualidad. Las instituciones hipotecarias recomiendan que quede entre el 30 % y el 35 % de tus ingresos brutos. Entre más pagues de enganche, menos tendrás que pedir prestado.</p>
+<p><strong>Ubicación.</strong> El lugar marca tu estilo de vida. Revisa:</p>
+<ul><li>Transporte y vías de acceso cercanas.</li><li>Áreas verdes en el fraccionamiento y en la zona.</li><li>Supermercados y centros comerciales.</li><li>Distancia a tu trabajo, escuelas y hospitales.</li></ul>
+<p><strong>Fraccionamiento.</strong> Compara servicios, densidad, áreas verdes y espacios de recreación.</p>
+<p><strong>Diseño de la casa.</strong> Revisa el diseño, la distribución y el número de habitaciones que tu familia necesita.</p></div></template>
+<template id="n-venta"><img src="img/kiin-casa-900.webp" alt=""><div class="cont"><h3>Cómo elegir tu casa en venta</h3>
+<p>Tener casa propia es una decisión que hay que tomar con calma. Piensa en tu presupuesto, en las necesidades de tu familia, en los detalles que te gustaría tener, en la ubicación y en la seguridad del fraccionamiento.</p>
+<p>En Celaya hay opciones para todos los presupuestos y zonas. Visita más de una casa y más de un fraccionamiento, y pregúntale todo a tu asesor.</p>
+<p>Empieza por la zona: a unos les gusta el centro; a otros, estar cerca de escuelas, comercios o transporte. En Menhir los proyectos son flexibles y se ajustan a los gustos y necesidades de cada cliente.</p></div></template>
+<template id="n-agua"><img src="img/kiin-planta.webp" alt=""><div class="cont"><h3>Planta de tratamiento de aguas</h3>
+<p>En Celaya el agua no es un recurso inagotable. En K’iin Residencias el agua de las casas llega a una planta de tratamiento dentro del fraccionamiento y se reutiliza para regar los jardines de las áreas comunes.</p>
+<ul><li><strong>Tratamiento preliminar:</strong> una criba retiene sólidos como plásticos, tapas y papel.</li><li><strong>Sistema primario:</strong> un reactor anaerobio de flujo ascendente remueve gran parte de la materia contaminante.</li><li><strong>Sistema secundario:</strong> un filtro biológico y un sedimentador terminan de limpiar el agua.</li><li><strong>Sistema terciario:</strong> un filtro de arena elimina sólidos suspendidos y luz ultravioleta desinfecta el agua, sin cloro.</li></ul>
+<p>Además, un pozo de captación regresa el agua de lluvia al subsuelo.</p></div></template>
+<template id="n-solar"><img src="img/kiin-paneles.webp" alt=""><div class="cont"><h3>Sistema fotovoltaico</h3>
+<p>Un sistema fotovoltaico capta la radiación del sol y la convierte en electricidad. En Parque Verde instalamos las primeras casas con esta tecnología, y en K’iin Residencias todas las casas cuentan con ella.</p>
+<p>Cada casa lleva 4 paneles, que pueden aumentarse si el cliente lo pide, y generan alrededor de 3 kW al día. La corriente directa se convierte en corriente alterna de 110 a 220 voltios, la que usan los aparatos de casa.</p>
+<p>Si un día consumes menos de lo que generas, la energía se abona a tu cuenta de CFE y se compensa los días en que consumes más.</p></div></template>
+<template id="n-juego"><img src="img/kiin-juegos.webp" alt=""><div class="cont"><h3>Jugar al aire libre</h3>
+<p>Jugar al aire libre ayuda a que los niños sean activos, despierta su imaginación, favorece su desarrollo y los hace más sociables.</p>
+<p>No siempre hay tiempo de llevarlos al parque, o no hay uno cerca. Por eso en K’iin Residencias dejamos un área especial de juegos y amplios jardines dentro del fraccionamiento, para que salgan a jugar con otros niños cerca de casa.</p></div></template>
+<template id="n-arq"><img src="img/kiin-arco.webp" alt=""><div class="cont"><h3>Arquitectura sustentable</h3>
+<p>El urbanismo y el medio ambiente deben pensarse como un todo. Lograr un desarrollo sustentable exige planear tomando en cuenta el entorno natural, el ciclo del agua, el ahorro de energía, el tratamiento de residuos y el tipo de arquitectura.</p>
+<p>En K’iin Residencias aplicamos energías renovables, reciclaje de agua, paneles y calentadores solares, reintegración del agua de lluvia al manto freático y materiales térmicos y acústicos.</p></div></template>
+<dialog class="lectura" id="lectura"><button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="lecturaCont"></div><div class="cont" style="padding-top:0"><a class="btn btn-tinta wa" data-msg="Hola, leí sus notas y quiero información de Menhir." href="https://wa.me/524611339196" target="_blank" rel="noopener">Hablar con un asesor</a></div></dialog>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Galería de fotos">
+  <div class="barra"><span id="vCuenta"></span><button type="button" id="vCerrar" aria-label="Cerrar galería"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="escena"><img id="vImg" alt=""><button type="button" class="ant" id="vAnt" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sig" id="vSig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="pv" id="vPie"></div>
+</div>
+
+<a class="wa-f wa" id="waF" data-msg="Hola, quiero información de Menhir." href="https://wa.me/524611339196" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var d=document, W=window, WA='524611339196';
+  var reducido=W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var esCompu=W.matchMedia('(min-width: 861px)'), fino=W.matchMedia('(pointer:fine)').matches;
+  function wa(m){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m); }
+  d.querySelectorAll('a.wa[data-msg]').forEach(function(a){ a.href=wa(a.dataset.msg); });
+  function pausa(si){ if(W.__lenis){ si?W.__lenis.stop():W.__lenis.start(); } d.body.style.overflow=si?'hidden':''; }
+
+  // Pantalla de carga (una vez por visita, máximo 1.6 s)
+  var carga=d.getElementById('carga'), yaVisto=false, arranca=function(){};
+  try{ yaVisto=sessionStorage.getItem('menhir-carga')==='1'; sessionStorage.setItem('menhir-carga','1'); }catch(e){}
+  if(yaVisto||reducido){ carga.remove(); carga=null; }
+  else{
+    requestAnimationFrame(function(){ carga.classList.add('ver'); });
+    var n=0, barra=d.getElementById('cargaBarra'), num=d.getElementById('cargaNum'), t0=Date.now();
+    var iv=setInterval(function(){ var lista=d.readyState==='complete'; var meta=lista?100:Math.min(90,(Date.now()-t0)/12); n+=Math.max(1,(meta-n)*.18); if(n>100) n=100; barra.style.width=n+'%'; num.textContent=Math.round(n);
+      if((n>=100) || Date.now()-t0>1600){ clearInterval(iv); barra.style.width='100%'; num.textContent='100'; setTimeout(function(){ carga.classList.add('fuera'); arranca(); setTimeout(function(){ carga&&carga.remove(); },1200); },200); } },40);
+  }
+
+  var cab=d.getElementById('cab'), hb=d.getElementById('hamb'), waF=d.getElementById('waF'), hero=d.getElementById('hero'), ultimoY=0;
+  function alScroll(){ var y=W.scrollY, h=hero.offsetHeight;
+    cab.classList.toggle('lleno', y>h-100);
+    if(y>h && y>ultimoY+4 && !cab.classList.contains('menu-on')) cab.classList.add('oculto');
+    if(y<ultimoY-4 || y<h) cab.classList.remove('oculto');
+    waF.classList.toggle('on', y>h*.7); ultimoY=y; }
+  alScroll(); W.addEventListener('scroll',alScroll,{passive:true});
+  function cerrarMenu(){ cab.classList.remove('menu-on'); hb.setAttribute('aria-expanded','false'); pausa(false); }
+  hb.addEventListener('click',function(){ var ab=cab.classList.toggle('menu-on'); hb.setAttribute('aria-expanded',ab); pausa(ab); });
+  var portales=d.getElementById('portales'), pb=portales.querySelector('button');
+  pb.addEventListener('click',function(e){ e.stopPropagation(); var ab=portales.classList.toggle('abierto'); pb.setAttribute('aria-expanded',ab); });
+  d.addEventListener('click',function(){ portales.classList.remove('abierto'); pb.setAttribute('aria-expanded','false'); });
+
+  var A=function(a){ return a.map(function(x){ return ['img/'+x[0]+'.webp',x[1]]; }); };
+  var serie=function(b,t,n){ var r=[]; for(var i=1;i<=n;i++) r.push(['img/'+b+'-'+i+'.webp',t]); return r; };
+  var G={
+    alborada:A([['alborada-acceso','Acceso principal de Alborada'],['alborada-casa109','Casa con muro de piedra'],['alborada-cochera','Cochera techada'],['alborada-calle','Calle interior'],['alborada-andador','Andadores y casas'],['alborada-fachada','Fachada de dos plantas'],['alborada-torre','Casas con muros de piedra']]),
+    kiin:A([['kiin-acceso','Acceso de K’iin Residencias'],['kiin-paneles','Paneles solares en cada casa'],['kiin-arco','Arco de acceso'],['kiin-planta','Planta de tratamiento de aguas'],['kiin-juegos','Área de juegos'],['kiin-andadores','Andadores entre jardines'],['kiin-casa','Casas de K’iin'],['kiin-juegos-red','Juegos para los niños'],['kiin-aerea','Vista del acceso']]),
+    renta:A([['renta-1','Departamento en 20 de Noviembre 105, Col. Alameda'],['renta-2','Fachada del edificio']]),
+    e1981:serie('tr-1981','1981 · Primeras viviendas de interés social',1),
+    e1984:serie('tr-1981_1984','1981–1984 · Casas en terreno del cliente',1),
+    e1988:serie('tr-1984_1988','1984–1988 · Departamentos en condominio',5),
+    e1989:serie('tr-1989','1989 · Hotel Villa Varadero, Nuevo Vallarta',5),
+    e1990:serie('tr-1990_1993','1990–1993 · Condominios verticales',5),
+    e1994:A([['parque-verde','Parque Verde'],['parque-verde-2','Parque Verde'],['parque-verde-3','Acceso de Parque Verde']]).concat(serie('tr-1994_2011','1994–2011 · Condominios horizontales',5)),
+    e1997:serie('tr-1997','1997 · Hotel Quinta Las Acacias, Guanajuato',5)
+  };
+  var visor=d.getElementById('visor'), vImg=d.getElementById('vImg'), gal=[], gi=0, foco=null, arrastrado=false;
+  function pinta(){ var f=gal[gi]; vImg.style.opacity=0; var n=new Image(); n.onload=function(){ vImg.src=f[0]; vImg.alt=f[1]; vImg.style.opacity=1; }; n.src=f[0]; d.getElementById('vPie').textContent=f[1]; d.getElementById('vCuenta').textContent=(gi+1)+' de '+gal.length; d.getElementById('vAnt').style.display=d.getElementById('vSig').style.display=gal.length>1?'':'none'; }
+  function abre(n,i){ gal=G[n]; gi=i||0; foco=d.activeElement; pinta(); visor.classList.add('on'); pausa(true); d.getElementById('vCerrar').focus({preventScroll:true}); }
+  function cierra(){ visor.classList.remove('on'); pausa(false); if(foco) foco.focus({preventScroll:true}); }
+  function mueve(k){ gi=(gi+k+gal.length)%gal.length; pinta(); }
+  d.querySelectorAll('[data-galeria]').forEach(function(b){ b.addEventListener('click',function(){ if(arrastrado) return; abre(b.dataset.galeria,+(b.dataset.i||0)); }); });
+  d.getElementById('vCerrar').addEventListener('click',cierra);
+  d.getElementById('vAnt').addEventListener('click',function(){ mueve(-1); });
+  d.getElementById('vSig').addEventListener('click',function(){ mueve(1); });
+  visor.addEventListener('click',function(e){ if(e.target===visor||e.target.classList.contains('escena')) cierra(); });
+  d.addEventListener('keydown',function(e){ if(!visor.classList.contains('on')) return; if(e.key==='Escape') cierra(); if(e.key==='ArrowRight') mueve(1); if(e.key==='ArrowLeft') mueve(-1); });
+  var tx=null; visor.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+  visor.addEventListener('touchend',function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) mueve(dx<0?1:-1); tx=null; });
+
+  var dlg=d.getElementById('lectura'), cont=d.getElementById('lecturaCont');
+  d.querySelectorAll('[data-nota]').forEach(function(b){ b.addEventListener('click',function(){ cont.innerHTML=''; cont.appendChild(d.getElementById(b.dataset.nota).content.cloneNode(true)); dlg.showModal(); dlg.scrollTop=0; if(W.__lenis) W.__lenis.stop(); }); });
+  dlg.addEventListener('close',function(){ if(W.__lenis) W.__lenis.start(); });
+  dlg.querySelector('.cerrar').addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  var fila=d.getElementById('fila');
+  d.querySelectorAll('[data-fila]').forEach(function(b){ b.addEventListener('click',function(){ fila.scrollBy({left:+b.dataset.fila*fila.querySelector('.nota').offsetWidth*1.05,behavior:'smooth'}); }); });
+
+  var precio=d.getElementById('precio'), eng=d.getElementById('eng'), plazo=20;
+  function pesos(n){ return '$'+Math.round(n).toLocaleString('es-MX'); }
+  function calc(){ var p=parseFloat(precio.value.replace(/[^\d]/g,''))||0, pct=+eng.value/100, n=plazo*12, r=.09/12, fin=p*(1-pct), mes=fin>0?fin*r/(1-Math.pow(1+r,-n)):0;
+    d.getElementById('engPct').textContent=eng.value+' %'; d.getElementById('rMes').textContent=pesos(mes); d.getElementById('rEng').textContent=pesos(p*pct); d.getElementById('rEng12').textContent='12 pagos de '+pesos(p*pct/12)+' sin intereses'; d.getElementById('rFin').textContent=pesos(fin);
+    d.getElementById('calcWa').href=wa('Hola, quiero una corrida del financiamiento Menhir: casa de '+pesos(p)+', enganche de '+eng.value+' % y plazo de '+plazo+' años.'); }
+  precio.addEventListener('input',function(){ var v=precio.value.replace(/\D/g,''); precio.value=v?(+v).toLocaleString('es-MX'):''; calc(); });
+  eng.addEventListener('input',calc);
+  d.querySelectorAll('#plazos button').forEach(function(b){ b.addEventListener('click',function(){ d.querySelectorAll('#plazos button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); plazo=+b.dataset.a; calc(); }); });
+  calc();
+
+  var form=d.getElementById('form'), via='wa';
+  form.querySelectorAll('button[type=submit]').forEach(function(b){ b.addEventListener('click',function(){ via=b.dataset.via; }); });
+  form.addEventListener('submit',function(e){ e.preventDefault(); var f=form.elements, falta=['nombre','tel','correo'].filter(function(k){ return !f[k].value.trim(); });
+    if(falta.length){ falta.forEach(function(k){ f[k].classList.add('error'); }); f[falta[0]].focus(); return; }
+    var t='Hola, soy '+f.nombre.value.trim()+'.\nTeléfono: '+f.tel.value.trim()+'\nCorreo: '+f.correo.value.trim();
+    if(f.interes.value.trim()) t+='\nMe interesa: '+f.interes.value.trim(); if(f.comentario.value.trim()) t+='\n'+f.comentario.value.trim(); if(f.boletin.checked) t+='\nDeseo recibir el boletín electrónico.';
+    if(via==='correo') location.href='mailto:info@menhir.mx?subject='+encodeURIComponent('Informes desde menhir.mx')+'&body='+encodeURIComponent(t); else W.open(wa(t),'_blank','noopener'); });
+  form.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',function(){ i.classList.remove('error'); }); });
+
+  var mapa=d.getElementById('mapa');
+  d.querySelectorAll('#mapaTabs button').forEach(function(b){ b.addEventListener('click',function(){ d.querySelectorAll('#mapaTabs button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); mapa.src='https://www.google.com/maps?q='+encodeURIComponent(b.dataset.q)+'&output=embed'; }); });
+
+  var pasos=d.querySelectorAll('.paso'), rFotos=d.querySelectorAll('#relatoFotos img'), rLugar=d.getElementById('relatoLugar');
+  if('IntersectionObserver' in W){ var ioP=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ pasos.forEach(function(p){ p.classList.remove('on'); }); e.target.classList.add('on'); var i=+e.target.dataset.f; rFotos.forEach(function(im,k){ im.classList.toggle('on',k===i); }); rLugar.textContent=e.target.dataset.l; } }); },{rootMargin:'-45% 0px -45% 0px'}); pasos.forEach(function(p){ ioP.observe(p); }); }
+
+  var anillo=d.getElementById('anillo'), escena=d.getElementById('escena3d'), items=anillo.children, N=items.length, radio=0, giroScroll=0, giroArrastre=0, inercia=0, x0=null, g0=0, ultX=0;
+  function medidas(){ var cw=esCompu.matches?360:Math.round(Math.min(W.innerWidth*.56,300)); anillo.style.setProperty('--cw',cw+'px'); radio=Math.round((cw/2)/Math.tan(Math.PI/N))+(esCompu.matches?90:30); for(var i=0;i<N;i++) items[i].style.transform='rotateY('+(i*360/N)+'deg) translateZ('+radio+'px)'; }
+  function pintaAnillo(){ anillo.style.transform='translateZ(-'+radio+'px) rotateX(-4deg) rotateY('+(giroScroll+giroArrastre)+'deg)'; }
+  medidas(); pintaAnillo(); W.addEventListener('resize',function(){ medidas(); pintaAnillo(); });
+  escena.addEventListener('pointerdown',function(e){ x0=e.clientX; ultX=e.clientX; g0=giroArrastre; arrastrado=false; inercia=0; });
+  W.addEventListener('pointermove',function(e){ if(x0===null) return; var dx=e.clientX-x0; if(Math.abs(dx)>6){ arrastrado=true; escena.classList.add('arrastra'); } inercia=(e.clientX-ultX)*.25; ultX=e.clientX; giroArrastre=g0+dx*.25; pintaAnillo(); });
+  W.addEventListener('pointerup',function(){ if(x0===null) return; x0=null; escena.classList.remove('arrastra'); setTimeout(function(){ arrastrado=false; },60); (function suelta(){ if(Math.abs(inercia)<.05) return; giroArrastre+=inercia; inercia*=.93; pintaAnillo(); requestAnimationFrame(suelta); })(); });
+
+  /* ---------- Animación (solo con GSAP) ---------- */
+  if(reducido || !W.gsap || !W.ScrollTrigger){ if(carga){ carga.remove(); } return; }
+  var gsap=W.gsap, ST=W.ScrollTrigger; gsap.registerPlugin(ST);
+  if(W.Lenis && fino){ var lenis=new W.Lenis({duration:1.25,smoothWheel:true}); W.__lenis=lenis; lenis.on('scroll',ST.update); gsap.ticker.add(function(t){ lenis.raf(t*1000); }); gsap.ticker.lagSmoothing(0); }
+  d.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click',function(e){ var id=a.getAttribute('href'); var t=id.length>1?d.querySelector(id):null; cerrarMenu(); if(!t||!W.__lenis) return; e.preventDefault(); W.__lenis.scrollTo(t,{offset:-10}); }); });
+
+  d.querySelectorAll('[data-split]').forEach(function(el){ var partes=[];
+    Array.prototype.slice.call(el.childNodes).forEach(function(n){ if(n.nodeType===3){ n.textContent.split(/(\s+)/).forEach(function(t){ if(!t) return; if(/^\s+$/.test(t)) partes.push(d.createTextNode(' ')); else { var w=d.createElement('span'); w.className='w'; var s=d.createElement('span'); s.textContent=t; w.appendChild(s); partes.push(w); } }); } else { var w=d.createElement('span'); w.className='w'; var s=d.createElement('span'); s.appendChild(n.cloneNode(true)); w.appendChild(s); partes.push(w); } });
+    el.innerHTML=''; partes.forEach(function(p){ el.appendChild(p); }); });
+  var h1=hero.querySelector('h1');
+  d.querySelectorAll('[data-split]').forEach(function(el){ if(el===h1) return; gsap.from(el.querySelectorAll('.w>span'),{yPercent:115,duration:1.3,ease:'expo.out',stagger:.05,scrollTrigger:{trigger:el,start:'top 86%'}}); });
+  d.querySelectorAll('.aparece').forEach(function(el){ if(hero.contains(el)) return; gsap.from(el,{y:36,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}); });
+
+  // Portada: la foto se abre y el título sube (después de la pantalla de carga)
+  var hm=d.getElementById('heroMedia'), himg=hm.querySelector('img');
+  var tl=gsap.timeline({paused:true,defaults:{ease:'expo.out'}});
+  tl.from(hm,{clipPath:'inset(26% 22% 26% 22% round 6px)',duration:1.8,ease:'expo.inOut'})
+    .from(himg,{scale:1.45,duration:2.4},'<')
+    .from(h1.querySelectorAll('.w>span'),{yPercent:120,duration:1.3,stagger:.09},'-=1.15')
+    .from(hero.querySelectorAll('.aparece'),{y:26,opacity:0,duration:1,stagger:.1},'-=.95')
+    .from('.cab .env',{y:-20,opacity:0,duration:1},'-=1');
+  if(carga){ arranca=function(){ tl.play(); }; } else tl.play();
+  gsap.to(himg,{yPercent:10,scale:1.06,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+  gsap.to(hero.querySelector('.hero-txt'),{yPercent:-14,opacity:.2,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+  if(fino){ gsap.set(hm,{transformPerspective:1400}); var ry=gsap.quickTo(hm,'rotationY',{duration:1.4,ease:'power3'}), rx=gsap.quickTo(hm,'rotationX',{duration:1.4,ease:'power3'});
+    hero.addEventListener('mousemove',function(e){ var r=hero.getBoundingClientRect(); ry(((e.clientX-r.left)/r.width-.5)*3.5); rx(-((e.clientY-r.top)/r.height-.5)*2.5); }); hero.addEventListener('mouseleave',function(){ ry(0); rx(0); }); }
+
+  d.querySelectorAll('[data-count]').forEach(function(el){ var fin=+el.dataset.count, ini=+(el.dataset.desde||0), o={v:ini};
+    ST.create({trigger:el,start:'top 90%',once:true,onEnter:function(){ el.textContent=ini; gsap.to(o,{v:fin,duration:2.2,ease:'power3.out',onUpdate:function(){ el.textContent=Math.round(o.v); },onComplete:function(){ el.textContent=fin; }}); }}); });
+
+  ST.create({trigger:'#galeria3d',start:'top bottom',end:'bottom top',scrub:.6,onUpdate:function(s){ giroScroll=-s.progress*260; pintaAnillo(); }});
+  gsap.from(escena,{scale:.8,opacity:0,duration:1.5,ease:'expo.out',scrollTrigger:{trigger:'#galeria3d',start:'top 65%'}});
+  d.querySelectorAll('[data-vel]').forEach(function(im){ gsap.fromTo(im,{yPercent:0},{yPercent:+im.dataset.vel,ease:'none',scrollTrigger:{trigger:im.parentNode,start:'top bottom',end:'bottom top',scrub:true}}); });
+
+  var mm=gsap.matchMedia();
+  mm.add('(min-width: 861px)',function(){
+    var z=gsap.timeline({scrollTrigger:{trigger:'#zoom',start:'top top',end:'+=110%',scrub:true,pin:true}});
+    z.fromTo('#zoomMedia',{clipPath:'inset(18% 26% 18% 26% round 6px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none'})
+     .fromTo('#zoomMedia img',{scale:1.3},{scale:1,ease:'none'},0)
+     .from('#zoom .zoom-txt',{opacity:0,y:60,ease:'none'},.35);
+    var pista=d.getElementById('pista'), barra=d.getElementById('trayBarra');
+    gsap.to(pista,{x:function(){ return -(pista.scrollWidth-W.innerWidth); },ease:'none',scrollTrigger:{trigger:'#trayPin',start:'center center',end:function(){ return '+='+(pista.scrollWidth-W.innerWidth); },scrub:.8,pin:true,anticipatePin:1,invalidateOnRefresh:true,onUpdate:function(s){ barra.style.width=(s.progress*100)+'%'; }}});
+    gsap.from('#cifras',{scale:.94,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'#cifras',start:'top 88%'}});
+    gsap.from('.finan',{scale:.96,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.finan',start:'top 88%'}});
+    gsap.from('.marca-gigante',{yPercent:30,opacity:0,ease:'none',scrollTrigger:{trigger:'.marca-gigante',start:'top bottom',end:'bottom bottom',scrub:true}});
+  });
+  mm.add('(max-width: 860px)',function(){ gsap.fromTo('#zoomMedia',{clipPath:'inset(10% 8% 10% 8% round 6px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'#zoom',start:'top 90%',end:'top 5%',scrub:true}}); });
+  W.addEventListener('load',function(){ ST.refresh(); });
+});
+</script>
+</body>
+</html>
