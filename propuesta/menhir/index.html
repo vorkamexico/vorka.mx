@@ -467,7 +467,7 @@ document.addEventListener('DOMContentLoaded',function(){
     .from(himg,{scale:1.45,duration:2.4},'<')
     .from(h1.querySelectorAll('.w>span'),{yPercent:120,duration:1.3,stagger:.09},'-=1.15')
     .from(hero.querySelectorAll('.aparece'),{y:26,opacity:0,duration:1,stagger:.1},'-=.95')
-    .from('.cab .env',{y:-20,opacity:0,duration:1},'-=1');
+    .from('.cab .env',{y:-20,opacity:0,duration:1,clearProps:'transform,opacity'},'-=1');
   if(carga){ arranca=function(){ tl.play(); }; } else tl.play();
   gsap.to(himg,{yPercent:10,scale:1.06,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
   gsap.to(hero.querySelector('.hero-txt'),{yPercent:-14,opacity:.2,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});

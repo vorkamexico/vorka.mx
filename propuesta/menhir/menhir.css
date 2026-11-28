@@ -70,7 +70,10 @@ p{max-width:58ch}
 .pie-cierre p{font-size:clamp(22px,2vw,30px);font-weight:300;letter-spacing:-.02em;color:var(--tinta);max-width:none}
 .cab{position:fixed;left:0;right:0;top:36px;z-index:60;transition:background .5s var(--ease),box-shadow .5s,top .5s var(--ease),transform .5s var(--ease)}
 .cab .env{display:flex;align-items:center;justify-content:space-between;height:86px;transition:height .5s var(--ease)}
-.cab.lleno{top:0;background:rgba(244,241,236,.92);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);box-shadow:0 1px 0 var(--linea)}
+.cab:before{content:"";position:absolute;inset:0;background:rgba(244,241,236,.92);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);box-shadow:0 1px 0 var(--linea);opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
+.cab .env{position:relative}
+.cab.lleno{top:0}
+.cab.lleno:before{opacity:1}
 .cab.lleno .env{height:68px}
 .cab.oculto{transform:translateY(-100%)}
 .logo{position:relative;width:146px;height:30px;flex:none}
@@ -336,6 +339,10 @@ dialog.lectura strong{color:var(--tinta);font-weight:500}
   .portales ul a{padding:5px 0;font-size:17px;color:var(--tinta-2)}
   .portales>button{pointer-events:none}
   .menu-on .nav{opacity:1;pointer-events:auto}
+  .cab.menu-on{z-index:80;top:0;transform:none}
+  .cab.menu-on:before{opacity:0}
+  .nav{z-index:1;padding-top:120px!important}
+  .cab .logo,.cab .hamb{z-index:3}
   .menu-on .hamb{color:var(--tinta)}
   .menu-on .hamb span:first-child{transform:translateY(3.75px) rotate(45deg)}
   .menu-on .hamb span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
