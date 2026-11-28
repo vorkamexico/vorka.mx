@@ -22,12 +22,7 @@
 .miga{font-size:14px;color:var(--claro-2);margin-bottom:22px}
 .miga a{color:var(--claro);text-decoration:none;border-bottom:1px solid var(--claro-linea)}
 .hero h1{max-width:none}
-.datos-rapidos{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
-.datos-rapidos div{padding:26px 22px 26px 0}
-.datos-rapidos div+div{padding-left:22px;border-left:1px solid var(--linea)}
-.datos-rapidos strong{display:block;font-size:clamp(34px,3.4vw,52px);font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--menhir)}
-.datos-rapidos span{display:block;margin-top:10px;font-size:15.5px;color:var(--tinta-2)}
-.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,120px);align-items:start;margin-top:clamp(70px,9vw,130px)}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,120px);align-items:start}
 .intro h2{font-size:clamp(34px,4vw,64px);line-height:1.06}
 .incluye{list-style:none;margin-top:30px;border-top:1px solid var(--linea)}
 .incluye li{padding:15px 0;border-bottom:1px solid var(--linea);font-size:17px;display:flex;gap:14px;align-items:baseline}
@@ -90,10 +85,6 @@
 @media (max-width:1180px){.modelos-rejilla{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:860px){.hero-media img{object-position:68% 88%}}
 @media (max-width:860px){
-  .datos-rapidos{grid-template-columns:1fr 1fr}
-  .datos-rapidos div{padding:20px 12px 20px 0!important;border-left:0!important}
-  .datos-rapidos div:nth-child(even){padding-left:14px!important;border-left:1px solid var(--linea)!important}
-  .datos-rapidos div:nth-child(-n+2){border-bottom:1px solid var(--linea)}
   .intro,.sembrado,.esquemas,.renta-alb,.ubica{grid-template-columns:minmax(0,1fr)}
   .modelos-rejilla{grid-template-columns:1fr 1fr;gap:10px}
   .modelo{min-height:160px;padding:18px 16px}
@@ -146,16 +137,11 @@
 
 <section class="sec" style="padding-bottom:0">
   <div class="env">
-    <div class="datos-rapidos aparece">
-      <div><strong>10</strong><span>Modelos de casa y loft</span></div>
-      <div><strong>3 a 4</strong><span>Habitaciones, además de lofts</span></div>
-      <div><strong>Cerrado</strong><span>Clúster con acceso controlado</span></div>
-      <div><strong>Celaya</strong><span>Av. Tierra y Libertad 1101</span></div>
-    </div>
     <div class="intro">
       <h2 data-split>Un concepto innovador y lleno de posibilidades para ti y tu familia.</h2>
       <div class="aparece">
-        <p class="lead">Cada modelo tiene opciones de espacios privados y comunes. Un lugar para que jueguen tus hijos, otro para tu creatividad, otro para disfrutar. Todo dentro de un clúster cerrado.</p>
+        <p class="lead">Diez modelos de casa y loft, de 3 a 4 habitaciones, en un clúster cerrado con acceso controlado sobre Av. Tierra y Libertad 1101.</p>
+        <p class="lead" style="margin-top:16px">Cada modelo tiene opciones de espacios privados y comunes. Un lugar para que jueguen tus hijos, otro para tu creatividad, otro para disfrutar.</p>
         <ul class="incluye">
           <li>Tecnología en espacios inteligentes</li>
           <li>Aire acondicionado en habitaciones</li>
