@@ -159,6 +159,17 @@ var SIM_LOGICA = (function () {
     (historial || []).forEach(function (x) { Object.keys(x.temas || {}).forEach(function (k) { var v = x.temas[k], a = t[k] || (t[k] = { ok: 0, total: 0 }); a.ok += v.ok || 0; a.total += v.total || 0; }); });
     return t;
   }
+  // Avance por sección (como «Temas 7/25 · Avance 28 %»): de los temas que tiene la sección en el banco, cuántos ya practicó
+  // y cuántos domina (70 % o más a la primera con al menos 3 respuestas). { [seccion]: { total, practicados, dominados, pct } }
+  function avancePorSeccion(B, agg) {
+    var out = {};
+    temasPorSeccion(B, {}).forEach(function (g) {
+      var total = g.temas.length, pr = 0, dom = 0;
+      g.temas.forEach(function (t) { var a = (agg || {})[t.id]; if (a && a.total) { pr++; if (a.total >= 3 && a.ok / a.total >= 0.7) dom++; } });
+      out[g.id] = { total: total, practicados: pr, dominados: dom, pct: total ? Math.round(100 * dom / total) : 0 };
+    });
+    return out;
+  }
   // Temas con menos de 60 % de aciertos y al menos minTotal respuestas, del más débil al menos débil
   function temasDebiles(agg, TEMAS, n, minTotal) {
     minTotal = minTotal == null ? 2 : minTotal;
@@ -345,5 +356,5 @@ var SIM_LOGICA = (function () {
     fechaCorta: fechaCorta, hora: hora, fechaLarga: fechaLarga, tipoDe: tipoDe, miles: miles, pasoRedondo: pasoRedondo, rangoEje: rangoEje, datosGrafica: datosGrafica,
     partesPAA: partesPAA, puntajeUni: puntajeUni, TABLA_LR: TABLA_LR, TABLA_M: TABLA_M, puntajeTabla: puntajeTabla, parteDeSeccion: parteDeSeccion,
     aciertosEquivalentes: aciertosEquivalentes, minimoLR: minimoLR, combinacionesMeta: combinacionesMeta, faltanParaMeta: faltanParaMeta, metaEnEscala: metaEnEscala, cumpleMinimos: cumpleMinimos,
-    temasPorSeccion: temasPorSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, temasDebiles: temasDebiles, elegirPractica: elegirPractica };
+    temasPorSeccion: temasPorSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica };
 })();

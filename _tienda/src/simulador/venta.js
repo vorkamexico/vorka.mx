@@ -100,6 +100,7 @@ const CSS = `<style>
 .sv-paso h3{font-size:17px;letter-spacing:-.02em;margin:6px 0 6px}
 .sv-paso p{color:var(--fg-2);font-size:15px}
 .sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:28px}
+.sv-tem{display:grid;gap:10px;margin-top:22px}.sv-tem details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 18px}.sv-tem summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;font-weight:700;font-size:17px;list-style:none}.sv-tem summary::-webkit-details-marker{display:none}.sv-tem summary::after{content:'+';font-size:22px;font-weight:500;color:var(--fg-2)}.sv-tem details[open] summary::after{content:'–'}.sv-tem summary small{font-weight:500;color:var(--fg-2);font-size:13.5px;margin-left:auto}.sv-tem ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:2px}.sv-tem li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.sv-tem li span{color:var(--fg-2);font-size:13.5px;white-space:nowrap}.sv-tem .sv-vid{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--bg-2,#f3eff5);font-size:12px;color:var(--fg,#17141a)}.sv-tem-n{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px;font-size:15px}.sv-tem-n b{font-size:22px;margin-right:4px}
 .sv-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sombra)}
 .sv-card h3{font-size:16px;letter-spacing:-.02em;margin-bottom:8px}.sv-card p{color:var(--fg-2);font-size:15.5px}
 .sv-tabla{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
@@ -218,6 +219,28 @@ const CSS_PAPAS = `<style>.sv-papas-g{display:grid;gap:18px}@media(min-width:900
 .sv-papas-p{margin:10px 0 0;color:var(--fg-2);font-size:16px;line-height:1.55}
 .sv-papas-l{list-style:none;margin:0;padding:0;display:grid;gap:14px}.sv-papas-l li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px;line-height:1.5}.sv-papas-l svg{width:20px;height:20px;color:var(--ok,#1F7A4A);margin-top:2px}
 .sv-papas-b{display:flex;flex-wrap:wrap;gap:10px}</style>`;
+// «Todo el temario»: cada sección (o materia) con sus temas y si tiene video explicado. Sale del banco real del simulador,
+// así que siempre está al día. Solo temas con al menos un reactivo. Sin cantidades de reactivos (regla: no se publica el
+// tamaño del banco en las páginas de venta).
+export function seccionTemario(sim) {
+  const B = sim.BANCO; if (!B?.TEMAS || !B?.REACTIVOS) return '';
+  const cuenta = {}; for (const r of B.REACTIVOS) if (r.tema) cuenta[r.tema] = (cuenta[r.tema] || 0) + 1;
+  const conVideo = new Set((VIDEOS[sim.APP] || []).filter(x => !x.borrador).map(x => x.tema));
+  const grupos = B.SECCIONES.map(s => ({ s, temas: Object.keys(B.TEMAS).filter(k => B.TEMAS[k].seccion === s.id && cuenta[k]).map(k => ({ k, n: cuenta[k], nombre: B.TEMAS[k].nombre, video: conVideo.has(k) })) }))
+    .filter(g => g.temas.length);
+  const nTemas = grupos.reduce((a, g) => a + g.temas.length, 0);
+  if (nTemas < 4) return '';
+  const nVid = grupos.reduce((a, g) => a + g.temas.filter(x => x.video).length, 0);
+  return `<section class="t-sec" id="temario"><div class="marco">
+  <div class="cab par"><div><span class="etiqueta">Lo que vas a estudiar</span><h2 class="h2">Todo el temario, tema por tema</h2></div>
+  <p class="lead">Esto es lo que trae el banco del ${esc(sim.titulo)}, ordenado como lo estudias. Con el plan de práctica eliges cualquier tema y lo repasas las veces que quieras; el tutor te da una pista cuando fallas.</p></div>
+  <p class="sv-tem-n"><span><b class="num">${grupos.length}</b>${grupos.length === 1 ? 'sección' : 'secciones'}</span><span><b class="num">${nTemas}</b>temas</span>${nVid ? (nVid === nTemas ? '<span>▶ todos con video explicado</span>' : `<span><b class="num">${nVid}</b>temas con video explicado</span>`) : ''}</p>
+  <div class="sv-tem">${grupos.map((g, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(g.s.nombre)}<small>${g.temas.length} ${g.temas.length === 1 ? 'tema' : 'temas'}</small></summary>
+    ${g.s.descripcion ? `<p class="sv-tem-d" style="margin:0 0 8px;color:var(--fg-2);font-size:14.5px">${esc(g.s.descripcion)}</p>` : ''}
+    <ul>${g.temas.map(x => `<li><b style="font-weight:600">${esc(x.nombre)}${x.video ? '<small class="sv-vid">▶ video</small>' : ''}</b></li>`).join('')}</ul></details>`).join('')}</div>
+</div></section>`;
+}
+
 export async function paginaVentaSimulador(sim, v, env, req, url) {
   const RUTA = sim.RUTA;
   // Planes a la venta; si todavía no están, la compra de siempre (PAA) o "muy pronto"
@@ -346,6 +369,7 @@ ${seccionTestimonios(sim.APP)}
   </div>
   <div class="sv-tabla-w"><table class="sv-tabla sv-comp"><thead><tr><th scope="col">Lo que necesitas para prepararte</th><th scope="col">Simulador Vorka</th><th scope="col">Guía en PDF</th></tr></thead><tbody>${comparar}</tbody></table></div>
 </div></section>
+${seccionTemario(sim)}
 <section class="t-sec suave" id="estructura"><div class="marco">
   <div class="cab par"><div><h2 class="h2">${esc(v.estructura.titulo)}</h2></div>
   <p class="lead">${v.estructura.lead}</p></div>
