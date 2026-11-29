@@ -310,7 +310,7 @@
     var totalR = medioTotales().reactivos, totalM = medioTotales().minutos;
     var retomar = run && run.fase !== 'fin' ? '<div class="sim-aviso"><div><b>Tienes un simulacro sin terminar.</b><span>' + esc(nombreModo(run)) + ' · ' + contestadas(run) + ' de ' + totalItems(run) + ' respondidas</span></div><div class="botones"><button class="btn tinta chico" id="b-ret">Continuar</button><button class="btn blanco chico" id="b-desc">Descartar</button></div></div>' : '';
     var resumen = u ? tarjetaResumen(u) : '<div class="sim-card sim-primera"><span class="etiqueta">Tu punto de partida</span><h2>Haz tu primer simulacro completo</h2><p>Con él calculamos tu ' + (esPAA() ? 'puntaje estimado por sección' : 'número de aciertos estimado por materia') + ', tu nivel de confianza y los temas exactos que debes reforzar.</p></div>';
-    var debiles = L.temasDebiles(L.desempenoTemas(YO.historial), B.temas, 3, 2), conTemas = L.hayTemas(B);
+    var agTemas = L.desempenoTemas(YO.historial), debiles = L.temasDebiles(agTemas, B.temas, 3, 2), conTemas = L.hayTemas(B), avance = conTemas ? L.avancePorSeccion(B, agTemas) : {};
     var it = cuentaDe('completo'), ie = cuentaDe('examen'), ic = cuentaDe('calentamiento');
     // Si el intento de este dispositivo ya se cerró en otro, se descarta aquí
     if (run && esIntento(run.modo) && (!cuentaDe(run.modo).abierto || cuentaDe(run.modo).abierto.id !== run.intento)) { run = null; guardar(K_RUN, null); retomar = ''; }
@@ -347,7 +347,10 @@
           (puedePracticar() ? '<p class="sim-nota sim-libre">Práctica libre, sin gastar intentos:</p>' +
           (conTemas ? '<button class="sim-op sim-op-temas" id="b-temas"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Elige qué temas practicar</b><small>' + (esPAA() ? 'Sección' : 'Materia') + ' y temas que tú quieras · ' + Object.keys(B.temas).length + ' temas en el banco · sin cronómetro y con tutor</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
           '<div class="sim-secs">' + B.secciones.map(function (s) {
-            return '<button class="sim-op" data-modo="seccion" data-sec="' + s.id + '"><span class="sim-punto s-' + s.color + '"></span><span class="sim-op-t"><b>' + esc(s.nombre) + '</b><small>' + (conTemas ? 'Todos los temas · ' : '') + s.reactivos + ' reactivos · ' + s.minutos + ' min</small></span><span class="sim-op-f">' + FL + '</span></button>';
+            // Avance de la sección: temas que ya domina de los que tiene (solo si el banco tiene temas por sección)
+            var av = conTemas ? avance[s.id] : null;
+            var barra = av && av.total ? '<span class="sim-av" role="img" aria-label="' + av.dominados + ' de ' + av.total + ' temas dominados"><span class="sim-av-b"><i style="width:' + av.pct + '%"></i></span><em>' + av.dominados + '/' + av.total + ' temas dominados' + (av.practicados > av.dominados ? ' · ' + av.practicados + ' practicados' : '') + '</em></span>' : '';
+            return '<button class="sim-op" data-modo="seccion" data-sec="' + s.id + '"><span class="sim-punto s-' + s.color + '"></span><span class="sim-op-t"><b>' + esc(s.nombre) + '</b><small>' + (conTemas ? 'Todos los temas · ' : '') + s.reactivos + ' reactivos · ' + s.minutos + ' min</small>' + barra + '</span><span class="sim-op-f">' + FL + '</span></button>';
           }).join('') + '</div>' : '') +
           (puedePracticar() && debiles.length ? '<button class="sim-op sim-op-practica" data-modo="practica" data-temas="' + debiles.map(function (t) { return t.id; }).join(',') + '"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Practicar mis temas débiles</b><small>' + esc(debiles.map(function (t) { return t.nombre; }).join(' · ')) + '</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
           '</section>' +

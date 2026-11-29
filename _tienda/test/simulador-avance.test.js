@@ -260,3 +260,28 @@ describe('servidor', () => {
     expect(env.DB.raw.prepare('SELECT COUNT(*) n FROM simulador_intentos').get().n).toBe(0);
   });
 });
+
+describe('temario en la página de venta y avance por sección en la app', () => {
+  it('el temario sale del banco real: cada tema y si tiene video, sin cantidades de reactivos', async () => {
+    const { seccionTemario } = await import('../src/simulador/venta.js');
+    const { PAA } = await import('../src/simulador/paa.js');
+    const h = seccionTemario(PAA);
+    expect(h).toContain('id="temario"');
+    expect(h).toContain('Todo el temario, tema por tema');
+    const B = PAA.BANCO;
+    const conReactivos = Object.keys(B.TEMAS).filter(k => B.REACTIVOS.some(r => r.tema === k));
+    expect((h.match(/<li>/g) || []).length).toBe(conReactivos.length);
+    expect(h).not.toMatch(/reactivos/);   // no se publica el tamaño del banco
+    expect(h).toContain('▶ video');
+    // un banco sin temas no pinta nada
+    expect(seccionTemario({ BANCO: { SECCIONES: [], TEMAS: {}, REACTIVOS: [] } })).toBe('');
+  });
+  it('avance por sección: domina un tema con 70 % o más a la primera y al menos 3 respuestas', () => {
+    const B = { secciones: [{ id: 'a', nombre: 'A' }, { id: 'b', nombre: 'B' }], temas: { t1: { seccion: 'a' }, t2: { seccion: 'a' }, t3: { seccion: 'a' }, t4: { seccion: 'b' } },
+      reactivos: [{ tema: 't1' }, { tema: 't2' }, { tema: 't3' }, { tema: 't4' }] };
+    const av = L.avancePorSeccion(B, { t1: { ok: 3, total: 4 }, t2: { ok: 2, total: 2 }, t4: { ok: 1, total: 5 } });
+    expect(av.a).toEqual({ total: 3, practicados: 2, dominados: 1, pct: 33 });
+    expect(av.b).toEqual({ total: 1, practicados: 1, dominados: 0, pct: 0 });
+    expect(APP_JS).toContain('temas dominados');
+  });
+});
