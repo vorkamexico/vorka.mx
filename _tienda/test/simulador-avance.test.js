@@ -273,6 +273,11 @@ describe('temario en la página de venta y avance por sección en la app', () =>
     expect((h.match(/<li>/g) || []).length).toBe(conReactivos.length);
     expect(h).not.toMatch(/reactivos/);   // no se publica el tamaño del banco
     expect(h).toContain('▶ video');
+    expect(h).toContain('Es tu app de estudio, no solo un examen de práctica');
+    // «preguntas de sobra» = exámenes completos distintos que alcanzan con el banco (la PAA: 642 / 175 → tres)
+    const tam = (B.SECCIONES_EXAMEN || B.SECCIONES).reduce((a, x) => a + x.reactivos, 0);
+    expect(Math.floor(B.REACTIVOS.length / tam)).toBeGreaterThanOrEqual(2);
+    expect(h).toMatch(/el examen completo (dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\d+) veces sin repetir una sola pregunta/);
     // un banco sin temas no pinta nada
     expect(seccionTemario({ BANCO: { SECCIONES: [], TEMAS: {}, REACTIVOS: [] } })).toBe('');
   });
