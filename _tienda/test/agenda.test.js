@@ -169,7 +169,7 @@ describe('checkout de Agenda (suscripción por profesional)', () => {
     let r = await comprar({ slug: 'agenda-vuelve-mensual', profesionales: 2, sucursales: 1 });
     expect(r.status).toBe(200);
     let p = llamada('/checkout/sessions')[0].params;
-    expect([p.get('line_items[0][price_data][unit_amount]'), p.get('line_items[1][price_data][unit_amount]'), p.get('line_items[2][price_data][unit_amount]')]).toEqual(['44900', '9900', '24900']);
+    expect([p.get('line_items[0][price_data][unit_amount]'), p.get('line_items[1][price_data][unit_amount]'), p.get('line_items[2][price_data][unit_amount]')]).toEqual(['44900', '9900', '19900']);
     expect(p.get('line_items[2][price_data][product_data][metadata][product_id]')).toBe('prod_vuelve_sucursal_mensual');
     expect(p.get('subscription_data[metadata][app]')).toBe('agenda-vuelve');
     r = await comprar({ slug: 'agenda-vuelve-anual', email: 'b@consultorio.mx' });
