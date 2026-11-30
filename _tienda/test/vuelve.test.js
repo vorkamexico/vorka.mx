@@ -29,7 +29,7 @@ const sub = (o = {}) => ({
   id: 'sub_1', status: 'active', customer: 'cus_1', cancel_at_period_end: false, metadata: { order_id: stripe.orden, app: 'vuelve', email: 'laura@cafe.mx', product_id: 'prod_vuelve_mensual' },
   items: { data: [
     { id: 'si_plan', quantity: 1, current_period_end: 1893456000, price: { unit_amount: 39900, recurring: { interval: 'month' }, product: { metadata: { product_id: 'prod_vuelve_mensual' } } } },
-    { id: 'si_suc', quantity: 2, current_period_end: 1893456000, price: { unit_amount: 24900, recurring: { interval: 'month' }, product: { metadata: { product_id: 'prod_vuelve_sucursal_mensual' } } } },
+    { id: 'si_suc', quantity: 2, current_period_end: 1893456000, price: { unit_amount: 19900, recurring: { interval: 'month' }, product: { metadata: { product_id: 'prod_vuelve_sucursal_mensual' } } } },
   ] }, ...o,
 });
 
@@ -44,7 +44,7 @@ beforeEach(() => {
     if (url.endsWith('/customers')) return ok({ id: 'cus_1' });
     if (url.endsWith('/checkout/sessions')) { const id = `cs_${llamada('/checkout/sessions').length}`; return ok({ id, url: `https://checkout.stripe.com/c/pay/${id}` }); }
     if (url.includes('/checkout/sessions/')) return ok({ id: 'cs_1', mode: 'subscription', metadata: { order_id: stripe.orden }, client_reference_id: stripe.orden,
-      amount_total: 39900 + 2 * 24900, currency: 'mxn', status: 'complete', payment_status: 'paid', payment_intent: null, subscription: 'sub_1' });
+      amount_total: 39900 + 2 * 19900, currency: 'mxn', status: 'complete', payment_status: 'paid', payment_intent: null, subscription: 'sub_1' });
     if (url.includes('/subscriptions/')) return ok(stripe.sub);
     if (url.includes('/invoices/')) return ok(stripe.factura);
     if (url.endsWith('/billing_portal/sessions')) return ok({ url: 'https://billing.stripe.com/p/session/x' });
@@ -56,13 +56,13 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('checkout de Vuelve (suscripción)', () => {
-  it('precio por volumen: 12 sucursales adicionales = 2 a $249, 7 a $199 y 3 a $169', async () => {
+  it('precio por volumen: 12 sucursales adicionales = 9 a $199 y 3 a $169', async () => {
     const r = await comprar({ sucursales: 12 });
     expect(r.status).toBe(200);
     const o = fila('SELECT * FROM orders');
-    expect(o.monto_centavos).toBe(39900 + 2 * 24900 + 7 * 19900 + 3 * 16900);
+    expect(o.monto_centavos).toBe(39900 + 2 * 19900 + 7 * 19900 + 3 * 16900);
     const p = llamada('/checkout/sessions')[0].params;
-    expect([1, 2, 3].map(k => [p.get(`line_items[${k}][quantity]`), p.get(`line_items[${k}][price_data][unit_amount]`)])).toEqual([['2', '24900'], ['7', '19900'], ['3', '16900']]);
+    expect([1, 2, 3].map(k => [p.get(`line_items[${k}][quantity]`), p.get(`line_items[${k}][price_data][unit_amount]`)])).toEqual([['2', '19900'], ['7', '19900'], ['3', '16900']]);
     expect((await comprar({ sucursales: 51 })).status).toBe(400);
   });
   it('abre Stripe en modo suscripción con el plan y las sucursales adicionales, sin OXXO', async () => {
@@ -70,13 +70,13 @@ describe('checkout de Vuelve (suscripción)', () => {
     expect(r.status).toBe(200);
     const { order } = await r.json();
     const o = fila('SELECT * FROM orders');
-    expect(o).toMatchObject({ id: order, estado: 'pending', monto_centavos: 39900 + 2 * 24900 });
+    expect(o).toMatchObject({ id: order, estado: 'pending', monto_centavos: 39900 + 2 * 19900 });
     const p = llamada('/checkout/sessions')[0].params;
     expect(p.get('mode')).toBe('subscription');
     expect(p.get('line_items[0][price_data][recurring][interval]')).toBe('month');
     expect(p.get('line_items[0][price_data][unit_amount]')).toBe('39900');
     expect(p.get('line_items[1][quantity]')).toBe('2');
-    expect(p.get('line_items[1][price_data][unit_amount]')).toBe('24900');
+    expect(p.get('line_items[1][price_data][unit_amount]')).toBe('19900');
     expect(p.get('subscription_data[metadata][app]')).toBe('vuelve');
     expect(p.get('subscription_data[metadata][order_id]')).toBe(order);
     expect(p.get('subscription_data[metadata][email]')).toBe('laura@cafe.mx');
@@ -88,7 +88,7 @@ describe('checkout de Vuelve (suscripción)', () => {
     await comprar({ slug: 'vuelve-anual', sucursales: 1 });
     const p = llamada('/checkout/sessions')[0].params;
     expect(p.get('line_items[0][price_data][recurring][interval]')).toBe('year');
-    expect(p.get('line_items[1][price_data][unit_amount]')).toBe('249000');
+    expect(p.get('line_items[1][price_data][unit_amount]')).toBe('199000');
     expect(p.has('allow_promotion_codes')).toBe(false);
   });
 
@@ -115,7 +115,7 @@ describe('webhooks de suscripción', () => {
     const order = await pagar();
     expect(fila('SELECT estado FROM orders').estado).toBe('paid');
     expect(fila('SELECT * FROM suscripciones')).toMatchObject({ id: 'sub_1', email: 'laura@cafe.mx', app: 'vuelve', product_id: 'prod_vuelve_mensual', order_id: order,
-      estado: 'active', intervalo: 'month', sucursales: 2, monto_centavos: 39900 + 2 * 24900, periodo_fin: '2030-01-01T00:00:00.000Z' });
+      estado: 'active', intervalo: 'month', sucursales: 2, monto_centavos: 39900 + 2 * 19900, periodo_fin: '2030-01-01T00:00:00.000Z' });
     expect(correos).toHaveLength(1);
     expect(correos[0].texto).toMatch(/https:\/\/os\.vorka\.mx\/vuelve\/entrar\/[a-f0-9]{64}/);
     expect(correos[0].texto).toMatch(/se renueva sola/);
@@ -237,8 +237,9 @@ describe('páginas y ligas', () => {
     expect(h).not.toContain('id="vu-calc"'); expect(h).not.toContain('Sigue explorando');
     expect(h).toContain('Un solo plan, <b>con todo incluido.</b>'); expect(h).toContain('$3,990 MXN al año, con 2 meses gratis');
     expect(h).toContain('href="/tienda/mira-tu-negocio/?g=barberia"');
-    expect(h).toContain('id="sucursales-volumen"'); expect(h).toContain('<b>$199 MXN</b> al mes de la 4ª a la 10ª'); expect(h).toContain('<b>$169 MXN</b> al mes desde la 11ª');
-    expect(h).toContain('<th scope="row">10 sucursales</th><td>$2,290 MXN<small>ahorras $350 MXN</small></td>');   // 399 + 2×249 + 7×199
+    expect(h).toContain('id="sucursales-volumen"'); expect(h).toContain('<b>$199 MXN</b> al mes de la 2ª a la 10ª sucursal'); expect(h).not.toContain('la 2ª y la 3ª'); expect(h).toContain('<b>$169 MXN</b> al mes desde la 11ª');
+    expect(h).toContain('<th scope="row">10 sucursales</th><td>$2,190 MXN</td>');   // 399 + 9×199
+    expect(h).toContain('<th scope="row">20 sucursales</th><td>$3,880 MXN<small>ahorras $300 MXN</small></td>');   // 399 + 9×199 + 10×169
     expect(h).not.toMatch(/class="vu-num"|class="vu-et"/);   // sin pasos numerados ni letreritos
     expect(h).toContain('Te lo dejamos listo'); expect(h).toContain('https://wa.me/528117804869?text=');
     expect(h).toContain('Pruébalo 7 días gratis');
@@ -305,7 +306,7 @@ describe('páginas y ligas', () => {
     llamadas = []; await A.lugaresApp('laura@cafe.mx', 'vuelve', 1); await A.lugaresApp('laura@cafe.mx', 'vuelve', 2);
     expect(llamada('/products')).toHaveLength(1);
     const nuevo = llamada('/subscription_items').filter(l => l.url.endsWith('/subscription_items'))[0].params;
-    expect(Object.fromEntries(nuevo)).toMatchObject({ subscription: 'sub_1', quantity: '1', 'price_data[product]': 'prod_stripe_suc', 'price_data[unit_amount]': '24900', 'price_data[recurring][interval]': 'month', 'price_data[currency]': 'mxn' });
+    expect(Object.fromEntries(nuevo)).toMatchObject({ subscription: 'sub_1', quantity: '1', 'price_data[product]': 'prod_stripe_suc', 'price_data[unit_amount]': '19900', 'price_data[recurring][interval]': 'month', 'price_data[currency]': 'mxn' });
     await expect(A.lugaresApp('laura@cafe.mx', 'vuelve', 99)).rejects.toThrow(/de 0 a 50/);
     await expect(A.lugaresApp('nadie@x.mx', 'vuelve', 1)).rejects.toThrow(/No hay una suscripción vigente/);
   });
