@@ -33,6 +33,7 @@
 /_sparks/*       /   301
 /_impacto/*      /   301
 /.github/*       /   301
+/_reels/*        /   301
 
 # URLs viejas de Brandon Oleynick (antes eran páginas con meta refresh)
 /oleeynick                       /oleynickhdz/                  301
