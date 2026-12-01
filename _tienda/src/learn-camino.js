@@ -35,6 +35,10 @@
 //    y 51; páginas de Defensa en gob.mx sobre alistamiento, remisos y reposición; Formato universal para trámites del
 //    S.M.N. 2026; comunicado de Defensa del 7 de noviembre de 2025 sobre el sorteo, y notas de los ayuntamientos de San
 //    Cristóbal de Las Casas y Playa del Carmen sobre el sorteo de la Clase 2008) se revisó el 27 de noviembre de 2026.
+//    La del seguro del IMSS para estudiantes (páginas del IMSS sobre el Seguro de Salud para Estudiantes y sus preguntas
+//    frecuentes, comunicado 117/2022, ficha IMSS-02-066 de alta en clínica, ficha IMSS-02-008 del NSS, Ley del Seguro
+//    Social, artículo 84, y la página de la Facultad de Ingeniería de la UNAM sobre el seguro) se revisó el 1 de diciembre
+//    de 2026.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -132,10 +136,17 @@ const F = {
   defensaSorteo: { nombre: 'Defensa: La Secretaría de la Defensa Nacional invita a los jóvenes a participar en el sorteo del Servicio Militar Nacional (7 de noviembre de 2025)', url: 'https://www.gob.mx/defensa/prensa/la-secretaria-de-la-defensa-nacional-invita-a-los-jovenes-a-participar-en-el-sorteo-del-servicio-militar-nacional' },
   sorteoSanCristobal: { nombre: 'Ayuntamiento de San Cristóbal de Las Casas: Realizan sorteo del Servicio Militar Nacional Clase 2008 y remisos (23 de noviembre de 2026)', url: 'https://www.sancristobal.gob.mx/2026/11/23/realizan-sorteo-del-servicio-militar-nacional-clase-2008-y-remisos-en-san-cristobal' },
   sorteoPlaya: { nombre: 'Ayuntamiento de Playa del Carmen: Más de 500 jóvenes participan en el Sorteo del Servicio Militar Nacional, clase 2008 y remisos (22 de noviembre de 2026)', url: 'https://playadelcarmen.gob.mx/mas-de-500-jovenes-de-playa-del-carmen-participan-en-el-sorteo-del-servicio-militar-nacional-clase-2008-y-remisos' },
+  // Seguro de Salud para Estudiantes del IMSS (revisadas el 1 de diciembre de 2026)
+  imssEstudiantes: { nombre: 'IMSS: Seguro de Salud para Estudiantes', url: 'https://www.imss.gob.mx/faq/seguro-estudiantes' },
+  imssEstudiantesFaq: { nombre: 'IMSS: Seguro de Salud para Estudiantes, preguntas frecuentes (última actualización 28-01-2016)', url: 'https://www.imss.gob.mx/faq/seguro-estudiantes/pf' },
+  imss117: { nombre: 'IMSS: Comunicado 117/2022, Cuenta el IMSS con el Seguro para Estudiantes (10 de marzo de 2022)', url: 'https://www.imss.gob.mx/node/102337' },
+  imssUmf: { nombre: 'IMSS: Homoclave IMSS-02-066, Alta en Clínica o UMF (última actualización 09-10-2024)', url: 'https://www.imss.gob.mx/tramites/registro-umf' },
+  lssBenef: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículo 84), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
+  unamIngSeguro: { nombre: 'UNAM, Facultad de Ingeniería: Seguro de salud IMSS para estudiantes', url: 'https://escolar.ingenieria.unam.mx/tramites/seguro/' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', seguro: 'seguro-imss-para-estudiantes' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -227,6 +238,13 @@ const LLAMADO = {
     nota: 'Tú en Vorka es un programa de Vorka México: no tiene relación con la Secretaría de la Defensa Nacional y no cuenta como Servicio Militar.',
     href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
   // Herramienta gratis «Reducir peso» (src/learn/herramientas-nuevas.js): las becas piden archivos de máximo 5 MB
+  // Herramienta gratis «Foto para trámites» (src/learn/herramientas-nuevas.js): el alta en la clínica del IMSS pide foto tamaño infantil
+  fotoUmf: llamadoProducto({ etiqueta: 'Haz tu foto tamaño infantil', producto: 'Foto para trámites', de: 'Herramienta gratis · Vorka Learn', icono: 'subir', chip: 'Gratis',
+    titulo: '¿Te piden foto tamaño infantil para tu clínica?',
+    texto: 'Si haces el alta en persona, el IMSS pide una fotografía tamaño infantil. Puedes recortarla a la medida e imprimir varias copias en una hoja.',
+    puntos: ['Recorta tu foto a tamaño infantil (2.5 × 3 cm) o a la medida que te pidan.', 'Descarga una hoja carta o de 10 × 15 cm lista para imprimir.', 'Funciona en tu navegador y no pide cuenta; tu foto no se sube a Vorka.'],
+    nota: 'Es una herramienta de Vorka México: no está ligada al IMSS ni a tu escuela, no cambia el fondo y no hace el trámite por ti.',
+    href: '/learn/herramientas/foto-tramites/', boton: 'Hacer mi foto' }),
   pesoBeca: llamadoProducto({ etiqueta: 'Reduce el peso de tus documentos', producto: 'Reducir peso', de: 'Herramienta gratis · Vorka Learn', icono: 'subir', chip: 'Gratis',
     titulo: '¿Tu comprobante de domicilio pesa más de lo que te piden?',
     texto: 'Ya con tu Llave MX, el siguiente tropiezo suele ser el archivo: los registros de becas de 2026 pidieron PDF, JPG o PNG de máximo 5 MB.',
@@ -1240,6 +1258,67 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.lsm, F.defensaAlistamiento, F.defensaRemiso, F.defensaSorteo, F.defensaFormato, F.defensaReposicion, F.sorteoSanCristobal, F.sorteoPlaya],
     relacionadas: [S.ine, S.papeles, S.llave],
+  },
+  // =============== 15. Seguro del IMSS para estudiantes ===============
+  // Revisada el 1 de diciembre de 2026: páginas del IMSS sobre el Seguro de Salud para Estudiantes (la de preguntas
+  // frecuentes dice «última actualización 28/01/2016»), comunicado 117/2022, fichas IMSS-02-066 (alta en clínica) e
+  // IMSS-02-008 (NSS), Ley del Seguro Social (artículo 84) y la página de la Facultad de Ingeniería de la UNAM. El DOF no
+  // respondió desde nuestro entorno, así que no citamos el decreto de 1998 ni su texto. No afirmamos: un plazo para que la
+  // escuela registre al alumno, una edad mínima (solo la menciona un plantel), ni el acceso a esquemas voluntarios sin
+  // restricciones médicas al egresar (la UNAM pide confirmarlo con el IMSS).
+  {
+    slug: S.seguro, llamado: 'fotoUmf', actualizado: '2026-12-01', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Seguro del IMSS para estudiantes: cómo activarlo',
+    descripcion: 'Quién tiene el seguro gratuito del IMSS para estudiantes, qué cubre, cómo activarlo paso a paso y qué pasa si ya te cubren tus papás o tu trabajo.',
+    h1: 'Seguro del IMSS para estudiantes: qué cubre y cómo activarlo paso a paso',
+    lead: 'Si estudias la prepa, la universidad o un posgrado en una escuela pública, tienes derecho a servicio médico del IMSS sin pagar nada. Pero no se activa solo: necesitas tu Número de Seguridad Social, que tu escuela te registre y darte de alta en tu clínica. Aquí está quién lo tiene, qué cubre, cómo activarlo, cómo revisar que esté vigente y qué pasa si ya te cubren tus papás o tu trabajo, con lo que dicen el IMSS y la Ley del Seguro Social.',
+    secciones: [
+      { h2: 'Quién lo tiene', html: p('El IMSS lo llama <b>Seguro de Salud para Estudiantes</b>, aunque en muchas escuelas le dicen «seguro facultativo». Es un esquema de aseguramiento médico que el IMSS da de forma gratuita a estudiantes de instituciones públicas.')
+        + tabla(['Dato', 'Lo que dice el IMSS'], [
+          ['Nivel', 'Medio superior (bachillerato o equivalente) y superior: licenciatura, especialidad, maestría o doctorado.'],
+          ['Tipo de escuela', 'Instituciones educativas <b>públicas</b>. El IMSS no lo describe para escuelas particulares.'],
+          ['Modalidad', 'Escolarizada o a distancia: no hay restricción por modalidad.'],
+          ['Edad', 'No hay límite de edad.'],
+          ['Costo', 'Ninguno, ni para ti ni para tu escuela.'],
+          ['Condición', 'Que no tengas otro esquema de protección similar o superior.'],
+        ], 'Fuentes: IMSS, página del Seguro de Salud para Estudiantes y sus preguntas frecuentes; comunicado 117/2022.')
+        + p('La escuela es la que te registra ante el IMSS. Según las preguntas frecuentes del IMSS, las instituciones públicas están obligadas a hacerlo.') },
+      { h2: 'Qué cubre', html: p('Según el IMSS, te da <b>atención médica, farmacéutica y hospitalaria</b>, sin excluir enfermedades específicas. En su comunicado 117/2022 lo detalla como servicios médicos, medicamentos, hospital y atención obstétrica, además de orientación preventiva en salud sexual, cuidado dental y nutrición.')
+        + p('Si te embarazas mientras estás asegurada como estudiante, el IMSS indica que cubre la atención médica, farmacéutica y hospitalaria, incluido el parto, hasta el alta posterior.')
+        + nota('Consejo nuestro: date de alta en tu clínica antes de necesitarla. El día que te enfermes no vas a querer estar buscando tu número ni haciendo filas para un trámite.') },
+      { h2: 'Cómo activarlo, paso a paso', html: ol([
+          ['Saca o localiza tu NSS', 'El Número de Seguridad Social es para toda la vida: si ya trabajaste o lo sacaste antes, es el mismo. Lo obtienes gratis en la página del IMSS o en la app IMSS Digital con tu CURP, comprobante de domicilio y un correo electrónico; en una subdelegación te piden además identificación oficial y acta de nacimiento.'],
+          ['Entrégalo a tu escuela', 'Tu escuela usa tu NSS para registrarte como estudiante ante el IMSS. Cada escuela tiene su forma de pedirlo (en la inscripción, en su sistema escolar o en Servicios Escolares), así que pregunta cuál es la tuya.'],
+          ['Date de alta en tu clínica', `Es el trámite «Alta en Clínica o UMF» (IMSS-02-066). Te toca la Unidad de Medicina Familiar más cercana a tu domicilio. Puedes hacerlo en la app IMSS Digital, en «Alta o cambio de clínica», o en persona en la UMF. En persona, el IMSS pide identificación oficial, CURP, NSS y comprobante de domicilio, y la ficha del trámite pide además una fotografía tamaño infantil. Si eres menor de edad, no te piden identificación.`],
+          ['Revisa que estés vigente', 'En la consulta de vigencia de derechos del IMSS (también en la app) ves si tu escuela ya te registró y qué clínica te corresponde.'],
+        ])
+        + caja('Tener NSS no es estar asegurado', p(`Sacar tu número no te da servicio médico por sí solo. Lo que te lo da es que tu escuela te registre y que tú te des de alta en tu clínica. En ${a(r(S.papeles), 'papeles para tu primer empleo')} explicamos el mismo punto para cuando empieces a trabajar.`))
+        + p('El trámite de alta en clínica es gratuito. En persona, las UMF lo atienden en días hábiles de 8:00 a 14:00 si solo tienen turno matutino, o de 8:00 a 19:30 si tienen los dos turnos.') },
+      { h2: 'Si ya te cubren tus papás o tu trabajo', html: p('La condición del IMSS es que no tengas otra protección similar o superior. Eso pasa en dos casos muy comunes:')
+        + ul([
+          '<b>Por tus papás</b>: la Ley del Seguro Social (artículo 84) ampara a los hijos de una persona asegurada menores de 16 años y, según su fracción VI, hasta los 25 cuando estudian en planteles del sistema educativo nacional.',
+          '<b>Por tu trabajo</b>: si tienes un empleo formal, tu patrón tiene que inscribirte en el IMSS, y esa es tu cobertura.',
+        ])
+        + p('Así lo explica la Facultad de Ingeniería de la UNAM a sus alumnos: si ya tienes otro servicio de salud, o IMSS por tu trabajo o por tus papás, el seguro de estudiante queda sin efecto y prevalece el otro. También advierte que, cuando te dan de alta como trabajador, el IMSS da de baja tu registro como estudiante; si después dejas ese trabajo, tienes que pedir en Servicios Escolares que te registren de nuevo.')
+        + ejemplo('Si trabajas en vacaciones', p('Sofía (nombre inventado) tiene 20 años y estudia en una universidad pública. Entra a trabajar tres meses con alta en el IMSS y en marzo renuncia. En abril va a su clínica y le dicen que no está vigente. Lo que le toca es consultar su vigencia, ir a Servicios Escolares y pedir que la vuelvan a registrar como estudiante. Si no quiere quedarse sin servicio, mejor revisarlo en cuanto termina el trabajo, no cuando se enferma.'))
+        + nota('Consejo nuestro: si tus papás te tienen como beneficiario y además tu escuela te registra, revisa tu vigencia y pregunta en tu clínica cuál de los dos registros quedó activo. Lo importante es que tengas uno.') },
+      { h2: 'Cuándo termina y qué hacer si algo falla', html: p('Según el IMSS, la cobertura dura <b>mientras estés dado de alta como estudiante</b> en una institución pública. Cuando causas baja como estudiante, no hay cobertura adicional.')
+        + ul([
+          '<b>Tu escuela no te ha registrado</b>: el IMSS indica que las instituciones públicas están obligadas a hacerlo y que, si no lo hacen, debes solicitarlo formalmente. Empieza por Servicios Escolares de tu plantel.',
+          '<b>Cambiaste de domicilio</b>: pide el cambio de clínica; en la app aparece como «Alta o cambio de clínica».',
+          '<b>Ya terminaste o te diste de baja</b>: esta cobertura se acaba. Si no vas a trabajar con alta en el IMSS pronto, pregunta en el IMSS por sus esquemas de aseguramiento voluntario.',
+        ])
+        + p('Si tu escuela tiene su propio sistema, ahí también suele estar tu número: en la UNAM, por ejemplo, la Facultad de Ingeniería indica que lo consultas en el SIAE, en el logo del IMSS sobre tu trayectoria escolar.') },
+    ],
+    faq: [
+      { p: '¿El seguro del IMSS para estudiantes cuesta?', r: 'No. El IMSS lo da sin costo para los estudiantes ni para las instituciones educativas públicas.' },
+      { p: '¿Quién tiene derecho al seguro del IMSS para estudiantes?', r: 'Estudiantes de instituciones públicas de nivel medio superior, licenciatura, especialidad, maestría o doctorado, escolarizados o a distancia, sin límite de edad, que no tengan otra protección similar o superior.' },
+      { p: '¿Cómo me doy de alta en el IMSS como estudiante?', r: 'Saca o localiza tu Número de Seguridad Social, entrégalo a tu escuela para que te registre y date de alta en tu Unidad de Medicina Familiar, en la app IMSS Digital o en persona. Después revisa tu vigencia de derechos.' },
+      { p: '¿Si ya soy beneficiario del IMSS de mis papás también me toca?', r: 'La condición del IMSS es no tener otra protección similar o superior. La Ley del Seguro Social ampara a los hijos de una persona asegurada hasta los 25 años cuando estudian. Revisa tu vigencia y pregunta en tu clínica cuál registro quedó activo.' },
+      { p: '¿Hasta cuándo dura el seguro de estudiante?', r: 'Mientras estés dado de alta como estudiante en una institución pública. Según el IMSS, cuando causas baja como estudiante no hay cobertura adicional.' },
+    ],
+    fuentes: [F.imssEstudiantes, F.imssEstudiantesFaq, F.imss117, F.imssNss, F.imssUmf, F.lssBenef, F.unamIngSeguro],
+    relacionadas: [S.papeles, S.becas, S.llave],
   },
 ];
 
