@@ -82,3 +82,22 @@ Duración final: 38.8 s. 15 escenas → un cambio cada 2.6 s en promedio.
 | Protagonista: aviso por proximidad en pantalla bloqueada | Protagonista: el cliente que no regresa y el reporte de regreso |
 | «Tranquilo, nadie te está siguiendo», «el local no sabe dónde estás», «lo puedes desactivar» | No se usa ninguna; no se menciona proximidad ni privacidad |
 | «Comenta TARJETA y te mostramos cómo quedaría» | «Comenta CLIENTES y te mandamos la info» |
+
+---
+
+## Variante B · gancho «¿Es legal…?» (pedida después de aprobar la v2)
+
+Archivo: `Vuelve v2 - gancho legal.mp4` (39.3 s). Mismo cuerpo que la v2 desde «No es que no le gustó»; sólo cambian los primeros 5.5 s.
+
+| # | Voz | Visual | Principio |
+|---|---|---|---|
+| 1 | «¿Es legal mandarle esto a un cliente que dejó de venir?» | Pantalla bloqueada con el aviso «¡Te extrañamos, Ana!» desde el cuadro 1; el aviso brilla en «esto» | Gancho de controversia (brecha de curiosidad), como la referencia |
+| 2 | «Sí: él lo aceptó cuando guardó tu tarjeta.» | Registro del cliente: casilla «Acepto el aviso de privacidad y recibir avisos de este negocio» que se marca, botón «Agregar a Wallet», chip «Aviso de privacidad incluido» | Resuelve la objeción en 2.5 s y regresa al dolor del dueño |
+
+**Qué se toma de la referencia y qué no:** se toma el *recurso* (pregunta de legalidad + notificación en pantalla bloqueada). No se toma la frase ni el ángulo: la referencia pregunta si es legal que el local te mande algo «por pasar por su puerta» (proximidad, punto de vista del consumidor); aquí se pregunta desde el dueño si es legal mandarle un «te extrañamos» a quien dejó de venir, y la respuesta lleva directo al problema del cliente que no regresa. No se usa «tranquilo», «nadie te sigue», «no sabe dónde estás» ni «lo puedes desactivar».
+
+**Por qué la respuesta es honesta:** según el aviso de privacidad para clientes de Vuelve (`/legal/vuelve/privacidad-clientes/`), los avisos de «te extrañamos» son opcionales y sólo llegan si el cliente los aceptó, y puede revocarlos desde su tarjeta. La casilla en pantalla es una ilustración genérica de ese consentimiento, no una captura literal del formulario.
+
+**Riesgo a vigilar:** el «¿es legal?» es un recurso reconocible del video de Atlas. Para Brandon puede seguir sonando parecido aunque la frase sea distinta. Recomendación: publicar las dos versiones como prueba A/B (mismo caption, mismo CTA) y quedarse con la de mejor retención a 3 s y más comentarios «CLIENTES».
+
+**Caption sugerido para esta variante (primera línea):** «¿Es legal mandarle un "te extrañamos" a un cliente que dejó de venir? 👀» y luego el resto de `caption.txt`.
