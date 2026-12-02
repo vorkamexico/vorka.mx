@@ -233,13 +233,19 @@ export async function crearCodigoRegalo(env, datos) {
 }
 
 // ---------- diagnósticos gratis de los simuladores (interesados para seguimiento) ----------
+// «Por escribirles»: terminaron, dejaron WhatsApp, no se dieron de baja, nadie les ha escrito y NO tienen ya el simulador
+// (comprado, de regalo o de cortesía), ni son correos internos o de prueba
+const SIN_ACCESO = `NOT EXISTS (SELECT 1 FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id
+    WHERE lower(o.email) = lower(d.email) AND o.estado = 'paid' AND p.slug LIKE d.app || '%')`;
+const POR_ESCRIBIR = ` AND d.terminado_at IS NOT NULL AND d.contactado_at IS NULL AND coalesce(d.whatsapp, '') <> '' AND d.seg_baja_at IS NULL
+    AND lower(d.email) NOT LIKE '%@vorka.mx' AND lower(d.email) NOT LIKE '%prueba%' AND ${SIN_ACCESO}`;
 // estado: 'todos' | 'pendientes' (terminaron, no han comprado y nadie les ha escrito) | 'sin_terminar' | 'compraron'
 const ESTADO_DIAG = z.enum(['todos', 'pendientes', 'sin_terminar', 'compraron']).catch('todos');
 export async function diagnosticos(env, { estado = 'todos', app = '' } = {}) {
   const e = ESTADO_DIAG.parse(estado);
   const compro = `EXISTS (SELECT 1 FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id
     WHERE lower(o.email) = d.email AND o.estado = 'paid' AND o.proveedor NOT IN ('regalo', 'cortesia') AND p.slug LIKE d.app || '%')`;
-  const filtro = { todos: '', pendientes: ` AND d.terminado_at IS NOT NULL AND d.contactado_at IS NULL AND coalesce(d.whatsapp, '') <> '' AND d.seg_baja_at IS NULL AND NOT ${compro}`, sin_terminar: ' AND d.terminado_at IS NULL', compraron: ` AND ${compro}` }[e];
+  const filtro = { todos: '', pendientes: POR_ESCRIBIR, sin_terminar: ' AND d.terminado_at IS NULL', compraron: ` AND ${compro}` }[e];
   const filas = await all(env, `SELECT d.id, d.app, d.nombre, d.email, d.whatsapp, d.created_at, d.verificado_at, d.terminado_at, d.contactado_at, d.resultado, d.ref_code, d.seg_retomar_at, d.seg_tema_at, d.seg_oferta_at, d.seg_codigo, d.seg_baja_at,
       ${compro} compro FROM simulador_diagnosticos d WHERE (? = '' OR d.app = ?)${filtro} ORDER BY d.created_at DESC LIMIT 500`, String(app || ''), String(app || ''));
   const total = await one(env, `SELECT COUNT(*) n, SUM(terminado_at IS NOT NULL) terminaron, SUM(${compro}) compraron FROM simulador_diagnosticos d WHERE (? = '' OR d.app = ?)`, String(app || ''), String(app || ''));
@@ -287,10 +293,7 @@ async function codigoWhatsapp(env, d) {
 }
 // Para «Te toca» de Vorka OS: cuántos prospectos de simuladores esperan su WhatsApp (mismo filtro que «Por escribirles»)
 export async function porEscribir(env) {
-  const compro = `EXISTS (SELECT 1 FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id
-    WHERE lower(o.email) = d.email AND o.estado = 'paid' AND o.proveedor NOT IN ('regalo', 'cortesia') AND p.slug LIKE d.app || '%')`;
-  const r = await one(env, `SELECT COUNT(*) n, MIN(d.terminado_at) desde FROM simulador_diagnosticos d WHERE d.terminado_at IS NOT NULL AND d.contactado_at IS NULL
-    AND coalesce(d.whatsapp, '') <> '' AND d.seg_baja_at IS NULL AND NOT ${compro}`);
+  const r = await one(env, `SELECT COUNT(*) n, MIN(d.terminado_at) desde FROM simulador_diagnosticos d WHERE 1 = 1${POR_ESCRIBIR}`);
   return { n: r?.n || 0, desde: r?.desde || null };
 }
 export async function marcarDiagnostico(env, id, contactado) {
