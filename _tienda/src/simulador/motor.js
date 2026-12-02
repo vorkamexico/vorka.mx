@@ -6,7 +6,9 @@
 //                           esa liga; si ya se usó, pide un código que llega al correo del dueño). POST: código.
 // /<app>/app.js|app.css   → cliente (público: no trae respuestas)
 // /api/<app>/banco        → reactivos con respuestas y explicaciones (solo con acceso) y la configuración del examen
-// /api/<app>/yo           → nombre, correo e historial de resultados
+// /api/<app>/yo           → nombre, correo e historial de resultados (y la manada: días con práctica y su lobito)
+// /api/<app>/dia          → POST { dia }: marca un día con práctica (la racha es la misma en cualquier dispositivo)
+// /api/<app>/lobo         → POST { pelaje, accesorio, playera, nombre }: guarda su lobito (uno por correo, en todos los simuladores)
 // /api/<app>/resultados   → POST guarda un resultado
 // /api/<app>/iniciar      → POST abre un simulacro (gasta 1 intento; si hay uno abierto, lo retoma). { tipo, area? }
 // /api/<app>/abandonar    → POST cierra el simulacro abierto (el intento ya se gastó)
@@ -35,6 +37,7 @@ import { crearDiagnostico } from './diagnostico.js';
 import { manifiesto, serviceWorker, iconoDe, colorDe } from './instalable.js';
 import { crearEstudio, tieneEstudio } from './estudio.js';
 import { VIDEOS } from './videos.generado.js';
+import { loboValido } from './lobo.js';
 import { codigoDe, saldoDe, nivelActual } from '../puntos.js';
 import { NIVELES } from '../puntos-reglas.js';
 import { PCT_REFERIDO } from '../descuentos.js';
@@ -275,6 +278,8 @@ export function crearSimulador(c) {
         return json({ config: c.cliente, secciones: BANCO.SECCIONES, examen: BANCO.SECCIONES_EXAMEN || null, calentamiento: BANCO.SECCIONES_CALENTAMIENTO, areas: AREAS,
           temas: BANCO.TEMAS, textos: BANCO.TEXTOS, reactivos: BANCO.REACTIVOS }, 200, { 'cache-control': 'private, max-age=300' });
       if (p === `${API}/yo` && M === 'GET') return yo(env, a);
+      if (p === `${API}/dia` && M === 'POST') return marcarDia(req, env, a);
+      if (p === `${API}/lobo` && M === 'POST') return guardarLobo(req, env, a);
       if (p === `${API}/puntos` && (M === 'GET' || M === 'POST')) return json(await puntosDe(env, a.orden, M === 'POST'));
       if (p === `${API}/resultados` && M === 'POST') return guardarResultado(req, env, a);
       if (p === `${API}/iniciar` && M === 'POST') {
@@ -408,6 +413,30 @@ export function crearSimulador(c) {
       cuerpo: aviso({ clase: 'alerta', titulo: t[0], texto: t[1], extra }) });
   }
 
+  // ---------- la manada (migración 0103) ----------
+  // El día lo manda el navegador (su hora local); se acepta solo si está a un día o menos de la fecha UTC del servidor
+  async function marcarDia(req, env, a) {
+    const b = await req.json().catch(() => ({}));
+    const dia = String(b.dia || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dia) || Math.abs(Date.parse(`${dia}T12:00:00Z`) - Date.now()) > 36 * 3600e3) return fail('Día inválido', 400);
+    await run(env, 'INSERT OR IGNORE INTO simulador_dias (email, app, dia) VALUES (?, ?, ?)', String(a.orden.email).toLowerCase(), APP, dia);
+    return json({ ok: true });
+  }
+  async function guardarLobo(req, env, a) {
+    const lobo = loboValido(await req.json().catch(() => null));
+    if (!lobo) return fail('Lobito inválido', 400);
+    await run(env, `INSERT INTO simulador_lobos (email, datos) VALUES (?, ?)
+      ON CONFLICT(email) DO UPDATE SET datos = excluded.datos, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')`, String(a.orden.email).toLowerCase(), JSON.stringify(lobo));
+    return json({ ok: true, lobo });
+  }
+  async function manadaDe(env, email) {
+    const e = String(email).toLowerCase();
+    const [dias, lobo] = await Promise.all([
+      all(env, 'SELECT dia FROM simulador_dias WHERE email = ? AND app = ? ORDER BY dia DESC LIMIT 400', e, APP).catch(() => []),
+      one(env, 'SELECT datos FROM simulador_lobos WHERE email = ?', e).catch(() => null)]);
+    let l = null; try { l = lobo ? loboValido(JSON.parse(lobo.datos)) : null; } catch { l = null; }
+    return { dias: dias.map(x => x.dia).reverse(), lobo: l };
+  }
   async function yo(env, a) {
     const filas = await all(env, `SELECT id, modo, resultado, created_at FROM simulador_resultados
       WHERE order_id IN (SELECT id FROM orders WHERE email = ?) AND app = ? ORDER BY created_at DESC LIMIT ?`, a.orden.email, APP, MAX_HISTORIAL);
@@ -418,7 +447,7 @@ export function crearSimulador(c) {
     return json({ nombre: a.orden.nombre, email: a.orden.email, vence: new Date(a.vence).toISOString(), historial,
       videos: (VIDEOS[APP] || []).filter(v => !v.borrador).length,
       ...(await planDe(env, a.orden.email)),
-      intentos, examenes, calentamientos, vistos: [...await vistosDe(env, a.orden.email)],
+      intentos, examenes, calentamientos, vistos: [...await vistosDe(env, a.orden.email)], ...(await manadaDe(env, a.orden.email)),
       intentoExtra: extra ? { slug: c.slugIntento, precio_centavos: extra.precio_centavos } : null,
       examenExtra: extraEx ? { slug: c.slugExamen, precio_centavos: extraEx.precio_centavos } : null });
   }

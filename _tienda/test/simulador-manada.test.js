@@ -4,7 +4,9 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import vm from 'node:vm';
 import { d1 } from './d1.js';
 import worker from '../src/index.js';
-import { loboSVG, PELAJES, ACCESORIOS, PLAYERAS, ANIMOS } from '../src/simulador/lobo.js';
+import { loboSVG, loboValido, PELAJES, ACCESORIOS, PLAYERAS, ANIMOS } from '../src/simulador/lobo.js';
+import { crearOrden, aplicarPago } from '../src/modelo.js';
+import { cookieAcceso } from '../src/simulador/index.js';
 import { LOGICA_JS, APP_JS, LOBO_JS } from '../src/simulador/cliente.generado.js';
 import { UNIVERSIDADES } from '../src/simulador/paa-universidades.js';
 
@@ -89,5 +91,37 @@ describe('páginas', () => {
       expect(html).toContain(`/simulador-paa/?plan=paquete&amp;uni=${k}#comprar`.replace('&amp;', html.includes('&amp;uni=') ? '&amp;' : '&'));
       expect(html).toContain('Al entrar,');
     }
+  });
+});
+
+describe('la manada en la cuenta (migración 0103)', () => {
+  let env, cookie;
+  const hoy = new Date().toISOString().slice(0, 10);
+  beforeEach(async () => {
+    env = { DB: d1(), SITE_URL: 'https://vorka.mx', DOWNLOAD_TOKEN_SECRET: 's'.repeat(64) };
+    env.DB.raw.exec('UPDATE products SET activo = 1');
+    const o = await crearOrden(env, { items: [{ slug: 'simulador-paa' }], email: 'Ana@mail.com', nombre: 'Ana López' });
+    await aplicarPago(env, o.id, { resultado: 'aprobado', monto_centavos: o.monto_centavos ?? 24900, moneda: 'MXN', metodo_pago: 'card' });
+    cookie = (await cookieAcceso(env, o.id, Date.now() + 864e5)).split(';')[0];
+  });
+  const pedir = (ruta, body) => worker.fetch(new Request(`https://vorka.mx${ruta}`, { method: body ? 'POST' : 'GET', headers: { cookie, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }), env);
+
+  it('los días y el lobito se guardan en la cuenta y regresan en /yo', async () => {
+    expect((await pedir('/api/simulador-paa/dia', { dia: hoy })).status).toBe(200);
+    expect((await pedir('/api/simulador-paa/dia', { dia: hoy })).status).toBe(200);   // repetido no duplica
+    expect((await pedir('/api/simulador-paa/lobo', { pelaje: 'canela', accesorio: 'gorra', playera: 'rojo', nombre: 'Luna<script>' })).status).toBe(200);
+    const yo = await (await pedir('/api/simulador-paa/yo')).json();
+    expect(yo.dias).toEqual([hoy]);
+    expect(yo.lobo).toEqual({ pelaje: 'canela', accesorio: 'gorra', playera: 'rojo', nombre: 'Lunascript' });
+  });
+  it('rechaza días lejanos o mal escritos y lobitos que no existen', async () => {
+    expect((await pedir('/api/simulador-paa/dia', { dia: '2020-01-01' })).status).toBe(400);
+    expect((await pedir('/api/simulador-paa/dia', { dia: 'hoy' })).status).toBe(400);
+    expect((await pedir('/api/simulador-paa/lobo', { pelaje: 'dorado' })).status).toBe(400);
+    expect(loboValido({ pelaje: 'gris', accesorio: 'capa', playera: 'x' })).toEqual({ pelaje: 'gris', accesorio: 'ninguno', playera: 'morado', nombre: '' });
+  });
+  it('sin acceso no guarda nada', async () => {
+    cookie = '';
+    expect((await pedir('/api/simulador-paa/dia', { dia: hoy })).status).toBe(401);
   });
 });

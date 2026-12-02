@@ -92,3 +92,10 @@ export function loboSVG(o) {
   var t = o.titulo || (mentor ? 'Vorka Wolf' : 'Tu lobito');
   return '<svg class="lobo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + String(t).replace(/[<>&"]/g, '') + '">' + s.join('') + '</svg>';
 }
+
+// Lobito que llega del navegador: solo opciones que existen y un nombre corto sin etiquetas. null si no sirve.
+export function loboValido(x) {
+  if (!x || typeof x !== 'object' || !PELAJES[x.pelaje]) return null;
+  return { pelaje: x.pelaje, accesorio: ACCESORIOS[x.accesorio] ? x.accesorio : 'ninguno', playera: PLAYERAS[x.playera] ? x.playera : 'morado',
+    nombre: String(x.nombre || '').replace(/[<>&"]/g, '').trim().slice(0, 20) };
+}
