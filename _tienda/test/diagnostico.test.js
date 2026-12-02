@@ -184,6 +184,7 @@ describe('seguimiento en Vorka OS', () => {
     await pedir(`${API}/terminar`, { metodo: 'POST', cookie, body: { resp: {} } });
     const pend = (await admin.diagnosticos(env, { estado: 'pendientes' })).diagnosticos;
     expect(pend).toHaveLength(1);
+    expect(await admin.porEscribir(env)).toMatchObject({ n: 1 });
     // Para el WhatsApp: código personal de 15 % con su nombre, de un uso, solo en Educación; no se repite al volver a abrir
     expect(pend[0].codigo_wa).toMatchObject({ codigo: expect.stringMatching(/^ANA15-[A-Z2-9]{3}$/), pct: 15 });
     const cup = (await env.DB.prepare('SELECT * FROM cupones_regalo WHERE codigo = ?').bind(pend[0].codigo_wa.codigo).first());
