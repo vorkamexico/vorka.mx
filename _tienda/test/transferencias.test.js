@@ -20,10 +20,10 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('suscripción por transferencia', () => {
   it('se crea con el correo, la app la ve vigente y no toca Stripe', async () => {
-    const s = await A.crearSuscripcionTransferencia({ email: ' OleynickAna@Gmail.com ', nombre: 'Oleynick Center', product_id: 'prod_vuelve_mensual', monto_centavos: 39900 });
+    const s = await A.crearSuscripcionTransferencia({ email: ' OleynickAna@Ejemplo.com ', nombre: 'Oleynick Center', product_id: 'prod_vuelve_mensual', monto_centavos: 39900 });
     expect(s.id).toMatch(/^tra_/);
     expect(s.metodo).toBe('transferencia');
-    const app = await A.suscripcionApp('oleynickana@gmail.com', 'vuelve');
+    const app = await A.suscripcionApp('oleynickana@ejemplo.com', 'vuelve');
     expect(app.vigente).toBe(true);
     expect(app.transferencia).toBe(true);
     expect(app.monto_centavos).toBe(39900);

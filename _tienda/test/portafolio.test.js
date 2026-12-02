@@ -25,25 +25,25 @@ describe('portafolio por línea de producto', () => {
     expect(lineaDe('prod_clara_anual')).toBe('clara');
     expect(lineaDe('prod_de_idea_a_proyecto')).toBe('otros');
     expect(esInterno('pruebas+ruta@vorka.mx')).toBe(true);
-    expect(esInterno('Yo@Gmail.com', ['yo@gmail.com'])).toBe(true);
-    expect(esInterno('ana@gmail.com')).toBe(false);
+    expect(esInterno('Yo@Ejemplo.com', ['yo@ejemplo.com'])).toBe(true);
+    expect(esInterno('ana@ejemplo.com')).toBe(false);
   });
 
   it('cuenta ventas reales del periodo y del anterior, sin pruebas, cortesías ni correos internos', async () => {
-    orden({ email: 'ana@gmail.com', dias: 2 });
-    orden({ email: 'beto@gmail.com', dias: 40, monto: 24900 });
+    orden({ email: 'ana@ejemplo.com', dias: 2 });
+    orden({ email: 'beto@ejemplo.com', dias: 40, monto: 24900 });
     orden({ email: 'pruebas@vorka.mx', dias: 1 });
-    orden({ email: 'yo@gmail.com', dias: 1 });
-    orden({ email: 'cora@gmail.com', dias: 1, monto: 0, proveedor: 'cortesia' });
-    const r = await A.portafolio({ internos: ['yo@gmail.com'] });
+    orden({ email: 'yo@ejemplo.com', dias: 1 });
+    orden({ email: 'cora@ejemplo.com', dias: 1, monto: 0, proveedor: 'cortesia' });
+    const r = await A.portafolio({ internos: ['yo@ejemplo.com'] });
     expect(linea(r, 'sim_paa')).toMatchObject({ ventas: 1, monto_centavos: 37900, ventas_previo: 1, monto_previo_centavos: 24900, ventas_total: 2, monto_total_centavos: 62800 });
     expect(linea(r, 'sim_paa').uso).toEqual({ etiqueta: 'resultados de simulador', valor: 0 });
   });
 
   it('el ingreso es lo cobrado con descuento, repartido entre los productos de la orden', async () => {
-    const id = orden({ email: 'dani@gmail.com', dias: 1, monto: 36000 });   // lista $379, cobró $360
+    const id = orden({ email: 'dani@ejemplo.com', dias: 1, monto: 36000 });   // lista $379, cobró $360
     env.DB.raw.prepare('UPDATE order_items SET precio_centavos = 37900 WHERE order_id = ?').run(id);
-    const id2 = orden({ email: 'eli@gmail.com', dias: 1, monto: 20000, producto: 'prod_vende_mensual' });   // dos productos, cobró $200
+    const id2 = orden({ email: 'eli@ejemplo.com', dias: 1, monto: 20000, producto: 'prod_vende_mensual' });   // dos productos, cobró $200
     env.DB.raw.prepare('UPDATE order_items SET precio_centavos = 10000 WHERE order_id = ?').run(id2);
     env.DB.raw.prepare("INSERT INTO order_items (order_id, product_id, nombre, precio_centavos) VALUES (?, 'prod_cupo_pro', 'Cupo', 30000)").run(id2);
     const r = await A.portafolio({});
@@ -53,14 +53,14 @@ describe('portafolio por línea de producto', () => {
   });
 
   it('lista interesados que no compraron, sin repetir correo y sin quien compró después', async () => {
-    orden({ email: 'edwin@gmail.com', estado: 'failed', dias: 5 });
-    orden({ email: 'edwin@gmail.com', estado: 'failed', dias: 3 });
-    orden({ email: 'caro@gmail.com', estado: 'failed', dias: 4, recordatorio: hace(3) });
-    orden({ email: 'caro@gmail.com', dias: 2 });
+    orden({ email: 'edwin@ejemplo.com', estado: 'failed', dias: 5 });
+    orden({ email: 'edwin@ejemplo.com', estado: 'failed', dias: 3 });
+    orden({ email: 'caro@ejemplo.com', estado: 'failed', dias: 4, recordatorio: hace(3) });
+    orden({ email: 'caro@ejemplo.com', dias: 2 });
     orden({ email: 'pruebas+fundador@vorka.mx', estado: 'failed', producto: 'prod_vuelve_mensual', dias: 2 });
-    orden({ email: 'vieja@gmail.com', estado: 'failed', dias: 60 });
+    orden({ email: 'vieja@ejemplo.com', estado: 'failed', dias: 60 });
     const r = await A.portafolio({});
-    expect(linea(r, 'sim_paa').interesados.map(i => i.email)).toEqual(['edwin@gmail.com']);
+    expect(linea(r, 'sim_paa').interesados.map(i => i.email)).toEqual(['edwin@ejemplo.com']);
     expect(linea(r, 'vuelve').interesados).toEqual([]);
   });
 });
