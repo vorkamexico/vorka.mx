@@ -77,7 +77,10 @@ describe('acceso al simulador', () => {
     expect(html).not.toContain('noindex');
     // encabezado de marca con su índice; una sola cosa gratis (la prueba de 3 preguntas) y la barra solo con «Comprar»
     expect(html).toContain('class="pm-hero"'); expect(html).not.toContain('class="pm-indice"');
-    for (const id of ['que-es', 'valor', 'probar', 'comprar', 'como', 'incluye', 'estructura', 'ayuda']) expect(html).toContain(`id="${id}"`);
+    for (const id of ['valor', 'probar', 'comprar', 'dentro', 'diferencias', 'temario', 'ayuda']) expect(html).toContain(`id="${id}"`);
+    // dic 2026: página corta; se quitaron las secciones que repetían lo mismo
+    for (const id of ['como', 'incluye', 'que-es']) expect(html).not.toContain(`id="${id}"`);
+    expect(html).not.toContain('no solo un examen de práctica');
     expect(html).toContain('<section class="sd" id="sd"'); expect(html).toContain('window.SD=');
     expect(html).not.toContain('/diagnostico/'); expect(html).not.toContain('?dentro=1');
     expect(html).toContain('medidor de preparación'); expect(html).toContain('plan de estudio');

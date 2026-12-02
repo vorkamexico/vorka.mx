@@ -1,7 +1,7 @@
-// Prueba gratis de los simuladores (nov 2026: reemplaza al diagnóstico gratis y al mini simulacro de 5): 3 reactivos REALES
+// Prueba gratis de los simuladores (nov 2026: reemplaza al diagnóstico gratis y al mini simulacro de 5): 5 reactivos REALES
 // del banco de cada examen, sin registro, con el mismo flujo que la app (simulador/app.js): cronómetro al ritmo del examen
 // que solo corre en el primer intento, tutor de dos intentos (pista de método → solución paso a paso y la regla) y, al final,
-// cómo le fue, qué reforzar y la compra. Sin puntaje estimado: con 3 reactivos no se promete ninguno.
+// cómo le fue, qué reforzar y la compra. Sin puntaje estimado: con 5 reactivos no se promete ninguno.
 // Va dentro de la página de venta (venta.js › #probar) y en /tienda/demo/<simulador>/ para mandarla por WhatsApp.
 //
 // Los reactivos se toman del banco por id (si alguno cambia de id, falla al cargar y lo dicen las pruebas). Elegidos
@@ -32,6 +32,7 @@ import * as C_SN from '../simulador/excoba/sec_ciencias_naturales.js';
 import * as U_QUI from '../simulador/unam/quimica.js';
 
 import { LOBO_JS } from '../simulador/cliente.generado.js';
+import { VIDEOS } from '../simulador/videos.generado.js';
 
 // Junta los REACTIVOS_* y TEMAS_* de varios módulos del banco
 const juntar = mods => ({
@@ -41,7 +42,8 @@ const juntar = mods => ({
 
 // ids → lo que necesita el cliente. seg(seccion): segundos por reactivo en esa sección del examen real (de la configuración
 // de cada simulador). nombres: nombre de cada sección.
-function tomar({ R, T }, ids, nombres, seg) {
+function tomar({ R, T }, ids, nombres, seg, app = '') {
+  const vids = (VIDEOS[app] || []).filter(v => !v.borrador);
   return ids.map(id => {
     const r = R.find(x => x.id === id);
     if (!r || !Array.isArray(r.opciones) || r.texto || r.figura || r.tabla) throw new Error(`Demo del simulador: falta el reactivo ${id}`);
@@ -49,7 +51,8 @@ function tomar({ R, T }, ids, nombres, seg) {
     if (!tema) throw new Error(`Demo del simulador: falta el tema ${r.tema}`);
     const letras = t => String(t).replace(/\{([A-D])\}/g, '$1');
     return { s: nombres[r.seccion] || r.seccion, t: tema.nombre, c: tema.consejo || '', e: r.enunciado, o: r.opciones, k: r.correcta,
-      p: letras(r.pista), pa: r.pasos.map(letras), rg: letras(r.regla), seg: Math.round(seg(r.seccion)) };
+      p: letras(r.pista), pa: r.pasos.map(letras), rg: letras(r.regla), seg: Math.round(seg(r.seccion)),
+      ...(vids.find(v => v.tema === r.tema) ? { v: { t: vids.find(v => v.tema === r.tema).titulo, d: Math.round(vids.find(v => v.tema === r.tema).duracion) } } : {}) };
   });
 }
 
@@ -91,6 +94,9 @@ const CSS = `
 .sd-tutor{display:flex;gap:12px;margin-top:16px;padding:15px;border-radius:18px;border:1px solid #E7E5E9;font-size:15px;line-height:1.5}
 .sd-tutor .i{width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}.sd-tutor .i svg{width:19px;height:19px}
 .sd-tutor .i.lb{width:58px;height:58px;border-radius:15px;padding:2px}.sd-tutor .i.lb svg,.sd-tutor .i.lb img{width:100%;height:100%;display:block}
+.sd-cupon{display:grid;gap:6px;justify-items:center;text-align:center;margin:0 0 16px;padding:16px;border-radius:16px;border:2px dashed var(--pm);background:var(--pm-s)}.sd-cupon:empty{display:none}
+.sd-cupon>b{font-size:16px}.sd-cupon span{font-size:13.5px;color:#5d5860}.sd-cupon .sd-cup-c{font:800 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:3px;color:#141114}.sd-cupon .sd-btn{margin-top:6px;width:100%}
+.sd-vid{margin:8px 0 0;font-size:13.5px;color:#5d5860}
 .sd-hola{display:flex;gap:14px;align-items:center}.sd-intro{margin:0 0 18px;color:#5d5860;font-size:15.5px}.sd-intro p{margin:0}.sd-lb{width:78px;flex:none}.sd-lb svg,.sd-lb img{display:block;width:100%;height:auto}
 .sd-tutor>div:last-child{min-width:0;flex:1}
 .sd-tutor b.t{display:block;font-size:16px;margin-bottom:4px}
@@ -141,7 +147,7 @@ let i=0,st=[],reloj=null,sel=null;
 const top=()=>{const r=app.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6){try{app.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){app.scrollIntoView()}}};
 function intro(){
   detener();i=0;st=D.r.map(()=>({fase:'r1',s1:null,s2:null,t:0}));
-  app.innerHTML='<p class="sd-et sd-i">Prueba gratis · '+esc(D.examen)+'</p><h2 class="sd-i">3 preguntas reales del simulador</h2>'+
+  app.innerHTML='<p class="sd-et sd-i">Prueba gratis · '+esc(D.examen)+'</p><h2 class="sd-i">5 preguntas reales del simulador</h2>'+
    '<div class="sd-hola sd-intro"><div class="sd-lb">'+LB({mentor:true,animo:'feliz'})+'</div><p>'+esc(D.secciones)+'. El reloj corre al ritmo del examen y solo en tu primer intento. Si fallas, Vorka Wolf te da una pista y otra oportunidad.</p></div>'+
    '<button class="sd-btn pm" type="button" id="sd-ir">Empezar la prueba</button>';
   document.getElementById('sd-ir').onclick=()=>{pregunta();top()};
@@ -172,7 +178,7 @@ function tutor(){
   const ok=s.s1===r.k||s.s2===r.k,t=s.s1===r.k?'¡Correcto a la primera!':s.s2===r.k?'Bien, lo lograste en el segundo intento':s.sinTiempo?'Se acabó el tiempo en este reactivo':'Esta era la respuesta correcta';
   const cara=s.s1===r.k?LB({animo:'festejo'}):s.s2===r.k?LB({animo:'feliz'}):LB({mentor:true,animo:s.sinTiempo?'sorprendido':'tranquilo'});
   return '<div class="sd-tutor '+(ok?'bien':'sol')+'" role="status"><div class="i lb">'+cara+'</div><div><b class="t">'+t+'</b><p>Respuesta: <b>'+L[r.k]+') '+rico(r.o[r.k])+'</b></p>'+
-   '<details'+(s.s1===r.k?'':' open')+'><summary>Solución paso a paso</summary><ol>'+r.pa.map(x=>'<li>'+rico(x)+'</li>').join('')+'</ol><div class="sd-regla"><span>La regla</span>'+rico(r.rg)+'</div></details></div></div>'+
+   '<details'+(s.s1===r.k?'':' open')+'><summary>Solución paso a paso</summary><ol>'+r.pa.map(x=>'<li>'+rico(x)+'</li>').join('')+'</ol><div class="sd-regla"><span>La regla</span>'+rico(r.rg)+'</div></details>'+(r.v?'<p class="sd-vid">▶ En el simulador este tema trae su video explicado: <b>'+esc(r.v.t)+'</b> ('+mmss(r.v.d)+')</p>':'')+'</div></div>'+
    '<div class="sd-acc"><button class="sd-btn" type="button" id="sd-sig">'+(i<N-1?'Siguiente':'Ver mi mini reporte')+'</button></div>';
 }
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -193,6 +199,22 @@ app.addEventListener('submit',function(e){var f=e.target.closest('#sd-lead');if(
   .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){if(x.ok){f.innerHTML='<b>¡Listo! Revisa tu correo.</b><span>Si no lo ves en unos minutos, busca en spam o promociones.</span>'}else{msg((x.j&&x.j.error)||'No pudimos mandarlo. Intenta de nuevo.');b.disabled=false;b.textContent='Mándamelo'}})
   .catch(function(){msg('Sin conexión. Intenta de nuevo.');b.disabled=false;b.textContent='Mándamelo'});
 });
+// Cupón de la prueba: 15 % por 2 horas, uno por navegador mientras siga vigente (POST /api/simulador/prueba/codigo)
+const APP=String(D.ruta).split('/')[1],K_CUP='sd_cupon_'+APP;
+function cupon(){
+  const caja=document.getElementById('sd-cupon');if(!caja)return;
+  let iv=null;
+  const pinta=c=>{const fin=Date.parse(c.hasta);
+    caja.innerHTML='<b>Tu '+c.pct+' % de descuento por terminar la prueba</b><span class="sd-cup-c">'+esc(c.codigo)+'</span><span>Vence en <b id="sd-cup-t" class="num"></b> · un solo uso</span>'+
+      '<a class="sd-btn pm" href="'+D.ruta+'?plan=paquete&cupon='+encodeURIComponent(c.codigo)+REF+'#comprar" target="_top">Usar mi '+c.pct+' %</a>';
+    const tick=()=>{const s=Math.max(0,Math.round((fin-Date.now())/1000));const t=document.getElementById('sd-cup-t');if(!t){clearInterval(iv);return}
+      t.textContent=Math.floor(s/3600)+':'+('0'+Math.floor(s%3600/60)).slice(-2)+':'+('0'+s%60).slice(-2);if(!s){clearInterval(iv);caja.innerHTML='<p class="sd-nota">Tu código ya venció.</p>'}};
+    iv=setInterval(tick,1000);tick()};
+  let c=null;try{c=JSON.parse(localStorage.getItem(K_CUP)||'null')}catch(e){}
+  if(c&&Date.parse(c.hasta)>Date.now()+60e3)return pinta(c);
+  fetch('/api/simulador/prueba/codigo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:APP})})
+    .then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.codigo){caja.remove();return}try{localStorage.setItem(K_CUP,JSON.stringify(j))}catch(e){}pinta(j)}).catch(()=>caja.remove());
+}
 function reporte(){
   detener();
   const a1=st.filter((s,k)=>s.s1===D.r[k].k).length,a2=st.filter((s,k)=>s.s1!==D.r[k].k&&s.s2===D.r[k].k).length;
@@ -200,13 +222,15 @@ function reporte(){
   app.innerHTML='<div class="sd-hola"><div class="sd-lb">'+LB({animo:a1===N?'festejo':a1+a2>=2?'feliz':'pensando'})+'</div><div><p class="sd-et">Así te fue</p><h2>'+(a1===N?'Las '+N+' a la primera':a1+' de '+N+' a la primera'+(a2?', '+a2+' con la pista':''))+'</h2></div></div>'+
    '<ul class="sd-res">'+D.r.map((r,k)=>{const s=st[k],c=s.s1===r.k?'si':s.s2===r.k?'dos':'no';return '<li><span class="m '+c+'" aria-label="'+(c==='si'?'A la primera':c==='dos'?'En el segundo intento':'Fallada')+'">'+(c==='si'?'✓':c==='dos'?'2':'✕')+'</span><span><b>'+esc(r.s)+'</b><small>'+esc(r.t)+'</small></span><time>'+mmss(s.t)+'</time></li>'}).join('')+'</ul>'+
    (fallas.length?'<h3 class="sd-h3">Qué reforzar</h3><div class="sd-ref">'+fallas.map(r=>'<div><b>'+esc(r.t)+'</b>'+esc(r.c)+'</div>').join('')+'</div>':'')+
+   '<div class="sd-cupon" id="sd-cupon" role="status"></div>'+
    '<p class="sd-nota">'+esc(D.mas)+' Adentro armas tu propio lobito, que te acompaña con tu racha de días y tus logros.</p>'+
    '<form class="sd-lead" id="sd-lead" novalidate><b>¿Te mandamos tu resultado y un plan de 7 días?</b><span>Gratis, a tu correo, con un consejo para lo que más te conviene reforzar.</span>'+
    '<input name="nombre" placeholder="Tu nombre" autocomplete="name" maxlength="80"><input name="email" type="email" inputmode="email" placeholder="Tu correo" autocomplete="email" maxlength="254"><input name="whatsapp" type="tel" inputmode="tel" placeholder="WhatsApp (opcional)" maxlength="20">'+
    '<input name="sitio" class="sd-trampa" tabindex="-1" autocomplete="off" aria-hidden="true">'+
    '<label class="sd-acepto"><input type="checkbox" name="acepto"><span>Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a> y que me escriban por correo.</span></label>'+
    '<button class="sd-btn" type="submit">Mándamelo</button><p class="sd-msg" role="status"></p></form>'+
-   '<a class="sd-btn pm" href="'+D.ruta+'?plan=paquete'+REF+'#comprar" target="_top">Quiero el simulador completo</a><button class="sd-btn sd-sec" type="button" id="sd-otra">Volver a empezar</button>';
+   '<a class="sd-btn sd-sec" href="'+D.ruta+'?plan=paquete'+REF+'#comprar" target="_top">Ver los planes</a><button class="sd-btn sd-sec" type="button" id="sd-otra">Volver a empezar</button>';
+  cupon();
 }
 intro();
 })();`;
@@ -215,7 +239,7 @@ intro();
 function demo({ examen, nombre, titulo, texto, data }) {
   return {
     titulo, texto,
-    prueba: ['El cronómetro al ritmo del examen real, que se pausa mientras lees la pista', 'Si fallas, el tutor te da una pista y otro intento; luego, la solución paso a paso', 'Al final, cómo te fue y qué tema reforzar'],
+    prueba: ['El cronómetro al ritmo del examen real, que se pausa mientras lees la pista', 'Si fallas, el tutor te da una pista y otro intento; luego, la solución paso a paso', 'Al final, cómo te fue, qué tema reforzar y un 15 % de descuento por 2 horas'],
     cta: `Quiero el ${nombre}`,
     css: CSS, html: HTML,
     js: `window.SD=${JSON.stringify({ examen, ...data }).replace(/</g, '\\u003c')};` + LOBO_JS + JS,
@@ -228,59 +252,59 @@ const mas = () => 'En el simulador tienes este mismo tutor en cada pregunta, pre
 const NOM_PAA = Object.fromEntries(SECCIONES_PAA.map(s => [s.id, s.nombre]));
 const SEG_PAA = Object.fromEntries(SECCIONES_PAA.map(s => [s.id, s.minutos * 60 / s.reactivos]));
 const paa = demo({ examen: 'PAA', nombre: 'Simulador PAA',
-  titulo: 'Contesta 3 preguntas tipo PAA con cronómetro y tutor.',
-  texto: 'Preguntas reales del banco del simulador: Lectura, Matemáticas e Inglés. Si fallas, el tutor te da una pista; al final ves qué reforzar.',
-  data: { secciones: 'Lectura, Matemáticas e Inglés', ruta: '/simulador-paa/', mas: mas('simulador-paa'),
-    r: tomar({ R: REACTIVOS_PAA, T: TEMAS_PAA }, ['L4-voc-7', 'M2-ari-3', 'E2-str-5'], NOM_PAA, s => SEG_PAA[s]) } });
+  titulo: 'Contesta 5 preguntas tipo PAA con cronómetro y tutor.',
+  texto: 'Preguntas reales del banco del simulador: Lectura, Redacción, Matemáticas e Inglés. Si fallas, el tutor te da una pista; al final ves qué reforzar.',
+  data: { secciones: 'Lectura, Redacción, Matemáticas e Inglés', ruta: '/simulador-paa/', mas: mas('simulador-paa'),
+    r: tomar({ R: REACTIVOS_PAA, T: TEMAS_PAA }, ['L4-voc-7', 'R-ort-4', 'M2-ari-3', 'E2-str-5', 'M3-ari-1'], NOM_PAA, s => SEG_PAA[s], 'simulador-paa') } });
 
 // UNAM: 1.5 min por reactivo (unam.js › MIN_POR_REACTIVO: 120 reactivos en 3 horas)
 const unam = demo({ examen: 'UNAM', nombre: 'Simulador UNAM',
-  titulo: 'Contesta 3 preguntas del examen UNAM con cronómetro.',
+  titulo: 'Contesta 5 preguntas del examen UNAM con cronómetro.',
   texto: 'Preguntas reales del banco del simulador, al ritmo del examen: 1.5 minutos por reactivo. Si fallas, el tutor te da una pista.',
-  data: { secciones: 'Matemáticas, Física y Español', ruta: '/simulador-unam/', mas: mas('simulador-unam'),
-    r: tomar(juntar([U_MAT, U_FIS, U_ESP]), ['U-mat-3', 'U-fis-1', 'U-esp-42'],
-      { matematicas: 'Matemáticas', fisica: 'Física', espanol: 'Español' }, () => 90) } });
+  data: { secciones: 'Matemáticas, Física, Español, Química y Biología', ruta: '/simulador-unam/', mas: mas('simulador-unam'),
+    r: tomar(juntar([U_MAT, U_FIS, U_ESP, U_QUI, U_BIO]), ['U-mat-3', 'U-fis-1', 'U-esp-42', 'U-qui-20', 'U-bio-14'],
+      { matematicas: 'Matemáticas', fisica: 'Física', espanol: 'Español', quimica: 'Química', biologia: 'Biología' }, () => 90) } });
 
 // ECOEMS: minutos ÷ reactivos de cada materia en el examen (ecoems.js › MATERIA: 22 min para 16 en las habilidades, 17 para 12)
-const SEG_ECOEMS = { habilidad_verbal: 22 * 60 / 16, habilidad_matematica: 22 * 60 / 16, biologia: 17 * 60 / 12 };
+const SEG_ECOEMS = { habilidad_verbal: 22 * 60 / 16, habilidad_matematica: 22 * 60 / 16, biologia: 17 * 60 / 12, matematicas: 17 * 60 / 12, quimica: 17 * 60 / 12 };
 const ecoems = demo({ examen: 'ECOEMS', nombre: 'Simulador ECOEMS',
-  titulo: 'Contesta 3 preguntas tipo ECOEMS con cronómetro.',
+  titulo: 'Contesta 5 preguntas tipo ECOEMS con cronómetro.',
   texto: 'Preguntas reales del banco del simulador: habilidad verbal, habilidad matemática y Biología. Si fallas, el tutor te da una pista.',
-  data: { secciones: 'Habilidad verbal, habilidad matemática y Biología', ruta: '/simulador-ecoems/', mas: mas('simulador-ecoems'),
-    r: tomar(juntar([E_HV, E_HM, E_BIO]), ['E-hv-23', 'E-hm-7', 'E-bio-7'],
-      { habilidad_verbal: 'Habilidad verbal', habilidad_matematica: 'Habilidad matemática', biologia: 'Biología' }, s => SEG_ECOEMS[s]) } });
+  data: { secciones: 'Habilidad verbal, habilidad matemática, Matemáticas, Biología y Química', ruta: '/simulador-ecoems/', mas: mas('simulador-ecoems'),
+    r: tomar(juntar([E_HV, E_HM, E_BIO, E_MAT, E_QUI]), ['E-hv-23', 'E-hm-7', 'E-mat-4', 'E-bio-7', 'E-qui-14'],
+      { habilidad_verbal: 'Habilidad verbal', habilidad_matematica: 'Habilidad matemática', biologia: 'Biología', matematicas: 'Matemáticas', quimica: 'Química' }, s => SEG_ECOEMS[s]) } });
 
 // Prepa UG (EXANI-I, 3 opciones): minutos ÷ reactivos de cada área (prepa-ug.js › AREA)
-const SEG_UG = { redaccion_indirecta: 51 * 60 / 30, pensamiento_matematico: 67 * 60 / 40, pensamiento_cientifico: 51 * 60 / 30 };
+const SEG_UG = { redaccion_indirecta: 51 * 60 / 30, pensamiento_matematico: 67 * 60 / 40, pensamiento_cientifico: 51 * 60 / 30, ingles: 50 * 60 / 30 };
 const prepaUg = demo({ examen: 'prepa UG (EXANI-I)', nombre: 'Simulador prepa UG',
-  titulo: 'Contesta 3 preguntas tipo EXANI-I con cronómetro.',
+  titulo: 'Contesta 5 preguntas tipo EXANI-I con cronómetro.',
   texto: 'Preguntas reales del banco del simulador para la prepa de la UG: Redacción indirecta, Pensamiento matemático y Pensamiento científico.',
-  data: { secciones: 'Redacción indirecta, Pensamiento matemático y Pensamiento científico', ruta: '/simulador-prepa-ug/', mas: mas('simulador-prepa-ug'),
-    r: tomar(juntar([G_RED, G_MAT, G_USO, G_CIE]), ['UG-red-47', 'UG-mat-38', 'UG-cie-14'],
-      { redaccion_indirecta: 'Redacción indirecta', pensamiento_matematico: 'Pensamiento matemático', pensamiento_cientifico: 'Pensamiento científico' }, s => SEG_UG[s]) } });
+  data: { secciones: 'Redacción indirecta, Pensamiento matemático, Pensamiento científico e Inglés', ruta: '/simulador-prepa-ug/', mas: mas('simulador-prepa-ug'),
+    r: tomar(juntar([G_RED, G_MAT, G_USO, G_CIE, G_ING]), ['UG-red-47', 'UG-mat-38', 'UG-cie-14', 'UG-ing-56', 'UG-mat-39'],
+      { redaccion_indirecta: 'Redacción indirecta', pensamiento_matematico: 'Pensamiento matemático', pensamiento_cientifico: 'Pensamiento científico', ingles: 'Inglés' }, s => SEG_UG[s]) } });
 
 // EXANI-II: 168 reactivos en 4.5 h (exani-ii.js › MIN_POR_REACTIVO), parejo en todas las secciones
 const exani = demo({ examen: 'EXANI-II', nombre: 'Simulador EXANI-II',
-  titulo: 'Contesta 3 preguntas tipo EXANI-II con cronómetro.',
+  titulo: 'Contesta 5 preguntas tipo EXANI-II con cronómetro.',
   texto: 'Preguntas reales del banco del simulador: Redacción indirecta, Pensamiento matemático y un módulo de Biología. Si fallas, el tutor te da una pista.',
   data: { secciones: 'Redacción indirecta, Pensamiento matemático y Biología', ruta: '/simulador-exani-ii/', mas: mas('simulador-exani-ii'),
-    r: tomar(juntar([X_RED, X_MAT, X_BIO]), ['EX2-red-26', 'EX2-mat-5', 'EX2-bio-3'],
+    r: tomar(juntar([X_RED, X_MAT, X_BIO]), ['EX2-red-26', 'EX2-mat-5', 'EX2-bio-3', 'EX2-mat-16', 'EX2-bio-22'],
       { redaccion_indirecta: 'Redacción indirecta', pensamiento_matematico: 'Pensamiento matemático', biologia: 'Biología' }, () => 270 * 60 / 168) } });
 
 // EXCOBA: «en promedio, tienes un minuto para contestar cada pregunta» (excoba.js › MIN_POR_REACTIVO)
 const excoba = demo({ examen: 'EXCOBA', nombre: 'Simulador EXCOBA',
-  titulo: 'Contesta 3 preguntas tipo EXCOBA con cronómetro.',
+  titulo: 'Contesta 5 preguntas tipo EXCOBA con cronómetro.',
   texto: 'Preguntas reales del banco del simulador: Matemáticas de primaria, Español y Ciencias naturales de secundaria. Si fallas, el tutor te da una pista.',
   data: { secciones: 'Matemáticas de primaria, Español y Ciencias naturales de secundaria', ruta: '/simulador-excoba/', mas: mas('simulador-excoba'),
-    r: tomar(juntar([C_PM, C_SE, C_SN]), ['EXC-pm-4', 'EXC-se-15', 'EXC-sn-3'],
+    r: tomar(juntar([C_PM, C_SE, C_SN]), ['EXC-pm-4', 'EXC-se-15', 'EXC-sn-3', 'EXC-pm-31', 'EXC-se-14'],
       { pri_matematicas: 'Matemáticas (primaria)', sec_espanol: 'Español (secundaria)', sec_ciencias_naturales: 'Ciencias naturales (secundaria)' }, () => 60) } });
 
 // IPN: 140 reactivos en 3 horas (ipn.js); su banco usa los reactivos de la UNAM en las materias del IPN
 const ipn = demo({ examen: 'IPN', nombre: 'Simulador IPN',
-  titulo: 'Contesta 3 preguntas tipo IPN con cronómetro.',
+  titulo: 'Contesta 5 preguntas tipo IPN con cronómetro.',
   texto: 'Preguntas reales del banco del simulador: Matemáticas, Física y Química, al ritmo del examen. Si fallas, el tutor te da una pista.',
-  data: { secciones: 'Matemáticas, Física y Química', ruta: '/simulador-ipn/', mas: mas('simulador-ipn'),
-    r: tomar(juntar([U_MAT, U_FIS, U_QUI]), ['U-mat-3', 'U-fis-1', 'U-qui-4'],
-      { matematicas: 'Matemáticas', fisica: 'Física', quimica: 'Química' }, () => 180 * 60 / 140) } });
+  data: { secciones: 'Matemáticas, Física, Química y Biología', ruta: '/simulador-ipn/', mas: mas('simulador-ipn'),
+    r: tomar(juntar([U_MAT, U_FIS, U_QUI, U_BIO]), ['U-mat-3', 'U-fis-1', 'U-qui-4', 'U-bio-14', 'U-mat-29'],
+      { matematicas: 'Matemáticas', fisica: 'Física', quimica: 'Química', biologia: 'Biología' }, () => 180 * 60 / 140) } });
 
 export default { paa, unam, ecoems, 'prepa-ug': prepaUg, 'exani-ii': exani, excoba, ipn };

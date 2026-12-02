@@ -82,7 +82,7 @@ describe('páginas', () => {
   it('la página de venta presenta a la manada y guarda la universidad que trae la liga', async () => {
     const html = await (await pedir('/simulador-paa/')).text();
     expect(html).toContain('id="manada"');
-    expect(html).toContain('Vorka Wolf te da la pista');
+    expect(html).toContain('Si fallas, te da una pista');
     expect(html).toContain('vk_uni_pendiente');
     expect(html).toContain('var LOBO');   // la prueba de 3 preguntas también lleva a Vorka Wolf
   });
@@ -124,5 +124,23 @@ describe('la manada en la cuenta (migración 0103)', () => {
   it('sin acceso no guarda nada', async () => {
     cookie = '';
     expect((await pedir('/api/simulador-paa/dia', { dia: hoy })).status).toBe(401);
+  });
+});
+
+describe('cupón de la prueba gratis (15 % por 2 horas)', () => {
+  it('da un código de un solo uso que vence en 2 horas y sirve en la compra', async () => {
+    const env = { DB: d1(), SITE_URL: 'https://vorka.mx', DOWNLOAD_TOKEN_SECRET: 's'.repeat(64) };
+    const pedir = body => worker.fetch(new Request('https://vorka.mx/api/simulador/prueba/codigo', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '1.2.3.4' }, body: JSON.stringify(body) }), env);
+    const r = await pedir({ app: 'simulador-paa' });
+    expect(r.status).toBe(200);
+    const j = await r.json();
+    expect(j.codigo).toMatch(/^PR-[A-Z2-9]{6}$/);
+    expect(j.pct).toBe(15);
+    expect(Math.abs(Date.parse(j.hasta) - Date.now() - 2 * 3600e3)).toBeLessThan(60e3);
+    const f = env.DB.raw.prepare('SELECT pct, max_usos, activo FROM codigos_descuento WHERE codigo = ?').get(j.codigo);
+    expect(f).toEqual({ pct: 15, max_usos: 1, activo: 1 });
+    expect((await pedir({ app: 'otro' })).status).toBe(404);
+    for (let i = 0; i < 4; i++) await pedir({ app: 'simulador-paa' });
+    expect((await pedir({ app: 'simulador-paa' })).status).toBe(429);   // máximo 5 por IP al día
   });
 });
