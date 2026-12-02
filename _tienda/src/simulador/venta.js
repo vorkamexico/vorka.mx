@@ -9,9 +9,50 @@ import { oferta, ofertas, migas } from '../seo.js';
 import { resenasDe, ldResenas, seccionResenas } from '../resenas.js';
 import { seccionTestimonios } from '../testimonios.js';
 import { seccionGuias } from './guias.js';
-import { heroMarca, seccionQueEs, colorDe, MARCAS, CSS_MARCA, CSS_SECCIONES } from '../marca-producto.js';
+import { heroMarca, colorDe, MARCAS, CSS_MARCA, CSS_SECCIONES } from '../marca-producto.js';
 import { demoDe } from '../demos/index.js';
 import { VIDEOS } from './videos.generado.js';
+import { loboSVG } from './lobo.js';
+
+// La manada (dic 2026): Vorka Wolf, la mascota de Vorka, da las pistas; cada estudiante arma su lobito, que festeja sus
+// aciertos y lleva su racha y sus logros. Sección propia de la página, igual en los 7 simuladores.
+const semanaDemo = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => `<li${i < 4 ? ' class="si"' : i === 4 ? ' class="hoy"' : ''}>${d}</li>`).join('');
+export const CSS_MANADA = `
+.sv-manada-g{display:grid;gap:16px;margin-top:28px}
+@media(min-width:900px){.sv-manada-g{grid-template-columns:repeat(3,1fr)}}
+.sv-mn{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sombra)}
+.sv-mn .lobo{width:128px;height:auto;display:block;margin:0 auto 12px;background:#F4F2EF;border-radius:50%;padding:6px}
+.sv-mn h3{font-size:17px;letter-spacing:-.02em;margin:4px 0 6px}.sv-mn p{color:var(--fg-2);font-size:15px;margin:0}
+.sv-mn-sem{list-style:none;margin:14px 0 0;padding:0;display:flex;gap:6px;justify-content:center}
+.sv-mn-sem li{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--fg-2)}
+.sv-mn-sem li.si{background:#6B2A85;color:#fff}.sv-mn-sem li.hoy{box-shadow:inset 0 0 0 2px #6B2A85;color:#6B2A85}
+.sv-camino{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.sv-camino div{text-align:center}.sv-camino .lobo{width:min(112px,100%);height:auto;display:block;margin:0 auto 8px;background:#F4F2EF;border-radius:50%;padding:5px}
+.sv-camino b{display:block;font-size:14.5px;letter-spacing:-.01em}.sv-camino small{display:block;color:var(--fg-2);font-size:13px;line-height:1.35;margin-top:2px}
+.sv-hero-lobos{display:none}@media(max-width:959px){.sv-hero-lobos{display:flex;gap:6px;align-items:center;margin:18px 0 0;color:var(--fg-2);font-size:14.5px;line-height:1.35;text-decoration:none}.sv-hero-lobos .lobo{width:62px;flex:none;height:auto;background:#F4F2EF;border-radius:50%;padding:3px}.sv-hero-lobos span{margin-left:6px}}
+.sv-paso-lobos figure{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;background:#F4F2EF;padding:14px}
+.sv-paso-lobos figure .lobo{width:31%;height:auto;object-fit:contain}.sv-paso-lobos .sv-mn-sem{width:100%;margin:4px 0 0}
+.sv-precio-o{color:var(--fg-2)}.sv-estrellas{margin:8px 0 0;font-size:14.5px;color:var(--fg-2)}.sv-estrellas a{color:inherit}.sv-estrellas b{color:#B7791F;letter-spacing:1px}
+.rs-sec + .t-sec{padding-top:0}
+.sv-h2 .del{font-weight:300}.sv-h2 em{font-style:normal;color:#6B2A85}
+`;
+function seccionDentro(nombre, img) {
+  const yo = o => loboSVG({ pelaje: 'canela', playera: 'morado', ...o });
+  return `<section class="t-sec suave" id="dentro" aria-labelledby="sv-dentro-t"><div class="marco"><span id="manada"></span>
+  <h2 class="sv-h2" id="sv-dentro-t"><span class="del">Del primer simulacro </span><em>al día del examen</em></h2>
+  <p class="lead" style="margin-top:10px">Así se ve por dentro el ${esc(nombre)}. Practicas acompañado: Vorka Wolf te da pistas cuando fallas y tu lobito festeja cada avance.</p>
+  <div class="sv-camino" aria-label="Así cambia tu lobito mientras avanzas">
+    <div>${yo({ animo: 'pensando' })}<b>Tu primer simulacro</b><small>Ves qué temas te faltan</small></div>
+    <div>${yo({ animo: 'feliz' })}<b>Practicas lo que te falta</b><small>Tu medidor empieza a subir</small></div>
+    <div>${yo({ animo: 'festejo' })}<b>El día del examen</b><small>Llegas sabiendo qué esperar</small></div>
+  </div>
+  <div class="sv-pasos">
+    <article class="sv-paso"><figure><img src="${img.paso2 || img.og}" alt="Pista del tutor después del primer error" loading="lazy" width="${img.paso2 ? 1600 : 1200}" height="${img.paso2 ? 1000 : 630}"></figure><div><h3>Si fallas, te da una pista</h3><p>Vorka Wolf no te da la respuesta: te da una pista de método y otro intento. Si vuelves a fallar, te explica paso a paso y la regla que hay detrás.</p></div></article>
+    <article class="sv-paso"><figure><img src="${img.reporte}" alt="Reporte con medidor de preparación, resultado por sección y aciertos por tema" loading="lazy" width="1600" height="900"></figure><div><h3>Sabes qué tan listo estás</h3><p>Al terminar cada simulacro ves tu medidor de 0 a 100, tu resultado por sección y los temas que más te restan, con un botón para practicarlos.</p></div></article>
+    <article class="sv-paso sv-paso-lobos"><figure>${loboSVG({ pelaje: 'gris', playera: 'azul', animo: 'festejo' })}${loboSVG({ mentor: true, animo: 'feliz' })}${loboSVG({ pelaje: 'carbon', playera: 'rojo', animo: 'feliz' })}<ol class="sv-mn-sem" aria-hidden="true">${semanaDemo}</ol></figure><div><h3>Arma tu lobito y lleva tu racha</h3><p>Eliges su pelaje, su playera y su nombre. Ves qué días practicaste, cuántos llevas seguidos y los logros que vas ganando.</p></div></article>
+  </div>
+</div></section>`;
+}
 
 // La prueba va en una tarjeta clara (su motor usa colores fijos de fondo blanco, también en tema oscuro). En celular la compra
 // queda primero, justo debajo del inicio; en compu, la prueba a la izquierda y la compra fija a la derecha.
@@ -53,6 +94,8 @@ const CSS_ORDEN = `<style>
 .sv-app svg{width:18px;height:18px;color:var(--verde);flex:none;margin-top:3px}
 .sv .cab .h2{margin-top:0}
 </style>`;
+// Quien llega desde la página de su universidad (?uni=udem) deja esa meta lista para cuando entre a la app
+const UNI_PENDIENTE = `;(function(){try{var u=new URLSearchParams(location.search).get('uni');if(u&&/^[a-z0-9-]{2,30}$/.test(u))localStorage.setItem('vk_uni_pendiente',u)}catch(e){}})();`;
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i;
 const CSS = `<style>
 .sv-hero{padding:clamp(12px,3vw,40px) 0 clamp(40px,5vw,64px)}
@@ -222,7 +265,7 @@ const CSS_PAPAS = `<style>.sv-papas-g{display:grid;gap:18px}@media(min-width:900
 // «Todo el temario»: cada sección (o materia) con sus temas y si tiene video explicado. Sale del banco real del simulador,
 // así que siempre está al día. Solo temas con al menos un reactivo. Sin cantidades de reactivos (regla: no se publica el
 // tamaño del banco en las páginas de venta).
-export function seccionTemario(sim) {
+export function seccionTemario(sim, extra = '') {
   const B = sim.BANCO; if (!B?.TEMAS || !B?.REACTIVOS) return '';
   const cuenta = {}; for (const r of B.REACTIVOS) if (r.tema) cuenta[r.tema] = (cuenta[r.tema] || 0) + 1;
   const conVideo = new Set((VIDEOS[sim.APP] || []).filter(x => !x.borrador).map(x => x.tema));
@@ -235,20 +278,14 @@ export function seccionTemario(sim) {
   const tamExamen = (B.SECCIONES_EXAMEN || B.SECCIONES).reduce((a, s) => a + (s.reactivos || 0), 0);
   const vecesExamen = tamExamen ? Math.floor(B.REACTIVOS.length / tamExamen) : 0;
   const numTxt = n => ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'][n] || String(n);
-  const app = [
-    ['📚', 'Estudia tema por tema', `Todo el temario de abajo, cada tema con su explicación paso a paso${nVid ? ' y su video' : ''}. Eliges qué repasar y el tutor te da una pista cuando fallas.`],
-    ['➕', 'Preguntas de sobra', vecesExamen >= 2 ? `Te alcanzan para hacer el examen completo ${numTxt(vecesExamen)} veces sin repetir una sola pregunta, y aparte practicar por tema. Cada simulacro te trae primero las que no has visto.` : 'Cada simulacro te trae primero las preguntas que no has visto, y las que fallas vuelven para que las domines.'],
-    ['📱', 'Tu avance, como en un curso', 'Ves tu avance por materia: qué temas ya dominas y cuáles te faltan, en tu celular o en tu compu. Con el plan Completo, además, lo instalas como app en tu teléfono, con plan de estudio hasta tu examen, recordatorios y apuntes.'],
-  ];
+  const sobra = vecesExamen >= 2 ? ` Te alcanzan para hacer el examen completo ${numTxt(vecesExamen)} veces sin repetir una sola pregunta.` : '';
   return `<section class="t-sec" id="temario"><div class="marco">
-  <div class="cab"><span class="etiqueta">Más que un simulador</span><h2 class="h2">Es tu app de estudio, no solo un examen de práctica</h2></div>
-  <div class="sv-app">${app.map(([i, ti, tx]) => `<div class="sv-card"><span class="sv-app-i" aria-hidden="true">${i}</span><h3>${esc(ti)}</h3><p>${esc(tx)}</p></div>`).join('')}</div>
-  <div class="cab par" style="margin-top:34px"><div><span class="etiqueta">Lo que vas a estudiar</span><h2 class="h2">Todo el temario, tema por tema</h2></div>
-  <p class="lead">Esto es lo que trae el banco del ${esc(sim.titulo)}, ordenado como lo estudias. Con el plan de práctica eliges cualquier tema y lo repasas las veces que quieras; el tutor te da una pista cuando fallas.</p></div>
+  <div class="cab par"><div><h2 class="h2">Todo el temario, tema por tema</h2></div>
+  <p class="lead">Esto es lo que trae el ${esc(sim.titulo)}, ordenado como lo estudias.${sobra} Con la práctica ilimitada eliges cualquier tema y lo repasas las veces que quieras.</p></div>
   <p class="sv-tem-n"><span><b class="num">${grupos.length}</b>${grupos.length === 1 ? 'sección' : 'secciones'}</span><span><b class="num">${nTemas}</b>temas</span>${nVid ? (nVid === nTemas ? '<span>▶ todos con video explicado</span>' : `<span><b class="num">${nVid}</b>temas con video explicado</span>`) : ''}</p>
   <div class="sv-tem">${grupos.map((g, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(g.s.nombre)}<small>${g.temas.length} ${g.temas.length === 1 ? 'tema' : 'temas'}</small></summary>
     ${g.s.descripcion ? `<p class="sv-tem-d" style="margin:0 0 8px;color:var(--fg-2);font-size:14.5px">${esc(g.s.descripcion)}</p>` : ''}
-    <ul>${g.temas.map(x => `<li><b style="font-weight:600">${esc(x.nombre)}${x.video ? '<small class="sv-vid">▶ video</small>' : ''}</b></li>`).join('')}</ul></details>`).join('')}</div>
+    <ul>${g.temas.map(x => `<li><b style="font-weight:600">${esc(x.nombre)}${x.video ? '<small class="sv-vid">▶ video</small>' : ''}</b></li>`).join('')}</ul></details>`).join('')}${extra}</div>
 </div></section>`;
 }
 
@@ -292,30 +329,35 @@ export async function paginaVentaSimulador(sim, v, env, req, url) {
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: v.faq.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
     migas(sim.titulo, `${RUTA}/`),
   ];
-  const comparar = v.comparar.map(([t, a, b]) => `<tr><th scope="row">${esc(t)}</th><td>${a === true ? `<span class="sv-si">${CHECK}<span class="sr">Sí</span></span>` : esc(a)}</td><td>${b === true ? `<span class="sv-si">${CHECK}</span>` : b ? esc(b) : '<span class="sv-no" aria-label="No">—</span>'}</td></tr>`).join('');
   const img = v.imagenes;
   // Marca del producto (portadas v4): la clave es la ruta sin la diagonal (simulador-paa, simulador-unam…)
   const clave = RUTA.slice(1), color = colorDe(clave);
   const desde = planes.length ? planes.reduce((m, x) => x.prod.precio_centavos < m.prod.precio_centavos ? x : m) : null;
-  const precioHero = desde ? `Desde <b>${precio(desde.prod)}</b> · acceso inmediato` : prod ? `<b>${precioTxt}</b> · acceso inmediato` : 'Muy pronto en la tienda';
+  const precioHero = elegido && desde && desde !== elegido ? `<b>${precio(elegido.prod)}</b> con todo incluido <span class="sv-precio-o">· o desde ${precio(desde.prod)}</span>`
+    : desde ? `Desde <b>${precio(desde.prod)}</b> · acceso inmediato` : prod ? `<b>${precioTxt}</b> · acceso inmediato` : 'Muy pronto en la tienda';
   const q = v.queEs || {};
-  // Lo único gratis: la prueba de 3 preguntas (src/demos/simulador.js), dentro de la página
+  // Lo único gratis: la prueba de 5 preguntas (src/demos/simulador.js), dentro de la página
   const prueba = demoDe(clave);
   const conVideos = (VIDEOS[sim.APP] || []).some(x => !x.borrador);
+  const faqPagina = [
+    ...(q.texto ? [{ p: `¿Qué es el ${sim.titulo}?`, html: q.texto }] : []),
+    ...(q.para?.length ? [{ p: '¿Para quién es?', html: `<ul class="sv-para">${q.para.map(([t, d]) => `<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ul>` }] : []),
+    ...v.faq,
+  ];
   return pagina({ entrar: { url: '/descargas/reenviar?para=simulador', app: sim.titulo },
     titulo: v.tituloSEO, ruta: `${RUTA}/`, descripcion: v.descripcion, imagen: v.og,
     headers: cookie ? { 'set-cookie': cookie } : {},
-    script: (prod ? SCRIPT_COMPRA : '') + (prueba ? prueba.js : ''),
+    script: (prod ? SCRIPT_COMPRA : '') + (prueba ? prueba.js : '') + UNI_PENDIENTE,
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-<style>${CSS_MARCA}${CSS_SECCIONES}</style>${CSS}${CSS_ORDEN}${prueba ? `<style>${prueba.css}${CSS_PRUEBA}</style>` : ''}${v.css || ''}${prod ? CSS_PAPAS : ''}`,
+<style>${CSS_MARCA}${CSS_SECCIONES}${CSS_MANADA}</style>${CSS}${CSS_ORDEN}${prueba ? `<style>${prueba.css}${CSS_PRUEBA}</style>` : ''}${v.css || ''}${prod ? CSS_PAPAS : ''}`,
     cuerpo: `<div class="sv" style="--pm:${color};--pm-s:color-mix(in srgb,${color} 11%,#fff)">
 ${heroMarca(clave, {
   titular: TITULAR[clave],
   datos: [],
   apoyo: q.apoyo || v.hero.lead,
-  botones: prod ? `<a class="pm-btn sv-btn-grande" href="#comprar">Comprar ${FLECHA}</a>` : (prueba ? `<a class="pm-btn" href="#probar">Prueba 3 preguntas ${FLECHA}</a>` : ''),
+  botones: prod ? `<a class="pm-btn sv-btn-grande" href="#comprar">Comprar ${FLECHA}</a>` : (prueba ? `<a class="pm-btn" href="#probar">Prueba 5 preguntas ${FLECHA}</a>` : ''),
   antes: '',
-  despues: `<p class="pm-precio">${precioHero}</p>${prueba && prod ? '<p class="sv-o-prueba">¿Quieres verlo antes? <a href="#probar">Contesta 3 preguntas gratis</a></p>' : ''}`,
+  despues: `<p class="pm-precio">${precioHero}</p>${rs?.total ? `<p class="sv-estrellas"><a href="#resenas"><b aria-hidden="true">★★★★★</b> ${String(rs.promedio).replace('.', '.')} · ${rs.total === 1 ? '1 reseña verificada' : `${rs.total} reseñas verificadas`}</a></p>` : ''}${prueba && prod ? '<p class="sv-o-prueba">¿Quieres verlo antes? <a href="#probar">Contesta 5 preguntas gratis</a></p>' : ''}<a class="sv-hero-lobos" href="#dentro">${loboSVG({ mentor: true, animo: 'feliz', ansioso: true })}${loboSVG({ pelaje: 'canela', playera: 'morado', animo: 'festejo', ansioso: true })}<span>Vorka Wolf y tu lobito te acompañan en cada práctica</span></a>`,
 })}
 
 <section class="sv-zona"><div class="marco sv-hero-g">
@@ -326,7 +368,7 @@ ${heroMarca(clave, {
       <li>${CHECK}<span><b>Exámenes como el real.</b> Simulacros completos con cronómetro y preguntas distintas en cada intento.</span></li>
       <li>${CHECK}<span><b>Un tutor que te enseña.</b> Si fallas te da una pista; si vuelves a fallar, la solución paso a paso.</span></li>
       <li>${CHECK}<span><b>Sabes cuánto te falta.</b> Medidor de preparación de 0 a 100 y tu resultado por sección y tema.</span></li>
-      <li>${CHECK}<span><b>Un plan para el día del examen.</b> Con el plan Completo: plan de estudio con tu fecha, recordatorios en tu celular, apuntes y la app instalada en tu teléfono${conVideos ? ', además de videos que explican los temas' : ''}.</span></li>
+      <li>${CHECK}<span><b>Practicas acompañado.</b> Vorka Wolf te guía, tu lobito festeja tus avances y ves tu racha de días${conVideos ? '. Cada tema trae su video explicado' : ''}.</span></li>
     </ul>
   </div>
   ${prueba ? `<div class="sv-probar" id="probar">
@@ -340,54 +382,30 @@ ${heroMarca(clave, {
   </aside>
 </div></section>
 
-<section class="t-sec" id="como"><div class="marco">
-  <div class="cab"><h2 class="h2">Así funciona por dentro</h2></div>
-  <div class="sv-pasos">
-    <article class="sv-paso"><figure><img src="${img.paso2 || img.og}" alt="Pista del tutor después del primer error" loading="lazy" width="${img.paso2 ? 1600 : 1200}" height="${img.paso2 ? 1000 : 630}"></figure><div><h3>Si fallas, el tutor no te da la respuesta</h3><p>Primero te da una pista de método y otro intento. Si vuelves a fallar, ves la solución paso a paso y la regla que hay detrás, para que la siguiente la saques tú.</p></div></article>
-    <article class="sv-paso"><figure><img src="${img.reporte}" alt="Reporte del simulador con medidor de preparación, resultado por sección y aciertos por tema" loading="lazy" width="1600" height="900"></figure><div><h3>El medidor te dice qué tan listo estás</h3><p>Después de cada examen ves tu medidor de preparación de 0 a 100. ${esc(v.pasos[2][1])}</p></div></article>
-    <article class="sv-paso"><figure><img src="${img.paso1 || img.portada}" alt="" loading="lazy" width="1600" height="${img.paso1 ? 1000 : 1200}"></figure><div><h3>${esc(v.pasos[0][0])}</h3><p>${esc(v.pasos[0][1])} Cada intento prioriza preguntas que todavía no has visto, así que al repetir practicas de verdad.</p></div></article>
-  </div>
-</div></section>
+${seccionDentro(sim.titulo, img)}
+${seccionResenas(rs)}
+${seccionTestimonios(sim.APP, { titulo: rs?.total ? 'Más de quienes lo usan' : 'Lo que nos cuentan quienes lo usan' })}
+${v.antesRegalo || ''}
 ${diferencias}
+${seccionTemario(sim, v.estructura ? `<details><summary>Cuántas preguntas trae cada formato<small>${esc(v.estructura.titulo)}</small></summary><p class="sv-tem-d" style="margin:0 0 8px;color:var(--fg-2);font-size:14.5px">${v.estructura.lead}</p><div class="sv-tabla-w">${v.estructura.tabla}</div></details>` : '')}
 ${prod ? `<section class="t-sec suave sv-papas" aria-labelledby="sv-papas-t"><div class="marco"><div class="sv-papas-g">
   <div><h2 class="h2" id="sv-papas-t">¿Eres mamá o papá?</h2><p class="sv-papas-p">Muchas veces el simulador lo compra la familia. Esto es lo que te conviene saber.</p></div>
   <ul class="sv-papas-l">
     <li>${CHECK}<span><b>Sabes si de verdad está practicando.</b> Pídele que te enseñe su medidor de preparación: dice de 0 a 100 qué tan listo está y qué temas le faltan.</span></li>
-    <li>${CHECK}<span><b>Practica con un plan, no al azar.</b> Con el plan Completo arma su plan de estudio con la fecha de su examen y le llegan recordatorios a su celular.</span></li>
+    <li>${CHECK}<span><b>Practica con un plan.</b> Con el plan Completo arma su plan de estudio con la fecha de su examen y le llegan recordatorios a su celular.</span></li>
     <li>${CHECK}<span><b>Se lo puedes regalar.</b> Pagas tú, eliges «Para regalar» y le llega su propia liga para entrar con su correo.</span></li>
     <li>${CHECK}<span><b>Pago seguro y con factura.</b> Tarjeta u OXXO con Stripe; si necesitas factura, te la hacemos.</span></li>
   </ul>
   <div class="sv-papas-b"><a class="btn acento" href="?regalo=1#comprar">Regalárselo ${FLECHA}</a><a class="btn blanco" href="${esc(WHATSAPP_PAPAS)}" target="_blank" rel="noopener">Tengo una duda</a></div>
 </div></div></section>` : ''}
 ${v.despuesHero || ''}
-
-
-
-${seccionResenas(rs)}
-${seccionTestimonios(sim.APP)}
-<section class="t-sec suave" id="ayuda"><div class="marco sv-dos">
+<section class="t-sec" id="ayuda"><div class="marco sv-dos">
   <div class="sv-dos-t sv-pegado">
     <h2 class="h2">${esc(v.faqTitulo)}</h2>
     <div class="sv-ya"><p><b>¿Ya lo compraste o te lo regalaron?</b> Entra con el botón de tu correo. Si cambiaste de dispositivo o no encuentras el correo, te mandamos un enlace nuevo.</p><a class="btn blanco chico" href="/descargas/reenviar">Recibir mi enlace ${FLECHA}</a></div>
   </div>
-  <div class="t-faq">${v.faq.map(f => `<details><summary>${esc(f.p)}</summary><div>${esc(f.r)}</div></details>`).join('')}</div>
+  <div class="t-faq">${faqPagina.map(f => `<details><summary>${esc(f.p)}</summary><div>${f.html || esc(f.r)}</div></details>`).join('')}</div>
 </div></section>
-
-<section class="t-sec" id="incluye"><div class="marco">
-  <div class="cab"><h2 class="h2">Más que un examen de práctica</h2></div>
-  <div class="sv-grid">${v.incluye.map(x => `
-    <div class="sv-card"><h3>${esc(x.titulo)}${x.tag ? ` <small class="sv-tag${x.oro ? ' oro' : ''}">${esc(x.tag)}</small>` : ''}</h3><p>${esc(x.texto)}</p></div>`).join('')}
-  </div>
-  <div class="sv-tabla-w"><table class="sv-tabla sv-comp"><thead><tr><th scope="col">Lo que necesitas para prepararte</th><th scope="col">Simulador Vorka</th><th scope="col">Guía en PDF</th></tr></thead><tbody>${comparar}</tbody></table></div>
-</div></section>
-${seccionTemario(sim)}
-<section class="t-sec suave" id="estructura"><div class="marco">
-  <div class="cab par"><div><h2 class="h2">${esc(v.estructura.titulo)}</h2></div>
-  <p class="lead">${v.estructura.lead}</p></div>
-  <div class="sv-tabla-w">${v.estructura.tabla}</div>
-</div></section>
-${v.antesRegalo || ''}
-${seccionQueEs(clave, { titulo: v.hero.h1, texto: q.texto || esc(v.hero.lead), para: q.para || [] })}
 ${seccionGuias(RUTA.slice(1))}
 ${prod ? `<section class="t-sec sv-final"><div class="marco">
   <h2 class="h2">Llega al examen sabiendo <em class="sv-em">qué esperar</em></h2>

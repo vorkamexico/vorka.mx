@@ -79,7 +79,7 @@ describe('EXANI-II por universidad', () => {
       expect(html).toContain('No estamos afiliados');
     }
     expect(await paginaExaniUniversidad({ DB: d1() }, 'no-existe')).toBe(null);
-  });
+  }, 30000);   // arma una base de datos por universidad: en la Mac tarda más de 5 s
 
   it('«¿Cuál te sirve?» manda la UAQ y la UG a EXCOBA (no EXANI-II) y la BUAP al simulador', async () => {
     const html = await (await paginaSelector()).text();

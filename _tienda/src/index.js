@@ -3,7 +3,7 @@
 import { itemsCatalogo, mensajeCatalogo, ligaCatalogo, PORTADA_CATALOGO } from './catalogo-compartir.js';
 import { WorkerEntrypoint } from 'cloudflare:workers';
 import { json, fail } from './util.js';
-import { listarProductos } from './modelo.js';
+import { listarProductos, dentroDelLimite, purgarEventos } from './modelo.js';
 import { checkout } from './checkout.js';
 import { configMeta, eventoNavegador } from './meta.js';
 import { webhook } from './webhook.js';
@@ -57,7 +57,7 @@ import { NIVELES, PCT_EXTRA, PCT_TOPE, FACTOR_EQUIPO } from './puntos-reglas.js'
 import * as retiros from './puntos-retiros.js';
 import { resumenEmbajadores, embajador, cambiarPatrocinador } from './embajadores.js';
 import { cuponesRegalo, crearCuponesRegalo, revocarCuponesRegalo, enviarCuponRegalo, anonimizarCuponesViejos, borrarDatosCupon, buscarDatosCuponCorreo, borrarDatosCuponCorreo } from './cupones-regalo.js';
-import { seguimientoDiagnosticos, pedirPuntajes, bajaSeguimiento, paginaPuntajeRuta, puntajesPanel, registrarPrueba } from './simulador/seguimiento.js';
+import { seguimientoDiagnosticos, pedirPuntajes, bajaSeguimiento, paginaPuntajeRuta, puntajesPanel, registrarPrueba, codigoPrueba } from './simulador/seguimiento.js';
 import { pedirResenas, paginaResenaGet, paginaResenaPost, bajaResenas, resenasPanel, decidirResena, resenasPorAprobar, pedirResenaPublica } from './resenas.js';
 import { rutasTests, metricasTests, mandarRecordatorios, borrarDatosTests, limpiarTests } from './tests/index.js';
 import { panelTests, gruposTests, ligaPanelTests, reenviarPanelTests, buscarDatosTestsCorreo, borrarDatosTestsCorreo, bitacoraTests } from './tests/panel.js';
@@ -395,6 +395,8 @@ export default {
     if (esHoraDeLimpiar(event)) ctx.waitUntil(limpiarTests(env).then(r => console.log('tests: limpieza', JSON.stringify(r))).catch(e => console.error('tests: limpieza', e?.message)));
     // Límites de peticiones y de visitas contadas (ventanas fijas): lo de hace más de 2 días ya no sirve
     if (esHoraDeLimpiar(event)) ctx.waitUntil(env.DB.prepare('DELETE FROM rate_limits WHERE ventana < ?').bind(Math.floor(Date.now() / 1000) - 2 * 86400).run().catch(e => console.error('rate_limits: limpieza', e?.message)));
+    // Eventos de webhook de más de 90 días (traen datos personales en el payload)
+    if (esHoraDeLimpiar(event)) ctx.waitUntil(purgarEventos(env, event?.scheduledTime ?? Date.now()).then(n => console.log('webhook_events: purgados', n)).catch(e => console.error('webhook_events: purga', e?.message)));
     if (esHoraDeLimpiar(event)) ctx.waitUntil(anonimizarCuponesViejos(env).then(r => console.log('cupones regalo: anonimizados', JSON.stringify(r))).catch(e => console.error('cupones regalo: anonimizar', e?.message)));
     ctx.waitUntil((async () => {
       try {
@@ -454,6 +456,7 @@ async function atender(request, env, ctx, url) {
     // Carrito (carrito.js): sus productos con el descuento automático, y su página
     if (url.pathname === '/api/carrito' && request.method === 'GET') return await apiCarrito(env, url);
     if (url.pathname === '/api/simulador/prueba' && request.method === 'POST') return await registrarPrueba(request, env, simuladores());
+    if (url.pathname === '/api/simulador/prueba/codigo' && request.method === 'POST') return await codigoPrueba(request, env, simuladores(), dentroDelLimite);
     if (url.pathname === '/tienda/carrito/' && (request.method === 'GET' || request.method === 'HEAD')) return await paginaCarrito(env);
     if (url.pathname === '/tienda/carrito') return Response.redirect(`${url.origin}/tienda/carrito/`, 301);
     // Píxel de Meta + API de conversiones (src/meta.js): apagados mientras falten META_PIXEL_ID y META_CAPI_TOKEN

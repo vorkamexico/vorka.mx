@@ -732,3 +732,72 @@ body.sv-abierto { overflow: hidden; }
 .sim-resena b { color: var(--morado); }
 .sim-resena svg { width: 16px; height: 16px; flex: none; }
 .sim-resena:hover { background: var(--bg-3, var(--bg-2)); }
+
+/* La manada: Vorka Wolf (mentor) y el lobito del estudiante */
+.lobo { display: block; width: 100%; height: auto; }
+.sim-hola { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 32px; align-items: end; }
+@media (min-width: 900px) { .sim-hola { grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); } }
+.sim-manada { display: flex; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+.sim-manada-l { flex: none; width: 104px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; justify-items: center; gap: 2px; color: var(--morado); font: inherit; font-size: 12.5px; font-weight: 650; }
+.sim-manada-l:hover span { text-decoration: underline; }
+.sim-manada-t { min-width: 0; flex: 1; }
+.sim-manada-t > b { font-size: 17px; letter-spacing: -.02em; }
+.sim-hola .sim-manada-t p { font-size: 14.5px; margin: 2px 0 10px; color: var(--fg-2); }
+.sim-semana { list-style: none; margin: 0 0 10px; padding: 0; display: flex; gap: 6px; }
+.sim-semana li { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--bg-2); color: var(--fg-2); }
+.sim-semana li.si { background: var(--morado); color: #fff; }
+.sim-semana li.hoy:not(.si) { box-shadow: inset 0 0 0 2px var(--morado); color: var(--morado); }
+.sim-semana li.luego { opacity: .55; }
+.sim-manada-d { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--fg-2); align-items: center; }
+.sim-manada-d b { color: var(--fg); }
+.sim-manada-d .sim-link { font-size: 13.5px; padding: 0; color: var(--morado); }
+.sim-manada-d .sim-link b { color: var(--morado); }
+@media (max-width: 599px) { .sim-manada { padding: 14px; gap: 10px; } .sim-manada-l { width: 76px; } .sim-semana { gap: 4px; } .sim-semana li { width: 24px; height: 24px; font-size: 11px; } }
+/* Tutor con cara */
+.sim-tutor-i.sim-lobo-i { width: 64px; height: 64px; border-radius: 16px; background: #fff; padding: 2px; overflow: hidden; }
+.sim-tutor-i.sim-lobo-i svg, .sim-tutor-i.sim-lobo-i img { width: 100%; height: 100%; display: block; }
+.sim-seguidas { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 99px; background: var(--morado); color: #fff; font-size: 12px; font-weight: 700; vertical-align: 2px; }
+.sim-ritmo { font-size: 13.5px; color: var(--fg-2); margin: 0 0 8px; }
+.sim-tutor .sim-ritmo b { display: inline; font-size: inherit; margin: 0; color: var(--fg); }
+.sim-tutor .sim-ritmo.lento b:first-child { color: #a1432f; }
+/* Festejo discreto al acertar a la primera: unos puntitos morados y oro que salen del lobito */
+.sim-fiesta { position: relative; }
+.sim-fiesta::before, .sim-fiesta::after { content: ""; position: absolute; left: 40px; top: 30px; width: 6px; height: 6px; border-radius: 50%; pointer-events: none;
+  box-shadow: -22px -26px 0 var(--morado), 18px -30px 0 #D99B26, 34px -6px 0 var(--morado), -30px 4px 0 #D99B26, 6px -40px 0 #C08ADB, 28px 22px 0 #C08ADB;
+  animation: sim-chispas .9s var(--ease) forwards; opacity: 0; }
+.sim-fiesta::after { transform: rotate(40deg); animation-delay: .08s; }
+@keyframes sim-chispas { 0% { opacity: 1; transform: scale(.2); } 70% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { .sim-fiesta::before, .sim-fiesta::after { display: none; } }
+/* Reporte */
+.sim-rep-lobo { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.sim-rep-lobo .lobo { width: 76px; flex: none; }
+.sim-rep-lobo p { margin: 0; font-size: 15px; color: var(--fg-2); }
+.sim-logro-nuevo { display: flex; gap: 16px; align-items: center; margin-top: 14px; background: var(--morado-suave); border-color: #e3d4ea; }
+.sim-logro-nuevo .lobo { width: 88px; flex: none; }
+.sim-logro-nuevo p { margin: 4px 0 0; }
+/* Logros */
+.sim-logros-c { display: flex; gap: 18px; align-items: center; }
+.sim-logros-c .lobo { width: 110px; flex: none; }
+.sim-logros-l { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 10px; }
+@media (min-width: 760px) { .sim-logros-l { grid-template-columns: 1fr 1fr; } }
+.sim-logros-l li { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
+.sim-logros-l li small { display: block; color: var(--fg-2); font-size: 13.5px; }
+.sim-logro-m { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--bg-2); color: var(--fg-3); }
+.sim-logro-m svg { width: 18px; height: 18px; }
+.sim-logros-l li.si .sim-logro-m { background: var(--morado); color: #fff; }
+.sim-logros-l li.no { opacity: .7; }
+/* Arma tu lobito */
+.sim-lobo-cab { display: flex; gap: 16px; align-items: center; }
+.sim-lobo-cab .lobo { width: 96px; flex: none; }
+.sim-lobo-g2 { display: grid; gap: 20px; margin: 22px 0; align-items: start; }
+@media (min-width: 760px) { .sim-lobo-g2 { grid-template-columns: 260px minmax(0, 1fr); } .sim-lobo-ver { position: sticky; top: 90px; } }
+.sim-lobo-ver { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 14px; max-width: 260px; justify-self: center; width: 100%; }
+.sim-lobo-g { border: 0; padding: 0; margin: 0 0 16px; }
+.sim-lobo-g legend { font-weight: 750; font-size: 15px; margin-bottom: 8px; }
+.sim-lobo-ops { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-lobo-op { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); font: inherit; font-size: 14.5px; cursor: pointer; color: var(--fg); }
+.sim-lobo-op.sel { border-color: var(--morado); box-shadow: inset 0 0 0 1px var(--morado); font-weight: 650; }
+.sim-mues { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); }
+.sim-lobo-n { display: block; font-weight: 750; font-size: 15px; margin: 4px 0 8px; }
+.sim-lobo-n small { font-weight: 400; color: var(--fg-2); }
+#lobo-nombre { width: 100%; max-width: 320px; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--line); font: inherit; font-size: 16px; background: var(--card); color: var(--fg); }

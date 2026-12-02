@@ -54,7 +54,7 @@ const calculadora = (texto) => `<form class="ua-calc" novalidate onsubmit="retur
   <p class="ua-resumen" id="ua-resumen" aria-live="polite"></p>
 </form>`;
 
-const ctas = `<div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador UNAM ${FLECHA}</a><a class="btn blanco" href="${RUTA}/#probar">Prueba 3 preguntas</a></div>`;
+const ctas = `<div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador UNAM ${FLECHA}</a><a class="btn blanco" href="${RUTA}/#probar">Prueba 5 preguntas</a></div>`;
 const compra = (env, para) => compraSimulador(env, { app: 'simulador-unam', nombre: 'Simulador UNAM', para, puntos: ['Examen de tu área con las 120 preguntas y el tiempo real', 'Tutor con pistas cuando fallas', 'Tus aciertos estimados para compararlos con esta tabla'] });
 
 const FAQ_GENERAL = [

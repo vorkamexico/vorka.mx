@@ -4,7 +4,8 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { d1 } from './d1.js';
 import worker, { Admin } from '../src/index.js';
-import { pedirResenas, validarResena, DIAS_DESCARGA, DIAS_ACCESO, VENTANA_DIAS } from '../src/resenas.js';
+import { pedirResenas, validarResena, DIAS_DESCARGA, DIAS_ACCESO, VENTANA_DIAS, DIAS_PREMIO } from '../src/resenas.js';
+import { procesarPago } from '../src/webhook.js';
 
 const DIA = 864e5;
 const AHORA = new Date('2026-11-20T18:00:00.000Z');
@@ -351,6 +352,60 @@ describe('pedirla al momento: liga pública, botón del simulador y simulacro de
     expect(q("SELECT * FROM cupones_regalo WHERE lote LIKE 'resena-%'")).toHaveLength(1);
     // Ni simulacros de regalo ni notas públicas sobre el regalo
     expect(q("SELECT id FROM orders WHERE id LIKE 'premio-resena-%'")).toHaveLength(0);
+  });
+
+  // Auditoría 2026-12: el cupón no se junta, no sale en regalos/cortesías de $0 y se anula con un reembolso
+  const cuponesResena = () => q("SELECT * FROM cupones_regalo WHERE lote LIKE 'resena-%' ORDER BY creado");
+  async function ligasDe(correo = 'mariana@correo.mx') {
+    const antes = correos.length;
+    await pedir('/tienda/resena/', { method: 'POST', body: new URLSearchParams({ correo }) });
+    return correos.slice(antes).flatMap(ligas);
+  }
+
+  it('un solo cupón por correo cada 60 días, aunque reseñe varios productos o varias compras', async () => {
+    orden({ dias: 1, slugs: [basePaa(), 'de-idea-a-proyecto'], monto: 59900 });
+    const [t1, t2] = await ligasDe();
+    expect(t1 && t2).toBeTruthy();
+    await mandar(t1, { estrellas: '5', nombre: 'Mariana, Celaya' });
+    expect(cuponesResena()).toHaveLength(1);
+    // El segundo producto ya no ofrece el regalo y no da otro cupón
+    expect(await (await pedir(`/tienda/resena/${t2}`)).text()).not.toContain('Al enviarla te regalamos');
+    await mandar(t2, { estrellas: '4', nombre: 'Mariana, Celaya' });
+    expect(cuponesResena()).toHaveLength(1);
+    expect(correos.filter(c => c.idempotencia?.startsWith('resena-premio-'))).toHaveLength(1);
+    // Pasados los 60 días, una reseña de otra compra sí vuelve a dar cupón
+    env.DB.raw.prepare("UPDATE cupones_regalo SET creado = ? WHERE lote LIKE 'resena-%'").run(new Date(Date.now() - (DIAS_PREMIO + 1) * DIA).toISOString());
+    orden({ dias: 1, slugs: ['evaluacion-liderazgo'], monto: 14900 });
+    const t3 = (await ligasDe()).at(-1);
+    expect((await mandar(t3, { estrellas: '5', nombre: 'Mariana, Celaya' })).status).toBe(303);
+    expect(cuponesResena()).toHaveLength(2);
+  });
+
+  it('las órdenes de regalo o cortesía de $0 se pueden reseñar pero no dan cupón', async () => {
+    const id = orden({ dias: 1, slugs: [basePaa()], monto: 0 });
+    env.DB.raw.prepare("UPDATE orders SET proveedor = 'regalo' WHERE id = ?").run(id);
+    env.DB.raw.prepare("INSERT INTO simulador_resultados (order_id, app, modo, resultado) VALUES (?, 'simulador-paa', 'completo', '{}')").run(id);
+    const [t] = await ligasDe();
+    expect(t).toBeTruthy();
+    expect(await (await pedir(`/tienda/resena/${t}`)).text()).not.toContain('Al enviarla te regalamos');
+    expect((await mandar(t, { estrellas: '5', nombre: 'Mariana, Celaya' })).status).toBe(303);
+    expect(cuponesResena()).toHaveLength(0);
+    expect(correos.filter(c => c.idempotencia?.startsWith('resena-premio-'))).toHaveLength(0);
+  });
+
+  it('si la orden se reembolsa, el cupón sin usar se anula y ya no sirve', async () => {
+    const id = orden({ dias: 1, slugs: [basePaa()], monto: 29900 });
+    const [t] = await ligasDe();
+    await mandar(t, { estrellas: '5', nombre: 'Mariana, Celaya' });
+    const [c] = cuponesResena();
+    expect(c.revocado_at).toBeNull();
+    await procesarPago(env, { orderId: id, resultado: 'reembolsado' });
+    expect(q('SELECT estado FROM orders WHERE id = ?', id)[0].estado).toBe('refunded');
+    expect(cuponesResena()[0]).toMatchObject({ revocado_por: 'reembolso' });
+    expect(cuponesResena()[0].revocado_at).toBeTruthy();
+    // Idempotente: un reintento del webhook no cambia nada
+    await procesarPago(env, { orderId: id, resultado: 'reembolsado' });
+    expect(cuponesResena()).toHaveLength(1);
   });
 
 });

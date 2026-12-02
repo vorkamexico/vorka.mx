@@ -194,6 +194,18 @@ describe('recordatorios automáticos (1 h, 48 h y 10 % a los 3 días)', () => {
     const sub = env.DB.raw.prepare('SELECT SUM(precio_centavos * cantidad) s FROM order_items WHERE order_id = ?').get(nueva.id).s;
     expect(nueva.monto_centavos).toBe(sub - Math.round(sub * 0.1));
   });
+  it('checkout abandonado: pago rechazado (failed) o sin terminar (pending) con correo reciben UN solo 1.º correo, aunque el cron corra dos veces', async () => {
+    const f = await pendiente('rechazo@mail.com', 3, 'card');
+    await aplicarPago(env, f.id, { resultado: 'rechazado' });
+    expect(env.DB.raw.prepare('SELECT estado FROM orders WHERE id = ?').get(f.id).estado).toBe('failed');
+    await pendiente('sinpagar@mail.com', 2);
+    const t = Date.now();
+    const [a, b] = await Promise.all([corre(t), corre(t)]);
+    expect(a.enviados + b.enviados).toBe(2);
+    expect((await corre(t + 5 * 60e3)).enviados).toBe(0);
+    expect(correos.map(c => c.to).flat().sort()).toEqual(['rechazo@mail.com', 'sinpagar@mail.com']);
+    expect(env.DB.raw.prepare("SELECT seguimientos FROM orders WHERE email IN ('rechazo@mail.com', 'sinpagar@mail.com')").all().map(x => x.seguimientos)).toEqual([1, 1]);
+  });
   it('no molesta: OXXO esperando, compras del equipo, órdenes viejas y solo la más reciente de cada correo', async () => {
     await pendiente('oxxo@mail.com', 3, 'oxxo');                      // pending con método: está por pagar en OXXO
     env.DB.raw.prepare("INSERT INTO affiliates (code, nombre, email, comision_pct, activo) VALUES ('EQUIPO1', 'Equipo', 'equipo@vorka.mx', 0, 1)").run();

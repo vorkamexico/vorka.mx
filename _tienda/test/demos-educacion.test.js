@@ -15,7 +15,8 @@ import { REACTIVOS as REACTIVOS_PAA } from '../src/simulador/banco.js';
 let env;
 beforeAll(() => { env = { DB: d1(), SITE_URL: 'https://vorka.mx', STRIPE_SECRET_KEY: 'x', DOWNLOAD_TOKEN_SECRET: 's'.repeat(64) }; });
 const pedir = ruta => worker.fetch(new Request(`https://vorka.mx${ruta}`, { headers: { 'user-agent': 'Mozilla/5.0' } }), env);
-const datosDe = js => JSON.parse(js.slice(js.indexOf('=') + 1, js.indexOf(';\n(()=>')));
+// Los simuladores llevan la manada (var LOBO = …) entre los datos y el motor
+const datosDe = js => JSON.parse(js.slice(js.indexOf('=') + 1, js.includes(';var LOBO') ? js.indexOf(';var LOBO') : js.indexOf(';\n(()=>')));
 
 const DEMOS = [
   ['test-vocacional', '/test-vocacional/'], ['que-proyecto-social', '/que-proyecto-social/'],
@@ -64,7 +65,7 @@ describe('demos de educación', () => {
   it('simuladores: 3 reactivos reales de su banco, con pista, pasos y regla, y un ritmo por reactivo', () => {
     for (const k of ['paa', 'unam', 'ecoems', 'prepa-ug', 'exani-ii', 'excoba', 'ipn']) {
       const D = datosDe(SIM[k].js);
-      expect(D.r).toHaveLength(3);
+      expect(D.r).toHaveLength(5);
       expect(D.mas).toContain('preguntas distintas en cada intento'); expect(D.mas).not.toMatch(/\d/);
       for (const r of D.r) {
         expect(r.o.length).toBeGreaterThanOrEqual(3);

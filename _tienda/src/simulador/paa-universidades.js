@@ -53,7 +53,7 @@ export const UNIVERSIDADES = {
     // Search Console (nov 2026): «paa tec de monterrey» y «examen paa tec de monterrey» salían sin clics con el título anterior
     // Search Console nov 2026: «simulador paa tec de monterrey», «paa tec de monterrey», «examen paa tec» (CTR 1.2 % con el título anterior)
     titulo: 'Simulador PAA Tec de Monterrey 2027: examen y puntaje | Vorka México',
-    descripcion: 'Practica la PAA del Tec (profesional) como la real: cronómetro, tutor y tu puntaje de 400 a 1,600. Qué viene, cómo se califica y 3 preguntas gratis. La prepa usa PIENSE II.',
+    descripcion: 'Practica la PAA del Tec (profesional) como la real: cronómetro, tutor y tu puntaje de 400 a 1,600. Qué viene, cómo se califica y 5 preguntas gratis. La prepa usa PIENSE II.',
     h1: 'Examen PAA del Tec de Monterrey: reglas de admisión a profesional',
     lead: 'El Tec usa la Prueba de Aptitud Académica (PAA) para entrar a profesional, dentro de una evaluación integral de tu expediente. Aquí está lo que dice su Reglamento de Admisiones, con el artículo de cada regla, y un plan para prepararte.',
     fuentes: [{ nombre: 'Reglamento de Admisiones para los Niveles de Preparatoria y Profesional del Tecnológico de Monterrey (edición febrero 2025)', url: 'https://tec.mx/sites/default/files/inline-files/reglamento-admisiones-preparatoria-profesional-2025.pdf' }],
@@ -271,7 +271,8 @@ const de = u => `${u.art} ${esc(u.completo)}`;
 export async function paginaPaaUniversidad(env, clave) {
   const u = UNIVERSIDADES[clave];
   if (!u) return null;
-  const { tarjeta, barra } = await compraSimulador(env, { app: 'simulador-paa', nombre: 'Simulador PAA', para: `para ${u.art} ${u.nombre}` });
+  const { tarjeta, barra } = await compraSimulador(env, { app: 'simulador-paa', nombre: 'Simulador PAA', para: `para ${u.art} ${u.nombre}`, uni: clave,
+    nota: PUNTAJE_UNIVERSIDADES[clave]?.metaSeccion ? `Al entrar, tu meta queda lista: ${PUNTAJE_UNIVERSIDADES[clave].metaSeccion} por sección, lo que pide ${u.art} ${u.nombre}.` : `Al entrar, el simulador ya te muestra tu puntaje como lo lee ${u.art} ${u.nombre}.` });
   const ruta = `${RUTA}/${clave}/`;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: u.faq.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },

@@ -35,6 +35,10 @@
 //    y 51; páginas de Defensa en gob.mx sobre alistamiento, remisos y reposición; Formato universal para trámites del
 //    S.M.N. 2026; comunicado de Defensa del 7 de noviembre de 2025 sobre el sorteo, y notas de los ayuntamientos de San
 //    Cristóbal de Las Casas y Playa del Carmen sobre el sorteo de la Clase 2008) se revisó el 27 de noviembre de 2026.
+//    La de la CURP biométrica (Ley General de Población vigente: artículos 91 a 91 Sexies y 114 Bis, reforma DOF 16-07-2025;
+//    Ley Nacional para Eliminar Trámites Burocráticos, artículo 72; comunicado 018 de Segob del 25 de diciembre de 2024;
+//    preguntas frecuentes de RENAPO, y comunicados de los gobiernos de San Luis Potosí, Yucatán y Chihuahua) se revisó el
+//    29 de noviembre de 2026.
 //    La del seguro del IMSS para estudiantes (páginas del IMSS sobre el Seguro de Salud para Estudiantes y sus preguntas
 //    frecuentes, comunicado 117/2022, ficha IMSS-02-066 de alta en clínica, ficha IMSS-02-008 del NSS, Ley del Seguro
 //    Social, artículo 84, y la página de la Facultad de Ingeniería de la UNAM sobre el seguro) se revisó el 1 de diciembre
@@ -136,6 +140,14 @@ const F = {
   defensaSorteo: { nombre: 'Defensa: La Secretaría de la Defensa Nacional invita a los jóvenes a participar en el sorteo del Servicio Militar Nacional (7 de noviembre de 2025)', url: 'https://www.gob.mx/defensa/prensa/la-secretaria-de-la-defensa-nacional-invita-a-los-jovenes-a-participar-en-el-sorteo-del-servicio-militar-nacional' },
   sorteoSanCristobal: { nombre: 'Ayuntamiento de San Cristóbal de Las Casas: Realizan sorteo del Servicio Militar Nacional Clase 2008 y remisos (23 de noviembre de 2026)', url: 'https://www.sancristobal.gob.mx/2026/11/23/realizan-sorteo-del-servicio-militar-nacional-clase-2008-y-remisos-en-san-cristobal' },
   sorteoPlaya: { nombre: 'Ayuntamiento de Playa del Carmen: Más de 500 jóvenes participan en el Sorteo del Servicio Militar Nacional, clase 2008 y remisos (22 de noviembre de 2026)', url: 'https://playadelcarmen.gob.mx/mas-de-500-jovenes-de-playa-del-carmen-participan-en-el-sorteo-del-servicio-militar-nacional-clase-2008-y-remisos' },
+  // CURP biométrica (revisadas el 29 de noviembre de 2026)
+  lgp: { nombre: 'Ley General de Población, texto vigente (última reforma DOF 16-07-2025; artículos 91 a 91 Sexies y 114 Bis), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGP.pdf' },
+  dofCurp: { nombre: 'DOF: Decreto que reforma la Ley General de Población y la ley en materia de desaparición de personas (16 de julio de 2025)', url: 'https://dof.gob.mx/nota_detalle.php?codigo=5763157&fecha=16/07/2025' },
+  segobCurp: { nombre: 'Segob: CURP, derecho para acceder a otros derechos (comunicado 018, 25 de diciembre de 2024)', url: 'https://www.gob.mx/segob/prensa/curp-derecho-para-acceder-a-otros-derechos' },
+  renapoFaq: { nombre: 'RENAPO: Preguntas frecuentes sobre la Clave Única de Registro de Población (CURP)', url: 'https://www.gob.mx/segob%7Crenapo/acciones-y-programas/clave-unica-de-registro-de-poblacion-curp-142226' },
+  curpSlp: { nombre: 'Dirección del Registro Civil de San Luis Potosí: Ya se puede realizar el trámite de la CURP Biométrica (28 de agosto de 2025)', url: 'https://registrocivil.slp.gob.mx/noticias/2025/8/28/ya-se-puede-realizar-el-tr%C3%A1mite-de-la-curp-biom%C3%A9trica/' },
+  curpYucatan: { nombre: 'Gobierno de Yucatán: Yucatán apoya implementación del programa federal de CURP Biométrica (comunicado 26-017, 5 de enero de 2026)', url: 'https://www.yucatan.gob.mx/saladeprensa/ver_nota.php?id=10298' },
+  curpChihuahua: { nombre: 'Gobierno de Chihuahua: Arranca en Chihuahua programa piloto de CURP Biométrica (22 de julio de 2026)', url: 'https://www.chihuahua.gob.mx/prensa/arranca-en-chihuahua-programa-piloto-de-curp-biometrica' },
   // Seguro de Salud para Estudiantes del IMSS (revisadas el 1 de diciembre de 2026)
   imssEstudiantes: { nombre: 'IMSS: Seguro de Salud para Estudiantes', url: 'https://www.imss.gob.mx/faq/seguro-estudiantes' },
   imssEstudiantesFaq: { nombre: 'IMSS: Seguro de Salud para Estudiantes, preguntas frecuentes (última actualización 28-01-2016)', url: 'https://www.imss.gob.mx/faq/seguro-estudiantes/pf' },
@@ -146,7 +158,7 @@ const F = {
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', seguro: 'seguro-imss-para-estudiantes' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -250,6 +262,13 @@ const LLAMADO = {
     texto: 'Ya con tu Llave MX, el siguiente tropiezo suele ser el archivo: los registros de becas de 2026 pidieron PDF, JPG o PNG de máximo 5 MB.',
     puntos: ['Comprime una foto o un PDF para que pese menos de lo que te piden: 2 MB, 1 MB o menos.', 'Funciona en tu navegador y no pide cuenta.', 'Tu archivo se queda en tu dispositivo: no se sube a Vorka.'],
     nota: 'Es una herramienta de Vorka México: no está ligada a Llave MX ni a la Coordinación Nacional de Becas y no hace el registro por ti.',
+    href: '/learn/herramientas/reducir-peso/', boton: 'Reducir el peso de un archivo' }),
+  // Herramienta gratis «Reducir peso»: la CURP certificada y la identificación se suben en PDF o foto a becas y trámites
+  pesoCurp: llamadoProducto({ etiqueta: 'Reduce el peso de tus documentos', producto: 'Reducir peso', de: 'Herramienta gratis · Vorka Learn', icono: 'subir', chip: 'Gratis',
+    titulo: '¿Tu CURP o tu identificación escaneada pesa demasiado?',
+    texto: 'Muchos registros en línea, como los de las becas de 2026, piden subir documentos en PDF, JPG o PNG de máximo 5 MB.',
+    puntos: ['Comprime una foto o un PDF para que pese menos de lo que te piden: 2 MB, 1 MB o menos.', 'Funciona en tu navegador y no pide cuenta.', 'Tu archivo se queda en tu dispositivo: no se sube a Vorka.'],
+    nota: 'Es una herramienta de Vorka México: no está ligada a RENAPO ni al Registro Civil, no toma datos biométricos y no hace el registro por ti.',
     href: '/learn/herramientas/reducir-peso/', boton: 'Reducir el peso de un archivo' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
@@ -1259,7 +1278,83 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.lsm, F.defensaAlistamiento, F.defensaRemiso, F.defensaSorteo, F.defensaFormato, F.defensaReposicion, F.sorteoSanCristobal, F.sorteoPlaya],
     relacionadas: [S.ine, S.papeles, S.llave],
   },
-  // =============== 15. Seguro del IMSS para estudiantes ===============
+  // =============== 15. CURP biométrica ===============
+  // Revisada el 29 de noviembre de 2026: Ley General de Población (DOF 16-07-2025: arts. 91, 91 Bis a 91 Sexies, 114 Bis y
+  // transitorios del decreto), Ley Nacional para Eliminar Trámites Burocráticos (art. 72), comunicado 018 de Segob (25 de
+  // diciembre de 2024), preguntas frecuentes de RENAPO y comunicados de San Luis Potosí (28-ago-2025), Yucatán (5-ene-2026)
+  // y Chihuahua (22-jul-2026). gob.mx/curp y citas.renapo.gob.mx no respondieron sin JavaScript desde nuestro entorno, así
+  // que no citamos un sistema de citas. No afirmamos: una fecha en que sea obligatoria tenerla (no la encontramos en una
+  // fuente federal), que haya módulos en todos los estados, una credencial física fuera de lo que dice Chihuahua, ni listas
+  // de módulos de medios o sitios no oficiales.
+  {
+    slug: S.curp, llamado: 'pesoCurp', actualizado: '2026-11-29', actualizadoTxt: 'noviembre de 2026',
+    titulo: 'CURP biométrica: qué es y cómo tramitarla',
+    descripcion: 'Qué dice la ley de la CURP biométrica, si es obligatoria, qué documentos llevar, qué te toman en el módulo y cómo evitar fraudes.',
+    h1: 'CURP biométrica: qué es, si es obligatoria y cómo tramitarla',
+    lead: 'Desde la reforma de julio de 2025, la CURP puede llevar tus huellas y tu fotografía, y en redes circula de todo: que es obligatoria, que te quitan la beca si no la tienes, que se tramita en línea. Aquí está lo que dice la Ley General de Población, lo que han publicado Segob y los gobiernos estatales que ya abrieron módulos, qué documentos llevar si tienes 18 años o menos, y qué hacer para no caer en un fraude.',
+    secciones: [
+      { h2: 'Qué es la CURP biométrica', html: p('Tu CURP de siempre tiene tus nombres y apellidos, tu fecha y lugar de nacimiento, tu sexo y tu nacionalidad (artículo 91 de la Ley General de Población). La reforma publicada en el Diario Oficial el 16 de julio de 2025 agregó el artículo 91 Bis, que dice que la CURP que además tenga <b>huellas dactilares y fotografía</b> será el <b>documento nacional de identificación</b>, de aceptación obligatoria en todo el país, en formato físico y digital.')
+        + p('La misma reforma dice cómo se juntan esos datos con tu CURP. La Secretaría de Gobernación puede hacerlo de dos maneras:')
+        + ul([
+          'Pasando al Registro Nacional de Población las huellas y fotos que ya tengan otras autoridades, <b>con tu autorización</b>.',
+          'Con tu visita a uno de los centros que habilite Gobernación para tomarlos.',
+        ])
+        + p('En los dos casos, la ley pide tu <b>consentimiento previo</b> (artículo 91 Bis). Además, crea una Plataforma Única de Identidad para consultar y validar las CURP (artículo 91 Quater) y deja la versión digital a cargo de la ATDT, la dependencia federal de transformación digital y telecomunicaciones (artículo 91 Quinquies).')
+        + p(`Hay una conexión con Llave MX: la Ley Nacional para Eliminar Trámites Burocráticos dice que, si tú lo pides y das tu consentimiento, tu foto y tus huellas pueden asociarse a tu Llave MX para usarla como identificación digital (artículo 72). La cuenta la explicamos en ${a(r(S.llave), 'Llave MX: cómo crearla')}.`) },
+      { h2: '¿Es obligatoria?', html: p('Aquí está la confusión más grande, porque la palabra «obligatoria» aparece en la ley, pero no en el sentido que se repite en redes. Esto es lo que encontramos en fuentes oficiales al 29 de noviembre de 2026:')
+        + tabla(['Lo que se dice', 'Lo que dicen las fuentes oficiales'], [
+          ['«Todos tienen que sacarla ya»', 'La ley pide tu consentimiento para integrar tus datos biométricos (artículo 91 Bis). Yucatán (enero de 2026) y Chihuahua (julio de 2026) la describen como un trámite <b>voluntario</b>, y Yucatán dice que no existe una fecha obligatoria para tenerla.'],
+          ['«Es de aceptación obligatoria»', 'Cierto, pero eso obliga a quien la recibe: la ley dice que es de aceptación universal y obligatoria en todo el país, y prevé multas para autoridades y particulares que incumplan las obligaciones del artículo 91 Bis (artículo 114 Bis).'],
+          ['«Sin ella pierdes tu beca o tu pensión»', 'El comunicado de Yucatán dice que no sustituye a la credencial para votar y que <b>no condiciona</b> el acceso a programas sociales, pensiones ni becas.'],
+          ['«Te van a pedir la CURP en todo»', 'Eso sí lo dice la ley, pero de la CURP en general, no de la biométrica: todo ente público o particular debe pedir la CURP para sus trámites y servicios (artículo 91 Sexies).'],
+        ], 'Fuentes: Ley General de Población vigente y comunicados de los gobiernos de Yucatán y Chihuahua.')
+        + p('Antes de la reforma, en diciembre de 2024, Segob ya había aclarado que no había emitido ningún comunicado para hacer obligatoria la «CURP biométrica» ni para condicionar otros trámites a ella. Ese aviso es anterior a la ley, así que lo citamos como antecedente, no como la regla de hoy.')
+        + nota('Consejo nuestro: si alguien te dice que una fecha límite ya está encima, pide la fuente. Una obligación nueva para toda la población tendría que salir en el Diario Oficial o en un comunicado de Segob, no solo en un video o en una cadena de WhatsApp.') },
+      { h2: 'Dónde y desde cuándo se puede tramitar', html: p('La ley no fijó un calendario para que cada persona la tramite, y los módulos han abierto por estado y poco a poco. Tres ejemplos con fuente oficial:')
+        + tabla(['Estado', 'Desde cuándo', 'Dónde y en qué horario'], [
+          ['San Luis Potosí', 'Agosto de 2025', 'Oficinas de la Dirección del Registro Civil, en San Luis Potosí capital, de lunes a viernes de 8:00 a 15:00.'],
+          ['Yucatán', '2 de febrero de 2026', 'Siete módulos en las oficinas centrales del Registro Civil, en el centro de Mérida, de lunes a viernes de 8:00 a 15:00.'],
+          ['Chihuahua', '27 de julio de 2026 (programa piloto)', 'Seis módulos en Chihuahua, Juárez, Delicias y Cuauhtémoc, de lunes a viernes de 9:00 a 14:00.'],
+        ], 'Fuentes: comunicados de los gobiernos de San Luis Potosí, Yucatán y Chihuahua.')
+        + p('Chihuahua explicó que su piloto es parte de una estrategia federal con los registros civiles de todas las entidades y que se proyectaba de manera paulatina durante los siguientes seis meses. Yucatán dice que, según los lineamientos de RENAPO, el registro <b>no requiere cita previa</b>, es <b>presencial</b> y <b>no tiene costo</b>.')
+        + p('Si tu estado no aparece aquí, no quiere decir que no tenga módulos: quiere decir que no encontramos un aviso oficial que podamos citar. Pregunta en el Registro Civil de tu estado o en los teléfonos de RENAPO que aparecen más abajo.') },
+      { h2: 'Qué documentos llevar', html: p('Cada estado ha publicado su lista y no son idénticas. La más detallada es la de Chihuahua, que pide documentos originales y legibles:')
+        + tabla(['Si tienes', 'Lo que pide Chihuahua'], [
+          ['18 años o más', '<b>CURP certificada</b>; <b>identificación oficial vigente</b> con fotografía, en original (INE, pasaporte, cédula profesional con foto impresa, cartilla militar, credencial del INAPAM o una identificación de una autoridad federal, estatal o municipal), y un <b>correo electrónico</b> activo.'],
+          ['De 5 a 17 años', 'Ir con tu mamá, papá o tutor; tu CURP certificada; la CURP y la identificación oficial vigente de quien te acompaña; una identificación tuya con foto (credencial escolar, pasaporte, cartilla de vacunación o certificado escolar), y el correo de tu mamá, papá o tutor.'],
+          ['Menos de 5 años', 'Ir con mamá, papá o tutor, con la CURP certificada del menor y la CURP e identificación de quien lo acompaña.'],
+        ], 'Fuente: Gobierno de Chihuahua, 22 de julio de 2026. Si te acompaña un tutor legal, también pide el documento jurídico que lo acredite.')
+        + p('San Luis Potosí pide algo parecido para adultos: tu CURP impresa y certificada por RENAPO, una identificación oficial vigente y un correo electrónico personal.')
+        + ejemplo('Si tienes 16 años y todavía no tienes INE', p('Valeria (nombre inventado) vive en Ciudad Juárez y quiere tramitarla. Sin credencial para votar, según la lista de Chihuahua le sirve su credencial escolar con foto. Va con su mamá, que lleva su propia INE y su CURP. Antes de salir, las dos revisan que la CURP de Valeria tenga sus datos bien escritos. Como el aviso de alta llega por correo y Valeria es menor, el correo que se registra es el de su mamá.'))
+        + nota(`Consejo nuestro: revisa tu CURP antes de ir. Si tiene un error, RENAPO indica corregirla en un módulo CURP con original y copia de tu identificación y de tu documento probatorio de identidad, como el acta de nacimiento; en ${a(r(S.papeles), 'papeles para tu primer empleo')} explicamos cómo consultarla e imprimirla gratis. Si todavía no tienes INE, en ${a(r(S.ine), 'tu primera credencial del INE')} te decimos cómo sacarla.`) },
+      { h2: 'Qué pasa en el módulo', html: ol([
+          ['Entregas tus documentos', 'El personal revisa tu CURP y tu identificación.'],
+          ['Te toman tus datos', 'Según Yucatán, el registro incluye tus <b>huellas dactilares</b>, un <b>escaneo de iris</b>, una <b>fotografía digital</b> y tu <b>firma electrónica</b>.'],
+          ['Recibes la confirmación por correo', 'Chihuahua dice que, al terminar, te llega al correo que diste la notificación oficial de tu alta en el sistema de RENAPO.'],
+        ])
+        + p('Un detalle que conviene saber: en la fase piloto de Chihuahua <b>no se entrega una credencial física</b> al terminar. La ley dice que el documento estará disponible en formato físico y digital, pero no encontramos una fuente oficial que diga cuándo ni cómo se entregará la versión física en todo el país.')
+        + p('Sobre tus datos, Yucatán señala que su uso está limitado a los fines legales que establece la autoridad federal. Y la Ley Nacional para Eliminar Trámites Burocráticos dice que los datos asociados a tu Llave MX quedan bajo tu control y decisión (artículo 72).') },
+      { h2: 'Cómo evitar fraudes', html: p('Con un tema que genera tantas dudas, también aparecen quienes cobran por «ayudarte». Lo que dicen las fuentes oficiales te da tres pistas claras: el trámite es <b>presencial</b>, <b>gratuito</b> y en un <b>Registro Civil o módulo oficial</b>.')
+        + p('Esto es consejo nuestro:')
+        + ul([
+          'Desconfía de cualquier página o persona que te ofrezca tramitarla en línea o «sin ir»: tus huellas y tu iris solo se pueden tomar contigo presente.',
+          'No pagues por una cita ni por un lugar en la fila. Yucatán dice que no se necesita cita previa y que no tiene costo.',
+          'No mandes fotos de tu INE, de tu CURP ni de tu cara a números o perfiles que no sean oficiales. Con esos datos alguien podría hacer trámites a tu nombre.',
+          'Para cualquier duda, usa canales oficiales. Segob da el <b>55 51 28 00 00</b>, extensiones 15980 o 15693, y el <b>800 911 11 11</b> para problemas con tu CURP.',
+        ])
+        + caja('Lo esencial', p('La CURP biométrica ya existe en la ley y hay estados que ya la tramitan, pero al 29 de noviembre de 2026 no encontramos una fuente oficial que fije una fecha para que tenerla sea obligatoria. Si decides sacarla, que sea en tu Registro Civil, gratis y con tus documentos en regla.')) },
+    ],
+    faq: [
+      { p: '¿La CURP biométrica es obligatoria?', r: 'La ley pide tu consentimiento para integrar tus huellas y tu fotografía a la CURP (artículo 91 Bis). Los gobiernos de Yucatán y Chihuahua la describen como un trámite voluntario y, al 29 de noviembre de 2026, no encontramos una fuente oficial con una fecha en que sea obligatorio tenerla.' },
+      { p: '¿Cuánto cuesta la CURP biométrica?', r: 'Nada. El comunicado del Gobierno de Yucatán dice que, según los lineamientos de RENAPO, el trámite no tiene costo, es presencial y no requiere cita previa.' },
+      { p: '¿Qué documentos necesito para la CURP biométrica?', r: 'En Chihuahua, si tienes 18 años o más: CURP certificada, identificación oficial vigente con foto y un correo electrónico. Si eres menor, vas con tu mamá, papá o tutor, que lleva su CURP e identificación; de 5 a 17 años también llevas una identificación tuya con foto, como la credencial escolar.' },
+      { p: '¿Se puede tramitar la CURP biométrica en línea?', r: 'No encontramos una fuente oficial que lo permita. Los estados que la tramitan la describen como presencial, porque te toman huellas, iris, fotografía y firma en el módulo.' },
+      { p: '¿Si no tengo CURP biométrica pierdo mi beca?', r: 'El comunicado del Gobierno de Yucatán dice que la CURP biométrica no condiciona el acceso a programas sociales, pensiones ni becas, y que no sustituye a la credencial para votar.' },
+    ],
+    fuentes: [F.lgp, F.dofCurp, F.lnetb, F.segobCurp, F.renapoFaq, F.curpYucatan, F.curpChihuahua, F.curpSlp],
+    relacionadas: [S.llave, S.papeles, S.ine],
+  },
+  // =============== 16. Seguro del IMSS para estudiantes ===============
   // Revisada el 1 de diciembre de 2026: páginas del IMSS sobre el Seguro de Salud para Estudiantes (la de preguntas
   // frecuentes dice «última actualización 28/01/2016»), comunicado 117/2022, fichas IMSS-02-066 (alta en clínica) e
   // IMSS-02-008 (NSS), Ley del Seguro Social (artículo 84) y la página de la Facultad de Ingeniería de la UNAM. El DOF no
@@ -1322,7 +1417,7 @@ export const ARTICULOS_CAMINO = [
   },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore a la ATDT ni a la Secretaría de la Defensa Nacional.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,

@@ -31,10 +31,10 @@ const registrar = (email, nombre, invito) => worker.fetch(new Request(SITIO + '/
 describe('ventasPorVendedor', () => {
   it('cada venta con su vendedor, productos, monto y puntos; resumen por vendedor; sin datos de quien compró', async () => {
     await A.codigoPuntos('ana@vorka.mx', 'Ana López');
-    await A.codigoPuntos('wendydelgado150409@gmail.com');   // cuenta sin nombre: la tienda guarda el inicio del correo
+    await A.codigoPuntos('vendedor.sinnombre@ejemplo.com');   // cuenta sin nombre: la tienda guarda el inicio del correo
     const o1 = await compra('cliente1@mail.com', 'ana@vorka.mx');
     await compra('cliente2@mail.com', 'ana@vorka.mx', 'cupo-pro');
-    await compra('cliente3@mail.com', 'wendydelgado150409@gmail.com');
+    await compra('cliente3@mail.com', 'vendedor.sinnombre@ejemplo.com');
     const r = await A.ventasPorVendedor({});
     expect(r.ventas).toHaveLength(3);
     expect(r.resumen).toMatchObject({ ventas: 3, reembolsadas: 0, vendedores: 2 });
@@ -44,10 +44,10 @@ describe('ventasPorVendedor', () => {
     expect(ana).toMatchObject({ nombre: 'Ana López', code: codigo('ana@vorka.mx'), ventas: 2, reembolsadas: 0 });
     expect(ana.monto_centavos).toBe(o1.monto_centavos * 2);
     // Sin nombre de verdad: null (nunca el correo ni su inicio); su código sí
-    const w = r.vendedores.find(v => v.email === 'wendydelgado150409@gmail.com');
+    const w = r.vendedores.find(v => v.email === 'vendedor.sinnombre@ejemplo.com');
     expect(w.nombre).toBeNull();
-    expect(w.code).toBe(codigo('wendydelgado150409@gmail.com'));
-    const v = r.ventas.find(x => x.email === 'wendydelgado150409@gmail.com');
+    expect(w.code).toBe(codigo('vendedor.sinnombre@ejemplo.com'));
+    const v = r.ventas.find(x => x.email === 'vendedor.sinnombre@ejemplo.com');
     expect(v).toMatchObject({ nombre: null, reembolsada: false, renovacion: false, por_red: false });
     expect(Array.isArray(v.productos) && v.productos.length).toBeTruthy();
     expect(v.fecha).toMatch(/^\d{4}-\d{2}-\d{2}T/);
@@ -103,23 +103,23 @@ describe('ventasPorVendedor', () => {
   });
 
   it('nombreDeCuenta: nunca un correo ni el inicio del correo', () => {
-    expect(nombreDeCuenta('wendydelgado150409@gmail.com', null, 'wendydelgado150409')).toBeNull();
+    expect(nombreDeCuenta('vendedor.sinnombre@ejemplo.com', null, 'vendedor.sinnombre')).toBeNull();
     expect(nombreDeCuenta('x@y.mx', 'otro@correo.mx')).toBeNull();
     expect(nombreDeCuenta('x@y.mx', null, 'Xime P.')).toBe('Xime P.');
     expect(nombreDeCuenta('x@y.mx', 'Ximena', 'xx')).toBe('Ximena');
   });
 
   it('Embajadores: el top de vendedores no usa el correo como nombre', async () => {
-    await A.codigoPuntos('wendydelgado150409@gmail.com');
-    await compra('cliente@mail.com', 'wendydelgado150409@gmail.com');
+    await A.codigoPuntos('vendedor.sinnombre@ejemplo.com');
+    await compra('cliente@mail.com', 'vendedor.sinnombre@ejemplo.com');
     const r = await A.resumenEmbajadores({});
-    expect(r.top_vendedores[0]).toMatchObject({ email: 'wendydelgado150409@gmail.com', nombre: null });
+    expect(r.top_vendedores[0]).toMatchObject({ email: 'vendedor.sinnombre@ejemplo.com', nombre: null });
   });
 
   it('Pedidos: la orden dice quién la vendió (cuenta de Puntos) con su nombre real o null, y su código', async () => {
-    await A.codigoPuntos('wendydelgado150409@gmail.com');
-    const o = await compra('cliente@mail.com', 'wendydelgado150409@gmail.com');
-    expect((await A.orden(o.id)).vendedor).toEqual({ email: 'wendydelgado150409@gmail.com', nombre: null, code: codigo('wendydelgado150409@gmail.com') });
+    await A.codigoPuntos('vendedor.sinnombre@ejemplo.com');
+    const o = await compra('cliente@mail.com', 'vendedor.sinnombre@ejemplo.com');
+    expect((await A.orden(o.id)).vendedor).toEqual({ email: 'vendedor.sinnombre@ejemplo.com', nombre: null, code: codigo('vendedor.sinnombre@ejemplo.com') });
     await A.codigoPuntos('ana@vorka.mx', 'Ana López');
     const o2 = await compra('cliente2@mail.com', 'ana@vorka.mx');
     expect((await A.orden(o2.id)).vendedor.nombre).toBe('Ana López');

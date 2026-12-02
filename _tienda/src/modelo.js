@@ -20,6 +20,16 @@ export const productoPorSlug = async (env, slug, { inactivos = false } = {}) =>
   producto(await one(env, `SELECT p.*, c.nombre creador_nombre, c.comision_pct creador_comision_pct FROM products p LEFT JOIN creadores c ON c.id = p.creador_id
     WHERE p.slug = ?${inactivos ? '' : ` AND ${VENDIBLE}`}`, slug));
 
+// Varios productos en UNA consulta (checkout): Map slug → producto, solo los que existen y se venden (mismo filtro que
+// productoPorSlug). Evita una consulta a D1 por renglón.
+export async function productosPorSlugs(env, slugs, { inactivos = false } = {}) {
+  const unicos = [...new Set(slugs.filter(Boolean))];
+  if (!unicos.length) return new Map();
+  const filas = await all(env, `SELECT p.*, c.nombre creador_nombre, c.comision_pct creador_comision_pct FROM products p LEFT JOIN creadores c ON c.id = p.creador_id
+    WHERE p.slug IN (${unicos.map(() => '?').join(',')})${inactivos ? '' : ` AND ${VENDIBLE}`}`, ...unicos);
+  return new Map(filas.map(r => [r.slug, producto(r)]));
+}
+
 // Enlace viejo de un producto al que le cambiaron el slug
 export async function productoPorSlugAnterior(env, slug, op) {
   const r = await one(env, 'SELECT p.slug FROM slugs_anteriores s JOIN products p ON p.id = s.product_id WHERE s.slug = ?', slug);
@@ -44,10 +54,12 @@ export async function afiliadoActivo(env, code) {
  * sus: la compra es una suscripción (un cupón de regalo cuyo alcance incluye el plan aplica a todo el primer cobro).
  * Lanza Error('producto') si algún slug no existe o está inactivo, y Error('puntos') si al apartar los puntos ya no alcanzan.
  */
-export async function crearOrden(env, { items, email, nombre, ref, proveedor = 'stripe', regalo = null, puntos = null, descuento = null, sus = null }) {
+export async function crearOrden(env, { items, email, nombre, ref, proveedor = 'stripe', regalo = null, puntos = null, descuento = null, sus = null, productos = null }) {
   const lineas = [];
+  // productos: Map slug → producto ya cargado (checkout); lo que falte se busca como antes, también por slug anterior
+  const cargados = productos || await productosPorSlugs(env, items.map(it => it.slug));
   for (const it of items) {
-    let p = (await productoPorSlug(env, it.slug)) || (await productoPorSlugAnterior(env, it.slug));
+    let p = cargados.get(it.slug) || (await productoPorSlugAnterior(env, it.slug));
     if (!p) throw new Error('producto');
     // SaaS de creador con precio mensual y anual: el precio es el del intervalo elegido (siempre de la base)
     const intervalo = p.creador_id && p.contenido?.suscripcion ? (it.intervalo || p.contenido.suscripcion.intervalo) : null;
@@ -194,6 +206,12 @@ export async function registrarEvento(env, proveedor, eventoId, tipo, payload) {
   await run(env, 'INSERT OR IGNORE INTO webhook_events (proveedor, evento_id, tipo, payload) VALUES (?,?,?,?)', proveedor, eventoId, tipo, payload);
   const ev = await one(env, 'SELECT procesado FROM webhook_events WHERE proveedor = ? AND evento_id = ?', proveedor, eventoId);
   return !ev.procesado;
+}
+// Purga diaria (cron): los eventos de más de `dias` días se borran. Su payload trae datos personales de Stripe (correo,
+// nombre, dirección) y para la idempotencia solo importan los recientes (Stripe reintenta hasta 3 días).
+export const DIAS_WEBHOOK_EVENTS = 90;
+export async function purgarEventos(env, ahora = Date.now(), dias = DIAS_WEBHOOK_EVENTS) {
+  return (await run(env, 'DELETE FROM webhook_events WHERE created_at < ?', new Date(ahora - dias * 864e5).toISOString())).meta.changes;
 }
 export const marcarEvento = (env, proveedor, eventoId, error = null) =>
   run(env, 'UPDATE webhook_events SET procesado = ?, error = ? WHERE proveedor = ? AND evento_id = ?', error ? 0 : 1, error, proveedor, eventoId);
