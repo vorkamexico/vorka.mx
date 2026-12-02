@@ -396,7 +396,7 @@ ${modulos}
     <li class="pu-card"><h3>Inglés</h3><p>30 reactivos de nivel B1. Es diagnóstico: no entra al puntaje global.</p></li>
   </ul>
   <p class="pu-nota">Estructura general de la <a href="${CENEVAL_EXANI}" rel="noopener">página oficial del EXANI-II de CENEVAL</a>: una sesión de máximo 4 horas y media, con tres opciones por reactivo. Cada universidad puede usar una versión propia, como dice arriba.</p>
-  <div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador EXANI-II ${FLECHA}</a><a class="btn blanco" href="${RUTA}/#probar">Prueba 3 preguntas</a></div>
+  <div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador EXANI-II ${FLECHA}</a><a class="btn blanco" href="${RUTA}/#probar">Prueba 5 preguntas</a></div>
   <p class="pu-nota"><a href="${RUTA_UNIVERSIDADES}">Ver otras universidades</a></p>
 </div></section>
 

@@ -38,7 +38,7 @@ describe('diagnóstico gratis', () => {
     expect(r.headers.get('location')).toBe('/simulador-paa/#probar');
     const n = await pedir(`${API}/pedir`, { metodo: 'POST', body: { ...DATOS, email: 'nuevo@mail.com' } });
     expect(n.status).toBe(410);
-    expect((await n.json()).error).toContain('3 preguntas');
+    expect((await n.json()).error).toContain('5 preguntas');
     expect(correos).toHaveLength(0);
     expect(env.DB.raw.prepare("SELECT COUNT(*) n FROM simulador_diagnosticos WHERE email = 'nuevo@mail.com'").get().n).toBe(0);
   });

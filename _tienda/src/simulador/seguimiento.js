@@ -34,7 +34,7 @@ const enHorario = fecha => { const { hora } = enMexico(fecha); return hora >= HO
 const primerNombre = n => String(n || '').trim().split(/\s+/)[0] || '';
 const examenDe = sim => (sim.nombre === 'PAA' ? 'la PAA' : `el examen ${sim.nombre}`);
 const textoResultado = r => (r.prueba ? `${r.global} de ${r.de} a la primera` : r.escala === 'paa' ? `alrededor de ${r.global} puntos (de 200 a 800)` : `alrededor de ${r.global} de ${r.de} aciertos`);
-// La prueba gratis de 3 preguntas (página de cada simulador) entra al mismo seguimiento que el diagnóstico (nov 2026)
+// La prueba gratis de 5 preguntas (página de cada simulador) entra al mismo seguimiento que el diagnóstico (nov 2026)
 const queHiciste = r => (r?.prueba ? 'tu prueba gratis' : 'tu diagnóstico');
 
 async function firmar(env, txt) {
@@ -367,7 +367,7 @@ export async function puntajesPanel(env) {
 
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Prueba gratis de 3 preguntas → seguimiento (nov 2026)
+// Prueba gratis de 5 preguntas → seguimiento (nov 2026)
 // Al terminar la prueba de la página del simulador, quien deja su nombre y correo (y acepta el aviso de privacidad) recibe en
 // ese momento su resultado y un plan de 7 días. Queda como un diagnóstico terminado, así que el seguimiento de siempre sigue
 // solo: a las 48 h un correo con su tema débil y, 3 días después, su código personal de 10 % (si no compró ni se dio de baja).
@@ -426,4 +426,23 @@ export async function registrarPrueba(request, env, sims = []) {
     await enviar(env, { para: email, asunto: c.asunto, html: c.html, texto: c.texto, idempotencia: `prueba-${fila.id}` });
   } catch (e) { console.error('prueba gratis: correo', fila.id, correoOculto(email), e?.message); }
   return Response.json({ ok: true });
+}
+
+// Al terminar la prueba gratis (dic 2026): un código personal de 15 % que vence en 2 horas y sirve una sola vez.
+// POST /api/simulador/prueba/codigo { app } → { codigo, hasta, pct }. Máximo 5 por IP al día, para que no se abuse.
+export const PRUEBA_CODIGO = { pct: 15, vigencia: 2 * H };
+export async function codigoPrueba(request, env, sims = [], dentroDelLimite) {
+  let d; try { d = await request.json(); } catch { d = {}; }
+  const sim = sims.find(s => s.APP === d.app);
+  if (!sim) return Response.json({ error: 'Simulador no encontrado.' }, { status: 404 });
+  const ip = request.headers.get('cf-connecting-ip') || 'sin-ip';
+  if (dentroDelLimite && !(await dentroDelLimite(env, `prueba-codigo:${ip}`, 5, 86400))) return Response.json({ error: 'Ya pediste varios códigos hoy.' }, { status: 429 });
+  const hasta = new Date(Date.now() + PRUEBA_CODIGO.vigencia).toISOString();
+  for (let i = 0; i < 4; i++) {
+    const c = 'PR-' + codigoDx().slice(3);
+    const r = await run(env, `INSERT OR IGNORE INTO codigos_descuento (codigo, pct, meses, solo_mensual, activo, desde, hasta, max_usos, max_por_app, nombre)
+      VALUES (?, ?, NULL, 0, 1, NULL, ?, 1, NULL, ?)`, c, PRUEBA_CODIGO.pct, hasta, `Prueba gratis ${sim.APP}`);
+    if (r.meta.changes) return Response.json({ codigo: c, hasta, pct: PRUEBA_CODIGO.pct });
+  }
+  return Response.json({ error: 'No pudimos crear tu código. Intenta de nuevo.' }, { status: 500 });
 }

@@ -65,7 +65,7 @@ describe('demos de educación', () => {
   it('simuladores: 3 reactivos reales de su banco, con pista, pasos y regla, y un ritmo por reactivo', () => {
     for (const k of ['paa', 'unam', 'ecoems', 'prepa-ug', 'exani-ii', 'excoba', 'ipn']) {
       const D = datosDe(SIM[k].js);
-      expect(D.r).toHaveLength(3);
+      expect(D.r).toHaveLength(5);
       expect(D.mas).toContain('preguntas distintas en cada intento'); expect(D.mas).not.toMatch(/\d/);
       for (const r of D.r) {
         expect(r.o.length).toBeGreaterThanOrEqual(3);

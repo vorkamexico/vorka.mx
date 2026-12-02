@@ -28,7 +28,7 @@ export async function compraSimulador(env, { app, nombre, para = '', puntos = []
   <div class="ca-precio">
     <p><b class="num">${pesos(paquete.precio_centavos)}</b> <small>MXN · plan Completo${desde ? `, o desde ${pesos(desde)}` : ''}</small></p>
     <a class="btn acento" href="${comprar}">Comprar el simulador ${FLECHA}</a>
-    <a class="ca-gratis" href="${ruta}/#probar">Antes, prueba 3 preguntas</a>
+    <a class="ca-gratis" href="${ruta}/#probar">Antes, prueba 5 preguntas</a>
   </div>
 </aside>`;
   const barra = `<div class="t-barra" id="barra-compra"><div><b class="num">${pesos(paquete.precio_centavos)}</b><small>${esc(nombre)}</small></div><div class="sv-barra-b"><a class="btn acento chico" href="${comprar}">Comprar</a></div></div>`;
