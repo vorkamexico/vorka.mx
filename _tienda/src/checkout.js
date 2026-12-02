@@ -6,7 +6,7 @@ import { json, fail, sha256, correoOculto, one } from './util.js';
 import { crearOrden, aplicarPago, guardarSesion, registrarAnalitica, dentroDelLimite } from './modelo.js';
 import { proveedor } from './pagos/index.js';
 import { puedeComprarIntento, simuladorDe } from './simulador/index.js';
-import { productoPorSlug, precioIntervalo } from './modelo.js';
+import { productosPorSlugs, precioIntervalo } from './modelo.js';
 import { resolverDescuento, duracionDe, lineaCompra, centavosDe, NOMBRE_APP } from './descuentos.js';
 import { alCrearOrden, paqueteCheckout } from './tests/index.js';
 import { cuentaActual, saldoDe } from './puntos.js';
@@ -82,6 +82,15 @@ export async function checkout(req, env, ctx) {
       return error('Demasiados intentos. Espera unos minutos y vuelve a intentarlo.', 429);
   }
 
+  // Productos de la compra: se cargan con una sola consulta (IN) cada vez que entran slugs nuevos y se reutilizan
+  const catalogo = new Map();
+  const cargar = async lista => {
+    const faltan = [...new Set(lista.map(it => it.slug))].filter(s => !catalogo.has(s));
+    if (!faltan.length) return;
+    const m = await productosPorSlugs(env, faltan);
+    for (const s of faltan) catalogo.set(s, m.get(s) || null);
+  };
+  const prod = s => catalogo.get(s) ?? null;
   // Varias unidades del mismo producto solo tienen sentido al regalar (o en el carrito con items)
   let items = d.items || [{ slug: d.slug, cantidad: d.regalo ? (d.cantidad || 1) : 1 }];
   // Paquete test vocacional + simulador de su examen (descuento fijo; no se acumula con otro: gana el mayor)
@@ -97,8 +106,9 @@ export async function checkout(req, env, ctx) {
     if (!d.items || d.paquete) return error('Tu carrito está vacío.');
     if (d.regalo) return error('El carrito es para comprar para ti. Para regalar, compra desde la página de cada producto.');
     const prods = [];
+    await cargar(items);
     for (const it of items) {
-      const p = await productoPorSlug(env, it.slug);
+      const p = prod(it.slug);
       if (!enCarrito(p)) return error(`${p?.nombre || 'Un producto de tu carrito'} ya no se puede comprar en el carrito. Quítalo e intenta de nuevo.`);
       prods.push(p);
     }
@@ -109,7 +119,8 @@ export async function checkout(req, env, ctx) {
   // Suscripción: un solo plan por compra (+ sus complementos del mismo intervalo: sucursales o profesionales); sin regalos ni puntos
   const subs = [];
   let sus = null;   // { intervalo, app } del plan, para saber si aplica un código de descuento
-  for (const it of items) { const p = await productoPorSlug(env, it.slug); if (suscripcionDe(p)) subs.push(p); }
+  await cargar(items);
+  for (const it of items) { const p = prod(it.slug); if (suscripcionDe(p)) subs.push(p); }
   if (subs.length) {
     const plan = subs[0];
     if (items.length > 1 || plan.contenido.complemento) return error('Elige un solo plan; las sucursales adicionales se agregan junto con él.');
@@ -149,8 +160,9 @@ export async function checkout(req, env, ctx) {
       items.push({ slug: inst.slug, cantidad: 1 });
     }
   }
+  await cargar(items);   // itemsSuscripcion o la instalación pudieron agregar renglones
   for (const it of items) {
-    const p = await productoPorSlug(env, it.slug);
+    const p = prod(it.slug);
     // Los simulacros y exámenes adicionales de un simulador solo los compra quien ya tiene ese simulador
     const appSim = p?.contenido?.acceso?.app;
     if (['intento', 'examen'].includes(p?.contenido?.acceso?.tipo) && !(await puedeComprarIntento(env, d.email, appSim)))
@@ -174,14 +186,14 @@ export async function checkout(req, env, ctx) {
     const cta = await cuentaActual(req, env);
     if (!cta) return error('Entra a tu cuenta de puntos para usarlos (vorka.mx/tienda/puntos).', 401);
     if (cta.email !== d.email) return error(`Para usar tus puntos, compra con el correo de tu cuenta (${cta.email}).`);
-    for (const it of items) { const p = await productoPorSlug(env, it.slug); if (p?.creador_id) return error('Los puntos se canjean en productos de Vorka México, no en los de creadores.'); }
+    for (const it of items) { const p = prod(it.slug); if (p?.creador_id) return error('Los puntos se canjean en productos de Vorka México, no en los de creadores.'); }
     puntos = { email: cta.email, disponibles: (await saldoDe(env, cta.email)).disponibles };
   }
   // Quién recomendó (el código escrito gana sobre la liga: ?ref= en el formulario o la cookie de 30 días) y el descuento:
   // un código de descuento o el 5 % por recomendación, el mayor (no se acumulan). Los puntos se suman en pagos únicos.
   // Los renglones de la compra: un cupón de regalo revisa su alcance (línea o producto) y el mayor se decide en pesos
   const lineas = [];
-  for (const it of items) { const p = await productoPorSlug(env, it.slug); if (p) lineas.push(lineaCompra(p, it.cantidad || 1)); }
+  for (const it of items) { const p = prod(it.slug); if (p) lineas.push(lineaCompra(p, it.cantidad || 1)); }
   const desc = await resolverDescuento(env, { escrito: d.codigo, liga: d.ref || cookie(req, 'vorka_ref'), email: d.email, sus, lineas });
   let descuento = desc.descuento ? { ...desc.descuento, duracion: sus ? duracionDe(desc.descuento) : null } : null;
   if (paquete && centavosDe(paquete.descuento, lineas) >= centavosDe(descuento, lineas)) descuento = { ...paquete.descuento, duracion: null };
@@ -190,7 +202,7 @@ export async function checkout(req, env, ctx) {
 
   let orden;
   try {
-    orden = await crearOrden(env, { puntos, descuento, sus,
+    orden = await crearOrden(env, { puntos, descuento, sus, productos: catalogo,
       items,
       email: d.email, nombre: d.nombre,
       regalo: d.regalo ? { para: d.regalo_para || null, mensaje: d.regalo_mensaje || null } : null,

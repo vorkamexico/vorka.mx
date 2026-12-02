@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { d1 } from './d1.js';
 import worker from '../src/index.js';
-import { crearOrden } from '../src/modelo.js';
+import { crearOrden, purgarEventos } from '../src/modelo.js';
 import { firmaValida } from '../src/pagos/stripe.js';
 import { conciliarPendientes } from '../src/conciliar.js';
 import { vista } from '../src/gracias.js';
@@ -230,5 +230,15 @@ describe('conciliación de cada hora (OXXO y SPEI sin webhook)', () => {
     env.DB.raw.prepare("UPDATE orders SET created_at = '2020-01-01T00:00:00Z' WHERE id = ?").run(orden.id);
     expect(await conciliarPendientes(env)).toMatchObject({ revisadas: 0 });
     expect(await conciliarPendientes({ ...env, STRIPE_SECRET_KEY: undefined })).toMatchObject({ revisadas: 0 });
+  });
+});
+
+describe('purga de webhook_events (cron diario)', () => {
+  it('borra los eventos de más de 90 días (traen datos personales) y deja los recientes', async () => {
+    const viejo = new Date(Date.now() - 91 * 864e5).toISOString(), reciente = new Date(Date.now() - 89 * 864e5).toISOString();
+    const ins = env.DB.raw.prepare("INSERT INTO webhook_events (proveedor, evento_id, tipo, payload, procesado, created_at) VALUES ('stripe', ?, 'x', '{}', 1, ?)");
+    ins.run('evt_viejo', viejo); ins.run('evt_reciente', reciente);
+    expect(await purgarEventos(env)).toBe(1);
+    expect(env.DB.raw.prepare('SELECT evento_id FROM webhook_events').all().map(x => x.evento_id)).toEqual(['evt_reciente']);
   });
 });
