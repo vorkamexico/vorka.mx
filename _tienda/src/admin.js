@@ -239,17 +239,51 @@ export async function diagnosticos(env, { estado = 'todos', app = '' } = {}) {
   const e = ESTADO_DIAG.parse(estado);
   const compro = `EXISTS (SELECT 1 FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id
     WHERE lower(o.email) = d.email AND o.estado = 'paid' AND o.proveedor NOT IN ('regalo', 'cortesia') AND p.slug LIKE d.app || '%')`;
-  const filtro = { todos: '', pendientes: ` AND d.terminado_at IS NOT NULL AND d.contactado_at IS NULL AND NOT ${compro}`, sin_terminar: ' AND d.terminado_at IS NULL', compraron: ` AND ${compro}` }[e];
+  const filtro = { todos: '', pendientes: ` AND d.terminado_at IS NOT NULL AND d.contactado_at IS NULL AND coalesce(d.whatsapp, '') <> '' AND d.seg_baja_at IS NULL AND NOT ${compro}`, sin_terminar: ' AND d.terminado_at IS NULL', compraron: ` AND ${compro}` }[e];
   const filas = await all(env, `SELECT d.id, d.app, d.nombre, d.email, d.whatsapp, d.created_at, d.verificado_at, d.terminado_at, d.contactado_at, d.resultado, d.ref_code, d.seg_retomar_at, d.seg_tema_at, d.seg_oferta_at, d.seg_codigo, d.seg_baja_at,
       ${compro} compro FROM simulador_diagnosticos d WHERE (? = '' OR d.app = ?)${filtro} ORDER BY d.created_at DESC LIMIT 500`, String(app || ''), String(app || ''));
   const total = await one(env, `SELECT COUNT(*) n, SUM(terminado_at IS NOT NULL) terminaron, SUM(${compro}) compraron FROM simulador_diagnosticos d WHERE (? = '' OR d.app = ?)`, String(app || ''), String(app || ''));
-  return {
-    resumen: { total: total.n || 0, terminaron: total.terminaron || 0, compraron: total.compraron || 0 },
-    diagnosticos: filas.map(({ resultado, ...d }) => {
-      let r = null; try { r = resultado ? JSON.parse(resultado) : null; } catch { }
-      return { ...d, compro: !!d.compro, resultado: r ? { global: r.global, de: r.de, escala: r.escala, aciertos: r.aciertos, total: r.total, reforzar: r.secciones?.find(s => s.id === r.reforzar)?.nombre || null } : null };
-    }),
-  };
+  const lista = filas.map(({ resultado, ...d }) => {
+    let r = null; try { r = resultado ? JSON.parse(resultado) : null; } catch { }
+    return { ...d, compro: !!d.compro, resultado: r ? resumenResultado(r) : null };
+  });
+  // Por escribirles: cada quien con su código personal de 15 % para el mensaje de WhatsApp (se crea la primera vez que sale aquí)
+  if (e === 'pendientes') {
+    const vigentes = new Map((await all(env, `SELECT codigo, para, hasta FROM cupones_regalo WHERE lote = ? AND revocado_at IS NULL AND usos < max_usos AND hasta >= ?`,
+      LOTE_WA, diaMx(new Date(Date.now() + 2 * 864e5)))).map(c => [c.para, c]));
+    await Promise.all(lista.filter(d => d.resultado).map(async d => {
+      const c = vigentes.get(`diag:${d.id}`) || await codigoWhatsapp(env, d).catch(() => null);
+      if (c) d.codigo_wa = { codigo: c.codigo, pct: WA_PCT, hasta: c.hasta };
+    }));
+  }
+  return { resumen: { total: total.n || 0, terminaron: total.terminaron || 0, compraron: total.compraron || 0 }, diagnosticos: lista };
+}
+// Lo que el mensaje necesita del resultado: diagnóstico completo (por secciones) o prueba rápida de 3 preguntas
+function resumenResultado(r) {
+  const secs = Array.isArray(r.secciones) ? r.secciones : [];
+  const nombre = id => secs.find(s => s.id === id)?.nombre || null;
+  const reforzar = secs.length ? nombre(r.reforzar) : (typeof r.reforzar === 'string' ? r.reforzar : null);
+  // Áreas de mejora: la que más puntos da primero y luego las que quedaron a la mitad o menos
+  const flojas = secs.filter(s => s.id !== r.reforzar && (s.puntaje ?? 100) <= 50).sort((a, b) => a.puntaje - b.puntaje).map(s => s.nombre);
+  return { global: r.global, de: r.de, escala: r.escala || null, aciertos: r.aciertos, total: r.total, prueba: !!r.prueba,
+    reforzar, mejorar: [reforzar, ...flojas].filter(Boolean).slice(0, 2), fuerte: secs.length && r.fuerte !== r.reforzar ? nombre(r.fuerte) : null,
+    tema: Array.isArray(r.temas) && r.temas[0]?.nombre ? r.temas[0].nombre : null };
+}
+// Código personal de 15 % (cupón de un uso, solo línea Educación) con el nombre de la persona: LILY15-K7Q. Vence en 10 días.
+const LOTE_WA = 'whatsapp-diagnostico', WA_PCT = 15, WA_DIAS = 10;
+async function codigoWhatsapp(env, d) {
+  const base = String(d.nombre || '').split(/\s+/)[0].normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 8) || 'VORKA';
+  const hasta = diaMx(new Date(Date.now() + WA_DIAS * 864e5)), creado = ahoraISO();
+  for (let i = 0; i < 5; i++) {
+    const azar = [...crypto.getRandomValues(new Uint8Array(3))].map(b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
+    const codigo = `${base}${WA_PCT}-${azar}`;
+    if (await one(env, 'SELECT 1 FROM codigos_descuento WHERE codigo = ?', codigo)) continue;
+    const r = await run(env, `INSERT OR IGNORE INTO cupones_regalo (codigo, lote, tipo, pct, alcance, linea, max_usos, usos, hasta, para, nota, creado_por, creado, envios)
+      VALUES (?, ?, 'pct', ?, 'linea', 'examenes', 1, 0, ?, ?, ?, 'sistema', ?, 0)`,
+      codigo, LOTE_WA, WA_PCT, hasta, `diag:${d.id}`, `WhatsApp de seguimiento · ${d.nombre || ''} · ${d.app}`, creado);
+    if (r.meta.changes) return { codigo, hasta };
+  }
+  return null;
 }
 export async function marcarDiagnostico(env, id, contactado) {
   const r = await run(env, 'UPDATE simulador_diagnosticos SET contactado_at = ?, updated_at = ? WHERE id = ?', contactado ? ahoraISO() : null, ahoraISO(), Number(id) || 0);
