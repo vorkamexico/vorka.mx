@@ -5,7 +5,11 @@ import os, json
 AQUI = os.path.dirname(os.path.abspath(__file__))
 salida = os.path.join(AQUI, '..', 'src', 'simulador', 'cliente.generado.js')
 logica = open(os.path.join(AQUI, 'logica.js'), encoding='utf-8').read()
-js = logica + '\n' + open(os.path.join(AQUI, 'app.js'), encoding='utf-8').read()
+# La manada (src/simulador/lobo.js, módulo que también usa el servidor): en el cliente va como window.LOBO, sin los «export»
+import re
+lobo_src = re.sub(r'^export ', '', open(os.path.join(AQUI, '..', 'src', 'simulador', 'lobo.js'), encoding='utf-8').read(), flags=re.M)
+lobo = 'var LOBO = (function () {\n' + lobo_src + '\nreturn { loboSVG: loboSVG, PELAJES: PELAJES, ACCESORIOS: ACCESORIOS, PLAYERAS: PLAYERAS, ANIMOS: ANIMOS };\n})();\n'
+js = lobo + logica + '\n' + open(os.path.join(AQUI, 'app.js'), encoding='utf-8').read()
 css = open(os.path.join(AQUI, 'app.css'), encoding='utf-8').read()
 diag = open(os.path.join(AQUI, 'diag.js'), encoding='utf-8').read()
 with open(salida, 'w', encoding='utf-8') as f:
@@ -14,6 +18,7 @@ with open(salida, 'w', encoding='utf-8') as f:
     f.write(f'export const APP_CSS = {json.dumps(css, ensure_ascii=False)};\n')
     f.write(f'export const DIAG_JS = {json.dumps(diag, ensure_ascii=False)};\n')
     f.write(f'export const LOGICA_JS = {json.dumps(logica, ensure_ascii=False)};\n')
+    f.write(f'export const LOBO_JS = {json.dumps(lobo, ensure_ascii=False)};\n')
 print('·', os.path.relpath(salida, os.path.join(AQUI, '..', '..')))
 
 # Videos explicativos: simulador/videos/<simulador>/*.json → src/simulador/videos.generado.js (solo lo que usa la app)

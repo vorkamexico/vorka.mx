@@ -271,7 +271,8 @@ const de = u => `${u.art} ${esc(u.completo)}`;
 export async function paginaPaaUniversidad(env, clave) {
   const u = UNIVERSIDADES[clave];
   if (!u) return null;
-  const { tarjeta, barra } = await compraSimulador(env, { app: 'simulador-paa', nombre: 'Simulador PAA', para: `para ${u.art} ${u.nombre}` });
+  const { tarjeta, barra } = await compraSimulador(env, { app: 'simulador-paa', nombre: 'Simulador PAA', para: `para ${u.art} ${u.nombre}`, uni: clave,
+    nota: PUNTAJE_UNIVERSIDADES[clave]?.metaSeccion ? `Al entrar, tu meta queda lista: ${PUNTAJE_UNIVERSIDADES[clave].metaSeccion} por sección, lo que pide ${u.art} ${u.nombre}.` : `Al entrar, el simulador ya te muestra tu puntaje como lo lee ${u.art} ${u.nombre}.` });
   const ruta = `${RUTA}/${clave}/`;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: u.faq.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },

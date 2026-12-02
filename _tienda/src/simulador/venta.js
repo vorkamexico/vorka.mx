@@ -12,6 +12,43 @@ import { seccionGuias } from './guias.js';
 import { heroMarca, seccionQueEs, colorDe, MARCAS, CSS_MARCA, CSS_SECCIONES } from '../marca-producto.js';
 import { demoDe } from '../demos/index.js';
 import { VIDEOS } from './videos.generado.js';
+import { loboSVG } from './lobo.js';
+
+// La manada (dic 2026): Vorka Wolf, la mascota de Vorka, da las pistas; cada estudiante arma su lobito, que festeja sus
+// aciertos y lleva su racha y sus logros. Sección propia de la página, igual en los 7 simuladores.
+const semanaDemo = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => `<li${i < 4 ? ' class="si"' : i === 4 ? ' class="hoy"' : ''}>${d}</li>`).join('');
+export const CSS_MANADA = `
+.sv-manada-g{display:grid;gap:16px;margin-top:28px}
+@media(min-width:900px){.sv-manada-g{grid-template-columns:repeat(3,1fr)}}
+.sv-mn{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sombra)}
+.sv-mn .lobo{width:128px;height:auto;display:block;margin:0 auto 12px;background:#F4F2EF;border-radius:50%;padding:6px}
+.sv-mn h3{font-size:17px;letter-spacing:-.02em;margin:4px 0 6px}.sv-mn p{color:var(--fg-2);font-size:15px;margin:0}
+.sv-mn-sem{list-style:none;margin:14px 0 0;padding:0;display:flex;gap:6px;justify-content:center}
+.sv-mn-sem li{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--fg-2)}
+.sv-mn-sem li.si{background:#6B2A85;color:#fff}.sv-mn-sem li.hoy{box-shadow:inset 0 0 0 2px #6B2A85;color:#6B2A85}
+.sv-camino{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.sv-camino div{text-align:center}.sv-camino .lobo{width:min(112px,100%);height:auto;display:block;margin:0 auto 8px;background:#F4F2EF;border-radius:50%;padding:5px}
+.sv-camino b{display:block;font-size:14.5px;letter-spacing:-.01em}.sv-camino small{display:block;color:var(--fg-2);font-size:13px;line-height:1.35;margin-top:2px}
+.sv-hero-lobos{display:none}@media(max-width:959px){.sv-hero-lobos{display:flex;gap:6px;align-items:center;margin:18px 0 0;color:var(--fg-2);font-size:14.5px;line-height:1.35;text-decoration:none}.sv-hero-lobos .lobo{width:62px;flex:none;height:auto;background:#F4F2EF;border-radius:50%;padding:3px}.sv-hero-lobos span{margin-left:6px}}
+.sv-h2 .del{font-weight:300}.sv-h2 em{font-style:normal;color:#6B2A85}
+`;
+function seccionManada(nombre) {
+  const yo = o => loboSVG({ pelaje: 'canela', accesorio: 'lentes', playera: 'morado', ...o });
+  return `<section class="t-sec suave" id="manada" aria-labelledby="sv-manada-t"><div class="marco">
+  <h2 class="sv-h2" id="sv-manada-t"><span class="del">Del primer simulacro </span><em>al día del examen</em></h2>
+  <p class="lead" style="margin-top:10px">En el ${esc(nombre)} no practicas solo: Vorka Wolf te da pistas cuando fallas y tu lobito festeja cada avance.</p>
+  <div class="sv-camino" aria-label="Así cambia tu lobito mientras avanzas">
+    <div>${yo({ animo: 'pensando' })}<b>Tu primer simulacro</b><small>Ves qué temas te faltan</small></div>
+    <div>${yo({ animo: 'feliz' })}<b>Practicas lo que te falta</b><small>Tu medidor empieza a subir</small></div>
+    <div>${yo({ animo: 'festejo' })}<b>El día del examen</b><small>Llegas sabiendo qué esperar</small></div>
+  </div>
+  <div class="sv-manada-g">
+    <article class="sv-mn">${loboSVG({ mentor: true, animo: 'pensando' })}<h3>Vorka Wolf te da la pista</h3><p>Si fallas, no te da la respuesta: te da una pista de método y otro intento. Si vuelves a fallar, te explica paso a paso.</p></article>
+    <article class="sv-mn">${loboSVG({ pelaje: 'gris', accesorio: 'audifonos', playera: 'azul', animo: 'festejo' })}<h3>Arma tu lobito</h3><p>Eliges pelaje, accesorio, color de playera y nombre. Te acompaña en cada práctica y festeja cuando aciertas a la primera.</p></article>
+    <article class="sv-mn">${loboSVG({ pelaje: 'carbon', accesorio: 'gorra', playera: 'rojo', animo: 'feliz' })}<h3>Tu racha y tus logros</h3><p>Ves qué días practicaste esta semana, cuántos llevas seguidos y los logros que vas ganando, como subir tu puntaje o llegar a tu meta.</p><ol class="sv-mn-sem" aria-hidden="true">${semanaDemo}</ol></article>
+  </div>
+</div></section>`;
+}
 
 // La prueba va en una tarjeta clara (su motor usa colores fijos de fondo blanco, también en tema oscuro). En celular la compra
 // queda primero, justo debajo del inicio; en compu, la prueba a la izquierda y la compra fija a la derecha.
@@ -53,6 +90,8 @@ const CSS_ORDEN = `<style>
 .sv-app svg{width:18px;height:18px;color:var(--verde);flex:none;margin-top:3px}
 .sv .cab .h2{margin-top:0}
 </style>`;
+// Quien llega desde la página de su universidad (?uni=udem) deja esa meta lista para cuando entre a la app
+const UNI_PENDIENTE = `;(function(){try{var u=new URLSearchParams(location.search).get('uni');if(u&&/^[a-z0-9-]{2,30}$/.test(u))localStorage.setItem('vk_uni_pendiente',u)}catch(e){}})();`;
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i;
 const CSS = `<style>
 .sv-hero{padding:clamp(12px,3vw,40px) 0 clamp(40px,5vw,64px)}
@@ -305,9 +344,9 @@ export async function paginaVentaSimulador(sim, v, env, req, url) {
   return pagina({ entrar: { url: '/descargas/reenviar?para=simulador', app: sim.titulo },
     titulo: v.tituloSEO, ruta: `${RUTA}/`, descripcion: v.descripcion, imagen: v.og,
     headers: cookie ? { 'set-cookie': cookie } : {},
-    script: (prod ? SCRIPT_COMPRA : '') + (prueba ? prueba.js : ''),
+    script: (prod ? SCRIPT_COMPRA : '') + (prueba ? prueba.js : '') + UNI_PENDIENTE,
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-<style>${CSS_MARCA}${CSS_SECCIONES}</style>${CSS}${CSS_ORDEN}${prueba ? `<style>${prueba.css}${CSS_PRUEBA}</style>` : ''}${v.css || ''}${prod ? CSS_PAPAS : ''}`,
+<style>${CSS_MARCA}${CSS_SECCIONES}${CSS_MANADA}</style>${CSS}${CSS_ORDEN}${prueba ? `<style>${prueba.css}${CSS_PRUEBA}</style>` : ''}${v.css || ''}${prod ? CSS_PAPAS : ''}`,
     cuerpo: `<div class="sv" style="--pm:${color};--pm-s:color-mix(in srgb,${color} 11%,#fff)">
 ${heroMarca(clave, {
   titular: TITULAR[clave],
@@ -315,7 +354,7 @@ ${heroMarca(clave, {
   apoyo: q.apoyo || v.hero.lead,
   botones: prod ? `<a class="pm-btn sv-btn-grande" href="#comprar">Comprar ${FLECHA}</a>` : (prueba ? `<a class="pm-btn" href="#probar">Prueba 3 preguntas ${FLECHA}</a>` : ''),
   antes: '',
-  despues: `<p class="pm-precio">${precioHero}</p>${prueba && prod ? '<p class="sv-o-prueba">¿Quieres verlo antes? <a href="#probar">Contesta 3 preguntas gratis</a></p>' : ''}`,
+  despues: `<p class="pm-precio">${precioHero}</p>${prueba && prod ? '<p class="sv-o-prueba">¿Quieres verlo antes? <a href="#probar">Contesta 3 preguntas gratis</a></p>' : ''}<a class="sv-hero-lobos" href="#manada">${loboSVG({ mentor: true, animo: 'feliz' })}${loboSVG({ pelaje: 'canela', accesorio: 'lentes', playera: 'morado', animo: 'festejo' })}<span>Vorka Wolf y tu lobito te acompañan en cada práctica</span></a>`,
 })}
 
 <section class="sv-zona"><div class="marco sv-hero-g">
@@ -340,6 +379,7 @@ ${heroMarca(clave, {
   </aside>
 </div></section>
 
+${seccionManada(sim.titulo)}
 <section class="t-sec" id="como"><div class="marco">
   <div class="cab"><h2 class="h2">Así funciona por dentro</h2></div>
   <div class="sv-pasos">

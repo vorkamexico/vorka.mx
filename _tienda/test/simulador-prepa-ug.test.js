@@ -57,7 +57,7 @@ describe('simulador prepa UG', () => {
     expect(html).not.toMatch(/College Board|exámenes oficiales|examen oficial de la UG|Índice CENEVAL de/);
     expect(html).not.toMatch(/<img[^>]+(ugto|escudo|ceneval)/i);   // sin logos ni escudos de la UG o de CENEVAL
     // la prueba de 3 preguntas trae reactivos de 3 opciones, como el EXANI-I
-    const sd = JSON.parse(html.slice(html.indexOf('window.SD=') + 10, html.indexOf(';\n(()=>', html.indexOf('window.SD='))));
+    const sd = JSON.parse(html.slice(html.indexOf('window.SD=') + 10, html.indexOf(';var LOBO', html.indexOf('window.SD='))));
     for (const r of sd.r) expect(r.o).toHaveLength(3);
     expect(html).not.toContain('/simulador-ecoems/app.js');
   });

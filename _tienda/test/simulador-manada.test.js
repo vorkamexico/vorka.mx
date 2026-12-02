@@ -1,0 +1,93 @@
+// La manada de los simuladores (dic 2026): Vorka Wolf (mentor) y el lobito de cada estudiante, con racha, semana y logros.
+// La lógica del cliente (simulador/logica.js) se prueba en node con vm; las páginas, con el worker.
+import { describe, it, expect, beforeEach } from 'vitest';
+import vm from 'node:vm';
+import { d1 } from './d1.js';
+import worker from '../src/index.js';
+import { loboSVG, PELAJES, ACCESORIOS, PLAYERAS, ANIMOS } from '../src/simulador/lobo.js';
+import { LOGICA_JS, APP_JS, LOBO_JS } from '../src/simulador/cliente.generado.js';
+import { UNIVERSIDADES } from '../src/simulador/paa-universidades.js';
+
+const ctx = {}; vm.createContext(ctx); vm.runInContext(LOGICA_JS, ctx);
+const L = ctx.SIM_LOGICA;
+
+describe('los lobitos (lobo.js)', () => {
+  it('cada combinación da un SVG completo, sin imágenes externas', () => {
+    for (const pelaje of Object.keys(PELAJES)) for (const accesorio of Object.keys(ACCESORIOS)) for (const animo of ANIMOS) {
+      const s = loboSVG({ pelaje, accesorio, playera: Object.keys(PLAYERAS)[0], animo });
+      expect(s.startsWith('<svg') && s.endsWith('</svg>')).toBe(true);
+      expect(s).not.toMatch(/href=|<image|undefined|NaN/);
+    }
+  });
+  it('Vorka Wolf lleva los colores de la mascota (petróleo, oro y rojo) y su nombre', () => {
+    const s = loboSVG({ mentor: true, animo: 'pensando' });
+    expect(s).toContain('#1B3A4B'); expect(s).toContain('#D99B26'); expect(s).toContain('#B02A30');
+    expect(s).toContain('aria-label="Vorka Wolf"');
+    expect(loboSVG({ mentor: true, pelaje: 'gris' })).toBe(loboSVG({ mentor: true }));   // siempre blanco
+  });
+  it('valores desconocidos caen en los de siempre y el nombre se escapa', () => {
+    const s = loboSVG({ pelaje: 'x', accesorio: 'y', playera: 'z', animo: 'w', titulo: '<b>Toto</b>' });
+    expect(s).toContain(PELAJES.gris.base);
+    expect(s).toContain('aria-label="bToto/b"');
+  });
+  it('el cliente lleva la misma manada (window.LOBO) que el servidor', () => {
+    const c = {}; vm.createContext(c); vm.runInContext(LOBO_JS, c);
+    expect(c.LOBO.loboSVG({ pelaje: 'canela', animo: 'feliz' })).toBe(loboSVG({ pelaje: 'canela', animo: 'feliz' }));
+    expect(APP_JS.startsWith(LOBO_JS)).toBe(true);
+  });
+});
+
+describe('racha, semana y logros', () => {
+  const hoy = '2026-12-02';   // miércoles
+  it('la racha cuenta días seguidos que terminan hoy o ayer', () => {
+    expect(L.racha([], hoy)).toBe(0);
+    expect(L.racha(['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-02'], hoy)).toBe(3);
+    expect(L.racha(['2026-11-30', '2026-12-01'], hoy)).toBe(2);   // ayer cuenta: hoy aún puede seguirla
+    expect(L.racha(['2026-11-29', '2026-11-30'], hoy)).toBe(0);
+    expect(L.mejorRacha(['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-10'])).toBe(3);
+  });
+  it('la semana va de lunes a domingo', () => {
+    expect(L.diasSemana(['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-01'], hoy)).toBe(2);
+    expect(L.diasSemana(['2026-11-30'], '2026-12-06')).toBe(1);
+  });
+  it('el ánimo del lobito en el inicio', () => {
+    expect(L.animoInicio([], hoy)).toBe('tranquilo');
+    expect(L.animoInicio([hoy], hoy)).toBe('feliz');
+    expect(L.animoInicio(['2026-11-30', '2026-12-01', hoy], hoy)).toBe('festejo');
+    expect(L.animoInicio(['2026-12-01'], hoy)).toBe('tranquilo');
+    expect(L.animoInicio(['2026-11-29'], hoy)).toBe('cansado');
+    expect([L.animoMedidor(80), L.animoMedidor(50), L.animoMedidor(20)]).toEqual(['festejo', 'feliz', 'pensando']);
+  });
+  it('los logros salen del historial de la cuenta', () => {
+    const sec = n => [{ total: n }];
+    const historial = [   // el más reciente primero
+      { modo: 'completo', global: 560, meta: 550, confianza: 72, secciones: sec(60) },
+      { modo: 'seccion', secciones: sec(10) },
+      { modo: 'completo', global: 520, meta: 550, confianza: 40, secciones: sec(60) },
+    ];
+    const g = Object.fromEntries(L.logros(historial, ['2026-11-28', '2026-11-29', '2026-11-30'], 600).map(x => [x.id, x.ok]));
+    expect(g).toMatchObject({ arranque: true, simulacro: true, racha3: true, racha7: false, cien: true, quinientas: false, sube: true, listo: true, meta: true, examen: false });
+    expect(L.logros([], [], 600).every(x => !x.ok)).toBe(true);
+  });
+});
+
+describe('páginas', () => {
+  let env;
+  const pedir = ruta => worker.fetch(new Request(`https://vorka.mx${ruta}`, { redirect: 'manual', headers: { 'user-agent': 'Mozilla/5.0' } }), env);
+  beforeEach(() => { env = { DB: d1(), SITE_URL: 'https://vorka.mx', DOWNLOAD_TOKEN_SECRET: 's'.repeat(64) }; env.DB.raw.exec('UPDATE products SET activo = 1'); });
+
+  it('la página de venta presenta a la manada y guarda la universidad que trae la liga', async () => {
+    const html = await (await pedir('/simulador-paa/')).text();
+    expect(html).toContain('id="manada"');
+    expect(html).toContain('Vorka Wolf te da la pista');
+    expect(html).toContain('vk_uni_pendiente');
+    expect(html).toContain('var LOBO');   // la prueba de 3 preguntas también lleva a Vorka Wolf
+  });
+  it('cada universidad del PAA lleva su clave en la compra para dejarla elegida en la app', async () => {
+    for (const k of Object.keys(UNIVERSIDADES)) {
+      const html = await (await pedir(`/simulador-paa/${k}/`)).text();
+      expect(html).toContain(`/simulador-paa/?plan=paquete&amp;uni=${k}#comprar`.replace('&amp;', html.includes('&amp;uni=') ? '&amp;' : '&'));
+      expect(html).toContain('Al entrar,');
+    }
+  });
+});
