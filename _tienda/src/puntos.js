@@ -16,7 +16,7 @@
 // Si una compra se reembolsa, sus puntos se revierten exactamente (y los que se usaron en ella, regresan).
 // Transferencia a cuenta: solo si el equipo la habilitó para esa persona (puntos_cuentas.puede_retirar); SPEI manual,
 // mínimo 500 puntos, y los puntos de cada venta se pueden transferir 7 días después. No se anuncia en textos públicos.
-import { one, all, run, json, fail, aleatorio, sha256, iguales, clabeValida } from './util.js';
+import { one, all, run, json, fail, aleatorio, sha256, iguales, clabeValida, mismoCorreo } from './util.js';
 import { lineaDe } from './lineas.js';
 import { hashToken } from './entrega.js';
 import { pagina, aviso, esc } from './paginas.js';
@@ -151,7 +151,7 @@ export async function puntosAlPagar(env, orderId) {
     }
   }
   // Gana quien compartió la liga, si es una cuenta de puntos y no se compró a sí mismo
-  if (!(o.ref_tipo === 'puntos' && o.ref_email && o.ref_email !== o.email && o.monto_centavos > 0)) return;
+  if (!(o.ref_tipo === 'puntos' && o.ref_email && !mismoCorreo(o.ref_email, o.email) && o.monto_centavos > 0)) return;
   const base = await baseDeOrden(env, o);
   if (!base) return;   // solo productos de creadores: no dan puntos
   const m = await multiplicadorDe(env, o, o.ref_email);
@@ -244,7 +244,7 @@ export async function puntosFactura(env, f, sub) {
   const orderId = sub?.metadata?.order_id;
   if (!orderId) return null;
   const o = await one(env, "SELECT o.id, o.email, o.ref_modo, a.email ref_email, a.tipo ref_tipo, (SELECT nombre FROM order_items WHERE order_id = o.id ORDER BY id LIMIT 1) producto FROM orders o JOIN affiliates a ON a.code = o.ref_code WHERE o.id = ?", orderId);
-  if (!o || o.ref_tipo !== 'puntos' || !o.ref_email || o.ref_email === o.email) return null;
+  if (!o || o.ref_tipo !== 'puntos' || !o.ref_email || mismoCorreo(o.ref_email, o.email)) return null;
   const previas = (await one(env, "SELECT COUNT(*) n FROM puntos_movimientos WHERE suscripcion_id = ? AND tipo = 'ganado' AND clave != ?", sub.id, `factura:${f.id}`)).n;
   const numero = 2 + previas;
   const pagadaF = f.status_transitions?.paid_at ? new Date(f.status_transitions.paid_at * 1000).toISOString() : new Date().toISOString();

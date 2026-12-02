@@ -12,6 +12,7 @@ import { guardarSuscripcion } from './suscripciones.js';
 import { revocarRuta } from './ruta-entrega.js';
 import { redAlReembolsoParcial } from './embajadores.js';
 import { compraMeta } from './meta.js';
+import { anularPremiosDeOrden } from './resenas.js';
 
 export async function webhook(req, env, nombre) {
   let pasarela;
@@ -75,6 +76,8 @@ export async function procesarPago(env, pago) {
   // en reembolso, se revierten. Idempotente.
   if (r.orden?.estado === 'paid') await puntosAlPagar(env, pago.orderId);
   if (r.accion === 'revocar') await puntosAlReembolsar(env, pago.orderId);
+  // Cupón del 20 % por reseña de esta orden: un reembolso o contracargo lo anula si aún no se usa (idempotente)
+  if (r.accion === 'revocar') await anularPremiosDeOrden(env, pago.orderId);
   // Meta (API de conversiones): la compra, una sola vez por orden (meta_compra_at). Un fallo de Meta no detiene el webhook;
   // la orden queda sin marcar y la conciliación de cada hora lo vuelve a intentar.
   if (r.orden?.estado === 'paid') await compraMeta(env, pago.orderId).catch(e => console.error('meta: compra', pago.orderId, e?.message));

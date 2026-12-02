@@ -27,6 +27,20 @@ export const correoOculto = e => {
   return d ? `${u.slice(0, 2)}***@${d}` : '***';
 };
 
+// Correo «canónico» para comparar si dos correos son de la misma persona (autorreferidos): minúsculas y sin espacios; en
+// Gmail (gmail.com y googlemail.com) además sin puntos ni «+sufijo» en el usuario, porque Gmail los ignora al entregar.
+// Solo para comparar: nunca para guardar ni para mandar correos.
+const GMAIL = new Set(['gmail.com', 'googlemail.com']);
+export function normalizarCorreo(e) {
+  const s = String(e ?? '').trim().toLowerCase();
+  const k = s.lastIndexOf('@');
+  if (k < 1) return s;
+  let usuario = s.slice(0, k), dominio = s.slice(k + 1);
+  if (GMAIL.has(dominio)) { usuario = usuario.split('+')[0].replace(/\./g, ''); dominio = 'gmail.com'; }
+  return `${usuario}@${dominio}`;
+}
+export const mismoCorreo = (a, b) => !!a && !!b && normalizarCorreo(a) === normalizarCorreo(b);
+
 export const pesos = centavos => '$' + (Number(centavos || 0) / 100).toLocaleString('es-MX', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' MXN';
 
 // CLABE interbancaria: 18 dígitos; el último es el verificador (pesos 3, 7, 1 sobre los primeros 17, módulo 10)

@@ -176,7 +176,25 @@ export async function yaReseno(env, email, productIds) {
 // Regalo por la primera reseña (sin importar las estrellas): un cupón REGALO-XXXX-XXXX de PCT_PREMIO % para otro producto de
 // la tienda, de un uso y DIAS_PREMIO días. Se crea en cupones_regalo (lote fijo «resena-<id>»: nunca dos por reseña), se
 // muestra en la página de gracias y se manda por correo con sugerencias de su interés. Nada se publica sobre el regalo.
+// Límites (auditoría 2026-12): UN cupón por correo cada DIAS_PREMIO días (no uno por producto reseñado); solo órdenes con
+// cobro (nunca regalos ni cortesías de $0) y se revoca si la orden se reembolsa (anularPremiosDeOrden, desde el webhook).
 export const PCT_PREMIO = 20, DIAS_PREMIO = 60;
+const ORIGEN_SIN_PREMIO = ['regalo', 'cortesia'];
+const desdePremio = (t = Date.now()) => new Date(t - DIAS_PREMIO * DIA).toISOString();
+// SQL: ¿ese correo ya recibió un cupón por reseña en los últimos DIAS_PREMIO días? (parámetros: correo, desde)
+const SQL_PREMIO_RECIENTE = `SELECT 1 FROM cupones_regalo c JOIN resenas r2 ON c.lote = 'resena-' || r2.id
+  WHERE lower(r2.email) = lower(?) AND c.creado >= ?`;
+// ¿Esta reseña puede dar cupón? (orden con cobro y sin cupón por reseña reciente de ese correo)
+export async function premiable(env, r) {
+  if (!(Number(r.orden_monto) > 0) || ORIGEN_SIN_PREMIO.includes(r.orden_proveedor)) return false;
+  if (await cuponDeResena(env, r.id)) return false;
+  return !(await one(env, `${SQL_PREMIO_RECIENTE} LIMIT 1`, r.email, desdePremio()));
+}
+// Reembolso o contracargo de una orden: sus cupones por reseña que sigan sin usarse dejan de servir
+export async function anularPremiosDeOrden(env, orderId) {
+  return (await run(env, `UPDATE cupones_regalo SET revocado_at = ?, revocado_por = 'reembolso'
+    WHERE revocado_at IS NULL AND usos < max_usos AND lote IN (SELECT 'resena-' || id FROM resenas WHERE order_id = ?)`, ahoraISO(), String(orderId))).meta.changes;
+}
 // Sugerencias según lo que compró: a quien prepara su examen, lo que sigue para un estudiante
 const SUGERENCIAS_ESTUDIANTE = ['test-vocacional', 'evaluacion-liderazgo', 'que-proyecto-social'];
 async function sugerenciasPara(env, r) {
@@ -189,17 +207,18 @@ export async function cuponDeResena(env, id) {
   return (await one(env, 'SELECT codigo, hasta FROM cupones_regalo WHERE lote = ?', `resena-${id}`)) || null;
 }
 async function premiarResena(env, r) {
-  if (await cuponDeResena(env, r.id)) return null;
+  if (!(await premiable(env, r))) return null;
   const { codigoAzar } = await import('./cupones-regalo.js');
   const hasta = new Date(Date.now() - 6 * 3600e3 + DIAS_PREMIO * DIA).toISOString().slice(0, 10);
   let codigo = null;
   for (let k = 0; k < 8 && !codigo; k++) {
     const c = codigoAzar();
     const x = await run(env, `INSERT OR IGNORE INTO cupones_regalo (codigo, lote, tipo, pct, alcance, max_usos, hasta, nota, creado_por)
-      SELECT ?, ?, 'pct', ?, 'tienda', 1, ?, ?, 'reseña' WHERE NOT EXISTS (SELECT 1 FROM codigos_descuento WHERE codigo = ?) AND NOT EXISTS (SELECT 1 FROM cupones_regalo WHERE lote = ?)`,
-      c, `resena-${r.id}`, PCT_PREMIO, hasta, `Regalo por reseña de ${r.producto}`, c, `resena-${r.id}`);
+      SELECT ?, ?, 'pct', ?, 'tienda', 1, ?, ?, 'reseña' WHERE NOT EXISTS (SELECT 1 FROM codigos_descuento WHERE codigo = ?) AND NOT EXISTS (SELECT 1 FROM cupones_regalo WHERE lote = ?)
+        AND NOT EXISTS (${SQL_PREMIO_RECIENTE})`,
+      c, `resena-${r.id}`, PCT_PREMIO, hasta, `Regalo por reseña de ${r.producto}`, c, `resena-${r.id}`, r.email, desdePremio());
     if (x.meta.changes) codigo = c;
-    else if (await cuponDeResena(env, r.id)) return null;
+    else if (await cuponDeResena(env, r.id) || await one(env, `${SQL_PREMIO_RECIENTE} LIMIT 1`, r.email, desdePremio())) return null;
   }
   if (!codigo) return null;
   const sug = await sugerenciasPara(env, r);
@@ -263,7 +282,8 @@ export async function pedirResenaPublica(request, env) {
 async function porToken(env, token) {
   if (!TOKEN.test(String(token || ''))) return null;
   const hash = await sha256(token);
-  const r = await one(env, `SELECT r.*, p.nombre producto, p.slug, p.contenido, p.imagen, o.nombre orden_nombre, o.estado orden_estado
+  const r = await one(env, `SELECT r.*, p.nombre producto, p.slug, p.contenido, p.imagen, o.nombre orden_nombre, o.estado orden_estado,
+      o.monto_centavos orden_monto, o.proveedor orden_proveedor
     FROM resenas r JOIN products p ON p.id = r.product_id JOIN orders o ON o.id = r.order_id WHERE r.token_hash = ?`, hash);
   // Solo compradores verificados: la orden tiene que seguir pagada (un reembolso apaga la liga)
   return r && iguales(r.token_hash, hash) && r.orden_estado === 'paid' && r.estado !== 'borrada' ? r : null;
@@ -286,7 +306,7 @@ function formulario(r, token, { valores = {}, error = '' } = {}) {
     <p class="rs-et">Tu opinión</p>
     <h1 class="t-h1 rs-h1">¿Qué te pareció ${esc(r.producto)}?</h1>
     <p class="t-lead">${r.estado === 'pendiente' ? 'Ya recibimos tu reseña y la estamos revisando. Puedes cambiarla mientras tanto.' : 'Toma un minuto. Tu reseña le ayuda a quien está por decidir y a nosotros a mejorar.'}</p>
-    ${r.estado === 'sin_escribir' ? `<p class="rs-premio">Al enviarla te regalamos ${PCT_PREMIO} % de descuento en otro producto de la tienda.</p>` : ''}
+    ${r.estado === 'sin_escribir' && r._premiable ? `<p class="rs-premio">Al enviarla te regalamos ${PCT_PREMIO} % de descuento en otro producto de la tienda.</p>` : ''}
     <form class="rs-form" method="post" action="/tienda/resena/${token}" novalidate>
       ${error ? `<p class="t-error" role="alert" id="rs-error">${esc(error.texto)}</p>` : ''}
       <fieldset class="rs-estrellas"${err('estrellas') ? ' aria-invalid="true" aria-describedby="rs-error"' : ''}>
@@ -330,6 +350,7 @@ export async function paginaResenaGet(env, token, url) {
   if (!r) return noValida();
   r._token = token;
   r._cupon = await cuponDeResena(env, r.id);
+  r._premiable = r.estado === 'sin_escribir' && await premiable(env, r);
   if (!editable(r) || (r.estado === 'pendiente' && !url.searchParams.has('editar'))) return paginaResena(r, gracias(r, { recien: url.searchParams.has('gracias') }));
   return paginaResena(r, formulario(r, token));
 }
@@ -361,7 +382,7 @@ export async function paginaResenaPost(request, env, token) {
   let datos = {};
   try { datos = Object.fromEntries(await request.formData()); } catch { /* cuerpo vacío o roto: lo atrapa la validación */ }
   const v = validarResena(datos);
-  if (v.error) return paginaResena(r, formulario(r, token, { valores: { estrellas: datos.estrellas, texto: String(datos.texto || '').slice(0, MAX_TEXTO), nombre: String(datos.nombre || '').slice(0, MAX_NOMBRE) }, error: v.error }), 422);
+  if (v.error) { r._premiable = r.estado === 'sin_escribir' && await premiable(env, r); return paginaResena(r, formulario(r, token, { valores: { estrellas: datos.estrellas, texto: String(datos.texto || '').slice(0, MAX_TEXTO), nombre: String(datos.nombre || '').slice(0, MAX_NOMBRE) }, error: v.error }), 422); }
   const ahora = ahoraISO();
   const u = await run(env, `UPDATE resenas SET estrellas = ?, texto = ?, nombre_publico = ?, estado = 'pendiente', escrita_at = COALESCE(escrita_at, ?), actualizada_at = ?
     WHERE id = ? AND estado IN ('sin_escribir', 'pendiente')`, v.estrellas, v.texto, v.nombre, ahora, ahora, r.id);

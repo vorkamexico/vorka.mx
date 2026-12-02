@@ -9,7 +9,7 @@
 // El mismo campo «código» acepta todo. No se acumulan: se aplica el mayor (en pesos, sobre esta compra). Los puntos de quien
 // compra sí se suman en pagos únicos (las suscripciones no aceptan puntos). Siempre queda el cobro mínimo de la pasarela.
 import { SQL_CODIGO_REAL } from './codigo-publico.js';
-import { one } from './util.js';
+import { one, mismoCorreo } from './util.js';
 import { COBRO_MINIMO } from './puntos-reglas.js';
 import { lineaDe, LINEAS } from './lineas.js';
 
@@ -159,7 +159,7 @@ export async function resolverDescuento(env, { escrito, liga, email = null, sus 
   }
   if (!ref && liga) ref = await afiliado(env, liga);
   // Comprarse a sí mismo con su propio código no da el 5 % (tampoco da puntos)
-  const propio = ref && email && ref.email && String(ref.email).trim().toLowerCase() === String(email).trim().toLowerCase();
+  const propio = ref && mismoCorreo(ref.email, email);   // también con alias de Gmail (+sufijo o puntos)
   const porRef = ref && !propio ? { tipo: 'referido', codigo: REFERIDO, pct: PCT_REFERIDO, meses: null, app: null, texto: textoReferido(sus) } : null;
   // No se acumulan: el mayor. Con los renglones de la compra se compara en pesos (un cupón por monto o con alcance no se
   // puede comparar por %); sin ellos, por %. En empate gana el código escrito.

@@ -7,6 +7,7 @@ import { crearOrden, aplicarPago } from '../src/modelo.js';
 import { puntosAlPagar, codigoDe } from '../src/puntos.js';
 import { resolverDescuento, evaluarCodigo, duracionDe, centavosDescuento, CLIENTE_DESCUENTO } from '../src/descuentos.js';
 import { COBRO_MINIMO } from '../src/puntos-reglas.js';
+import { normalizarCorreo, mismoCorreo } from '../src/util.js';
 import vm from 'node:vm';
 
 const SITIO = 'https://vorka.mx';
@@ -60,6 +61,19 @@ beforeEach(() => {
   stripeFalso();
 });
 afterEach(() => vi.unstubAllGlobals());
+
+describe('normalizarCorreo (autorreferidos)', () => {
+  it('minúsculas y sin espacios; en Gmail sin puntos ni +sufijo; googlemail = gmail; otros dominios intactos', () => {
+    expect(normalizarCorreo('  Usuario.Prueba+Tienda@Gmail.com ')).toBe("usuarioprueba@gmail.com");
+    expect(normalizarCorreo('u.s.r@googlemail.com')).toBe("usr@gmail.com");
+    expect(normalizarCorreo('Usuario.Prueba+x@Empresa.mx')).toBe('usuario.prueba+x@empresa.mx');
+    expect(normalizarCorreo('sin-arroba')).toBe('sin-arroba');
+    expect(normalizarCorreo(null)).toBe('');
+    expect(mismoCorreo("usuario.prueba@gmail.com", "usuarioprueba+2@googlemail.com")).toBe(true);
+    expect(mismoCorreo("usuario.prueba@outlook.com", "usuarioprueba@outlook.com")).toBe(false);
+    expect(mismoCorreo('', '')).toBe(false);
+  });
+});
 
 describe('migración 0045', () => {
   it('siembra FUNDADOR30: 30 %, 3 meses, solo mensual, activo, sin fecha fin y 10 lugares por app', () => {
@@ -259,6 +273,22 @@ describe('5 % por recomendación', () => {
   it('comprarse con su propio código no da el 5 % (ni puntos)', async () => {
     await pedir('/api/checkout', { method: 'POST', body: { nombre: 'Ana López', email: 'ana@vorka.mx', terminos: true, slug: 'de-idea-a-proyecto', codigo: 'ANA' } });
     expect(ultima()).toMatchObject({ descuento_centavos: 0, descuento_codigo: null });
+  });
+
+  it('autorreferido con alias de Gmail (puntos o +sufijo, googlemail.com): tampoco da el 5 % ni puntos', async () => {
+    env.DB.raw.exec("INSERT INTO affiliates (code, nombre, email, comision_pct, tipo) VALUES ('LUISA', 'Luisa Pérez', 'cliente.ficticio@gmail.com', 0, 'puntos')");
+    for (const email of ['clienteficticio+1@gmail.com', 'C.L.I.E.N.T.E.ficticio@googlemail.com', ' Cliente.Ficticio+compras@Gmail.com ']) {
+      const r = await resolverDescuento(env, { escrito: 'LUISA', email });
+      expect(r.descuento).toBeNull();
+    }
+    // Otra persona sí recibe el 5 %; y fuera de Gmail el punto y el +sufijo sí cuentan (otro buzón)
+    expect((await resolverDescuento(env, { escrito: 'LUISA', email: 'cliente.ficticio@hotmail.com' })).descuento).toMatchObject({ codigo: 'REFERIDO', pct: 5 });
+    expect((await resolverDescuento(env, { escrito: 'ANA', email: 'ana+1@vorka.mx' })).descuento).toMatchObject({ codigo: 'REFERIDO' });
+    // Puntos: la orden pagada con un alias de quien compartió la liga no le da puntos
+    const o = await crearOrden(env, { items: [{ slug: 'de-idea-a-proyecto' }], email: 'clienteficticio+otra@gmail.com', nombre: 'Luisa', ref: 'LUISA' });
+    env.DB.raw.prepare("UPDATE orders SET estado = 'paid', paid_at = ? WHERE id = ?").run(new Date().toISOString(), o.id);
+    await puntosAlPagar(env, o.id);
+    expect(env.DB.raw.prepare("SELECT COUNT(*) n FROM puntos_movimientos WHERE email = 'cliente.ficticio@gmail.com' AND tipo = 'ganado'").get().n).toBe(0);
   });
 
   it('5 % más puntos en un pago único: un solo cupón por el total y siempre queda el cobro mínimo', async () => {
