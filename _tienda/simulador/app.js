@@ -79,7 +79,21 @@
 
   // ---------- la manada: Vorka Wolf (mentor) y el lobito de cada estudiante (src/simulador/lobo.js → window.LOBO) ----------
   var LB = window.LOBO;
-  function miLobo() { var x = leer(K_LOBO); return x && LB.PELAJES[x.pelaje] ? x : null; }
+  // El lobito y los días se guardan en la cuenta (api/lobo, api/dia) y aquí como copia: así es el mismo en cualquier dispositivo
+  function miLobo() {
+    var x = leer(K_LOBO); if (x && LB.PELAJES[x.pelaje]) return x;
+    if (YO.lobo && LB.PELAJES[YO.lobo.pelaje]) { guardar(K_LOBO, YO.lobo); return YO.lobo; }
+    return null;
+  }
+  function guardarLobo(x) {
+    guardar(K_LOBO, x); YO.lobo = x;
+    api('lobo', { method: 'POST', body: JSON.stringify(x) }).catch(function () { });
+  }
+  // Quien armó su lobito antes de que se guardara en la cuenta: se sube una vez
+  function subirManada() {
+    var x = leer(K_LOBO); if (x && LB.PELAJES[x.pelaje] && !YO.lobo) guardarLobo(x);
+    var srv = YO.dias || []; (leer(K_DIAS) || []).slice(-3).forEach(function (d) { if (srv.indexOf(d) < 0) api('dia', { method: 'POST', body: JSON.stringify({ dia: d }) }).catch(function () { }); });
+  }
   function lobo(animo, extra) {
     var x = miLobo() || { pelaje: 'gris', accesorio: 'ninguno', playera: 'morado' };
     return LB.loboSVG({ pelaje: x.pelaje, accesorio: x.accesorio, playera: x.playera, animo: animo, titulo: x.nombre || 'Tu lobito', mentor: !!(extra && extra.mentor) });
@@ -88,8 +102,12 @@
   function nombreLobo() { var x = miLobo(); return x && x.nombre ? x.nombre : 'Tu lobito'; }
   function hoy() { return L.diaDe(new Date()); }
   // Días con práctica: los que marca este dispositivo + las fechas del historial de la cuenta (sirve entre dispositivos)
-  function diasPractica() { return (leer(K_DIAS) || []).concat(YO.historial.map(function (x) { return L.diaDe(x.fecha); })); }
-  function marcarDia() { var d = leer(K_DIAS) || [], h = hoy(); if (d[d.length - 1] !== h) { d.push(h); guardar(K_DIAS, d.slice(-200)); } }
+  function diasPractica() { return (leer(K_DIAS) || []).concat(YO.dias || [], YO.historial.map(function (x) { return L.diaDe(x.fecha); })); }
+  function marcarDia() {
+    var d = leer(K_DIAS) || [], h = hoy(); if (d[d.length - 1] === h) return;
+    d.push(h); guardar(K_DIAS, d.slice(-200));
+    if ((YO.dias || []).indexOf(h) < 0) api('dia', { method: 'POST', body: JSON.stringify({ dia: h }) }).then(function () { (YO.dias = YO.dias || []).push(h); }, function () { });
+  }
   var META_SEMANA = 3;   // días de práctica por semana
 
   // ---------- arranque ----------
@@ -105,6 +123,7 @@
       if (run && (!run.secciones || run.v !== 1)) { run = null; guardar(K_RUN, null); }
       pintarBarra();
       uniPendiente();
+      subirManada();
       if (!miLobo()) pantallaLobo(true); else inicio();
       // App instalable (service worker) y, con plan Completo, el plan de estudio. #hoy = vino de un recordatorio
       registrarSW();
@@ -1221,8 +1240,8 @@
       '</div></div><div class="botones"><button class="btn tinta" id="b-lobo-ok">' + (primera ? 'Empezar' : 'Guardar') + ' ' + FL + '</button>' + (primera ? '<button class="btn blanco" id="b-lobo-no">Después</button>' : '<button class="btn blanco" id="b-lobo-no">Cancelar</button>') + '</div></section>');
     pinta();
     app.querySelectorAll('.sim-lobo-op').forEach(function (b) { b.onclick = function () { x[b.dataset.k] = b.dataset.v; pinta(); }; });
-    document.getElementById('b-lobo-ok').onclick = function () { x.nombre = document.getElementById('lobo-nombre').value.trim().slice(0, 20); guardar(K_LOBO, x); inicio(); };
-    document.getElementById('b-lobo-no').onclick = function () { if (primera) guardar(K_LOBO, { pelaje: 'gris', accesorio: 'ninguno', playera: 'morado', nombre: '' }); inicio(); };
+    document.getElementById('b-lobo-ok').onclick = function () { x.nombre = document.getElementById('lobo-nombre').value.trim().slice(0, 20); guardarLobo(x); inicio(); };
+    document.getElementById('b-lobo-no').onclick = function () { if (primera) guardarLobo({ pelaje: 'gris', accesorio: 'ninguno', playera: 'morado', nombre: '' }); inicio(); };
   }
   // Universidad que eligió en la página de venta o en la de su universidad (vorka.mx/simulador-paa/<uni>/ → «Ponerme esa meta»)
   function uniPendiente() {
