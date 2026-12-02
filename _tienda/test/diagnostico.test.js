@@ -182,7 +182,14 @@ describe('seguimiento en Vorka OS', () => {
     expect(l.diagnosticos[0]).toMatchObject({ nombre: 'Ana López', whatsapp: '5512345678', compro: false, resultado: null });
     const { cookie } = await entrar();
     await pedir(`${API}/terminar`, { metodo: 'POST', cookie, body: { resp: {} } });
-    expect((await admin.diagnosticos(env, { estado: 'pendientes' })).diagnosticos).toHaveLength(1);
+    const pend = (await admin.diagnosticos(env, { estado: 'pendientes' })).diagnosticos;
+    expect(pend).toHaveLength(1);
+    // Para el WhatsApp: código personal de 15 % con su nombre, de un uso, solo en Educación; no se repite al volver a abrir
+    expect(pend[0].codigo_wa).toMatchObject({ codigo: expect.stringMatching(/^ANA15-[A-Z2-9]{3}$/), pct: 15 });
+    const cup = (await env.DB.prepare('SELECT * FROM cupones_regalo WHERE codigo = ?').bind(pend[0].codigo_wa.codigo).first());
+    expect(cup).toMatchObject({ pct: 15, max_usos: 1, alcance: 'linea', linea: 'examenes' });
+    expect((await admin.diagnosticos(env, { estado: 'pendientes' })).diagnosticos[0].codigo_wa.codigo).toBe(pend[0].codigo_wa.codigo);
+    expect(pend[0].resultado.mejorar.length).toBeGreaterThan(0);
     await admin.marcarDiagnostico(env, l.diagnosticos[0].id, true);
     expect((await admin.diagnosticos(env, { estado: 'pendientes' })).diagnosticos).toHaveLength(0);
     l = await admin.diagnosticos(env, { estado: 'todos', app: 'simulador-paa' });
