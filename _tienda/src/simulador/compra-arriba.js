@@ -38,7 +38,7 @@ export async function compraSimulador(env, { app, nombre, para = '', puntos = []
 export const CSS_COMPRA = `<style>
 .ca-caja{display:grid;gap:16px;grid-template-columns:1fr;margin-top:24px;padding:20px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--morado);box-shadow:var(--sombra);max-width:820px}
 @media(min-width:760px){.ca-caja{grid-template-columns:1.3fr 1fr;align-items:center;padding:22px 24px}}
-.ca-cab{display:flex;gap:12px;align-items:center}.ca-lobo{flex:none;width:58px}.ca-lobo svg{display:block;width:100%;height:auto}
+.ca-cab{display:flex;gap:12px;align-items:center}.ca-lobo{flex:none;width:58px}.ca-lobo svg,.ca-lobo img{display:block;width:100%;height:auto}
 .ca-nota{margin:10px 0 0;font-size:14px;color:var(--morado);font-weight:600}
 .ca-t{display:block;font-size:19px;letter-spacing:-.02em}.ca-t span{font-weight:600;color:var(--fg-2);font-size:15.5px}
 .ca-txt ul{margin:10px 0 0;padding-left:18px;color:var(--fg-2);font-size:15px;display:grid;gap:4px}

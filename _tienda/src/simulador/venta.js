@@ -44,7 +44,7 @@ function seccionManada(nombre) {
   </div>
   <div class="sv-manada-g">
     <article class="sv-mn">${loboSVG({ mentor: true, animo: 'pensando' })}<h3>Vorka Wolf te da la pista</h3><p>Si fallas, no te da la respuesta: te da una pista de método y otro intento. Si vuelves a fallar, te explica paso a paso.</p></article>
-    <article class="sv-mn">${loboSVG({ pelaje: 'gris', accesorio: 'audifonos', playera: 'azul', animo: 'festejo' })}<h3>Arma tu lobito</h3><p>Eliges pelaje, accesorio, color de playera y nombre. Te acompaña en cada práctica y festeja cuando aciertas a la primera.</p></article>
+    <article class="sv-mn">${loboSVG({ pelaje: 'gris', accesorio: 'audifonos', playera: 'azul', animo: 'festejo' })}<h3>Arma tu lobito</h3><p>Eliges su pelaje, el color de su playera y su nombre. Te acompaña en cada práctica y festeja cuando aciertas a la primera.</p></article>
     <article class="sv-mn">${loboSVG({ pelaje: 'carbon', accesorio: 'gorra', playera: 'rojo', animo: 'feliz' })}<h3>Tu racha y tus logros</h3><p>Ves qué días practicaste esta semana, cuántos llevas seguidos y los logros que vas ganando, como subir tu puntaje o llegar a tu meta.</p><ol class="sv-mn-sem" aria-hidden="true">${semanaDemo}</ol></article>
   </div>
 </div></section>`;

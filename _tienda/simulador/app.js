@@ -96,9 +96,15 @@
   }
   function lobo(animo, extra) {
     var x = miLobo() || { pelaje: 'gris', accesorio: 'ninguno', playera: 'morado' };
-    return LB.loboSVG({ pelaje: x.pelaje, accesorio: x.accesorio, playera: x.playera, animo: animo, titulo: x.nombre || 'Tu lobito', mentor: !!(extra && extra.mentor) });
+    return LB.loboSVG({ pelaje: x.pelaje, playera: x.playera, animo: animo, titulo: x.nombre || 'Tu lobito', mentor: !!(extra && extra.mentor), ansioso: true });
   }
-  function mentor(animo) { return LB.loboSVG({ mentor: true, animo: animo, titulo: 'Vorka Wolf' }); }
+  function mentor(animo) { return LB.loboSVG({ mentor: true, animo: animo, titulo: 'Vorka Wolf', ansioso: true }); }
+  // Las 14 caras (su lobito y Vorka Wolf) se bajan al entrar, para que el tutor no aparezca vacío la primera vez
+  var precargadas = '';
+  function precargarManada() {
+    var x = miLobo() || { pelaje: 'gris', playera: 'morado' }, clave = x.pelaje + x.playera; if (precargadas === clave) return; precargadas = clave;
+    LB.ANIMOS.forEach(function (a) { [LB.loboSVG({ pelaje: x.pelaje, playera: x.playera, animo: a }), LB.loboSVG({ mentor: true, animo: a })].forEach(function (h) { var m = /src="([^"]+)"/.exec(h); if (m) new Image().src = m[1]; }); });
+  }
   function nombreLobo() { var x = miLobo(); return x && x.nombre ? x.nombre : 'Tu lobito'; }
   function hoy() { return L.diaDe(new Date()); }
   // Días con práctica: los que marca este dispositivo + las fechas del historial de la cuenta (sirve entre dispositivos)
@@ -444,6 +450,7 @@
     conectarTuyo();
     conectarReco();
     conectarManada();
+    precargarManada();
   }
   // Vuelve a pintar el inicio sin perder el lugar en la página (al cambiar meta o universidad) y deja el foco donde estaba
   function repintar(foco) {
@@ -1227,14 +1234,13 @@
       }).join('') + '</div></fieldset>';
     };
     var pinta = function () {
-      document.getElementById('lobo-ver').innerHTML = LB.loboSVG({ pelaje: x.pelaje, accesorio: x.accesorio, playera: x.playera, animo: 'feliz', titulo: x.nombre || 'Tu lobito' });
+      document.getElementById('lobo-ver').innerHTML = LB.loboSVG({ pelaje: x.pelaje, playera: x.playera, animo: 'feliz', titulo: x.nombre || 'Tu lobito', ansioso: true });
       app.querySelectorAll('.sim-lobo-op').forEach(function (b) { var s2 = x[b.dataset.k] === b.dataset.v; b.classList.toggle('sel', s2); b.setAttribute('aria-checked', String(s2)); });
     };
     h('<section class="sim-intro sim-lobo">' +
       '<div class="sim-lobo-cab">' + mentor('feliz') + '<div><h1>' + (primera ? 'Bienvenido a la manada' : 'Tu lobito') + '</h1><p class="sim-lead">' + (primera ? 'Soy Vorka Wolf. Te voy a dar pistas cuando falles. Antes, arma al lobito que te va a acompañar en cada práctica.' : 'Cámbialo cuando quieras. Te acompaña en todos los simuladores de Vorka.') + '</p></div></div>' +
       '<div class="sim-lobo-g2"><div class="sim-lobo-ver" id="lobo-ver"></div><div>' +
       grupo('pelaje', 'Pelaje', LB.PELAJES, function (id) { return '<i class="sim-mues" style="background:' + LB.PELAJES[id].base + '"></i>' + esc(LB.PELAJES[id].nombre); }) +
-      grupo('accesorio', 'Accesorio', LB.ACCESORIOS, function (id) { return esc(LB.ACCESORIOS[id]); }) +
       grupo('playera', 'Playera', LB.PLAYERAS, function (id) { return '<i class="sim-mues" style="background:' + LB.PLAYERAS[id][1] + '"></i>' + esc(LB.PLAYERAS[id][0]); }) +
       '<label class="sim-lobo-n" for="lobo-nombre">Ponle nombre <small>(opcional)</small></label><input id="lobo-nombre" maxlength="20" autocomplete="off" placeholder="Ej. Toto" value="' + esc(x.nombre) + '">' +
       '</div></div><div class="botones"><button class="btn tinta" id="b-lobo-ok">' + (primera ? 'Empezar' : 'Guardar') + ' ' + FL + '</button>' + (primera ? '<button class="btn blanco" id="b-lobo-no">Después</button>' : '<button class="btn blanco" id="b-lobo-no">Cancelar</button>') + '</div></section>');

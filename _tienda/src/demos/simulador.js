@@ -90,8 +90,8 @@ const CSS = `
 .sd-acc{margin-top:16px}
 .sd-tutor{display:flex;gap:12px;margin-top:16px;padding:15px;border-radius:18px;border:1px solid #E7E5E9;font-size:15px;line-height:1.5}
 .sd-tutor .i{width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}.sd-tutor .i svg{width:19px;height:19px}
-.sd-tutor .i.lb{width:58px;height:58px;border-radius:15px;padding:2px}.sd-tutor .i.lb svg{width:100%;height:100%}
-.sd-hola{display:flex;gap:14px;align-items:center}.sd-intro{margin:0 0 18px;color:#5d5860;font-size:15.5px}.sd-intro p{margin:0}.sd-lb{width:78px;flex:none}.sd-lb svg{display:block;width:100%;height:auto}
+.sd-tutor .i.lb{width:58px;height:58px;border-radius:15px;padding:2px}.sd-tutor .i.lb svg,.sd-tutor .i.lb img{width:100%;height:100%;display:block}
+.sd-hola{display:flex;gap:14px;align-items:center}.sd-intro{margin:0 0 18px;color:#5d5860;font-size:15.5px}.sd-intro p{margin:0}.sd-lb{width:78px;flex:none}.sd-lb svg,.sd-lb img{display:block;width:100%;height:auto}
 .sd-tutor>div:last-child{min-width:0;flex:1}
 .sd-tutor b.t{display:block;font-size:16px;margin-bottom:4px}
 .sd-tutor p{margin:0}.sd-tutor small{display:block;margin-top:8px;font-size:13px;color:#5d5860}

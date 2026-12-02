@@ -755,7 +755,7 @@ body.sv-abierto { overflow: hidden; }
 @media (max-width: 599px) { .sim-manada { padding: 14px; gap: 10px; } .sim-manada-l { width: 76px; } .sim-semana { gap: 4px; } .sim-semana li { width: 24px; height: 24px; font-size: 11px; } }
 /* Tutor con cara */
 .sim-tutor-i.sim-lobo-i { width: 64px; height: 64px; border-radius: 16px; background: #fff; padding: 2px; overflow: hidden; }
-.sim-tutor-i.sim-lobo-i svg { width: 100%; height: 100%; }
+.sim-tutor-i.sim-lobo-i svg, .sim-tutor-i.sim-lobo-i img { width: 100%; height: 100%; display: block; }
 .sim-seguidas { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 99px; background: var(--morado); color: #fff; font-size: 12px; font-weight: 700; vertical-align: 2px; }
 .sim-ritmo { font-size: 13.5px; color: var(--fg-2); margin: 0 0 8px; }
 .sim-tutor .sim-ritmo b { display: inline; font-size: inherit; margin: 0; color: var(--fg); }

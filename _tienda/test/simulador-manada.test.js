@@ -2,6 +2,7 @@
 // La lógica del cliente (simulador/logica.js) se prueba en node con vm; las páginas, con el worker.
 import { describe, it, expect, beforeEach } from 'vitest';
 import vm from 'node:vm';
+import { existsSync } from 'node:fs';
 import { d1 } from './d1.js';
 import worker from '../src/index.js';
 import { loboSVG, loboValido, PELAJES, ACCESORIOS, PLAYERAS, ANIMOS } from '../src/simulador/lobo.js';
@@ -14,23 +15,23 @@ const ctx = {}; vm.createContext(ctx); vm.runInContext(LOGICA_JS, ctx);
 const L = ctx.SIM_LOGICA;
 
 describe('los lobitos (lobo.js)', () => {
-  it('cada combinación da un SVG completo, sin imágenes externas', () => {
-    for (const pelaje of Object.keys(PELAJES)) for (const accesorio of Object.keys(ACCESORIOS)) for (const animo of ANIMOS) {
-      const s = loboSVG({ pelaje, accesorio, playera: Object.keys(PLAYERAS)[0], animo });
-      expect(s.startsWith('<svg') && s.endsWith('</svg>')).toBe(true);
-      expect(s).not.toMatch(/href=|<image|undefined|NaN/);
+  it('cada combinación tiene su ilustración en /assets/simulador/manada/', () => {
+    for (const pelaje of Object.keys(PELAJES)) for (const playera of Object.keys(PLAYERAS)) for (const animo of ANIMOS) {
+      const s = loboSVG({ pelaje, playera, animo });
+      const archivo = s.match(/src="\/assets\/simulador\/manada\/([^"]+)"/)[1];
+      expect(existsSync(new URL(`../../assets/simulador/manada/${archivo}`, import.meta.url))).toBe(true);
     }
+    for (const animo of ANIMOS) expect(existsSync(new URL(`../../assets/simulador/manada/vorka-wolf-${animo}.webp`, import.meta.url))).toBe(true);
   });
-  it('Vorka Wolf lleva los colores de la mascota (petróleo, oro y rojo) y su nombre', () => {
-    const s = loboSVG({ mentor: true, animo: 'pensando' });
-    expect(s).toContain('#1B3A4B'); expect(s).toContain('#D99B26'); expect(s).toContain('#B02A30');
-    expect(s).toContain('aria-label="Vorka Wolf"');
-    expect(loboSVG({ mentor: true, pelaje: 'gris' })).toBe(loboSVG({ mentor: true }));   // siempre blanco
+  it('Vorka Wolf es siempre el mismo y lleva su nombre', () => {
+    expect(loboSVG({ mentor: true, animo: 'pensando' })).toContain('vorka-wolf-pensando.webp');
+    expect(loboSVG({ mentor: true, animo: 'pensando' })).toContain('alt="Vorka Wolf"');
+    expect(loboSVG({ mentor: true, pelaje: 'gris' })).toBe(loboSVG({ mentor: true }));
   });
   it('valores desconocidos caen en los de siempre y el nombre se escapa', () => {
-    const s = loboSVG({ pelaje: 'x', accesorio: 'y', playera: 'z', animo: 'w', titulo: '<b>Toto</b>' });
-    expect(s).toContain(PELAJES.gris.base);
-    expect(s).toContain('aria-label="bToto/b"');
+    const s = loboSVG({ pelaje: 'x', playera: 'z', animo: 'w', titulo: '<b>Toto</b>' });
+    expect(s).toContain('lobito-gris-morado-tranquilo.webp');
+    expect(s).toContain('alt="bToto/b"');
   });
   it('el cliente lleva la misma manada (window.LOBO) que el servidor', () => {
     const c = {}; vm.createContext(c); vm.runInContext(LOBO_JS, c);
@@ -112,7 +113,7 @@ describe('la manada en la cuenta (migración 0103)', () => {
     expect((await pedir('/api/simulador-paa/lobo', { pelaje: 'canela', accesorio: 'gorra', playera: 'rojo', nombre: 'Luna<script>' })).status).toBe(200);
     const yo = await (await pedir('/api/simulador-paa/yo')).json();
     expect(yo.dias).toEqual([hoy]);
-    expect(yo.lobo).toEqual({ pelaje: 'canela', accesorio: 'gorra', playera: 'rojo', nombre: 'Lunascript' });
+    expect(yo.lobo).toEqual({ pelaje: 'canela', accesorio: 'ninguno', playera: 'rojo', nombre: 'Lunascript' });
   });
   it('rechaza días lejanos o mal escritos y lobitos que no existen', async () => {
     expect((await pedir('/api/simulador-paa/dia', { dia: '2020-01-01' })).status).toBe(400);
