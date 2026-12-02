@@ -285,6 +285,14 @@ async function codigoWhatsapp(env, d) {
   }
   return null;
 }
+// Para «Te toca» de Vorka OS: cuántos prospectos de simuladores esperan su WhatsApp (mismo filtro que «Por escribirles»)
+export async function porEscribir(env) {
+  const compro = `EXISTS (SELECT 1 FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id
+    WHERE lower(o.email) = d.email AND o.estado = 'paid' AND o.proveedor NOT IN ('regalo', 'cortesia') AND p.slug LIKE d.app || '%')`;
+  const r = await one(env, `SELECT COUNT(*) n, MIN(d.terminado_at) desde FROM simulador_diagnosticos d WHERE d.terminado_at IS NOT NULL AND d.contactado_at IS NULL
+    AND coalesce(d.whatsapp, '') <> '' AND d.seg_baja_at IS NULL AND NOT ${compro}`);
+  return { n: r?.n || 0, desde: r?.desde || null };
+}
 export async function marcarDiagnostico(env, id, contactado) {
   const r = await run(env, 'UPDATE simulador_diagnosticos SET contactado_at = ?, updated_at = ? WHERE id = ?', contactado ? ahoraISO() : null, ahoraISO(), Number(id) || 0);
   if (!r.meta.changes) throw new Error('No encontramos ese diagnóstico.');
