@@ -351,10 +351,69 @@ var SIM_LOGICA = (function () {
   // Aciertos con decimales (crédito parcial) para mostrar: 12.5, 7.33
   function puntos2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
 
+  // ---------- la manada: racha, semana, logros y ánimo del lobito ----------
+  // dias: ['2026-12-01', …] días con práctica (pueden repetirse). Racha = días seguidos que terminan hoy o ayer.
+  function setDias(dias) { var s = {}; (dias || []).forEach(function (d) { if (d) s[d] = 1; }); return s; }
+  function racha(dias, hoy) {
+    var s = setDias(dias), d = s[hoy] ? hoy : masDias(hoy, -1), n = 0;
+    while (s[d]) { n++; d = masDias(d, -1); }
+    return n;
+  }
+  function mejorRacha(dias) {
+    var u = Object.keys(setDias(dias)).sort(), mejor = 0, n = 0;
+    u.forEach(function (d, i) { n = i && diasEntre(u[i - 1], d) === 1 ? n + 1 : 1; if (n > mejor) mejor = n; });
+    return mejor;
+  }
+  // Días con práctica en la semana de hoy (lunes a domingo)
+  function diasSemana(dias, hoy) {
+    var lunes = masDias(hoy, -((semanaDe(hoy) + 6) % 7));
+    return Object.keys(setDias(dias)).filter(function (d) { return d >= lunes && d <= hoy; }).length;
+  }
+  var LOGROS = [
+    { id: 'arranque', nombre: 'Primer paso', texto: 'Terminaste tu primera práctica.' },
+    { id: 'simulacro', nombre: 'Primer simulacro', texto: 'Terminaste un simulacro con cronómetro.' },
+    { id: 'racha3', nombre: '3 días seguidos', texto: 'Practicaste tres días sin parar.' },
+    { id: 'cien', nombre: '100 preguntas', texto: 'Ya contestaste 100 preguntas.' },
+    { id: 'sube', nombre: 'Vas para arriba', texto: 'Tu puntaje subió de un simulacro al siguiente.' },
+    { id: 'racha7', nombre: 'Una semana seguida', texto: 'Practicaste siete días seguidos.' },
+    { id: 'quinientas', nombre: '500 preguntas', texto: 'Ya contestaste 500 preguntas.' },
+    { id: 'listo', nombre: 'Casi listo', texto: 'Tu medidor de preparación llegó a 70.' },
+    { id: 'meta', nombre: 'Llegaste a tu meta', texto: 'Un simulacro alcanzó tu meta.' },
+    { id: 'examen', nombre: 'Como el día del examen', texto: 'Presentaste un examen completo.' },
+  ];
+  function esSimulacro(x) { return x.modo === 'completo' || x.modo === 'examen' || x.modo === 'calentamiento'; }
+  function preguntasDe(historial) { return (historial || []).reduce(function (a, x) { return a + (x.secciones || []).reduce(function (b, s) { return b + (s.total || 0); }, 0); }, 0); }
+  // historial: el más reciente primero (como llega del servidor). metaV: la meta actual por si un resultado no trae la suya.
+  function logros(historial, dias, metaV) {
+    var h = historial || [], g = {}, n = preguntasDe(h), mr = mejorRacha(dias);
+    var ints = h.filter(function (x) { return esSimulacro(x) && x.global != null; }).slice().reverse();
+    if (h.length) g.arranque = 1;
+    if (h.some(esSimulacro)) g.simulacro = 1;
+    if (mr >= 3) g.racha3 = 1;
+    if (mr >= 7) g.racha7 = 1;
+    if (n >= 100) g.cien = 1;
+    if (n >= 500) g.quinientas = 1;
+    for (var i = 1; i < ints.length; i++) if (ints[i].global > ints[i - 1].global) g.sube = 1;
+    if (ints.some(function (x) { return (x.confianza || 0) >= 70; })) g.listo = 1;
+    if (ints.some(function (x) { return x.global >= (x.meta || metaV || Infinity); })) g.meta = 1;
+    if (h.some(function (x) { return x.modo === 'examen'; })) g.examen = 1;
+    return LOGROS.map(function (l) { return { id: l.id, nombre: l.nombre, texto: l.texto, ok: !!g[l.id] }; });
+  }
+  // Ánimo del lobito en el inicio: contento si ya practicó hoy, tranquilo si le toca hoy, cansado si lleva 2 días o más sin practicar
+  function animoInicio(dias, hoy) {
+    var s = setDias(dias), u = Object.keys(s).sort().pop();
+    if (!u) return 'tranquilo';
+    if (s[hoy]) return racha(dias, hoy) >= 3 ? 'festejo' : 'feliz';
+    return diasEntre(u, hoy) >= 2 ? 'cansado' : 'tranquilo';
+  }
+  // Ánimo según el medidor de preparación (0–100)
+  function animoMedidor(c) { return c >= 70 ? 'festejo' : c >= 45 ? 'feliz' : 'pensando'; }
+
   return { numero: numero, expresion: expresion, mismaExpresion: mismaExpresion, calificar: calificar, puntos2: puntos2,
     diaDe: diaDe, masDias: masDias, semanaDe: semanaDe, diasEntre: diasEntre, planEstudio: planEstudio, sesionesHechas: sesionesHechas,
     fechaCorta: fechaCorta, hora: hora, fechaLarga: fechaLarga, tipoDe: tipoDe, miles: miles, pasoRedondo: pasoRedondo, rangoEje: rangoEje, datosGrafica: datosGrafica,
     partesPAA: partesPAA, puntajeUni: puntajeUni, TABLA_LR: TABLA_LR, TABLA_M: TABLA_M, puntajeTabla: puntajeTabla, parteDeSeccion: parteDeSeccion,
     aciertosEquivalentes: aciertosEquivalentes, minimoLR: minimoLR, combinacionesMeta: combinacionesMeta, faltanParaMeta: faltanParaMeta, metaEnEscala: metaEnEscala, cumpleMinimos: cumpleMinimos,
-    temasPorSeccion: temasPorSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica };
+    temasPorSeccion: temasPorSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica,
+    racha: racha, mejorRacha: mejorRacha, diasSemana: diasSemana, logros: logros, LOGROS: LOGROS, preguntasDe: preguntasDe, animoInicio: animoInicio, animoMedidor: animoMedidor };
 })();

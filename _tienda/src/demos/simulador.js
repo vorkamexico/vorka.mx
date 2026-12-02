@@ -31,6 +31,8 @@ import * as C_SE from '../simulador/excoba/sec_espanol.js';
 import * as C_SN from '../simulador/excoba/sec_ciencias_naturales.js';
 import * as U_QUI from '../simulador/unam/quimica.js';
 
+import { LOBO_JS } from '../simulador/cliente.generado.js';
+
 // Junta los REACTIVOS_* y TEMAS_* de varios módulos del banco
 const juntar = mods => ({
   R: mods.flatMap(m => Object.entries(m).filter(([k]) => k.startsWith('REACTIVOS')).flatMap(([, v]) => v)),
@@ -88,6 +90,8 @@ const CSS = `
 .sd-acc{margin-top:16px}
 .sd-tutor{display:flex;gap:12px;margin-top:16px;padding:15px;border-radius:18px;border:1px solid #E7E5E9;font-size:15px;line-height:1.5}
 .sd-tutor .i{width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}.sd-tutor .i svg{width:19px;height:19px}
+.sd-tutor .i.lb{width:58px;height:58px;border-radius:15px;padding:2px}.sd-tutor .i.lb svg{width:100%;height:100%}
+.sd-hola{display:flex;gap:14px;align-items:center}.sd-intro{margin:0 0 18px;color:#5d5860;font-size:15.5px}.sd-intro p{margin:0}.sd-lb{width:78px;flex:none}.sd-lb svg{display:block;width:100%;height:auto}
 .sd-tutor>div:last-child{min-width:0;flex:1}
 .sd-tutor b.t{display:block;font-size:16px;margin-bottom:4px}
 .sd-tutor p{margin:0}.sd-tutor small{display:block;margin-top:8px;font-size:13px;color:#5d5860}
@@ -129,6 +133,8 @@ const ICO={reloj:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
  foco:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg>',
  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
  libro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>'};
+// La manada (src/simulador/lobo.js): Vorka Wolf da las pistas y un lobito festeja tus aciertos
+const LB=o=>window.LOBO?LOBO.loboSVG(Object.assign({pelaje:'gris',playera:'morado'},o)):'';
 const N=D.r.length,TOTAL=D.r.reduce((a,r)=>a+r.seg,0);
 let i=0,st=[],reloj=null,sel=null;
 // Al pasar de pregunta: si el inicio de la tarjeta quedó arriba de la pantalla, sube solo hasta ella (nunca al inicio de la página)
@@ -136,7 +142,7 @@ const top=()=>{const r=app.getBoundingClientRect();if(r.top<0||r.top>innerHeight
 function intro(){
   detener();i=0;st=D.r.map(()=>({fase:'r1',s1:null,s2:null,t:0}));
   app.innerHTML='<p class="sd-et sd-i">Prueba gratis · '+esc(D.examen)+'</p><h2 class="sd-i">3 preguntas reales del simulador</h2>'+
-   '<p class="sd-lead">'+esc(D.secciones)+'. El reloj corre al ritmo del examen y solo en tu primer intento. Si fallas, el tutor te da una pista y otra oportunidad.</p>'+
+   '<div class="sd-hola sd-intro"><div class="sd-lb">'+LB({mentor:true,animo:'feliz'})+'</div><p>'+esc(D.secciones)+'. El reloj corre al ritmo del examen y solo en tu primer intento. Si fallas, Vorka Wolf te da una pista y otra oportunidad.</p></div>'+
    '<button class="sd-btn pm" type="button" id="sd-ir">Empezar la prueba</button>';
   document.getElementById('sd-ir').onclick=()=>{pregunta();top()};
 }
@@ -162,9 +168,10 @@ function pregunta(){
 function tutor(){
   const r=D.r[i],s=st[i];
   if(s.fase==='r1')return '';
-  if(s.fase==='r2')return '<div class="sd-tutor pista" role="status"><div class="i">'+ICO.foco+'</div><div><b class="t">Todavía no. Pista del tutor</b><p>'+rico(r.p)+'</p><small>Tienes un intento más. El reloj está en pausa.</small></div></div>';
+  if(s.fase==='r2')return '<div class="sd-tutor pista" role="status"><div class="i lb">'+LB({mentor:true,animo:'pensando'})+'</div><div><b class="t">Todavía no. Pista de Vorka Wolf</b><p>'+rico(r.p)+'</p><small>Tienes un intento más. El reloj está en pausa.</small></div></div>';
   const ok=s.s1===r.k||s.s2===r.k,t=s.s1===r.k?'¡Correcto a la primera!':s.s2===r.k?'Bien, lo lograste en el segundo intento':s.sinTiempo?'Se acabó el tiempo en este reactivo':'Esta era la respuesta correcta';
-  return '<div class="sd-tutor '+(ok?'bien':'sol')+'" role="status"><div class="i">'+(ok?ICO.ok:ICO.libro)+'</div><div><b class="t">'+t+'</b><p>Respuesta: <b>'+L[r.k]+') '+rico(r.o[r.k])+'</b></p>'+
+  const cara=s.s1===r.k?LB({animo:'festejo'}):s.s2===r.k?LB({animo:'feliz'}):LB({mentor:true,animo:s.sinTiempo?'sorprendido':'tranquilo'});
+  return '<div class="sd-tutor '+(ok?'bien':'sol')+'" role="status"><div class="i lb">'+cara+'</div><div><b class="t">'+t+'</b><p>Respuesta: <b>'+L[r.k]+') '+rico(r.o[r.k])+'</b></p>'+
    '<details'+(s.s1===r.k?'':' open')+'><summary>Solución paso a paso</summary><ol>'+r.pa.map(x=>'<li>'+rico(x)+'</li>').join('')+'</ol><div class="sd-regla"><span>La regla</span>'+rico(r.rg)+'</div></details></div></div>'+
    '<div class="sd-acc"><button class="sd-btn" type="button" id="sd-sig">'+(i<N-1?'Siguiente':'Ver mi mini reporte')+'</button></div>';
 }
@@ -190,10 +197,10 @@ function reporte(){
   detener();
   const a1=st.filter((s,k)=>s.s1===D.r[k].k).length,a2=st.filter((s,k)=>s.s1!==D.r[k].k&&s.s2===D.r[k].k).length;
   const fallas=[];D.r.forEach((r,k)=>{if(st[k].s1!==r.k&&!fallas.some(f=>f.t===r.t))fallas.push(r)});
-  app.innerHTML='<p class="sd-et">Así te fue</p><h2>'+(a1===N?'Las '+N+' a la primera':a1+' de '+N+' a la primera'+(a2?', '+a2+' con la pista':''))+'</h2>'+
+  app.innerHTML='<div class="sd-hola"><div class="sd-lb">'+LB({animo:a1===N?'festejo':a1+a2>=2?'feliz':'pensando'})+'</div><div><p class="sd-et">Así te fue</p><h2>'+(a1===N?'Las '+N+' a la primera':a1+' de '+N+' a la primera'+(a2?', '+a2+' con la pista':''))+'</h2></div></div>'+
    '<ul class="sd-res">'+D.r.map((r,k)=>{const s=st[k],c=s.s1===r.k?'si':s.s2===r.k?'dos':'no';return '<li><span class="m '+c+'" aria-label="'+(c==='si'?'A la primera':c==='dos'?'En el segundo intento':'Fallada')+'">'+(c==='si'?'✓':c==='dos'?'2':'✕')+'</span><span><b>'+esc(r.s)+'</b><small>'+esc(r.t)+'</small></span><time>'+mmss(s.t)+'</time></li>'}).join('')+'</ul>'+
    (fallas.length?'<h3 class="sd-h3">Qué reforzar</h3><div class="sd-ref">'+fallas.map(r=>'<div><b>'+esc(r.t)+'</b>'+esc(r.c)+'</div>').join('')+'</div>':'')+
-   '<p class="sd-nota">'+esc(D.mas)+'</p>'+
+   '<p class="sd-nota">'+esc(D.mas)+' Adentro armas tu propio lobito, que te acompaña con tu racha de días y tus logros.</p>'+
    '<form class="sd-lead" id="sd-lead" novalidate><b>¿Te mandamos tu resultado y un plan de 7 días?</b><span>Gratis, a tu correo, con un consejo para lo que más te conviene reforzar.</span>'+
    '<input name="nombre" placeholder="Tu nombre" autocomplete="name" maxlength="80"><input name="email" type="email" inputmode="email" placeholder="Tu correo" autocomplete="email" maxlength="254"><input name="whatsapp" type="tel" inputmode="tel" placeholder="WhatsApp (opcional)" maxlength="20">'+
    '<input name="sitio" class="sd-trampa" tabindex="-1" autocomplete="off" aria-hidden="true">'+
@@ -211,7 +218,7 @@ function demo({ examen, nombre, titulo, texto, data }) {
     prueba: ['El cronómetro al ritmo del examen real, que se pausa mientras lees la pista', 'Si fallas, el tutor te da una pista y otro intento; luego, la solución paso a paso', 'Al final, cómo te fue y qué tema reforzar'],
     cta: `Quiero el ${nombre}`,
     css: CSS, html: HTML,
-    js: `window.SD=${JSON.stringify({ examen, ...data }).replace(/</g, '\\u003c')};${JS}`,
+    js: `window.SD=${JSON.stringify({ examen, ...data }).replace(/</g, '\\u003c')};` + LOBO_JS + JS,
   };
 }
 // Lo que trae el simulador completo (sin el tamaño del banco: decisión de Brandon, nov 2026)

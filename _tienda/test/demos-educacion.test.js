@@ -15,7 +15,8 @@ import { REACTIVOS as REACTIVOS_PAA } from '../src/simulador/banco.js';
 let env;
 beforeAll(() => { env = { DB: d1(), SITE_URL: 'https://vorka.mx', STRIPE_SECRET_KEY: 'x', DOWNLOAD_TOKEN_SECRET: 's'.repeat(64) }; });
 const pedir = ruta => worker.fetch(new Request(`https://vorka.mx${ruta}`, { headers: { 'user-agent': 'Mozilla/5.0' } }), env);
-const datosDe = js => JSON.parse(js.slice(js.indexOf('=') + 1, js.indexOf(';\n(()=>')));
+// Los simuladores llevan la manada (var LOBO = …) entre los datos y el motor
+const datosDe = js => JSON.parse(js.slice(js.indexOf('=') + 1, js.includes(';var LOBO') ? js.indexOf(';var LOBO') : js.indexOf(';\n(()=>')));
 
 const DEMOS = [
   ['test-vocacional', '/test-vocacional/'], ['que-proyecto-social', '/que-proyecto-social/'],
