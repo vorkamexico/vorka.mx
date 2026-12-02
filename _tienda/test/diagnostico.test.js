@@ -191,6 +191,15 @@ describe('seguimiento en Vorka OS', () => {
     expect(cup).toMatchObject({ pct: 15, max_usos: 1, alcance: 'linea', linea: 'examenes' });
     expect((await admin.diagnosticos(env, { estado: 'pendientes' })).diagnosticos[0].codigo_wa.codigo).toBe(pend[0].codigo_wa.codigo);
     expect(pend[0].resultado.mejorar.length).toBeGreaterThan(0);
+    // Si ya tiene el simulador (aunque sea de regalo o cortesía) no sale para escribirle
+    const prod = env.DB.raw.prepare("SELECT id FROM products WHERE slug LIKE 'simulador-paa%' LIMIT 1").get()?.id;
+    env.DB.raw.prepare("INSERT INTO orders (id, email, nombre, monto_centavos, estado, proveedor) VALUES ('o-regalo-dx', 'ana@mail.com', 'Ana', 0, 'paid', 'regalo')").run();
+    env.DB.raw.prepare('INSERT INTO order_items (order_id, product_id, nombre, precio_centavos) VALUES (?, ?, ?, 0)').run('o-regalo-dx', prod, 'PAA');
+    expect(prod).toBeTruthy();
+    expect((await admin.diagnosticos(env, { estado: 'pendientes' })).diagnosticos).toHaveLength(0);
+    expect((await admin.porEscribir(env)).n).toBe(0);
+    env.DB.raw.prepare("DELETE FROM order_items WHERE order_id = 'o-regalo-dx'").run();
+    env.DB.raw.prepare("DELETE FROM orders WHERE id = 'o-regalo-dx'").run();
     await admin.marcarDiagnostico(env, l.diagnosticos[0].id, true);
     expect((await admin.diagnosticos(env, { estado: 'pendientes' })).diagnosticos).toHaveLength(0);
     l = await admin.diagnosticos(env, { estado: 'todos', app: 'simulador-paa' });
