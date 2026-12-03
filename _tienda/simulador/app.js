@@ -2027,9 +2027,15 @@
     var t = document.createElement('div'); t.className = 'sim-ptr-aviso'; t.setAttribute('role', 'status'); t.textContent = txt;
     document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200);
   }
+  function ptr() {
+    var p = document.getElementById('ptr'); if (p) return p;
+    document.body.insertAdjacentHTML('beforeend', '<div class="sim-ptr" id="ptr" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></span></div>');
+    return document.getElementById('ptr');
+  }
   function refrescar() {
     if (actualizando || !B || enExamen()) return Promise.resolve();
     actualizando = true;
+    ptr();   // el círculo también sale al tocar el logo
     document.documentElement.classList.add('actualizando');
     var fin = function () { actualizando = false; document.documentElement.classList.remove('actualizando'); };
     return versionNueva().then(function (nueva) {
@@ -2049,11 +2055,6 @@
       refrescar();
     });
     var UMBRAL = 64, MAX = 96, y0 = null, x0 = 0, tirando = false;
-    function ptr() {
-      var p = document.getElementById('ptr'); if (p) return p;
-      document.body.insertAdjacentHTML('beforeend', '<div class="sim-ptr" id="ptr" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></span></div>');
-      return document.getElementById('ptr');
-    }
     function soltar() { var p = document.getElementById('ptr'); if (p) { p.style.removeProperty('--y'); p.style.removeProperty('--giro'); p.classList.remove('ver', 'listo'); } }
     // ¿El dedo empezó dentro de algo con su propio scroll que no está hasta arriba? (una tabla, un texto largo…)
     function dentroDeScroll(el) { for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) if (el.scrollTop > 0) return true; return false; }
