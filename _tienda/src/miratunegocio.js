@@ -10,6 +10,7 @@ import { productoPorSlug, registrarAnalitica, dentroDelLimite } from './modelo.j
 import { json, sha256 } from './util.js';
 import { refDeVisita, seccionFaq } from './tienda.js';
 import { ldScript, migas } from './seo.js';
+import { waServicio } from './servicios-wa.js';
 import { FLECHA } from './marco.generado.js';
 // Sin importar negociocompleto.js (ese importa los giros de aquí): mismas constantes
 const RUTA_NEGOCIO_COMPLETO = '/tienda/negocio-completo/', SLUG_NEGOCIO_COMPLETO = 'negocio-completo-mensual';
@@ -183,7 +184,7 @@ export async function paginaMiraTuNegocio(env, req, url) {
     <div><p class="mt-precio">Todo esto por <b>$749 al mes</b>.</p><p>Con el Arranque en 7 días diseñamos tu página a la medida de tu marca y tu primer mes va de regalo. Plan de 12 meses; el dominio se paga aparte.</p></div>
     <div class="mt-cta-btns">
       <button class="btn acento" type="button" id="mt-quiero">Lo quiero ${FLECHA}</button>
-      <a class="btn blanco" href="${RUTA_NEGOCIO_COMPLETO}">Contratar en línea</a>
+      <a class="btn blanco" href="${waServicio('Negocio Completo')}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
     </div>
     <form class="mt-datos" id="mt-datos" hidden novalidate>
       <p class="mt-datos-t">¿A quién le escribimos? Te mandamos tu propuesta por WhatsApp.</p>

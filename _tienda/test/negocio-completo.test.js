@@ -27,7 +27,13 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('Negocio Completo', () => {
   it('la página muestra $749 al mes y el Arranque opcional de $1,490', async () => {
-    const r = await pedir('/tienda/negocio-completo/');
+    // Sin liga de pago: primero WhatsApp, sin formulario
+    const sin = await (await pedir('/tienda/negocio-completo/')).text();
+    expect(sin).toContain('Escríbenos por WhatsApp');
+    expect(sin).toContain(encodeURIComponent('Nombre del negocio'));
+    expect(sin).not.toContain('id="form-nc"');
+    // La liga que manda Vorka (?pagar=1) trae el formulario de siempre
+    const r = await pedir('/tienda/negocio-completo/?pagar=1');
     expect(r.status).toBe(200);
     const h = await r.text();
     expect(h).toContain('$749');
