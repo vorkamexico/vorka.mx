@@ -311,6 +311,7 @@ const CSS_VITRINA = `
 .v-catalogo .t-card-pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;margin-top:8px;padding:0;border:0}
 .v-catalogo .t-card-pie b{font-size:16px}
 .t-card-agregar{margin-top:10px;width:100%;justify-content:center}
+.t-card-wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.t-card-wa svg{color:#1FA855;flex:none}
 .t-combos{margin:-6px 0 30px}.t-combos-t{margin:0 0 10px;font-weight:700;font-size:15px}
 .t-combos-l{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .t-combo{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card,var(--bg));color:var(--fg);font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
@@ -342,6 +343,10 @@ const CSS_VITRINA = `
 // necesidad que le toca; una categoría nueva desde el panel sale como su propio grupo, como antes.
 // Los ids de grupo siguen siendo los de las líneas (#examenes, #negocios…) para no romper ligas ni cupones por línea;
 // cada tarjeta guarda además su línea (data-l) para que el filtro de un cupón de Educación muestre también «Conócete».
+// «Que lo hagamos por ti» (página web, app a la medida…): no se compran desde la tarjeta. Cada negocio es distinto, así que
+// primero nos escriben por WhatsApp con un mensaje que ya pide lo que necesitamos saber (nunca llamadas).
+const waServicio = nombre => `https://wa.me/528117804869?text=${encodeURIComponent(`Hola Vorka, vengo de la tienda y me interesa: ${String(nombre).split(' · ')[0]}.\n\nLes cuento de mi negocio:\n• Nombre del negocio:\n• A qué se dedica:\n• Ciudad:\n• ¿Ya tiene página o redes? (pásenme la liga):\n• Lo que necesito:`)}`;
+const ICO_WA = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>';
 const PARA_TI = ['test-vocacional', 'que-proyecto-social', 'liderazgo', 'ruta'];
 const NECESIDADES = [
   { id: 'examenes', linea: 'Exámenes', titulo: 'Para tu examen de admisión', si: v => esSimulador(v.p),
@@ -355,7 +360,7 @@ const NECESIDADES = [
   { id: 'finanzas', linea: 'Tu dinero', titulo: 'Para tu dinero', si: (v, g) => g.id === 'finanzas',
     texto: 'Clara: tus tarjetas, fechas de pago y gastos claros, gratis con 1 tarjeta. Cuentas: lo que prestas a familiares y amigos, al día.' },
   { id: 'servicios', linea: 'Lo hacemos por ti', titulo: 'Que lo hagamos por ti', si: (v, g) => g.id === 'servicios',
-    texto: 'Tu página web o tu propia app en las tiendas: la diseñamos, la publicamos y la mantenemos.' },
+    texto: 'Tu página web o tu propia app en las tiendas: la diseñamos, la publicamos y la mantenemos. Escríbenos por WhatsApp, nos cuentas de tu negocio y te decimos cómo queda.' },
 ];
 export function porNecesidad(lineas) {
   const grupos = new Map(NECESIDADES.map(n => [n.id, { id: n.id, linea: n.linea, titulo: n.titulo, texto: n.texto, vistas: [] }]));
@@ -416,9 +421,9 @@ export async function paginaCatalogo(env, req, url) {
         <span class="t-cat">${esc(g.linea)}</span>
         <h3><a href="${esc(v.url)}">${esc(v.nombre)}</a></h3>
         <p>${esc(v.texto)}</p>
-        <div class="t-card-pie"><b class="num">${v.precio}</b></div>
-        ${!agregable(v) && opcionesDe(v) ? `<button type="button" class="btn blanco chico t-card-agregar"${attrElige(v)}>Agregar al carrito</button>` : ''}
-        ${agregable(v) ? `<button type="button" class="btn blanco chico t-card-agregar" data-carrito-slug="${esc(v.p.slug)}" data-carrito-app="${esc(grupoCarrito(v.p))}" data-carrito-nombre="${esc(v.nombre)}"${enSuscripcion(v.p) ? ' data-carrito-m' : ''}>Agregar al carrito</button>` : ''}
+        <div class="t-card-pie"><b class="num">${g.id === 'servicios' && !/desde/i.test(String(v.precio)) ? `Desde ${v.precio}` : v.precio}</b></div>
+        ${g.id === 'servicios' ? `<a class="btn blanco chico t-card-agregar t-card-wa" href="${esc(waServicio(v.nombre))}" target="_blank" rel="noopener">${ICO_WA}Escríbenos por WhatsApp</a>` : `${!agregable(v) && opcionesDe(v) ? `<button type="button" class="btn blanco chico t-card-agregar"${attrElige(v)}>Agregar al carrito</button>` : ''}
+        ${agregable(v) ? `<button type="button" class="btn blanco chico t-card-agregar" data-carrito-slug="${esc(v.p.slug)}" data-carrito-app="${esc(grupoCarrito(v.p))}" data-carrito-nombre="${esc(v.nombre)}"${enSuscripcion(v.p) ? ' data-carrito-m' : ''}>Agregar al carrito</button>` : ''}`}
       </div>
     </article>`;
   // Temporada: su línea va primero (chips y producto destacado) y su aviso reemplaza la pastilla de "Nuevo"
