@@ -33,6 +33,7 @@ export const ESCUELAS_PIENSE = {
       ['107 puntos para la beca socioeconómica', 'Es el puntaje mínimo de la PIENSE II que pide el Tec para la beca socioeconómica, además de los requisitos económicos.'],
     ],
     fechas: 'Según la página de becas del Tec, la convocatoria nacional cierra el 22 de enero de 2027 y la de los campus de Monterrey cerró el 23 de noviembre de 2026. Revisa las fechas de tu campus en tec.mx/prepatec.',
+    faqExtra: [{ p: '¿Cuál es el puntaje máximo del PIENSE II?', r: 'Ni el Tec de Monterrey ni la guía de estudio del College Board que revisamos publican la escala ni el puntaje máximo de la PIENSE II. Lo que sí publica el Tec son los mínimos de sus becas de PrepaTec: 134 puntos para la Beca al Talento Académico y 107 para la beca socioeconómica. El simulador te da tus aciertos por prueba, de 154, para que midas tu avance.' },],
     nota: 'El Tec no publica en su página un mínimo de puntos para la admisión ni cómo se convierten los aciertos en puntos. Confirma con Admisiones de tu campus.',
   },
   cetys: {
@@ -92,6 +93,7 @@ export async function paginaPienseEscuela(env, clave) {
   const faq = [
     { p: `¿Qué examen pide ${u.nombre}?`, r: `La prueba PIENSE II del College Board: ${EXAMEN_REACTIVOS} ejercicios de opción múltiple en ${HORAS}, en cuatro pruebas (Habilidad cognoscitiva, Español, Matemáticas e Inglés).` },
     { p: `¿Cuántos puntos necesito en el PIENSE II para ${u.nombre}?`, r: `${u.puntos} ${u.nota}` },
+    ...(u.faqExtra || []),
     { p: '¿Cuándo son las fechas?', r: u.fechas },
     { p: '¿Cómo me preparo para la Habilidad cognoscitiva?', r: 'Es la prueba que menos se parece a la escuela: mide razonamiento con 8 tipos de ejercicio (transformaciones lógicas, metáforas, analogías, secuencias, matrices, diagramas, razonamiento condicional y práctico). Lo que más ayuda es conocer cada tipo y practicarlo con tiempo. Este consejo es nuestro.' },
     { p: '¿El simulador de Vorka es la prueba oficial?', r: `No. Es un simulador de práctica con ejercicios originales que siguen las pruebas y el tipo de ejercicios de la guía del College Board. No estamos afiliados al College Board ni ${u.al}.` },
