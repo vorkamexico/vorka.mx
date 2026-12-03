@@ -22,7 +22,7 @@ export const UNIVERSIDADES = {
   buap: {
     nombre: 'BUAP', completo: 'Benemérita Universidad Autónoma de Puebla (BUAP)', art: 'la', estado: 'Puebla',
     examen: 'EXANI-II-EPIU',
-    titulo: 'EXANI-II BUAP: cómo es el examen y qué módulos practicar | Vorka México',
+    titulo: 'Simulador EXANI-II BUAP 2027: examen de admisión y módulos | Vorka México',
     descripcion: 'La BUAP aplica el EXANI-II-EPIU desde casa: 190 reactivos de tres opciones en máximo 5 horas, con 4 estructuras según tu área. Qué viene y cómo practicarlo.',
     h1: 'EXANI-II para la BUAP: cómo es y cómo practicarlo',
     lead: 'Para licenciatura, la BUAP aplica el EXANI-II de CENEVAL junto con su Evaluación del Perfil Integral Universitario (EPIU). Medicina presenta otro instrumento. Aquí está lo que dicen la convocatoria y la página de CENEVAL para la BUAP, y qué módulos elegir en el simulador.',
@@ -50,7 +50,7 @@ export const UNIVERSIDADES = {
   uanl: {
     nombre: 'UANL', completo: 'Universidad Autónoma de Nuevo León (UANL)', art: 'la', estado: 'Nuevo León',
     examen: 'EXANI-II',
-    titulo: 'EXANI-II UANL: módulos por facultad y cómo practicar | Vorka México',
+    titulo: 'Simulador EXANI-II UANL 2027: módulos por facultad | Vorka México',
     descripcion: 'La UANL usa el EXANI-II: 4 áreas comunes y 2 módulos que elige cada facultad. Tabla oficial de módulos por facultad y qué elegir en el simulador.',
     h1: 'EXANI-II para la UANL: los módulos de tu facultad',
     lead: 'La UANL usa el EXANI-II de CENEVAL para su concurso de ingreso a licenciatura. Todas las facultades evalúan las mismas cuatro áreas y cada una elige dos módulos. Aquí está la tabla oficial y qué módulos elegir en el simulador.',
@@ -85,7 +85,7 @@ export const UNIVERSIDADES = {
   },
   uady: {
     nombre: 'UADY', completo: 'Universidad Autónoma de Yucatán (UADY)', art: 'la', estado: 'Yucatán', examen: 'EXANI-II',
-    titulo: 'EXANI-II UADY: cómo es el examen de admisión | Vorka México',
+    titulo: 'Simulador EXANI-II UADY 2027: examen de admisión | Vorka México',
     descripcion: 'La UADY usa el EXANI-II: habilidades académicas y 2 módulos según tu licenciatura, en máximo 4 horas. Qué viene y cómo practicarlo.',
     h1: 'EXANI-II para la UADY',
     lead: 'La UADY usa el EXANI-II de CENEVAL para entrar a licenciatura: habilidades académicas y dos módulos de conocimientos según la licenciatura que elijas.',
@@ -98,7 +98,7 @@ export const UNIVERSIDADES = {
   },
   uaa: {
     nombre: 'UAA', completo: 'Universidad Autónoma de Aguascalientes (UAA)', art: 'la', estado: 'Aguascalientes', examen: 'EXANI-II',
-    titulo: 'EXANI-II UAA: cómo es el examen de admisión | Vorka México',
+    titulo: 'Simulador EXANI-II UAA 2027: examen de admisión | Vorka México',
     descripcion: 'La UAA usa el EXANI-II: 3 áreas de 30 reactivos y 2 módulos (138 reactivos); el examen pesa 70 % y tu promedio 30 %.',
     h1: 'EXANI-II para la UAA',
     lead: 'La Universidad Autónoma de Aguascalientes usa el EXANI-II de CENEVAL como su examen de admisión. Esto dice su convocatoria.',
@@ -112,7 +112,7 @@ export const UNIVERSIDADES = {
   },
   uv: {
     nombre: 'UV', completo: 'Universidad Veracruzana (UV)', art: 'la', estado: 'Veracruz', examen: 'EXANI-II UV',
-    titulo: 'EXANI-II UV (Universidad Veracruzana): cómo es | Vorka México',
+    titulo: 'Simulador EXANI-II UV 2027: examen Universidad Veracruzana | Vorka México',
     descripcion: 'La Universidad Veracruzana aplica el EXANI-II UV: 4 áreas y 120 reactivos en máximo 3 horas, sin módulos específicos. Qué viene y cómo practicarlo.',
     h1: 'EXANI-II para la Universidad Veracruzana',
     lead: 'La UV aplica una versión propia del EXANI-II, sin módulos de conocimientos específicos. Esto dicen CENEVAL y la convocatoria de la UV.',
@@ -127,7 +127,7 @@ export const UNIVERSIDADES = {
   },
   unison: {
     nombre: 'UNISON', completo: 'Universidad de Sonora (UNISON)', art: 'la', estado: 'Sonora', examen: 'EXANI-II Admisión',
-    titulo: 'EXANI-II UNISON (Universidad de Sonora): cómo es | Vorka México',
+    titulo: 'Simulador EXANI-II UNISON 2027: examen de admisión | Vorka México',
     descripcion: 'La Universidad de Sonora aplica el EXANI-II Admisión desde casa, en 3 horas y sin módulos específicos; pesa 60 % y tu promedio 40 %.',
     h1: 'EXANI-II para la Universidad de Sonora',
     lead: 'La UNISON aplica el EXANI-II Admisión en versión computarizada, desde casa. Esto dice su convocatoria.',
@@ -142,7 +142,7 @@ export const UNIVERSIDADES = {
   },
   ujat: {
     nombre: 'UJAT', completo: 'Universidad Juárez Autónoma de Tabasco (UJAT)', art: 'la', estado: 'Tabasco', examen: 'EXANI-II',
-    titulo: 'EXANI-II UJAT: cómo es el examen de admisión | Vorka México',
+    titulo: 'Simulador EXANI-II UJAT 2027: examen de admisión | Vorka México',
     descripcion: 'La UJAT usa el EXANI-II: 3 áreas comunes y 2 módulos según tu programa. Examen del ciclo febrero-agosto 2027: 25 de noviembre de 2026.',
     h1: 'EXANI-II para la UJAT',
     lead: 'La UJAT usa el EXANI-II de CENEVAL, que aplica y califica CENEVAL. Esto dice su convocatoria.',
@@ -154,7 +154,7 @@ export const UNIVERSIDADES = {
   },
   uadec: {
     nombre: 'UAdeC', completo: 'Universidad Autónoma de Coahuila (UAdeC)', art: 'la', estado: 'Coahuila', examen: 'EXANI-II',
-    titulo: 'EXANI-II UAdeC: cómo es el examen de admisión | Vorka México',
+    titulo: 'Simulador EXANI-II UAdeC 2027: examen de admisión | Vorka México',
     descripcion: 'La UAdeC usa el EXANI-II con las áreas transversales y los módulos generales de Ciencias sociales y Ciencias experimentales; Medicina presenta Premedicina.',
     h1: 'EXANI-II para la UAdeC',
     lead: 'La Universidad Autónoma de Coahuila usa el EXANI-II de CENEVAL para licenciatura. Esto dice su convocatoria.',
@@ -168,7 +168,7 @@ export const UNIVERSIDADES = {
   },
   uach: {
     nombre: 'UACH', completo: 'Universidad Autónoma de Chihuahua (UACH)', art: 'la', estado: 'Chihuahua', examen: 'EXANI-II',
-    titulo: 'EXANI-II UACH: examen de admisión enero-junio 2027 | Vorka México',
+    titulo: 'Examen de admisión UACH 2027: simulador EXANI-II | Vorka México',
     descripcion: 'La UACH usa el EXANI-II. Examen del ciclo enero-junio 2027: 11 de diciembre de 2026, presencial o virtual.',
     h1: 'EXANI-II para la UACH',
     lead: 'La Universidad Autónoma de Chihuahua usa el EXANI-II de CENEVAL, con las áreas que corresponden a cada carrera. Esto dice su comunicado oficial.',
@@ -178,7 +178,7 @@ export const UNIVERSIDADES = {
   },
   uan: {
     nombre: 'UAN', completo: 'Universidad Autónoma de Nayarit (UAN)', art: 'la', estado: 'Nayarit', examen: 'EXANI-II',
-    titulo: 'EXANI-II UAN: examen de admisión enero 2027 | Vorka México',
+    titulo: 'Examen de admisión UAN 2027: simulador EXANI-II | Vorka México',
     descripcion: 'La UAN usa el EXANI-II para sus programas presenciales (pesa 90 % y tu promedio 10 %). Examen para enero 2027: 14 de noviembre de 2026.',
     h1: 'EXANI-II para la UAN',
     lead: 'La Universidad Autónoma de Nayarit usa el EXANI-II de CENEVAL para licenciatura presencial. Esto dice su convocatoria.',
@@ -188,7 +188,7 @@ export const UNIVERSIDADES = {
   },
   uatx: {
     nombre: 'UATx', completo: 'Universidad Autónoma de Tlaxcala (UATx)', art: 'la', estado: 'Tlaxcala', examen: 'EXANI-II',
-    titulo: 'EXANI-II UATx: examen de admisión primavera 2027 | Vorka México',
+    titulo: 'Examen de admisión UATx 2027: simulador EXANI-II | Vorka México',
     descripcion: 'La UATx usa el EXANI-II de CENEVAL. Examen de primavera 2027: 3 de diciembre de 2026, presencial.',
     h1: 'EXANI-II para la UATx',
     lead: 'La Universidad Autónoma de Tlaxcala usa el EXANI-II de CENEVAL, presencial. Esto dice su convocatoria.',
@@ -198,7 +198,7 @@ export const UNIVERSIDADES = {
   },
   uaemex: {
     nombre: 'UAEMéx', completo: 'Universidad Autónoma del Estado de México (UAEMéx)', art: 'la', estado: 'Estado de México', examen: 'EXANI-II',
-    titulo: 'EXANI-II UAEMéx: cómo es el examen de admisión | Vorka México',
+    titulo: 'Simulador EXANI-II UAEMéx 2027: examen de admisión | Vorka México',
     descripcion: 'La UAEMéx usa el EXANI-II, con exámenes internos en algunos programas. Qué viene y cómo practicarlo.',
     h1: 'EXANI-II para la UAEMéx',
     lead: 'La Universidad Autónoma del Estado de México usa el EXANI-II de CENEVAL y, en algunos programas, exámenes internos. Esto dice su convocatoria.',
@@ -208,7 +208,7 @@ export const UNIVERSIDADES = {
   },
   ucol: {
     nombre: 'UCOL', completo: 'Universidad de Colima (UCOL)', art: 'la', estado: 'Colima', examen: 'EXANI-II',
-    titulo: 'EXANI-II Universidad de Colima: cómo es | Vorka México',
+    titulo: 'Simulador EXANI-II Universidad de Colima 2027 | Vorka México',
     descripcion: 'La Universidad de Colima usa el EXANI-II de CENEVAL, presencial en Colima o desde casa para foráneos.',
     h1: 'EXANI-II para la Universidad de Colima',
     lead: 'La Universidad de Colima usa el EXANI-II de CENEVAL. Esto dice su convocatoria general.',
@@ -220,7 +220,7 @@ export const UNIVERSIDADES = {
   'uaem-morelos': {
     nombre: 'UAEM', completo: 'Universidad Autónoma del Estado de Morelos (UAEM)', art: 'la', estado: 'Morelos', examen: 'EXANI-II',
     verificado: '26 de noviembre de 2026',
-    titulo: 'EXANI-II UAEM Morelos: cómo es el examen de admisión | Vorka México',
+    titulo: 'Simulador EXANI-II UAEM Morelos 2027: examen de admisión | Vorka México',
     descripcion: 'La UAEM (Morelos) aplica un examen que elabora y califica CENEVAL y publica la guía del EXANI-II en su convocatoria. Lugares 2026 y cómo practicarlo.',
     h1: 'EXANI-II para la UAEM de Morelos',
     lead: 'Para nivel superior, la Universidad Autónoma del Estado de Morelos aplica un examen que elabora y califica CENEVAL, y en su convocatoria 2026 publica la guía del sustentante del EXANI-II. No la confundas con la UAEMéx, del Estado de México. Esto dicen sus fuentes oficiales.',
@@ -243,7 +243,7 @@ export const UNIVERSIDADES = {
   umsnh: {
     nombre: 'UMSNH', completo: 'Universidad Michoacana de San Nicolás de Hidalgo (UMSNH)', art: 'la', estado: 'Michoacán', examen: 'EXANI-II (área de la Salud)',
     verificado: '26 de noviembre de 2026',
-    titulo: 'EXANI-II UMSNH: examen para Medicina, Nutrición y Fisioterapia | Vorka México',
+    titulo: 'Simulador EXANI-II UMSNH: Medicina, Nutrición y Fisioterapia | Vorka México',
     descripcion: 'La Universidad Michoacana aplica el EXANI-II de CENEVAL a Médico Cirujano, Nutrición y Fisioterapia. Cómo fue el examen de 2026 y cómo practicarlo.',
     h1: 'EXANI-II para la UMSNH: Medicina, Nutrición y Fisioterapia',
     lead: 'La Universidad Michoacana aplica el EXANI-II de CENEVAL a los programas del área de la Salud: Médico Cirujano, Nutrición, y Fisioterapia y Rehabilitación. Para las demás carreras, revisa su convocatoria. Esto dice su comunicado oficial.',
@@ -258,7 +258,7 @@ export const UNIVERSIDADES = {
   uaz: {
     nombre: 'UAZ', completo: 'Universidad Autónoma de Zacatecas (UAZ)', art: 'la', estado: 'Zacatecas', examen: 'EXANI-II (área de Ciencias de la Salud)',
     verificado: '26 de noviembre de 2026',
-    titulo: 'EXANI-II UAZ: examen para Medicina y Ciencias de la Salud | Vorka México',
+    titulo: 'Simulador EXANI-II UAZ: Medicina y Ciencias de la Salud | Vorka México',
     descripcion: 'La UAZ admite a sus licenciaturas de Ciencias de la Salud por el puntaje del EXANI-II. Lugares 2026 por carrera, requisitos y cómo practicarlo.',
     h1: 'EXANI-II para la UAZ: Medicina y Ciencias de la Salud',
     lead: 'En la Universidad Autónoma de Zacatecas, el ingreso a las licenciaturas del Área de Ciencias de la Salud se decide por el puntaje del EXANI-II de CENEVAL, de mayor a menor, hasta llenar los lugares de cada carrera. Esto dicen sus lineamientos de ingreso 2026.',

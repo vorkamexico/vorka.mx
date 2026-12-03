@@ -195,7 +195,7 @@ export async function paginaAciertosUnam(env) {
   const total = MINIMOS_UNAM.length, carreras = Object.keys(CARRERAS).length;
   const porArea = a => Object.entries(CARRERAS).filter(([, c]) => c.area === a).sort((x, y) => x[1].carrera.localeCompare(y[1].carrera, 'es'));
   return pagina({
-    titulo: 'Aciertos para entrar a la UNAM por carrera y plantel (2021–2026) | Vorka México', ruta: RUTA_ACIERTOS,
+    titulo: 'Calculadora de aciertos UNAM: mínimo por carrera y plantel | Vorka México', ruta: RUTA_ACIERTOS,
     descripcion: `Los ${total} programas de licenciatura de la UNAM con su mínimo de aciertos 2021–2026 según la DGAE. Escribe tus aciertos y ve a qué carreras y planteles llegas.`,
     imagen: `${SITIO}/assets/tienda/v3/simulador-unam-og.jpg`,
     head: ld(FAQ_GENERAL, [['Simulador UNAM', `${RUTA}/`], ['Aciertos por carrera', RUTA_ACIERTOS]]) + CSS + CSS_UA + CSS_COMPRA,
