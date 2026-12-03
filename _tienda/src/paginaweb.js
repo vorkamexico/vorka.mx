@@ -74,7 +74,7 @@ export async function paginaPaginaWeb(env, req, url) {
 ${pagar ? barraCompra({ titulo: 'Tu página web', detalle: p ? `${precio(p)} al mes` : '', href: '#comprar', boton: 'Suscribirme' }) : barraCompra({ titulo: 'Tu página web', detalle: p ? `Desde ${precio(p)} al mes` : '', href: waServicio('Tu página web'), boton: 'WhatsApp' })}
   <aside id="comprar" aria-label="${pagar ? 'Suscribirme' : 'Escríbenos'}">${form}</aside>
 </div></section>
-${seccionFaq({ titulo: pagar ? 'Antes de suscribirte' : 'Preguntas frecuentes', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('') })}`,
+${seccionFaq({ titulo: pagar ? 'Antes de suscribirte' : 'Antes de empezar', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('') })}`,
   });
 }
 
