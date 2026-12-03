@@ -36,7 +36,20 @@ export const CSS_MANADA = `
 .rs-sec + .t-sec{padding-top:0}
 .sv-h2 .del{font-weight:300}.sv-h2 em{font-style:normal;color:#6B2A85}
 `;
-function seccionDentro(nombre, img) {
+// Lo mismo para otras páginas (p. ej. PIENSE II por escuela): la sección «por dentro» con la manada y sus estilos
+export const CSS_DENTRO = `
+.sv-h2{font:800 clamp(26px,4vw,36px)/1.12 var(--font,Inter,sans-serif);letter-spacing:-.03em;margin:0;color:var(--fg)}
+.sv-pasos{display:grid;gap:18px;margin-top:28px}
+@media(min-width:900px){.sv-pasos{grid-template-columns:repeat(3,1fr)}}
+.sv-paso{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column}
+.sv-paso figure{aspect-ratio:16/10;background:var(--bg-2);overflow:hidden}
+.sv-paso img{width:100%;height:100%;object-fit:cover;display:block}
+.sv-paso div{padding:20px 22px 24px}
+.sv-paso small{font-size:13px;font-weight:700;color:var(--morado)}
+.sv-paso h3{font-size:17px;letter-spacing:-.02em;margin:6px 0 6px}
+.sv-paso p{color:var(--fg-2);font-size:15px}
+`;
+export function seccionDentro(nombre, img) {
   const yo = o => loboSVG({ pelaje: 'canela', playera: 'morado', ...o });
   return `<section class="t-sec suave" id="dentro" aria-labelledby="sv-dentro-t"><div class="marco"><span id="manada"></span>
   <h2 class="sv-h2" id="sv-dentro-t"><span class="del">Del primer simulacro </span><em>al día del examen</em></h2>

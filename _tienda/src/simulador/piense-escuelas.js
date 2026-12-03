@@ -1,9 +1,11 @@
 // PIENSE II por escuela (vorka.mx/simulador-piense-ii/prepatec/): qué pide la escuela, cuántos puntos y cómo prepararse.
-// Regla: solo datos de fuentes oficiales (tec.mx/prepatec y la guía del College Board, revisados el 2-dic-2026); lo que es
+// Regla: solo datos de fuentes oficiales (tec.mx, cetys.mx, udg.mx y la guía del College Board, revisados el 2-dic-2026); lo que es
 // consejo nuestro se presenta como tal. Sin logos ni escudos.
 import { esc, pagina } from '../paginas.js';
 import { FLECHA, CHECK } from '../marco.generado.js';
-import { RUTA, EXAMEN_REACTIVOS, HORAS, PRUEBA } from './piense-ii.js';
+import { RUTA, EXAMEN_REACTIVOS, HORAS, PRUEBA, IMAGENES_PIENSE } from './piense-ii.js';
+import { seccionDentro, CSS_DENTRO, CSS_MANADA } from './venta.js';
+import { loboSVG } from './lobo.js';
 import { compraSimulador, CSS_COMPRA } from './compra-arriba.js';
 
 const SITIO = 'https://vorka.mx';
@@ -12,7 +14,8 @@ const GUIA = 'https://secure-media.collegeboard.org/digitalServices/pdf/oprla/gu
 
 export const ESCUELAS_PIENSE = {
   prepatec: {
-    nombre: 'PrepaTec', completo: 'Tec de Monterrey (PrepaTec)', art: '',
+    nombre: 'PrepaTec', completo: 'Tec de Monterrey (PrepaTec)', art: '', al: 'al Tec de Monterrey', con: 'con el Tec de Monterrey',
+    puntos: 'Para la Beca al Talento Académico, al menos 134 puntos; para la beca socioeconómica, al menos 107.',
     titulo: 'PIENSE II PrepaTec 2027: 134 puntos, qué viene y simulador | Vorka México',
     descripcion: `PrepaTec pide la prueba PIENSE II: ${EXAMEN_REACTIVOS} ejercicios en ${HORAS}. La Beca al Talento Académico pide 134 puntos y la socioeconómica 107. Qué viene y cómo practicar.`,
     h1: 'PIENSE II para PrepaTec: qué viene y cuántos puntos piden',
@@ -32,37 +35,85 @@ export const ESCUELAS_PIENSE = {
     fechas: 'Según la página de becas del Tec, la convocatoria nacional cierra el 22 de enero de 2027 y la de los campus de Monterrey cerró el 23 de noviembre de 2026. Revisa las fechas de tu campus en tec.mx/prepatec.',
     nota: 'El Tec no publica en su página un mínimo de puntos para la admisión ni cómo se convierten los aciertos en puntos. Confirma con Admisiones de tu campus.',
   },
+  cetys: {
+    nombre: 'CETYS', completo: 'CETYS Universidad', al: 'a CETYS Universidad', con: 'con CETYS Universidad',
+    titulo: 'PIENSE II CETYS 2027: puntos para beca, qué viene y simulador | Vorka México',
+    descripcion: `La prepa de CETYS pide el examen PIENSE II: ${EXAMEN_REACTIVOS} ejercicios en ${HORAS}. Con 53 puntos en habilidad cognitiva ya puedes pedir beca. Qué viene y cómo practicar.`,
+    h1: 'PIENSE II para la prepa de CETYS: qué viene y cuántos puntos piden',
+    lead: 'CETYS Universidad usa el examen PIENSE II del College Board para entrar a su preparatoria en Mexicali, Tijuana y Ensenada. Tus puntos también deciden de qué tamaño puede ser tu beca.',
+    resp: 'La prepa de CETYS pide el examen PIENSE II. Para pedir beca necesitas al menos <b>53 puntos en habilidad cognitiva</b>; las becas más altas piden <b>64 puntos de promedio</b> con 53 en cada habilidad.',
+    puntos: 'CETYS no publica un mínimo para la admisión, pero sí para sus becas de prepa: la Beca BANI (10 % a 25 %) pide 53 puntos o más en habilidad cognitiva y promedio de 8.5; la Beca al Mérito Académico (25 % a 90 %) pide 64 puntos de promedio en las tres habilidades, con al menos 53 en cada una, y promedio de 9.0.',
+    fuentes: [
+      { nombre: 'CETYS: Becas y apoyos financieros para Preparatoria (2024)', url: 'https://www.cetys.mx/wp-content/uploads/2024/01/Becas-y-Apoyos-Financieros-para-Preparatoria.pdf' },
+      { nombre: 'CETYS: Admisiones Prepa', url: 'https://www.cetys.mx/admisiones-prepa/' },
+      { nombre: 'CETYS: Beca Prepa Reconext 2026', url: 'https://www.cetys.mx/wp-content/uploads/2025/11/2026-Beca-Prepa-Reconext.pdf' },
+      { nombre: 'CETYS: Guía de estudio PIENSE II', url: 'https://www.cetys.mx/wp-content/uploads/2019/03/Guia-de-estudio-PIENSE-II-2019.pdf' },
+    ],
+    pide: [
+      ['Examen de admisión: PIENSE II', 'Lo nombra el folleto oficial de becas de la prepa, y CETYS comparte en su sitio la guía de estudio PIENSE II del College Board.'],
+      ['53 puntos para la Beca BANI', 'Beca del 10 % al 25 %: 53 puntos o más en habilidad cognitiva y promedio de secundaria desde 8.5.'],
+      ['64 puntos para las becas altas', 'Beca al Mérito Académico (25 % a 90 %): 64 puntos de promedio en las tres habilidades, al menos 53 en cada una, y promedio de 9.0. La Beca Reconext (100 %, solo Mexicali) pide lo mismo.'],
+      ['$5,000 de proceso de admisión', 'Según su página de Admisiones Prepa, incluye el examen, la guía, una evaluación diagnóstica de inglés y un curso de preparación, y se descuenta de la inscripción.'],
+    ],
+    fechas: 'CETYS aún no publica el calendario para entrar en agosto de 2027. Como referencia, la Beca Reconext 2026 abrió el 3 de febrero y cerró el 8 de mayo de 2026. Pregunta por las fechas de tu campus en cetys.mx/admisiones-prepa.',
+    nota: 'Los puntos de arriba son los que piden las becas; CETYS no publica cómo se convierten los aciertos en puntos. Para licenciatura CETYS usa otro examen, la PAA.',
+  },
+  udeg: {
+    nombre: 'la prepa de la UdeG', corto: 'UdeG', completo: 'Universidad de Guadalajara', al: 'a la Universidad de Guadalajara', con: 'con la Universidad de Guadalajara',
+    titulo: 'PIENSE II UdeG 2027: examen de admisión a prepa y simulador | Vorka México',
+    descripcion: `Las prepas de la UdeG piden el examen PIENSE II: vale el 50 % de tu puntaje y el promedio de secundaria el otro 50 %. Qué viene, fechas y cómo practicar.`,
+    h1: 'Examen PIENSE II para la prepa de la UdeG: qué viene y cómo cuenta',
+    lead: 'Para entrar a las preparatorias de la Universidad de Guadalajara (SEMS) presentas el examen PIENSE II, una sola vez al año. En 2026 lo presentaron 37,642 aspirantes.',
+    resp: 'En la UdeG el examen PIENSE II vale el <b>50 % de tu puntaje de admisión</b>; el otro <b>50 % es tu promedio de secundaria</b>. Cada punto del examen cuenta.',
+    puntos: 'La UdeG no publica un mínimo: tu puntaje de admisión es 50 % el examen PIENSE II y 50 % el promedio de tu certificado de secundaria, y los lugares se dan según ese puntaje.',
+    fuentes: [
+      { nombre: 'SEMS UdeG: requisitos de admisión al Bachillerato General', url: 'https://www.sems.udg.mx/requisitos-de-admision-bgc' },
+      { nombre: 'SEMS UdeG: aspirantes que presentaron la Prueba Piense II (2 de junio de 2026)', url: 'https://www.sems.udg.mx/noticias/realiza-examen-de-admision-el-984-de-aspirantes-registrados-prepas-udg' },
+      { nombre: 'UdeG: calendario de trámites 2026-B', url: 'https://escolar.udg.mx/sites/default/files/adjuntos/calendario2026b.pdf' },
+      { nombre: 'UdeG: Guía de estudios Piense II (bachillerato y carreras técnicas)', url: 'https://escolar.udg.mx/guia-de-estudios-piense-ii-bachillerato-y-carreras-tecnicas' },
+      { nombre: 'UdeG: aranceles 2026', url: 'https://escolar.udg.mx/aranceles-2026' },
+    ],
+    pide: [
+      ['Examen de admisión: PIENSE II', 'El SEMS lo llama Prueba Piense II y se presenta en persona, dentro de los planteles.'],
+      ['50 % examen, 50 % promedio', 'Tu puntaje de admisión se arma mitad con el examen y mitad con el promedio de tu certificado de secundaria.'],
+      ['Un solo examen al año', 'El examen de 2026 sirvió para entrar en los calendarios 2026-B y 2027-A. Si no te va bien, esperas un año.'],
+      ['$1,003 de proceso de selección', 'Es el arancel 2026 de la UdeG para el proceso de selección de preparatoria.'],
+    ],
+    fechas: 'En 2026 el registro fue del 1 al 28 de febrero, el examen el 30 de mayo y el 6 de junio, y el dictamen el 10 de agosto. Las fechas de 2027 aún no se publican; revisa escolar.udg.mx a principios de año.',
+    nota: 'La UdeG publica su propia guía del Piense II: revisa en ella las secciones de tu examen. No publica cómo se convierten los aciertos en puntos. Para licenciatura la UdeG usa otro examen, la PAA.',
+  },
 };
 
 export async function paginaPienseEscuela(env, clave) {
   const u = ESCUELAS_PIENSE[clave];
   if (!u) return null;
-  const { tarjeta, barra } = await compraSimulador(env, { app: 'simulador-piense-ii', nombre: 'Simulador PIENSE II', para: `para ${u.nombre}` });
+  const { tarjeta, barra } = await compraSimulador(env, { app: 'simulador-piense-ii', nombre: 'Simulador PIENSE II', para: `para ${u.corto || u.nombre}` });
   const ruta = `${RUTA}/${clave}/`;
   const faq = [
     { p: `¿Qué examen pide ${u.nombre}?`, r: `La prueba PIENSE II del College Board: ${EXAMEN_REACTIVOS} ejercicios de opción múltiple en ${HORAS}, en cuatro pruebas (Habilidad cognoscitiva, Español, Matemáticas e Inglés).` },
-    { p: `¿Cuántos puntos necesito en el PIENSE II para ${u.nombre}?`, r: `Para la Beca al Talento Académico, al menos 134 puntos; para la beca socioeconómica, al menos 107. ${u.nota}` },
+    { p: `¿Cuántos puntos necesito en el PIENSE II para ${u.nombre}?`, r: `${u.puntos} ${u.nota}` },
     { p: '¿Cuándo son las fechas?', r: u.fechas },
     { p: '¿Cómo me preparo para la Habilidad cognoscitiva?', r: 'Es la prueba que menos se parece a la escuela: mide razonamiento con 8 tipos de ejercicio (transformaciones lógicas, metáforas, analogías, secuencias, matrices, diagramas, razonamiento condicional y práctico). Lo que más ayuda es conocer cada tipo y practicarlo con tiempo. Este consejo es nuestro.' },
-    { p: '¿El simulador de Vorka es la prueba oficial?', r: `No. Es un simulador de práctica con ejercicios originales que siguen las pruebas y el tipo de ejercicios de la guía del College Board. No estamos afiliados al College Board ni al ${u.completo}.` },
+    { p: '¿El simulador de Vorka es la prueba oficial?', r: `No. Es un simulador de práctica con ejercicios originales que siguen las pruebas y el tipo de ejercicios de la guía del College Board. No estamos afiliados al College Board ni ${u.al}.` },
   ];
   const ld = [
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Simulador PIENSE II', item: `${SITIO}${RUTA}/` },
-      { '@type': 'ListItem', position: 2, name: `PIENSE II ${u.nombre}`, item: `${SITIO}${ruta}` }] },
+      { '@type': 'ListItem', position: 2, name: `PIENSE II ${u.corto || u.nombre}`, item: `${SITIO}${ruta}` }] },
   ];
   const filas = PRUEBA.map(([, nombre, , desc, n, min, op]) => `<tr><th scope="row">${esc(nombre)}</th><td data-c="Ejercicios">${n}</td><td data-c="Opciones">${op}</td><td data-c="Qué evalúa">${esc(desc)}</td></tr>`).join('');
   return pagina({ titulo: u.titulo, ruta, descripcion: u.descripcion, imagen: `${SITIO}/assets/tienda/v3/simulador-piense-ii-og.jpg`,
-    head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>${CSS}${CSS_COMPRA}`,
+    head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>${CSS}${CSS_COMPRA}<style>${CSS_MANADA}${CSS_DENTRO}</style>`,
     cuerpo: `
 <section class="pu-hero"><div class="marco">
-  <nav class="t-volver" aria-label="Ruta"><a href="${RUTA}/">Simulador PIENSE II</a> / ${esc(u.nombre)}</nav>
+  <nav class="t-volver" aria-label="Ruta"><a href="${RUTA}/">Simulador PIENSE II</a> / ${esc(u.corto || u.nombre)}</nav>
   <h1 class="t-h1">${esc(u.h1)}</h1>
   <p class="t-lead">${esc(u.lead)}</p>
   <p class="pi-resp">${u.resp}</p>
+  <p class="pi-lobos">${loboSVG({ mentor: true, animo: 'feliz', ansioso: true })}${loboSVG({ pelaje: 'canela', playera: 'oro', animo: 'festejo', ansioso: true })}<span><b>Practica con Vorka Wolf.</b> Si fallas, te da una pista en lugar de la respuesta; tu lobito festeja cada avance y lleva tu racha.</span></p>
   ${tarjeta}
-  <p class="pu-fuente">Fuentes: ${u.fuentes.map(x => `<a href="${esc(x.url)}" rel="noopener">${esc(x.nombre)}</a>`).join('; ')}. Revisado el ${VERIFICADO}. Confirma siempre los requisitos vigentes con el ${esc(u.completo)}.</p>
+  <p class="pu-fuente">Fuentes: ${u.fuentes.map(x => `<a href="${esc(x.url)}" rel="noopener">${esc(x.nombre)}</a>`).join('; ')}. Revisado el ${VERIFICADO}. Confirma siempre los requisitos vigentes ${esc(u.con)}.</p>
 </div></section>
 
 <section class="t-sec suave"><div class="marco">
@@ -71,6 +122,8 @@ export async function paginaPienseEscuela(env, clave) {
   <p class="pu-nota">${CHECK.replace('<svg', '<svg style="width:14px;height:14px;vertical-align:-2px"')} ${esc(u.fechas)}</p>
   <p class="pu-nota">${esc(u.nota)}</p>
 </div></section>
+
+${seccionDentro('Simulador PIENSE II', IMAGENES_PIENSE)}
 
 <section class="t-sec"><div class="marco">
   <div class="cab"><h2 class="h2">Qué viene en el PIENSE II</h2>
@@ -84,7 +137,7 @@ export async function paginaPienseEscuela(env, clave) {
   <div class="t-faq" style="margin-top:22px">${faq.map(f => `<details><summary>${esc(f.p)}</summary><div>${esc(f.r)}</div></details>`).join('')}</div>
 </div></section>
 
-<section class="t-sec"><div class="marco"><p class="t-nota">Página informativa de Vorka México. No estamos afiliados al ${esc(u.completo)} ni al College Board. Los datos salen de las fuentes oficiales citadas arriba y pueden cambiar.</p></div></section>
+<section class="t-sec"><div class="marco"><p class="t-nota">Página informativa de Vorka México. No estamos afiliados ${esc(u.al)} ni al College Board. Los datos salen de las fuentes oficiales citadas arriba y pueden cambiar.</p></div></section>
 ${barra}`,
   });
 }
@@ -102,6 +155,7 @@ const CSS = `<style>
 .pu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:24px}
 .pu-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sombra)}
 .pu-card h3{font-size:17.5px;letter-spacing:-.02em;margin-bottom:6px}.pi-resp{margin-top:18px;max-width:720px;padding:16px 18px;border-left:3px solid var(--morado);background:var(--card);border-radius:var(--r);font-size:17px}
+.pi-lobos{display:flex;align-items:center;gap:6px;margin-top:18px;max-width:720px;color:var(--fg-2);font-size:15.5px;line-height:1.4}.pi-lobos .lobo{width:64px;height:auto;flex:none;background:#F4F2EF;border-radius:50%;padding:3px}.pi-lobos span{margin-left:8px}.pi-lobos b{color:var(--fg)}
 .pu-card p{color:var(--fg-2);font-size:15.5px}
 .pu-nota{margin-top:14px;font-size:14px;color:var(--fg-2)}.pu-nota a{color:var(--morado)}
 .eu-buscar{display:block;margin-top:22px;max-width:520px}

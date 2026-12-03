@@ -92,4 +92,21 @@ describe('simulador PIENSE II', () => {
     expect(xml).toContain('https://vorka.mx/simulador-piense-ii/</loc>');
     expect(xml).toContain('https://vorka.mx/simulador-piense-ii/prepatec/</loc>');
   });
+
+  it('páginas CETYS y UdeG: datos oficiales, la manada de Vorka Wolf, compra arriba y en el sitemap', async () => {
+    const casos = { cetys: ['53 puntos', '64 puntos', 'cetys.mx', 'Mexicali', 'a CETYS Universidad'], udeg: ['50 %', 'sems.udg.mx', '37,642', 'a la Universidad de Guadalajara'] };
+    const xml = await (await sitemapTienda(env)).text();
+    for (const [k, datos] of Object.entries(casos)) {
+      const r = await pedir(`/simulador-piense-ii/${k}/`);
+      expect(r.status).toBe(200);
+      const html = await r.text();
+      expect(html).toContain(`rel="canonical" href="https://vorka.mx/simulador-piense-ii/${k}/"`);
+      for (const d of [...datos, 'pi-lobos', 'id="dentro"', '"@type":"FAQPage"']) expect(html).toContain(d);
+      expect(html).not.toContain('134 puntos');
+      expect((await pedir(`/simulador-piense-ii/${k}`)).status).toBe(301);
+      expect(xml).toContain(`https://vorka.mx/simulador-piense-ii/${k}/</loc>`);
+    }
+    const venta = await (await pedir('/simulador-piense-ii/')).text();
+    for (const k of ['prepatec', 'cetys', 'udeg']) expect(venta).toContain(`href="/simulador-piense-ii/${k}/"`);
+  });
 });
