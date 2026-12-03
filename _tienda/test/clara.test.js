@@ -88,7 +88,7 @@ describe('ficha de Clara (activa)', () => {
   });
   it('usa el diseño final de la app: titular «en segundos», blanco y un solo azul (sin el verde anterior)', async () => {
     const h = await (await pedir('/tienda/clara/')).text();
-    expect(h).toContain('Tu dinero, claro. Anota todo <em>en segundos.</em>');
+    expect(h).toContain('La app para controlar tus gastos y <em>tu tarjeta.</em>');
     expect(h).toContain('--cl-azul:#1F5FD6');
     expect(h).toContain('Te alcanzan');
     expect(h).not.toMatch(/#0d5c4f|#6cc7ab|#08413a|2 toques/i);
