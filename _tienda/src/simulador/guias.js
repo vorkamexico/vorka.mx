@@ -140,6 +140,7 @@ export const GUIAS = [
       ]) },
     ],
     faq: [
+      { p: '¿Qué significa PAA?', r: 'PAA significa Prueba de Aptitud Académica. Es un examen de admisión del College Board que piden universidades de México como el Tec de Monterrey, la UDEM, el ITESO y la UdeG.' },
       { p: '¿Qué es la PAA?', r: 'Es la Prueba de Aptitud Académica del College Board de Puerto Rico y América Latina. Las universidades la usan para admitir y ubicar a estudiantes de habla hispana que van a seguir estudiando después de la prepa.' },
       { p: '¿Qué partes tiene la PAA?', r: 'Tres: Lectura y Redacción, Matemáticas e Inglés. Según la guía del College Board de 2020, traen 70, 55 y 50 ejercicios de selección múltiple con cuatro opciones.' },
       { p: '¿Se puede usar calculadora en la PAA?', r: 'Según la guía del College Board de 2020, no: todos los ejercicios de Matemáticas se pueden resolver sin calculadora, y solo la usan quienes tienen un acomodo razonable que lo requiera.' },
