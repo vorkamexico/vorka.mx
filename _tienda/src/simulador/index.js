@@ -24,6 +24,7 @@ import { paginaExaniUniversidad, paginaSelector } from './exani-universidades.js
 import { paginaExcobaUniversidad } from './excoba-universidades.js';
 import { PIENSE_II } from './piense-ii.js';
 import { paginaPienseEscuela } from './piense-escuelas.js';
+import { paginaGratis } from './gratis.js';
 
 // Se arma al usarse (no al cargar el módulo): los simuladores importan la tienda, que a su vez importa este archivo
 export const simuladores = () => [PAA, UNAM, ECOEMS, PREPA_UG, IPN, EXANI_II, EXCOBA, PIENSE_II];
@@ -35,6 +36,13 @@ export const simuladorDeContenido = contenido => {
 
 export async function rutasSimulador(req, env, url) {
   // Las guías viven en Vorka Learn (/learn/…); /<simulador>/guias/… redirige (rutasLearn, en src/index.js)
+  // Simulacro gratis de 20 preguntas: /<simulador>/gratis/ (gratis.js). Va primero: «gratis» no es una universidad.
+  const g = url.pathname.match(/^\/(simulador-[a-z0-9-]+)\/gratis(\/?)$/);
+  if (g && (req.method === 'GET' || req.method === 'HEAD')) {
+    const sim = simuladorDe(g[1]);
+    const r = sim && await paginaGratis(env, sim);
+    if (r) return g[2] ? r : Response.redirect(`${url.origin}/${g[1]}/gratis/`, 301);
+  }
   // Páginas de la PAA por universidad: /simulador-paa/<universidad>/
   const u = url.pathname.match(/^\/simulador-paa\/([a-z-]{2,30})(\/?)$/);
   if (u && (req.method === 'GET' || req.method === 'HEAD') && !['app.js', 'app.css', 'entrar'].includes(u[1])) {

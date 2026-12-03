@@ -84,7 +84,7 @@ export async function paginaCalculadoraPaa(env) {
 <section class="t-sec"><div class="marco">
   <div class="pc-diag">
     <div><h2 class="h3">¿Todavía no presentas la PAA?</h2><p>Con el simulador haces exámenes completos con cronómetro y te da un puntaje estimado por sección. Con ese número ya puedes usar esta calculadora.</p></div>
-    <div class="pu-botones" style="margin-top:0"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador ${FLECHA}</a><a class="btn blanco" href="${RUTA}/#probar">Prueba 5 preguntas</a></div>
+    <div class="pu-botones" style="margin-top:0"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador ${FLECHA}</a><a class="btn blanco" href="${RUTA}/gratis/">Simulacro gratis de 20 preguntas</a></div>
   </div>
 </div></section>
 
