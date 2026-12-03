@@ -12,7 +12,8 @@ const pesos = c => `$${(c / 100).toLocaleString('es-MX')}`;
 
 // app: 'simulador-paa'… · nombre: 'Simulador PAA' · para: frase corta de para quién es («para la UNAM»)
 // uni: clave de la universidad (PAA): la compra lleva ?uni= y la app la deja elegida al entrar; nota: lo que eso hace
-export async function compraSimulador(env, { app, nombre, para = '', puntos = [], uni = '', nota = '' }) {
+// gratis: es la página del simulacro gratis (no se enlaza a sí misma)
+export async function compraSimulador(env, { app, nombre, para = '', puntos = [], uni = '', nota = '', gratis = false }) {
   const ruta = `/${app}`;
   const [paquete, practica] = await Promise.all([productoPorSlug(env, `${app}-paquete`), productoPorSlug(env, `${app}-practica`)]).catch(() => [null, null]);
   const comprar = `${ruta}/?plan=paquete${uni ? `&uni=${encodeURIComponent(uni)}` : ''}#comprar`;
@@ -28,7 +29,7 @@ export async function compraSimulador(env, { app, nombre, para = '', puntos = []
   <div class="ca-precio">
     <p><b class="num">${pesos(paquete.precio_centavos)}</b> <small>MXN · plan Completo${desde ? `, o desde ${pesos(desde)}` : ''}</small></p>
     <a class="btn acento" href="${comprar}">Comprar el simulador ${FLECHA}</a>
-    <a class="ca-gratis" href="${ruta}/#probar">Antes, prueba 5 preguntas</a>
+    ${gratis ? '' : `<a class="ca-gratis" href="${ruta}/gratis/">Antes, haz el simulacro gratis de 20 preguntas</a>`}
   </div>
 </aside>`;
   const barra = `<div class="t-barra" id="barra-compra"><div><b class="num">${pesos(paquete.precio_centavos)}</b><small>${esc(nombre)}</small></div><div class="sv-barra-b"><a class="btn acento chico" href="${comprar}">Comprar</a></div></div>`;

@@ -31,7 +31,7 @@ describe('páginas del IPN', () => {
     expect(h).toContain('admision.ipn.mx/nse/convocatoria/ANEXO/escolarizado272.html');
     expect(h).toContain('"FAQPage"');
     expect(h).toContain('href="/simulador-ipn/aciertos/medicina/"');
-    expect(h).toContain('href="/simulador-ipn/#probar"');
+    expect(h).toContain('href="/simulador-ipn/gratis/"');
     expect(h).not.toMatch(/simulador oficial/i);
     expect((await pedir('/simulador-ipn/aciertos')).status).toBe(301);
   });
@@ -55,7 +55,7 @@ describe('EXANI-II: UAEM Morelos, UMSNH y UAZ', () => {
     for (const [k, fuente] of [['uaem-morelos', 'uaem.mx'], ['umsnh', 'umich.mx'], ['uaz', 'escolar.uaz.edu.mx']]) {
       const h = await (await pedir(`/simulador-exani-ii/${k}/`)).text();
       expect(h, k).toContain(fuente);
-      expect(h, k).toContain('href="/simulador-exani-ii/#probar"');
+      expect(h, k).toContain('href="/simulador-exani-ii/gratis/"');
       expect(h, k).not.toMatch(/simulador oficial/i);
     }
     expect(await (await pedir('/simulador-exani-ii/uaz/')).text()).toContain('Médico General (Zacatecas, ingreso agosto 2026)');

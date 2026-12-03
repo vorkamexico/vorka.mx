@@ -35,7 +35,7 @@ const primerNombre = n => String(n || '').trim().split(/\s+/)[0] || '';
 const examenDe = sim => (sim.nombre === 'PAA' ? 'la PAA' : `el examen ${sim.nombre}`);
 const textoResultado = r => (r.prueba ? `${r.global} de ${r.de} a la primera` : r.escala === 'paa' ? `alrededor de ${r.global} puntos (de 200 a 800)` : `alrededor de ${r.global} de ${r.de} aciertos`);
 // La prueba gratis de 5 preguntas (página de cada simulador) entra al mismo seguimiento que el diagnóstico (nov 2026)
-const queHiciste = r => (r?.prueba ? 'tu prueba gratis' : 'tu diagnóstico');
+const queHiciste = r => (r?.simulacro ? 'tu simulacro gratis' : r?.prueba ? 'tu prueba gratis' : 'tu diagnóstico');
 
 async function firmar(env, txt) {
   if (!env.DOWNLOAD_TOKEN_SECRET) throw new Error('Falta DOWNLOAD_TOKEN_SECRET');
@@ -388,7 +388,7 @@ export function correoPrueba(env, sim, d, r, baja) {
   const asunto = `Tu resultado y tu plan de 7 días para ${examenDe(sim)}`;
   const plan = PLAN_7(t?.nombre);
   const html = marco(asunto, `<p style="${P}">Hola${n ? `, ${esc(n)}` : ''}:</p>
-<p style="${P}">En tu prueba gratis de ${esc(examenDe(sim))} sacaste <b>${esc(textoResultado(r))}</b>.${t ? ` Lo que más te conviene reforzar es <b>${esc(t.nombre)}</b>.` : ' ¡Muy bien!'}</p>
+<p style="${P}">En ${queHiciste(r)} de ${esc(examenDe(sim))} sacaste <b>${esc(textoResultado(r))}</b>.${t ? ` Lo que más te conviene reforzar es <b>${esc(t.nombre)}</b>.` : ' ¡Muy bien!'}</p>
 ${t?.consejo ? `<p style="${P}"><b>Un consejo para ${esc(t.nombre)}:</b> ${esc(t.consejo)}</p>` : ''}
 <p style="${P};margin-bottom:8px"><b>Tu plan de 7 días</b></p>
 ${plan.map(([dia, x]) => `<p style="${P};margin-bottom:6px"><b>${dia}.</b> ${esc(x)}</p>`).join('')}
@@ -396,7 +396,7 @@ ${plan.map(([dia, x]) => `<p style="${P};margin-bottom:6px"><b>${dia}.</b> ${esc
 ${boton(url, `Ver el ${sim.titulo}`)}
 <p style="${P}">¿Dudas? Responde este correo o escríbenos por <a href="${SOPORTE.whatsapp}" style="color:#6b2a85;text-decoration:underline">WhatsApp</a>.</p>
 ${pie(baja)}`, { etiqueta: 'Prueba gratis' });
-  const texto = `Hola${n ? `, ${n}` : ''}:\n\nEn tu prueba gratis de ${examenDe(sim)} sacaste ${textoResultado(r)}.${t ? ` Lo que más te conviene reforzar es ${t.nombre}.` : ''}\n\n${t?.consejo ? `Un consejo para ${t.nombre}: ${t.consejo}\n\n` : ''}Tu plan de 7 días:\n${plan.map(([dia, x]) => `${dia}. ${x}`).join('\n')}\n\nEl ${sim.titulo}: ${url}\n\n${pieTexto(baja)}`;
+  const texto = `Hola${n ? `, ${n}` : ''}:\n\nEn ${queHiciste(r)} de ${examenDe(sim)} sacaste ${textoResultado(r)}.${t ? ` Lo que más te conviene reforzar es ${t.nombre}.` : ''}\n\n${t?.consejo ? `Un consejo para ${t.nombre}: ${t.consejo}\n\n` : ''}Tu plan de 7 días:\n${plan.map(([dia, x]) => `${dia}. ${x}`).join('\n')}\n\nEl ${sim.titulo}: ${url}\n\n${pieTexto(baja)}`;
   return { asunto, html, texto };
 }
 
@@ -411,11 +411,14 @@ export async function registrarPrueba(request, env, sims = []) {
   if (nombre.length < 2) return Response.json({ error: 'Escribe tu nombre.' }, { status: 400 });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return Response.json({ error: 'Escribe un correo válido.' }, { status: 400 });
   if (!d.acepto) return Response.json({ error: 'Acepta el aviso de privacidad para mandarte tu resultado.' }, { status: 400 });
-  const res = (Array.isArray(d.resultados) ? d.resultados : []).slice(0, 5).map(x => ({ s: corto(x.s, 60), t: corto(x.t, 80), c: corto(x.c, 400), ok: [0, 1, 2].includes(x.ok) ? x.ok : 0 }));
+  const res = (Array.isArray(d.resultados) ? d.resultados : []).slice(0, 25).map(x => ({ s: corto(x.s, 60), t: corto(x.t, 80), c: corto(x.c, 400), ok: [0, 1, 2].includes(x.ok) ? x.ok : 0 }));
   if (!res.length) return Response.json({ error: 'Termina la prueba primero.' }, { status: 400 });
   const vistos = new Set(), temas = [];
-  for (const x of res) if (x.ok !== 1 && x.t && !vistos.has(x.t)) { vistos.add(x.t); temas.push({ nombre: x.t, consejo: x.c, seccion: x.s }); }
-  const r = { prueba: true, global: res.filter(x => x.ok === 1).length, de: res.length, temas, reforzar: temas[0]?.seccion || null };
+  const fallas = {};
+  for (const x of res) if (x.ok !== 1) fallas[x.s] = (fallas[x.s] || 0) + 1;
+  for (const x of [...res].sort((a, b) => (fallas[b.s] || 0) - (fallas[a.s] || 0)))
+    if (x.ok !== 1 && x.t && !vistos.has(x.t)) { vistos.add(x.t); temas.push({ nombre: x.t, consejo: x.c, seccion: x.s }); }
+  const r = { prueba: true, ...(d.simulacro === true ? { simulacro: true } : {}), global: res.filter(x => x.ok === 1).length, de: res.length, temas, reforzar: temas[0]?.seccion || null };
   const ahora = ahoraISO();
   const ins = await run(env, `INSERT OR IGNORE INTO simulador_diagnosticos (app, email, nombre, whatsapp, acepto_at, verificado_at, resultado, terminado_at, created_at, updated_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, sim.APP, email, nombre, whatsapp, ahora, ahora, JSON.stringify(r), ahora, ahora, ahora);

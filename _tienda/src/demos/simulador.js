@@ -49,7 +49,7 @@ function tomar({ R, T }, ids, nombres, seg, app = '') {
     if (!r || !Array.isArray(r.opciones) || r.texto || r.figura || r.tabla) throw new Error(`Demo del simulador: falta el reactivo ${id}`);
     const tema = T[r.tema];
     if (!tema) throw new Error(`Demo del simulador: falta el tema ${r.tema}`);
-    const letras = t => String(t).replace(/\{([A-D])\}/g, '$1');
+    const letras = t => String(t).replace(/\{([A-E])\}/g, '$1');
     return { s: nombres[r.seccion] || r.seccion, t: tema.nombre, c: tema.consejo || '', e: r.enunciado, o: r.opciones, k: r.correcta,
       p: letras(r.pista), pa: r.pasos.map(letras), rg: letras(r.regla), seg: Math.round(seg(r.seccion)),
       ...(vids.find(v => v.tema === r.tema) ? { v: { t: vids.find(v => v.tema === r.tema).titulo, d: Math.round(vids.find(v => v.tema === r.tema).duracion) } } : {}) };
@@ -123,13 +123,28 @@ const CSS = `
 .sd-ref{display:grid;gap:8px;margin:0 0 16px}
 .sd-ref div{padding:12px 14px;border-radius:14px;border:1px solid #E7E5E9;font-size:14.5px;color:#5d5860;line-height:1.45}.sd-ref b{display:block;color:#141114;font-size:15px;margin-bottom:2px}
 .sd-nota{margin:0 0 14px;font-size:13.5px;color:#5d5860}
+.sd-lec{margin:0 0 14px;border:1px solid #E7E5E9;border-radius:14px;background:#FAF9FB}
+.sd-lec summary{cursor:pointer;padding:11px 14px;font-size:14px;color:#5d5860}.sd-lec summary b{color:#141114}
+.sd-lec-t{max-height:46vh;overflow:auto;padding:0 14px 12px;font-size:15.5px;line-height:1.55;-webkit-overflow-scrolling:touch}
+.sd-lec-t p{margin:0 0 10px}.sd-lec-t small{display:inline-block;min-width:20px;margin-right:4px;font-size:11.5px;font-weight:750;color:var(--pm)}
+.sd-g-h{margin:0 0 10px;font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.sd-sin{margin:10px 0 0;text-align:center}
+.sd-g-sub{display:block;margin-top:4px;font-size:15px;font-weight:600;color:#5d5860;letter-spacing:0}
+.sd-g-cta{display:grid;gap:8px;margin:16px 0 6px;padding:16px;border-radius:16px;border:1.5px solid var(--pm);background:var(--pm-s)}
+.sd-g-cta>b{font-size:16.5px;line-height:1.3}.sd-g-cta>span{font-size:14px;color:#5d5860}.sd-g-cta .sd-cupon{margin:4px 0 0;background:#fff}
+.sd-sec{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
+.sd-sec li{display:grid;gap:6px}.sd-sec li>span{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}.sd-sec small{color:#5d5860;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sd-bar{display:block;height:8px;border-radius:8px;background:#ECEAEE;overflow:hidden}.sd-bar i{display:block;height:100%;border-radius:8px}
+.sd-bar .si{background:#1E7A46}.sd-bar .dos{background:#C8A45C}.sd-bar .no{background:#B3261E}
+.sd-ref b small{font-weight:500;color:#5d5860;font-size:13px}
+.sd-g-det{margin:0 0 16px}.sd-g-det summary{cursor:pointer;font-weight:650;font-size:14.5px;padding:8px 0}.sd-g-det .sd-res{margin-top:8px}
 `;
 
 const HTML = `<section class="sd" id="sd" aria-live="polite"></section>`;
 
 const JS = `
 (()=>{
-const D=window.SD,app=document.getElementById('sd'),L='ABCD';
+const D=window.SD,app=document.getElementById('sd'),L='ABCDE',G=!!D.gratis;
 // Liga de embajador: el botón de compra conserva ?ref= (además de la cookie que deja la página)
 const REF=(()=>{const r=new URLSearchParams(location.search).get('ref')||'';return /^[A-Za-z0-9_-]{2,40}$/.test(r)?'&ref='+encodeURIComponent(r):''})();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -147,7 +162,10 @@ let i=0,st=[],reloj=null,sel=null;
 const top=()=>{const r=app.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6){try{app.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){app.scrollIntoView()}}};
 function intro(){
   detener();i=0;st=D.r.map(()=>({fase:'r1',s1:null,s2:null,t:0}));
-  app.innerHTML='<p class="sd-et sd-i">Prueba gratis · '+esc(D.examen)+'</p><h2 class="sd-i">5 preguntas reales del simulador</h2>'+
+  app.innerHTML=G?'<h2 class="sd-g-h">'+N+' preguntas, resultado al instante</h2>'+
+   '<div class="sd-hola sd-intro"><div class="sd-lb">'+LB({mentor:true,animo:'feliz'})+'</div><p>'+esc(D.secciones)+'. Te toma unos '+Math.max(5,Math.round(TOTAL/300)*5)+' minutos. El reloj corre en cada pregunta y se pausa cuando Vorka Wolf te da una pista.</p></div>'+
+   '<button class="sd-btn pm" type="button" id="sd-ir">Empezar el simulacro</button><p class="sd-nota sd-sin">Sin cuenta y sin tarjeta.</p>'
+   :'<p class="sd-et sd-i">Prueba gratis · '+esc(D.examen)+'</p><h2 class="sd-i">5 preguntas reales del simulador</h2>'+
    '<div class="sd-hola sd-intro"><div class="sd-lb">'+LB({mentor:true,animo:'feliz'})+'</div><p>'+esc(D.secciones)+'. El reloj corre al ritmo del examen y solo en tu primer intento. Si fallas, Vorka Wolf te da una pista y otra oportunidad.</p></div>'+
    '<button class="sd-btn pm" type="button" id="sd-ir">Empezar la prueba</button>';
   document.getElementById('sd-ir').onclick=()=>{pregunta();top()};
@@ -165,12 +183,15 @@ function pregunta(){
     return '<button type="button" class="sd-op'+c+'" role="radio" aria-checked="false" data-o="'+k+'"'+(dis?' disabled':'')+'><span class="l">'+L[k]+'</span><span class="x">'+rico(o)+'</span></button>'}).join('');
   app.innerHTML='<div class="sd-prog" role="progressbar" aria-label="Reactivo '+(i+1)+' de '+N+'" aria-valuemin="0" aria-valuemax="'+N+'" aria-valuenow="'+(i+1)+'"><i style="width:'+Math.round(100*i/N)+'%"></i></div>'+
    '<div class="sd-cab"><span>'+esc(r.s)+' · <b>'+(i+1)+'</b> de '+N+'</span><span id="sd-reloj"></span></div>'+
-   '<span class="sd-tema">'+esc(r.t)+'</span><h3 class="sd-enun" style="margin-top:12px">'+rico(r.e)+'</h3>'+
+   lectura(r)+'<span class="sd-tema">'+esc(r.t)+'</span><h3 class="sd-enun" style="margin-top:12px">'+rico(r.e)+'</h3>'+
    '<div class="sd-ops" role="radiogroup" aria-label="Opciones">'+ops+'</div><div id="sd-tutor">'+tutor()+'</div>'+
    (s.fase==='fin'?'':'<div class="sd-acc"><button class="sd-btn" type="button" id="sd-conf" disabled>'+(s.fase==='r2'?'Confirmar segundo intento':'Confirmar respuesta')+'</button></div>');
   pintarReloj(s.fase!=='r1');
   if(s.fase==='r1')correr();else detener();
 }
+// Reactivos de lectura (simulacro gratis): el texto va arriba, con sus párrafos numerados
+function lectura(r){const x=r.x&&D.lec&&D.lec[r.x];if(!x)return '';
+  return '<details class="sd-lec" open><summary>Lee el texto'+(x.t?': <b>'+esc(x.t)+'</b>':'')+'</summary><div class="sd-lec-t">'+x.p.map((p,k)=>'<p><small>'+(k+1)+'</small>'+rico(p)+'</p>').join('')+'</div></details>'}
 function tutor(){
   const r=D.r[i],s=st[i];
   if(s.fase==='r1')return '';
@@ -179,7 +200,7 @@ function tutor(){
   const cara=s.s1===r.k?LB({animo:'festejo'}):s.s2===r.k?LB({animo:'feliz'}):LB({mentor:true,animo:s.sinTiempo?'sorprendido':'tranquilo'});
   return '<div class="sd-tutor '+(ok?'bien':'sol')+'" role="status"><div class="i lb">'+cara+'</div><div><b class="t">'+t+'</b><p>Respuesta: <b>'+L[r.k]+') '+rico(r.o[r.k])+'</b></p>'+
    '<details'+(s.s1===r.k?'':' open')+'><summary>Solución paso a paso</summary><ol>'+r.pa.map(x=>'<li>'+rico(x)+'</li>').join('')+'</ol><div class="sd-regla"><span>La regla</span>'+rico(r.rg)+'</div></details>'+(r.v?'<p class="sd-vid">▶ En el simulador este tema trae su video explicado: <b>'+esc(r.v.t)+'</b> ('+mmss(r.v.d)+')</p>':'')+'</div></div>'+
-   '<div class="sd-acc"><button class="sd-btn" type="button" id="sd-sig">'+(i<N-1?'Siguiente':'Ver mi mini reporte')+'</button></div>';
+   '<div class="sd-acc"><button class="sd-btn" type="button" id="sd-sig">'+(i<N-1?'Siguiente':G?'Ver mi resultado':'Ver mi mini reporte')+'</button></div>';
 }
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.o!==undefined){sel=+b.dataset.o;app.querySelectorAll('.sd-op').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});const c=document.getElementById('sd-conf');if(c)c.disabled=false}
@@ -187,7 +208,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dis
     if(s.fase==='r1'){s.s1=sel;s.fase=sel===r.k?'fin':'r2';detener()}else if(s.fase==='r2'){s.s2=sel;s.fase='fin'}
     pregunta();const t=document.getElementById('sd-tutor');if(t&&t.firstChild)t.scrollIntoView({behavior:'smooth',block:'nearest'})}
   else if(b.id==='sd-sig'){i++;if(i<N){pregunta();top()}else{reporte();top()}}
-  else if(b.id==='sd-otra'){intro();top()}
+  else if(b.id==='sd-otra'){if(G){location.replace(location.pathname+'?otro='+Date.now()+'#sd');return}intro();top()}
 });
 // Al terminar: el formulario manda el resultado al seguimiento (POST /api/simulador/prueba, src/simulador/seguimiento.js)
 app.addEventListener('submit',function(e){var f=e.target.closest('#sd-lead');if(!f)return;e.preventDefault();var m=f.querySelector('.sd-msg'),b=f.querySelector('button');
@@ -195,7 +216,7 @@ app.addEventListener('submit',function(e){var f=e.target.closest('#sd-lead');if(
   if(!f.nombre.value.trim())return msg('Escribe tu nombre.');if(!f.email.checkValidity()||!f.email.value)return msg('Escribe un correo válido.');if(!f.acepto.checked)return msg('Acepta el aviso de privacidad para mandártelo.');
   b.disabled=true;b.textContent='Enviando…';
   var res=D.r.map(function(r,k){var s=st[k];return {s:r.s,t:r.t,c:r.c,ok:s.s1===r.k?1:s.s2===r.k?2:0}});
-  fetch('/api/simulador/prueba',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:String(D.ruta).split('/')[1],nombre:f.nombre.value,email:f.email.value,whatsapp:f.whatsapp.value,sitio:f.sitio.value,acepto:true,resultados:res})})
+  fetch('/api/simulador/prueba',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:String(D.ruta).split('/')[1],simulacro:G,nombre:f.nombre.value,email:f.email.value,whatsapp:f.whatsapp.value,sitio:f.sitio.value,acepto:true,resultados:res})})
   .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){if(x.ok){f.innerHTML='<b>¡Listo! Revisa tu correo.</b><span>Si no lo ves en unos minutos, busca en spam o promociones.</span>'}else{msg((x.j&&x.j.error)||'No pudimos mandarlo. Intenta de nuevo.');b.disabled=false;b.textContent='Mándamelo'}})
   .catch(function(){msg('Sin conexión. Intenta de nuevo.');b.disabled=false;b.textContent='Mándamelo'});
 });
@@ -205,7 +226,7 @@ function cupon(){
   const caja=document.getElementById('sd-cupon');if(!caja)return;
   let iv=null;
   const pinta=c=>{const fin=Date.parse(c.hasta);
-    caja.innerHTML='<b>Tu '+c.pct+' % de descuento por terminar la prueba</b><span class="sd-cup-c">'+esc(c.codigo)+'</span><span>Vence en <b id="sd-cup-t" class="num"></b> · un solo uso</span>'+
+    caja.innerHTML='<b>Tu '+c.pct+' % de descuento por terminar '+(G?'el simulacro':'la prueba')+'</b><span class="sd-cup-c">'+esc(c.codigo)+'</span><span>Vence en <b id="sd-cup-t" class="num"></b> · un solo uso</span>'+
       '<a class="sd-btn pm" href="'+D.ruta+'?plan=paquete&cupon='+encodeURIComponent(c.codigo)+REF+'#comprar" target="_top">Usar mi '+c.pct+' %</a>';
     const tick=()=>{const s=Math.max(0,Math.round((fin-Date.now())/1000));const t=document.getElementById('sd-cup-t');if(!t){clearInterval(iv);return}
       t.textContent=Math.floor(s/3600)+':'+('0'+Math.floor(s%3600/60)).slice(-2)+':'+('0'+s%60).slice(-2);if(!s){clearInterval(iv);caja.innerHTML='<p class="sd-nota">Tu código ya venció.</p>'}};
@@ -216,7 +237,7 @@ function cupon(){
     .then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.codigo){caja.remove();return}try{localStorage.setItem(K_CUP,JSON.stringify(j))}catch(e){}pinta(j)}).catch(()=>caja.remove());
 }
 function reporte(){
-  detener();
+  detener();if(G)return reporteGratis();
   const a1=st.filter((s,k)=>s.s1===D.r[k].k).length,a2=st.filter((s,k)=>s.s1!==D.r[k].k&&s.s2===D.r[k].k).length;
   const fallas=[];D.r.forEach((r,k)=>{if(st[k].s1!==r.k&&!fallas.some(f=>f.t===r.t))fallas.push(r)});
   app.innerHTML='<div class="sd-hola"><div class="sd-lb">'+LB({animo:a1===N?'festejo':a1+a2>=2?'feliz':'pensando'})+'</div><div><p class="sd-et">Así te fue</p><h2>'+(a1===N?'Las '+N+' a la primera':a1+' de '+N+' a la primera'+(a2?', '+a2+' con la pista':''))+'</h2></div></div>'+
@@ -232,9 +253,32 @@ function reporte(){
    '<a class="sd-btn sd-sec" href="'+D.ruta+'?plan=paquete'+REF+'#comprar" target="_top">Ver los planes</a><button class="sd-btn sd-sec" type="button" id="sd-otra">Volver a empezar</button>';
   cupon();
 }
+// Simulacro gratis: aciertos por sección, qué reforzar y la invitación a comprar arriba de todo lo demás
+function reporteGratis(){
+  const a1=st.filter((s,k)=>s.s1===D.r[k].k).length,a2=st.filter((s,k)=>s.s1!==D.r[k].k&&s.s2===D.r[k].k).length;
+  const sec=[];D.r.forEach((r,k)=>{let x=sec.find(y=>y.s===r.s);if(!x)sec.push(x={s:r.s,n:0,a:0});x.n++;if(st[k].s1===r.k)x.a++});
+  const flojas=sec.filter(x=>x.a/x.n<.7).sort((p,q)=>p.a/p.n-q.a/q.n);
+  const fallas=[];D.r.forEach((r,k)=>{if(st[k].s1!==r.k&&!fallas.some(f=>f.t===r.t))fallas.push(r)});
+  const pct=Math.round(100*a1/N);
+  app.innerHTML='<div class="sd-hola"><div class="sd-lb">'+LB({animo:pct>=80?'festejo':pct>=50?'feliz':'pensando'})+'</div><div><p class="sd-et">Tu resultado · '+esc(D.examen)+'</p><h2>'+a1+' de '+N+' a la primera'+(a2?'<small class="sd-g-sub">y '+a2+' más con la pista de Vorka Wolf</small>':'')+'</h2></div></div>'+
+   '<div class="sd-g-cta"><b>'+(flojas.length?'Lo que te faltó se practica con el simulador completo':'Vas bien: ahora pruébate con el examen completo')+'</b><span>'+esc(D.mas)+'</span>'+
+   '<div class="sd-cupon" id="sd-cupon" role="status"></div><a class="sd-btn pm" href="'+D.ruta+'?plan=paquete'+REF+'#comprar" target="_top">'+esc(D.cta||'Quiero el simulador completo')+'</a></div>'+
+   '<h3 class="sd-h3">Por sección</h3><ul class="sd-sec">'+sec.map(x=>{const p=Math.round(100*x.a/x.n);return '<li><span><b>'+esc(x.s)+'</b><small>'+x.a+' de '+x.n+'</small></span><i class="sd-bar"><i class="'+(p>=70?'si':p>=40?'dos':'no')+'" style="width:'+Math.max(4,p)+'%"></i></i></li>'}).join('')+'</ul>'+
+   (fallas.length?'<h3 class="sd-h3">Qué reforzar</h3><div class="sd-ref">'+fallas.slice(0,4).map(r=>'<div><b>'+esc(r.t)+' <small>· '+esc(r.s)+'</small></b>'+esc(r.c)+'</div>').join('')+'</div>':'')+
+   '<details class="sd-g-det"><summary>Ver pregunta por pregunta</summary><ul class="sd-res">'+D.r.map((r,k)=>{const s=st[k],c=s.s1===r.k?'si':s.s2===r.k?'dos':'no';return '<li><span class="m '+c+'" aria-label="'+(c==='si'?'A la primera':c==='dos'?'En el segundo intento':'Fallada')+'">'+(c==='si'?'✓':c==='dos'?'2':'✕')+'</span><span><b>'+(k+1)+'. '+esc(r.s)+'</b><small>'+esc(r.t)+'</small></span><time>'+mmss(s.t)+'</time></li>'}).join('')+'</ul></details>'+
+   '<form class="sd-lead" id="sd-lead" novalidate><b>¿Te mandamos tu resultado y un plan de 7 días?</b><span>Es opcional. Te llega a tu correo con un consejo para lo que más te conviene reforzar.</span>'+
+   '<input name="nombre" placeholder="Tu nombre" autocomplete="name" maxlength="80"><input name="email" type="email" inputmode="email" placeholder="Tu correo" autocomplete="email" maxlength="254"><input name="whatsapp" type="tel" inputmode="tel" placeholder="WhatsApp (opcional)" maxlength="20">'+
+   '<input name="sitio" class="sd-trampa" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+   '<label class="sd-acepto"><input type="checkbox" name="acepto"><span>Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a> y que me escriban por correo.</span></label>'+
+   '<button class="sd-btn" type="submit">Mándamelo</button><p class="sd-msg" role="status"></p></form>'+
+   '<button class="sd-btn sd-sec" type="button" id="sd-otra">Hacer otro simulacro con preguntas nuevas</button>';
+  cupon();
+}
 intro();
 })();`;
 
+// El simulacro gratis de 20 preguntas (src/simulador/gratis.js) usa este mismo motor con D.gratis = true
+export const MOTOR = { CSS, HTML, JS: LOBO_JS + JS };
 // data: { examen, secciones (texto), r: [reactivos], ruta, mas (qué trae el simulador completo) }
 function demo({ examen, nombre, titulo, texto, data }) {
   return {
@@ -246,7 +290,7 @@ function demo({ examen, nombre, titulo, texto, data }) {
   };
 }
 // Lo que trae el simulador completo (sin el tamaño del banco: decisión de Brandon, nov 2026)
-const mas = () => 'En el simulador tienes este mismo tutor en cada pregunta, preguntas distintas en cada intento, exámenes como el real, el medidor de preparación y tu reporte por tema.';
+export const mas = () => 'En el simulador tienes este mismo tutor en cada pregunta, preguntas distintas en cada intento, exámenes como el real, el medidor de preparación y tu reporte por tema.';
 
 // PAA: el ritmo de cada sección es el de su simulacro (banco.js › SECCIONES: minutos ÷ reactivos)
 const NOM_PAA = Object.fromEntries(SECCIONES_PAA.map(s => [s.id, s.nombre]));

@@ -11,6 +11,7 @@ import { seccionTestimonios } from '../testimonios.js';
 import { seccionGuias } from './guias.js';
 import { heroMarca, colorDe, MARCAS, CSS_MARCA, CSS_SECCIONES } from '../marca-producto.js';
 import { demoDe } from '../demos/index.js';
+import { GRATIS } from './gratis.js';
 import { VIDEOS } from './videos.generado.js';
 import { loboSVG } from './lobo.js';
 
@@ -371,7 +372,7 @@ ${heroMarca(clave, {
   apoyo: q.apoyo || v.hero.lead,
   botones: prod ? `<a class="pm-btn sv-btn-grande" href="#comprar">Comprar ${FLECHA}</a>` : (prueba ? `<a class="pm-btn" href="#probar">Prueba 5 preguntas ${FLECHA}</a>` : ''),
   antes: '',
-  despues: `<p class="pm-precio">${precioHero}</p>${rs?.total ? `<p class="sv-estrellas"><a href="#resenas"><b aria-hidden="true">★★★★★</b> ${String(rs.promedio).replace('.', '.')} · ${rs.total === 1 ? '1 reseña verificada' : `${rs.total} reseñas verificadas`}</a></p>` : ''}${prueba && prod ? '<p class="sv-o-prueba">¿Quieres verlo antes? <a href="#probar">Contesta 5 preguntas gratis</a></p>' : ''}<a class="sv-hero-lobos" href="#dentro">${loboSVG({ mentor: true, animo: 'feliz', ansioso: true })}${loboSVG({ pelaje: 'canela', playera: 'morado', animo: 'festejo', ansioso: true })}<span>Vorka Wolf y tu lobito te acompañan en cada práctica</span></a>`,
+  despues: `<p class="pm-precio">${precioHero}</p>${rs?.total ? `<p class="sv-estrellas"><a href="#resenas"><b aria-hidden="true">★★★★★</b> ${String(rs.promedio).replace('.', '.')} · ${rs.total === 1 ? '1 reseña verificada' : `${rs.total} reseñas verificadas`}</a></p>` : ''}${prod && GRATIS[sim.APP] ? `<p class="sv-o-prueba">¿Quieres verlo antes? <a href="${RUTA}/gratis/">Haz el simulacro gratis de 20 preguntas</a></p>` : prueba && prod ? '<p class="sv-o-prueba">¿Quieres verlo antes? <a href="#probar">Contesta 5 preguntas gratis</a></p>' : ''}<a class="sv-hero-lobos" href="#dentro">${loboSVG({ mentor: true, animo: 'feliz', ansioso: true })}${loboSVG({ pelaje: 'canela', playera: 'morado', animo: 'festejo', ansioso: true })}<span>Vorka Wolf y tu lobito te acompañan en cada práctica</span></a>`,
 })}
 
 <section class="sv-zona"><div class="marco sv-hero-g">
@@ -388,6 +389,7 @@ ${heroMarca(clave, {
   ${prueba ? `<div class="sv-probar" id="probar">
     <h2 class="sv-h2">Pruébalo gratis</h2>
     <div class="sd-caja">${prueba.html}</div>
+    ${GRATIS[sim.APP] ? `<p class="sv-probar-t">¿Quieres más? <a href="${RUTA}/gratis/">Haz el simulacro gratis de 20 preguntas</a> con resultado por sección.</p>` : ''}
   </div>` : ''}
   </div>
   <aside class="sv-compra" id="comprar" aria-label="Comprar el simulador">

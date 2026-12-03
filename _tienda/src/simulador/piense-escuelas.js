@@ -129,7 +129,7 @@ ${seccionDentro('Simulador PIENSE II', IMAGENES_PIENSE)}
   <div class="cab"><h2 class="h2">Qué viene en el PIENSE II</h2>
   <p class="lead">${EXAMEN_REACTIVOS} ejercicios de opción múltiple en ${HORAS}, según la guía de estudio oficial del College Board.</p></div>
   <table class="pu-tabla"><thead><tr><th scope="col">Prueba</th><th scope="col">Ejercicios</th><th scope="col">Opciones</th><th scope="col">Qué evalúa</th></tr></thead><tbody>${filas}</tbody></table>
-  <div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador PIENSE II ${FLECHA}</a><a class="btn blanco" href="${RUTA}/diagnostico/">Prueba gratis</a></div>
+  <div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador PIENSE II ${FLECHA}</a><a class="btn blanco" href="${RUTA}/gratis/">Simulacro gratis de 20 preguntas</a></div>
 </div></section>
 
 <section class="t-sec suave"><div class="marco">
