@@ -43,6 +43,9 @@
 //    frecuentes, comunicado 117/2022, ficha IMSS-02-066 de alta en clínica, ficha IMSS-02-008 del NSS, Ley del Seguro
 //    Social, artículo 84, y la página de la Facultad de Ingeniería de la UNAM sobre el seguro) se revisó el 1 de diciembre
 //    de 2026.
+//    La de renovar la INE que vence en 2026 (boletín 499 de la CNV del 12 de noviembre de 2026, boletines del INE en
+//    Aguascalientes y Durango, guía de la sesión del Consejo General del 30 de noviembre de 2026, acuerdo INE/CG519/2026,
+//    LGIPE y páginas del INE) se revisó el 3 de diciembre de 2026.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -155,10 +158,15 @@ const F = {
   imssUmf: { nombre: 'IMSS: Homoclave IMSS-02-066, Alta en Clínica o UMF (última actualización 09-10-2024)', url: 'https://www.imss.gob.mx/tramites/registro-umf' },
   lssBenef: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículo 84), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
   unamIngSeguro: { nombre: 'UNAM, Facultad de Ingeniería: Seguro de salud IMSS para estudiantes', url: 'https://escolar.ingenieria.unam.mx/tramites/seguro/' },
+  // Renovar la INE que vence en 2026 (revisadas el 3 de diciembre de 2026)
+  ineCnv: { nombre: 'INE, Central Electoral: Boletín 499, recomienda la CNV al Consejo General ampliar la vigencia de las Credenciales para Votar que vencen el 31 de diciembre de 2026 (12 de noviembre de 2026)', url: 'https://centralelectoral.ine.mx/2026/11/12/recomienda-la-cnv-al-consejo-general-del-ine-ampliar-la-vigencia-de-las-credenciales-para-votar-que-vencen-el-31-de-diciembre-de-2026/' },
+  ineAgs: { nombre: 'INE, Central Electoral: Boletín 009, convoca INE Aguascalientes a renovar Credenciales para Votar que perderán vigencia en 2026 (6 de noviembre de 2026)', url: 'https://centralelectoral.ine.mx/2026/11/06/convoca-ine-aguascalientes-a-renovar-credenciales-para-votar-que-perderan-vigencia-en-2026/' },
+  ineDurango: { nombre: 'INE, Central Electoral: Boletín 42, INE Durango llama a renovar las Credenciales para Votar con vigencia 2026 (22 de septiembre de 2026)', url: 'https://centralelectoral.ine.mx/2026/09/22/ine-durango-llama-a-renovar-las-credenciales-para-votar-con-vigencia-2026/' },
+  ineCg30nov: { nombre: 'INE, Central Electoral: Guía de la Sesión Ordinaria del Consejo General del 30 de noviembre de 2026 (orden del día)', url: 'https://centralelectoral.ine.mx/2026/11/30/guia-de-la-sesion-ordinaria-del-consejo-general-del-ine-30-de-noviembre-de-2026/' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -270,6 +278,13 @@ const LLAMADO = {
     puntos: ['Comprime una foto o un PDF para que pese menos de lo que te piden: 2 MB, 1 MB o menos.', 'Funciona en tu navegador y no pide cuenta.', 'Tu archivo se queda en tu dispositivo: no se sube a Vorka.'],
     nota: 'Es una herramienta de Vorka México: no está ligada a RENAPO ni al Registro Civil, no toma datos biométricos y no hace el registro por ti.',
     href: '/learn/herramientas/reducir-peso/', boton: 'Reducir el peso de un archivo' }),
+  // Tú en Vorka para quien renueva su credencial: mismos datos que el llamado «tuEnVorka» (página /voluntariado/)
+  tuEnVorkaRenovar: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
+    titulo: '¿Ya con tu credencial nueva, quieres hacer algo por tu comunidad?',
+    texto: 'Para jóvenes de 16 a 29 años que quieren aprender construyendo proyectos sociales reales, con mentoría.',
+    puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
+    nota: 'Tú en Vorka es un programa de Vorka México: no tiene relación con el INE ni con ningún partido político, y no hace trámites por ti.',
+    href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
     href: r(S.carrera), boton: 'Lee: cómo elegir carrera' }),
@@ -1414,6 +1429,85 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.imssEstudiantes, F.imssEstudiantesFaq, F.imss117, F.imssNss, F.imssUmf, F.lssBenef, F.unamIngSeguro],
     relacionadas: [S.papeles, S.becas, S.llave],
+  },
+  // =============== 17. Renovar la INE que vence en 2026 ===============
+  // Revisada el 3 de diciembre de 2026: boletín 499 de la CNV (12-nov-2026: recomienda ampliar la vigencia de las
+  // credenciales 2026 hasta la jornada del 6 de junio de 2027; falta la Comisión del RFE y el Consejo General), boletín 009
+  // del INE Aguascalientes (vencen el 31 de diciembre; desde el 1 de enero no sirven como identificación ni para votar;
+  // último día para tramitar, 25 de enero de 2027, sin prórroga; documentos; INETEL y citas), boletín 42 del INE Durango,
+  // guía de la sesión ordinaria del Consejo General del 30-nov-2026 (el tema no estaba en el orden del día), acuerdo
+  // INE/CG519/2026 (recoger hasta el 15 de marzo; reposición y reimpresión, los mismos datos de la guía de la primera
+  // credencial), LGIPE (arts. 137 y 156) y las páginas del INE de trámites, documentos y preguntas frecuentes.
+  // No afirmamos: que la prórroga esté aprobada, cuánto tarda en estar lista la credencial ni si un módulo atiende sin cita.
+  {
+    slug: S.renovarIne, llamado: 'tuEnVorkaRenovar', actualizado: '2026-12-03', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Renovar INE 2026: requisitos y hasta cuándo es válida',
+    descripcion: 'Si tu INE dice 2026, deja de servir como identificación el 1 de enero. Renovarla es gratis, con 3 documentos y hasta el 25 de enero de 2027.',
+    h1: 'Si tu INE vence en 2026: cuándo renovarla y qué llevar',
+    lead: 'Si en tu credencial dice «Vigencia 2026», te queda hasta el <b>31 de diciembre</b>: desde el 1 de enero de 2027 ya no sirve como identificación. Renovarla es <b>gratis</b>, se hace en un módulo del INE con tres documentos, y el último día para tramitarla es el <b>25 de enero de 2027</b>. Para votar en junio podría haber una prórroga, pero todavía no está aprobada.',
+    secciones: [
+      { h2: '¿Hasta cuándo es válida mi INE si vence en 2026?', html: caja('Lo esencial', ul([
+          '<b>Vence el 31 de diciembre de 2026.</b> Desde el 1 de enero ya no sirve como identificación.',
+          '<b>Último día para tramitar: 25 de enero de 2027.</b> El INE dice que no habrá prórroga.',
+          '<b>Lleva en original:</b> acta de nacimiento, comprobante de domicilio reciente y tu credencial que dice 2026.',
+          '<b>No cuesta nada.</b> Cita en inetel-citas.ine.mx o al 800 433 2000.',
+        ]))
+        + p('La credencial dura <b>10 años</b> desde que se expide (LGIPE, artículo 156). El INE en Aguascalientes lo explica así: vence el 31 de diciembre del año que marca la vigencia. Si la sacaste en 2016, la tuya es de este grupo.')
+        + p('Según la CNV, al 31 de octubre había <b>4,803,344</b> registros con credencial que vence este 31 de diciembre. Por eso los módulos se llenan conforme se acerca enero.')
+        + tabla(['Qué', 'Fecha'], [
+          ['Tu credencial 2026 vence', '<b>31 de diciembre de 2026</b>.'],
+          ['Deja de servir como identificación', '1 de enero de 2027.'],
+          ['Último día para tramitar la nueva', '<b>25 de enero de 2027</b>, sin prórroga.'],
+          ['Último día para recogerla en el módulo', '<b>15 de marzo de 2027</b>.'],
+          ['Elección federal', 'Domingo 6 de junio de 2027.'],
+        ], 'Fuentes: boletines 009 del INE Aguascalientes y 42 del INE Durango; acuerdo INE/CG519/2026.') },
+      { h2: '¿La INE que vence en 2026 va a servir para votar en 2027?', html: p('Todavía no hay respuesta definitiva. El 12 de noviembre de 2026, la Comisión Nacional de Vigilancia del INE recomendó al Consejo General que las credenciales que vencen el 31 de diciembre sigan siendo válidas <b>para votar hasta el 6 de junio de 2027</b>, como ya se ha hecho en otras elecciones.')
+        + p('Esa recomendación tiene que pasar por la Comisión del Registro Federal de Electores y luego por el Consejo General, que es quien decide. En la sesión del Consejo General del 30 de noviembre el tema no estaba en el orden del día, y al 3 de diciembre no encontramos un acuerdo que la apruebe.')
+        + caja('Aunque la aprueben, renuévala', p('El boletín de la CNV habla solo de votar. No dice nada de usarla como identificación para el banco, un trámite o un viaje. Y quien no renueve sería dado de baja del padrón al día siguiente de la elección, según el mismo boletín.')) },
+      { h2: '¿Qué requisitos piden para renovar la INE en 2026?', html: p('Para renovar por vencimiento, el INE pide tres documentos, <b>originales, sin tachaduras ni enmendaduras</b>:')
+        + ol([
+          ['Acta de nacimiento', 'No tiene que ser reciente: basta con que sea legible y esté en buen estado. Si la perdiste, la puedes tramitar en línea o en el Registro Civil.'],
+          ['Comprobante de domicilio', 'Con no más de <b>3 meses</b> de antigüedad: luz, agua, predial, teléfono, gas, televisión o estado de cuenta bancario, entre otros.'],
+          ['Tu credencial que dice 2026', 'El INE la acepta como identificación aunque ya no esté vigente, cuando el trámite es por pérdida de vigencia. Ellos verifican tu registro en su base de datos.'],
+        ])
+        + p('La CURP no te la piden: según el INE, solo es para inscribirte por primera vez o para reincorporarte al padrón. Si es tu primera vez, te conviene más la guía de ' + a(r(S.ine), 'tu primera credencial del INE') + '.')
+        + nota('Consejo nuestro: si te cambiaste de casa, lleva el comprobante del domicilio nuevo y aprovecha el mismo trámite. Así no tienes que regresar después.') },
+      { h2: '¿Cómo renovar mi INE? Paso a paso', html: ol([
+          ['Saca tu cita', `En ${ext('https://inetel-citas.ine.mx/ReservaCitas/', 'inetel-citas.ine.mx')} o llamando a INETEL al <b>800 433 2000</b>, gratis desde cualquier parte del país.`],
+          ['Ve al módulo con tus tres documentos', 'Puedes ir a cualquier Módulo de Atención Ciudadana, incluso de otro estado si ahí está tu domicilio nuevo. Elige uno al que puedas volver, porque ahí mismo la recoges.'],
+          ['Te toman foto, firma y huellas', 'Revisan tus documentos y capturan tus datos. Al final te dan un comprobante con el número de tu solicitud.'],
+          ['Regresa por ella', 'En el mismo módulo, con tu comprobante, a más tardar el <b>15 de marzo de 2027</b>. La credencial nueva dura otros 10 años.'],
+        ])
+        + p('<b>¿Se puede renovar en línea?</b> No. En línea solo sacas la cita: el trámite y la entrega son en persona, porque el INE tiene que tomar tu foto y tus huellas.')
+        + caja('Es gratis', p('El INE señala que todos los trámites de la credencial son gratuitos. Si alguien te cobra por la cita o por «apartarte» lugar, no es del INE.')) },
+      { h2: '¿Si mi INE vence en 2026 ya la puedo renovar?', html: p('Sí, desde ahora. En su página de trámites, el INE pone el reemplazo por vigencia para credenciales «próximas a vencer», y sus oficinas en Durango y Aguascalientes piden no esperar a los últimos días del año.')
+        + ejemplo('Si la sacaste a los 18', p('Diego (nombre inventado) tiene 28 años y sacó su INE en 2016, cuando se estrenó como votante. Su credencial dice 2026. En enero quiere abrir una cuenta de nómina en su trabajo nuevo y el banco le pide identificación vigente.')
+          + p('Saca cita para la primera quincena de diciembre, lleva su acta, el recibo de luz de noviembre y su credencial vieja, y pregunta en el módulo cuándo pasar por la nueva. Si lo dejara para el 20 de enero, se arriesga a empezar su trabajo sin identificación válida.')) },
+      { h2: 'Errores que te hacen perder el viaje (o el voto)', html: ul([
+          '<b>Llevar copias.</b> Todo tiene que ser original.',
+          '<b>Un comprobante viejo.</b> Revisa la fecha: con más de 3 meses no te lo aceptan.',
+          '<b>Esperar a la prórroga.</b> Si no la aprueban, o si necesitas identificarte en enero, te quedas sin credencial válida.',
+          '<b>Dejarlo para el 25 de enero.</b> Si te falta un papel ese día, ya no hay tiempo de regresar.',
+          '<b>No recogerla.</b> La lista de quienes pueden votar se forma con quienes ya recibieron su credencial (LGIPE, artículo 137). Hacer el trámite no basta.',
+        ]) },
+      { h2: '¿Qué hago si algo sale mal?', html: ul([
+          '<b>No tengo identificación con foto o comprobante de domicilio:</b> puedes ir con <b>dos testigos</b>. El primero debe tener credencial vigente registrada en tu mismo municipio o alcaldía; el segundo, en tu mismo estado.',
+          '<b>Perdí el comprobante para recoger la nueva:</b> ve al módulo donde hiciste el trámite. Te identifican con tus huellas y te la entregan.',
+          '<b>Perdí o me robaron la credencial:</b> repórtala a INETEL y pide una reposición. Según el acuerdo del INE, para esta elección la reposición se puede pedir hasta el 8 de febrero de 2027.',
+          '<b>Hice el trámite y nunca la recogí:</b> si pasan dos años, el INE pide hacer el trámite de reincorporación al padrón.',
+        ])
+        + p(`Para cualquier duda de tu caso, INETEL atiende en el 800 433 2000 y en inetelmx@ine.mx. Si además estás sacando papeles para trabajar, te explicamos la CURP, el RFC y el NSS en ${a(r(S.papeles), 'papeles para tu primer empleo')}.`) },
+    ],
+    faq: [
+      { p: '¿Mi INE vence en 2026, cuándo debo renovarla?', r: 'Lo antes posible: vence el 31 de diciembre de 2026 y desde el 1 de enero ya no sirve como identificación. El último día para tramitar la nueva es el 25 de enero de 2027, y el INE dice que no habrá prórroga.' },
+      { p: '¿Si mi INE vence en 2026 hasta cuándo es válida?', r: 'Hasta el 31 de diciembre de 2026. La CNV recomendó que siga sirviendo para votar hasta el 6 de junio de 2027, pero al 3 de diciembre de 2026 el Consejo General del INE no lo había aprobado, y la recomendación no habla de usarla como identificación.' },
+      { p: '¿Qué documentos necesito para renovar la INE por vencimiento?', r: 'En original: acta de nacimiento, comprobante de domicilio de no más de 3 meses y tu credencial que perdió o está por perder su vigencia. La CURP solo se pide para inscribirte por primera vez o reincorporarte.' },
+      { p: '¿Se puede renovar la INE en línea?', r: 'No. En línea o por teléfono solo sacas la cita (inetel-citas.ine.mx o 800 433 2000). El trámite y la entrega son en un Módulo de Atención Ciudadana.' },
+      { p: '¿Cuánto cuesta renovar la INE?', r: 'Nada. El INE señala que todos los trámites de la credencial para votar son gratuitos.' },
+      { p: '¿Puedo renovar mi INE sin cita?', r: 'El INE invita a agendar cita. En las fuentes que revisamos no hay una regla nacional sobre atención sin cita, así que pregunta en INETEL por tu módulo antes de ir.' },
+    ],
+    fuentes: [F.ineAgs, F.ineDurango, F.ineCnv, F.ineCg30nov, F.ineAcuerdo, F.lgipe, F.ineTramite, F.ineDocs, F.ineFaq],
+    relacionadas: [S.ine, S.papeles, S.curp],
   },
 ];
 
