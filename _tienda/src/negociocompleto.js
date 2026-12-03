@@ -12,6 +12,7 @@ import { refDeVisita, precio, seccionFaq } from './tienda.js';
 import { FLECHA, CHECK } from './marco.generado.js';
 import { CSS_MIRA, GIROS } from './miratunegocio.js';
 import { barraCompra } from './barra-compra.js';
+import { waServicio, panelPlatiquemos, CSS_PLATIQUEMOS } from './servicios-wa.js';
 
 export const RUTA_NEGOCIO_COMPLETO = '/tienda/negocio-completo/';
 export const SLUG_NEGOCIO_COMPLETO = 'negocio-completo-mensual';
@@ -76,7 +77,11 @@ export async function paginaNegocioCompleto(env, req, url) {
   // Cupón de regalo (Vorka OS › Tienda › Regalar): la liga trae ?cupon=REGALO-XXXX-XXXX y deja el primer mes en el cobro mínimo
   const cupon = String(url.searchParams.get('cupon') || url.searchParams.get('codigo') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 40);
   const mes = p?.precio_centavos || 0, extra = inst?.precio_centavos || 0;
-  const form = p ? `<form class="t-form t-compra" id="form-nc" method="post" action="/api/checkout" novalidate data-mes="${mes}" data-inst="${extra}"${attrPlanesCarrito([p])}>
+  // Primero se platica por WhatsApp; la liga de pago (?pagar=1) la manda Vorka después. Un cupón de regalo también la abre.
+  const pagar = url.searchParams.has('pagar') || !!cupon;
+  const waNc = waServicio('Negocio Completo'), waMes = waServicio('Negocio Completo (mensualidad)'), waArr = waServicio('Negocio Completo con Arranque en 7 días');
+  const form = !pagar ? panelPlatiquemos({ nombre: 'Negocio Completo', pasos: ['Nos cuentas de tu negocio por WhatsApp.', 'Te decimos cómo quedaría tu página, tu agenda y tu tarjeta, y cuánto cuesta para tu caso.', 'Te mandamos la liga para contratar y empezamos.'] })
+    : p ? `<form class="t-form t-compra" id="form-nc" method="post" action="/api/checkout" novalidate data-mes="${mes}" data-inst="${extra}"${attrPlanesCarrito([p])}>
     ${code ? `<input type="hidden" name="ref" value="${esc(code)}">` : ''}
     <div class="t-campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></div>
     <div class="t-campo"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"><small class="t-ayuda">Con este correo entras a Agenda y a Vuelve, y aquí te llega tu recibo.</small></div>
@@ -93,16 +98,16 @@ export async function paginaNegocioCompleto(env, req, url) {
   return pagina({ navActual: 'catalogo',
     titulo: 'Negocio Completo: página web, agenda y lealtad por $749 al mes | Vorka México', ruta: RUTA_NEGOCIO_COMPLETO,
     imagen: 'https://vorka.mx/assets/tienda/v3/negocio-completo-og.jpg',
-    descripcion: 'Tu página web, tu agenda de citas en línea y tu tarjeta de lealtad digital en una sola suscripción de $749 al mes. Arranque en 7 días opcional.',
+    descripcion: 'Tu página web, tu agenda de citas en línea y tu tarjeta de lealtad digital en una sola suscripción desde $749 al mes. Escríbenos por WhatsApp y te decimos cómo quedaría tu negocio.',
     head: `<style>${CSS_MIRA}${CSS}</style>`, headers: cookie ? { 'set-cookie': cookie } : {}, script: SCRIPT,
     cuerpo: `<section class="nc-hero"><div class="marco nc-hero-g">
   <div class="nc-hero-txt">
     <nav class="t-volver" aria-label="Ruta"><a href="/tienda/">Tienda</a> / Servicios</nav>
-    <h1 class="t-h1">Tu negocio completo por ${mesTxt} al mes.</h1>
+    <h1 class="t-h1">Tu negocio completo desde ${mesTxt} al mes.</h1>
     <p class="t-lead">Página web, agenda de citas y tarjeta de lealtad, con la misma cuenta. Para que te encuentren, te reserven solos y regresen.</p>
     <div class="nc-btns">
       <a class="btn acento" href="${RUTA_MIRA}">Mira cómo quedaría tu negocio ${FLECHA}</a>
-      <a class="btn blanco" href="#comprar">Contratar</a>
+      ${pagar ? '<a class="btn blanco" href="#comprar">Contratar</a>' : `<a class="btn blanco" href="${waNc}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>`}
     </div>
     <p class="nc-mini">Con el Arranque en 7 días, tu primer mes va de regalo · Soporte por WhatsApp, sin llamadas</p>
   </div>
@@ -123,14 +128,14 @@ export async function paginaNegocioCompleto(env, req, url) {
       <h3>Mensualidad</h3>
       <p class="nc-precio"><b>${mesTxt}</b> al mes</p>
       <ul>${MENSUAL.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
-      <a class="btn blanco" href="?instalacion=0#comprar" data-inst="0">Empezar con la mensualidad</a>
+      ${pagar ? '<a class="btn blanco" href="?instalacion=0#comprar" data-inst="0">Empezar con la mensualidad</a>' : `<a class="btn blanco" href="${waMes}" target="_blank" rel="noopener">Empezar con la mensualidad</a>`}
     </article>
     <article class="nc-plan nc-plan-arr">
       <p class="nc-sello">Recomendado</p>
       <h3>Mensualidad + Arranque en 7 días</h3>
       <p class="nc-precio"><b>${instTxt}</b> una sola vez, y ${mesTxt} al mes</p>
       <ul>${ARRANQUE.map((x, i) => `<li${i === 0 ? ' class="nc-dest"' : ''}>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
-      <a class="btn acento" href="?instalacion=1#comprar" data-inst="1">Lo quiero con Arranque ${FLECHA}</a>
+      ${pagar ? `<a class="btn acento" href="?instalacion=1#comprar" data-inst="1">Lo quiero con Arranque ${FLECHA}</a>` : `<a class="btn acento" href="${waArr}" target="_blank" rel="noopener">Lo quiero con Arranque ${FLECHA}</a>`}
     </article>
   </div>
 </div></section>
@@ -140,21 +145,22 @@ export async function paginaNegocioCompleto(env, req, url) {
   <div class="nc-giros">${Object.entries(GIROS).filter(([k]) => k !== 'otro').map(([k, v]) => `<a class="nc-giro" href="${RUTA_MIRA}?g=${k}">${esc(v.nombre)}</a>`).join('')}</div>
 </div></section>
 
-${barraCompra({ titulo: 'Negocio Completo', detalle: `${mesTxt} MXN al mes · instalación ${instTxt} MXN`, href: '#comprar', boton: 'Contratar' })}
+${pagar ? barraCompra({ titulo: 'Negocio Completo', detalle: `${mesTxt} MXN al mes · instalación ${instTxt} MXN`, href: '#comprar', boton: 'Contratar' }) : barraCompra({ titulo: 'Negocio Completo', detalle: `Desde ${mesTxt} MXN al mes`, href: waNc, boton: 'WhatsApp' })}
 <section class="nc-sec nc-compra-sec" id="comprar"><div class="marco nc-compra-g">
   <div>
-    <h2 class="t-h2 nc-h2">Contrata en línea.</h2>
-    <p class="nc-sub">Pagas con tarjeta y te llega tu acceso a Agenda y a Vuelve a tu correo. Tu página la empezamos por WhatsApp.</p>
+    <h2 class="t-h2 nc-h2">${pagar ? 'Contrata en línea.' : 'Empecemos por WhatsApp.'}</h2>
+    <p class="nc-sub">${pagar ? 'Pagas con tarjeta y te llega tu acceso a Agenda y a Vuelve a tu correo. Tu página la empezamos por WhatsApp.' : 'Cada negocio es distinto: nos cuentas del tuyo, te decimos cómo quedaría y te mandamos la liga para contratar.'}</p>
     <ul class="pw-inc">${INCLUYE.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
-    <p class="t-ya"><a href="/tienda/demo/agenda/">Prueba la agenda</a> · <a href="/tienda/demo/vuelve/">Prueba la tarjeta</a> · <a href="${WA_DUDA}" target="_blank" rel="noopener">¿Dudas? WhatsApp</a></p>
+    <p class="t-ya"><a href="/tienda/demo/agenda/">Prueba la agenda</a> · <a href="/tienda/demo/vuelve/">Prueba la tarjeta</a> · ${pagar ? `<a href="${WA_DUDA}" target="_blank" rel="noopener">¿Dudas? WhatsApp</a>` : ''}</p>
   </div>
-  <aside aria-label="Contratar">${form}</aside>
+  <aside aria-label="${pagar ? 'Contratar' : 'Escríbenos'}">${form}</aside>
 </div></section>
-${seccionFaq({ titulo: 'Antes de contratar', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('') })}`,
+${seccionFaq({ titulo: pagar ? 'Antes de contratar' : 'Antes de empezar', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('') })}`,
   });
 }
 
-const CSS = `.nc-hero{padding:clamp(12px,3vw,40px) 0 clamp(36px,5vw,64px);overflow:hidden}
+const CSS = `${CSS_PLATIQUEMOS}
+.nc-hero{padding:clamp(12px,3vw,40px) 0 clamp(36px,5vw,64px);overflow:hidden}
 .nc-hero-g{display:grid;gap:36px 48px;align-items:center}@media(min-width:980px){.nc-hero-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .nc-hero-g>*{min-width:0}
 .nc-hero h1{margin-top:14px}.nc-hero .t-lead{margin-top:14px;max-width:540px}

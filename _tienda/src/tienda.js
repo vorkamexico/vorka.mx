@@ -418,8 +418,8 @@ export async function paginaCatalogo(env, req, url) {
         <span class="t-cat">${esc(g.linea)}</span>
         <h3><a href="${esc(v.url)}">${esc(v.nombre)}</a></h3>
         <p>${esc(v.texto)}</p>
-        <div class="t-card-pie"><b class="num">${g.id === 'servicios' && !/desde/i.test(String(v.precio)) ? `Desde ${v.precio}` : v.precio}</b></div>
-        ${g.id === 'servicios' ? `<a class="btn blanco chico t-card-agregar t-card-wa" href="${esc(waServicio(v.nombre))}" target="_blank" rel="noopener">${ICO_WA}Escríbenos por WhatsApp</a>` : `${!agregable(v) && opcionesDe(v) ? `<button type="button" class="btn blanco chico t-card-agregar"${attrElige(v)}>Agregar al carrito</button>` : ''}
+        <div class="t-card-pie"><b class="num">${(g.id === 'servicios' || esNegocio(v.p)) && !/desde/i.test(String(v.precio)) ? `Desde ${v.precio}` : v.precio}</b></div>
+        ${g.id === 'servicios' || esNegocio(v.p) ? `<a class="btn blanco chico t-card-agregar t-card-wa" href="${esc(waServicio(v.nombre))}" target="_blank" rel="noopener">${ICO_WA}Escríbenos por WhatsApp</a>` : `${!agregable(v) && opcionesDe(v) ? `<button type="button" class="btn blanco chico t-card-agregar"${attrElige(v)}>Agregar al carrito</button>` : ''}
         ${agregable(v) ? `<button type="button" class="btn blanco chico t-card-agregar" data-carrito-slug="${esc(v.p.slug)}" data-carrito-app="${esc(grupoCarrito(v.p))}" data-carrito-nombre="${esc(v.nombre)}"${enSuscripcion(v.p) ? ' data-carrito-m' : ''}>Agregar al carrito</button>` : ''}`}
       </div>
     </article>`;
