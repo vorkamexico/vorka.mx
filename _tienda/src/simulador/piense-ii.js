@@ -68,6 +68,7 @@ const DESCRIPCION = `Simulador PIENSE II en línea para PrepaTec y otras prepas:
 export const FAQ_PIENSE = [
   { p: '¿Qué es la prueba PIENSE II?', r: `Es una prueba del College Board para entrar a la preparatoria. Según su guía de estudio oficial tiene ${EXAMEN_REACTIVOS} ejercicios de opción múltiple en ${HORAS}, repartidos en cuatro pruebas: Habilidad cognoscitiva (42 ejercicios de razonamiento, con 4 opciones), Español (37, con 5 opciones), Matemáticas (35, con 5 opciones) e Inglés (40, con 4 opciones).` },
   { p: '¿La pide PrepaTec?', r: 'Sí. En tec.mx/prepatec el Tec de Monterrey indica que su prueba de admisión a la preparatoria es la PIENSE II y que se presenta en persona, en sus prepas o sedes. También la piden otras preparatorias: revisa la convocatoria de la tuya.' },
+  { p: '¿Qué otras prepas piden el PIENSE II?', r: 'Además de PrepaTec, la piden la preparatoria de CETYS Universidad (Mexicali, Tijuana y Ensenada) y las preparatorias de la Universidad de Guadalajara (SEMS), donde vale el 50 % del puntaje de admisión.' },
   { p: '¿Cuántos puntos necesito en el PIENSE II para PrepaTec?', r: 'En su página de becas, el Tec pide al menos 134 puntos en la PIENSE II para la Beca al Talento Académico y al menos 107 para la beca socioeconómica, con hasta dos oportunidades en la convocatoria nacional (en algunos campus de Monterrey, una). El Tec no publica en esa página un mínimo para la admisión ni cómo se convierten los aciertos en puntos. Confirma con Admisiones de tu campus.' },
   { p: '¿Qué viene en Habilidad cognoscitiva?', r: 'No mide conocimientos de materias, sino razonamiento: transformaciones lógicas (reordenar letras y números con una regla), metáforas, analogías, secuencias, matrices, diagramas de conjuntos, razonamiento condicional y razonamiento práctico. En el simulador cada tipo tiene su práctica y su reporte.' },
   { p: '¿El simulador es la prueba oficial?', r: 'No. Es un simulador de práctica de Vorka México con ejercicios originales que siguen las cuatro pruebas y el tipo de ejercicios que describe la guía del College Board. No está afiliado al College Board ni al Tec de Monterrey. Te da aciertos por prueba y por tema para orientar el estudio; no es el puntaje oficial.' },
@@ -141,6 +142,8 @@ const VENTA = {
   <p class="lead">El examen es el mismo; lo que cambia es cuántos puntos pide cada escuela y para qué.</p></div>
   <div class="sv-grid">
     <a class="sv-card" style="text-decoration:none;color:inherit" href="${RUTA}/prepatec/"><h3>PIENSE II para PrepaTec</h3><p>Tec de Monterrey: cómo es la prueba, los 134 puntos de la Beca al Talento Académico y los 107 de la beca socioeconómica.</p></a>
+    <a class="sv-card" style="text-decoration:none;color:inherit" href="${RUTA}/cetys/"><h3>PIENSE II para CETYS</h3><p>Prepa de CETYS en Mexicali, Tijuana y Ensenada: los 53 y 64 puntos que piden sus becas.</p></a>
+    <a class="sv-card" style="text-decoration:none;color:inherit" href="${RUTA}/udeg/"><h3>PIENSE II para la prepa de la UdeG</h3><p>El examen vale el 50 % de tu puntaje de admisión; tu promedio de secundaria, el otro 50 %.</p></a>
   </div>
 </div></section>`,
   faqTitulo: 'Sobre la prueba y el simulador',
@@ -148,3 +151,4 @@ const VENTA = {
   final: 'Haz un Calentamiento hoy para ver qué pruebas te faltan y, cuando estés listo, el examen completo para medirte como el día de la prueba.',
   aviso: 'Simulador de práctica de Vorka México con ejercicios originales. No está afiliado al College Board ni al Tec de Monterrey; PIENSE II es una prueba del College Board. Los aciertos son una referencia para orientar el estudio, no el puntaje oficial. Fuentes: Guía de estudio PIENSE II del College Board (2014) y tec.mx/prepatec (admisión y becas, consultadas en diciembre de 2026).',
 };
+export const IMAGENES_PIENSE = VENTA.imagenes;

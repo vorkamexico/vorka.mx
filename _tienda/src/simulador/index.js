@@ -72,7 +72,7 @@ export async function rutasSimulador(req, env, url) {
     if (r) return e[2] ? r : Response.redirect(`${url.origin}/simulador-excoba/${e[1]}/`, 301);
   }
   // PIENSE II: una página por escuela (/simulador-piense-ii/prepatec/)
-  const pz = url.pathname.match(/^\/simulador-piense-ii\/(prepatec)(\/?)$/);
+  const pz = url.pathname.match(/^\/simulador-piense-ii\/([a-z]+)(\/?)$/);
   if (pz && (req.method === 'GET' || req.method === 'HEAD')) {
     const r = await paginaPienseEscuela(env, pz[1]);
     if (r) return pz[2] ? r : Response.redirect(`${url.origin}/simulador-piense-ii/${pz[1]}/`, 301);

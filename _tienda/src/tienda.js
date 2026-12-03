@@ -812,7 +812,7 @@ export async function sitemapTienda(env) {
     ...Object.keys(UNIVERSIDADES_EXANI).map(k => `<url><loc>${SITIO}/simulador-exani-ii/${k}/</loc><priority>0.7</priority></url>`),   // EXANI-II por universidad
     ...Object.keys(UNIVERSIDADES_EXCOBA).map(k => `<url><loc>${SITIO}/simulador-excoba/${k}/</loc><priority>0.7</priority></url>`),   // EXCOBA por universidad
     // PIENSE II por escuela: solo cuando el simulador está a la venta
-    ...(ps.some(p => p.contenido.acceso?.app === 'simulador-piense-ii') ? ['prepatec'].map(k => `<url><loc>${SITIO}/simulador-piense-ii/${k}/</loc><priority>0.7</priority></url>`) : []),
+    ...(ps.some(p => p.contenido.acceso?.app === 'simulador-piense-ii') ? ['prepatec', 'cetys', 'udeg'].map(k => `<url><loc>${SITIO}/simulador-piense-ii/${k}/</loc><priority>0.7</priority></url>`) : []),
     // Test vocacional para escuelas (licencias para grupo): página propia, aunque las licencias estén ocultas en el catálogo
     ...(ps.some(p => p.slug === 'test-vocacional') ? [`<url><loc>${SITIO}/test-vocacional/escuelas/</loc><priority>0.8</priority></url>`] : []),
     // Las guías viven en Vorka Learn y tienen su propio sitemap: /learn/sitemap.xml (en robots.txt)
