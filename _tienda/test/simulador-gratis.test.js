@@ -1,5 +1,5 @@
-// Simulacro gratis de 20 preguntas por simulador (/<simulador>/gratis/): banco real, repartido por sección, sin cuenta,
-// solo las 20 del intento en la página, SEO (título con la frase exacta, canonical, FAQ con schema) y sitemap.
+// Simulacro gratis de 10 preguntas por simulador (/<simulador>/gratis/): banco real, repartido por sección, sin cuenta,
+// solo las 10 del intento en la página, SEO (título con la frase exacta, canonical, FAQ con schema) y sitemap.
 import { describe, it, expect, beforeEach } from 'vitest';
 import vm from 'node:vm';
 import { d1 } from './d1.js';
@@ -21,12 +21,12 @@ beforeEach(() => {
 });
 
 describe('simulacro gratis', () => {
-  it('hay uno por cada simulador y su plan suma 20 preguntas', () => {
+  it('hay uno por cada simulador y su plan suma 10 preguntas', () => {
     expect(Object.keys(GRATIS).sort()).toEqual(simuladores().map(s => s.APP).sort());
     for (const [app, g] of Object.entries(GRATIS)) expect(g.plan.reduce((t, [, n]) => t + n, 0), app).toBe(N_GRATIS);
   });
 
-  it('arma 20 preguntas válidas, por sección y sin repetir, con lecturas y letras bien cambiadas (varias veces)', () => {
+  it('arma 10 preguntas válidas, por sección y sin repetir, con lecturas y letras bien cambiadas (varias veces)', () => {
     for (const app of Object.keys(GRATIS)) {
       const sim = simuladorDe(app), g = GRATIS[app];
       for (let vez = 0; vez < 15; vez++) {
@@ -60,13 +60,13 @@ describe('simulacro gratis', () => {
     }
   });
 
-  it('página: título con la frase exacta, canonical, Lo esencial, FAQ con schema, compra arriba y solo 20 preguntas', async () => {
+  it('página: título con la frase exacta, canonical, Lo esencial, FAQ con schema, compra arriba y solo 10 preguntas', async () => {
     const r = await pedir('/simulador-paa/gratis/');
     expect(r.status).toBe(200);
     expect(r.headers.get('cache-control')).toBe('no-store');
     const html = await r.text();
     // tituloSeo quita «| Vorka México» cuando el título pasa de 65 letras (Google lo cortaría)
-    expect(html).toContain('<title>Simulador PAA gratis 2027: 20 preguntas con resultado</title>');
+    expect(html).toContain('<title>Simulador PAA gratis 2027: 10 preguntas con resultado</title>');
     expect(html).toContain('rel="canonical" href="https://vorka.mx/simulador-paa/gratis/"');
     expect(html).toContain('Lo esencial');
     expect(html).toContain('"@type":"FAQPage"');
@@ -77,10 +77,10 @@ describe('simulacro gratis', () => {
     expect(html).not.toContain('Antes, haz el simulacro gratis');     // no se enlaza a sí misma
     const sd = datosDe(html);
     expect(sd.gratis).toBe(true);
-    expect(sd.r).toHaveLength(20);
+    expect(sd.r).toHaveLength(10);
     expect(sd.ruta).toBe('/simulador-paa/');
-    // sin el banco: no viaja nada más que las 20 del intento
-    expect((html.match(/"pa":\[/g) || []).length).toBe(20);
+    // sin el banco: no viaja nada más que las 10 del intento
+    expect((html.match(/"pa":\[/g) || []).length).toBe(10);
     expect(html.length).toBeLessThan(400_000);
   });
 
@@ -95,7 +95,7 @@ describe('simulacro gratis', () => {
       const r = await pedir(`/${app}/gratis/`);
       expect(r.status, app).toBe(200);
       const html = await r.text();
-      expect(html, app).toContain(`<title>${GRATIS[app].frase} 2027: 20 preguntas con resultado`);
+      expect(html, app).toContain(`<title>${GRATIS[app].frase} 2027: 10 preguntas con resultado`);
       expect(html, app).toContain(`rel="canonical" href="https://vorka.mx/${app}/gratis/"`);
     }
     const r = await pedir('/simulador-paa/gratis');

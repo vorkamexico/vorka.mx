@@ -85,7 +85,7 @@ export async function paginaAreaUnam(env, a) {
     <div class="pu-card"><h3>Practica por materia</h3><p>Empieza por las que más pesan en tu área: ${esc(fuertes.join(', '))}. Cada error trae pista y explicación paso a paso.</p></div>
     <div class="pu-card"><h3>Cierra con el examen completo</h3><p>120 preguntas en 3 horas, sin pistas, para llegar sabiendo cuántos aciertos sacas y cuántos te faltan.</p></div>
   </div>
-  <div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador UNAM ${FLECHA}</a><a class="btn blanco" href="${RUTA}/gratis/">Simulacro gratis de 20 preguntas</a></div>
+  <div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador UNAM ${FLECHA}</a><a class="btn blanco" href="${RUTA}/gratis/">Simulacro gratis de 10 preguntas</a></div>
   <ul class="ar-areas" aria-label="Otras áreas">${AREAS_UNAM.filter(x => x !== a).map(x => `<li><a href="${rutaArea(x)}">Área ${x} · ${esc(CORTOS[x])}</a></li>`).join('')}</ul>
 </div></section>
 

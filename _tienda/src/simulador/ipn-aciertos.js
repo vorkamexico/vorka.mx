@@ -44,7 +44,7 @@ function ld(faq, migas) {
 }
 
 const compra = (env, para) => compraSimulador(env, { app: 'simulador-ipn', nombre: 'Simulador IPN', para, puntos: ['Examen de tu área con 140 preguntas en 3 horas, como el real', 'Tutor con pistas cuando fallas', 'Tus aciertos estimados sobre 140 para ponerte una meta'] });
-const ctas = `<div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador IPN ${FLECHA}</a><a class="btn blanco" href="${RUTA}/gratis/">Simulacro gratis de 20 preguntas</a></div>`;
+const ctas = `<div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador IPN ${FLECHA}</a><a class="btn blanco" href="${RUTA}/gratis/">Simulacro gratis de 10 preguntas</a></div>`;
 
 const FAQ_GENERAL = [
   { p: '¿Cuántos aciertos pide el IPN para entrar?', r: 'El IPN no fija un número. Según su convocatoria, el sistema ordena a los aspirantes por su número total de aciertos, del más alto al más bajo, y asigna lugar mientras quede cupo en la carrera que elegiste. El corte sale cada vez de la demanda y de los lugares, así que cambia por carrera y por periodo.' },

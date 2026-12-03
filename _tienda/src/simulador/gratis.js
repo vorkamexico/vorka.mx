@@ -1,10 +1,10 @@
 // Simulacro gratis de cada simulador (dic 2026): vorka.mx/<simulador>/gratis/
 // Para las búsquedas con «gratis» («simulador PAA gratis», «examen UNAM gratis»…), que tienen mucho más volumen que las de
-// comprar. 20 preguntas del banco real repartidas por sección, sin cuenta: cronómetro, Vorka Wolf con pistas cuando fallas,
+// comprar. 10 preguntas del banco real repartidas por sección, sin cuenta: cronómetro, Vorka Wolf con pistas cuando fallas,
 // el lobito festejando y, al terminar, aciertos por sección, qué reforzar, el código PR- de 15 % y la compra arriba.
 //
 // - Usa el mismo motor que la prueba de 5 preguntas (src/demos/simulador.js › MOTOR) con D.gratis = true.
-// - Cada visita arma 20 preguntas nuevas al azar (la página es no-store) y solo esas 20 van al navegador: nunca el banco.
+// - Cada visita arma 10 preguntas nuevas al azar (la página es no-store) y solo esas 10 van al navegador: nunca el banco.
 // - El correo es opcional al final: va al seguimiento de siempre (POST /api/simulador/prueba, seguimiento.js).
 // - Las secciones de lectura (PAA, IPN, EXANI-II, prepa UG) traen su texto; las demás, preguntas sin texto, figura ni tabla.
 import { esc, pagina } from '../paginas.js';
@@ -15,73 +15,73 @@ import { compraSimulador, CSS_COMPRA } from './compra-arriba.js';
 import { colorDe } from './instalable.js';
 import { CSS_MANADA } from './venta.js';
 
-export const N_GRATIS = 20;
+export const N_GRATIS = 10;   // dic 2026: Brandon lo bajó de 20 a 10, para que se queden con ganas de más
 const L = 'ABCDE';
 
-// Por simulador: cuántas preguntas de cada sección (suman 20), cómo se llama el examen y quién lo aplica (para el aviso).
+// Por simulador: cuántas preguntas de cada sección (suman N_GRATIS), cómo se llama el examen y quién lo aplica (para el aviso).
 // plan: [id de la sección, cuántas, lectura?]. Las secciones de lectura toman un texto completo con sus preguntas.
 export const GRATIS = {
   'simulador-paa': {
     examen: 'PAA', nombre: 'Simulador PAA', frase: 'Simulador PAA gratis', org: 'al College Board ni a ninguna universidad',
-    plan: [['lectura', 5, true], ['redaccion', 5], ['matematicas', 6], ['ingles', 4]],
+    plan: [['lectura', 3, true], ['redaccion', 2], ['matematicas', 3], ['ingles', 2]],
     secciones: 'Lectura, Redacción, Matemáticas e Inglés',
-    lead: 'Contesta 20 preguntas tipo PAA de Lectura, Redacción, Matemáticas e Inglés y ve al instante cómo te fue en cada sección. Sin cuenta y sin tarjeta.',
+    lead: 'Contesta 10 preguntas tipo PAA de Lectura, Redacción, Matemáticas e Inglés y ve al instante cómo te fue en cada sección. Sin cuenta y sin tarjeta.',
     puntaje: 'El puntaje de 200 a 800 por sección lo da el simulador completo, con exámenes del tamaño del real.',
     ligas: [['/simulador-paa/calculadora/', 'Calculadora de puntaje PAA'], ['/simulador-paa/tec-de-monterrey/', 'PAA del Tec de Monterrey'], ['/simulador-paa/udeg/', 'PAA de la UdeG'], ['/simulador-paa/udem/', 'PAA de la UDEM']],
   },
   'simulador-unam': {
     examen: 'UNAM', nombre: 'Simulador UNAM', frase: 'Simulador UNAM gratis', org: 'a la UNAM',
-    plan: [['matematicas', 2], ['fisica', 2], ['quimica', 2], ['biologia', 2], ['historia_universal', 2], ['historia_mexico', 2], ['literatura', 2], ['geografia', 2], ['espanol', 2], ['filosofia', 2]],
+    plan: [['matematicas', 1], ['fisica', 1], ['quimica', 1], ['biologia', 1], ['historia_universal', 1], ['historia_mexico', 1], ['literatura', 1], ['geografia', 1], ['espanol', 1], ['filosofia', 1]],
     secciones: 'Las 10 materias del examen: Matemáticas, Física, Química, Biología, Historia universal y de México, Literatura, Geografía, Español y Filosofía',
-    lead: 'Contesta 20 preguntas tipo examen UNAM, 2 de cada una de las 10 materias, y ve al instante en cuáles vas bien y cuáles te conviene reforzar. Sin cuenta y sin tarjeta.',
+    lead: 'Contesta 10 preguntas tipo examen UNAM, una de cada materia, y ve al instante en cuáles vas bien y cuáles te conviene reforzar. Sin cuenta y sin tarjeta.',
     puntaje: 'Los aciertos sobre 120 con el peso de las materias de tu área los da el simulador completo.',
     ligas: [['/simulador-unam/aciertos/', 'Aciertos mínimos por carrera UNAM'], ['/simulador-unam/area-1/', 'Área 1'], ['/simulador-unam/area-2/', 'Área 2'], ['/simulador-unam/area-3/', 'Área 3'], ['/simulador-unam/area-4/', 'Área 4']],
   },
   'simulador-ipn': {
     examen: 'IPN', nombre: 'Simulador IPN', frase: 'Simulador IPN gratis', org: 'al IPN',
-    plan: [['matematicas', 4], ['escrita', 3], ['lectora', 3, true], ['fisica', 3], ['quimica', 2], ['biologia', 2], ['historia', 1], ['ingles', 2]],
-    secciones: 'Matemáticas, Comunicación escrita, Comprensión lectora, Física, Química, Biología, Historia e Inglés',
-    lead: 'Contesta 20 preguntas tipo examen de admisión del IPN (nivel superior) y ve al instante cómo te fue en cada materia. Sin cuenta y sin tarjeta.',
+    plan: [['matematicas', 2], ['escrita', 1], ['lectora', 2, true], ['fisica', 2], ['quimica', 1], ['biologia', 1], ['ingles', 1]],
+    secciones: 'Matemáticas, Comunicación escrita, Comprensión lectora, Física, Química, Biología e Inglés',
+    lead: 'Contesta 10 preguntas tipo examen de admisión del IPN (nivel superior) y ve al instante cómo te fue en cada materia. Sin cuenta y sin tarjeta.',
     puntaje: 'Los aciertos sobre 140 con el peso de las materias de tu área los da el simulador completo.',
     ligas: [['/simulador-ipn/aciertos/', 'Lugares por carrera del IPN']],
   },
   'simulador-exani-ii': {
     examen: 'EXANI-II', nombre: 'Simulador EXANI-II', frase: 'Simulador EXANI-II gratis', org: 'al CENEVAL ni a ninguna universidad',
-    plan: [['comprension_lectora', 5, true], ['redaccion_indirecta', 5], ['pensamiento_matematico', 5], ['ingles', 5]],
+    plan: [['comprension_lectora', 3, true], ['redaccion_indirecta', 2], ['pensamiento_matematico', 3], ['ingles', 2]],
     secciones: 'Comprensión lectora, Redacción indirecta, Pensamiento matemático e Inglés',
-    lead: 'Contesta 20 preguntas tipo EXANI-II de las secciones que presentan todos (Comprensión lectora, Redacción indirecta y Pensamiento matemático) más Inglés, y ve al instante cómo te fue. Sin cuenta y sin tarjeta.',
+    lead: 'Contesta 10 preguntas tipo EXANI-II de las secciones que presentan todos (Comprensión lectora, Redacción indirecta y Pensamiento matemático) más Inglés, y ve al instante cómo te fue. Sin cuenta y sin tarjeta.',
     puntaje: 'Los módulos de tu carrera y el examen de 168 reactivos van en el simulador completo.',
     ligas: [['/simulador-exani-ii/universidades/', '¿Qué examen pide tu universidad?'], ['/simulador-exani-ii/buap/', 'EXANI-II BUAP'], ['/simulador-exani-ii/uanl/', 'EXANI-II UANL'], ['/simulador-exani-ii/uady/', 'EXANI-II UADY']],
   },
   'simulador-excoba': {
     examen: 'EXCOBA', nombre: 'Simulador EXCOBA', frase: 'Simulador EXCOBA gratis', org: 'a la UAQ, a la UG ni a quienes elaboran el EXCOBA',
-    plan: [['pri_espanol', 3], ['pri_matematicas', 4], ['sec_espanol', 3], ['sec_matematicas', 4], ['sec_ciencias_naturales', 3], ['sec_ciencias_sociales', 3]],
+    plan: [['pri_espanol', 2], ['pri_matematicas', 2], ['sec_espanol', 1], ['sec_matematicas', 2], ['sec_ciencias_naturales', 2], ['sec_ciencias_sociales', 1]],
     secciones: 'Español y Matemáticas de primaria, y Español, Matemáticas, Ciencias naturales y Ciencias sociales de secundaria',
-    lead: 'Contesta 20 preguntas tipo EXCOBA de la parte que presentan todos (primaria y secundaria) y ve al instante cómo te fue en cada asignatura. Sin cuenta y sin tarjeta.',
+    lead: 'Contesta 10 preguntas tipo EXCOBA de la parte que presentan todos (primaria y secundaria) y ve al instante cómo te fue en cada asignatura. Sin cuenta y sin tarjeta.',
     puntaje: 'Las asignaturas de bachillerato de tu carrera y las preguntas de elegir varias, clasificar y escribir la respuesta van en el simulador completo.',
     ligas: [['/simulador-excoba/uaq/', 'EXCOBA UAQ'], ['/simulador-excoba/ug/', 'EXCOBA UG']],
   },
   'simulador-ecoems': {
     examen: 'ECOEMS', nombre: 'Simulador ECOEMS', frase: 'Simulador ECOEMS gratis', org: 'a la COMIPEMS, a la UNAM ni al IPN',
-    plan: [['habilidad_verbal', 3], ['habilidad_matematica', 3], ['espanol', 2], ['matematicas', 2], ['biologia', 2], ['fisica', 2], ['quimica', 2], ['historia', 2], ['geografia', 1], ['formacion_civica', 1]],
+    plan: [['habilidad_verbal', 1], ['habilidad_matematica', 1], ['espanol', 1], ['matematicas', 1], ['biologia', 1], ['fisica', 1], ['quimica', 1], ['historia', 1], ['geografia', 1], ['formacion_civica', 1]],
     secciones: 'Habilidad verbal y matemática, Español, Matemáticas, Biología, Física, Química, Historia, Geografía y Formación cívica',
-    lead: 'Contesta 20 preguntas tipo ECOEMS de las 10 materias y ve al instante cuáles te conviene reforzar para entrar a la prepa de la UNAM o del IPN. Sin cuenta y sin tarjeta.',
+    lead: 'Contesta 10 preguntas tipo ECOEMS de las 10 materias y ve al instante cuáles te conviene reforzar para entrar a la prepa de la UNAM o del IPN. Sin cuenta y sin tarjeta.',
     puntaje: 'Los aciertos sobre 128 del examen completo los da el simulador completo.',
     ligas: [],
   },
   'simulador-prepa-ug': {
     examen: 'prepa UG (EXANI-I)', nombre: 'Simulador prepa UG', frase: 'Simulador prepa UG gratis', org: 'al CENEVAL ni a la Universidad de Guanajuato',
-    plan: [['comprension_lectora', 4, true], ['redaccion_indirecta', 4], ['pensamiento_matematico', 5], ['pensamiento_cientifico', 4], ['ingles', 3]],
+    plan: [['comprension_lectora', 2, true], ['redaccion_indirecta', 2], ['pensamiento_matematico', 3], ['pensamiento_cientifico', 2], ['ingles', 1]],
     secciones: 'Comprensión lectora, Redacción indirecta, Pensamiento matemático, Pensamiento científico e Inglés',
-    lead: 'Contesta 20 preguntas tipo EXANI-I para la prepa de la Universidad de Guanajuato y ve al instante cómo te fue en cada área. Sin cuenta y sin tarjeta.',
+    lead: 'Contesta 10 preguntas tipo EXANI-I para la prepa de la Universidad de Guanajuato y ve al instante cómo te fue en cada área. Sin cuenta y sin tarjeta.',
     puntaje: 'Los aciertos sobre 160 con el peso de cada área los da el simulador completo.',
     ligas: [],
   },
   'simulador-piense-ii': {
     examen: 'PIENSE II', nombre: 'Simulador PIENSE II', frase: 'Simulador PIENSE II gratis', org: 'al College Board, al Tec de Monterrey ni a ninguna escuela',
-    plan: [['habilidad_cognoscitiva', 6], ['espanol', 5], ['matematicas', 5], ['ingles', 4]],
+    plan: [['habilidad_cognoscitiva', 3], ['espanol', 2], ['matematicas', 3], ['ingles', 2]],
     secciones: 'Habilidad cognoscitiva, Español, Matemáticas e Inglés',
-    lead: 'Contesta 20 ejercicios tipo PIENSE II de las 4 pruebas (Habilidad cognoscitiva, Español, Matemáticas e Inglés) y ve al instante cómo te fue en cada una. Sin cuenta y sin tarjeta.',
+    lead: 'Contesta 10 ejercicios tipo PIENSE II de las 4 pruebas (Habilidad cognoscitiva, Español, Matemáticas e Inglés) y ve al instante cómo te fue en cada una. Sin cuenta y sin tarjeta.',
     puntaje: 'Los aciertos de las 4 pruebas completas (154 ejercicios) los da el simulador completo.',
     ligas: [['/simulador-piense-ii/prepatec/', 'PIENSE II PrepaTec'], ['/simulador-piense-ii/cetys/', 'PIENSE II CETYS'], ['/simulador-piense-ii/udeg/', 'PIENSE II prepa UdeG']],
   },
@@ -92,7 +92,7 @@ const sirve = r => Array.isArray(r.opciones) && r.opciones.length >= 3 && r.opci
   && r.correcta >= 0 && r.correcta < r.opciones.length && !r.figura && !r.tabla && r.pista && Array.isArray(r.pasos) && r.pasos.length && r.regla;
 const barajar = (a, azar) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-// Las 20 preguntas de un intento, ya en el formato del motor: { r: [...], lec: { id: { t, p } } }.
+// Las preguntas de un intento, ya en el formato del motor: { r: [...], lec: { id: { t, p } } }.
 // Las opciones se barajan y los {A}…{E} de pistas, pasos y regla se cambian por la letra que les tocó.
 export function armarGratis(sim, cfg, azar = Math.random) {
   const B = sim.BANCO, r = [], lec = {};
@@ -129,7 +129,7 @@ export function armarGratis(sim, cfg, azar = Math.random) {
 
 const faqDe = (g, n) => [
   { p: `¿El simulacro gratis del ${g.examen} es de verdad gratis?`, r: `Sí. Contestas las ${n} preguntas y ves tu resultado sin crear cuenta ni dar tarjeta. Al final puedes dejar tu correo si quieres que te mandemos el resultado con un plan de 7 días, pero no es obligatorio.` },
-  { p: '¿Cuántas preguntas trae y cuánto dura?', r: `${n} preguntas de ${g.secciones}. Te toma entre 20 y 30 minutos. Cada pregunta tiene su cronómetro, que se pausa mientras lees la pista.` },
+  { p: '¿Cuántas preguntas trae y cuánto dura?', r: `${n} preguntas de ${g.secciones}. Te toma entre 10 y 15 minutos. Cada pregunta tiene su cronómetro, que se pausa mientras lees la pista.` },
   { p: '¿Las preguntas son del examen oficial?', r: `No. Son preguntas originales del banco del ${g.nombre}, escritas con el temario y el tipo de preguntas del examen. No estamos afiliados ${g.org}.` },
   { p: '¿Me da un puntaje?', r: `Te da tus aciertos por sección y qué temas reforzar. Con ${n} preguntas no se puede estimar un puntaje serio. ${g.puntaje}` },
   { p: '¿Puedo hacerlo otra vez?', r: 'Sí. Cada vez que lo empiezas salen preguntas distintas del banco del simulador.' },
