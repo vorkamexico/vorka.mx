@@ -803,6 +803,7 @@ export async function sitemapTienda(env) {
     ...Object.keys(UNIVERSIDADES).map(k => `<url><loc>${SITIO}/simulador-paa/${k}/</loc><priority>0.7</priority></url>`),   // PAA por universidad
     `<url><loc>${SITIO}/simulador-paa/calculadora/</loc><priority>0.7</priority></url>`,   // calculadora de puntaje PAA
     `<url><loc>${SITIO}/simulador-unam/aciertos/</loc><priority>0.7</priority></url>`,   // UNAM: aciertos por carrera
+    ...[1, 2, 3, 4].map(a => `<url><loc>${SITIO}/simulador-unam/area-${a}/</loc><priority>0.7</priority></url>`),   // UNAM por área
     ...UNAM_CARRERAS().map(s => `<url><loc>${SITIO}/simulador-unam/aciertos/${s}/</loc><priority>0.6</priority></url>`),
     `<url><loc>${SITIO}/simulador-ipn/aciertos/</loc><priority>0.7</priority></url>`,   // IPN: aciertos y lugares por carrera
     ...Object.keys(CARRERAS_IPN).map(s => `<url><loc>${SITIO}/simulador-ipn/aciertos/${s}/</loc><priority>0.6</priority></url>`),

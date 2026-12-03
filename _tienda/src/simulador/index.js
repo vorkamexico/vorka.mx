@@ -16,6 +16,7 @@ import { EXANI_II } from './exani-ii.js';
 import { paginaPaaUniversidad } from './paa-universidades.js';
 import { paginaCalculadoraPaa } from './paa-calculadora.js';
 import { paginaAciertosUnam, paginaCarreraUnam } from './unam-aciertos.js';
+import { paginaAreaUnam } from './unam-areas.js';
 import { paginaAciertosIpn, paginaCarreraIpn } from './ipn-aciertos.js';
 import { EXCOBA } from './excoba.js';
 import { paginaExaniUniversidad, paginaSelector } from './exani-universidades.js';
@@ -42,6 +43,12 @@ export async function rutasSimulador(req, env, url) {
   if (ua && (req.method === 'GET' || req.method === 'HEAD')) {
     const r = ua[1] ? await paginaCarreraUnam(env, ua[1]) : await paginaAciertosUnam(env);
     if (r) return ua[2] ? r : Response.redirect(`${url.origin}/simulador-unam/aciertos/${ua[1] ? `${ua[1]}/` : ''}`, 301);
+  }
+  // UNAM: una página por área (/simulador-unam/area-1/ … /area-4/)
+  const ar = url.pathname.match(/^\/simulador-unam\/area-([1-4])(\/?)$/);
+  if (ar && (req.method === 'GET' || req.method === 'HEAD')) {
+    const r = await paginaAreaUnam(env, ar[1]);
+    if (r) return ar[2] ? r : Response.redirect(`${url.origin}/simulador-unam/area-${ar[1]}/`, 301);
   }
   // IPN: aciertos y lugares por carrera (/simulador-ipn/aciertos/ y /simulador-ipn/aciertos/<carrera>/)
   const ia = url.pathname.match(/^\/simulador-ipn\/aciertos(?:\/([a-z0-9-]{2,60}))?(\/?)$/);
