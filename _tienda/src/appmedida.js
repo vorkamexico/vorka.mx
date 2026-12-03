@@ -9,6 +9,7 @@ import { one } from './util.js';
 import { refDeVisita, precio, seccionFaq } from './tienda.js';
 import { FLECHA, CHECK } from './marco.generado.js';
 import { barraCompra } from './barra-compra.js';
+import { waServicio, panelPlatiquemos, CSS_PLATIQUEMOS } from './servicios-wa.js';
 
 export const RUTA_APP_MEDIDA = '/tienda/app-a-la-medida/';
 export const SLUG_APP_MEDIDA = 'app-medida-mensual';
@@ -52,7 +53,10 @@ export async function paginaAppMedida(env, req, url) {
   if (p && !BOT.test(req.headers.get('user-agent') || '')) await registrarAnalitica(env, 'view_product', { product_id: p.id, ref_code: code }, req);
   const error = url.searchParams.get('error') || '';
   const hoy = p ? { precio_centavos: p.precio_centavos + (prep?.precio_centavos || 0) } : null;
-  const form = p && prep ? `<form class="t-form t-compra" id="form-app-medida" method="post" action="/api/checkout" novalidate${attrPlanesCarrito([p])}>
+  // Primero se platica por WhatsApp; la liga de pago (?pagar=1) la manda Vorka después
+  const pagar = url.searchParams.has('pagar');
+  const form = !pagar ? panelPlatiquemos({ nombre: 'App a la medida', pasos: ['Nos cuentas de tu negocio y qué quieres que haga tu app.', 'Te decimos qué entra en tu plan y cuánto cuesta para tu caso.', 'Te mandamos la liga para empezar tu mes de preparación.'] })
+    : p && prep ? `<form class="t-form t-compra" id="form-app-medida" method="post" action="/api/checkout" novalidate${attrPlanesCarrito([p])}>
     ${code ? `<input type="hidden" name="ref" value="${esc(code)}">` : ''}
     <div class="t-campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></div>
     <div class="t-campo"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"><small class="t-ayuda">Aquí te llegan tu recibo y el botón para empezar por WhatsApp.</small></div>
@@ -69,7 +73,7 @@ export async function paginaAppMedida(env, req, url) {
       priceSpecification: { '@type': 'UnitPriceSpecification', price: (p.precio_centavos / 100).toFixed(2), priceCurrency: 'MXN', unitText: 'MONTH' } } } : {}) }];
   return pagina({ navActual: 'catalogo',
     titulo: 'App a la medida para tu negocio en App Store y Google Play | Vorka México', ruta: RUTA_APP_MEDIDA,
-    descripcion: 'La app de tu negocio, hecha a la medida y publicada en App Store y Google Play: $1,500 el mes de preparación y luego $999 al mes, con mantenimiento incluido.',
+    descripcion: 'La app de tu negocio, hecha a la medida y publicada en App Store y Google Play, con mantenimiento incluido, desde $999 al mes. Escríbenos por WhatsApp y te decimos cómo quedaría.',
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
     headers: cookie ? { 'set-cookie': cookie } : {}, script: SCRIPT,
     cuerpo: `<section class="am-hero"><div class="marco am-g">
@@ -80,10 +84,10 @@ export async function paginaAppMedida(env, req, url) {
     <p class="t-lead">Tus clientes la descargan de App Store o Google Play, les llegan tus avisos al celular y te encuentran con un toque. Nosotros la diseñamos, la publicamos y la mantenemos.</p>
     <figure class="am-portada"><img src="/assets/tienda/v3/app-medida-portada.webp?v=2" width="1600" height="1200" alt="Ejemplo de una app de negocio en el celular, con avisos para sus clientes y disponible en App Store y Google Play"></figure>
     <ul class="am-inc">${INCLUYE.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
-    <p class="t-ya"><a href="${WA_DUDA}" target="_blank" rel="noopener">¿Dudas? WhatsApp</a></p>
+    ${pagar ? `<p class="t-ya"><a href="${WA_DUDA}" target="_blank" rel="noopener">¿Dudas? WhatsApp</a></p>` : ''}
   </div>
-${barraCompra({ titulo: 'App a la medida', detalle: p ? `${precio(p)} al mes · 12 meses` : '', href: '#comprar', boton: 'Empezar' })}
-  <aside id="comprar" aria-label="Empezar mi app">${form}</aside>
+${pagar ? barraCompra({ titulo: 'App a la medida', detalle: p ? `${precio(p)} al mes · 12 meses` : '', href: '#comprar', boton: 'Empezar' }) : barraCompra({ titulo: 'App a la medida', detalle: p ? `Desde ${precio(p)} al mes` : '', href: waServicio('App a la medida'), boton: 'WhatsApp' })}
+  <aside id="comprar" aria-label="${pagar ? 'Empezar mi app' : 'Escríbenos'}">${form}</aside>
 </div></section>
 <section class="am-lim"><div class="marco">
   <h2 class="t-h2">Lo que incluye tu mensualidad</h2>
@@ -95,7 +99,8 @@ ${seccionFaq({ titulo: 'Antes de empezar', items: FAQ.map(([q, a]) => `<details>
   });
 }
 
-const CSS = `.am-hero{padding:clamp(12px,3vw,40px) 0 clamp(40px,5vw,64px)}
+const CSS = `${CSS_PLATIQUEMOS}
+.am-hero{padding:clamp(12px,3vw,40px) 0 clamp(40px,5vw,64px)}
 .am-g{display:grid;gap:28px 56px;align-items:start}@media(min-width:980px){.am-g{grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr)}}
 .am-g>*{min-width:0}
 .am-chip{display:inline-flex;margin-top:14px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--morado-suave);color:var(--morado)}
