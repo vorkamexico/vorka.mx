@@ -5,6 +5,7 @@ export const COLORES_APP = {
   paa: ['#4A1561', '#8E3FB0'],
   unam: ['#12306B', '#2F6FD6'],
   ecoems: ['#11593A', '#2E9E68'],
+  'piense-ii': ['#7A4B00', '#D18E12'],
   'prepa-ug': ['#9A3412', '#EA7A2E'],
   ipn: ['#5A1230', '#A3305C'],
   'exani-ii': ['#2E2A7A', '#5B54D6'],

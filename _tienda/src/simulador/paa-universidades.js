@@ -83,7 +83,7 @@ export const UNIVERSIDADES = {
       { p: '¿Puedo usar la PAA que presenté en otra universidad?', r: 'No. El Artículo 43 dice que la PAA solo es válida para el dictamen si la aplicó un campus o sede del Tecnológico de Monterrey. Lo que sí aceptan como equivalente es el SAT o el ACT (Artículo 3).' },
       { p: '¿Cuánto tiempo vale mi PAA en el Tec?', r: 'Tres semestres consecutivos e inmediatos a partir del periodo para el que solicitaste admisión (Artículo 44). El SAT y el ACT valen dos años desde que los presentas (Artículo 47).' },
       { p: '¿Cuántas veces puedo presentar la PAA?', r: 'Máximo tres: la segunda con al menos un mes de diferencia y la tercera con al menos tres meses después de la segunda (Artículo 46).' },
-      { p: '¿Qué examen pide el Tec para la prepa?', r: 'Para preparatoria, la prueba institucional es la PIENSE II, no la PAA (Artículo 3). Nuestro simulador es de la PAA, para entrar a profesional.' },
+      { p: '¿Qué examen pide el Tec para la prepa?', r: 'Para preparatoria, la prueba institucional es la PIENSE II, no la PAA (Artículo 3). Este simulador es de la PAA, para entrar a profesional; para PrepaTec tenemos el Simulador PIENSE II, en vorka.mx/simulador-piense-ii.' },
       { p: '¿El simulador de Vorka es la PAA oficial?', r: 'No. Es un simulador de práctica con reactivos originales y un puntaje estimado para orientar tu estudio. La PAA es una prueba del College Board. No estamos afiliados al Tecnológico de Monterrey ni al College Board.' },
     ],
   },

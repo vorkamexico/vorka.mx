@@ -14,6 +14,7 @@ export const MARCAS = {
   'simulador-ipn': ['#7A1C42', 'Simulador IPN', 'Practica para el IPN [con el peso de tu área.]', ['Preguntas **distintas** en cada intento', '**3** áreas', '**140** reactivos en 3 h']],
   'simulador-exani-ii': ['#3F38B5', 'Simulador EXANI-II', 'Un solo simulador [para tu universidad.]', ['Preguntas **distintas** en cada intento', '**10** módulos', '**168** reactivos en 4.5 h']],
   'simulador-excoba': ['#0B7285', 'Simulador EXCOBA', 'Para la UAQ y la UG, [con las asignaturas de tu carrera.]', ['Preguntas **distintas** en cada intento', '**9** asignaturas', '**180** preguntas por examen']],
+  'simulador-piense-ii': ['#B7791F', 'Simulador PIENSE II', 'Prepárate para el PIENSE II [de PrepaTec.]', ['Preguntas **distintas** en cada intento', '**4** pruebas', '**154** ejercicios en 2 h 35 min']],
   'simulador-prepa-ug': ['#2B8A3E', 'Simulador prepa UG', 'Prepárate para el EXANI-I [de la prepa de la UG.]', ['Preguntas **distintas** en cada intento', '**5** áreas', '**160** reactivos en 4.5 h']],
   brindi: ['#8A2E4A', 'Brindi', 'Tu invitación digital, [lista en minutos.]', ['**6** diseños premium', 'Confirmaciones **al momento**', 'Pase con **QR**']],
   cupo: ['#6D28D9', 'Cupo', 'Tu evento, con registro [y entrada con QR.]', ['**Gratis** hasta 30 personas', 'Cover **sin comisión**', 'Check-in con **QR**']],

@@ -29,6 +29,7 @@ const UNIVERSIDAD = [
 ];
 const PREPA = [
   ['simulador-ecoems', 'Simulador ECOEMS', 'Para la prepa de la UNAM y las vocacionales del IPN (CECyT y CET).', '128 reactivos en 3 horas · 10 materias'],
+  ['simulador-piense-ii', 'Simulador PIENSE II', 'La prueba del College Board para entrar a PrepaTec y otras prepas.', '154 ejercicios en 2 h 35 min · 4 pruebas'],
   ['simulador-prepa-ug', 'Simulador prepa UG', 'EXANI-I para el bachillerato de la Universidad de Guanajuato.', '160 reactivos en 4 horas y media · 5 áreas'],
 ];
 export const PAQUETES = ['simuladores-universidad', 'simuladores-unam-ipn', 'simuladores-paa-unam', 'simuladores-paa-ipn'];

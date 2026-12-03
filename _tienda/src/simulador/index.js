@@ -6,6 +6,7 @@
 //   vorka.mx/simulador-ipn   → ipn.js (nivel superior del IPN, 3 áreas; banco de los de UNAM y PAA)
 //   vorka.mx/simulador-exani-ii → exani-ii.js (licenciatura en las universidades que usan EXANI-II; 2 módulos a elegir, 3 opciones)
 //   vorka.mx/simulador-excoba → excoba.js (licenciatura en la UAQ y la UG; 3 asignaturas a elegir, respuesta semiconstruida)
+//   vorka.mx/simulador-piense-ii → piense-ii.js (PrepaTec y otras prepas; 4 pruebas del College Board, 4 o 5 opciones)
 // Para sumar uno nuevo: su configuración, su banco y sus productos en D1 (con contenido.acceso.app = su ruta sin "/").
 import { PAA } from './paa.js';
 import { UNAM } from './unam.js';
@@ -21,9 +22,11 @@ import { paginaAciertosIpn, paginaCarreraIpn } from './ipn-aciertos.js';
 import { EXCOBA } from './excoba.js';
 import { paginaExaniUniversidad, paginaSelector } from './exani-universidades.js';
 import { paginaExcobaUniversidad } from './excoba-universidades.js';
+import { PIENSE_II } from './piense-ii.js';
+import { paginaPienseEscuela } from './piense-escuelas.js';
 
 // Se arma al usarse (no al cargar el módulo): los simuladores importan la tienda, que a su vez importa este archivo
-export const simuladores = () => [PAA, UNAM, ECOEMS, PREPA_UG, IPN, EXANI_II, EXCOBA];
+export const simuladores = () => [PAA, UNAM, ECOEMS, PREPA_UG, IPN, EXANI_II, EXCOBA, PIENSE_II];
 export const simuladorDe = app => simuladores().find(s => s.APP === app) || null;
 // Simulador al que da acceso un producto (por su contenido en D1), o null
 export const simuladorDeContenido = contenido => {
@@ -67,6 +70,12 @@ export async function rutasSimulador(req, env, url) {
   if (e && (req.method === 'GET' || req.method === 'HEAD')) {
     const r = await paginaExcobaUniversidad(env, e[1]);
     if (r) return e[2] ? r : Response.redirect(`${url.origin}/simulador-excoba/${e[1]}/`, 301);
+  }
+  // PIENSE II: una página por escuela (/simulador-piense-ii/prepatec/)
+  const pz = url.pathname.match(/^\/simulador-piense-ii\/(prepatec)(\/?)$/);
+  if (pz && (req.method === 'GET' || req.method === 'HEAD')) {
+    const r = await paginaPienseEscuela(env, pz[1]);
+    if (r) return pz[2] ? r : Response.redirect(`${url.origin}/simulador-piense-ii/${pz[1]}/`, 301);
   }
   for (const s of simuladores()) { const r = await s.rutas(req, env, url); if (r) return r; }
   return null;
