@@ -68,6 +68,13 @@ describe('Simulador EXANI-II · examen', () => {
 });
 
 describe('EXANI-II por universidad', () => {
+  it('todas las facultades de la UANL tienen su pareja en el simulador (Derecho, Literatura, Filosofía y Psicología incluidas)', () => {
+    for (const [c, p] of UNIVERSIDADES.uanl.modulos) expect(p, c).toBeTruthy();
+    for (const m of ['derecho', 'literatura', 'filosofia', 'psicologia']) {
+      expect(MODULOS.map(x => x[0])).toContain(m);
+      expect(REACTIVOS.filter(r => r.seccion === m).length, m).toBe(50);
+    }
+  });
   it('cada universidad tiene página con fuente oficial y sus módulos apuntan a parejas del simulador', async () => {
     const parejas = new Set(PAREJAS.map(p => p[0]));
     for (const [k, u] of Object.entries(UNIVERSIDADES)) {

@@ -22,6 +22,10 @@ conocimientos disciplinares de 24** (los elige la universidad según la carrera)
 | `probabilidad_estadistica` | `pye` | 50 |
 | `administracion` | `adm` | 50 |
 | `historia` | `his` | 50 |
+| `derecho` | `der` | 50 |
+| `literatura` | `lit` | 50 |
+| `filosofia` | `fil` | 50 |
+| `psicologia` | `psi` | 50 |
 
 El nivel es **fin de bachillerato** (17–18 años; plan de estudios de bachillerato de la SEP / programas de bachillerato
 general). **No se copia ni se parafrasea ningún reactivo, texto o ejemplo** de guías de CENEVAL, de universidades, libros,
@@ -129,6 +133,22 @@ entorno, FODA), `adm_finanzas` (12: conceptos contables básicos, costos, punto 
 **historia** (`his`, 50): `his_mexico_antiguo` (10: Mesoamérica y conquista), `his_novohispano_independencia` (10),
 `his_mexico_xix` (10: Reforma, intervenciones, Porfiriato), `his_mexico_xx` (10: Revolución y México contemporáneo),
 `his_universal` (10: revoluciones liberales, guerras mundiales, Guerra Fría). Solo fechas y hechos indiscutibles.
+
+Los 4 siguientes siguen el temario oficial de CENEVAL (edición de junio de 2025) y completan las parejas de la UANL:
+
+**derecho** (`der`, 50): `der_nociones` (12: acepciones, normas de conducta), `der_fuentes_proceso` (9: fuentes y proceso
+judicial), `der_privado` (15: laboral, civil y familiar, bienes y atributos de la persona, mercantil), `der_publico` (14:
+constitucional, penal, administrativo). Sin cifras que cambian ni artículos dudosos.
+
+**literatura** (`lit`, 50): `lit_clasica_medieval`, `lit_renacimiento_neoclasico`, `lit_romanticismo_realismo` (5 c/u),
+`lit_vanguardias_contemporanea` (6), `lit_narrativo` (8), `lit_lirico` (8), `lit_dramatico` (7), `lit_ensayo` (6).
+Fragmentos propios o de dominio público; nada de citar autores con derechos vigentes.
+
+**filosofia** (`fil`, 50): `fil_origen` (8), `fil_sentido_vida` (7), `fil_mexicana` (6), `fil_problemas_contemporaneos`
+(12), `fil_si_mismo_otros` (8), `fil_identidad_nacional` (9). Atribuciones de manual; neutral en política y religión.
+
+**psicologia** (`psi`, 50): `psi_sistema_nervioso` (10), `psi_procesos` (10), `psi_motivacion_personalidad` (9),
+`psi_precientifica` (7), `psi_corrientes` (9), `psi_especializacion` (5). Nada de diagnóstico ni consejo clínico.
 
 ## Reglas de calidad (obligatorias)
 
