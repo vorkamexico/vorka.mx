@@ -26,15 +26,21 @@ import { TEMAS_ARITMETICA, REACTIVOS_ARITMETICA } from './exani-ii/aritmetica.js
 import { TEMAS_PROBABILIDAD_ESTADISTICA, REACTIVOS_PROBABILIDAD_ESTADISTICA } from './exani-ii/probabilidad_estadistica.js';
 import { TEMAS_ADMINISTRACION, REACTIVOS_ADMINISTRACION } from './exani-ii/administracion.js';
 import { TEMAS_HISTORIA, REACTIVOS_HISTORIA } from './exani-ii/historia.js';
+import { TEMAS_DERECHO, REACTIVOS_DERECHO } from './exani-ii/derecho.js';
+import { TEMAS_LITERATURA, REACTIVOS_LITERATURA } from './exani-ii/literatura.js';
+import { TEMAS_FILOSOFIA, REACTIVOS_FILOSOFIA } from './exani-ii/filosofia.js';
+import { TEMAS_PSICOLOGIA, REACTIVOS_PSICOLOGIA } from './exani-ii/psicologia.js';
 
 const TEMAS = { ...TEMAS_COMPRENSION_LECTORA, ...TEMAS_REDACCION_INDIRECTA, ...TEMAS_PENSAMIENTO_MATEMATICO, ...TEMAS_INGLES,
   ...TEMAS_CIENCIAS_EXPERIMENTALES, ...TEMAS_CIENCIAS_SOCIALES, ...TEMAS_BIOLOGIA, ...TEMAS_CIENCIAS_SALUD, ...TEMAS_QUIMICA,
-  ...TEMAS_FISICA, ...TEMAS_ARITMETICA, ...TEMAS_PROBABILIDAD_ESTADISTICA, ...TEMAS_ADMINISTRACION, ...TEMAS_HISTORIA };
+  ...TEMAS_FISICA, ...TEMAS_ARITMETICA, ...TEMAS_PROBABILIDAD_ESTADISTICA, ...TEMAS_ADMINISTRACION, ...TEMAS_HISTORIA,
+  ...TEMAS_DERECHO, ...TEMAS_LITERATURA, ...TEMAS_FILOSOFIA, ...TEMAS_PSICOLOGIA };
 const TEXTOS = { ...TEXTOS_COMPRENSION_LECTORA, ...TEXTOS_INGLES };
 const REACTIVOS = [...REACTIVOS_COMPRENSION_LECTORA, ...REACTIVOS_REDACCION_INDIRECTA, ...REACTIVOS_PENSAMIENTO_MATEMATICO,
   ...REACTIVOS_INGLES, ...REACTIVOS_CIENCIAS_EXPERIMENTALES, ...REACTIVOS_CIENCIAS_SOCIALES, ...REACTIVOS_BIOLOGIA,
   ...REACTIVOS_CIENCIAS_SALUD, ...REACTIVOS_QUIMICA, ...REACTIVOS_FISICA, ...REACTIVOS_ARITMETICA,
-  ...REACTIVOS_PROBABILIDAD_ESTADISTICA, ...REACTIVOS_ADMINISTRACION, ...REACTIVOS_HISTORIA];
+  ...REACTIVOS_PROBABILIDAD_ESTADISTICA, ...REACTIVOS_ADMINISTRACION, ...REACTIVOS_HISTORIA,
+  ...REACTIVOS_DERECHO, ...REACTIVOS_LITERATURA, ...REACTIVOS_FILOSOFIA, ...REACTIVOS_PSICOLOGIA];
 
 // ---------- secciones ----------
 // [id, nombre, color, qué evalúa, reactivos en el examen, fracción en lecturas]
@@ -56,6 +62,10 @@ export const MODULOS = [
   ['probabilidad_estadistica', 'Probabilidad y estadística', 'tinta', 'Estadística descriptiva, dispersión, técnicas de conteo y probabilidad.'],
   ['administracion', 'Administración', 'morado', 'Fundamentos, proceso administrativo, la empresa y sus áreas, costos y finanzas básicas.'],
   ['historia', 'Historia', 'morado', 'Historia de México de Mesoamérica a nuestros días e historia universal moderna y contemporánea.'],
+  ['derecho', 'Derecho', 'tinta', 'Nociones de Derecho, normas y fuentes, proceso judicial, y ramas: laboral, civil, mercantil, constitucional, penal y administrativo.'],
+  ['literatura', 'Literatura', 'morado', 'Corrientes de la Antigüedad a hoy, y géneros: narrativo, lírico con figuras retóricas, dramático y ensayo.'],
+  ['filosofia', 'Filosofía', 'tinta', 'Origen y ramas de la filosofía, buena vida y justicia, filosofía mexicana, problemas contemporáneos e identidad nacional.'],
+  ['psicologia', 'Psicología', 'verde', 'Sistema nervioso y endocrino, memoria, atención y aprendizaje, motivación y personalidad, corrientes y áreas de la psicología.'],
 ];
 const MOD = Object.fromEntries(MODULOS.map(m => [m[0], m]));
 export const NOMBRE_MODULO = Object.fromEntries(MODULOS.map(m => [m[0], m[1]]));
@@ -80,6 +90,11 @@ export const PAREJAS = [
   ['cex-fis', 'ciencias_experimentales', 'fisica'],
   ['cso-adm', 'ciencias_sociales', 'administracion'],
   ['cso-his', 'ciencias_sociales', 'historia'],
+  ['der-his', 'derecho', 'historia'],
+  ['lit-his', 'literatura', 'historia'],
+  ['fil-his', 'filosofia', 'historia'],
+  ['psi-sal', 'psicologia', 'ciencias_salud'],
+  ['psi-pye', 'psicologia', 'probabilidad_estadistica'],
 ];
 export const nombrePareja = id => { const p = PAREJAS.find(x => x[0] === id); return p ? `${NOMBRE_MODULO[p[1]]} + ${NOMBRE_MODULO[p[2]]}` : ''; };
 
@@ -143,7 +158,7 @@ const FAQ = [
   { p: '¿Qué es el EXANI-II?', r: `Es el examen de admisión a licenciatura de CENEVAL. Lo usan muchas universidades públicas, entre ellas la BUAP, la UANL, la UADY, la UAA y la UAdeC. Según la página oficial de CENEVAL, se presenta en una sola sesión de máximo ${HORAS} y cada pregunta tiene tres opciones. Cada universidad publica su propia convocatoria con fechas, sedes y costo.` },
   { p: '¿Qué viene en el examen?', r: 'Tres áreas para todos: Comprensión lectora (30 reactivos), Redacción indirecta (30) y Pensamiento matemático (30). Dos módulos de conocimientos disciplinares de 24 reactivos, que elige tu universidad según la carrera. Y Inglés (30), que es diagnóstico. El puntaje global sale de las tres áreas y los dos módulos: 138 reactivos.' },
   { p: '¿Cuáles módulos me tocan?', r: 'Los elige tu universidad según tu carrera. Por ejemplo, en la UANL Medicina pide Biología y Ciencias de la salud, y Contaduría pide Administración y Probabilidad y estadística. En <a href="/simulador-exani-ii/universidades/">¿Cuál te sirve?</a> eliges tu universidad y te decimos qué módulos pide, con la fuente oficial. Dentro del simulador cambias tus módulos cuando quieras.' },
-  { p: '¿Qué módulos trae el simulador?', r: `Los 2 módulos generales (Ciencias experimentales y Ciencias sociales) y 8 específicos: Biología, Ciencias de la salud, Química, Física, Aritmética, Probabilidad y estadística, Administración e Historia. Son los que más piden las universidades. Si tu carrera pide otro (por ejemplo Derecho o Psicología), practica las tres áreas comunes y el Inglés, que son ${COMUNES.reduce((t, s) => t + s[4], 0) + INGLES[4]} de los ${EXAMEN_REACTIVOS} reactivos, y escríbenos: estamos sumando módulos.` },
+  { p: '¿Qué módulos trae el simulador?', r: `Los 2 módulos generales (Ciencias experimentales y Ciencias sociales) y 12 específicos: Biología, Ciencias de la salud, Química, Física, Aritmética, Probabilidad y estadística, Administración, Historia, Derecho, Literatura, Filosofía y Psicología. Son los que más piden las universidades y cubren todas las facultades de la UANL. Si tu carrera pide otro, practica las tres áreas comunes y el Inglés, que son ${COMUNES.reduce((t, s) => t + s[4], 0) + INGLES[4]} de los ${EXAMEN_REACTIVOS} reactivos, y escríbenos: estamos sumando módulos.` },
   { p: '¿Sirve para la BUAP?', r: 'Sí, con un matiz. La BUAP aplica el EXANI-II-EPIU desde casa: las tres áreas comunes, el Inglés, uno de los módulos generales (Ciencias sociales o Ciencias experimentales), un módulo propio del área de tu carrera y una sección de habilidades blandas. El simulador trae las tres áreas, el Inglés y los dos módulos generales tal cual; el módulo de área de la BUAP no tiene equivalente exacto, así que te sugerimos el más cercano. Los detalles están en <a href="/simulador-exani-ii/buap/">EXANI-II BUAP</a>.' },
   { p: '¿Cuántos aciertos necesito?', r: 'No hay un número único: cada universidad pone su corte y cambia cada año y por carrera. El simulador te da tus aciertos totales y, aparte, los aciertos sin Inglés, que es lo que cuenta para el puntaje global. Ponte una meta y mide qué tan cerca estás en cada simulacro.' },
   { p: '¿El simulador es el examen oficial?', r: 'No. Es un simulador de práctica de Vorka México con reactivos originales que siguen la estructura del EXANI-II y el temario de bachillerato. No está afiliado a CENEVAL ni a ninguna universidad, y los aciertos son una estimación para orientar tu estudio: no es el Índice CENEVAL.' },
