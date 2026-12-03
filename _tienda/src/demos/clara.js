@@ -33,7 +33,7 @@ export default {
 .cl-alc.neg .cl-grande{color:var(--cl-out)}
 .cl-enlace{color:var(--cl-acc-t);font-weight:600;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
 .cl-tudin{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:12px 0 2px;border-top:1px solid var(--cl-line);text-align:left}
-.cl-tudin .cl-crece{display:grid}.cl-tudin b{font-size:20px;font-weight:700}
+.cl-tudin{background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit;cursor:pointer}.cl-tudin .cl-sig{font-size:22px;color:var(--cl-fg2,#777);margin-left:-4px}.cl-tudin .cl-crece{display:grid}.cl-tudin b{font-size:20px;font-weight:700}
 .cl-ico{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--cl-bg2);color:var(--cl-fg2)}
 .cl-ico svg{width:20px;height:20px}
 .cl-ico.ok{background:var(--cl-in-s);color:var(--cl-in)}.cl-ico.in{background:var(--cl-in-s);color:var(--cl-in)}
@@ -42,7 +42,7 @@ export default {
 .cl-der{display:grid;justify-items:end;gap:4px}.cl-der b{font-size:16px}
 .cl-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--cl-bg2);color:var(--cl-fg2);white-space:nowrap}
 .cl-chip.aviso{background:var(--cl-warn-s);color:var(--cl-warn)}.cl-chip.bueno{background:var(--cl-in-s);color:var(--cl-in)}
-.cl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;font-weight:700;background:var(--cl-bg2);color:var(--cl-fg)}
+.cl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;white-space:nowrap;border-radius:999px;font-weight:700;background:var(--cl-bg2);color:var(--cl-fg)}
 .cl-btn.prim{background:var(--cl-acc);color:#fff}.cl-btn.bloque{width:100%}.cl-btn svg{width:20px;height:20px}
 .cl-btn:disabled{opacity:.45;cursor:default}
 .cl-dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -178,8 +178,8 @@ const filaMov=m=>{const c=catDe(m.cat),tit=m.tipo==='gasto'?c[1]:m.tipo==='ingre
 function pintarHoy(){const a=alcanza(),falta=a.libre<0,dP=dias(HOY,T.pago),cerca=!T.pagada&&dP<=5;
   const hero='<section class="cl-card cl-alc'+(falta?' neg':'')+'" aria-label="¿Me alcanza?"><p class="cl-etq">'+(falta?'Te faltan':'Te alcanzan')+'</p>'
     +'<p class="cl-grande num">'+(falta?pc(-a.libre):pc(a.porDia)+'<small>al día</small>')+'</p><p class="cl-mini">'+(falta?'para cubrir tus pagos antes '+fFrase(ING).replace(/^el /,'del '):'hasta '+fFrase(ING)+' · '+(a.dias===1?'1 día':a.dias+' días'))+'</p>'
-    +'<button type="button" class="cl-enlace" id="cl-calc">Ver cómo se calcula</button>'
-    +'<div class="cl-tudin"><span class="cl-crece"><span class="cl-etq" style="font-size:14px;color:var(--cl-fg)">Tu dinero</span><span class="cl-mini">Efectivo '+PC(S.ef)+' · Débito '+PC(S.db)+'</span></span><b class="num">'+PC(S.ef+S.db)+'</b></div></section>';
+    +'<button type="button" class="cl-enlace" id="cl-calc">'+(falta?'Ver qué debes':'Ver de dónde sale')+'</button>'
+    +'<button type="button" class="cl-tudin" id="cl-calc2"><span class="cl-crece"><span class="cl-etq" style="font-size:14px;color:var(--cl-fg)">Tu dinero</span><span class="cl-mini">Efectivo '+PC(S.ef)+' · Débito '+PC(S.db)+'</span></span><b class="num">'+PC(S.ef+S.db)+'</b><span class="cl-sig" aria-hidden="true">›</span></button></section>';
   const sigue=T.pagada?'<button type="button" class="cl-card cl-fila" data-ver="tarjeta" style="text-align:left;width:100%"><span class="cl-ico ok">'+ic(I.check)+'</span><span class="cl-crece"><b>'+T.alias+': pagada</b><p class="cl-mini" style="margin-top:2px">Tu siguiente fecha para pagar es '+fFrase(mas(T.prox,DESPUES))+'.</p></span></button>'
     :'<section class="cl-card" aria-label="Próximo pago" style="display:grid;gap:12px"><div class="cl-fila"><span class="cl-ico">'+ic(I.calendario)+'</span><div class="cl-crece"><p class="cl-etq">Próximo pago · '+T.alias+'</p><p><b>'+cap(fCorta(T.pago))+'</b></p></div><div class="cl-der"><b class="num">'+P(pendiente())+'</b>'+(cerca?'<span class="cl-chip aviso">'+(dP<=0?'Hoy':dP===1?'Mañana':'En '+dP+' días')+'</span>':'')+'</div></div>'
      +'<div class="cl-dos"><button type="button" class="cl-btn prim" id="cl-ya">'+ic(I.check)+'Ya pagué</button><button type="button" class="cl-btn" data-ver="tarjeta">Ver detalle</button></div></section>';
@@ -218,52 +218,22 @@ function hoja(html,label){cerrar();velo=document.createElement('div');velo.class
 function cerrar(){if(velo){velo.remove();velo=null}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
 const cabeza=t=>'<div class="cl-fila" style="margin-bottom:12px"><h2 class="cl-crece" style="margin:0;font-size:20px">'+t+'</h2><button type="button" class="cl-x" data-cerrar aria-label="Cerrar">'+ic(I.x)+'</button></div>';
-function hojaCalculo(){const a=alcanza(),r=(t,v,c)=>'<div class="r '+(c||'')+'"><span>'+t+'</span><b class="num">'+v+'</b></div>';
-  hoja(cabeza('Cómo se calcula')+'<div class="cl-compara">'+r('Tienes hoy (efectivo y débito)',P(a.bolsillo))+a.pagos.map(p=>r('Pago de '+p.alias,P(-p.monto))).join('')
-    +r(a.libre<0?'Te faltan':'Libre',P(Math.abs(a.libre)),'total')+(a.libre>=0?r('÷ '+(a.dias===1?'1 día':a.dias+' días')+' hasta '+fFrase(ING),P(Math.floor(a.libre/a.dias))+' al día','total'):'')+'</div>'
-    +'<p class="cl-ayuda" style="margin-top:14px">Solo contamos los pagos de tarjeta que vencen antes de que te llegue dinero'+(a.pagos.length?'':': el de '+T.alias+' vence '+fFrase(T.pago)+', después de tu quincena')+'. Tu próximo ingreso es '+fFrase(ING)+'.</p>','Cómo se calcula')}
-function hojaYa(){let de='debito';
-  const h=hoja(cabeza('Ya pagué '+T.alias)+'<div class="cl-pila"><div class="cl-compara"><div class="r"><span>Fecha para pagar</span><b>'+fTexto(T.pago)+'</b></div><div class="r"><span>Pago para no generar intereses</span><b class="num">'+P(T.sinInt)+'</b></div></div>'
-    +'<div><p class="cl-etq" style="margin-bottom:8px">¿De dónde salió el dinero?</p><div class="cl-seg" role="group" aria-label="¿De dónde salió el dinero?"><button type="button" data-de="debito" aria-pressed="true">Débito</button><button type="button" data-de="efectivo" aria-pressed="false">Efectivo</button></div></div>'
-    +'<button type="button" class="cl-btn prim bloque cl-guardar" id="cl-todo">'+ic(I.check)+'Pagué todo · '+pc(T.sinInt)+'</button><p class="cl-ayuda" id="cl-t-todo"></p></div>','Ya pagué');
-  const ex=()=>{h.querySelector('#cl-t-todo').textContent='Anotamos un pago de '+pesos(T.sinInt)+(de==='debito'?' de tu débito':' en efectivo')+' con fecha de hoy y la marcamos como pagada.'};ex();
-  h.addEventListener('click',e=>{const b=e.target.closest('[data-de]');if(b){de=b.dataset.de;h.querySelectorAll('[data-de]').forEach(x=>x.setAttribute('aria-pressed',x===b));ex()}
-    if(e.target.closest('#cl-todo')){const m={id:sigId++,tipo:'pago',monto:T.sinInt,metodo:de,fecha:HOY,nuevo:1};movs.unshift(m);S[de==='debito'?'db':'ef']-=T.sinInt;T.saldo-=T.sinInt;T.pagada=true;cerrar();
-      toast(T.alias+': pagada ✓',()=>{movs.shift();S[de==='debito'?'db':'ef']+=T.sinInt;T.saldo+=T.sinInt;T.pagada=false});render()}})}
-function hojaAnotar(tipo){let monto='',metodo=S.ult.metodo,cat=S.ult.cat;if(tipo!=='gasto'&&metodo==='tarjeta')metodo='efectivo';
-  const h=hoja('<div class="cl-fila"><div class="cl-seg cl-crece" role="group" aria-label="Tipo"><button type="button" data-tipo="gasto">Gasto</button><button type="button" data-tipo="ingreso">Ingreso</button></div><button type="button" class="cl-x" data-cerrar aria-label="Cerrar">'+ic(I.x)+'</button></div>'
-    +'<p class="cl-pm num" id="cl-pm" aria-live="polite"></p><p class="cl-etq" id="cl-t-met" style="text-align:center"></p><div class="cl-metodo" id="cl-met" role="group" aria-labelledby="cl-t-met"></div>'
-    +'<div class="cl-tec">'+['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>'<button type="button" data-k="'+k+'" aria-label="'+(k==='⌫'?'Borrar':k)+'">'+(k==='⌫'?ic(I.borrar):k)+'</button>').join('')+'</div>'
-    +'<div id="cl-dest"></div><div id="cl-av"></div><button type="button" class="cl-btn prim bloque cl-guardar" id="cl-guardar" disabled>Escribe el monto</button>','Anotar');
-  const pintar=()=>{h.dataset.tipo=tipo;const n=Number(monto.replace(/\\.$/,''))||0,c=Math.round(n*100);
-    h.querySelectorAll('[data-tipo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tipo===tipo));
-    const pm=h.querySelector('#cl-pm');pm.textContent=monto?'$'+n.toLocaleString('es-MX',{maximumFractionDigits:2})+(monto.endsWith('.')?'.':''):'$0';pm.classList.toggle('si',!!monto);
-    h.querySelector('#cl-t-met').textContent=tipo==='gasto'?'¿Con qué pagaste?':'¿Dónde lo recibiste?';
-    const ops=[['efectivo','Efectivo',I.efectivo],['debito','Débito',I.debito]].concat(tipo==='gasto'?[['tarjeta',T.alias,I.tarjeta]]:[]);
-    h.querySelector('#cl-met').innerHTML=ops.map(o=>'<button type="button" data-m="'+o[0]+'" aria-pressed="'+(o[0]===metodo)+'">'+ic(o[2])+'<span>'+o[1]+'</span></button>').join('');
-    h.querySelector('#cl-dest').innerHTML=tipo==='gasto'?'<p class="cl-etq" style="margin:8px 4px">Categoría</p><div class="cl-cats" role="radiogroup" aria-label="Categoría">'+CATS.map(x=>'<button type="button" role="radio" data-cat="'+x[0]+'" aria-checked="'+(x[0]===cat)+'"><span class="cl-ico">'+ic(I[x[0]])+'</span>'+x[1]+'</button>').join('')+'</div>':'';
-    const queda=T.lim-T.saldo-c;h.querySelector('#cl-av').innerHTML=tipo==='gasto'&&metodo==='tarjeta'&&c&&(queda<0||Math.round((T.saldo+c)/T.lim*100)>30)?'<p class="cl-aviso-c">'+(queda<0?'No te alcanza el disponible de '+T.alias+'.':'Con esta compra usarías el '+Math.round((T.saldo+c)/T.lim*100)+' % de tu límite. Lo sano es menos del 30 %.')+'</p>':'';
-    const g=h.querySelector('#cl-guardar');g.disabled=!(c>0);g.textContent=c>0?'Guardar '+tipo+' de '+pc(c):'Escribe el monto'};
-  h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.tipo){tipo=b.dataset.tipo;if(tipo!=='gasto'&&metodo==='tarjeta')metodo='efectivo'}
-    else if(b.dataset.m)metodo=b.dataset.m;else if(b.dataset.cat)cat=b.dataset.cat;
-    else if(b.dataset.k){const k=b.dataset.k;if(k==='⌫')monto=monto.slice(0,-1);else if(k==='.'){if(!monto.includes('.'))monto=(monto||'0')+'.'}else if(!(monto.includes('.')&&monto.split('.')[1].length>=2)&&monto.replace('.','').length<7)monto=(monto==='0'?'':monto)+k}
-    else if(b.id==='cl-guardar'){guardar();return}else return;pintar()});
-  const guardar=()=>{const c=Math.round((Number(monto)||0)*100);if(!c)return;const m={id:sigId++,tipo:tipo,cat:tipo==='gasto'?cat:null,monto:c,metodo:metodo,fecha:HOY,nuevo:1};
-    movs.forEach(x=>x.nuevo=0);movs.unshift(m);aplicar(m,1);if(tipo==='gasto')S.ult={metodo:metodo,cat:cat};cerrar();
-    const como=metodo==='tarjeta'?'con '+T.alias:metodo==='debito'?'con débito':'en efectivo';
-    toast((tipo==='gasto'?'Gasto':'Ingreso')+' de '+pc(c)+' '+como+' guardado',()=>{movs.splice(movs.indexOf(m),1);aplicar(m,-1)});if(metodo==='tarjeta')S.punto=true;S.vista='hoy';render();scrollTo(0,0)};
-  pintar();setTimeout(()=>h.querySelector('.cl-x').focus({preventScroll:true}),40)}
-function aplicar(m,s){const c=m.monto*s;if(m.tipo==='ingreso'){if(m.metodo==='debito')S.db+=c;else S.ef+=c}
-  else if(m.metodo==='tarjeta'){T.saldo+=c;T.periodo+=c}else if(m.metodo==='debito')S.db-=c;else S.ef-=c}
-// aviso con Deshacer
+function hojaCalculo(){const a=alcanza(),falta=a.libre<0,r=(t,v,c)=>'<div class="r '+(c||'')+'"><span>'+t+'</span><b class="num">'+v+'</b></div>';
+  const deuda=p=>'<div class="r"><span><b>'+p.alias+'</b><br><small>Paga a más tardar '+fFrase(T.pago)+'</small></span><b class="num" style="color:var(--cl-out)"><span class="cl-neg">−</span>'+pesos(p.monto)+'</b></div>';
+  const otras=T.saldo>pendiente()&&!a.pagos.length?r(T.alias+' · vence '+fFrase(T.pago),P(T.saldo)):'';
+  hoja(cabeza(falta?'Por qué te faltan':'Tu saldo')+'<div class="cl-pila">'+(falta?'<p class="cl-t3" style="font-size:16px">Tienes '+pc(a.bolsillo)+' y tu pago de <b>'+T.alias+'</b> es de '+pc(a.pagos[0].monto)+'. Te faltan <b style="color:var(--cl-out)">'+pc(-a.libre)+'</b>.</p>':'')
+    +'<p class="cl-etq">Lo que tienes</p><div class="cl-compara">'+r('Efectivo',P(S.ef))+r('Débito',P(S.db))+r('Tu dinero',P(a.bolsillo),'total')+'</div>'
+    +'<p class="cl-etq">Lo que debes pagar antes '+fFrase(ING).replace(/^el /,'del ')+'</p><div class="cl-compara">'+(a.pagos.length?a.pagos.map(deuda).join(''):'<p class="cl-mini">Nada antes de tu quincena.</p>')+'</div>'
+    +'<div class="cl-compara">'+r(falta?'Te faltan':'Te queda libre',P(Math.abs(a.libre)),'total')+(!falta?r('÷ '+(a.dias===1?'1 día':a.dias+' días')+' hasta '+fFrase(ING),P(Math.floor(a.libre/a.dias))+' al día','total'):'')+'</div>'
+    +(otras?'<p class="cl-etq">Otras deudas de tarjeta</p><div class="cl-compara">'+otras+'</div>':'')
+    +'<p class="cl-ayuda">Toca tu saldo cuando quieras para ver qué debes y de dónde sale cada número.</p></div>',falta?'Por qué te faltan':'Tu saldo')}
 let tT,deshacer=null;
 function toast(t,fn){const el=$('.cl-toast');el.querySelector('span').textContent=t;deshacer=fn;el.querySelector('button').hidden=!fn;el.classList.add('ver');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('ver'),5000)}
 $('#cl-deshacer').onclick=()=>{if(deshacer){deshacer();deshacer=null;$('.cl-toast').classList.remove('ver');movs.forEach(x=>x.nuevo=0);render();avisoDemo('Listo, lo quitamos')}};
 // ---------- eventos ----------
 dm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('.cl-hoja'))return;
   if(b.dataset.anotar)hojaAnotar(b.dataset.anotar);else if(b.dataset.ver)ver(b.dataset.ver);
-  else if(b.id==='cl-calc')hojaCalculo();else if(b.id==='cl-ya')hojaYa()});
+  else if(b.id==='cl-calc'||b.id==='cl-calc2')hojaCalculo();else if(b.id==='cl-ya')hojaYa()});
 render();
 })();`,
 };

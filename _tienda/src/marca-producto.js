@@ -28,7 +28,7 @@ export const MARCAS = {
   'que-proyecto-social': ['#A8501F', '¿Qué proyecto social hago?', 'Tu proyecto social, [a tu medida.]', ['**14** preguntas · 4 min', 'De **5 a 8** proyectos', 'Versión **corta**']],
   'evaluacion-liderazgo': ['#5B2A63', 'Evaluación de liderazgo', 'Lo que crees de ti, [contra lo que has hecho.]', ['**80** preguntas · 25 min', '**12** dimensiones', '**2** aplicaciones']],
   portales: ['#0F5A8A', 'Portal', 'Tus propiedades, [en tu propio portal.]', ['Tu **portal** propio', 'Fotos y **ficha** por inmueble', 'Interesados por **WhatsApp**']],
-  clara: ['#1F5FD6', 'Clara', 'Tu dinero, claro. Anota todo [en segundos.]', ['**Efectivo**, débito y crédito', '**Sin** conectar tu banco', 'Desde **15** años']],
+  clara: ['#1F5FD6', 'Clara', 'La app para controlar tus gastos y [tu tarjeta.]', ['**Efectivo**, débito y crédito', '**Sin** conectar tu banco', 'Desde **15** años']],
   'idea-en-orden': ['#1F7A44', 'Kit Idea en Orden', 'Ordena tu idea y [planea tus próximos 7 días.]', ['Workbook **PDF** · 32 págs.', '**Word** y Excel', '**6** herramientas']],
   'idea-negocio': ['#5B2A9E', 'Kit Idea → Negocio', 'Valida tu idea con [clientes reales.]', ['Workbook **PDF** · 32 págs.', '**2** Excel', 'Incluye **Nivel 1**']],
 };
