@@ -11,6 +11,7 @@ import { sinInstalacion } from './suscripciones.js';
 import { refDeVisita, precio, seccionFaq } from './tienda.js';
 import { FLECHA, CHECK } from './marco.generado.js';
 import { barraCompra } from './barra-compra.js';
+import { waServicio, panelPlatiquemos, CSS_PLATIQUEMOS } from './servicios-wa.js';
 
 export const RUTA_PAGINA_WEB = '/tienda/pagina-web/';
 export const SLUG_PAGINA_WEB = 'pagina-web-mensual';
@@ -21,7 +22,7 @@ const INCLUYE = ['Diseño personalizado con tu logo, fotos y colores ($499, una 
 const FAQ = [
   ['¿Cómo pago el dominio?', 'Aparte, por transferencia a Vorka México. Después de suscribirte nos escribes por WhatsApp, te decimos el costo exacto de tu dominio (depende de la terminación, como .mx o .com) y te pasamos los datos. Se paga una vez al año.'],
   ['¿Cómo funciona el plan de 12 meses?', 'Tu suscripción se cobra cada mes en tu tarjeta. El diseño personalizado se paga una sola vez ($499) junto con tu primer mes. Si cancelas antes de los 12 meses, pagas los meses que falten. Si dejas de pagar, tu página se da de baja. Después de los 12 meses sigues mes con mes.'],
-  ['¿Qué pasa después de pagar?', 'Nos escribes por WhatsApp (el botón te llega por correo y aparece al terminar el pago), te pedimos tu logo, fotos y textos, diseñamos tu página y te la mostramos antes de publicarla.'],
+  ['¿Cómo empiezo?', 'Nos escribes por WhatsApp con los datos de tu negocio. Te decimos cómo quedaría y cuánto cuesta para tu caso, y te mandamos la liga para suscribirte. Después te pedimos tu logo, fotos y textos, diseñamos tu página y te la mostramos antes de publicarla.'],
   ['¿El dominio queda a mi nombre?', 'Lo registramos nosotros para darte el servicio completo. Si dejas el plan al corriente, te lo transferimos para que lo sigas usando. Si dejas de pagar, la página se da de baja y el dominio se queda con nosotros hasta que se liquide su pago anual o los meses que falten del plan.'],
   ['¿Dónde cambio mi tarjeta o cancelo?', 'En vorka.mx/tienda/suscripcion, con el correo con el que te suscribiste.'],
 ];
@@ -36,7 +37,10 @@ export async function paginaPaginaWeb(env, req, url) {
   const diseno = !social && p?.contenido?.suscripcion?.instalacion ? await one(env, 'SELECT precio_centavos FROM products WHERE id = ? AND activo = 1', p.contenido.suscripcion.instalacion) : null;
   if (p && !BOT.test(req.headers.get('user-agent') || '')) await registrarAnalitica(env, 'view_product', { product_id: p.id, ref_code: code }, req);
   const error = url.searchParams.get('error') || '';
-  const form = p ? `<form class="t-form t-compra" id="form-pagina-web" method="post" action="/api/checkout" novalidate${attrPlanesCarrito([p])}>
+  // Primero se platica por WhatsApp; la liga de pago (?pagar=1) la manda Vorka después. El cupón SOCIAL también la abre.
+  const pagar = url.searchParams.has('pagar') || !!social;
+  const form = !pagar ? panelPlatiquemos({ nombre: 'Tu página web', pasos: ['Nos cuentas de tu negocio por WhatsApp.', 'Te decimos cómo quedaría y cuánto cuesta para tu caso.', 'Te mandamos la liga para suscribirte y empezamos.'] })
+    : p ? `<form class="t-form t-compra" id="form-pagina-web" method="post" action="/api/checkout" novalidate${attrPlanesCarrito([p])}>
     ${code ? `<input type="hidden" name="ref" value="${esc(code)}">` : ''}
     ${social ? `<input type="hidden" name="codigo" value="${esc(social)}">` : ''}
     <div class="t-campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></div>
@@ -54,27 +58,28 @@ export async function paginaPaginaWeb(env, req, url) {
     ...(p ? { offers: { '@type': 'Offer', price: (p.precio_centavos / 100).toFixed(2), priceCurrency: 'MXN', url: `https://vorka.mx${RUTA_PAGINA_WEB}`,
       priceSpecification: { '@type': 'UnitPriceSpecification', price: (p.precio_centavos / 100).toFixed(2), priceCurrency: 'MXN', unitText: 'MONTH' } } } : {}) }];
   return pagina({ navActual: 'catalogo',
-    titulo: 'Tu página web por $499 al mes: suscríbete | Vorka México', ruta: RUTA_PAGINA_WEB, imagen: 'https://vorka.mx/assets/tienda/v3/pagina-web-og.jpg',
-    descripcion: 'Suscríbete a Tu página web: $499 al mes + $499 por el diseño personalizado, una sola vez. Hospedaje con SSL, cambios cada mes, botón de WhatsApp y alta en Google. El dominio se paga aparte.',
+    titulo: 'Tu página web: diseño y mantenimiento desde $499 al mes | Vorka México', ruta: RUTA_PAGINA_WEB, imagen: 'https://vorka.mx/assets/tienda/v3/pagina-web-og.jpg',
+    descripcion: 'La página web de tu negocio, diseñada, publicada y mantenida por Vorka, desde $499 al mes + diseño personalizado. Escríbenos por WhatsApp y te decimos cómo quedaría. Hospedaje con SSL, cambios cada mes, botón de WhatsApp y alta en Google. El dominio se paga aparte.',
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
     headers: cookie ? { 'set-cookie': cookie } : {}, script: SCRIPT,
     cuerpo: `<section class="pw-hero"><div class="marco pw-g">
   <div>
     <nav class="t-volver" aria-label="Ruta"><a href="/tienda/">Tienda</a> / Servicios</nav>
     <span class="pw-chip">Suscripción mensual</span>
-    <h1 class="t-h1">Tu página web por <span class="metal">${p ? precio(p).replace(' MXN', '') : '$499'} al mes.</span></h1>
-    <p class="t-lead">La diseñamos, la publicamos y la mantenemos por ti. Te suscribes aquí con tarjeta y empezamos por WhatsApp.</p>
+    <h1 class="t-h1">Tu página web desde <span class="metal">${p ? precio(p).replace(' MXN', '') : '$499'} al mes.</span></h1>
+    <p class="t-lead">La diseñamos, la publicamos y la mantenemos por ti. ${pagar ? 'Te suscribes aquí con tarjeta y empezamos por WhatsApp.' : 'Escríbenos por WhatsApp, nos cuentas de tu negocio y te decimos cómo quedaría.'}</p>
     <ul class="pw-inc">${INCLUYE.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
-    <p class="t-ya"><a href="/servicios/pagina-web/">Ver todo el detalle del servicio</a> · <a href="${WA_DUDA}" target="_blank" rel="noopener">¿Dudas? WhatsApp</a></p>
+    <p class="t-ya"><a href="/servicios/pagina-web/">Ver todo el detalle del servicio</a>${pagar ? ` · <a href="${WA_DUDA}" target="_blank" rel="noopener">¿Dudas? WhatsApp</a>` : ''}</p>
   </div>
-${barraCompra({ titulo: 'Tu página web', detalle: p ? `${precio(p)} al mes` : '', href: '#comprar', boton: 'Suscribirme' })}
-  <aside id="comprar" aria-label="Suscribirme">${form}</aside>
+${pagar ? barraCompra({ titulo: 'Tu página web', detalle: p ? `${precio(p)} al mes` : '', href: '#comprar', boton: 'Suscribirme' }) : barraCompra({ titulo: 'Tu página web', detalle: p ? `Desde ${precio(p)} al mes` : '', href: waServicio('Tu página web'), boton: 'WhatsApp' })}
+  <aside id="comprar" aria-label="${pagar ? 'Suscribirme' : 'Escríbenos'}">${form}</aside>
 </div></section>
-${seccionFaq({ titulo: 'Antes de suscribirte', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('') })}`,
+${seccionFaq({ titulo: pagar ? 'Antes de suscribirte' : 'Preguntas frecuentes', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('') })}`,
   });
 }
 
-const CSS = `.pw-hero{padding:clamp(12px,3vw,40px) 0 clamp(40px,5vw,64px)}
+const CSS = `${CSS_PLATIQUEMOS}
+.pw-hero{padding:clamp(12px,3vw,40px) 0 clamp(40px,5vw,64px)}
 .pw-g{display:grid;gap:28px 56px;align-items:start}@media(min-width:980px){.pw-g{grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr)}}
 .pw-g>*{min-width:0}
 .pw-chip{display:inline-flex;margin-top:14px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--morado-suave);color:var(--morado)}

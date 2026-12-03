@@ -56,7 +56,10 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('App a la medida', () => {
   it('la página muestra $1,500 hoy, $999 al mes, el plan de 12 meses y la autorización de marca; está en el catálogo y el sitemap', async () => {
-    const r = await pedir('/tienda/app-a-la-medida/');
+    const sin = await (await pedir('/tienda/app-a-la-medida/')).text();
+    expect(sin).toContain('Escríbenos por WhatsApp');
+    expect(sin).not.toContain('id="form-app-medida"');
+    const r = await pedir('/tienda/app-a-la-medida/?pagar=1');
     expect(r.status).toBe(200);
     const h = await r.text();
     expect(h).toContain('$1,500');

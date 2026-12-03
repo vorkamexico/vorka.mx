@@ -24,6 +24,7 @@ import { avisoCupon } from './cupones-regalo.js';
 import { oferta, ofertaSuscripcion, migas, ldScript } from './seo.js';
 import { resenasDe, ldResenas, seccionResenas } from './resenas.js';
 import { esSaas } from './creadores-saas.js';
+import { waServicio, ICO_WA } from './servicios-wa.js';
 import { precioIntervalo } from './modelo.js';
 export { seccionesCatalogo };
 
@@ -343,10 +344,6 @@ const CSS_VITRINA = `
 // necesidad que le toca; una categoría nueva desde el panel sale como su propio grupo, como antes.
 // Los ids de grupo siguen siendo los de las líneas (#examenes, #negocios…) para no romper ligas ni cupones por línea;
 // cada tarjeta guarda además su línea (data-l) para que el filtro de un cupón de Educación muestre también «Conócete».
-// «Que lo hagamos por ti» (página web, app a la medida…): no se compran desde la tarjeta. Cada negocio es distinto, así que
-// primero nos escriben por WhatsApp con un mensaje que ya pide lo que necesitamos saber (nunca llamadas).
-const waServicio = nombre => `https://wa.me/528117804869?text=${encodeURIComponent(`Hola Vorka, vengo de la tienda y me interesa: ${String(nombre).split(' · ')[0]}.\n\nLes cuento de mi negocio:\n• Nombre del negocio:\n• A qué se dedica:\n• Ciudad:\n• ¿Ya tiene página o redes? (pásenme la liga):\n• Lo que necesito:`)}`;
-const ICO_WA = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>';
 const PARA_TI = ['test-vocacional', 'que-proyecto-social', 'liderazgo', 'ruta'];
 const NECESIDADES = [
   { id: 'examenes', linea: 'Exámenes', titulo: 'Para tu examen de admisión', si: v => esSimulador(v.p),

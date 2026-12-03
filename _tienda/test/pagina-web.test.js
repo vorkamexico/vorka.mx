@@ -56,7 +56,15 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('Tu página web', () => {
   it('la página de compra muestra el precio, el plan de 12 meses y el dominio aparte; está en el catálogo', async () => {
-    const r = await pedir('/tienda/pagina-web/');
+    // Sin liga de pago: se platica primero por WhatsApp (mensaje con los datos del negocio), sin formulario de compra
+    const sin = await (await pedir('/tienda/pagina-web/')).text();
+    expect(sin).toContain('Escríbenos por WhatsApp');
+    expect(sin).toContain('wa.me/528117804869?text=');
+    expect(sin).toContain(encodeURIComponent('Nombre del negocio'));
+    expect(sin).not.toContain('id="form-pagina-web"');
+    expect(sin).not.toContain('tel:');
+    // Con la liga que manda Vorka (?pagar=1), el formulario de siempre
+    const r = await pedir('/tienda/pagina-web/?pagar=1');
     expect(r.status).toBe(200);
     const h = await r.text();
     expect(h).toContain('$499');
@@ -103,7 +111,7 @@ describe('Tu página web', () => {
     expect(p.get('line_items[1][price_data][unit_amount]')).toBeNull();
     expect(fila("SELECT monto_centavos FROM orders WHERE email = 'ong@correo.mx'").monto_centavos).toBe(49900);
     // Otro código no quita el diseño
-    const h2 = await (await pedir('/tienda/pagina-web/?cupon=OTRO')).text();
+    const h2 = await (await pedir('/tienda/pagina-web/?pagar=1&cupon=OTRO')).text();
     expect(h2).not.toContain('name="codigo"');
     expect(h2).toContain('$998');
   });

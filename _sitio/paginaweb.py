@@ -10,14 +10,14 @@ from partes import *
 PRECIO = '$499'
 DISENO = '$499'   # diseño personalizado, pago único con el primer mes
 TIENDA = '/tienda/pagina-web/'   # suscripción en línea (Stripe), _tienda/src/paginaweb.js
-WA_PLAN = 'Hola Vorka, quiero mi página web de $499 al mes.'
+WA_PLAN = 'Hola Vorka, vengo de la página de servicios y me interesa: Tu página web.\n\nLes cuento de mi negocio:\n• Nombre del negocio:\n• A qué se dedica:\n• Ciudad:\n• ¿Ya tiene página o redes? (pásenme la liga):\n• Lo que necesito:'
 INCLUYE = [
     ('globo', 'Hospedaje y candado de seguridad', 'Tu página en línea con certificado SSL (HTTPS), sin pagar servidor aparte.'),
     ('doc', 'Hasta 3 cambios pequeños al mes', 'Textos, fotos, precios u horarios: nos escribes y lo cambiamos.'),
     ('rayo', 'Botón de WhatsApp y formulario', 'Tus clientes te escriben directo desde la página.'),
     ('pin', 'Que Google te encuentre', 'Alta en Google Search Console y la liga en tu Perfil de Negocio de Google.'),
 ]
-PASOS = [('Te suscribes', 'En línea con tu tarjeta, y nos escribes por WhatsApp para contarnos de tu negocio.'),
+PASOS = [('Nos escribes', 'Por WhatsApp nos cuentas de tu negocio; te decimos cómo quedaría y te mandamos la liga para suscribirte.'),
          ('Diseñamos', 'Armamos tu página con tu logo, tus fotos y tus textos. Si no los tienes listos, te ayudamos a definirlos.'),
          ('Revisas', 'Te la mostramos antes de publicarla y la ajustamos contigo.'),
          ('Publicamos', 'En tu dominio, con candado de seguridad y lista para compartir.')]
@@ -30,7 +30,7 @@ CONDICIONES = [
 ]
 PREGUNTAS_WEB = [
     ('¿Cuánto cuesta en total?', f'{PRECIO} MXN al mes, que se cobran en tu tarjeta como suscripción, más {DISENO} una sola vez por el diseño personalizado, que se cobra con tu primer mes, y el costo de tu dominio, que se paga una vez al año por transferencia.'),
-    ('¿Cómo me suscribo?', 'En línea, en vorka.mx/tienda/pagina-web, con tarjeta de crédito o débito. Al terminar el pago te llega un botón para escribirnos por WhatsApp y empezar tu página.'),
+    ('¿Cómo me suscribo?', 'Escríbenos por WhatsApp y cuéntanos de tu negocio. Te decimos cómo quedaría tu página y te mandamos la liga para suscribirte con tarjeta de crédito o débito. Sin llamadas: todo por mensaje.'),
     ('¿Cuánto cuesta el dominio?', 'Depende de la terminación (.mx, .com.mx, .com…) y del registrador. Antes de registrarlo te decimos el costo exacto por WhatsApp y lo pagas por transferencia.'),
     ('¿El dominio queda a mi nombre?', 'Lo registramos nosotros para darte el servicio completo. Si dejas el plan al corriente, te lo transferimos para que lo sigas usando. Si dejas de pagar, la página se da de baja y el dominio se queda con nosotros hasta que se liquide su pago anual o los meses que falten del plan.'),
     ('¿Qué pasa si quiero cancelar o dejo de pagar?', 'El plan es de 12 meses. Si cancelas antes, pagas los meses que falten. Si dejas de pagar, la página se da de baja y el dominio se queda con nosotros hasta que se liquide su pago anual o los meses que falten del plan. Después de los 12 meses sigues mes con mes. Tu tarjeta y tu suscripción se administran en vorka.mx/tienda/suscripcion.'),
@@ -95,14 +95,14 @@ def pagina_web():
       <span class="etiqueta">Tu página web</span>
       <h1 class="h1" style="margin-top:18px">Tu página web, <span class="metal">lista y cuidada.</span></h1>
       <p class="lead">La diseñamos, la publicamos y la mantenemos por ti. Tú pagas una renta de {PRECIO} al mes, {DISENO} una sola vez por el diseño personalizado y tu dominio.</p>
-      <div class="botones"><a class="btn tinta" href="{TIENDA}">Suscribirme en línea {FLECHA}</a><a class="btn blanco" href="{wa(WA_PLAN)}" target="_blank" rel="noopener">Platicar por WhatsApp</a></div>
+      <div class="botones"><a class="btn tinta" href="{wa(WA_PLAN)}" target="_blank" rel="noopener">Escríbenos por WhatsApp {FLECHA}</a></div>
     </div>
     <aside class="pw-precio rv" aria-label="Precio del plan">
       <span class="etiqueta">Plan Tu página web</span>
       <div class="pw-cifra"><b>{PRECIO}</b><span>MXN al mes</span></div>
       <p class="pw-mas">Suscripción mensual con tarjeta, plan de 12 meses. + {DISENO} una sola vez por el diseño personalizado. + tu dominio, a su costo, una vez al año por transferencia.</p>
       <ul class="pw-lista">{incluye_lista}</ul>
-      <a class="btn plata" href="{TIENDA}">Suscribirme {FLECHA}</a>
+      <a class="btn plata" href="{wa(WA_PLAN)}" target="_blank" rel="noopener">Escríbenos por WhatsApp {FLECHA}</a>
       <p class="pw-nota">Pago seguro con Stripe. ¿Dudas? <a href="{wa(WA_PLAN)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a></p>
     </aside>
   </div>
