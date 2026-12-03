@@ -128,6 +128,7 @@ const SIM_TIENDA = {
   'simulador-exani-ii': { nombre: 'Simulador EXANI-II en línea', texto: 'Un solo simulador para las universidades que usan EXANI-II (BUAP, UANL, UADY y más): eliges tus módulos, práctica ilimitada con tutor y exámenes de 168 reactivos en 4 horas y media.' },
   'simulador-excoba': { nombre: 'Simulador EXCOBA en línea', texto: 'Para el EXCOBA de la UAQ y la UG (licenciatura): eliges las 3 asignaturas de tu carrera, preguntas de clasificar, elegir varias y escribir con crédito parcial, práctica ilimitada con tutor y exámenes de 180 preguntas.' },
   'simulador-ipn': { nombre: 'Simulador IPN en línea', texto: 'Para licenciatura del IPN, en sus 3 áreas: práctica ilimitada con tutor y exámenes de 140 reactivos en 3 horas, como el real.' },
+  'simulador-piense-ii': { nombre: 'Simulador PIENSE II en línea', texto: 'Para PrepaTec y otras prepas: las 4 pruebas del PIENSE II (Habilidad cognoscitiva, Español, Matemáticas e Inglés), práctica ilimitada con tutor y exámenes de 154 ejercicios en 2 horas y 35 minutos.' },
   'simulador-prepa-ug': { nombre: 'Simulador prepa UG (EXANI-I) en línea', texto: 'Para la prepa de la Universidad de Guanajuato: práctica ilimitada con tutor y exámenes EXANI-I de 160 reactivos en 4 horas y media.' },
 };
 const APPS_TIENDA = {
@@ -810,6 +811,8 @@ export async function sitemapTienda(env) {
     `<url><loc>${SITIO}/simulador-exani-ii/universidades/</loc><priority>0.7</priority></url>`,   // ¿Cuál te sirve?
     ...Object.keys(UNIVERSIDADES_EXANI).map(k => `<url><loc>${SITIO}/simulador-exani-ii/${k}/</loc><priority>0.7</priority></url>`),   // EXANI-II por universidad
     ...Object.keys(UNIVERSIDADES_EXCOBA).map(k => `<url><loc>${SITIO}/simulador-excoba/${k}/</loc><priority>0.7</priority></url>`),   // EXCOBA por universidad
+    // PIENSE II por escuela: solo cuando el simulador está a la venta
+    ...(ps.some(p => p.contenido.acceso?.app === 'simulador-piense-ii') ? ['prepatec'].map(k => `<url><loc>${SITIO}/simulador-piense-ii/${k}/</loc><priority>0.7</priority></url>`) : []),
     // Test vocacional para escuelas (licencias para grupo): página propia, aunque las licencias estén ocultas en el catálogo
     ...(ps.some(p => p.slug === 'test-vocacional') ? [`<url><loc>${SITIO}/test-vocacional/escuelas/</loc><priority>0.8</priority></url>`] : []),
     // Las guías viven en Vorka Learn y tienen su propio sitemap: /learn/sitemap.xml (en robots.txt)

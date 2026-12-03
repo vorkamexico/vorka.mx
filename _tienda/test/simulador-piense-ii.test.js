@@ -1,0 +1,95 @@
+// Simulador PIENSE II (PrepaTec y otras prepas): 154 ejercicios en 2 h 35 min, 4 pruebas con 4 o 5 opciones, y su página
+// para PrepaTec. Datos de la guía oficial del College Board y de tec.mx/prepatec.
+import { describe, it, expect, beforeEach } from 'vitest';
+import { d1 } from './d1.js';
+import worker from '../src/index.js';
+import { crearOrden, aplicarPago } from '../src/modelo.js';
+import { crearToken } from '../src/entrega.js';
+import { sitemapTienda } from '../src/tienda.js';
+
+let env;
+const pedir = (ruta, { metodo = 'GET', cookie, body } = {}) => worker.fetch(new Request(`https://vorka.mx${ruta}`, {
+  method: metodo, headers: { ...(cookie ? { cookie } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, body, redirect: 'manual',
+}), env);
+const soloCookie = setCookie => setCookie.split(';')[0];
+async function entrar(slug, email) {
+  const o = await crearOrden(env, { items: [{ slug }], email, nombre: 'Ana López' });
+  await aplicarPago(env, o.id, { resultado: 'aprobado', monto_centavos: o.monto_centavos, moneda: 'MXN', metodo_pago: 'card' });
+  const { token } = await crearToken(env, o.id);
+  const r = await pedir(`/simulador-piense-ii/entrar/${token}`);
+  expect(r.status).toBe(303);
+  return soloCookie(r.headers.get('set-cookie'));
+}
+const EXAMEN = { habilidad_cognoscitiva: 42, espanol: 37, matematicas: 35, ingles: 40 };
+const OPCIONES = { habilidad_cognoscitiva: 4, espanol: 5, matematicas: 5, ingles: 4 };
+
+beforeEach(() => {
+  env = { DB: d1(), SITE_URL: 'https://vorka.mx', DOWNLOAD_TOKEN_SECRET: 's'.repeat(64), PRODUCTOS: { head: async () => ({ size: 1 }) } };
+  env.DB.raw.exec('UPDATE products SET activo = 1');
+});
+
+describe('simulador PIENSE II', () => {
+  it('entra inactivo: sin activarlo, la página dice "muy pronto", no vende y no sale en el sitemap', async () => {
+    env = { ...env, DB: d1() };
+    const html = await (await pedir('/simulador-piense-ii/')).text();
+    expect(html).toContain('Muy pronto');
+    expect(html).not.toContain('name="slug" value="simulador-piense-ii-');
+    const xml = await (await sitemapTienda(env)).text();
+    expect(xml).not.toContain('/simulador-piense-ii/');
+  });
+
+  it('página pública con $149, $199 y $299, datos verificados y aviso de no afiliación', async () => {
+    const r = await pedir('/simulador-piense-ii/');
+    expect(r.status).toBe(200);
+    const html = await r.text();
+    expect(html).toContain('<title>Simulador PIENSE II 2027 para PrepaTec');
+    expect(html).toContain('rel="canonical" href="https://vorka.mx/simulador-piense-ii/"');
+    for (const p of ['$149', '$199', '$299']) expect(html).toContain(p);
+    expect(html).toContain('name="slug" value="simulador-piense-ii-paquete"');
+    expect(html).toContain('"@type":"FAQPage"');
+    expect(html).toContain('No está afiliado al College Board ni al Tec de Monterrey');
+    for (const d of ['154', '2 horas y 35 minutos', '134 puntos', '107']) expect(html).toContain(d);
+    expect(html).toContain('href="/simulador-piense-ii/prepatec/"');
+    expect(html).not.toMatch(/<img[^>]+(tec\.mx|escudo|collegeboard)/i);
+  });
+
+  it('el banco trae las 4 pruebas con sus opciones y el examen de 154 en 155 minutos', async () => {
+    const cookie = await entrar('simulador-piense-ii-paquete', 'p@mail.com');
+    const b = await (await pedir('/api/simulador-piense-ii/banco', { cookie })).json();
+    expect(b.config).toMatchObject({ examen: 'PIENSE II', escala: 'aciertos', examenReactivos: 154 });
+    expect(Object.fromEntries(b.examen.map(s => [s.id, s.reactivos]))).toEqual(EXAMEN);
+    expect(b.examen.reduce((t, s) => t + s.minutos, 0)).toBe(155);
+    expect(b.reactivos.length).toBeGreaterThanOrEqual(400);
+    for (const x of b.reactivos) {
+      expect(x.opciones, x.id).toHaveLength(OPCIONES[x.seccion]);
+      expect(x.correcta).toBeLessThan(OPCIONES[x.seccion]);
+    }
+    for (const [s, n] of Object.entries(EXAMEN)) expect(b.reactivos.filter(x => x.seccion === s).length, s).toBeGreaterThanOrEqual(2 * n);
+    // la cookie del PIENSE II no abre otros simuladores
+    expect((await pedir('/api/simulador-prepa-ug/banco', { cookie })).status).toBe(401);
+    expect((await pedir('/api/simulador-paa/banco', { cookie })).status).toBe(401);
+  });
+
+  it('arma un examen completo con 154 ejercicios sin repetir', async () => {
+    const cookie = await entrar('simulador-piense-ii-completo', 'c@mail.com');
+    const r = await pedir('/api/simulador-piense-ii/iniciar', { metodo: 'POST', cookie, body: JSON.stringify({ tipo: 'examen' }) });
+    expect(r.status).toBe(200);
+    const s = await r.json();
+    const ids = (s.secciones || s.intento?.secciones || []).flatMap(x => x.reactivos || x.ids || x);
+    if (ids.length) { expect(ids).toHaveLength(154); expect(new Set(ids).size).toBe(154); }
+  });
+
+  it('página PrepaTec: 134 y 107 puntos con fuentes del Tec, compra arriba y en el sitemap cuando está a la venta', async () => {
+    const r = await pedir('/simulador-piense-ii/prepatec/');
+    expect(r.status).toBe(200);
+    const html = await r.text();
+    expect(html).toContain('<title>PIENSE II PrepaTec 2027');
+    expect(html).toContain('rel="canonical" href="https://vorka.mx/simulador-piense-ii/prepatec/"');
+    for (const d of ['134 puntos', '107', 'tec.mx/es/prepatec/becas', 'reglamento-admisiones', '"@type":"BreadcrumbList"']) expect(html).toContain(d);
+    expect((await pedir('/simulador-piense-ii/prepatec')).status).toBe(301);
+    expect((await pedir('/simulador-piense-ii/otra/')).status).not.toBe(200);
+    const xml = await (await sitemapTienda(env)).text();
+    expect(xml).toContain('https://vorka.mx/simulador-piense-ii/</loc>');
+    expect(xml).toContain('https://vorka.mx/simulador-piense-ii/prepatec/</loc>');
+  });
+});

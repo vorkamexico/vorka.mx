@@ -13,6 +13,7 @@
     { "pattern": "vorka.mx/simulador-unam*", "zone_name": "vorka.mx" },
     { "pattern": "vorka.mx/simulador-ecoems*", "zone_name": "vorka.mx" },
     { "pattern": "vorka.mx/simulador-prepa-ug*", "zone_name": "vorka.mx" },
+    { "pattern": "vorka.mx/simulador-piense-ii*", "zone_name": "vorka.mx" },
     { "pattern": "vorka.mx/simulador-ipn*", "zone_name": "vorka.mx" },
     { "pattern": "vorka.mx/simulador-exani-ii*", "zone_name": "vorka.mx" },
     { "pattern": "vorka.mx/simulador-excoba*", "zone_name": "vorka.mx" },

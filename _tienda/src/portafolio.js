@@ -10,6 +10,7 @@ export const LINEAS = [
   { clave: 'sim_unam', nombre: 'Simulador UNAM', re: /^prod_unam_/, app: 'simulador-unam' },
   { clave: 'sim_ecoems', nombre: 'Simulador ECOEMS', re: /^prod_ecoems_/, app: 'simulador-ecoems' },
   { clave: 'sim_prepa_ug', nombre: 'Simulador prepa UG', re: /^prod_prepa_ug_/, app: 'simulador-prepa-ug' },
+  { clave: 'sim_piense_ii', nombre: 'Simulador PIENSE II', re: /^prod_piense_ii_/, app: 'simulador-piense-ii' },
   { clave: 'sim_ipn', nombre: 'Simulador IPN', re: /^prod_ipn_/, app: 'simulador-ipn' },
   { clave: 'sim_exani_ii', nombre: 'Simulador EXANI-II', re: /^prod_exani2_/, app: 'simulador-exani-ii' },
   { clave: 'sim_excoba', nombre: 'Simulador EXCOBA', re: /^prod_excoba_/, app: 'simulador-excoba' },

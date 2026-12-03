@@ -27,7 +27,7 @@ const LICENCIATURA = [OTRO_EXAMEN, MENTORIA];
 export const REGLAS = {
   'simulador-paa': LICENCIATURA, 'simulador-unam': LICENCIATURA, 'simulador-ipn': LICENCIATURA,
   'simulador-exani-ii': LICENCIATURA, 'simulador-excoba': LICENCIATURA,
-  'simulador-ecoems': [MENTORIA], 'simulador-prepa-ug': [MENTORIA],
+  'simulador-ecoems': [MENTORIA], 'simulador-prepa-ug': [MENTORIA], 'simulador-piense-ii': [MENTORIA],
   simuladores: [MENTORIA],
   'test-vocacional': [prod('evaluacion-liderazgo'), MENTORIA],
   liderazgo: [MENTORIA, prod('test-vocacional')],
