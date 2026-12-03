@@ -214,6 +214,15 @@ const VENTA = {
     lead: `El <b>examen completo</b> tiene ${EXAMEN_REACTIVOS} preguntas, con la estructura de los instructivos oficiales de la UAQ y de la UG. El <b>simulacro Medio</b> es la mitad (${MEDIO_REACTIVOS} preguntas) con el mismo ritmo. ¿No sabes qué asignaturas te tocan? Búscalas en <a href="${RUTA}/uaq/">UAQ</a> o <a href="${RUTA}/ug/">UG</a>.`,
     tabla: tablaAreas,
   },
+  // Ligas a las páginas por universidad (asignaturas de cada carrera, de los instructivos oficiales): como «Lo que pide cada universidad» del PAA
+  antesRegalo: `<section class="t-sec suave"><div class="marco">
+  <div class="cab"><span class="etiqueta">EXCOBA por universidad</span><h2 class="h2" style="margin-top:14px">Qué asignaturas lleva tu carrera</h2>
+  <p class="lead">Cada carrera pide 3 asignaturas de bachillerato distintas. Busca la tuya en la tabla oficial de tu universidad y elige esa combinación en el simulador.</p></div>
+  <div class="sv-grid">
+    <a class="sv-card" style="text-decoration:none;color:inherit" href="${RUTA}/uaq/"><h3>EXCOBA UAQ</h3><p>Universidad Autónoma de Querétaro: asignaturas por carrera, del Anexo I del instructivo de licenciatura.</p></a>
+    <a class="sv-card" style="text-decoration:none;color:inherit" href="${RUTA}/ug/"><h3>EXCOBA UG</h3><p>Universidad de Guanajuato: asignaturas por carrera, incluida Ciencias económico-administrativas, y el demo obligatorio.</p></a>
+  </div>
+</div></section>`,
   faqTitulo: 'Sobre el EXCOBA y el simulador',
   faq: FAQ,
   final: 'Haz un Calentamiento hoy para ver qué secciones te faltan y, cuando estés listo, el examen completo con las asignaturas de tu carrera.',

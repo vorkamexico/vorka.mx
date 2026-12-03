@@ -35,7 +35,9 @@ describe('páginas', () => {
 
   it('una carrera trae sus planteles; las de poca demanda no tienen página', async () => {
     const h = await (await pedir('/simulador-unam/aciertos/medico-cirujano/')).text();
-    expect(h).toContain('<title>Aciertos para Médico Cirujano en la UNAM');
+    expect(h).toContain('<title>¿Cuántos aciertos pide la UNAM para Medicina? Mínimo 105 a 111');
+    expect(h).toContain('<link rel="canonical" href="https://vorka.mx/simulador-unam/aciertos/medico-cirujano/">');
+    expect(h).toContain('href="/simulador-unam/area-2/"');
     expect((h.match(/data-min="/g) || []).length).toBe(3);
     expect(h).toContain('Área 2');
     const baja = Object.entries(CARRERAS).find(([, c]) => c.max < MINIMO_PAGINA)[0];
@@ -44,6 +46,44 @@ describe('páginas', () => {
     expect(await (await pedir('/tienda/sitemap.xml')).text()).toContain('/simulador-unam/aciertos/derecho/');
     expect(await (await pedir('/simulador-unam/')).text()).toContain('href="/simulador-unam/aciertos/medico-cirujano/"');
     expect(await (await pedir('/simulador-paa/')).text()).toContain('href="/simulador-paa/calculadora/"');
+  });
+});
+
+describe('nombres cortos y canonical (dic 2026)', () => {
+  it('cada carrera usa el nombre con que se busca y su propia URL canónica; ningún título pasa de 66', async () => {
+    const h = await (await pedir('/simulador-unam/aciertos/medicina-veterinaria-y-zootecnia/')).text();
+    expect(h).toContain('<title>¿Cuántos aciertos pide la UNAM para Veterinaria?');
+    expect(h).toContain('class="ua-resp"');
+    expect(h).toContain('<link rel="canonical" href="https://vorka.mx/simulador-unam/aciertos/medicina-veterinaria-y-zootecnia/">');
+    const { tituloCarrera } = await import('../src/simulador/unam-aciertos.js');
+    for (const s of conPagina()) expect(tituloCarrera(s).length, s).toBeLessThanOrEqual(66);
+    expect(await (await pedir('/simulador-unam/aciertos/comunicacion/')).text()).toContain('href="/simulador-unam/aciertos/ciencias-de-la-comunicacion/"');
+    expect(await (await pedir('/simulador-ipn/aciertos/medicina/')).text()).toContain('<link rel="canonical" href="https://vorka.mx/simulador-ipn/aciertos/medicina/">');
+  });
+});
+
+describe('UNAM por área', () => {
+  it('las 4 áreas tienen página con materias, carreras, compra, FAQ y sitemap', async () => {
+    env.DB.raw.exec('UPDATE products SET activo = 1');
+    const sitemap = await (await pedir('/tienda/sitemap.xml')).text();
+    for (const a of [1, 2, 3, 4]) {
+      const r = await pedir(`/simulador-unam/area-${a}/`);
+      expect(r.status).toBe(200);
+      const h = await r.text();
+      expect(h).toContain(`<title>Simulador UNAM Área ${a} 2027`);
+      expect(h).toContain(`<link rel="canonical" href="https://vorka.mx/simulador-unam/area-${a}/">`);
+      expect(h).toContain('"FAQPage"');
+      expect(h).toContain('class="ca-caja"');
+      expect(h).toContain('120 · 3 h');
+      expect(sitemap).toContain(`/simulador-unam/area-${a}/`);
+    }
+    const h2 = await (await pedir('/simulador-unam/area-2/')).text();
+    expect(h2).toContain('href="/simulador-unam/aciertos/medico-cirujano/"');
+    expect(h2).not.toContain('href="/simulador-unam/aciertos/derecho/"');
+    expect((await pedir('/simulador-unam/area-2')).status).toBe(301);
+    expect((await pedir('/simulador-unam/area-5/')).status).not.toBe(200);
+    expect(await (await pedir('/simulador-unam/')).text()).toContain('href="/simulador-unam/area-3/"');
+    expect(await (await pedir('/simulador-excoba/')).text()).toContain('<h3>EXCOBA UAQ</h3>');
   });
 });
 

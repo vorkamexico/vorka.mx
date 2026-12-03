@@ -25,7 +25,7 @@ const REACTIVOS = [...REACTIVOS_MATEMATICAS, ...REACTIVOS_FISICA, ...REACTIVOS_Q
 
 // Materias (orden en que salen en el simulador) y su práctica libre por materia: 10 reactivos a 1.5 min c/u, como el examen
 const MIN_POR_REACTIVO = 1.5;
-const MATERIA = [
+export const MATERIA = [
   ['matematicas', 'Matemáticas', 'verde', 'Aritmética, álgebra, geometría, trigonometría, geometría analítica, cálculo y probabilidad.'],
   ['fisica', 'Física', 'tinta', 'Cinemática, dinámica, energía, fluidos, termodinámica, ondas, electromagnetismo, óptica y física moderna.'],
   ['quimica', 'Química', 'oro', 'Materia, átomo, tabla periódica, enlaces, nomenclatura, estequiometría, disoluciones y química orgánica.'],
@@ -40,13 +40,13 @@ const MATERIA = [
 const SECCIONES = MATERIA.map(([id, nombre, color, descripcion]) => ({ id, nombre, color, descripcion, reactivos: 10, minutos: 15 }));
 
 // Reactivos por materia en cada área (examen de 120). Mismo orden que MATERIA.
-const DISTRIBUCION = {
+export const DISTRIBUCION = {
   1: { matematicas: 26, fisica: 16, quimica: 10, biologia: 10, historia_universal: 10, historia_mexico: 10, literatura: 10, geografia: 10, espanol: 18 },
   2: { matematicas: 24, fisica: 12, quimica: 13, biologia: 13, historia_universal: 10, historia_mexico: 10, literatura: 10, geografia: 10, espanol: 18 },
   3: { matematicas: 24, fisica: 10, quimica: 10, biologia: 10, historia_universal: 14, historia_mexico: 14, literatura: 10, geografia: 10, espanol: 18 },
   4: { matematicas: 22, fisica: 10, quimica: 10, biologia: 10, historia_universal: 10, historia_mexico: 10, literatura: 10, geografia: 10, espanol: 18, filosofia: 10 },
 };
-const NOMBRE_AREA = {
+export const NOMBRE_AREA = {
   1: 'Área 1 · Ciencias Físico-Matemáticas y de las Ingenierías',
   2: 'Área 2 · Ciencias Biológicas, Químicas y de la Salud',
   3: 'Área 3 · Ciencias Sociales',
@@ -163,7 +163,12 @@ const VENTA = {
     tabla: tablaAreas,
   },
   // Ligas a las páginas de aciertos por carrera (lista oficial de la DGAE, unam-aciertos.js)
-  antesRegalo: `<section class="t-sec suave"><div class="marco">
+  antesRegalo: `<section class="t-sec"><div class="marco">
+  <div class="cab"><span class="etiqueta">Por área</span><h2 class="h2" style="margin-top:14px">El examen de tu área</h2>
+  <p class="lead">Qué materias pesan más en cada área, qué carreras son de cada una y cuántos aciertos piden.</p></div>
+  <div class="sv-grid">${Object.entries(NOMBRE_AREA).map(([a, n]) => `<a class="sv-card" style="text-decoration:none;color:inherit" href="/simulador-unam/area-${a}/"><h3>Simulador Área ${a}</h3><p>${n.split(' · ')[1]}</p></a>`).join('')}</div>
+</div></section>
+<section class="t-sec suave"><div class="marco">
   <div class="cab"><span class="etiqueta">Aciertos por carrera</span><h2 class="h2" style="margin-top:14px">¿Cuántos aciertos piden para tu carrera?</h2>
   <p class="lead">El menor número de aciertos con el que alguien entró entre 2021 y 2026, por carrera y plantel, según la DGAE. Escribe tus aciertos y ve a dónde llegas.</p></div>
   <div class="sv-grid">${['medico-cirujano', 'psicologia', 'derecho', 'arquitectura', 'ingenieria-en-computacion', 'administracion'].filter(s => CARRERAS[s]?.max >= MINIMO_PAGINA).map(s => `<a class="sv-card" style="text-decoration:none;color:inherit" href="/simulador-unam/aciertos/${s}/"><h3>${CARRERAS[s].carrera}</h3><p>Mínimo 2021–2026: de ${CARRERAS[s].min} a ${CARRERAS[s].max} aciertos</p></a>`).join('')}</div>
@@ -174,3 +179,4 @@ const VENTA = {
   final: 'Haz un simulacro Medio hoy para ver en hora y media qué materias te faltan y, cuando estés listo, el examen completo de tu área con el tiempo real.',
   aviso: 'Simulador de práctica de Vorka México con reactivos originales. No está afiliado a la UNAM. La distribución por materia es de referencia y los aciertos son una estimación para orientar tu estudio.',
 };
+export { FAQ as FAQ_UNAM };
