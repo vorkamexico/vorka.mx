@@ -277,7 +277,7 @@ function reporteGratis(){
 intro();
 })();`;
 
-// El simulacro gratis de 20 preguntas (src/simulador/gratis.js) usa este mismo motor con D.gratis = true
+// El simulacro gratis de 10 preguntas (src/simulador/gratis.js) usa este mismo motor con D.gratis = true
 export const MOTOR = { CSS, HTML, JS: LOBO_JS + JS };
 // data: { examen, secciones (texto), r: [reactivos], ruta, mas (qué trae el simulador completo) }
 function demo({ examen, nombre, titulo, texto, data }) {

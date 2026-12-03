@@ -36,7 +36,7 @@ export const simuladorDeContenido = contenido => {
 
 export async function rutasSimulador(req, env, url) {
   // Las guías viven en Vorka Learn (/learn/…); /<simulador>/guias/… redirige (rutasLearn, en src/index.js)
-  // Simulacro gratis de 20 preguntas: /<simulador>/gratis/ (gratis.js). Va primero: «gratis» no es una universidad.
+  // Simulacro gratis de 10 preguntas: /<simulador>/gratis/ (gratis.js). Va primero: «gratis» no es una universidad.
   const g = url.pathname.match(/^\/(simulador-[a-z0-9-]+)\/gratis(\/?)$/);
   if (g && (req.method === 'GET' || req.method === 'HEAD')) {
     const sim = simuladorDe(g[1]);

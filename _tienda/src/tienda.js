@@ -812,7 +812,7 @@ export async function sitemapTienda(env) {
     `<url><loc>${SITIO}/simulador-exani-ii/universidades/</loc><priority>0.7</priority></url>`,   // ¿Cuál te sirve?
     ...Object.keys(UNIVERSIDADES_EXANI).map(k => `<url><loc>${SITIO}/simulador-exani-ii/${k}/</loc><priority>0.7</priority></url>`),   // EXANI-II por universidad
     ...Object.keys(UNIVERSIDADES_EXCOBA).map(k => `<url><loc>${SITIO}/simulador-excoba/${k}/</loc><priority>0.7</priority></url>`),   // EXCOBA por universidad
-    // Simulacro gratis de 20 preguntas (simulador/gratis.js): uno por simulador a la venta
+    // Simulacro gratis de 10 preguntas (simulador/gratis.js): uno por simulador a la venta
     ...Object.keys(GRATIS).filter(app => ps.some(p => p.contenido.acceso?.app === app)).map(app => `<url><loc>${SITIO}/${app}/gratis/</loc><priority>0.8</priority></url>`),
     // PIENSE II por escuela: solo cuando el simulador está a la venta
     ...(ps.some(p => p.contenido.acceso?.app === 'simulador-piense-ii') ? ['prepatec', 'cetys', 'udeg'].map(k => `<url><loc>${SITIO}/simulador-piense-ii/${k}/</loc><priority>0.7</priority></url>`) : []),
