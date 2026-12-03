@@ -117,20 +117,25 @@
   var META_SEMANA = 3;   // días de práctica por semana
 
   // ---------- arranque ----------
-  function iniciar() {
-    Promise.all([api('banco'), api('yo')]).then(function (res) {
+  // Pide el banco y la cuenta y pinta el inicio (al abrir y al actualizar con el logo o deslizando hacia abajo)
+  function cargarDatos() {
+    return Promise.all([api('banco'), api('yo')]).then(function (res) {
       B = res[0]; YO = res[1]; if (B.config) CFG = B.config;
       llaves(YO.email);
       // Resultado que no se pudo guardar por falta de conexión: se manda ahora
       var pend = leer(K_PEND);
       if (pend) api('resultados', { method: 'POST', body: JSON.stringify(pend) }).then(function () { guardar(K_PEND, null); }, function (e) { if (e.status) guardar(K_PEND, null); });
-      B.reactivos.forEach(function (r) { R[r.id] = r; });
+      R = {}; B.reactivos.forEach(function (r) { R[r.id] = r; });
       run = leer(K_RUN);
       if (run && (!run.secciones || run.v !== 1)) { run = null; guardar(K_RUN, null); }
       pintarBarra();
       uniPendiente();
       subirManada();
       if (!miLobo()) pantallaLobo(true); else inicio();
+    });
+  }
+  function iniciar() {
+    cargarDatos().then(function () {
       // App instalable (service worker) y, con plan Completo, el plan de estudio. #hoy = vino de un recordatorio
       registrarSW();
       cargarVideos();
@@ -2004,6 +2009,82 @@
     document.getElementById('b-inicio').onclick = inicio;
     conectarBotonesVideo();
   }
+
+  // ---------- actualizar: tocar el logo o deslizar hacia abajo desde arriba (como en Clara) ----------
+  // Vuelve a pedir el banco y la cuenta y pinta el inicio, sin recargar la página. Si hay una versión nueva del simulador
+  // (otro ?v= de app.js), recarga completa con el círculo girando hasta que la página se va.
+  // Con una pregunta en pantalla (cronómetro, respuesta sin confirmar) NO se actualiza: ahí el logo pausa y guarda,
+  // igual que el botón «Pausa», y deslizar hacia abajo no hace nada. Así nunca se pierde el avance de un examen.
+  var actualizando = false;
+  function enExamen() { return !!reloj || !!app.querySelector('.sim-q, .sim-cargando') || !!document.querySelector('.sim-video'); }
+  function versionNueva() {
+    return fetch(RUTA + '/', { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+      var nueva = (/\/app\.js\?v=([\w.-]+)/.exec(html) || [])[1], s = document.querySelector('script[src*="/app.js?v="]'), actual = s && (/v=([\w.-]+)/.exec(s.getAttribute('src')) || [])[1];
+      return !!(nueva && actual && nueva !== actual);
+    }).catch(function () { return false; });
+  }
+  function avisoBreve(txt) {
+    var t = document.createElement('div'); t.className = 'sim-ptr-aviso'; t.setAttribute('role', 'status'); t.textContent = txt;
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200);
+  }
+  function ptr() {
+    var p = document.getElementById('ptr'); if (p) return p;
+    document.body.insertAdjacentHTML('beforeend', '<div class="sim-ptr" id="ptr" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></span></div>');
+    return document.getElementById('ptr');
+  }
+  function refrescar() {
+    if (actualizando || !B || enExamen()) return Promise.resolve();
+    actualizando = true;
+    ptr();   // el círculo también sale al tocar el logo
+    document.documentElement.classList.add('actualizando');
+    var fin = function () { actualizando = false; document.documentElement.classList.remove('actualizando'); };
+    return versionNueva().then(function (nueva) {
+      if (nueva) { location.reload(); return; }   // se queda girando hasta que la página se va
+      return cargarDatos().then(fin, function (e) {
+        if (e && e.status === 401) { location.reload(); return; }
+        fin(); avisoBreve('No pudimos actualizar. Revisa tu conexión.');
+      });
+    });
+  }
+  (function () {
+    var marca = document.querySelector('.sim-barra .sim-marca');
+    if (marca) marca.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // abrir en otra pestaña sigue funcionando
+      e.preventDefault();
+      if (enExamen()) { var p = document.getElementById('b-pausa'); if (p) p.click(); return; }
+      refrescar();
+    });
+    var UMBRAL = 64, MAX = 96, y0 = null, x0 = 0, tirando = false;
+    function soltar() { var p = document.getElementById('ptr'); if (p) { p.style.removeProperty('--y'); p.style.removeProperty('--giro'); p.classList.remove('ver', 'listo'); } }
+    // ¿El dedo empezó dentro de algo con su propio scroll que no está hasta arriba? (una tabla, un texto largo…)
+    function dentroDeScroll(el) { for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) if (el.scrollTop > 0) return true; return false; }
+    document.addEventListener('touchstart', function (e) {
+      // Solo hasta arriba de la página, con un dedo, fuera de un examen y sin un video abierto (así no estorba al scroll normal)
+      y0 = null; tirando = false;
+      if (actualizando || !B || e.touches.length !== 1 || window.scrollY > 0 || enExamen()) return;
+      if (e.target.closest && e.target.closest('input, select, textarea, [contenteditable]')) return;
+      if (dentroDeScroll(e.target)) return;
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (y0 === null) return;
+      var dy = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0);
+      if (!tirando && (dy < 8 || dx > dy || window.scrollY > 0)) { if (dy < 0 || dx > dy) y0 = null; return; }
+      tirando = true;
+      var d = Math.min(MAX, dy * 0.5), p = ptr();
+      p.classList.add('ver'); p.classList.toggle('listo', d >= UMBRAL);
+      p.style.setProperty('--y', d + 'px'); p.style.setProperty('--giro', Math.round(d / UMBRAL * 300) + 'deg');
+    }, { passive: true });
+    document.addEventListener('touchend', function () {
+      if (y0 === null) return;
+      var p = document.getElementById('ptr'), listo = p && p.classList.contains('listo');
+      y0 = null; tirando = false;
+      if (!listo || enExamen()) return soltar();
+      p.style.setProperty('--y', UMBRAL + 'px');
+      refrescar().then(soltar, soltar);
+    }, { passive: true });
+    document.addEventListener('touchcancel', function () { y0 = null; tirando = false; soltar(); }, { passive: true });
+  })();
 
   iniciar();
 })();
