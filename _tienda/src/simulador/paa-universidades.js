@@ -14,7 +14,7 @@ const PAA_2020 = 'https://latam.collegeboard.org/wp-content/uploads/2020/04/2020
 export const UNIVERSIDADES = {
   udem: {
     nombre: 'UDEM', completo: 'Universidad de Monterrey (UDEM)', art: 'la',
-    titulo: 'PAA UDEM: puntaje mínimo (1,200) y reglas de admisión | Vorka México',
+    titulo: 'Simulador PAA UDEM 2027: examen y puntaje mínimo (1,200) | Vorka México',
     descripcion: 'Cuánto pide la UDEM en la PAA: 1,200 en total, 550 en razonamiento verbal y matemático y promedio de 80. Vigencia, constancias y cursos remediales.',
     h1: 'PAA para la UDEM: puntajes mínimos y cómo prepararte',
     lead: 'La UDEM pide la Prueba de Aptitud Académica (PAA) para entrar a cualquiera de sus licenciaturas. Aquí está lo que dice su lineamiento oficial de admisión, con el numeral de cada regla, y un plan para llegar a tu puntaje con el simulador.',
