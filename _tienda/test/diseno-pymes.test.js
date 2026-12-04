@@ -58,7 +58,7 @@ describe('Diseño para PyMEs', () => {
   it('la página muestra los 3 planes a la quincena con Crece destacado; ?pagar=1 cobra con tarjeta; catálogo y sitemap', async () => {
     const sin = await (await pedir('/tienda/diseno-para-pymes/')).text();
     expect(sin).toContain('Escríbenos por WhatsApp');
-    for (const x of ['Esencial', 'Crece', 'Imparable', '$1,000', '$2,000', '$4,000', 'Recomendado', 'Todo incluido', 'Por $1,000 más que Esencial', 'planes personalizados', 'Por $2,000 más que Crece', '16 diseños', 'hasta 4 videos', '$2,446', '$4,888', '$9,771']) expect(sin).toContain(x);
+    for (const x of ['Esencial', 'Crece', 'Imparable', '$1,000', '$2,000', '$4,000', 'Recomendado', 'Todo incluido', 'Por $1,000 más que Esencial', 'planes personalizados', 'hasta 3 negocios o proyectos', 'Por $2,000 más que Crece', '16 diseños', 'hasta 4 videos', '$2,446', '$4,888', '$9,771']) expect(sin).toContain(x);
     expect(sin).not.toContain('id="form-diseno-pymes"');
     expect(sin).not.toMatch(/tel:|Llamar|agencia/i);
     expect(sin).not.toMatch(/<h3>Total<\/h3>/);
