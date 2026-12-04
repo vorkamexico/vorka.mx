@@ -5,6 +5,9 @@ import { hoyMX, diasEntre, sumarDias, fechaTexto, pagoQueViene, siguientesCortes
 const raiz = $('cp');
 if (raiz) {
   const corte = $('cp-corte'), dias = $('cp-dias'), dia = $('cp-dia'), res = $('cp-res');
+  // data-recorrer="no": el emisor no publica que se pueda pagar el siguiente día hábil → se muestra la fecha tal cual
+  const recorre = raiz.dataset.recorrer !== 'no';
+  const ajustar = x => recorre || !x ? x : { ...x, limite: x.pago, inhabil: '' };
   const tipo = () => raiz.querySelector('input[name="cp-tipo"]:checked')?.value || 'despues';
   const num = (el, min, max) => { const n = parseInt(el.value, 10); return n >= min && n <= max ? n : null; };
   const faltan = n => n === 0 ? 'Es hoy' : n === 1 ? 'Es mañana' : `Faltan ${n} días`;
@@ -19,11 +22,13 @@ if (raiz) {
     const c = num(corte, 1, 31);
     if (!c) return vacio(corte.value ? 'El día de corte va del 1 al 31.' : 'Escribe tu día de corte y aquí aparece tu fecha límite de pago.');
     const v = tipo() === 'despues' ? num(dias, 1, 60) : num(dia, 1, 31);
-    if (!v) return vacio(tipo() === 'despues' ? 'Escribe cuántos días te da tu banco para pagar (del 1 al 60).' : 'Escribe el día del mes en que pagas (del 1 al 31).');
+    if (!v) return vacio(tipo() === 'despues' ? 'Escribe cuántos días hay entre tu corte y tu fecha límite de pago (del 1 al 60). Vienen en tu estado de cuenta.' : 'Escribe el día del mes en que pagas (del 1 al 31).');
     if (tipo() === 'dia' && v === c) return vacio('El día de pago no puede ser el mismo que el de corte.');
     const t = { corte_dia: c, pago_tipo: tipo(), pago_valor: v }, hoy = hoyMX();
-    const lista = siguientesCortes(t, hoy, 3), p = pagoQueViene(t, hoy) || lista[0];
-    const prox = lista[0], compra = sumarDias(prox.corte, 1), conCompra = siguientesCortes(t, compra, 1)[0];
+    const lista = siguientesCortes(t, hoy, 3).map(ajustar);
+    let p = ajustar(pagoQueViene(t, hoy));
+    if (!p || p.limite < hoy) p = lista[0];
+    const prox = lista[0], compra = sumarDias(prox.corte, 1), conCompra = ajustar(siguientesCortes(t, compra, 1)[0]);
     const diasCompra = diasEntre(compra, conCompra.limite);
     let html = '';
     {
@@ -33,7 +38,8 @@ if (raiz) {
     html += `<p class="cp-nota"><b>Mejor día para comprar:</b> el ${esc(fechaTexto(compra, hoy))}, un día después de tu corte. Lo que compres ese día lo pagas hasta el ${esc(fechaTexto(conCompra.limite, hoy))}: ${diasCompra} días.</p>`;
     html += `<table class="cp-tabla"><caption>Tus próximos cortes</caption><thead><tr><th scope="col">Corte</th><th scope="col">Pagas hasta</th></tr></thead><tbody>${lista.map(x =>
       `<tr><td>${esc(fechaTexto(x.corte, hoy))}</td><td>${esc(fechaTexto(x.limite, hoy))}${x.inhabil ? `<small>Se recorre porque ${esc(porque(x.pago))}</small>` : ''}</td></tr>`).join('')}</tbody></table>`;
-    if ([p, ...lista].some(x => x && festivoPorConfirmar(x.limite))) html += '<p class="di-info">Los días festivos bancarios del próximo año se confirman cuando la CNBV publica su calendario en diciembre.</p>';
+    if (recorre && [p, ...lista].some(x => x && festivoPorConfirmar(x.limite))) html += '<p class="di-info">Los días festivos bancarios del próximo año se confirman cuando la CNBV publica su calendario en diciembre.</p>';
+    if (!recorre) html += '<p class="cp-nota">Si tu fecha cae en fin de semana o día festivo, paga antes: tu banco o tienda no publica que puedas pagar el siguiente día hábil.</p>';
     html += '<p class="di-info">Confirma siempre la fecha en tu estado de cuenta: algunos bancos manejan el corte de forma distinta en meses cortos.</p>';
     res.innerHTML = html;
   }
