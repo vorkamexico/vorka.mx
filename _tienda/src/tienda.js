@@ -105,6 +105,7 @@ const NEGOCIO = {
   incluye: ['Página web con WhatsApp y alta en Google', 'Agenda con recordatorios para tus clientes', 'Tarjeta de sellos en el celular de tus clientes'],
 };
 const esNegocio = p => !!p.contenido?.acceso?.pagina;
+const esVuelveVista = v => v.p?.contenido?.acceso?.app === 'vuelve';
 
 // Cómo se presenta cada producto en el catálogo (una sola tarjeta por página de destino)
 // Los simuladores y sus paquetes son una sola tarjeta que lleva a /tienda/simuladores/ (para no llenar la tienda de simuladores)
@@ -307,6 +308,8 @@ const CSS_VITRINA = `
 .v-catalogo .t-card-img{border-radius:22px;overflow:hidden;background:var(--bg-2);aspect-ratio:4/3;display:block}
 .v-catalogo .t-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease,ease)}.v-catalogo .t-card:hover .t-card-img img{transform:scale(1.025)}
 .v-catalogo .t-card-ver{display:none}
+.v-catalogo .t-card-img{position:relative}.t-card-cinta{position:absolute;top:12px;left:12px;padding:5px 11px;border-radius:999px;background:var(--acento);color:var(--sobre-acento);font-size:12.5px;font-weight:750;letter-spacing:.01em}
+section.t-hero.v-hero.v-temp{padding-top:92px}.t-hero.v-hero .t-deco.papel,.t-hero.v-hero .t-deco.luces{top:8px}
 .v-catalogo .t-card-t{padding:0;display:grid;gap:6px}
 .v-catalogo .t-card-t .t-cat{display:none}
 .v-catalogo .t-card h3{font-size:17px;letter-spacing:-.015em;margin:0}.v-catalogo .t-card h3 a{color:var(--fg);text-decoration:none}
@@ -372,6 +375,9 @@ export function porNecesidad(lineas) {
   // Negocio Completo se vende como servicio, pero el dueño lo busca en «Tu negocio»: va ahí primero (y solo ahí)
   const neg = grupos.get('negocios'), serv = grupos.get('servicios'), nc = serv?.vistas.find(v => esNegocio(v.p));
   if (nc && neg.vistas.length) { serv.vistas = serv.vistas.filter(v => v !== nc); neg.vistas.unshift(nc); }
+  // Vuelve es la app que más empujamos con negocios (decisión de Brandon, 3-dic-2026): va primero en «Para tu negocio», con su cinta
+  const vu = neg?.vistas.find(esVuelveVista);
+  if (vu) { neg.vistas = [vu, ...neg.vistas.filter(v => v !== vu)]; }
   return [...grupos.values()].filter(g => g.vistas.length);
 }
 
@@ -415,7 +421,7 @@ export async function paginaCatalogo(env, req, url) {
   // Tarjeta de producto: la portada completa (4:3, sin recortar) sobre fondo neutro, nombre, precio y un solo botón
   const tarjeta = (v, g, primera) => `
     <article class="t-card" data-linea="${esc(g.id)}" data-l="${esc(v.l)}" data-buscar="${esc(sinAcentos(`${v.nombre} ${v.texto || ''} ${g.linea} ${g.titulo} ${v.ln || ''}`))}">
-      <a class="t-card-img" href="${esc(v.url)}" tabindex="-1" aria-hidden="true">${portada(v.img)}<span class="t-card-ver">Ver detalles</span></a>
+      <a class="t-card-img" href="${esc(v.url)}" tabindex="-1" aria-hidden="true">${portada(v.img)}<span class="t-card-ver">Ver detalles</span>${esVuelveVista(v) ? '<span class="t-card-cinta">Recomendado</span>' : ''}</a>
       <div class="t-card-t">
         <span class="t-cat">${esc(g.linea)}</span>
         <h3><a href="${esc(v.url)}">${esc(v.nombre)}</a></h3>
@@ -442,7 +448,7 @@ export async function paginaCatalogo(env, req, url) {
     headers: cookie ? { 'set-cookie': cookie } : {},
     script: SCRIPT_CATALOGO, whatsapp: true,
     cuerpo: `
-<section class="t-hero v-hero">
+<section class="t-hero v-hero${temporada ? ' v-temp' : ''}">
   ${decoracion(temporada)}
   <div class="marco v-hero-in">
     ${cupon ? bandaCupon(cupon) : ''}

@@ -24,7 +24,7 @@ describe('/tienda (catálogo)', () => {
 
   it('la vitrina: blanca y centrada (sin foto), 2 botones, líneas con su número, confianza, un solo catálogo con buscador y filtros, máximo 3 por fila', async () => {
     const html = await (await pedir('/tienda/')).text();
-    expect(html).toContain('class="t-hero v-hero"');
+    expect(html).toMatch(/class="t-hero v-hero( v-temp)?"/);
     expect(html).not.toContain('t-hero-foto');                        // sin la foto oscura de la ciudad
     expect(html).toContain('Ver el catálogo');
     expect(html).toContain('Pregúntanos por WhatsApp');
@@ -76,9 +76,11 @@ describe('/tienda (catálogo)', () => {
     expect(html).toContain('<h3 class="t-grupo-h" id="g-examenes">Para tu examen de admisión</h3>');
     expect(html).toContain('<h3 class="t-grupo-h" id="g-conocerte">Para conocerte y decidir</h3>');
     expect(html).toMatch(/class="t-card" data-linea="conocerte" data-l="examenes"[^>]*>\s*<a class="t-card-img" href="\/tienda\/ruta-de-impacto\/"/);
-    // Negocio Completo sale una sola vez, primero en «Para tu negocio»
+    // Negocio Completo sale una sola vez en «Para tu negocio»
     const neg = html.match(/<section class="t-grupo" data-linea="negocios"[\s\S]*?<\/section>/)[0];
-    expect(neg.match(/class="t-card-img" href="([^"]+)"/)[1]).toBe('/tienda/negocio-completo/');
+    // Vuelve va primero con su cinta «Recomendado»; Negocio Completo justo después
+    expect([...neg.matchAll(/class="t-card-img" href="([^"]+)"/g)].map(m => m[1]).slice(0, 2)).toEqual(['/tienda/vuelve/', '/tienda/negocio-completo/']);
+    expect(neg).toContain('<span class="t-card-cinta">Recomendado</span>');
     expect(html.match(/class="t-card-img" href="\/tienda\/negocio-completo\/"/g)).toHaveLength(1);
     // un cupón por línea (#examenes) filtra también por la línea original de cada tarjeta
     expect(html).toContain('c.dataset.l===linea');
