@@ -101,6 +101,31 @@ describe('Herramientas de dinero', () => {
     expect(sm).toContain('https://vorka.mx/learn/herramientas/fecha-de-corte-y-pago/bbva/');
   });
 
+  it('Coppel (día fijo 20/16), Liverpool (20 días, sin recorrer) y Mercado Pago (días en blanco, revisa tu estado de cuenta)', async () => {
+    const pag = async id => (await (await pedir(`/learn/herramientas/fecha-de-corte-y-pago/${id}/`)).text());
+    let html = await pag('coppel');
+    expect(html).toContain('id="cp-corte" type="number" inputmode="numeric" min="1" max="31" placeholder="Por ejemplo, 8" value="20"');
+    expect(html).toContain('<input type="radio" name="cp-tipo" value="dia" checked>');
+    expect(html).toContain('placeholder="Por ejemplo, 28" value="16"');
+    expect(html).toContain('bancoppel.com');
+    expect(html).toContain('Vorka México no es parte de Coppel ni de BanCoppel ni trabaja con ellos');
+    expect(html).not.toContain('data-recorrer');
+    html = await pag('liverpool');
+    expect(html).toContain('<div class="di" id="cp" data-recorrer="no">');
+    expect(html).toContain('value="20"');
+    expect(html).toContain('contratoLPC.pdf');
+    html = await pag('mercado-pago');
+    expect(html).toContain('<div class="di" id="cp" data-recorrer="no">');
+    expect(html).toContain('min="1" max="60" value=""');
+    expect(html).toContain('<b>Revisa tu estado de cuenta</b>');
+    expect(html.split('<main')[1]).not.toMatch(/\$\s?\d/);
+    const general = await (await pedir('/learn/herramientas/fecha-de-corte-y-pago/')).text();
+    for (const id of ['coppel', 'liverpool', 'mercado-pago']) expect(general).toContain(`href="/learn/herramientas/fecha-de-corte-y-pago/${id}/"`);
+    const sm = await (await pedir('/learn/sitemap.xml')).text();
+    expect(sm).toContain('<loc>https://vorka.mx/learn/herramientas/fecha-de-corte-y-pago/mercado-pago/</loc><lastmod>2026-');
+    expect(new Set([...sm.matchAll(/<lastmod>([^<]+)/g)].map(m => m[1])).size).toBeGreaterThan(5);
+  });
+
   it('la ficha de Clara liga a las calculadoras', async () => {
     const html = await (await pedir('/tienda/clara/')).text();
     expect(html).toContain('href="/learn/herramientas/fecha-de-corte-y-pago/"');

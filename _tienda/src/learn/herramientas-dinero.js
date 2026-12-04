@@ -34,13 +34,13 @@ export const CSS_DINERO = `
 // ---------- portadas (SVG propios, 480 × 300) ----------
 const marco = (fondo, interior, etiqueta) => `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${etiqueta}" preserveAspectRatio="xMidYMid slice"><rect width="480" height="300" fill="${fondo}"/>${interior}</svg>`;
 
-function portadaCorte(pagoDia = 28, titulo = 'Corte el 8 · pago el 28') {
+function portadaCorte(pagoDia = 28, titulo = 'Corte el 8 · pago el 28', corteDia = 8) {
   const sombra = '<filter id="pc-s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#12305E" flood-opacity=".2"/></filter>';
   let dias = '';
   for (let i = 0; i < 35; i++) {
     const c = i % 7, r = Math.floor(i / 7), x = 110 + c * 38, y = 104 + r * 30, n = i - 1;
     if (n < 1 || n > 31) continue;
-    const corte = n === 8, pago = n === pagoDia, finde = c === 0 || c === 6;
+    const corte = n === corteDia, pago = n === pagoDia, finde = c === 0 || c === 6;
     const fondo = corte ? '#1F5FD6' : pago ? '#1F9D72' : 'none';
     dias += `${fondo !== 'none' ? `<circle cx="${x}" cy="${y - 5}" r="13" fill="${fondo}"/>` : ''}<text x="${x}" y="${y}" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="${corte || pago ? 800 : 500}" fill="${corte || pago ? '#fff' : finde ? '#9AA3B2' : '#2B3140'}" text-anchor="middle">${n}</text>`;
   }
@@ -63,17 +63,18 @@ function portadaGastos() {
 }
 
 // ---------- «Calculadora de fecha de corte y fecha límite de pago» ----------
-// o: { dias (prellenado), info (texto de ayuda), alPie (HTML después de la herramienta) }
-const panelCorte = (llamado, o = {}) => `<div class="di" id="cp">
+// o: { dias, corte, diaPago (prellenados; con diaPago se elige «Un día fijo del mes»), info (texto de ayuda),
+//      recorrer: false (si el emisor no publica que se pueda pagar el siguiente día hábil, no se recorre la fecha) }
+const panelCorte = (llamado, o = {}) => `<div class="di" id="cp"${o.recorrer === false ? ' data-recorrer="no"' : ''}>
   <div class="cp-panel">
     <div class="di-opc">
-      <label class="di-campo">¿Qué día es tu fecha de corte?<input id="cp-corte" type="number" inputmode="numeric" min="1" max="31" placeholder="Por ejemplo, 8"></label>
+      <label class="di-campo">¿Qué día es tu fecha de corte?<input id="cp-corte" type="number" inputmode="numeric" min="1" max="31" placeholder="Por ejemplo, 8"${o.corte ? ` value="${o.corte}"` : ''}></label>
       <fieldset>
         <legend>¿Cómo te da tu banco el plazo para pagar?</legend>
-        <div class="di-seg"><label><input type="radio" name="cp-tipo" value="despues" checked>Días después del corte</label><label><input type="radio" name="cp-tipo" value="dia">Un día fijo del mes</label></div>
+        <div class="di-seg"><label><input type="radio" name="cp-tipo" value="despues"${o.diaPago ? '' : ' checked'}>Días después del corte</label><label><input type="radio" name="cp-tipo" value="dia"${o.diaPago ? ' checked' : ''}>Un día fijo del mes</label></div>
       </fieldset>
-      <label class="di-campo" id="cp-g-despues">Días que tienes para pagar después del corte<input id="cp-dias" type="number" inputmode="numeric" min="1" max="60" value="${o.dias || 20}"></label>
-      <label class="di-campo" id="cp-g-dia" hidden>Día del mes en que pagas<input id="cp-dia" type="number" inputmode="numeric" min="1" max="31" placeholder="Por ejemplo, 28"></label>
+      <label class="di-campo" id="cp-g-despues"${o.diaPago ? ' hidden' : ''}>Días que tienes para pagar después del corte<input id="cp-dias" type="number" inputmode="numeric" min="1" max="60" value="${o.dias ?? 20}"></label>
+      <label class="di-campo" id="cp-g-dia"${o.diaPago ? '' : ' hidden'}>Día del mes en que pagas<input id="cp-dia" type="number" inputmode="numeric" min="1" max="31" placeholder="Por ejemplo, 28"${o.diaPago ? ` value="${o.diaPago}"` : ''}></label>
       <p class="di-info">${o.info || 'Los dos datos vienen en la primera página de tu estado de cuenta y en la app de tu banco. Si no sabes cuántos días te dan, compara la fecha de corte con la fecha límite de pago de tu último estado de cuenta.'}</p>
     </div>
     <div class="cp-res" id="cp-res" aria-live="polite"><p class="cp-vacio">Escribe tu día de corte y aquí aparece tu fecha límite de pago.</p></div>
@@ -90,7 +91,7 @@ const textoCorte = `<h2>Fecha de corte y fecha límite de pago: no es lo mismo</
   <p>Escribe el día de tu corte y elige cómo te da tu banco el plazo para pagar: algunos te dan un número de días después del corte y otros un día fijo de cada mes. La calculadora te dice tu próxima fecha límite, cuántos días te quedan, el mejor día para comprar y tus siguientes tres cortes.</p>
   <p>Funciona con cualquier tarjeta de crédito, sea de Nu, BBVA, Mercado Pago, Banorte, Coppel, Liverpool o cualquier otro banco o tienda, porque usa tus propios datos.</p>
   <h2>Fecha de corte y pago por banco</h2>
-  <p>Cada banco da un plazo distinto. En <a href="/learn/herramientas/fecha-de-corte-y-pago/nu/">Nu son 10 días después del corte</a> y en <a href="/learn/herramientas/fecha-de-corte-y-pago/bbva/">BBVA son 20 días naturales</a>; en esas páginas la calculadora ya trae los días de cada banco y te explicamos cómo ver y cambiar tus fechas.</p>
+  <p>Cada banco da un plazo distinto. En <a href="/learn/herramientas/fecha-de-corte-y-pago/nu/">Nu son 10 días después del corte</a>, en <a href="/learn/herramientas/fecha-de-corte-y-pago/bbva/">BBVA</a> y <a href="/learn/herramientas/fecha-de-corte-y-pago/liverpool/">Liverpool</a> son 20 días naturales y en la tarjeta <a href="/learn/herramientas/fecha-de-corte-y-pago/coppel/">BanCoppel</a> el corte es el 20 y el pago el 16. Para <a href="/learn/herramientas/fecha-de-corte-y-pago/mercado-pago/">Mercado Pago</a>, revisa tu estado de cuenta. En esas páginas la calculadora ya trae los días de cada banco y te explicamos cómo ver y cambiar tus fechas.</p>
   <h2>Si tu fecha límite cae en fin de semana o día festivo</h2>
   <p>Puedes pagar el siguiente día hábil sin que te cobren de más. Lo dice la Ley para la Transparencia y Ordenamiento de los Servicios Financieros en su artículo 18 Bis 4. La calculadora ya recorre la fecha con los días inhábiles bancarios que publica la CNBV. Aun así, si pagas por transferencia, hazlo con un día de margen: algunos pagos tardan en reflejarse.</p>
   <h2>El mejor día para comprar con tarjeta</h2>
@@ -173,7 +174,7 @@ export const DINERO = [
 // ni en «Más herramientas» como tarjetas: se ligan desde la calculadora general y desde el índice (ver herramientas.js).
 // Vorka no es parte de ningún banco: sin logos ni colores de su marca, y se dice en la página.
 const fuentes = l => `<h2>Fuentes</h2><ol class="he-fuentes">${l.map(([t, u]) => `<li><a href="${u}" rel="noopener">${t}</a></li>`).join('')}</ol>`;
-const AVISO_BANCO = b => `<p class="di-info">Vorka México no es parte de ${b} ni trabaja con ${b}. Esta calculadora usa las reglas que ${b} publica; la fecha que vale es la de tu estado de cuenta.</p>`;
+const AVISO_BANCO = (b, quien = b) => `<p class="di-info">Vorka México no es parte de ${quien} ni trabaja con ${b === quien ? b : 'ellos'}. Esta calculadora usa lo que ${b === quien ? `${b} publica` : 'publican'}; la fecha que vale es la de tu estado de cuenta.</p>`;
 
 const textoNu = `<h2>¿Cuántos días tengo para pagar mi tarjeta Nu después del corte?</h2>
   <p>10 días naturales. En la tarjeta de crédito Nu, tu fecha límite de pago llega 10 días después de tu fecha de corte. Por ejemplo, si tu corte es el día 8, pagas a más tardar el día 18. Es menos tiempo que en otros bancos, donde suelen ser alrededor de 20 días, así que conviene tener el dinero listo desde el corte.</p>
@@ -218,6 +219,70 @@ const FAQ_BBVA = [
   ['¿Cuál es el mejor día para comprar con mi tarjeta BBVA?', 'El día después de tu fecha de corte. Esa compra entra al siguiente periodo y la pagas hasta unos 50 días después.'],
 ];
 
+
+const textoCoppel = `<h2>Fecha de corte y de pago de la tarjeta BanCoppel</h2>
+  <p>En la tarjeta de crédito BanCoppel Clásica la fecha de corte es el día 20 de cada mes y la fecha límite de pago es el día 16. Si el 16 cae en día inhábil, pagas el siguiente día hábil. Así lo dice la carátula de la tarjeta. Entre el corte y el pago quedan de 24 a 27 días, según el mes.</p>
+  <p>Según las preguntas frecuentes de BanCoppel, en las tarjetas Oro, Platinum y Grupo Coppel el corte es el día 18 y el pago el día 14. Si tienes una de esas, cambia los días en la calculadora y confírmalos en tu estado de cuenta.</p>
+  <h2>El crédito Coppel de la tienda funciona distinto</h2>
+  <p>Si compraste a crédito en la tienda Coppel, no tienes un solo pago al mes después del corte, sino abonos. Coppel explica que tu deuda total hace corte el día 20 de cada mes y que cada compra se paga según lo que compraste:</p>
+  <ul><li><b>Muebles, electrónica, joyería y préstamos:</b> el mismo día en que hiciste tu compra, pero del mes siguiente.</li><li><b>Ropa y calzado:</b> antes del día 20 de cada mes.</li></ul>
+  <p>Si pagas antes del plazo, Coppel te bonifica intereses. Todo viene en tu estado de cuenta, que te llega en papel, en la app de Coppel o por su WhatsApp oficial.</p>
+  <h2>Dónde ver tus fechas</h2>
+  <p>Las de tu tarjeta BanCoppel vienen en tu estado de cuenta y en la app BanCoppel. Las de tu crédito de tienda, en tu estado de cuenta de Coppel o en la app de Coppel.</p>
+  ${fuentes([['BanCoppel: carátula de la tarjeta de crédito Clásica (corte día 20, pago día 16)', 'https://www.bancoppel.com/imagenes/1001/pdf.php?id=4536a3a7'],
+    ['BanCoppel: preguntas frecuentes (fechas por tipo de tarjeta)', 'https://www.bancoppel.com/preguntas_frecuentes/index.html'],
+    ['Coppel: ¿Cómo sé cuánto debo y cuándo tengo que pagar?', 'https://centrodeayuda.coppel.com/s/article/C%C3%B3mo-s%C3%A9-cu%C3%A1nto-debo-y-cuando-tengo-que-pagar?language=es_MX']])}`;
+
+const FAQ_COPPEL = [
+  ['¿Cuál es la fecha de corte de Coppel?', 'En la tarjeta de crédito BanCoppel Clásica, el día 20 de cada mes. En el crédito de la tienda Coppel, tu deuda total también hace corte el día 20.'],
+  ['¿Cuándo es la fecha límite de pago de la tarjeta BanCoppel?', 'El día 16 de cada mes en la tarjeta Clásica. Si cae en día inhábil, el siguiente día hábil. En Oro, Platinum y Grupo Coppel, BanCoppel indica el día 14.'],
+  ['¿Cuándo pago mis abonos del crédito Coppel de la tienda?', 'Muebles, electrónica, joyería y préstamos: el mismo día de tu compra, del mes siguiente. Ropa y calzado: antes del día 20 de cada mes.'],
+  ['¿Qué pasa si pago antes en Coppel?', 'En el crédito de la tienda, Coppel te bonifica intereses si pagas antes del plazo.'],
+  ['¿Dónde veo mi estado de cuenta de Coppel?', 'En papel en tu domicilio, en la app de Coppel o en su WhatsApp oficial. El de la tarjeta BanCoppel, en la app BanCoppel.'],
+];
+
+const textoLiverpool = `<h2>¿Cuántos días tengo para pagar mi tarjeta Liverpool después del corte?</h2>
+  <p>20 días naturales. Los contratos de las tarjetas de crédito de Liverpool dicen que pagas dentro de los 20 días naturales contados a partir del día siguiente a tu fecha de corte. Por ejemplo, si tu corte es el día 5, pagas a más tardar el día 25.</p>
+  <p>La excepción es la tarjeta Just Me: su carátula habla de 25 días después del corte, aunque su contrato dice 20. Si tienes Just Me, guíate por tu estado de cuenta.</p>
+  <h2>Cómo saber tu fecha de corte de Liverpool</h2>
+  <p>Liverpool te la informa en tu estado de cuenta, y si la cambia también te avisa ahí. El estado de cuenta te llega a tu domicilio dentro de los 15 días siguientes al corte. En liverpool.com.mx, ya con tu sesión iniciada, entra a «Mis Tarjetas» y luego a «Estado de Cuenta»; si lo tienes digital, aparece 2 días después de tu fecha de corte.</p>
+  <h2>Si tu fecha límite cae en fin de semana o día festivo</h2>
+  <p>Los contratos de Liverpool no dicen que puedas pagar el siguiente día hábil, así que en esta página la calculadora no recorre la fecha: paga antes. Liverpool recomienda que, si pagas en línea, lo hagas con tres días hábiles de anticipación a tu fecha límite.</p>
+  <h2>¿Se puede cambiar la fecha de corte en Liverpool?</h2>
+  <p>Los contratos dicen que Liverpool define la fecha de corte y te la informa en tu estado de cuenta. No describen una forma de elegirla. Si necesitas otra fecha, pregúntale a Liverpool por sus canales oficiales.</p>
+  ${fuentes([['Liverpool: contrato de tarjeta de crédito LPC (Registro de Contratos de Adhesión de Profeco 5414-2022)', 'https://assetsmcprob.liverpool.com.mx/pdf/contratoLPC.pdf'],
+    ['Liverpool: contrato de tarjeta de crédito DILISA (registro 5412-2022)', 'https://assetsmcprob.liverpool.com.mx/pdf/contratoDILISA.pdf'],
+    ['Liverpool: contrato y carátula Just Me', 'https://assetsmcprob.liverpool.com.mx/pdf/Contrato%20y%20car%C3%A1tula%20Just%20Me.pdf'],
+    ['Liverpool: preguntas frecuentes', 'https://assetsia.liverpool.com.mx/ayuda/preguntas-frecuentes.html'],
+    ['Liverpool: ayuda de crédito', 'https://assetsia.liverpool.com.mx/assets/ayuda/credito.html']])}`;
+
+const FAQ_LIVERPOOL = [
+  ['¿Cuántos días después del corte se paga la tarjeta Liverpool?', '20 días naturales, contados desde el día siguiente a tu fecha de corte, según sus contratos. La tarjeta Just Me puede ser distinta: revisa tu estado de cuenta.'],
+  ['¿Dónde veo mi fecha de corte de Liverpool?', 'En tu estado de cuenta. En liverpool.com.mx entra a «Mis Tarjetas» y luego a «Estado de Cuenta»; el digital aparece 2 días después del corte.'],
+  ['¿Qué pasa si mi fecha de pago de Liverpool cae en domingo?', 'Sus contratos no dicen que puedas pagar el siguiente día hábil, así que paga antes. Si pagas en línea, Liverpool recomienda hacerlo con tres días hábiles de anticipación.'],
+  ['¿Puedo cambiar mi fecha de corte de Liverpool?', 'Los contratos dicen que Liverpool la define y te la informa en tu estado de cuenta. Para pedir otra, pregunta a Liverpool por sus canales oficiales.'],
+  ['¿Cuál es el mejor día para comprar con mi tarjeta Liverpool?', 'El día después de tu fecha de corte. Esa compra entra al siguiente periodo y la pagas hasta unos 50 días después.'],
+];
+
+const textoMercadoPago = `<h2>¿Cuántos días tengo para pagar mi tarjeta Mercado Pago después del corte?</h2>
+  <p>Mercado Pago no publica en su página ni en su centro de ayuda cuántos días exactos da su tarjeta de crédito entre el corte y la fecha límite de pago. En su blog explica, en general, que entre el corte y el pago suelen pasar alrededor de 20 días naturales, pero no lo da como la regla de su tarjeta. <b>Revisa tu estado de cuenta</b>: ahí vienen tu fecha de corte y tu fecha límite exactas.</p>
+  <p>Para usar la calculadora, cuenta los días que hay entre la fecha de corte y la fecha límite de tu último estado de cuenta y escríbelos. Con eso te sacamos las siguientes fechas.</p>
+  <h2>Dónde ver tu fecha de corte de Mercado Pago</h2>
+  <p>Mercado Pago dice que puedes consultarla en tu estado de cuenta o en su app. En la app, entra al menú, luego a «Tarjetas» y elige tu tarjeta de crédito Mercado Pago.</p>
+  <h2>Si tu fecha límite cae en fin de semana o día festivo</h2>
+  <p>Mercado Pago no publica qué pasa en ese caso, así que en esta página la calculadora no recorre la fecha: paga antes y revisa lo que diga tu estado de cuenta o tu contrato. El crédito de la tarjeta lo da Mercado Lending, S.A. de C.V., no un banco.</p>
+  ${fuentes([['Mercado Pago: tarjeta de crédito', 'https://www.mercadopago.com.mx/tarjeta-de-credito'],
+    ['Mercado Pago, blog: fecha de corte de tarjeta de crédito (30 jun 2026)', 'https://www.mercadopago.com.mx/blog/fecha-de-corte-tarjeta-de-credito'],
+    ['Mercado Pago, blog: fecha de corte para pagar menos intereses (21 sep 2026)', 'https://www.mercadopago.com.mx/blog/fecha-corte-pagar-menos-intereses-tarjeta'],
+    ['Mercado Pago, blog: cómo pagar tu tarjeta de crédito Mercado Pago (3 sep 2026)', 'https://www.mercadopago.com.mx/blog/como-pagar-tarjeta-credito-mercado-pago']])}`;
+
+const FAQ_MERCADOPAGO = [
+  ['¿Cuántos días después del corte se paga la tarjeta Mercado Pago?', 'Mercado Pago no publica el número exacto para su tarjeta. Revisa tu estado de cuenta: ahí vienen tu fecha de corte y tu fecha límite de pago.'],
+  ['¿Dónde veo mi fecha de corte de Mercado Pago?', 'En tu estado de cuenta o en la app de Mercado Pago, en el menú «Tarjetas», dentro de tu tarjeta de crédito Mercado Pago.'],
+  ['¿Qué pasa si mi fecha de pago de Mercado Pago cae en domingo?', 'Mercado Pago no lo publica. Para no arriesgarte, paga antes de tu fecha límite.'],
+  ['¿Cuál es el mejor día para comprar con mi tarjeta Mercado Pago?', 'El día después de tu fecha de corte: esa compra entra al siguiente periodo y tienes más tiempo para pagarla.'],
+];
+
 const banco = (id, nombre, dias, texto, faq, extra) => ({
   ruta: `/learn/herramientas/fecha-de-corte-y-pago/${id}/`, nombre: `Fecha de corte y fecha límite de pago ${nombre}`, corto: nombre, grupo: 'banco', banco: nombre, padre: ['Fecha de corte y pago', '/learn/herramientas/fecha-de-corte-y-pago/'],
   descripcion: `Calcula la fecha límite de pago de tu tarjeta de crédito ${nombre}: ${dias} días después del corte, con días inhábiles.`,
@@ -236,6 +301,28 @@ export const BANCOS_CORTE = [
     meta: 'En las tarjetas de crédito BBVA pagas dentro de los 20 días naturales después de tu fecha de corte. Calcula tu fecha límite gratis, con días festivos, y aprende dónde ver tu fecha de corte.',
     h1: 'Fecha de corte y fecha límite de pago de BBVA',
     lead: 'En la tarjeta de crédito BBVA tienes 20 días naturales después de tu corte para pagar sin intereses. Escribe tu día de corte y te decimos tu fecha límite, cuántos días te quedan y el mejor día para comprar.' }),
+  banco('coppel', 'Coppel', 26, textoCoppel, FAQ_COPPEL, {
+    descripcion: 'Calcula la fecha límite de pago de tu tarjeta BanCoppel: corte el día 20 y pago el día 16, con días inhábiles. Y cómo van los abonos del crédito Coppel.',
+    usos: ['Corte el 20, pago el 16'], portada: () => portadaCorte(16, 'Coppel · corte el 20, pago el 16', 20),
+    panel: l => panelCorte(l, { corte: 20, diaPago: 16, info: 'En la tarjeta BanCoppel Clásica el corte es el día 20 y el pago el día 16: ya los pusimos. Si tienes Oro, Platinum o Grupo Coppel, pon corte 18 y pago 14.' }) + AVISO_BANCO('Coppel', 'Coppel ni de BanCoppel'),
+    titulo: 'Fecha de corte y fecha límite de pago Coppel | Vorka Learn',
+    meta: 'En la tarjeta BanCoppel el corte es el día 20 y el pago el día 16. Calcula tu fecha límite gratis, con días festivos, y entiende cómo se pagan los abonos del crédito Coppel de la tienda.',
+    h1: 'Fecha de corte y fecha límite de pago de Coppel',
+    lead: 'En la tarjeta de crédito BanCoppel el corte es el día 20 y pagas a más tardar el día 16 del mes siguiente. Te decimos tu fecha exacta, cuántos días te quedan y cómo funcionan los abonos del crédito de la tienda.' }),
+  banco('liverpool', 'Liverpool', 20, textoLiverpool, FAQ_LIVERPOOL, {
+    panel: l => panelCorte(l, { dias: 20, recorrer: false, info: 'En Liverpool son 20 días naturales después del corte: ya los pusimos. Tu fecha de corte viene en tu estado de cuenta y en liverpool.com.mx.' }) + AVISO_BANCO('Liverpool'),
+    titulo: 'Fecha de corte y fecha límite de pago Liverpool | Vorka Learn',
+    meta: 'En las tarjetas de crédito Liverpool pagas dentro de los 20 días naturales después de tu fecha de corte. Calcula tu fecha límite gratis y aprende dónde ver tu fecha de corte.',
+    h1: 'Fecha de corte y fecha límite de pago de Liverpool',
+    lead: 'En la tarjeta de crédito Liverpool tienes 20 días naturales después de tu corte para pagar sin intereses. Escribe tu día de corte y te decimos tu fecha límite, cuántos días te quedan y el mejor día para comprar.' }),
+  banco('mercado-pago', 'Mercado Pago', 20, textoMercadoPago, FAQ_MERCADOPAGO, {
+    descripcion: 'Calcula la fecha límite de pago de tu tarjeta de crédito Mercado Pago con los días de tu estado de cuenta, y aprende dónde ver tu fecha de corte.',
+    usos: ['Con tu estado de cuenta'], portada: () => portadaCorte(28, 'Mercado Pago · revisa tu estado de cuenta'),
+    panel: l => panelCorte(l, { dias: '', recorrer: false, info: 'Mercado Pago no publica cuántos días da su tarjeta: cuenta los días entre la fecha de corte y la fecha límite de tu último estado de cuenta y escríbelos aquí.' }) + AVISO_BANCO('Mercado Pago'),
+    titulo: 'Fecha de corte y fecha límite de pago Mercado Pago | Vorka Learn',
+    meta: 'Calcula la fecha límite de pago de tu tarjeta de crédito Mercado Pago con los datos de tu estado de cuenta, y aprende dónde ver tu fecha de corte en la app. Gratis y sin cuenta.',
+    h1: 'Fecha de corte y fecha límite de pago de Mercado Pago',
+    lead: 'Mercado Pago no publica cuántos días da su tarjeta para pagar, así que revisa tu estado de cuenta. Con tu día de corte y tus días para pagar, te decimos tus siguientes fechas límite y el mejor día para comprar.' }),
 ];
 // Ligas a las páginas por banco (en la calculadora general y en el índice)
 export const ligasBancos = () => `<p class="he-bancos"><b>Por banco:</b> ${BANCOS_CORTE.map(b => `<a href="${b.ruta}">${b.banco}</a>`).join(' · ')}</p>`;

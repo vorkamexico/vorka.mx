@@ -9,6 +9,7 @@
 //  - Lo que es consejo nuestro se presenta como tal. Ejemplos de preguntas: solo propios y marcados.
 //  - PAA: sin minutos por sección (la única guía del College Board con tiempos es de 2020; ver commit 5501997).
 //  - Nunca «oficial» para el simulador: es un simulador de práctica de Vorka México.
+import { FECHAS_LEARN } from '../learn/fechas.generado.js';
 import { esc } from '../paginas.js';
 import { SITIO, RUTA_LEARN, p, ul, ol, tabla, nota, caja, a, ext, textoPlano, conMarca } from '../learn.js';
 import { configAnuncios } from '../anuncios.js';
@@ -648,7 +649,8 @@ export const LEARN_PORTADA = {
 };
 // Sitemap propio de Learn (vorka.mx/learn/sitemap.xml, declarado en el robots.txt de la raíz)
 export function sitemapLearn() {
-  const urls = urlsGuias().map(r => `<url><loc>${SITIO}${r}</loc><lastmod>${ACTUALIZADO}</lastmod></url>`);
+  // Fecha real de cada página (primer commit que la agregó; ver scripts/fechas-learn.mjs). Si falta, ACTUALIZADO.
+  const urls = urlsGuias().map(r => `<url><loc>${SITIO}${r}</loc><lastmod>${FECHAS_LEARN[r] || ACTUALIZADO}</lastmod></url>`);
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${urls.join('\n  ')}\n</urlset>\n`,
     { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
 }

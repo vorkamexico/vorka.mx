@@ -5,7 +5,7 @@
 import { FLECHA } from '../marco.generado.js';
 import qrcode from '../vendor/qrcode.js';
 
-export const V_HERRAMIENTAS = '3';   // súbelo si cambian los scripts de assets/herramientas/
+export const V_HERRAMIENTAS = '4';   // súbelo si cambian los scripts de assets/herramientas/
 const js = nombre => `/assets/herramientas/${nombre}.js?v=${V_HERRAMIENTAS}`;
 const SUBIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5"/></svg>';
 const DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
