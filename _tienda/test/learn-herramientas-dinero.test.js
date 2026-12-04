@@ -75,6 +75,32 @@ describe('Herramientas de dinero', () => {
     expect(html).toContain('Herramientas gratis</a></li>');
   });
 
+  it('páginas por banco: Nu 10 días y BBVA 20, con fuentes, aviso y ligas desde la general y el índice', async () => {
+    for (const [id, nombre, dias, fuente] of [['nu', 'Nu', 10, 'blog.nu.com.mx'], ['bbva', 'BBVA', 20, 'TDC_Azul.pdf']]) {
+      const r = await pedir(`/learn/herramientas/fecha-de-corte-y-pago/${id}/`);
+      expect(r.status).toBe(200);
+      const html = await r.text();
+      expect(html).toContain(`<title>Fecha de corte y fecha límite de pago ${nombre}: calculadora | Vorka Learn</title>`);
+      expect(html).toContain(`<h1 class="lr-h1">Fecha de corte y fecha límite de pago de ${nombre}</h1>`);
+      expect(html).toContain(`id="cp-dias" type="number" inputmode="numeric" min="1" max="60" value="${dias}"`);
+      expect(html).toContain(`Vorka México no es parte de ${nombre}`);
+      expect(html).toContain(fuente);
+      expect(html).toContain('href="/learn/herramientas/fecha-de-corte-y-pago/">Fecha de corte y pago</a>');
+      expect(html).toContain('/assets/herramientas/corte-pago.js?v=');
+      expect(html.split('<main')[1]).not.toMatch(/\$\s?\d/);
+      expect((await pedir(`/learn/herramientas/fecha-de-corte-y-pago/${id}`)).status).toBe(301);
+    }
+    const general = await (await pedir('/learn/herramientas/fecha-de-corte-y-pago/')).text();
+    expect(general).toContain('href="/learn/herramientas/fecha-de-corte-y-pago/nu/"');
+    expect(general).toContain('href="/learn/herramientas/fecha-de-corte-y-pago/bbva/"');
+    const indice = await (await pedir('/learn/herramientas/')).text();
+    expect(indice).toContain('class="he-bancos"');
+    expect((indice.match(/class="he-card"/g) || []).length).toBe(7);
+    const sm = await (await pedir('/learn/sitemap.xml')).text();
+    expect(sm).toContain('https://vorka.mx/learn/herramientas/fecha-de-corte-y-pago/nu/');
+    expect(sm).toContain('https://vorka.mx/learn/herramientas/fecha-de-corte-y-pago/bbva/');
+  });
+
   it('la ficha de Clara liga a las calculadoras', async () => {
     const html = await (await pedir('/tienda/clara/')).text();
     expect(html).toContain('href="/learn/herramientas/fecha-de-corte-y-pago/"');

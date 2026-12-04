@@ -16,7 +16,7 @@ import { articulos, OG_LEARN } from './datos.js';
 import { tarjetaArticulo } from './tarjetas.js';
 import { CLIENTE_DIVIDIR, V_DIVIDIR } from './dividir-imagen-cliente.js';
 import { NUEVAS, CSS_NUEVAS } from './herramientas-nuevas.js';
-import { DINERO, CSS_DINERO, LLAMADO_CLARA } from './herramientas-dinero.js';
+import { DINERO, CSS_DINERO, LLAMADO_CLARA, BANCOS_CORTE, ligasBancos } from './herramientas-dinero.js';
 
 export const RUTA_HERRAMIENTAS = '/learn/herramientas/';
 const RUTA_DIVIDIR = '/learn/herramientas/dividir-imagen/';
@@ -42,7 +42,7 @@ function portadaDividir() {
   ${piezas}
 </svg>`;
 }
-export const urlsHerramientas = () => [RUTA_HERRAMIENTAS, ...HERRAMIENTAS.map(h => h.ruta)];
+export const urlsHerramientas = () => [RUTA_HERRAMIENTAS, ...HERRAMIENTAS.map(h => h.ruta), ...BANCOS_CORTE.map(h => h.ruta)];
 
 const MIGAS = [['Vorka Learn', '/learn/'], ['Herramientas', RUTA_HERRAMIENTAS]];
 const ICONO_SUBIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5"/></svg>';
@@ -167,6 +167,8 @@ const CSS = `<style>
 .di-ad[data-producto="clara"]{background:linear-gradient(135deg,#0F2A5C,#1F5FD6)}.di-ad[data-producto="clara"] .di-ad-img{background:#16305e}
 .he-grupo{margin-top:40px}.he-grupo .lr-h2{margin:0}.he-grupo .he-grid{margin-top:16px}.he-grupo-lead{margin:6px 0 0;color:var(--fg-2);font-size:15.5px}
 .he-saltos{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.he-bancos{margin:16px 0 0;font-size:15.5px;color:var(--fg-2)}.he-bancos a{font-weight:650}
+.he-fuentes{font-size:14.5px;line-height:1.5;padding-left:20px}.he-fuentes a{overflow-wrap:anywhere}
 ${CSS_NUEVAS}${CSS_DINERO}</style>`;
 
 // ---------- promoción (cada parte falla en silencio: si no carga, no aparece) ----------
@@ -308,7 +310,7 @@ const TEXTO_DIVIDIR = `  <h2>Cómo dividir una imagen</h2>
 // ayuda y preguntas frecuentes, las demás herramientas y la promoción de abajo.
 async function paginaHerramienta(h, env) {
   const anuncios = configAnuncios(env), catalogoTienda = await catalogo(env), productos = await productosPromo(env, catalogoTienda);
-  const migasH = [...MIGAS, [h.corto, h.ruta]], [ad1, ad2] = h.anuncios || ['brindi', 'vuelve'];
+  const migasH = [...MIGAS, ...(h.padre ? [h.padre] : []), [h.corto, h.ruta]], [ad1, ad2] = h.anuncios || ['brindi', 'vuelve'];
   const llamado = h.promo === 'clara' ? LLAMADO_CLARA : h.llamado ? llamadoResultado(productos.find(p => /simulador/.test(p.slug)) || productos[0]) : '';
   // Primero las del mismo tema (dinero con dinero, documentos con documentos)
   const otras = [...HERRAMIENTAS.filter(x => x !== h && x.grupo === h.grupo), ...HERRAMIENTAS.filter(x => x !== h && x.grupo !== h.grupo)];
@@ -355,7 +357,7 @@ async function paginaIndice(env) {
   <p class="lr-lead">Herramientas sencillas para tu dinero, tus trámites, tus redes y tu negocio. Funcionan en tu navegador, no piden cuenta y lo que pones se queda en tu dispositivo.</p>
   </div>
   <nav class="he-saltos" aria-label="Temas">${GRUPOS.map(g => `<a class="lr-chip" href="#${g.id}">${esc(g.nombre)}</a>`).join('')}</nav>
-  ${GRUPOS.map(g => `<section class="he-grupo" id="${g.id}" aria-labelledby="${g.id}-t"><h2 class="lr-h2" id="${g.id}-t">${esc(g.nombre)}</h2><p class="he-grupo-lead">${esc(g.lead)}</p><ul class="he-grid">${HERRAMIENTAS.filter(h => h.grupo === g.id).map(tarjetaHerramienta).join('')}</ul></section>`).join('')}
+  ${GRUPOS.map(g => `<section class="he-grupo" id="${g.id}" aria-labelledby="${g.id}-t"><h2 class="lr-h2" id="${g.id}-t">${esc(g.nombre)}</h2><p class="he-grupo-lead">${esc(g.lead)}</p><ul class="he-grid">${HERRAMIENTAS.filter(h => h.grupo === g.id).map(tarjetaHerramienta).join('')}</ul>${g.id === 'dinero' ? ligasBancos() : ''}</section>`).join('')}
   ${tiraArriba(productos)}
   ${anuncioCasa('brindi', catalogoTienda)}
   ${espacioAnuncio(anuncios, 'final')}
@@ -396,9 +398,10 @@ export function rutasHerramientas(req, env, url) {
   if (!p.startsWith('/learn/herramientas')) return null;
   if (p === RUTA_JS_DIVIDIR) return new Response(CLIENTE_DIVIDIR, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'public, max-age=86400', 'x-content-type-options': 'nosniff' } });
   if (p === RUTA_HERRAMIENTAS) return paginaIndice(env);
-  const h = HERRAMIENTAS.find(x => x.ruta === p);
+  const TODAS = [...HERRAMIENTAS, ...BANCOS_CORTE];
+  const h = TODAS.find(x => x.ruta === p);
   if (h) return paginaHerramienta(h, env);
-  if (p === '/learn/herramientas' || HERRAMIENTAS.some(x => x.ruta === `${p}/`)) return new Response(null, { status: 301, headers: { location: `${url.origin}${p}/${url.search}` } });
+  if (p === '/learn/herramientas' || TODAS.some(x => x.ruta === `${p}/`)) return new Response(null, { status: 301, headers: { location: `${url.origin}${p}/${url.search}` } });
   // Direcciones que se juntaron en otra herramienta (p. ej. «unir PDF» vive en «Dividir y unir PDF», pestaña #unir)
   const alias = HERRAMIENTAS.find(x => x.alias?.some(r => r === p || r === `${p}/`));
   if (alias) return new Response(null, { status: 301, headers: { location: `${url.origin}${alias.ruta}${url.search}${alias.ancla ? `#${alias.ancla}` : ''}` } });
