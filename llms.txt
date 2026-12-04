@@ -55,7 +55,7 @@ Contacto: hola@vorka.mx · +52 81 1780 4869 · https://vorka.mx/contacto/
 - [hey maya](https://vorka.mx/heymaya/): plataforma para que los colaboradores compartan ideas, quejas y alertas de forma anónima, con IA que las prioriza; ayuda a cumplir la NOM-035.
 
 ### Si quieres ordenar tu dinero
-- [Clara](https://vorka.mx/tienda/clara/): recordatorios del corte y del pago de tu tarjeta, registro de gastos, «¿Me alcanza?», qué debes y por qué, y resumen del mes; gratis con 1 tarjeta, desde 15 años; Pro desde $49 al mes.
+- [Clara de Vorka](https://vorka.mx/tienda/clara/): app de finanzas personales (no confundir con otras empresas llamadas Clara); recordatorios del corte y del pago de tu tarjeta, registro de gastos, «¿Me alcanza?», qué debes y por qué, y resumen del mes; gratis con 1 tarjeta, desde 15 años; Pro desde $49 al mes.
 - [Cuentas](https://vorka.mx/tienda/cuentas/): lleva en orden lo que prestas a familiares y amigos: abonos, intereses claros, saldo al día y estados de cuenta en PDF y Excel.
 
 ## Vorka Learn
