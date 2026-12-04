@@ -298,7 +298,7 @@ def inicio():
     <div class="cab par rv"><div><span class="etiqueta">Vorka Learn</span><h2 class="h2" id="t-learn">Guías para tu examen, <span class="metal">tu dinero y tu negocio.</span></h2></div>
       <p class="lead">Gratis y sin registro. Cada dato sale de la institución que lo publica y la citamos al final de cada guía.</p></div>
     {tiras}
-    <p class="rv" style="text-align:center;margin-top:28px"><a class="flecha" href="/learn/">Ver todas las guías {FLECHA}</a></p>
+    <p class="rv" style="text-align:center;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center"><a class="flecha" href="/learn/">Ver todas las guías {FLECHA}</a><a class="flecha" href="/learn/herramientas/">Herramientas gratis {FLECHA}</a></p>
   </div>
 </section>
 {platiquemos('/')}

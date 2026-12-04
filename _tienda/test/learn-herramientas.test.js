@@ -122,7 +122,7 @@ describe('Herramientas de Vorka Learn', () => {
       expect((await pedir(ruta.slice(0, -1))).status, ruta).toBe(301);
     }
     const indice = await (await pedir('/learn/herramientas/')).text();
-    expect((indice.match(/class="he-card"/g) || []).length).toBe(5);
+    expect((indice.match(/class="he-card"/g) || []).length).toBe(7);
     // «Unir PDF» vive dentro de «Dividir y unir PDF»: su dirección lleva a la pestaña #unir
     const u = await pedir('/learn/herramientas/unir-pdf/');
     expect(u.status).toBe(301);
@@ -144,7 +144,7 @@ describe('Herramientas de Vorka Learn', () => {
   it('los scripts y librerías del navegador existen en el sitio estático', async () => {
     const { existsSync } = await import('node:fs');
     const raiz = new URL('../../assets/herramientas/', import.meta.url);
-    for (const f of ['comun.js', 'peso.js', 'dividir-pdf.js', 'unir-pdf.js', 'qr.js', 'foto.js', 'lib/pdf-lib.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'lib/qrcode.js', 'lib/standard_fonts', 'lib/cmaps'])
+    for (const f of ['comun.js', 'fechas-banco.js', 'corte-pago.js', 'gastos-diarios.js', 'peso.js', 'dividir-pdf.js', 'unir-pdf.js', 'qr.js', 'foto.js', 'lib/pdf-lib.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'lib/qrcode.js', 'lib/standard_fonts', 'lib/cmaps'])
       expect(existsSync(new URL(f, raiz)), f).toBe(true);
   });
 });

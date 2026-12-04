@@ -12,9 +12,9 @@ const principal = html => html.split('<main')[1].split('</main>')[0];
 beforeEach(() => { env = { DB: d1(), SITE_URL: 'https://vorka.mx' }; });
 
 describe('Vorka Learn · portada nueva', () => {
-  it('va de lo útil a lo de apoyo: portada, secciones, guías con filtros, herramientas, logros y practica', async () => {
+  it('va de lo útil a lo de apoyo: portada, secciones, herramientas, guías con filtros, logros y practica', async () => {
     const html = principal(await (await pedir('/learn/')).text());
-    const orden = ['class="lr-portada"', 'id="secciones"', 'data-av-sigue', 'id="indice"', 'id="herramientas"', 'id="logros"', 'id="practica"'].map(x => html.indexOf(x));
+    const orden = ['class="lr-portada"', 'id="secciones"', 'id="herramientas"', 'data-av-sigue', 'id="indice"', 'id="logros"', 'id="practica"'].map(x => html.indexOf(x));
     expect(orden.every(i => i > 0)).toBe(true);
     expect([...orden].sort((a, b) => a - b)).toEqual(orden);
     // Cada sección una sola vez en el mosaico (antes se repetía índice + todas las guías por sección)

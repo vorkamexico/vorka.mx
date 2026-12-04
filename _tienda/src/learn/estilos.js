@@ -191,6 +191,7 @@ ${cssSecciones()}
 .lr-herr b{display:block;font-size:16px}.lr-herr small{display:block;font-size:13.5px;color:var(--fg-2)}
 .lr-herr-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--bg-2);color:var(--morado)}.lr-herr-ico svg{width:21px;height:21px}
 .lr-herr .lr-m-fl{color:var(--fg-3)}
+.lr-herr-caja{margin:36px 0 8px;padding:18px;border-radius:20px;background:var(--bg-2)}.lr-herr-caja .lr-sobre{margin:0 0 12px}.lr-herr-caja .lr-herr{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}.lr-herr-caja .lr-herr a{padding:12px 14px;border-radius:14px}.lr-herr-mas{margin:12px 0 0;font-size:14.5px;font-weight:650}.lr-herr-mas a{display:inline-flex;align-items:center;gap:6px}.lr-herr-mas svg{width:15px;height:15px}
 .lr-logros-in{display:grid;gap:28px 48px;padding:clamp(22px,4vw,48px);border-radius:28px;background:var(--bg-2)}
 .lr-logros-in p{color:var(--fg-2);margin:12px 0 0;max-width:460px}
 @media (min-width:960px){.lr-logros-in{grid-template-columns:.85fr 1.15fr;align-items:center}}

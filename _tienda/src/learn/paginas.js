@@ -124,6 +124,11 @@ export function paginaLearnPortada(anuncios = null) {
     <h3 class="lr-sub">Aprende algo útil</h3>
     <div class="lr-mosaico">${mosaico(temas)}</div>
   </section>
+  <section class="lr-bloque" id="herramientas" aria-labelledby="her-t">
+    <div class="lr-cab lr-cab-par"><div><span class="etiqueta">Herramientas gratis</span><h2 class="lr-h2" id="her-t">Resuélvelo en un minuto</h2></div><p>Calculadoras de tu tarjeta y tu quincena, PDF, fotos y más. Funcionan en tu navegador y no piden cuenta.</p></div>
+    <div class="lr-herr">${HERRAMIENTAS.map(h => `<a href="${h.ruta}"><span class="lr-herr-ico">${ICONOS_LR.herramienta}</span><span><b>${esc(h.corto)}</b><small>${esc(h.usos ? h.usos.join(' · ') : h.nombre)}</small></span><span class="lr-m-fl" aria-hidden="true">›</span></a>`).join('')}</div>
+    <p class="lr-herr-mas"><a href="${RUTA_HERRAMIENTAS}">Ver todas las herramientas ${FLECHA}</a></p>
+  </section>
   ${espacioAnuncio(anuncios, 'indice')}
 
   <section class="lr-bloque lr-sigue-sec" data-av-sigue hidden aria-labelledby="sigue-t">
@@ -135,11 +140,6 @@ export function paginaLearnPortada(anuncios = null) {
     <div class="lr-filtros" role="group" aria-label="Filtrar guías por tema"><button type="button" data-filtro="" aria-pressed="true">Todas</button>${lista.map(s => `<button type="button" class="lr-s-${s.clave}" data-filtro="${s.ruta}" aria-pressed="false">${esc(s.corto)}</button>`).join('')}</div>
     <div class="gu-grid">${orden.map(tarjetaArticulo).join('')}</div>
     <p class="lr-mas-p"><button type="button" class="btn blanco" data-mas hidden>Ver más guías</button></p>
-  </section>
-
-  <section class="lr-bloque" id="herramientas" aria-labelledby="her-t">
-    <div class="lr-cab lr-cab-par"><div><span class="etiqueta">Herramientas gratis</span><h2 class="lr-h2" id="her-t">Resuélvelo en un minuto</h2></div><p>Funcionan en tu navegador: tus archivos no se suben a ningún lado.</p></div>
-    <div class="lr-herr">${HERRAMIENTAS.map(h => `<a href="${h.ruta}"><span class="lr-herr-ico">${ICONOS_LR.herramienta}</span><span><b>${esc(h.corto)}</b><small>${esc(h.usos ? h.usos.join(' · ') : h.nombre)}</small></span><span class="lr-m-fl" aria-hidden="true">›</span></a>`).join('')}</div>
   </section>
 
   <section class="lr-bloque lr-logros-sec" id="logros" aria-labelledby="logros-t">
