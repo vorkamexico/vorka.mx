@@ -308,7 +308,7 @@ const CSS_VITRINA = `
 .v-catalogo .t-card-img{border-radius:22px;overflow:hidden;background:var(--bg-2);aspect-ratio:4/3;display:block}
 .v-catalogo .t-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease,ease)}.v-catalogo .t-card:hover .t-card-img img{transform:scale(1.025)}
 .v-catalogo .t-card-ver{display:none}
-.v-catalogo .t-card-img{position:relative}.t-card-cinta{position:absolute;top:12px;left:12px;padding:5px 11px;border-radius:999px;background:var(--acento);color:var(--sobre-acento);font-size:12.5px;font-weight:750;letter-spacing:.01em}
+.v-catalogo .t-card-img{position:relative}.v-catalogo .t-card-img .t-card-cinta{position:absolute;inset:12px auto auto 12px;width:auto;height:auto;z-index:2;line-height:1.2;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:5px 11px;border-radius:999px;background:var(--acento);color:var(--sobre-acento);font-size:12.5px;font-weight:750;letter-spacing:.01em}
 section.t-hero.v-hero.v-temp{padding-top:92px}.t-hero.v-hero .t-deco.papel,.t-hero.v-hero .t-deco.luces{top:8px}
 .v-catalogo .t-card-t{padding:0;display:grid;gap:6px}
 .v-catalogo .t-card-t .t-cat{display:none}
