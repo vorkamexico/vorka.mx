@@ -1,8 +1,8 @@
 // Tienda › Diseño para PyMEs (vorka.mx/tienda/diseno-para-pymes/): tres paquetes de diseño para redes (migración 0105).
 // Se venden a la quincena + IVA por transferencia (cotización de Vorka OS). Con tarjeta son suscripciones mensuales que ya traen
 // la comisión de Stripe, para que a Vorka le llegue íntegro lo mismo que por transferencia con IVA.
-// Escalera de precios (pedido del usuario, «como Cinépolis»): Esencial es la entrada, Crece es el que se recomienda (por $1,000 más
-// a la quincena: el doble de diseños, reels, publicamos por ti y anuncios) y Total sirve de referencia de lo completo.
+// Escalera de precios (pedido del usuario, «como Cinépolis»): Esencial es la entrada, Crece suma videos y anuncios, e Imparable
+// (el único donde publicamos por el cliente) es el que se destaca: por $2,000 más que Crece, casi el doble de todo y la página web.
 import { attrPlanesCarrito } from './carrito.js';
 import { pagina, esc } from './paginas.js';
 import { productoPorSlug, registrarAnalitica } from './modelo.js';
@@ -17,10 +17,11 @@ export const SLUG_DISENO_PYMES = 'diseno-pymes-mensual';
 export const PLANES_DISENO = [
   { clave: 'esencial', nombre: 'Esencial', slug: 'diseno-pymes-mensual', quincena: 1000, frase: 'Para verte bien cada semana',
     incluye: ['10 diseños al mes: carruseles, publicaciones, historias o flyers', 'El texto de cada uno, listo para copiar y pegar', 'Tu calendario con día y hora para publicar', 'Una ronda de cambios por diseño', 'Tú publicas'] },
-  { clave: 'crece', nombre: 'Crece', slug: 'diseno-crece-mensual', quincena: 2000, frase: 'Para que te escriban más', destacado: true,
-    incluye: ['20 diseños al mes, los que necesites', '2 reels al mes editados con tus videos', 'Publicamos y programamos por ti', 'Manejamos tus anuncios en Facebook e Instagram', 'Reporte mensual: qué funcionó y qué sigue', 'Dos rondas de cambios por diseño'] },
-  { clave: 'total', nombre: 'Total', slug: 'diseno-total-mensual', quincena: 4000, frase: 'Tu departamento de marketing completo',
-    incluye: ['30 diseños y 6 reels al mes', 'Todo lo de Crece', 'Tu página web incluida, con sus cambios', 'Videollamada de estrategia cada mes', 'Diseños urgentes en 48 horas'] },
+  { clave: 'crece', nombre: 'Crece', slug: 'diseno-crece-mensual', quincena: 2000, frase: 'Para que te escriban más',
+    incluye: ['16 diseños al mes, los que necesites', 'Edición de hasta 4 videos al mes con lo que grabes', 'Manejamos tus anuncios en Facebook e Instagram', 'Reporte mensual: qué funcionó y qué sigue', 'Dos rondas de cambios por diseño', 'Tú publicas, con tu calendario listo'] },
+  { clave: 'imparable', nombre: 'Imparable', slug: 'diseno-total-mensual', quincena: 4000, frase: 'Tu departamento de marketing completo', destacado: true, cinta: 'El que más conviene',
+    salto: 'Por $2,000 más que Crece: casi el doble de diseños, el doble de videos, publicamos por ti y tu página web incluida.',
+    incluye: ['30 diseños y 8 videos al mes', 'Publicamos y programamos todo por ti', 'Tus anuncios y tu reporte mensual', 'Tu página web incluida, con sus cambios', 'Videollamada de estrategia cada mes', 'Diseños urgentes en 48 horas'] },
 ];
 const pesos = n => `$${n.toLocaleString('es-MX')}`;
 export const PRECIO_DESDE = `Desde ${pesos(PLANES_DISENO[0].quincena)} a la quincena + IVA`;
@@ -36,12 +37,12 @@ const CUENTA = [
   ['Estado de WhatsApp', 'Una imagen para tus estados o tu canal'],
 ];
 const FAQ = [
-  ['¿Cuál plan me conviene?', 'Si quieres verte bien y tú puedes publicar, Esencial. Si quieres que te escriban más y no tener que estar al pendiente de tus redes, Crece: por $1,000 más a la quincena tienes el doble de diseños, reels, publicamos por ti y manejamos tus anuncios. Total es para negocios que quieren todo resuelto, con página web y estrategia cada mes.'],
-  ['¿Cómo funciona cada mes?', 'El día 1 nos mandas por WhatsApp tus fotos, videos, lo que quieres vender, tus precios y lo que viene en el mes. A más tardar el día 6 te entregamos tus diseños, cada uno con su texto, y tu calendario.'],
+  ['¿Cuál plan me conviene?', 'Si quieres verte bien y tú puedes publicar, Esencial. Si además quieres videos y anuncios para que te escriban más, Crece. Si no quieres preocuparte por nada, Imparable: es el único donde publicamos por ti, y por $2,000 más que Crece tienes casi el doble de diseños, el doble de videos y tu página web incluida.'],
+  ['¿Cómo funciona cada mes?', 'El día 1 nos mandas por WhatsApp tus fotos, tus videos grabados con el celular, lo que quieres vender, tus precios y lo que viene en el mes. A más tardar el día 6 te entregamos tus diseños, cada uno con su texto, y tu calendario.'],
   ['¿Y si tengo un evento o una promoción?', 'Avísanos con 5 días hábiles y diseñamos su flyer y sus historias en lugar de otras piezas del mes. Tus diseños se acomodan a lo que tu negocio necesite.'],
   ['¿Y si no tengo buenas fotos?', 'Te mandamos una guía corta para tomarlas con tu celular. Si un mes no llegan, trabajamos con las que ya tenemos de tu negocio para que no te quedes sin publicar.'],
-  ['¿Los anuncios están incluidos?', 'En Crece y Total armamos, segmentamos y revisamos tus anuncios. Lo que inviertes en anuncios lo pagas tú directo a Facebook e Instagram, con tu tarjeta, y tú decides cuánto. Esencial no incluye anuncios.'],
-  ['¿Qué no incluye ningún plan?', 'Contestar tus mensajes, sesiones de fotos o video, logo e impresión. Si lo necesitas, te lo cotizamos aparte.'],
+  ['¿Los anuncios están incluidos?', 'En Crece e Imparable armamos, segmentamos y revisamos tus anuncios. Lo que inviertes en anuncios lo pagas tú directo a Facebook e Instagram, con tu tarjeta, y tú decides cuánto. Esencial no incluye anuncios.'],
+  ['¿Qué no incluye ningún plan?', 'Contestar tus mensajes, ir a grabar o tomar fotos, logo e impresión. Si lo necesitas, te lo cotizamos aparte.'],
   ['¿Cómo se paga?', 'Por transferencia pagas a la quincena más IVA, siempre por adelantado: pídelo por WhatsApp. Con tarjeta se cobra solo cada mes, con todo incluido (IVA y la comisión del pago con tarjeta).'],
   ['¿Hay plazo forzoso?', 'No. Pagas por adelantado y cancelas o cambias de plan cuando quieras. Los diseños que no uses en un mes no se acumulan al siguiente.'],
   ['¿Es para cualquier negocio?', 'Es para negocios pequeños y medianos con una sola marca: fondas, tiendas, estéticas, talleres, reposterías, consultorios y más. Si manejas varias marcas, te cotizamos un plan a tu medida.'],
@@ -52,7 +53,8 @@ export async function paginaDisenoPymes(env, req, url) {
   const { code, cookie } = await refDeVisita(env, req, url);
   const prods = await Promise.all(PLANES_DISENO.map(pl => productoPorSlug(env, pl.slug)));
   const planes = PLANES_DISENO.map((pl, i) => ({ ...pl, p: prods[i] }));
-  const elegido = planes.find(pl => pl.clave === url.searchParams.get('plan')) || planes.find(pl => pl.destacado);
+  const pedido = url.searchParams.get('plan') === 'total' ? 'imparable' : url.searchParams.get('plan');   // ligas viejas (#395)
+  const elegido = planes.find(pl => pl.clave === pedido) || planes.find(pl => pl.destacado);
   if (elegido.p && !BOT.test(req.headers.get('user-agent') || '')) await registrarAnalitica(env, 'view_product', { product_id: elegido.p.id, ref_code: code }, req);
   const error = url.searchParams.get('error') || '';
   // Primero se platica por WhatsApp; la liga de pago con tarjeta (?pagar=1&plan=…) la manda Vorka después
@@ -70,18 +72,15 @@ export async function paginaDisenoPymes(env, req, url) {
     <button class="btn acento" type="submit" id="btn-compra">Empezar mi plan ${FLECHA}</button>
     <p class="dp-wa"><a href="${WA_DUDA}" target="_blank" rel="noopener">¿Prefieres pagar por transferencia? Escríbenos por WhatsApp</a></p>
   </form>` : `<div class="t-aviso"><p>La contratación en línea abre muy pronto. Mientras, <a href="${WA_DUDA}">escríbenos por WhatsApp</a>.</p></div>`;
-  const tarjeta = (pl, i) => {
-    const antes = planes[i - 1];
-    return `<article class="dp-plan${pl.destacado ? ' dp-dest' : ''}">
-    ${pl.destacado ? '<span class="dp-cinta">El que más eligen</span>' : ''}
+  const tarjeta = pl => `<article class="dp-plan${pl.destacado ? ' dp-dest' : ''}">
+    ${pl.cinta ? `<span class="dp-cinta">${esc(pl.cinta)}</span>` : ''}
     <h3>${esc(pl.nombre)}</h3><p class="dp-frase">${esc(pl.frase)}</p>
     <p class="dp-monto"><b>${pesos(pl.quincena)}</b> a la quincena <span>+ IVA</span></p>
-    ${pl.destacado && antes ? `<p class="dp-salto">Por ${pesos(pl.quincena - antes.quincena)} más que ${esc(antes.nombre)}: el doble de diseños, reels, publicamos por ti y tus anuncios.</p>` : ''}
+    ${pl.salto ? `<p class="dp-salto">${esc(pl.salto)}</p>` : ''}
     <ul>${pl.incluye.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
     <a class="btn ${pl.destacado ? 'acento' : 'borde'} dp-btn" href="${pagar && pl.p ? `?pagar=1&plan=${pl.clave}#comprar` : waPlan(pl)}"${pagar && pl.p ? '' : ' target="_blank" rel="noopener"'}>${pagar && pl.p ? `Elegir ${esc(pl.nombre)}` : `${ICO_WA}Quiero ${esc(pl.nombre)}`}</a>
     ${pl.p ? `<p class="dp-tarjeta">Con tarjeta: ${precio(pl.p)} al mes, todo incluido</p>` : ''}
   </article>`;
-  };
   const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Diseño para PyMEs', provider: { '@type': 'Organization', name: 'Vorka México', url: 'https://vorka.mx/' },
     description: 'Diseño para redes sociales de negocios pequeños: carruseles, publicaciones, historias y flyers de eventos con su texto listo, en tres planes.', url: `https://vorka.mx${RUTA_DISENO_PYMES}`,
     offers: planes.map(pl => ({ '@type': 'Offer', name: pl.nombre, price: pl.quincena.toFixed(2), priceCurrency: 'MXN', url: `https://vorka.mx${RUTA_DISENO_PYMES}`,
