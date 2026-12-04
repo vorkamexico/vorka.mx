@@ -34,20 +34,20 @@ export const CSS_DINERO = `
 // ---------- portadas (SVG propios, 480 × 300) ----------
 const marco = (fondo, interior, etiqueta) => `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${etiqueta}" preserveAspectRatio="xMidYMid slice"><rect width="480" height="300" fill="${fondo}"/>${interior}</svg>`;
 
-function portadaCorte() {
+function portadaCorte(pagoDia = 28, titulo = 'Corte el 8 · pago el 28') {
   const sombra = '<filter id="pc-s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#12305E" flood-opacity=".2"/></filter>';
   let dias = '';
   for (let i = 0; i < 35; i++) {
     const c = i % 7, r = Math.floor(i / 7), x = 110 + c * 38, y = 104 + r * 30, n = i - 1;
     if (n < 1 || n > 31) continue;
-    const corte = n === 8, pago = n === 28, finde = c === 0 || c === 6;
+    const corte = n === 8, pago = n === pagoDia, finde = c === 0 || c === 6;
     const fondo = corte ? '#1F5FD6' : pago ? '#1F9D72' : 'none';
     dias += `${fondo !== 'none' ? `<circle cx="${x}" cy="${y - 5}" r="13" fill="${fondo}"/>` : ''}<text x="${x}" y="${y}" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="${corte || pago ? 800 : 500}" fill="${corte || pago ? '#fff' : finde ? '#9AA3B2' : '#2B3140'}" text-anchor="middle">${n}</text>`;
   }
   return marco('#E4ECFA', `<defs>${sombra}</defs><circle cx="430" cy="40" r="80" fill="#D3E0F7"/><circle cx="40" cy="270" r="70" fill="#D3E0F7"/>
   <g filter="url(#pc-s)"><rect x="80" y="40" width="320" height="236" rx="16" fill="#fff"/></g>
   <rect x="80" y="40" width="320" height="40" rx="16" fill="#1F5FD6"/><rect x="80" y="64" width="320" height="16" fill="#1F5FD6"/>
-  <text x="240" y="66" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">Corte el 8 · pago el 28</text>
+  <text x="240" y="66" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">${titulo}</text>
   ${dias}`, 'Un calendario con el día de corte y la fecha límite de pago marcados');
 }
 
@@ -63,7 +63,8 @@ function portadaGastos() {
 }
 
 // ---------- «Calculadora de fecha de corte y fecha límite de pago» ----------
-const panelCorte = llamado => `<div class="di" id="cp">
+// o: { dias (prellenado), info (texto de ayuda), alPie (HTML después de la herramienta) }
+const panelCorte = (llamado, o = {}) => `<div class="di" id="cp">
   <div class="cp-panel">
     <div class="di-opc">
       <label class="di-campo">¿Qué día es tu fecha de corte?<input id="cp-corte" type="number" inputmode="numeric" min="1" max="31" placeholder="Por ejemplo, 8"></label>
@@ -71,9 +72,9 @@ const panelCorte = llamado => `<div class="di" id="cp">
         <legend>¿Cómo te da tu banco el plazo para pagar?</legend>
         <div class="di-seg"><label><input type="radio" name="cp-tipo" value="despues" checked>Días después del corte</label><label><input type="radio" name="cp-tipo" value="dia">Un día fijo del mes</label></div>
       </fieldset>
-      <label class="di-campo" id="cp-g-despues">Días que tienes para pagar después del corte<input id="cp-dias" type="number" inputmode="numeric" min="1" max="60" value="20"></label>
+      <label class="di-campo" id="cp-g-despues">Días que tienes para pagar después del corte<input id="cp-dias" type="number" inputmode="numeric" min="1" max="60" value="${o.dias || 20}"></label>
       <label class="di-campo" id="cp-g-dia" hidden>Día del mes en que pagas<input id="cp-dia" type="number" inputmode="numeric" min="1" max="31" placeholder="Por ejemplo, 28"></label>
-      <p class="di-info">Los dos datos vienen en la primera página de tu estado de cuenta y en la app de tu banco. Si no sabes cuántos días te dan, compara la fecha de corte con la fecha límite de pago de tu último estado de cuenta.</p>
+      <p class="di-info">${o.info || 'Los dos datos vienen en la primera página de tu estado de cuenta y en la app de tu banco. Si no sabes cuántos días te dan, compara la fecha de corte con la fecha límite de pago de tu último estado de cuenta.'}</p>
     </div>
     <div class="cp-res" id="cp-res" aria-live="polite"><p class="cp-vacio">Escribe tu día de corte y aquí aparece tu fecha límite de pago.</p></div>
   </div>
@@ -88,6 +89,8 @@ const textoCorte = `<h2>Fecha de corte y fecha límite de pago: no es lo mismo</
   <h2>Cómo usar la calculadora</h2>
   <p>Escribe el día de tu corte y elige cómo te da tu banco el plazo para pagar: algunos te dan un número de días después del corte y otros un día fijo de cada mes. La calculadora te dice tu próxima fecha límite, cuántos días te quedan, el mejor día para comprar y tus siguientes tres cortes.</p>
   <p>Funciona con cualquier tarjeta de crédito, sea de Nu, BBVA, Mercado Pago, Banorte, Coppel, Liverpool o cualquier otro banco o tienda, porque usa tus propios datos.</p>
+  <h2>Fecha de corte y pago por banco</h2>
+  <p>Cada banco da un plazo distinto. En <a href="/learn/herramientas/fecha-de-corte-y-pago/nu/">Nu son 10 días después del corte</a> y en <a href="/learn/herramientas/fecha-de-corte-y-pago/bbva/">BBVA son 20 días naturales</a>; en esas páginas la calculadora ya trae los días de cada banco y te explicamos cómo ver y cambiar tus fechas.</p>
   <h2>Si tu fecha límite cae en fin de semana o día festivo</h2>
   <p>Puedes pagar el siguiente día hábil sin que te cobren de más. Lo dice la Ley para la Transparencia y Ordenamiento de los Servicios Financieros en su artículo 18 Bis 4. La calculadora ya recorre la fecha con los días inhábiles bancarios que publica la CNBV. Aun así, si pagas por transferencia, hazlo con un día de margen: algunos pagos tardan en reflejarse.</p>
   <h2>El mejor día para comprar con tarjeta</h2>
@@ -164,3 +167,75 @@ export const DINERO = [
     lead: 'Pon cuánto tienes hoy, lo que te falta pagar y cuándo te vuelven a pagar. Te decimos cuánto puedes gastar cada día para llegar a tu quincena sin quedarte en ceros.',
     panel: panelGastos, texto: textoGastos, faq: FAQ_GASTOS, script: js('gastos-diarios'), modulo: true, promo: 'clara', anuncios: ['clara', 'vuelve'], categoria: 'FinanceApplication' },
 ];
+
+// ---------- Páginas por banco (solo bancos con búsqueda comprobada y datos con fuente oficial) ----------
+// Viven bajo la calculadora general y usan la misma herramienta con los días del banco ya puestos. No van en el índice
+// ni en «Más herramientas» como tarjetas: se ligan desde la calculadora general y desde el índice (ver herramientas.js).
+// Vorka no es parte de ningún banco: sin logos ni colores de su marca, y se dice en la página.
+const fuentes = l => `<h2>Fuentes</h2><ol class="he-fuentes">${l.map(([t, u]) => `<li><a href="${u}" rel="noopener">${t}</a></li>`).join('')}</ol>`;
+const AVISO_BANCO = b => `<p class="di-info">Vorka México no es parte de ${b} ni trabaja con ${b}. Esta calculadora usa las reglas que ${b} publica; la fecha que vale es la de tu estado de cuenta.</p>`;
+
+const textoNu = `<h2>¿Cuántos días tengo para pagar mi tarjeta Nu después del corte?</h2>
+  <p>10 días naturales. En la tarjeta de crédito Nu, tu fecha límite de pago llega 10 días después de tu fecha de corte. Por ejemplo, si tu corte es el día 8, pagas a más tardar el día 18. Es menos tiempo que en otros bancos, donde suelen ser alrededor de 20 días, así que conviene tener el dinero listo desde el corte.</p>
+  <h2>Cómo saber tu fecha de corte de Nu</h2>
+  <p>Abre la app de Nu y entra a «Tarjeta de crédito». La fecha de corte aparece debajo de tu saldo actual. También viene en tu estado de cuenta, que Nu te avisa por correo cuando está listo y que puedes abrir en la misma sección, en «Estados de cuenta».</p>
+  <h2>En Nu eliges tu fecha de pago, no tu fecha de corte</h2>
+  <p>Nu te deja escoger tu fecha límite de pago y acomoda el corte solo, 10 días antes. Según Nu, el cambio se hace en la app: toca tu foto de perfil, entra a «Tarjeta de crédito», luego a «Fecha límite de pago», elige la nueva fecha y confírmala. Aplica desde el siguiente estado de cuenta, no en el que ya está corriendo.</p>
+  <p>Tiene condiciones: solo se puede una vez cada 90 días y hasta 3 veces al año, no se puede deshacer y no está disponible si tienes un plan de pagos fijos, una compra diferida o meses sin intereses activos. Revisa lo que te diga tu app antes de cambiarla.</p>
+  <h2>Si tu fecha límite cae en fin de semana o día festivo</h2>
+  <p>Se recorre al siguiente día hábil y no caes en atraso. La calculadora ya hace ese ajuste con el calendario bancario de la CNBV.</p>
+  ${fuentes([['Nu México: ¿Cuántos días tengo para pagar después de mi fecha de corte? (actualizado el 7 sep 2026)', 'https://blog.nu.com.mx/productos-nu/dudas-sobre-productos-nu/cuantos-dias-tengo-para-pagar-despues-de-mi-fecha-de-corte/'],
+    ['Nu México: qué sí puedes ajustar en tu tarjeta de crédito Nu (7 sep 2026)', 'https://blog.nu.com.mx/productos-nu/tarjeta-de-credito/cambiar-escoger-fecha-limite-de-pago/'],
+    ['Nu México: ¿Cómo saber la fecha de corte de mi tarjeta de crédito Nu? (actualizado el 7 sep 2026)', 'https://blog.nu.com.mx/productos-nu/dudas-sobre-productos-nu/como-saber-fecha-de-corte-tarjeta-de-credito-nu/'],
+    ['Ley para la Transparencia y Ordenamiento de los Servicios Financieros, art. 18 Bis 4', 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LTOSF.pdf']])}`;
+
+const FAQ_NU = [
+  ['¿Cuántos días después del corte se paga la tarjeta Nu?', '10 días naturales. Si tu corte es el día 8, tu fecha límite es el día 18. La fecha exacta viene en la app de Nu y en tu estado de cuenta.'],
+  ['¿Puedo cambiar mi fecha de corte en Nu?', 'No directamente. Nu te deja elegir tu fecha límite de pago y el corte se mueve solo para quedar 10 días antes. El cambio se hace en la app y aplica desde el siguiente estado de cuenta.'],
+  ['¿Dónde veo mi fecha de corte de Nu?', 'En la app de Nu, en «Tarjeta de crédito», debajo de tu saldo actual. También en tu estado de cuenta.'],
+  ['¿Qué pasa si mi fecha de pago de Nu cae en domingo o día festivo?', 'Puedes pagar el siguiente día hábil sin caer en atraso. La calculadora te dice qué día es.'],
+  ['¿Cuál es el mejor día para comprar con mi tarjeta Nu?', 'El día después de tu fecha de corte. Esa compra entra al siguiente periodo y la pagas hasta unos 40 días después.'],
+];
+
+const textoBbva = `<h2>¿Cuántos días tengo para pagar mi tarjeta BBVA después del corte?</h2>
+  <p>20 días naturales. El contrato de la tarjeta de crédito Azul BBVA dice que tu fecha límite de pago es dentro de los 20 días naturales siguientes a tu fecha de corte. Por ejemplo, si tu corte es el día 6, pagas a más tardar el día 26. Son días naturales, contando fines de semana; en una página de educación financiera BBVA habla de días hábiles, pero el contrato dice naturales, así que guíate por la fecha de tu estado de cuenta.</p>
+  <h2>Cómo saber tu fecha de corte de BBVA</h2>
+  <p>Viene en la carátula de tu contrato y en cada estado de cuenta, junto a tu fecha límite de pago. BBVA dice que las dos fechas también se pueden consultar en la app BBVA, en el detalle de tu tarjeta.</p>
+  <h2>¿Se puede cambiar la fecha de corte en BBVA?</h2>
+  <p>BBVA explica que la fecha de corte ya viene definida desde que solicitas tu tarjeta y que la fecha límite se puede elegir al solicitarla. Su contrato agrega que, cuando BBVA te habilite la opción por sus medios electrónicos, puedes cambiar tu fecha límite de pago y con ella se mueve tu fecha de corte. Si no te aparece la opción, pregúntale a BBVA por sus canales oficiales.</p>
+  <h2>Si tu fecha límite cae en fin de semana o día festivo</h2>
+  <p>El contrato dice que cuando la fecha de pago es día inhábil bancario puedes pagar el siguiente día hábil, sin comisiones. La calculadora ya hace ese ajuste con el calendario bancario de la CNBV.</p>
+  ${fuentes([['BBVA México: contrato y carátula de la tarjeta Azul BBVA, cláusula de pagos (RECA 0305-999-042935/03-01122-0526)', 'https://www.bbva.mx/content/dam/public-web/mexico/documents/personas/tarjetas/TDC_Azul.pdf'],
+    ['BBVA México: Mi Primera Tarjeta BBVA, folleto (ejemplo de corte el 6 y pago el 26)', 'https://www.bbva.mx/content/dam/public-web/mexico/documents/personas/tarjetas/TCR_21.5x28_TDC_Mi_Primera_Tarjeta_V24.pdf'],
+    ['BBVA México: Fecha de corte en mi tarjeta de crédito', 'https://www.bbva.mx/educacion-financiera/creditos/tarjeta-de-credito/que-es-la-fecha-de-corte-en-tu-tarjeta-de-credito.html'],
+    ['BBVA México: Tarjeta de crédito Azul', 'https://www.bbva.mx/personas/productos/tarjetas-de-credito/tarjeta-de-credito-azul.html']])}`;
+
+const FAQ_BBVA = [
+  ['¿Cuántos días después del corte se paga la tarjeta BBVA?', '20 días naturales, según el contrato de la tarjeta Azul BBVA. Si tu corte es el día 6, tu fecha límite es el día 26. La fecha exacta viene en tu estado de cuenta.'],
+  ['¿Son 20 días hábiles o naturales?', 'Naturales, según el contrato: cuentan sábados y domingos. Si el día 20 cae en día inhábil, puedes pagar el siguiente día hábil sin comisiones.'],
+  ['¿Dónde veo mi fecha de corte de BBVA?', 'En tu estado de cuenta, en la carátula de tu contrato y en la app BBVA, en el detalle de tu tarjeta.'],
+  ['¿Puedo cambiar mi fecha de corte en BBVA?', 'Viene definida desde que solicitas la tarjeta. El contrato permite cambiar la fecha límite de pago, y con ella el corte, cuando BBVA habilita esa opción en sus medios electrónicos.'],
+  ['¿Cuál es el mejor día para comprar con mi tarjeta BBVA?', 'El día después de tu fecha de corte. Esa compra entra al siguiente periodo y la pagas hasta unos 50 días después.'],
+];
+
+const banco = (id, nombre, dias, texto, faq, extra) => ({
+  ruta: `/learn/herramientas/fecha-de-corte-y-pago/${id}/`, nombre: `Fecha de corte y fecha límite de pago ${nombre}`, corto: nombre, grupo: 'banco', banco: nombre, padre: ['Fecha de corte y pago', '/learn/herramientas/fecha-de-corte-y-pago/'],
+  descripcion: `Calcula la fecha límite de pago de tu tarjeta de crédito ${nombre}: ${dias} días después del corte, con días inhábiles.`,
+  usos: [`${dias} días después del corte`], portada: () => portadaCorte(8 + dias, `${nombre} · corte el 8, pago el ${8 + dias}`),
+  panel: l => panelCorte(l, { dias, info: `En ${nombre} son ${dias} días naturales después del corte: ya los pusimos. Tu fecha de corte viene en la app de ${nombre} y en tu estado de cuenta.` }) + AVISO_BANCO(nombre),
+  texto, faq, script: js('corte-pago'), modulo: true, promo: 'clara', anuncios: ['clara', 'vuelve'], categoria: 'FinanceApplication', ...extra,
+});
+export const BANCOS_CORTE = [
+  banco('nu', 'Nu', 10, textoNu, FAQ_NU, {
+    titulo: 'Fecha de corte y fecha límite de pago Nu: calculadora | Vorka Learn',
+    meta: 'En la tarjeta de crédito Nu pagas 10 días después de tu fecha de corte. Calcula tu fecha límite gratis, con días festivos, y aprende a ver y cambiar tu fecha en la app de Nu.',
+    h1: 'Fecha de corte y fecha límite de pago de Nu',
+    lead: 'En la tarjeta de crédito Nu tienes 10 días después de tu corte para pagar sin intereses. Escribe tu día de corte y te decimos tu fecha límite, cuántos días te quedan y el mejor día para comprar.' }),
+  banco('bbva', 'BBVA', 20, textoBbva, FAQ_BBVA, {
+    titulo: 'Fecha de corte y fecha límite de pago BBVA: calculadora | Vorka Learn',
+    meta: 'En las tarjetas de crédito BBVA pagas dentro de los 20 días naturales después de tu fecha de corte. Calcula tu fecha límite gratis, con días festivos, y aprende dónde ver tu fecha de corte.',
+    h1: 'Fecha de corte y fecha límite de pago de BBVA',
+    lead: 'En la tarjeta de crédito BBVA tienes 20 días naturales después de tu corte para pagar sin intereses. Escribe tu día de corte y te decimos tu fecha límite, cuántos días te quedan y el mejor día para comprar.' }),
+];
+// Ligas a las páginas por banco (en la calculadora general y en el índice)
+export const ligasBancos = () => `<p class="he-bancos"><b>Por banco:</b> ${BANCOS_CORTE.map(b => `<a href="${b.ruta}">${b.banco}</a>`).join(' · ')}</p>`;
