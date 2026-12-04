@@ -12,6 +12,17 @@ import { iconoDe } from './encabezado.js';
 import { metaGuia, indiceGuia, ICONOS_LR } from './lectura.js';
 import { articuloEn, ogArticulo } from './datos.js';
 import { tarjetaArticulo } from './tarjetas.js';
+import { HERRAMIENTAS, RUTA_HERRAMIENTAS } from './herramientas.js';
+import { FLECHA } from '../marco.generado.js';
+
+// Herramientas gratis que van con el tema de la guía: dinero → calculadoras; negocio, web, apps y fiestas → imágenes y QR;
+// exámenes, becas y lo demás → documentos y trámites (reducir peso, foto, PDF)
+const GRUPO_DE_TEMA = { finanzas: 'dinero', negocio: 'imagenes', web: 'imagenes', apps: 'imagenes', fiestas: 'imagenes' };
+export function cajaHerramientas(clave) {
+  const grupo = GRUPO_DE_TEMA[clave] || 'documentos', lista = HERRAMIENTAS.filter(h => h.grupo === grupo).slice(0, 3);
+  if (!lista.length) return '';
+  return `<aside class="lr-herr-caja" aria-label="Herramientas gratis"><p class="lr-sobre">Herramientas gratis para esto</p><div class="lr-herr">${lista.map(h => `<a href="${h.ruta}"><span class="lr-herr-ico">${ICONOS_LR.herramienta}</span><span><b>${esc(h.corto)}</b><small>${esc(h.usos ? h.usos.join(' · ') : h.nombre)}</small></span></a>`).join('')}</div><p class="lr-herr-mas"><a href="${RUTA_HERRAMIENTAS}">Ver todas las herramientas ${FLECHA}</a></p></aside>`;
+}
 
 // «¿Le sirve a alguien más?»: ligas para compartir (sin JS). Llevan utm para medir cuántas visitas llegan recomendadas;
 // Google usa el canonical, así que no duplica la página.
@@ -63,6 +74,7 @@ export function paginaArticulo(x, o) {
   ${indiceGuia(toc)}
   <article class="lr-art">
     ${x.secciones.map((y, i) => `<h2 id="${ids[i]}">${esc(y.h2)}</h2>\n${y.html}${espacioTras(i)}`).join('\n')}
+    ${cajaHerramientas(clave)}
     ${x.faq?.length ? `<h2 id="preguntas">Preguntas frecuentes</h2><div class="t-faq">${x.faq.map(f => `<details><summary>${esc(f.p)}</summary><div>${esc(f.r)}</div></details>`).join('')}</div>` : ''}
     <h2 id="fuentes">Fuentes</h2>
     <ol class="gu-fuentes">${x.fuentes.map(f => `<li><a href="${esc(f.url)}" rel="noopener">${esc(f.nombre)}</a></li>`).join('')}</ol>

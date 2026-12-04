@@ -100,7 +100,7 @@ export async function paginaClara(env, req, url) {
   migas('Clara', RUTA_CLARA),
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }];
   return pagina({ navActual: 'catalogo', entrar: { url: `${APP}/`, app: 'Clara' },
-    titulo: 'Clara de Vorka: app para controlar gastos y tu tarjeta de crédito, gratis', ruta: RUTA_CLARA, imagen: OG_CLARA,
+    titulo: 'Clara de Vorka: app gratis para controlar gastos y tarjeta de crédito', ruta: RUTA_CLARA, imagen: OG_CLARA,
     descripcion: 'Clara de Vorka es una app gratis para controlar tus gastos e ingresos y tu tarjeta de crédito: te avisa tu fecha de corte y tu fecha de pago y te dice si te alcanza. Sin conectar tu banco. Desde 15 años.',
     head: `<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
     headers: cookie ? { 'set-cookie': cookie } : {},
@@ -133,7 +133,7 @@ ${seccionDemo('clara', demoDe('clara'))}
     ['Pago para no generar intereses', 'Lo que tienes que pagar a más tardar en tu fecha límite para que el banco no te cobre intereses. Ya incluye la mensualidad de tus compras a meses.'],
     ['Pago mínimo', 'Lo menos que puedes pagar para no quedar atrasado. Lo que no pagas sigue generando intereses, por eso tu deuda baja muy lento.']]
     .map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
-  <p class="cl-glos-mas">¿Quieres entenderlo a fondo? Lee <a href="${GUIA_TARJETA}">cómo funciona una tarjeta de crédito</a>.</p>
+  <p class="cl-glos-mas">¿Quieres entenderlo a fondo? Lee <a href="${GUIA_TARJETA}">cómo funciona una tarjeta de crédito</a>. Y si solo quieres sacar la fecha, usa la <a href="/learn/herramientas/fecha-de-corte-y-pago/">calculadora de fecha de corte y fecha límite de pago</a> o la <a href="/learn/herramientas/gastos-diarios/">calculadora de gastos diarios</a>, gratis y sin cuenta.</p>
 </div></section>
 
 <section class="cl-sec cl-osc" id="recordatorios"><div class="marco cl-dos">

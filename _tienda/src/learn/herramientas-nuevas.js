@@ -5,7 +5,7 @@
 import { FLECHA } from '../marco.generado.js';
 import qrcode from '../vendor/qrcode.js';
 
-export const V_HERRAMIENTAS = '2';   // súbelo si cambian los scripts de assets/herramientas/
+export const V_HERRAMIENTAS = '3';   // súbelo si cambian los scripts de assets/herramientas/
 const js = nombre => `/assets/herramientas/${nombre}.js?v=${V_HERRAMIENTAS}`;
 const SUBIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5"/></svg>';
 const DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
@@ -354,15 +354,15 @@ export const NUEVAS = [
     meta: 'Comprime un PDF o una foto gratis para que pese menos de 1 MB, 2 MB o 500 KB, como piden los registros de exámenes, becas y trámites. Tu archivo no se sube.',
     h1: 'Reducir el peso de una foto o PDF',
     lead: 'Comprime un PDF o una foto para que pese menos de lo que te piden: 2 MB, 1 MB, 500 KB o menos. Es gratis, no pide cuenta y tu archivo se queda en tu dispositivo.',
-    panel: panelPeso, texto: textoPeso, faq: FAQ_PESO, script: js('peso'), modulo: true, llamado: true, anuncios: ['vuelve', 'brindi'], categoria: 'UtilitiesApplication' },
-  { ruta: '/learn/herramientas/dividir-pdf/', nombre: 'Dividir y unir PDF', corto: 'Dividir y unir PDF', alias: ['/learn/herramientas/unir-pdf/'],
+    panel: panelPeso, texto: textoPeso, faq: FAQ_PESO, script: js('peso'), modulo: true, llamado: true, anuncios: ['vuelve', 'brindi'], categoria: 'UtilitiesApplication', grupo: 'documentos' },
+  { ruta: '/learn/herramientas/dividir-pdf/', nombre: 'Dividir y unir PDF', corto: 'Dividir y unir PDF', alias: ['/learn/herramientas/unir-pdf/'], ancla: 'unir',
     descripcion: 'Separa un PDF en varios archivos, saca solo las páginas que necesitas o junta varios PDF y fotos en uno solo. Gratis y en tu navegador.',
     usos: ['Separar páginas', 'Unir PDF', 'Fotos a PDF'], portada: portadaDividirPdf,
     titulo: 'Dividir y unir PDF gratis (separar páginas, juntar PDF y fotos) | Vorka Learn',
     meta: 'Divide un PDF por páginas o une varios PDF y fotos en un solo archivo, gratis. Sin perder calidad y sin subir tus archivos.',
     h1: 'Dividir y unir PDF',
     lead: 'Separa un PDF en varios archivos o saca solo las páginas que necesitas. También puedes juntar varios PDF y fotos en uno solo. Es gratis, no pide cuenta y tus archivos se quedan en tu dispositivo.',
-    panel: panelPdf, texto: textoDividirPdf, faq: FAQ_DIVIDIR_PDF, script: js('dividir-pdf'), modulo: true, llamado: true, anuncios: ['vuelve', 'brindi'], categoria: 'UtilitiesApplication' },
+    panel: panelPdf, texto: textoDividirPdf, faq: FAQ_DIVIDIR_PDF, script: js('dividir-pdf'), modulo: true, llamado: true, anuncios: ['vuelve', 'brindi'], categoria: 'UtilitiesApplication', grupo: 'documentos' },
   { ruta: '/learn/herramientas/codigo-qr/', nombre: 'Generador de código QR', corto: 'Código QR',
     descripcion: 'Crea un código QR para un enlace, tu WhatsApp o tu Wi‑Fi y descárgalo en PNG o SVG. No caduca. Gratis y en tu navegador.',
     usos: ['Enlace', 'WhatsApp', 'Wi‑Fi'], portada: portadaQr,
@@ -370,7 +370,7 @@ export const NUEVAS = [
     meta: 'Crea un código QR gratis para un enlace, WhatsApp o Wi‑Fi, con tus colores, y descárgalo en PNG o SVG. No caduca y no pide cuenta.',
     h1: 'Generador de código QR',
     lead: 'Crea un código QR para un enlace, tu WhatsApp o tu Wi‑Fi y descárgalo en PNG o SVG. Es gratis, no caduca y no pide cuenta.',
-    panel: panelQr, texto: textoQr, faq: FAQ_QR, script: js('qr'), modulo: true, llamado: false, anuncios: ['brindi', 'vuelve'], categoria: 'UtilitiesApplication' },
+    panel: panelQr, texto: textoQr, faq: FAQ_QR, script: js('qr'), modulo: true, llamado: false, anuncios: ['brindi', 'vuelve'], categoria: 'UtilitiesApplication', grupo: 'imagenes' },
   { ruta: '/learn/herramientas/foto-tramites/', nombre: 'Foto para trámites', corto: 'Foto para trámites',
     descripcion: 'Recorta tu foto a tamaño infantil, pasaporte u otra medida y arma la hoja para imprimir varias copias. Gratis y en tu navegador.',
     usos: ['Infantil 2.5 × 3 cm', 'Pasaporte', 'Hoja carta o 10 × 15'], portada: portadaFoto,
@@ -378,5 +378,5 @@ export const NUEVAS = [
     meta: 'Haz tu foto tamaño infantil (2.5 × 3 cm), pasaporte o la medida que necesites y descarga una hoja lista para imprimir varias copias. Gratis y sin subir tu foto.',
     h1: 'Foto para trámites',
     lead: 'Recorta tu foto a tamaño infantil, pasaporte o la medida que te pidan, y descarga una hoja lista para imprimir varias copias en tu casa o en una tienda de fotos. Es gratis, no pide cuenta y tu foto se queda en tu dispositivo.',
-    panel: panelFoto, texto: textoFoto, faq: FAQ_FOTO, script: js('foto'), modulo: true, llamado: true, anuncios: ['brindi', 'vuelve'], categoria: 'PhotographyApplication' },
+    panel: panelFoto, texto: textoFoto, faq: FAQ_FOTO, script: js('foto'), modulo: true, llamado: true, anuncios: ['brindi', 'vuelve'], categoria: 'PhotographyApplication', grupo: 'documentos' },
 ];
