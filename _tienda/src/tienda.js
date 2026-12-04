@@ -288,6 +288,26 @@ const CSS_VITRINA = `
 .v-arte-img{display:block;aspect-ratio:3/4.2;border-radius:22px;overflow:hidden;background:#EFEFF2;box-shadow:0 18px 40px -24px rgba(0,0,0,.35);transition:transform .3s}
 .v-arte a:hover .v-arte-img{transform:translateY(-4px)}.v-arte-img img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
 .v-arte b{font-size:14px;font-weight:650;line-height:1.25}
+/* Navidad (dic 2026): noche verde con nieve, luces arriba y Vorka Wolf con su arbolito */
+section.t-hero.v-hero.v-temp.v-navidad{position:relative;overflow:hidden;margin-top:-104px;padding:190px 0 96px;color:#F6F1E7;background:radial-gradient(55% 70% at 78% 62%,rgba(242,201,76,.22),transparent 62%),radial-gradient(50% 60% at 6% 8%,rgba(47,163,107,.30),transparent 66%),linear-gradient(180deg,#06140F 0%,#0A271E 58%,#0F3628 100%)}
+.t-hero.v-hero.v-navidad .t-deco.luces{top:90px;height:clamp(54px,6vw,76px)}
+.v-navidad .v-hero-in{position:relative;z-index:1}
+.v-navidad .v-h1{color:#fff}.v-navidad .v-h1 em,:root[data-tema] .v-navidad .v-h1 em{color:#F2C94C}
+.v-navidad .v-sub{color:rgba(246,241,231,.84)}
+.v-navidad .v-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(8px)}.v-navidad .v-chip b{background:#D6283C;color:#fff}
+.v-navidad .v-btn{background:#F2C94C;color:#1B1408}.v-navidad .v-btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.v-navidad .v-pagos{color:rgba(246,241,231,.72)}.v-navidad .v-pagos b{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.v-navidad-arte{position:relative;margin:0 0 -54px;width:100%;max-width:640px;justify-self:center;z-index:1}
+.v-navidad-arte::before{content:"";position:absolute;inset:12% 10% 6%;background:radial-gradient(closest-side,rgba(255,214,120,.38),transparent);filter:blur(24px);z-index:-1}
+.v-navidad-arte img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 30px rgba(0,0,0,.4));animation:v-flota 6s ease-in-out infinite}
+@keyframes v-flota{50%{transform:translateY(-6px)}}
+.v-nieve,.v-nieve::after{position:absolute;inset:0;pointer-events:none;background-repeat:repeat}
+.v-nieve{z-index:0;opacity:.7;background-image:radial-gradient(2px 2px at 20px 30px,#fff 60%,transparent),radial-gradient(1.6px 1.6px at 140px 90px,#fff 60%,transparent),radial-gradient(2.2px 2.2px at 90px 170px,rgba(255,255,255,.85) 60%,transparent),radial-gradient(1.4px 1.4px at 230px 210px,#fff 60%,transparent),radial-gradient(1.8px 1.8px at 260px 50px,rgba(255,255,255,.8) 60%,transparent);background-size:290px 250px;animation:v-nieva 16s linear infinite}
+.v-nieve::after{content:"";opacity:.6;background-image:radial-gradient(3px 3px at 60px 60px,#fff 55%,transparent),radial-gradient(2.6px 2.6px at 300px 200px,rgba(255,255,255,.9) 55%,transparent),radial-gradient(3.2px 3.2px at 420px 330px,#fff 55%,transparent);background-size:480px 400px;animation:v-nieva2 26s linear infinite}
+@keyframes v-nieva{to{background-position:60px 250px}}@keyframes v-nieva2{to{background-position:-80px 400px}}
+.v-monte{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(44px,6vw,90px);z-index:0}
+@media(max-width:979px){section.t-hero.v-hero.v-temp.v-navidad{padding:160px 0 70px}.t-hero.v-hero.v-navidad .t-deco.luces{top:82px}.v-navidad-arte{max-width:520px;margin-bottom:-36px}}
+@media(prefers-reduced-motion:reduce){.v-nieve,.v-nieve::after,.v-navidad-arte img{animation:none}}
 @media(max-width:560px){.v-arte{gap:8px}.v-arte-img{border-radius:16px}.v-arte b{font-size:12.5px}.v-arte a:nth-child(2){transform:translateY(-10px)}}
 .v-conf{padding:34px 0 0}
 .v-conf-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -432,7 +452,7 @@ export async function paginaCatalogo(env, req, url) {
       </div>
     </article>`;
   // Temporada: su línea va primero (chips y producto destacado) y su aviso reemplaza la pastilla de "Nuevo"
-  const temporada = temporadaActual(), lineaT = temporada?.destacar && secciones.find(g => g.id === temporada.destacar);
+  const temporada = temporadaActual(), navidad = temporada?.id === 'navidad', lineaT = temporada?.destacar && secciones.find(g => g.id === temporada.destacar);
   if (lineaT) secciones.sort((a, b) => (b === lineaT) - (a === lineaT));
   const destacado = (lineaT || secciones[0]) && { ...(lineaT || secciones[0]).vistas[0], linea: (lineaT || secciones[0]).linea };
   // Lo nuevo de la tienda (solo si está a la venta): la pastilla de arriba de la portada
@@ -448,8 +468,8 @@ export async function paginaCatalogo(env, req, url) {
     headers: cookie ? { 'set-cookie': cookie } : {},
     script: SCRIPT_CATALOGO, whatsapp: true,
     cuerpo: `
-<section class="t-hero v-hero${temporada ? ' v-temp' : ''}">
-  ${decoracion(temporada)}
+<section class="t-hero v-hero${temporada ? ' v-temp' : ''}${navidad ? ' v-navidad' : ''}">
+  ${decoracion(temporada)}${navidad ? '<div class="v-nieve" aria-hidden="true"></div>' : ''}
   <div class="marco v-hero-in">
     ${cupon ? bandaCupon(cupon) : ''}
     ${temporada ? `<a class="v-chip temporada" href="${lineaT ? esc(lineaT.vistas.length === 1 ? lineaT.vistas[0].url : `#${lineaT.id}`) : '#productos'}"${lineaT && lineaT.vistas.length > 1 ? ` data-f="${esc(lineaT.id)}"` : ''}><b>${esc(temporada.nombre)}</b><span>${esc(temporada.aviso)}</span>${FLECHA}</a>`
@@ -460,9 +480,10 @@ export async function paginaCatalogo(env, req, url) {
       <div class="v-botones"><a class="btn v-btn" href="#productos">Ver el catálogo ${FLECHA}</a><a class="btn v-btn sec" href="${WHATSAPP}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a></div>
       <div class="v-pagos" aria-label="Formas de pago"><span>Paga con</span><b>Visa</b><b>Mastercard</b><b>American Express</b><b>Apple Pay</b><b>OXXO</b></div>
     </div>
-    <div class="v-arte">${[['examenes', 'simulador-paa', 'Simuladores de examen'], ['eventos', 'brindi', 'Invitaciones digitales'], ['negocios', 'vuelve', 'Apps para tu negocio']]
-      .filter(([id]) => secciones.some(g => g.id === id)).map(([id, img, t]) => `<a href="#${id}" data-f="${id}"><span class="v-arte-img"><img src="/assets/tienda/v3/${img}-objeto.webp" alt="" width="672" height="1200" decoding="async"></span><b>${t}</b></a>`).join('')}</div>
+    ${navidad ? `<figure class="v-navidad-arte"><img src="/assets/tienda/v3/navidad-vorka-wolf.webp" alt="Vorka Wolf con gorro de Santa saluda junto a un árbol de Navidad con regalos" width="1000" height="777" fetchpriority="high" decoding="async"></figure>` : `<div class="v-arte">${[['examenes', 'simulador-paa', 'Simuladores de examen'], ['eventos', 'brindi', 'Invitaciones digitales'], ['negocios', 'vuelve', 'Apps para tu negocio']]
+      .filter(([id]) => secciones.some(g => g.id === id)).map(([id, img, t]) => `<a href="#${id}" data-f="${id}"><span class="v-arte-img"><img src="/assets/tienda/v3/${img}-objeto.webp" alt="" width="672" height="1200" decoding="async"></span><b>${t}</b></a>`).join('')}</div>`}
   </div>
+  ${navidad ? '<svg class="v-monte" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44C200 14 420 70 720 40S1180 8 1440 42V90H0Z" fill="#F4F7F6"/><path d="M0 66C260 44 500 84 760 62S1200 44 1440 64V90H0Z" fill="var(--bg)"/></svg>' : ''}
 </section>
 <section class="t-sec v-conf" aria-label="Compra con confianza"><div class="marco">
   <ul class="v-conf-g">
