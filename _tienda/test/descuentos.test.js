@@ -81,6 +81,18 @@ describe('migración 0045', () => {
   });
 });
 
+describe('migración 0107 · NAVIDAD15 (regalo del Vorka Wolf)', () => {
+  it('15 % en toda la tienda, del 1 al 25 de diciembre, sin tope y en planes solo el primer pago', async () => {
+    expect(env.DB.raw.prepare("SELECT * FROM codigos_descuento WHERE codigo = 'NAVIDAD15'").get())
+      .toMatchObject({ pct: 15, meses: null, solo_mensual: 0, activo: 1, desde: '2026-12-01', hasta: '2026-12-25', max_usos: null, max_por_app: null });
+    const dic = await evaluarCodigo(env, 'navidad15', { ahora: '2026-12-10T18:00:00.000Z' });
+    expect(dic).toMatchObject({ codigo: 'NAVIDAD15', valido: true, pct: 15 });
+    expect((await evaluarCodigo(env, 'NAVIDAD15', { ahora: '2026-12-10T18:00:00.000Z', sus: { intervalo: 'month', app: 'vuelve' } })).texto).toBe('NAVIDAD15: 15 % en tu primer pago');
+    expect((await evaluarCodigo(env, 'NAVIDAD15', { ahora: '2026-12-26T06:00:00.000Z' })).valido).toBe(false);   // vence al terminar el 25 (centro de México)
+    expect((await evaluarCodigo(env, 'NAVIDAD15', { ahora: '2026-12-26T05:59:00.000Z' })).valido).toBe(true);
+  });
+});
+
 describe('FUNDADOR30', () => {
   it('en un mensual: cupón de Stripe por 30 % repetido 3 meses, en discounts y sin allow_promotion_codes', async () => {
     const r = await comprar({ codigo: 'fundador30' });
