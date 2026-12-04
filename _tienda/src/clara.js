@@ -28,6 +28,7 @@ const GRATIS = ['1 tarjeta de crédito con sus recordatorios', 'Registro de gast
 const INCLUYE = ['Tarjetas ilimitadas', '¿Con cuál tarjeta pago hoy?', 'Presupuesto por categoría', 'Metas de ahorro con fecha', 'Meses anteriores', 'Exportar a Excel', 'Importar el CSV de tu banco'];
 const FAQ = [
   ['¿Qué es Clara?', 'Una app para controlar tus gastos e ingresos y tu tarjeta de crédito: te avisa la fecha de corte y la fecha límite de pago, te dice si te alcanza antes de comprar y, si te faltan, te enseña qué debes y de dónde sale cada número. Funciona en el navegador del celular o de la computadora, en iPhone y en Android, y la puedes instalar en tu pantalla de inicio.'],
+  ['¿Clara de Vorka es la misma Clara de las tarjetas para empresas?', 'No. Clara de Vorka es una app de Vorka México para organizar <b>tu dinero personal</b>: tus gastos, tus ingresos y las tarjetas que ya tienes. No da tarjetas, préstamos ni créditos, y no tiene relación con otras empresas que se llaman Clara.'],
   ['¿Es gratis?', `Sí: con 1 tarjeta de crédito, Clara es gratis para siempre, con sus recordatorios, el registro de gastos e ingresos, «¿Me alcanza?» y el resumen del mes. Al entrar tienes 7 días de Pro para probar todo, sin tarjeta. Si quieres llevar más tarjetas, presupuesto o metas, Pro cuesta $49 al mes o $490 al año. Entra en <a href="${APP}/entrar">clara.vorka.mx</a> con tu correo.`],
   ['¿Cuál es la diferencia entre la fecha de corte y la fecha de pago?', 'La <b>fecha de corte</b> es el día que el banco cierra el mes de tu tarjeta: todo lo que compraste desde el corte anterior se junta en tu estado de cuenta. La <b>fecha límite de pago</b> es el último día para pagar ese estado de cuenta sin intereses, normalmente 20 días o más después del corte. Si cae en sábado, domingo o día festivo bancario, la ley te deja pagar el siguiente día hábil. Clara te avisa de las dos.'],
   ['¿Me dice qué debo cuando no me alcanza?', 'Sí. Si Clara te dice «Te faltan», toca el número o «Tu dinero» y ves lo que tienes en efectivo y en débito, cada pago de tarjeta que vence antes de que te llegue dinero (con su fecha) y tus otras deudas de tarjeta que todavía no se restan. Así sabes exactamente por qué sale en negativo.'],
@@ -88,10 +89,10 @@ export async function paginaClara(env, req, url) {
   // Desde la app (Suscribirme) llega el correo de la cuenta para que la suscripción quede ligada a ella
   const correo = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[^\s@<>"]{2,}$/.test(url.searchParams.get('email') || '') ? url.searchParams.get('email') : '';
   const rs = planes.length ? await resenasDe(env, RUTA_CLARA) : null;
-  const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: 'Clara · Finanzas personales para jóvenes', brand: { '@type': 'Brand', name: 'Vorka México' }, image: ['https://vorka.mx/assets/tienda/v3/clara-portada.webp', OG_CLARA],
+  const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: 'Clara de Vorka · Finanzas personales para jóvenes', brand: { '@type': 'Brand', name: 'Vorka México' }, image: ['https://vorka.mx/assets/tienda/v3/clara-portada.webp', OG_CLARA],
     description: 'Tus tarjetas de crédito y tu dinero claros: recordatorios del corte y del pago, ¿Me alcanza?, presupuesto y metas de ahorro. Gratis con 1 tarjeta.',
     ...(planes.length ? { offers: planes.map(x => oferta({ ruta: RUTA_CLARA, centavos: x.prod.precio_centavos, name: `Clara Pro · plan ${x.nombre.toLowerCase()}` })), ...ldResenas(rs) } : {}) },
-  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Clara', alternateName: 'Clara by Vorka', url: `${APP}/`, applicationCategory: 'FinanceApplication', applicationSubCategory: 'Control de gastos y tarjetas de crédito',
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Clara de Vorka', alternateName: ['Clara by Vorka', 'Clara'], url: `${APP}/`, applicationCategory: 'FinanceApplication', applicationSubCategory: 'Control de gastos y tarjetas de crédito',
     operatingSystem: 'Web, iPhone (iOS 16.4+), Android, Windows, macOS', inLanguage: 'es-MX', browserRequirements: 'Requiere JavaScript',
     description: 'App para controlar tus gastos e ingresos y tu tarjeta de crédito: avisos de la fecha de corte y de la fecha límite de pago, ¿Me alcanza?, qué debes y por qué, resumen del mes, presupuesto y metas de ahorro.',
     featureList: [...GRATIS, ...INCLUYE, 'Ver qué debes y de dónde sale tu saldo'], image: OG_CLARA, publisher: { '@type': 'Organization', name: 'Vorka México', url: 'https://vorka.mx/' },
@@ -99,8 +100,8 @@ export async function paginaClara(env, req, url) {
   migas('Clara', RUTA_CLARA),
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }];
   return pagina({ navActual: 'catalogo', entrar: { url: `${APP}/`, app: 'Clara' },
-    titulo: 'Clara: app para controlar gastos y tu tarjeta de crédito, gratis', ruta: RUTA_CLARA, imagen: OG_CLARA,
-    descripcion: 'App gratis para controlar tus gastos e ingresos y tu tarjeta de crédito: te avisa tu fecha de corte y tu fecha de pago y te dice si te alcanza. Sin conectar tu banco. Desde 15 años.',
+    titulo: 'Clara de Vorka: app para controlar gastos y tu tarjeta de crédito, gratis', ruta: RUTA_CLARA, imagen: OG_CLARA,
+    descripcion: 'Clara de Vorka es una app gratis para controlar tus gastos e ingresos y tu tarjeta de crédito: te avisa tu fecha de corte y tu fecha de pago y te dice si te alcanza. Sin conectar tu banco. Desde 15 años.',
     head: `<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
     headers: cookie ? { 'set-cookie': cookie } : {},
     script: SCRIPT,
@@ -183,7 +184,7 @@ ${plan ? seccionCompra({ titulo: 'Suscríbete a Clara Pro', intro: `¿Aún no la
   </form><script type="application/json" id="cl-precios">${JSON.stringify(Object.fromEntries(planes.map(x => [x.slug, { p: precio(x.prod), c: x.prod.precio_centavos, renueva: x.renueva }]))).replace(/</g, '\\u003c')}</script>` }) : ''}
 
 ${seccionResenas(rs)}
-${seccionFaq({ titulo: 'Antes de empezar', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join(''), pie: '<p class="t-nota t-legal"><a href="/legal/clara/">Condiciones de Clara</a> · <a href="/legal/clara/privacidad/">Aviso de privacidad</a> · Clara · by Vorka México</p>' })}
+${seccionFaq({ titulo: 'Antes de empezar', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join(''), pie: '<p class="t-nota t-legal"><a href="/legal/clara/">Condiciones de Clara</a> · <a href="/legal/clara/privacidad/">Aviso de privacidad</a> · Clara de Vorka · Vorka México</p>' })}
 <section class="cl-sec"><div class="marco"><div class="cl-cierre"><p><b>Empieza gratis con tu primera tarjeta.</b> Al entrar tienes 7 días de Pro para probar todo, sin tarjeta.</p><a class="cl-btn" href="${APP}/entrar">Empieza gratis ${FLECHA}</a></div></div></section>
 ${await masTienda(env, 'finanzas')}
 </div>`,
