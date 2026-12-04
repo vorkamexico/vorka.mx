@@ -289,8 +289,10 @@ const CSS_VITRINA = `
 .v-arte a:hover .v-arte-img{transform:translateY(-4px)}.v-arte-img img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
 .v-arte b{font-size:14px;font-weight:650;line-height:1.25}
 /* Navidad (dic 2026): noche verde con nieve, luces arriba y Vorka Wolf con su arbolito */
-section.t-hero.v-hero.v-temp.v-navidad{position:relative;overflow:hidden;margin-top:-104px;padding:190px 0 170px;color:#F6F1E7;background:radial-gradient(55% 70% at 78% 62%,rgba(242,201,76,.22),transparent 62%),radial-gradient(50% 60% at 6% 8%,rgba(47,163,107,.30),transparent 66%),linear-gradient(180deg,#06140F 0%,#0A271E 58%,#0F3628 100%)}
-.t-hero.v-hero.v-navidad .t-deco.luces{top:90px;height:clamp(54px,6vw,76px)}
+section.t-hero.v-hero.v-temp.v-navidad{position:relative;overflow:hidden;margin-top:-104px;padding:222px 0 170px;color:#F6F1E7;background:radial-gradient(55% 70% at 78% 62%,rgba(242,201,76,.22),transparent 62%),radial-gradient(50% 60% at 6% 8%,rgba(47,163,107,.30),transparent 66%),linear-gradient(180deg,#06140F 0%,#0A271E 58%,#0F3628 100%)}
+/* Guirnalda fina de pino con micro-luces (la misma de soyimpacto.org), en lugar de los foquitos de colores */
+.t-hero.v-hero.v-navidad .t-deco.guirnalda{position:absolute;left:0;top:80px;width:100%;height:clamp(90px,9.4vw,150px);z-index:0;pointer-events:none;animation:v-brillo 3.2s ease-in-out infinite alternate}
+@keyframes v-brillo{to{filter:brightness(1.15)}}
 .v-navidad .v-hero-in{position:relative;z-index:1}
 .v-navidad .v-h1{color:#fff}.v-navidad .v-h1 em,:root[data-tema] .v-navidad .v-h1 em{color:#F7B33E}
 .v-navidad .v-sub{color:rgba(246,241,231,.84)}
@@ -313,8 +315,8 @@ section.t-hero.v-hero.v-temp.v-navidad{position:relative;overflow:hidden;margin-
 @keyframes v-nieva{to{background-position:60px 250px}}@keyframes v-nieva2{to{background-position:-80px 400px}}
 section.t-hero.v-hero.v-temp.v-navidad::after{content:"";display:block;position:absolute;left:0;right:0;bottom:-1px;height:clamp(150px,17vw,230px);background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--bg) 45%,transparent) 50%,var(--bg) 100%);z-index:0;pointer-events:none}
 .v-nieve{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
-@media(max-width:979px){section.t-hero.v-hero.v-temp.v-navidad{padding:160px 0 130px}.t-hero.v-hero.v-navidad .t-deco.luces{top:82px}.v-navidad-arte{max-width:520px;margin-bottom:-36px}}
-@media(prefers-reduced-motion:reduce){.v-nieve,.v-nieve::after,.v-lobo,.v-lobo .v-mano{animation:none!important}}
+@media(max-width:979px){section.t-hero.v-hero.v-temp.v-navidad{padding:160px 0 130px}.t-hero.v-hero.v-navidad .t-deco.guirnalda{top:80px;height:66px}.v-navidad-arte{max-width:520px;margin-bottom:-36px}}
+@media(prefers-reduced-motion:reduce){.v-nieve,.v-nieve::after,.v-lobo,.v-lobo .v-mano,.t-deco.guirnalda{animation:none!important}}
 /* Regalo de Navidad del Vorka Wolf: globito → «¿qué te describe?» → 15 % con NAVIDAD15 (migración 0107). Sin JS no sale. */
 .v-globo{position:absolute;left:-12%;top:-9%;z-index:3;display:grid;gap:2px;max-width:230px;padding:13px 16px 14px;border:0;border-radius:20px 20px 20px 6px;background:#FFFBF3;color:#1B1408;text-align:left;font:inherit;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.32);animation:v-globo-in .6s cubic-bezier(.2,.9,.3,1.3) 1.4s both}
 .v-globo[hidden]{display:none}
@@ -508,7 +510,7 @@ export async function paginaCatalogo(env, req, url) {
     script: navidad ? SCRIPT_CATALOGO + SCRIPT_REGALO : SCRIPT_CATALOGO, whatsapp: true,
     cuerpo: `
 <section class="t-hero v-hero${temporada ? ' v-temp' : ''}${navidad ? ' v-navidad' : ''}">
-  ${decoracion(temporada)}${navidad ? '<div class="v-nieve" aria-hidden="true"></div>' : ''}
+  ${navidad ? '<img class="t-deco guirnalda" src="/assets/tienda/v3/navidad-guirnalda.webp" alt="" aria-hidden="true" width="1800" height="445" decoding="async"><div class="v-nieve" aria-hidden="true"></div>' : decoracion(temporada)}
   <div class="marco v-hero-in">
     ${cupon ? bandaCupon(cupon) : ''}
     ${temporada ? `<a class="v-chip temporada" href="${lineaT ? esc(lineaT.vistas.length === 1 ? lineaT.vistas[0].url : `#${lineaT.id}`) : '#productos'}"${lineaT && lineaT.vistas.length > 1 ? ` data-f="${esc(lineaT.id)}"` : ''}><b>${esc(temporada.nombre)}</b><span>${esc(temporada.aviso)}</span>${FLECHA}</a>`
