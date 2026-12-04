@@ -641,7 +641,8 @@ CLARA = [
         'Clara es <b>gratis para siempre</b> con 1 tarjeta de crédito y sus recordatorios, el registro de gastos e ingresos, «¿Me alcanza?» y el resumen del mes. No pedimos tarjeta.',
         'Al crear tu cuenta tienes <b>7 días naturales de Clara Pro</b> para probarla, sin tarjeta. No se te cobra nada al terminar.',
         'Clara Pro agrega tarjetas ilimitadas, «¿Con cuál tarjeta pago hoy?», presupuesto por categoría, metas de ahorro con fecha, meses anteriores, exportación a Excel e importación de CSV.',
-        'Si sin Pro tienes más de 1 tarjeta, tu cuenta queda en <b>modo consulta</b>: puedes ver y borrar tus registros, pero no agregar nuevos. Archiva las tarjetas que sobran o suscríbete y todo sigue donde lo dejaste.')),
+        'Si sin Pro tienes más de 1 tarjeta, tu cuenta queda en <b>modo consulta</b>: puedes ver y borrar tus registros, pero no agregar nuevos. Archiva las tarjetas que sobran o suscríbete y todo sigue donde lo dejaste.',
+        '<b>Recomienda Clara:</b> desde Tu cuenta puedes compartir tu liga personal. Por cada persona que <b>cree una cuenta nueva</b> con tu liga y anote algo en Clara en <b>3 días distintos</b>, te regalamos <b>1 mes de Clara Pro</b>, hasta 12 meses por año. El regalo no se cobra, no se renueva solo, no se cambia por dinero ni se transfiere. No cuentan las cuentas que sean tuyas (por ejemplo, otro correo tuyo o una cuenta creada desde tu mismo navegador). Si detectamos abuso, podemos quitar el regalo.')),
     ('suscripcion', 'Suscripción, precio y renovación automática', li(
         'Clara Pro es <b>mensual o anual</b>, en pesos mexicanos con IVA incluido. El precio vigente se muestra en <a href="/tienda/clara/">vorka.mx/tienda/clara</a> antes de pagar.',
         '<b>La suscripción se renueva sola</b> al final de cada periodo (cada mes o cada año, según tu plan) y se cobra a la tarjeta que registraste, a través de Stripe, desde la tienda de Vorka. Vorka nunca recibe los datos de tu tarjeta.',
@@ -674,6 +675,7 @@ CLARA_PRIVACIDAD = [
         '<b>Suscripción:</b> si compras Clara Pro, plan, monto, fechas y estado de tus pagos, que lleva la tienda de Vorka. Los datos de tu tarjeta los procesa Stripe; Vorka no los recibe.',
         '<b>Avisos:</b> si activas las notificaciones, la suscripción técnica que genera tu navegador para poder enviártelas.',
         '<b>«Sobre ti» (opcional):</b> si decides contestarlo, a qué te dedicas (por ejemplo, si estudias, trabajas o emprendes), qué quieres lograr con tu dinero y tu estado y municipio. Puedes dejarlo en blanco, cambiarlo o borrarlo cuando quieras en Clara › Tu cuenta › Sobre ti.',
+        '<b>Recomienda Clara:</b> si creaste tu cuenta con la liga de alguien, quién te invitó (esa persona solo ve cuántas personas se unieron, no tus datos), y un número al azar que guarda tu navegador para que nadie se recomiende a sí mismo desde el mismo celular. Ese número no te identifica.',
         '<b>Seguridad:</b> la dirección IP y tu correo para limitar intentos repetidos de acceso, por periodos cortos.') +
         '<p><b>Nunca pedimos</b> el número completo de tu tarjeta, el CVV, la fecha de vencimiento ni contraseñas o claves bancarias, y Clara no se conecta a tus cuentas. No tratamos datos personales sensibles.</p>'),
     ('consentimiento', 'Datos patrimoniales y tu consentimiento expreso', '<p>Los datos financieros que capturas en Clara son <b>datos patrimoniales o financieros</b>. Por eso te pedimos tu <b>consentimiento expreso</b> al registrarte, marcando la casilla de aceptación del aviso de privacidad. Si eres menor de edad, ese consentimiento lo da tu madre, padre o tutor. Puedes revocarlo cuando quieras borrando tu cuenta o escribiéndonos; sin él no podemos darte el servicio.</p>'),
@@ -685,7 +687,7 @@ CLARA_PRIVACIDAD = [
         'Cuenta y registros: mientras tu cuenta exista. Con el botón <b>Borrar mi cuenta</b> (en Ajustes) se borran tu cuenta y todos tus registros <b>de inmediato</b>.',
         'Suscripción y facturación de Clara Pro: los conserva la tienda durante los plazos fiscales (al menos 5 años).',
         'Códigos de acceso y registros de intentos: se borran al vencer.')),
-    ('cookies', 'Cookies', '<p>Clara usa una sola cookie necesaria (<code>cl</code>) para mantener tu sesión. No usa cookies de rastreo ni publicidad.</p>'),
+    ('cookies', 'Cookies', '<p>Clara usa una sola cookie necesaria (<code>cl</code>) para mantener tu sesión. En tu navegador también guarda tu tema, una huella de tu PIN (no el PIN), una copia de tus datos para abrir Clara sin internet y el número al azar de «Recomienda Clara». Al cerrar sesión se borran la copia y la huella. No usa cookies de rastreo ni publicidad.</p>'),
     ('cambios', 'Cambios a este aviso', '<p>Publicaremos cualquier cambio en esta página con su fecha y, si es relevante, te avisaremos por correo antes de que aplique.</p>'),
 ]
 
