@@ -315,6 +315,38 @@ section.t-hero.v-hero.v-temp.v-navidad::after{content:"";display:block;position:
 .v-nieve{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
 @media(max-width:979px){section.t-hero.v-hero.v-temp.v-navidad{padding:160px 0 130px}.t-hero.v-hero.v-navidad .t-deco.luces{top:82px}.v-navidad-arte{max-width:520px;margin-bottom:-36px}}
 @media(prefers-reduced-motion:reduce){.v-nieve,.v-nieve::after,.v-lobo,.v-lobo .v-mano{animation:none!important}}
+/* Regalo de Navidad del Vorka Wolf: globito → «¿qué te describe?» → 15 % con NAVIDAD15 (migración 0107). Sin JS no sale. */
+.v-globo{position:absolute;left:-12%;top:-9%;z-index:3;display:grid;gap:2px;max-width:230px;padding:13px 16px 14px;border:0;border-radius:20px 20px 20px 6px;background:#FFFBF3;color:#1B1408;text-align:left;font:inherit;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.32);animation:v-globo-in .6s cubic-bezier(.2,.9,.3,1.3) 1.4s both}
+.v-globo[hidden]{display:none}
+.v-globo::after{content:"";position:absolute;right:28px;bottom:-9px;width:20px;height:20px;background:#FFFBF3;transform:rotate(45deg);border-radius:0 0 5px 0}
+.v-globo b{font-size:16px;line-height:1.25;font-weight:700}
+.v-globo span{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:14px;font-weight:600;color:#B3202F}
+.v-globo svg,.v-premio .btn svg{width:16px;height:16px;flex:none}
+.v-globo:hover span,.v-globo:focus-visible span{text-decoration:underline}
+@keyframes v-globo-in{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+.v-regalo{width:min(440px,calc(100vw - 32px));padding:0;border:0;border-radius:24px;background:#FFFBF3;color:#1B1408;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.v-regalo::backdrop{background:rgba(12,10,24,.55);backdrop-filter:blur(3px)}
+.v-regalo-in{position:relative;padding:28px 26px 24px}
+.v-regalo h2{margin:0 0 6px;font-size:23px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.v-regalo p{margin:0;color:#5A5146;font-size:15px;line-height:1.5}
+.v-regalo-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(27,20,8,.06);color:#1B1408;font-size:20px;line-height:1;cursor:pointer}
+.v-perfiles{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.v-perfiles button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:1px solid rgba(27,20,8,.12);border-radius:14px;background:#fff;color:#1B1408;font:inherit;font-size:15.5px;font-weight:600;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s}
+.v-perfiles button:hover,.v-perfiles button:focus-visible{border-color:#B3202F;transform:translateY(-1px)}
+.v-perfiles i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#FBEFD9;font-style:normal;font-size:20px}
+.v-perfiles small{display:block;font-weight:400;font-size:13px;color:#7A6F62}
+.v-premio{text-align:center}
+.v-premio .v-caja{display:block;width:64px;height:64px;margin:0 auto 10px;font-size:52px;line-height:64px;animation:v-abre .7s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes v-abre{0%{transform:scale(.4) rotate(-12deg);opacity:0}60%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:none}}
+.v-premio .v-pct{display:block;margin:2px 0 8px;font-size:30px;font-weight:700;color:#B3202F;letter-spacing:-.01em}
+.v-codigo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 14px;padding:8px 8px 8px 16px;border:1.5px dashed #C9A35A;border-radius:14px;background:#fff}
+.v-codigo code{font:700 18px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:#1B1408}
+.v-codigo button{padding:9px 14px;border:0;border-radius:10px;background:#1B1408;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.v-premio .btn{width:100%;justify-content:center;background:#F7B33E;color:#1B1408}
+.v-premio .v-letra{margin-top:12px;font-size:12.5px;color:#7A6F62}
+.v-otra{margin-top:8px;border:0;background:none;color:#7A6F62;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+@media(max-width:979px){.v-globo{left:-2%;top:-12%;max-width:200px}}
+@media(prefers-reduced-motion:reduce){.v-globo,.v-premio .v-caja{animation:none!important}}
 @media(max-width:560px){.v-arte{gap:8px}.v-arte-img{border-radius:16px}.v-arte b{font-size:12.5px}.v-arte a:nth-child(2){transform:translateY(-10px)}}
 .v-conf{padding:34px 0 0}
 .v-conf-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -473,7 +505,7 @@ export async function paginaCatalogo(env, req, url) {
     descripcion: 'Simuladores de examen (PAA, UNAM, IPN, EXANI-II, EXCOBA, ECOEMS), invitaciones digitales con QR, eventos y apps para tu negocio. Entrega inmediata; paga con tarjeta u OXXO.',
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>${cupon ? CSS_CUPON : ''}<style>${CSS_VITRINA}${CSS_TARJETAS_SIM}</style>`,
     headers: cookie ? { 'set-cookie': cookie } : {},
-    script: SCRIPT_CATALOGO, whatsapp: true,
+    script: navidad ? SCRIPT_CATALOGO + SCRIPT_REGALO : SCRIPT_CATALOGO, whatsapp: true,
     cuerpo: `
 <section class="t-hero v-hero${temporada ? ' v-temp' : ''}${navidad ? ' v-navidad' : ''}">
   ${decoracion(temporada)}${navidad ? '<div class="v-nieve" aria-hidden="true"></div>' : ''}
@@ -487,7 +519,7 @@ export async function paginaCatalogo(env, req, url) {
       <div class="v-botones"><a class="btn v-btn" href="#productos">Ver el catálogo ${FLECHA}</a><a class="btn v-btn sec" href="${WHATSAPP}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a></div>
       <div class="v-pagos" aria-label="Formas de pago"><span>Paga con</span><b>Visa</b><b>Mastercard</b><b>American Express</b><b>Apple Pay</b><b>OXXO</b></div>
     </div>
-    ${navidad ? `<figure class="v-navidad-arte"><span class="v-lobo"><img class="v-mano" src="/assets/tienda/v3/navidad-vorka-wolf-mano.webp" alt="" width="110" height="111" decoding="async"><img class="v-base" src="/assets/tienda/v3/navidad-vorka-wolf-base.webp" alt="Vorka Wolf con gorro de Santa saluda junto a un árbol de Navidad con regalos" width="1000" height="777" fetchpriority="high" decoding="async"></span></figure>` : `<div class="v-arte">${[['examenes', 'simulador-paa', 'Simuladores de examen'], ['eventos', 'brindi', 'Invitaciones digitales'], ['negocios', 'vuelve', 'Apps para tu negocio']]
+    ${navidad ? `<figure class="v-navidad-arte"><span class="v-lobo"><img class="v-mano" src="/assets/tienda/v3/navidad-vorka-wolf-mano.webp" alt="" width="110" height="111" decoding="async"><img class="v-base" src="/assets/tienda/v3/navidad-vorka-wolf-base.webp" alt="Vorka Wolf con gorro de Santa saluda junto a un árbol de Navidad con regalos" width="1000" height="777" fetchpriority="high" decoding="async"></span>${REGALO_NAVIDAD}</figure>` : `<div class="v-arte">${[['examenes', 'simulador-paa', 'Simuladores de examen'], ['eventos', 'brindi', 'Invitaciones digitales'], ['negocios', 'vuelve', 'Apps para tu negocio']]
       .filter(([id]) => secciones.some(g => g.id === id)).map(([id, img, t]) => `<a href="#${id}" data-f="${id}"><span class="v-arte-img"><img src="/assets/tienda/v3/${img}-objeto.webp" alt="" width="672" height="1200" decoding="async"></span><b>${t}</b></a>`).join('')}</div>`}
   </div>
 </section>
@@ -521,6 +553,49 @@ ${seccionFaq({ items: faqHtml(FAQ_TIENDA), pie: env.MARKETPLACE === '1' ? '<p cl
 
 // Filtros del catálogo: muestran solo una línea sin recargar (sin JavaScript, los enlaces bajan a esa línea)
 // y el buscador (sin JavaScript no aparece): filtra por nombre, descripción y línea, sin importar acentos
+// ---------- Regalo de Navidad del Vorka Wolf (portada en temporada navidad; código NAVIDAD15, migración 0107) ----------
+// El globito abre una ventana: «¿qué te describe mejor?» → regalo con un texto para su perfil y el botón que lleva a su
+// sección del catálogo. Al abrirlo el código queda guardado (vorka_cupon, igual que ?cupon=) y se aplica solo al pagar.
+export const CODIGO_NAVIDAD = 'NAVIDAD15';
+export const PERFILES_REGALO = [
+  { id: 'estudiante', ico: '📚', t: 'Voy a presentar un examen', d: 'PAA, UNAM, IPN, EXANI, prepa…', f: 'examenes', cta: 'Ver simuladores',
+    regalo: 'En tu simulador, para que llegues al examen sabiendo exactamente cómo te van a preguntar.' },
+  { id: 'negocio', ico: '🚀', t: 'Tengo un negocio o emprendo', d: 'Tienda, estética, fonda, consultorio…', f: 'negocios', cta: 'Ver apps para tu negocio',
+    regalo: 'En tu primer pago de Vuelve y las apps para tu negocio, para que en enero tus clientes regresen más.' },
+  { id: 'celebro', ico: '🥂', t: 'Voy a celebrar algo', d: 'Posada, XV años, boda, cumpleaños…', f: 'eventos', cta: 'Ver invitaciones',
+    regalo: 'En tu invitación digital con QR, lista hoy mismo para mandarla por WhatsApp.' },
+  { id: 'familia', ico: '🍎', t: 'Soy mamá, papá o maestro', d: 'Quiero que mis hijos o alumnos pasen', f: 'examenes', cta: 'Ver simuladores',
+    regalo: 'En el simulador de tus hijos o alumnos, para que practiquen con el examen tal como viene.' }];
+const REGALO_NAVIDAD = `<button type="button" class="v-globo" id="v-globo" hidden aria-haspopup="dialog"><b>¡Te traje un regalo de Navidad!</b><span>Ábrelo ${FLECHA}</span></button>
+<dialog class="v-regalo" id="v-regalo" aria-labelledby="v-regalo-t"><div class="v-regalo-in">
+  <button type="button" class="v-regalo-x" data-cerrar aria-label="Cerrar">×</button>
+  <div id="v-paso1"><h2 id="v-regalo-t">Antes de abrirlo, ¿qué te describe mejor?</h2><p>Así te doy el regalo que de verdad te sirve.</p>
+    <ul class="v-perfiles">${PERFILES_REGALO.map(x => `<li><button type="button" data-perfil="${x.id}"><i aria-hidden="true">${x.ico}</i><span>${esc(x.t)}<small>${esc(x.d)}</small></span></button></li>`).join('')}</ul></div>
+  <div id="v-paso2" class="v-premio" hidden><span class="v-caja" aria-hidden="true">🎁</span><h2>Tu regalo de Navidad</h2><span class="v-pct">15 % de descuento</span><p id="v-regalo-txt"></p>
+    <div class="v-codigo"><code>${CODIGO_NAVIDAD}</code><button type="button" id="v-copiar">Copiar</button></div>
+    <a class="btn v-btn" id="v-usar" href="#productos" data-f="">Usar mi regalo ${FLECHA}</a>
+    <p class="v-letra">Ya quedó guardado y se aplica al pagar. Válido hasta el 25 de diciembre; no se junta con otros códigos.</p>
+    <button type="button" class="v-otra" id="v-otra">Cambiar mi respuesta</button></div>
+</div></dialog>`;
+const SCRIPT_REGALO = `(function(){
+  var g=document.getElementById('v-globo'), d=document.getElementById('v-regalo'); if(!g||!d||!d.showModal) return;
+  var P=${JSON.stringify(Object.fromEntries(PERFILES_REGALO.map(x => [x.id, { f: x.f, cta: x.cta, regalo: x.regalo }]))).replace(/</g, '\\u003c')}, K='vorka_regalo_navidad', C='${CODIGO_NAVIDAD}';
+  var p1=document.getElementById('v-paso1'), p2=document.getElementById('v-paso2'), txt=document.getElementById('v-regalo-txt'), usar=document.getElementById('v-usar'), cop=document.getElementById('v-copiar');
+  var mano=document.querySelector('.v-lobo .v-mano');
+  function premio(id){ var x=P[id]; if(!x) return; txt.textContent=x.regalo; usar.dataset.f=x.f; usar.href='#'+x.f; usar.firstChild.nodeValue=x.cta+' ';
+    p1.hidden=true; p2.hidden=false;
+    try{ localStorage.setItem(K,id); localStorage.setItem('vorka_cupon',JSON.stringify({c:C,t:Date.now()})); }catch(e){} }
+  function paso1(){ p2.hidden=true; p1.hidden=false; }
+  g.hidden=false;
+  g.addEventListener('click',function(){ var y=null; try{ y=localStorage.getItem(K); }catch(e){} if(y&&P[y]) premio(y); else paso1(); d.showModal();
+    if(mano){ mano.style.animation='none'; void mano.offsetWidth; mano.style.animation='v-saluda2 1.3s ease-in-out 0s 1'; } });
+  d.addEventListener('click',function(e){ if(e.target===d||e.target.closest('[data-cerrar]')) d.close(); var b=e.target.closest('[data-perfil]'); if(b) premio(b.dataset.perfil); });
+  usar.addEventListener('click',function(){ d.close(); });
+  document.getElementById('v-otra').addEventListener('click',paso1);
+  cop.addEventListener('click',function(){ var ok=function(){ cop.textContent='¡Copiado!'; setTimeout(function(){ cop.textContent='Copiar'; },1800); };
+    if(navigator.clipboard) navigator.clipboard.writeText(C).then(ok,function(){}); });
+})();`;
+
 const SCRIPT_CATALOGO = `(function(){
   var fs=[].slice.call(document.querySelectorAll('.t-filtros [data-f]')), cards=[].slice.call(document.querySelectorAll('.t-cards .t-card, .ts-sims .ts-sim'));
   var caja=document.querySelector('.t-buscar'), q=document.getElementById('buscar'), sin=document.getElementById('sin-resultados'), linea='';
