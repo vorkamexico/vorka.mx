@@ -139,6 +139,7 @@ const APPS_TIENDA = {
   cuentas: { nombre: 'Cuentas · Préstamos personales', precio: p => `${precio(p)} al mes` },
   'pagina-web': { nombre: 'Tu página web · Diseño y mantenimiento', precio: p => `${precio(p)} al mes` },
   'app-medida': { nombre: 'App a la medida · App Store y Google Play', precio: p => `${precio(p)} al mes` },
+  'diseno-pymes': { nombre: 'Diseño para PyMEs · Tu departamento de diseño', precio: () => 'Desde $1,000 a la quincena + IVA' },   // 3 planes; en el catálogo solo Esencial (0105)
   clara: { nombre: 'Clara · Tus tarjetas y tu dinero', precio: () => 'Empieza gratis' },   // gratis con 1 tarjeta (el precio de Pro está en su ficha)
   mostrador: { nombre: 'Mostrador · Ventas, inventario y corte', precio: p => `Desde ${precio(p)} al mes` },
   'academias-vuelve': { nombre: 'Academias · Alumnos, asistencia y pagos', precio: p => `${precio(p)} al mes` },
@@ -153,6 +154,7 @@ export const PORTADAS_APP = {
   liderazgo: '/assets/tienda/v3/evaluacion-liderazgo-portada.webp',
   'pagina-web': '/assets/tienda/v3/pagina-web-portada.webp',
   'app-medida': '/assets/tienda/v3/app-medida-portada.webp?v=2',
+  'diseno-pymes': '/assets/tienda/v3/diseno-pymes-portada.webp',
 };
 const conPortada = p => (p.imagen || !PORTADAS_APP[p.contenido?.acceso?.app] ? p : { ...p, imagen: PORTADAS_APP[p.contenido.acceso.app] });
 function vista(p, url, desdeBrindi) {
@@ -801,7 +803,8 @@ export async function sitemapTienda(env) {
     `<url><loc>${SITIO}/tienda/mira-tu-negocio/</loc><priority>0.8</priority></url>`,
     `<url><loc>${SITIO}/tienda/academias/</loc><priority>0.8</priority></url>`,   // Academias + Vuelve (página propia)
     `<url><loc>${SITIO}/tienda/mostrador/</loc><priority>0.8</priority></url>`,
-    `<url><loc>${SITIO}/tienda/app-a-la-medida/</loc><priority>0.8</priority></url>`,   // App a la medida (página propia)   // Mostrador + Vuelve (página propia)   // tarjeta de lealtad, agenda y página con su nombre (por giro)
+    `<url><loc>${SITIO}/tienda/app-a-la-medida/</loc><priority>0.8</priority></url>`,
+    `<url><loc>${SITIO}/tienda/diseno-para-pymes/</loc><priority>0.8</priority></url>`,   // Diseño para PyMEs (página propia)   // App a la medida (página propia)   // Mostrador + Vuelve (página propia)   // tarjeta de lealtad, agenda y página con su nombre (por giro)
     `<url><loc>${SITIO}/tienda/brindi/</loc><priority>0.9</priority></url>`,   // Brindi tiene página aunque sus planes aún estén ocultos
     ...Object.keys(VARIANTES).filter(Boolean).map(k => `<url><loc>${SITIO}/tienda/brindi/${k}/</loc><priority>0.8</priority></url>`),   // por tipo de evento
     ...Object.keys(UNIVERSIDADES).map(k => `<url><loc>${SITIO}/simulador-paa/${k}/</loc><priority>0.7</priority></url>`),   // PAA por universidad
