@@ -38,7 +38,7 @@ describe('/tienda (catálogo)', () => {
     expect(html).toContain('class="v-conf-g"');
     expect(html).toContain('class="v-pagos"');                         // formas de pago a la vista en el hero
     // productos reales en el hero; en Navidad, Vorka Wolf con su arbolito, nieve y el fondo que se difumina abajo
-    if (html.includes('v-navidad"')) { expect(html).toContain('navidad-vorka-wolf.webp'); expect(html).toContain('class="v-nieve"'); }
+    if (html.includes('v-navidad"')) { expect(html).toContain('navidad-vorka-wolf-base.webp'); expect(html).toContain('class="v-mano"'); expect(html).toContain('class="v-nieve"'); }
     else expect(html).toMatch(/class="v-arte"><a href="#examenes"/);
     for (const t of ['Entrega inmediata', 'Pago protegido', 'Tarjeta u OXXO', 'Personas reales']) expect(html).toContain(`<b>${t}</b>`);
     expect(html).toContain('grid-template-columns:repeat(4,minmax(0,1fr))');   // compacto: 4 por fila en compu
