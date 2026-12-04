@@ -161,10 +161,28 @@ ${boton(wa, 'Escribir por WhatsApp')}
   return { asunto, html, texto };
 }
 
+// Diseño para PyMEs (migración 0105): no hay app que abrir; se empieza mandando fotos por WhatsApp
+function correoDisenoPymes(env, orden) {
+  const nombre = orden.nombre.split(' ')[0];
+  const wa = `${SOPORTE.whatsapp}?text=${encodeURIComponent(`Hola Vorka, soy ${orden.nombre}. Ya pagué mi plan de Diseño para PyMEs (orden ${orden.id}). Les mando mis fotos y lo que quiero vender este mes.`)}`;
+  const asunto = 'Tu plan de diseño: ¡empezamos!';
+  const pasos = ['Escríbenos por WhatsApp con el botón de abajo.', 'Mándanos tus fotos, lo que quieres vender, tus precios y lo que viene en el mes (eventos, promociones, fechas).', 'En 5 días te entregamos tus diseños del mes, cada uno con su texto, y tu calendario.', 'Revisas y nos pides los cambios que necesites.'];
+  const html = marco(asunto, `
+<p style="${P}">Hola, ${esc(nombre)}:</p>
+<p style="${P}">¡Gracias! Tu plan de <b>Diseño para PyMEs</b> ya está activo. Cada mes recibes tus diseños listos para publicar; se cobra solo cada mes y cancelas cuando quieras.</p>
+${lista(pasos.map(esc))}
+${boton(wa, 'Escribir por WhatsApp')}
+<p style="${P}">Para cambiar tu tarjeta o ver tu suscripción, entra a <a href="${env.SITE_URL}/tienda/suscripcion" style="color:#6b2a85;text-decoration:underline">vorka.mx/tienda/suscripcion</a> con este mismo correo.</p>
+<p style="${P};color:#8b8790;font-size:13px">Orden ${esc(orden.id)}</p>`, { etiqueta: 'Diseño para PyMEs' });
+  const texto = `Hola, ${nombre}:\n\n¡Gracias! Tu plan de Diseño para PyMEs ya está activo. Cada mes recibes tus diseños listos para publicar.\n\n${pasos.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\nEscríbenos por WhatsApp: ${wa}\n\nOrden ${orden.id}\nVorka México`;
+  return { asunto, html, texto };
+}
+
 // Todo de la misma app (p. ej. un plan de Brindi con complementos): el botón entra directo; si son apps distintas, a la página con un botón por cada una
 function correoAcceso(env, orden, items, token, acceso, mismaApp = items.length === 1, extra = {}) {
   if (acceso.app === 'pagina-web') return correoPaginaWeb(env, orden, items);
   if (acceso.app === 'app-medida') return correoAppMedida(env, orden);
+  if (acceso.app === 'diseno-pymes') return correoDisenoPymes(env, orden);
   if (acceso.tipo === 'saas' && /^https:\/\//.test(acceso.url || '')) return correoSaas(env, orden, items, acceso);
   // Ruta de Impacto y Evaluación de liderazgo: el botón lleva el enlace que dio Vorka OS (ruta.vorka.mx: un solo uso, 7 días;
   // liderazgo.vorka.mx: la liga personal con sus 2 aplicaciones)
