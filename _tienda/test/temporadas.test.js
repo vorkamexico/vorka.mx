@@ -58,7 +58,8 @@ describe('temas de temporada', () => {
     const html = await (await pedir('/tienda/')).text();
     expect(html).toContain('data-temporada="navidad"');
     expect(html).toContain('--acento:#2FA36B');
-    expect(html).toContain('<svg class="t-deco luces"');
+    expect(html).toContain('<img class="t-deco guirnalda" src="/assets/tienda/v3/navidad-guirnalda.webp"');   // guirnalda fina, ya no foquitos
+    expect(html).not.toContain('<svg class="t-deco luces"');
     expect(html).toContain('class="v-chip temporada"');
     expect(html).toContain('Invitaciones para tus posadas');
     // las demás páginas toman el color, sin la decoración de la portada
