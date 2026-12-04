@@ -24,7 +24,7 @@ describe('/tienda (catálogo)', () => {
 
   it('la vitrina: blanca y centrada (sin foto), 2 botones, líneas con su número, confianza, un solo catálogo con buscador y filtros, máximo 3 por fila', async () => {
     const html = await (await pedir('/tienda/')).text();
-    expect(html).toMatch(/class="t-hero v-hero( v-temp)?"/);
+    expect(html).toMatch(/class="t-hero v-hero( v-temp)?( v-navidad)?"/);
     expect(html).not.toContain('t-hero-foto');                        // sin la foto oscura de la ciudad
     expect(html).toContain('Ver el catálogo');
     expect(html).toContain('Pregúntanos por WhatsApp');
@@ -37,7 +37,9 @@ describe('/tienda (catálogo)', () => {
     expect(html).toMatch(/class="ts-sim" data-linea="examenes" data-l="examenes" data-buscar="simulador paa /);
     expect(html).toContain('class="v-conf-g"');
     expect(html).toContain('class="v-pagos"');                         // formas de pago a la vista en el hero
-    expect(html).toMatch(/class="v-arte"><a href="#examenes"/);           // productos reales en el hero
+    // productos reales en el hero; en Navidad, Vorka Wolf con su arbolito, nieve y la loma de nieve abajo
+    if (html.includes('v-navidad"')) { expect(html).toContain('navidad-vorka-wolf.webp'); expect(html).toContain('class="v-nieve"'); expect(html).toContain('class="v-monte"'); }
+    else expect(html).toMatch(/class="v-arte"><a href="#examenes"/);
     for (const t of ['Entrega inmediata', 'Pago protegido', 'Tarjeta u OXXO', 'Personas reales']) expect(html).toContain(`<b>${t}</b>`);
     expect(html).toContain('grid-template-columns:repeat(4,minmax(0,1fr))');   // compacto: 4 por fila en compu
     expect(html).toContain('grid-template-columns:116px minmax(0,1fr)');        // y en celular, foto chica al lado del texto
