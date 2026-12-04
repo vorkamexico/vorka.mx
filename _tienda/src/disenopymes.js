@@ -17,9 +17,10 @@ export const SLUG_DISENO_PYMES = 'diseno-pymes-mensual';
 export const PLANES_DISENO = [
   { clave: 'esencial', nombre: 'Esencial', slug: 'diseno-pymes-mensual', quincena: 1000, frase: 'Para verte bien cada semana',
     incluye: ['10 diseños al mes: carruseles, publicaciones, historias o flyers', 'El texto de cada uno, listo para copiar y pegar', 'Tu calendario con día y hora para publicar', 'Una ronda de cambios por diseño', 'Tú publicas'] },
-  { clave: 'crece', nombre: 'Crece', slug: 'diseno-crece-mensual', quincena: 2000, frase: 'Para que te escriban más',
+  { clave: 'crece', nombre: 'Crece', slug: 'diseno-crece-mensual', quincena: 2000, frase: 'Para que te escriban más', destacado: true, cinta: 'Recomendado',
+    salto: 'Por $1,000 más que Esencial: 6 diseños más, 4 videos editados y tus anuncios.',
     incluye: ['16 diseños al mes, los que necesites', 'Edición de hasta 4 videos al mes con lo que grabes', 'Manejamos tus anuncios en Facebook e Instagram', 'Reporte mensual: qué funcionó y qué sigue', 'Dos rondas de cambios por diseño', 'Tú publicas, con tu calendario listo'] },
-  { clave: 'imparable', nombre: 'Imparable', slug: 'diseno-total-mensual', quincena: 4000, frase: 'Tu departamento de marketing completo', destacado: true, cinta: 'El que más conviene',
+  { clave: 'imparable', nombre: 'Imparable', slug: 'diseno-total-mensual', quincena: 4000, frase: 'Tu departamento de marketing completo', cinta: 'Todo incluido',
     salto: 'Por $2,000 más que Crece: casi el doble de diseños, el doble de videos, publicamos por ti y tu página web incluida.',
     incluye: ['30 diseños y 8 videos al mes', 'Publicamos y programamos todo por ti', 'Tus anuncios y tu reporte mensual', 'Tu página web incluida, con sus cambios', 'Videollamada de estrategia cada mes', 'Diseños urgentes en 48 horas'] },
 ];
@@ -28,6 +29,7 @@ export const PRECIO_DESDE = `Desde ${pesos(PLANES_DISENO[0].quincena)} a la quin
 export const WA_DISENO_PYMES = `${WA_VORKA}?text=${encodeURIComponent('Hola Vorka, ya pagué mi plan de Diseño para PyMEs. Les mando mis fotos y lo que quiero vender este mes.')}`;
 const waPlan = pl => `${WA_VORKA}?text=${encodeURIComponent(`Hola Vorka, me interesa el plan ${pl.nombre} de Diseño para PyMEs (${pesos(pl.quincena)} a la quincena).\n\nLes cuento de mi negocio:\n• Nombre del negocio:\n• A qué se dedica:\n• Ciudad:\n• Mis redes:`)}`;
 const WA_DUDA = `${WA_VORKA}?text=${encodeURIComponent('Hola Vorka, me interesa Diseño para PyMEs. ¿Me ayudan a elegir mi plan?')}`;
+const WA_MEDIDA = `${WA_VORKA}?text=${encodeURIComponent('Hola Vorka, me interesa un plan personalizado de Diseño para PyMEs. Les cuento qué necesito:')}`;
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i;
 const CUENTA = [
   ['Carrusel', 'Hasta 5 láminas en una sola publicación'],
@@ -37,7 +39,7 @@ const CUENTA = [
   ['Estado de WhatsApp', 'Una imagen para tus estados o tu canal'],
 ];
 const FAQ = [
-  ['¿Cuál plan me conviene?', 'Si quieres verte bien y tú puedes publicar, Esencial. Si además quieres videos y anuncios para que te escriban más, Crece. Si no quieres preocuparte por nada, Imparable: es el único donde publicamos por ti, y por $2,000 más que Crece tienes casi el doble de diseños, el doble de videos y tu página web incluida.'],
+  ['¿Cuál plan me conviene?', 'Si quieres verte bien y tú puedes publicar, Esencial. Para la mayoría recomendamos Crece: por $1,000 más tienes 6 diseños más, videos editados y tus anuncios para que te escriban más. Si no quieres preocuparte por nada, Imparable: es el único donde publicamos por ti, con tu página web incluida. Si ninguno te queda, te armamos un plan personalizado.'],
   ['¿Cómo funciona cada mes?', 'El día 1 nos mandas por WhatsApp tus fotos, tus videos grabados con el celular, lo que quieres vender, tus precios y lo que viene en el mes. A más tardar el día 6 te entregamos tus diseños, cada uno con su texto, y tu calendario.'],
   ['¿Y si tengo un evento o una promoción?', 'Avísanos con 5 días hábiles y diseñamos su flyer y sus historias en lugar de otras piezas del mes. Tus diseños se acomodan a lo que tu negocio necesite.'],
   ['¿Y si no tengo buenas fotos?', 'Te mandamos una guía corta para tomarlas con tu celular. Si un mes no llegan, trabajamos con las que ya tenemos de tu negocio para que no te quedes sin publicar.'],
@@ -73,7 +75,7 @@ export async function paginaDisenoPymes(env, req, url) {
     <p class="dp-wa"><a href="${WA_DUDA}" target="_blank" rel="noopener">¿Prefieres pagar por transferencia? Escríbenos por WhatsApp</a></p>
   </form>` : `<div class="t-aviso"><p>La contratación en línea abre muy pronto. Mientras, <a href="${WA_DUDA}">escríbenos por WhatsApp</a>.</p></div>`;
   const tarjeta = pl => `<article class="dp-plan${pl.destacado ? ' dp-dest' : ''}">
-    ${pl.cinta ? `<span class="dp-cinta">${esc(pl.cinta)}</span>` : ''}
+    ${pl.cinta ? `<span class="dp-cinta${pl.destacado ? '' : ' dp-cinta-2'}">${esc(pl.cinta)}</span>` : ''}
     <h3>${esc(pl.nombre)}</h3><p class="dp-frase">${esc(pl.frase)}</p>
     <p class="dp-monto"><b>${pesos(pl.quincena)}</b> a la quincena <span>+ IVA</span></p>
     ${pl.salto ? `<p class="dp-salto">${esc(pl.salto)}</p>` : ''}
@@ -106,6 +108,7 @@ ${pagar ? barraCompra({ titulo: 'Diseño para PyMEs', detalle: elegido.p ? `${el
   <h2 class="t-h2">Elige cuánto quieres crecer</h2>
   <p class="dp-intro">Los tres son mes con mes, sin plazo forzoso. Cambias de plan cuando quieras.</p>
   <div class="dp-planes-g">${planes.map(tarjeta).join('')}</div>
+  <div class="dp-medida"><p><b>¿Necesitas algo distinto?</b> También armamos planes personalizados: más diseños, varias marcas o solo lo que te hace falta.</p><a class="btn borde" href="${WA_MEDIDA}" target="_blank" rel="noopener">${ICO_WA}Armar mi plan</a></div>
 </div></section>
 <section class="dp-cuenta"><div class="marco">
   <h2 class="t-h2">Tus diseños, como los necesites</h2>
@@ -134,6 +137,8 @@ const CSS = `${CSS_PLATIQUEMOS}
 .dp-cinta{position:absolute;top:-14px;left:24px;background:var(--morado);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
 .dp-plan h3{font-size:24px;letter-spacing:-.02em;margin:0}.dp-frase{margin:4px 0 0;color:var(--fg-2)}
 .dp-monto{margin:16px 0 0;color:var(--fg-2)}.dp-monto b{font-size:40px;letter-spacing:-.04em;color:var(--fg)}.dp-monto span{font-size:14px}
+.dp-cinta-2{background:var(--fg)}
+.dp-medida{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-top:22px;padding:18px 24px;border:1px dashed var(--line);border-radius:var(--r);background:var(--card)}.dp-medida p{margin:0;color:var(--fg-2);max-width:640px}.dp-medida b{color:var(--fg)}
 .dp-salto{margin:10px 0 0;font-size:14.5px;font-weight:600;color:var(--morado)}
 .dp-plan ul{display:grid;gap:9px;margin:18px 0 22px;flex:1}.dp-plan li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--fg-2)}.dp-plan li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--verde)}
 .dp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%}.dp-tarjeta{margin:10px 0 0;font-size:13px;color:var(--fg-2);text-align:center}
