@@ -22,7 +22,7 @@ export const PLANES_DISENO = [
     incluye: ['16 diseños al mes, los que necesites', 'Edición de hasta 4 videos al mes con lo que grabes', 'Manejamos tus anuncios en Facebook e Instagram', 'Reporte mensual: qué funcionó y qué sigue', 'Dos rondas de cambios por diseño', 'Tú publicas, con tu calendario listo'] },
   { clave: 'imparable', nombre: 'Imparable', slug: 'diseno-total-mensual', quincena: 4000, frase: 'Tu departamento de marketing completo', cinta: 'Todo incluido',
     salto: 'Por $2,000 más que Crece: casi el doble de diseños, el doble de videos, publicamos por ti y tu página web incluida.',
-    incluye: ['30 diseños y 8 videos al mes', 'Publicamos y programamos todo por ti', 'Tus anuncios y tu reporte mensual', 'Tu página web incluida, con sus cambios', 'Videollamada de estrategia cada mes', 'Diseños urgentes en 48 horas'] },
+    incluye: ['30 diseños y 8 videos al mes', 'Repártelos entre hasta 3 negocios o proyectos', 'Publicamos y programamos todo por ti', 'Tus anuncios y tu reporte mensual', 'Tu página web incluida, con sus cambios', 'Videollamada de estrategia cada mes', 'Diseños urgentes en 48 horas'] },
 ];
 const pesos = n => `$${n.toLocaleString('es-MX')}`;
 export const PRECIO_DESDE = `Desde ${pesos(PLANES_DISENO[0].quincena)} a la quincena + IVA`;
@@ -47,7 +47,8 @@ const FAQ = [
   ['¿Qué no incluye ningún plan?', 'Contestar tus mensajes, ir a grabar o tomar fotos, logo e impresión. Si lo necesitas, te lo cotizamos aparte.'],
   ['¿Cómo se paga?', 'Por transferencia pagas a la quincena más IVA, siempre por adelantado: pídelo por WhatsApp. Con tarjeta se cobra solo cada mes, con todo incluido (IVA y la comisión del pago con tarjeta).'],
   ['¿Hay plazo forzoso?', 'No. Pagas por adelantado y cancelas o cambias de plan cuando quieras. Los diseños que no uses en un mes no se acumulan al siguiente.'],
-  ['¿Es para cualquier negocio?', 'Es para negocios pequeños y medianos con una sola marca: fondas, tiendas, estéticas, talleres, reposterías, consultorios y más. Si manejas varias marcas, te cotizamos un plan a tu medida.'],
+  ['¿Es para cualquier negocio?', 'Es para negocios pequeños y medianos: fondas, tiendas, estéticas, talleres, reposterías, consultorios y más. Esencial y Crece son para un negocio.'],
+  ['¿Tengo varios negocios o proyectos, me sirve?', 'Sí. En Imparable repartes tus 30 diseños y 8 videos entre hasta 3 negocios o proyectos, como quieras cada mes (por ejemplo 15, 10 y 5), y publicamos en las redes de cada uno. La página web incluida es para uno de ellos. Si son más de 3, te armamos un plan personalizado.'],
   ['¿Dónde cambio mi tarjeta o cancelo?', 'En vorka.mx/tienda/suscripcion, con el correo con el que te suscribiste.'],
 ];
 
