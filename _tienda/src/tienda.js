@@ -292,14 +292,20 @@ const CSS_VITRINA = `
 section.t-hero.v-hero.v-temp.v-navidad{position:relative;overflow:hidden;margin-top:-104px;padding:190px 0 170px;color:#F6F1E7;background:radial-gradient(55% 70% at 78% 62%,rgba(242,201,76,.22),transparent 62%),radial-gradient(50% 60% at 6% 8%,rgba(47,163,107,.30),transparent 66%),linear-gradient(180deg,#06140F 0%,#0A271E 58%,#0F3628 100%)}
 .t-hero.v-hero.v-navidad .t-deco.luces{top:90px;height:clamp(54px,6vw,76px)}
 .v-navidad .v-hero-in{position:relative;z-index:1}
-.v-navidad .v-h1{color:#fff}.v-navidad .v-h1 em,:root[data-tema] .v-navidad .v-h1 em{color:#F2C94C}
+.v-navidad .v-h1{color:#fff}.v-navidad .v-h1 em,:root[data-tema] .v-navidad .v-h1 em{color:#F7B33E}
 .v-navidad .v-sub{color:rgba(246,241,231,.84)}
 .v-navidad .v-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(8px)}.v-navidad .v-chip b{background:#D6283C;color:#fff}
-.v-navidad .v-btn{background:#F2C94C;color:#1B1408}.v-navidad .v-btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.v-navidad .v-btn{background:#F7B33E;color:#1B1408}.v-navidad .v-btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
 .v-navidad .v-pagos{color:rgba(246,241,231,.72)}.v-navidad .v-pagos b{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
 .v-navidad-arte{position:relative;margin:0 0 -30px;width:100%;max-width:640px;justify-self:center;z-index:1}
 .v-navidad-arte::before{content:"";position:absolute;inset:12% 10% 6%;background:radial-gradient(closest-side,rgba(255,214,120,.38),transparent);filter:blur(24px);z-index:-1}
-.v-navidad-arte img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 30px rgba(0,0,0,.4));animation:v-flota 6s ease-in-out infinite}
+.v-lobo{position:relative;display:block;filter:drop-shadow(0 26px 30px rgba(0,0,0,.4));animation:v-flota 6s ease-in-out infinite}
+.v-lobo .v-base{position:relative;z-index:1;display:block;width:100%;height:auto}
+/* La manita va detrás del cuerpo (el puño tapa la unión) y gira desde la muñeca: saluda al cargar y cada vez que pasas el mouse */
+.v-lobo .v-mano{position:absolute;left:45.3%;top:37.19%;width:11%;height:auto;z-index:0;transform-origin:38.2% 78.4%;animation:v-saluda 1.3s ease-in-out .9s 1}
+.v-navidad-arte:hover .v-mano{animation:v-saluda2 1.3s ease-in-out 0s 2}
+@keyframes v-saluda{0%,100%{transform:rotate(0)}18%{transform:rotate(12deg)}38%{transform:rotate(-8deg)}58%{transform:rotate(12deg)}78%{transform:rotate(-6deg)}}
+@keyframes v-saluda2{0%,100%{transform:rotate(0)}18%{transform:rotate(12deg)}38%{transform:rotate(-8deg)}58%{transform:rotate(12deg)}78%{transform:rotate(-6deg)}}
 @keyframes v-flota{50%{transform:translateY(-6px)}}
 .v-nieve,.v-nieve::after{position:absolute;inset:0;pointer-events:none;background-repeat:repeat}
 .v-nieve{z-index:0;opacity:.7;background-image:radial-gradient(2px 2px at 20px 30px,#fff 60%,transparent),radial-gradient(1.6px 1.6px at 140px 90px,#fff 60%,transparent),radial-gradient(2.2px 2.2px at 90px 170px,rgba(255,255,255,.85) 60%,transparent),radial-gradient(1.4px 1.4px at 230px 210px,#fff 60%,transparent),radial-gradient(1.8px 1.8px at 260px 50px,rgba(255,255,255,.8) 60%,transparent);background-size:290px 250px;animation:v-nieva 16s linear infinite}
@@ -308,7 +314,7 @@ section.t-hero.v-hero.v-temp.v-navidad{position:relative;overflow:hidden;margin-
 section.t-hero.v-hero.v-temp.v-navidad::after{content:"";display:block;position:absolute;left:0;right:0;bottom:-1px;height:clamp(150px,17vw,230px);background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--bg) 45%,transparent) 50%,var(--bg) 100%);z-index:0;pointer-events:none}
 .v-nieve{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
 @media(max-width:979px){section.t-hero.v-hero.v-temp.v-navidad{padding:160px 0 130px}.t-hero.v-hero.v-navidad .t-deco.luces{top:82px}.v-navidad-arte{max-width:520px;margin-bottom:-36px}}
-@media(prefers-reduced-motion:reduce){.v-nieve,.v-nieve::after,.v-navidad-arte img{animation:none}}
+@media(prefers-reduced-motion:reduce){.v-nieve,.v-nieve::after,.v-lobo,.v-lobo .v-mano{animation:none!important}}
 @media(max-width:560px){.v-arte{gap:8px}.v-arte-img{border-radius:16px}.v-arte b{font-size:12.5px}.v-arte a:nth-child(2){transform:translateY(-10px)}}
 .v-conf{padding:34px 0 0}
 .v-conf-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -481,7 +487,7 @@ export async function paginaCatalogo(env, req, url) {
       <div class="v-botones"><a class="btn v-btn" href="#productos">Ver el catálogo ${FLECHA}</a><a class="btn v-btn sec" href="${WHATSAPP}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a></div>
       <div class="v-pagos" aria-label="Formas de pago"><span>Paga con</span><b>Visa</b><b>Mastercard</b><b>American Express</b><b>Apple Pay</b><b>OXXO</b></div>
     </div>
-    ${navidad ? `<figure class="v-navidad-arte"><img src="/assets/tienda/v3/navidad-vorka-wolf.webp" alt="Vorka Wolf con gorro de Santa saluda junto a un árbol de Navidad con regalos" width="1000" height="777" fetchpriority="high" decoding="async"></figure>` : `<div class="v-arte">${[['examenes', 'simulador-paa', 'Simuladores de examen'], ['eventos', 'brindi', 'Invitaciones digitales'], ['negocios', 'vuelve', 'Apps para tu negocio']]
+    ${navidad ? `<figure class="v-navidad-arte"><span class="v-lobo"><img class="v-mano" src="/assets/tienda/v3/navidad-vorka-wolf-mano.webp" alt="" width="110" height="111" decoding="async"><img class="v-base" src="/assets/tienda/v3/navidad-vorka-wolf-base.webp" alt="Vorka Wolf con gorro de Santa saluda junto a un árbol de Navidad con regalos" width="1000" height="777" fetchpriority="high" decoding="async"></span></figure>` : `<div class="v-arte">${[['examenes', 'simulador-paa', 'Simuladores de examen'], ['eventos', 'brindi', 'Invitaciones digitales'], ['negocios', 'vuelve', 'Apps para tu negocio']]
       .filter(([id]) => secciones.some(g => g.id === id)).map(([id, img, t]) => `<a href="#${id}" data-f="${id}"><span class="v-arte-img"><img src="/assets/tienda/v3/${img}-objeto.webp" alt="" width="672" height="1200" decoding="async"></span><b>${t}</b></a>`).join('')}</div>`}
   </div>
 </section>
