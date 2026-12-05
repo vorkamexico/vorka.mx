@@ -20,6 +20,43 @@
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.body.classList.contains('menu-abierto')) cerrarMenu(); });
   }
 
+  // WhatsApp con origen. El botón genérico («me gustaría platicar sobre un proyecto», _sitio/partes.py › WA_MSG) llegaba sin
+  // decir de qué página venía la persona ni qué buscaba. Aquí, en todo lo que carga este archivo (sitio, Sparks, Learn,
+  // tienda, Impulsa de os), ese mensaje se cambia por uno que dice la página de origen y deja dos datos por llenar.
+  // Los mensajes que ya son específicos (portafolio, FC, kit de Sparks…) no se tocan.
+  // También el viejo «ya decidí avanzar…», que sigue en algunas páginas hechas a mano.
+  var WA_NUM = '528117804869', WA_GEN = ['Hola Vorka, me gustaría platicar sobre un proyecto.', 'Hola Vorka, ya decidí avanzar. Me gustaría empezar formalmente el proceso.'];
+  function waLugar() {
+    var p = location.pathname, m, t;
+    var serv = { estrategia: 'Estrategia y Dirección', liderazgo: 'Liderazgo y Talento', influencia: 'Comunicación e Influencia', apps: 'Apps a la medida', 'pagina-web': 'Página web' };
+    var ciudad = { celaya: 'Celaya', cortazar: 'Cortázar', nacional: 'Nacional' };
+    var h1 = d.querySelector('h1'), titulo = ((h1 && h1.textContent) || d.title.split(/ [·|–-] /)[0] || '').replace(/\s+/g, ' ').trim();
+    if (titulo.length > 70) titulo = titulo.slice(0, 67).replace(/\s+\S*$/, '') + '…';
+    if (p === '/' || p === '/index.html') return { lugar: 'la página de inicio' };
+    if ((m = p.match(/^\/servicios\/([a-z-]+)/)) && serv[m[1]]) return { lugar: 'la página de ' + serv[m[1]] };
+    if (/^\/servicios\/?$/.test(p)) return { lugar: 'la página de servicios' };
+    if ((m = p.match(/^\/sparks\/([a-z-]+)(\/[^/]+)?/))) {
+      t = ciudad[m[1]] ? 'Sparks ' + ciudad[m[1]] : 'la Revista Sparks';
+      return { lugar: m[2] && !/^\/seccion$/.test(m[2]) ? 'una nota de ' + t : t, interes: 'Me interesa (anunciar mi negocio, contar una historia u otra cosa): ' };
+    }
+    if (/^\/sparks\/?$/.test(p)) return { lugar: 'la Revista Sparks', interes: 'Me interesa (anunciar mi negocio, contar una historia u otra cosa): ' };
+    if (/^\/learn\/?$/.test(p)) return { lugar: 'Vorka Learn' };
+    if (/^\/learn\//.test(p)) return { lugar: titulo ? 'la guía «' + titulo + '» de Vorka Learn' : 'Vorka Learn' };
+    if (/^\/tienda\//.test(p)) return { lugar: titulo ? 'la tienda («' + titulo + '»)' : 'la tienda' };
+    if (/^\/impulsa/.test(p)) return { lugar: 'Impulsa (consultorías sin costo)' };
+    var otras = { nosotros: 'Quiénes somos', contacto: 'la página de contacto', portafolio: 'su portafolio', agenda: 'la agenda de diagnóstico', fc: 'Vorka FC', voluntariado: 'Tú en Vorka' };
+    if ((m = p.match(/^\/([a-z-]+)/)) && otras[m[1]]) return { lugar: otras[m[1]] };
+    return { lugar: 'su página' };
+  }
+  function waLiga() {
+    var x = waLugar(), ruta = (location.host + location.pathname).replace(/^www\./, '').replace(/\/(index\.html)?$/, '');
+    var txt = 'Hola Vorka, vengo de ' + x.lugar + ' (' + ruta + ').\n' + (x.interes || 'Me interesa: ') + '\nMi negocio u organización: ';
+    return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(txt);
+  }
+  d.querySelectorAll('a[href*="wa.me/' + WA_NUM + '"]').forEach(function (a) {
+    try { if (WA_GEN.indexOf(new URL(a.href).searchParams.get('text')) > -1) a.href = waLiga(); } catch (er) { /* liga rara: se queda igual */ }
+  });
+
   // Aparición al hacer scroll
   var rv = d.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && !quieto) {
@@ -143,7 +180,7 @@
   var API_INTERES = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787/api/publico/vorka/interes' : 'https://os.vorka.mx/api/publico/vorka/interes';
   d.querySelectorAll('form.platiquemos').forEach(function (pf) {
     var msg = pf.querySelector('.v4-msg'), btn = pf.querySelector('button[type=submit]'), caja = pf.parentNode, ok = caja.querySelector('.v4-exito');
-    var WA = 'https://wa.me/528117804869?text=' + encodeURIComponent('Hola Vorka, me gustaría platicar sobre un proyecto.');
+    var WA = waLiga();
     function falla(t, campo) {
       msg.textContent = t;
       pf.querySelectorAll('.v4-campo.error').forEach(function (c) { c.classList.remove('error'); });
