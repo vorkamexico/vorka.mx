@@ -78,6 +78,11 @@ const F = {
   lfpc: { nombre: 'Ley Federal de Protección al Consumidor, texto vigente (última reforma DOF 12-12-2025; artículos 7, 7 Bis, 42, 43, 76 Bis, 77, 78, 92, 92 Ter y 93)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf' },
   condusefMsi: { nombre: 'CONDUSEF, revista Proteja su Dinero: Sácale provecho a los meses sin intereses (julio de 2012)', url: 'https://revista.condusef.gob.mx/credito/tarjeta/2012/07/sacale-provecho-a-los-meses-sin-intereses/' },
   condusefHiper: { nombre: 'CONDUSEF, revista Proteja su Dinero: ¿Consumes sin pensarlo? (diciembre de 2025)', url: 'https://revista.condusef.gob.mx/presupuesto/2025/12/consumes-sin-pensarlo/' },
+  // Presupuesto personal (revisadas el 5 de diciembre de 2026)
+  condusefGuiaPresupuesto: { nombre: 'CONDUSEF, Conduguía: Cómo hacer un presupuesto (gob.mx)', url: 'https://www.gob.mx/cms/uploads/attachment/file/475636/como_hacer_un_presupuesto.pdf' },
+  condusefRumbo: { nombre: 'CONDUSEF, revista Proteja su Dinero: Bolsillo con rumbo, cómo administrar tu dinero a distancia (agosto de 2026)', url: 'https://revista.condusef.gob.mx/presupuesto/2026/08/bolsillo-con-rumbo/' },
+  condusefApriete: { nombre: 'CONDUSEF, revista Proteja su Dinero: Antes de que la deuda apriete (noviembre de 2026)', url: 'https://revista.condusef.gob.mx/presupuesto/2026/11/antes-de-que-la-deuda-apriete/' },
+  condusefOrganiza: { nombre: 'CONDUSEF, revista Proteja su Dinero: Organiza y ahorra (marzo de 2026)', url: 'https://revista.condusef.gob.mx/presupuesto/presupuestos/2026/03/organiza-y-ahorra/' },
 };
 
 // ---------- piezas ----------
@@ -85,7 +90,7 @@ const F = {
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
 <p class="gu-ej-p">${titulo}</p>${html}</div>`;
 const r = slug => `${RUTA_FINANZAS}${slug}/`;
-const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte' };
+const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal' };
 
 // Llamados finales (uno por artículo). Cuentas se describe con lo que de verdad hace (src/cuentas.js y /legal/cuentas/).
 const final = (etiqueta, t, d, href, boton) => `<aside class="lr-final" aria-label="${esc(etiqueta)}"><p><b class="lr-final-t">${t}</b>${d}</p>
@@ -124,6 +129,13 @@ const LLAMADO = {
     titulo: '¿Quieres saber si te alcanza antes de comprar?',
     texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
     puntos: ['El resumen de tu mes, para ver cuánto te queda libre después del Buen Fin.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago para no generar intereses.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
+  // Clara para llevar el presupuesto: el «¿me alcanza?» y el resumen del mes son el seguimiento semanal que pide la guía
+  claraPresupuesto: llamadoProducto({ etiqueta: 'Lleva tu presupuesto con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Quieres llevar tu presupuesto en el celular?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['El resumen de tu mes, para comparar lo que planeaste con lo que de verdad gastaste.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago para no generar intereses.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
     nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
   // Cuentas no tiene que ver con tarjetas: el siguiente paso útil es la guía de deudas
@@ -589,6 +601,117 @@ export const ARTICULOS_FINANZAS = [
     ],
     fuentes: [F.profecoAcciones, F.profecoPresupuesto, F.profecoComparar, F.profecoMicrositio, F.profecoLinea, F.profecoBuro, F.profecoGarantia, F.lfpc, F.condusefMsi, F.condusefHiper],
     relacionadas: [S.tarjeta, S.deudas, S.aguinaldo],
+  },
+  // =============== 8. Presupuesto personal (Clara) ===============
+  // Revisada el 5 de diciembre de 2026: Conduguía «Cómo hacer un presupuesto» de CONDUSEF (gob.mx), tres artículos de la
+  // revista Proteja su Dinero (marzo, agosto y noviembre de 2026), ENIF 2024 del INEGI, fondo de emergencia de CONDUSEF y
+  // la LFT (art. 87, aguinaldo). La regla 50/30/20 se presenta como método popular, no oficial. El reparto quincenal, la
+  // columna «real» de la plantilla y usar el mes más bajo con ingresos variables son consejo nuestro y se dice así.
+  {
+    slug: S.presupuesto, llamado: 'claraPresupuesto', actualizado: '2026-12-05', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo hacer un presupuesto personal, con ejemplo y plantilla',
+    descripcion: 'Haz hoy tu presupuesto personal mensual o quincenal: pasos, ejemplo con números, plantilla para copiar y qué hacer si no te alcanza.',
+    h1: 'Cómo hacer un presupuesto personal que sí se cumpla (mensual o quincenal)',
+    lead: 'Un presupuesto personal es decidir por escrito, antes de que llegue tu quincena, a dónde va cada peso. Se arma en una sola sentada con una libreta, una hoja de cálculo o las notas del celular, y se sostiene con diez minutos de revisión a la semana. Aquí tienes los pasos, un ejemplo con números de una quincena real, una plantilla para copiar y qué hacer cuando no te alcanza.',
+    secciones: [
+      { h2: '¿Qué es un presupuesto personal y para qué sirve?', html: caja('Lo esencial', ul([
+          'Escríbelo: en papel, hoja de cálculo o app, pero no de memoria.',
+          'Planea con el dinero que de verdad te llega; si cambia cada mes, con el mes más bajo.',
+          'El ahorro y el pago de deudas van como gastos fijos, no con «lo que sobre».',
+          'Revísalo diez minutos cada semana y ajusta antes de que se acabe la quincena.',
+        ]))
+        + p('CONDUSEF lo define como un <b>registro de tus ingresos y gastos que se lleva por escrito, no mentalmente</b>. Con él sabes en qué y cuánto gastas, cuánto puedes ahorrar y cuánto puedes pagar sin ahogarte.')
+        + p('Casi todos llevan alguna cuenta, pero pocos hacen un plan. Según la ENIF 2024 del INEGI, el <b>65.3 %</b> de las personas de 18 a 70 años llevó algún registro de sus gastos; de ese grupo, solo el <b>23.9 %</b> llevó un presupuesto o un registro de sus ingresos y gastos.') },
+
+      { h2: '¿Cómo hacer un presupuesto personal paso a paso?', html: p('Estos son los pasos de la guía de CONDUSEF, con lo que nosotros agregamos para que funcione con un sueldo chico. Ten a la mano tus últimos recibos, tu estado de cuenta y tu app del banco.')
+        + ol([
+          ['Anota todo lo que te entra', 'Sueldo, beca, ventas, propinas, lo que te dan en casa. CONDUSEF los separa en fijos (llegan igual cada mes, como un sueldo) y variables (cambian, como propinas, comisiones o bonos). Consejo nuestro: si tu ingreso cambia, revisa tus últimos meses y planea con el más bajo; lo que llegue de más va directo a ahorro o deudas.'],
+          ['Anota en qué se te va', 'Durante dos a cuatro semanas apunta cada gasto, hasta el más pequeño: un café, una recarga, un envío. CONDUSEF sugiere hacerlo en una libreta conforme gastas. Suma también los pagos que no son mensuales: la luz y el agua muchas veces llegan cada dos meses, así que divide el recibo entre dos y apártalo cada mes.'],
+          ['Agrúpalo en categorías', 'Vivienda, comida, transporte, escuela, salud, diversión. Separa los gastos fijos (los pagas cada mes sí o sí) de los variables (cambian según tus gustos y planes). CONDUSEF recomienda poner el ahorro y el pago de deudas como dos categorías fijas.'],
+          ['Saca tu balance', 'Ingresos menos gastos. Si sale positivo, ese excedente va a tus metas. Si sale en cero, cualquier imprevisto te desbalancea. Si sale negativo, estás pidiendo prestado para vivir y toca recortar antes de cualquier otra cosa.'],
+          ['Dale un destino a cada peso antes de gastarlo', 'Consejo nuestro: reparte el ingreso completo entre tus categorías hasta que el balance quede en cero, contando el ahorro como un gasto más. Así nada queda «suelto» para irse en antojos.'],
+          ['Revisa cada semana', 'CONDUSEF recomienda dedicar unos minutos cada semana a ver cuánto llevas gastado y cuánto te queda: es más fácil corregir a tiempo que cuando el dinero ya se acabó.'],
+        ])
+        + nota('CONDUSEF aclara que al principio es normal que tus gastos reales no coincidan con lo que planeaste. El objetivo del primer mes es empezar a poner orden, no ser exacto.') },
+
+      { h2: '¿Cómo hacer un presupuesto personal quincenal?', html: p('CONDUSEF recomienda hacerlo cada mes, porque la mayoría de los servicios (renta, teléfono, tarjeta) se pagan por mes. Si cobras cada quincena, consejo nuestro: haz el plan del mes completo y luego decide qué sale de cada quincena, según la fecha en que vence cada pago.')
+        + ejemplo('Sofía tiene 21 años, comparte depa y gana $4,800 por quincena. Su luz llega cada dos meses por $360 y paga $600 al mes de una compra a meses. ¿Cómo queda su presupuesto?', tabla(['Categoría', 'Al mes', 'Quincena del 15', 'Quincena del 30'], [
+            ['Renta (su parte)', '$3,000', '$1,500', '$1,500'],
+            ['Comida', '$2,400', '$1,200', '$1,200'],
+            ['Transporte', '$1,200', '$600', '$600'],
+            ['Ahorro (fondo de emergencia)', '$960', '$480', '$480'],
+            ['Pago de su compra a meses', '$600', '$600', '—'],
+            ['Celular e internet', '$300', '—', '$300'],
+            ['Luz ($360 ÷ 2 meses)', '$180', '—', '$180'],
+            ['Salidas y gustos', '$700', '$350', '$350'],
+            ['Imprevistos y varios', '$260', '$70', '$190'],
+            ['<b>Total</b>', '<b>$9,600</b>', '<b>$4,800</b>', '<b>$4,800</b>'],
+          ])
+          + ul([
+            'Ingreso del mes: 2 × $4,800 = <b>$9,600</b>.',
+            'Lo que planeó gastar y apartar: $3,000 + $2,400 + $1,200 + $960 + $600 + $300 + $180 + $700 + $260 = <b>$9,600</b>.',
+            'Balance: $9,600 − $9,600 = <b>$0</b>: cada peso tiene destino, y aun así está ahorrando el 10 %.',
+            'Su ahorro al año, si lo sostiene: 12 × $960 = <b>$11,520</b>.',
+          ]))
+        + p('Fíjate en dos cosas del ejemplo: el ahorro sale primero, el mismo día de pago, y los gastos grandes que vencen una sola vez al mes se reparten para que ninguna quincena quede vacía.') },
+
+      { h2: 'Plantilla de presupuesto personal para copiar', html: p('Cópiala en una libreta, en una hoja de cálculo o en las notas de tu celular. La columna «Real» es consejo nuestro: la llenas en tu revisión de cada semana y te dice dónde se te está yendo el dinero.')
+        + tabla(['Concepto', 'Planeado', 'Real', 'Diferencia'], [
+            ['Ingresos fijos (sueldo, beca)', '', '', ''],
+            ['Ingresos variables (propinas, ventas, bonos)', '', '', ''],
+            ['<b>Total de ingresos</b>', '', '', ''],
+            ['Ahorro (va primero)', '', '', ''],
+            ['Pago de deudas', '', '', ''],
+            ['Vivienda y servicios', '', '', ''],
+            ['Comida', '', '', ''],
+            ['Transporte', '', '', ''],
+            ['Escuela', '', '', ''],
+            ['Salud', '', '', ''],
+            ['Salidas y gustos', '', '', ''],
+            ['Imprevistos y varios', '', '', ''],
+            ['<b>Total de gastos</b>', '', '', ''],
+            ['<b>Balance (ingresos − gastos)</b>', '', '', ''],
+          ], 'Diferencia = planeado − real. Si sale negativa en una categoría, ese mes cubre el faltante quitándolo de otra categoría, no de tu tarjeta.')
+        + p(`Si prefieres no hacer cuentas a mano, nuestra ${a('/learn/herramientas/gastos-diarios/', 'calculadora de gastos diarios')} te dice cuánto puedes gastar al día con lo que te queda hasta tu siguiente pago.`) },
+
+      { h2: '¿Qué es la regla 50 30 20 y sí funciona con un sueldo chico?', html: p('Es un método popular que reparte el ingreso en <b>50 % necesidades, 30 % gustos y 20 % ahorro o deudas</b>. No es una regla oficial de CONDUSEF ni de Banxico: sirve como referencia, pero con un ingreso bajo casi nunca cuadra, porque la renta, la comida y el transporte se llevan más de la mitad.')
+        + ejemplo('Con los mismos $9,600 al mes de Sofía, ¿cómo quedaría la regla 50 30 20 contra sus necesidades reales?', ul([
+            'Necesidades según la regla: 50 % de $9,600 = <b>$4,800</b>.',
+            'Sus necesidades reales (renta, comida, transporte, celular y luz): $3,000 + $2,400 + $1,200 + $300 + $180 = <b>$7,080</b>.',
+            'Le faltarían $7,080 − $4,800 = <b>$2,280</b> para cumplir la regla tal cual.',
+          ]))
+        + p('Consejo nuestro: no abandones el presupuesto porque la regla no te sale. Primero cubre tus necesidades reales, luego aparta un ahorro que sí puedas sostener (aunque sea el 5 o el 10 %) y deja para gustos lo que quede. Cuando ganes más, sube el ahorro antes que los gustos.')
+        + p(`Con las deudas, CONDUSEF advierte que no hay un límite igual para todos y que «poder pagar la mensualidad» no significa que tus finanzas estén bien. Antes de sumar otra, pregúntate cuánto de tu ingreso ya va a deudas, si podrías seguir pagando con un imprevisto y si la nueva mensualidad te obliga a dejar de ahorrar o de cubrir algo necesario. Si ya traes varias, empieza por ${a(r(S.deudas), 'cómo salir de deudas')}.`) },
+
+      { h2: '¿Por qué no se cumple mi presupuesto? Errores comunes', html: tabla(['Error', 'Qué hacer'], [
+          ['Llevarlo de memoria', 'CONDUSEF lo dice directo: pasar de la cuenta mental a una libreta, hoja de cálculo o app es lo que deja ver las fugas.'],
+          ['Olvidar lo que no es mensual', 'Luz y agua bimestrales, inscripciones, cumpleaños, regalos, el pago anual de algo. Divide cada uno entre los meses que faltan y apártalo.'],
+          ['No dejar categoría de imprevistos', 'Siempre pasa algo. Deja un monto pequeño para «varios» y, aparte, construye tu fondo de emergencia.'],
+          ['Planear con tu mejor mes', 'Si tu ingreso cambia, planea con el más bajo. Lo que llegue de más es ganancia, no permiso para gastar.'],
+          ['Metas imposibles', 'CONDUSEF pide metas realistas, de acuerdo con tus posibilidades. Un ahorro chico que cumples vale más que uno grande que abandonas en dos semanas.'],
+          ['Revisar solo a fin de mes', 'Para entonces ya no hay nada que corregir. Revisa cada semana.'],
+          ['Tapar el faltante con la tarjeta', 'Si te pasaste en una categoría, recorta otra ese mismo mes. Usar un crédito para pagar otro o pedir prestado por un imprevisto pequeño están entre las señales de alerta que menciona CONDUSEF.'],
+        ])
+        + p('Si un mes de plano no te alcanza, CONDUSEF sugiere eliminar los gastos innecesarios y recortar los que se pueda. Empieza por los variables (comidas fuera, envíos, suscripciones que no usas) antes de tocar tu ahorro.') },
+
+      { h2: 'Tu presupuesto de enero: aguinaldo y cuesta de enero', html: p('La Ley Federal del Trabajo obliga a pagar el aguinaldo <b>antes del 20 de diciembre</b>, y es de al menos <b>15 días de salario</b> (artículo 87). Es buen momento para hacer tu primer presupuesto, porque enero suele traer gastos que no llegan otros meses: inscripciones, útiles, regalos de Reyes y lo que cargaste a la tarjeta en diciembre.')
+        + ol([
+          ['Antes de gastar el aguinaldo', 'Haz el presupuesto de enero con tu ingreso normal y anota los gastos extra que ya sabes que vienen.'],
+          ['Cubre primero lo que ya debes', 'Si traes saldo en la tarjeta o compras a meses, aparta lo de enero y febrero.'],
+          ['Arranca tu fondo de emergencia', 'CONDUSEF recomienda que equivalga a tres a seis meses de tus gastos. Si es mucho, empieza con la meta de un mes.'],
+          ['Lo que quede, para disfrutarlo', 'Con lo demás cubierto, gastarte una parte en algo que quieras también cabe en el plan.'],
+        ])
+        + p(`Si todavía no sabes cuánto te toca, calcúlalo con nuestra guía de ${a(r(S.aguinaldo), 'aguinaldo')}.`) },
+    ],
+    faq: [
+      { p: '¿Cómo hacer un presupuesto personal mensual?', r: 'Anota todo lo que te entra en el mes, registra durante dos a cuatro semanas en qué se te va, agrúpalo en categorías (con el ahorro y las deudas como gastos fijos), resta gastos a ingresos y revisa cada semana cómo vas. CONDUSEF recomienda hacerlo por escrito y cada mes.' },
+      { p: '¿Cómo hacer un presupuesto personal quincenal?', r: 'Haz el plan del mes completo y después reparte cada gasto en la quincena en que vence. El ahorro se aparta el mismo día de pago en las dos quincenas, y los gastos grandes se dividen para que ninguna quincena quede vacía.' },
+      { p: '¿Qué es la regla 50 30 20?', r: 'Un método popular que reparte el ingreso en 50 % necesidades, 30 % gustos y 20 % ahorro o deudas. No es una regla oficial; con un ingreso bajo, lo normal es que las necesidades pasen del 50 %, así que úsala solo como referencia.' },
+      { p: '¿Cómo hago un presupuesto si mis ingresos cambian cada mes?', r: 'Revisa lo que ganaste en tus últimos meses y planea con el más bajo. Cubre tus necesidades básicas con lo que sí es seguro, como recomienda CONDUSEF, y manda lo que llegue de más a ahorro o a deudas.' },
+      { p: '¿Es mejor hacer mi presupuesto en Excel, en una libreta o en una app?', r: 'El que sí vayas a usar cada semana. CONDUSEF solo pide que sea por escrito: libreta, hoja de cálculo o app funcionan igual si revisas lo planeado contra lo real.' },
+    ],
+    fuentes: [F.condusefGuiaPresupuesto, F.condusefRumbo, F.condusefOrganiza, F.condusefApriete, F.condusefEmergencia, F.enif, F.lft],
+    relacionadas: [S.ahorro, S.deudas, S.aguinaldo],
   },
 ];
 
