@@ -34,11 +34,11 @@ const AD_ENV = { ADSENSE_CLIENT: 'ca-pub-1234567890123456', ADSENSE_SLOTS: 'intr
 const OFICIALES = /^https:\/\/(comparador\.banxico\.org\.mx|www\.banxico\.org\.mx|www\.diputados\.gob\.mx|revista\.condusef\.gob\.mx|www\.gob\.mx\/(condusef|profedet|profeco|cms)|dof\.gob\.mx|www\.inegi\.org\.mx|gaceta\.diputados\.gob\.mx)\//;
 
 describe('Vorka Learn › Finanzas personales', () => {
-  it('siete artículos con URL única en /learn/finanzas/', () => {
-    expect(ARTICULOS_FINANZAS).toHaveLength(7);
-    expect(new Set(RUTAS).size).toBe(7);
+  it('ocho artículos con URL única en /learn/finanzas/', () => {
+    expect(ARTICULOS_FINANZAS).toHaveLength(8);
+    expect(new Set(RUTAS).size).toBe(8);
     for (const r of RUTAS) expect(r).toMatch(/^\/learn\/finanzas\/[a-z0-9-]+\/$/);
-    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(7);
+    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(8);
   });
 
   it('cada artículo responde 200 con title ≤ 60, description ≤ 155, canonical, OG de artículo y un solo H1', async () => {
@@ -100,7 +100,7 @@ describe('Vorka Learn › Finanzas personales', () => {
     const esperado = { 'como-funciona-una-tarjeta-de-credito': '/learn/finanzas/como-salir-de-deudas/', 'como-prestar-dinero-a-un-familiar-o-amigo': '/tienda/cuentas/',
       'como-organizar-una-tanda': '/learn/finanzas/como-prestar-dinero-a-un-familiar-o-amigo/', 'como-salir-de-deudas': '/tienda/cuentas/',
       'como-ahorrar-si-eres-joven': '/tienda/clara/', 'aguinaldo-cuanto-te-toca': '/tienda/clara/',
-      'buen-fin-como-comprar-sin-endeudarte': '/tienda/clara/' };
+      'buen-fin-como-comprar-sin-endeudarte': '/tienda/clara/', 'como-hacer-un-presupuesto-personal': '/tienda/clara/' };
     for (const x of ARTICULOS_FINANZAS) {
       const main = principal(await (await pedir(rutaArticuloFinanzas(x))).text());
       const finales = main.match(/<aside class="lr-final"[\s\S]*?<\/aside>/g) || [];
@@ -171,6 +171,13 @@ describe('Vorka Learn › Finanzas personales', () => {
     expect(6000 / 12).toBe(500); expect(700 + 500).toBe(1200); expect(2000 - 1200).toBe(800); expect(5500 - 5200).toBe(300);
     expect(12 * 500).toBe(6000); expect(6000 - 5400).toBe(600); expect(12 * 575).toBe(6900); expect(6900 - 6000).toBe(900);
     for (const txt of ['= <b>$500</b>', '= <b>$1,200</b>', '= <b>$800</b>', '= <b>$300</b>', '12 × $500 = <b>$6,000</b>', '= <b>$600</b>', '= <b>$6,900</b>', '= <b>$900</b>']) expect(t).toContain(txt);
+    // Presupuesto: 2 × $4,800 = $9,600; las nueve categorías suman $9,600 y cada quincena $4,800; 12 × $960 = $11,520;
+    // 50 % de $9,600 = $4,800; necesidades $7,080; $7,080 − $4,800 = $2,280
+    expect(2 * 4800).toBe(9600); expect(3000 + 2400 + 1200 + 960 + 600 + 300 + 180 + 700 + 260).toBe(9600);
+    expect(1500 + 1200 + 600 + 480 + 600 + 350 + 70).toBe(4800); expect(1500 + 1200 + 600 + 480 + 300 + 180 + 350 + 190).toBe(4800);
+    expect(360 / 2).toBe(180); expect(960 / 9600).toBe(0.1); expect(12 * 960).toBe(11520);
+    expect(9600 * 0.5).toBe(4800); expect(3000 + 2400 + 1200 + 300 + 180).toBe(7080); expect(7080 - 4800).toBe(2280);
+    for (const txt of ['2 × $4,800 = <b>$9,600</b>', '$260 = <b>$9,600</b>', '$9,600 − $9,600 = <b>$0</b>', '12 × $960 = <b>$11,520</b>', '50 % de $9,600 = <b>$4,800</b>', '$180 = <b>$7,080</b>', '$7,080 − $4,800 = <b>$2,280</b>']) expect(t).toContain(txt);
     for (const txt of ['= <b>$400</b>', '= <b>$2,400</b>', '= <b>$600</b>', '= <b>$9,000</b>', '= <b>$18,000</b>']) expect(t).toContain(txt);
   });
 
