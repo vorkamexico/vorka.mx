@@ -24,6 +24,7 @@ import { recordarOrden, retomarPago, recordatoriosAutomaticos } from './recordat
 import { recordatoriosOxxo } from './recordatorio-oxxo.js';
 import { apiCarrito, paginaCarrito } from './carrito.js';
 import { rutasSimulador, simuladores } from './simulador/index.js';
+import { crearReto, jugarReto, paginaReto, paginaRetoInicio, premiosRetos } from './simulador/reto.js';
 import { recordatoriosEstudio } from './simulador/estudio.js';
 import { rutasLearn } from './simulador/guias.js';
 import { rutasLearnExtra } from './learn/extra.js';
@@ -390,6 +391,7 @@ export default {
     // Simuladores: seguimiento del diagnóstico gratis (retomar, tema débil, 10 % personal) y, después de la reseña, el puntaje real
     ctx.waitUntil(seguimientoDiagnosticos(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: seguimiento', JSON.stringify(r)); }).catch(e => console.error('simulador: seguimiento', e?.message)));
     ctx.waitUntil(pedirPuntajes(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisadas) console.log('simulador: puntajes', JSON.stringify(r)); }).catch(e => console.error('simulador: puntajes', e?.message)));
+    ctx.waitUntil(premiosRetos(env, simuladores()).then(r => { if (r.enviados) console.log('reto: premios', JSON.stringify(r)); }).catch(e => console.error('reto: premios', e?.message)));
     ctx.waitUntil(pedirResenas(env, new Date(event?.scheduledTime ?? Date.now())).then(r => { if (r.revisadas) console.log('resenas', JSON.stringify(r)); }).catch(e => console.error('resenas', e?.message)));
     // Tests: el único recordatorio «tu resultado te espera» (al día siguiente, con consentimiento) y, una vez al día, borrar
     // respuestas viejas (12 meses sin compra, 24 con compra)
@@ -459,6 +461,18 @@ async function atender(request, env, ctx, url) {
     if (url.pathname === '/api/carrito' && request.method === 'GET') return await apiCarrito(env, url);
     if (url.pathname === '/api/simulador/prueba' && request.method === 'POST') return await registrarPrueba(request, env, simuladores());
     if (url.pathname === '/api/simulador/prueba/codigo' && request.method === 'POST') return await codigoPrueba(request, env, simuladores(), dentroDelLimite);
+    // Reto Vorka (simulador/reto.js): retar a los amigos con el simulacro gratis, tabla y código de grupo
+    if (url.pathname === '/api/reto' && request.method === 'POST') return await crearReto(request, env, simuladores(), dentroDelLimite);
+    const rj = url.pathname.match(/^\/api\/reto\/([A-Z2-9]{8})\/jugar$/);
+    if (rj && request.method === 'POST') return await jugarReto(request, env, rj[1], dentroDelLimite);
+    if ((url.pathname === '/reto/' || url.pathname === '/reto') && (request.method === 'GET' || request.method === 'HEAD'))
+      return url.pathname === '/reto' ? Response.redirect(`${url.origin}/reto/${url.search}`, 301) : await paginaRetoInicio(env, simuladores());
+    const rp = url.pathname.match(/^\/reto\/([A-Za-z0-9]{8})(\/?)$/);
+    if (rp && (request.method === 'GET' || request.method === 'HEAD')) {
+      const id = rp[1].toUpperCase();
+      if (!rp[2] || id !== rp[1]) return Response.redirect(`${url.origin}/reto/${id}/`, 301);
+      return await paginaReto(env, id, simuladores());
+    }
     if (url.pathname === '/tienda/carrito/' && (request.method === 'GET' || request.method === 'HEAD')) return await paginaCarrito(env);
     if (url.pathname === '/tienda/carrito') return Response.redirect(`${url.origin}/tienda/carrito/`, 301);
     // Píxel de Meta + API de conversiones (src/meta.js): apagados mientras falten META_PIXEL_ID y META_CAPI_TOKEN
