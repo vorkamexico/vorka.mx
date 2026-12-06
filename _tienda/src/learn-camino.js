@@ -46,6 +46,10 @@
 //    La de renovar la INE que vence en 2026 (boletín 499 de la CNV del 12 de noviembre de 2026, boletines del INE en
 //    Aguascalientes y Durango, guía de la sesión del Consejo General del 30 de noviembre de 2026, acuerdo INE/CG519/2026,
 //    LGIPE y páginas del INE) se revisó el 3 de diciembre de 2026.
+//    La de cómo rentar un departamento (Código Civil Federal, artículos 2406 a 2487; LFPC, artículo 73; PROFECO: Brújula de
+//    compra «Proceso para rentar casa o departamento» y Revista del Consumidor 428; CONDUSEF sobre fraudes en rentas, y
+//    Guardia Nacional CERT-MX) se revisó el 6 de diciembre de 2026. La renta entre particulares la regula el código civil
+//    de cada estado y la guía lo dice.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -163,10 +167,17 @@ const F = {
   ineAgs: { nombre: 'INE, Central Electoral: Boletín 009, convoca INE Aguascalientes a renovar Credenciales para Votar que perderán vigencia en 2026 (6 de noviembre de 2026)', url: 'https://centralelectoral.ine.mx/2026/11/06/convoca-ine-aguascalientes-a-renovar-credenciales-para-votar-que-perderan-vigencia-en-2026/' },
   ineDurango: { nombre: 'INE, Central Electoral: Boletín 42, INE Durango llama a renovar las Credenciales para Votar con vigencia 2026 (22 de septiembre de 2026)', url: 'https://centralelectoral.ine.mx/2026/09/22/ine-durango-llama-a-renovar-las-credenciales-para-votar-con-vigencia-2026/' },
   ineCg30nov: { nombre: 'INE, Central Electoral: Guía de la Sesión Ordinaria del Consejo General del 30 de noviembre de 2026 (orden del día)', url: 'https://centralelectoral.ine.mx/2026/11/30/guia-de-la-sesion-ordinaria-del-consejo-general-del-ine-30-de-noviembre-de-2026/' },
+  // Rentar un departamento (revisadas el 6 de diciembre de 2026)
+  ccfRenta: { nombre: 'Código Civil Federal, texto vigente (última reforma DOF 14-11-2025; artículos 2406, 2412, 2415, 2416, 2425, 2429, 2442 a 2444, 2448-C, 2448-F, 2478, 2480 y 2487), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf' },
+  lfpcInmuebles: { nombre: 'Ley Federal de Protección al Consumidor, texto vigente (última reforma DOF 12-12-2025; artículo 73), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf' },
+  profecoRenta: { nombre: 'PROFECO, Brújula de compra: Proceso para rentar casa o departamento (30 de noviembre de 2012)', url: 'https://www.gob.mx/profeco/documentos/proceso-para-rentar-casa-o-departamento' },
+  profecoRevista428: { nombre: 'PROFECO, Revista del Consumidor 428: vender, comprar o rentar un inmueble (octubre de 2012)', url: 'https://bibliotecadelconsumidor.profeco.gob.mx/media/revistas/RC-428%20Octubre%202012.pdf' },
+  condusefRentar: { nombre: 'CONDUSEF: ¿Buscas rentar?, ¡cuídate de un fraude! (17 de julio de 2020)', url: 'https://www.gob.mx/condusef/articulos/97865' },
+  gnVictima: { nombre: 'Guardia Nacional, CERT-MX: Recomendaciones en caso de ser víctima de un ciberdelito (2 de julio de 2024)', url: 'https://www.gob.mx/gncertmx/articulos/recomendaciones-en-caso-de-ser-victima-de-un-ciberdelito' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -285,6 +296,13 @@ const LLAMADO = {
     puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
     nota: 'Tú en Vorka es un programa de Vorka México: no tiene relación con el INE ni con ningún partido político, y no hace trámites por ti.',
     href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
+  // Clara para quien se muda: llevar la renta y los gastos nuevos del depa (mismos datos de su ficha, src/clara.js)
+  claraRenta: llamadoProducto({ etiqueta: 'Lleva tus gastos del depa con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Te vas a mudar y quieres que la renta no te ahogue?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['El resumen de tu mes, para ver cuánto te queda después de la renta y los servicios.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago.', 'Con Clara Pro: metas de ahorro con fecha, por ejemplo para juntar tu depósito, y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
     href: r(S.carrera), boton: 'Lee: cómo elegir carrera' }),
@@ -1509,9 +1527,123 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.ineAgs, F.ineDurango, F.ineCnv, F.ineCg30nov, F.ineAcuerdo, F.lgipe, F.ineTramite, F.ineDocs, F.ineFaq],
     relacionadas: [S.ine, S.papeles, S.curp],
   },
+  // =============== 18. Rentar tu primer departamento (Clara) ===============
+  // Revisada el 6 de diciembre de 2026: Código Civil Federal (artículos 2406, 2412, 2415, 2416, 2425, 2429, 2442 a 2444,
+  // 2448-C, 2448-F, 2478, 2480 y 2487); LFPC, artículo 73 (PROFECO no atiende rentas entre particulares); PROFECO,
+  // «Proceso para rentar casa o departamento» (Brújula de compra, 2012) y Revista del Consumidor 428 (octubre de 2012: renta
+  // de máximo una cuarta parte del ingreso, uno o dos meses de depósito y el primer mes, inventario con fotos, cambiar
+  // chapas, conflictos con el casero fuera de su competencia); CONDUSEF, «¿Buscas rentar?, ¡cuídate de un fraude!» (17 de
+  // julio de 2020: anticipo de hasta 50 %, ver en persona, firmar, llaves y luego pagar), y Guardia Nacional CERT-MX,
+  // recomendaciones si eres víctima de un ciberdelito (2 de julio de 2024: 088 y evidencia). La renta entre particulares
+  // se rige por el código civil de cada estado: se dice en la guía. La póliza jurídica, la cláusula del depósito, el
+  // mensaje para el dueño y llamar al banco son consejo nuestro y se dicen así. No damos precios de pólizas.
+  {
+    slug: S.rentar, llamado: 'claraRenta', actualizado: '2026-12-06', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo rentar un departamento sin que te estafen',
+    descripcion: 'Renta tu primer depa con calma: qué requisitos te piden, cuánto juntar, qué revisar en el contrato y cómo detectar un fraude antes de pagar.',
+    h1: 'Cómo rentar un departamento: requisitos, contrato y cómo no caer en un fraude',
+    lead: 'Para rentar un departamento necesitas tres cosas: una renta que te alcance (PROFECO recomienda que no pase de <b>una cuarta parte de tus ingresos</b>), el dinero para entrar (casi siempre <b>uno o dos meses de depósito más el primer mes</b>) y una garantía, como un aval. Y una regla que te salva de casi todos los fraudes: <b>primero ves el depa en persona, firmas y recibes llaves; después pagas</b>.',
+    secciones: [
+      { h2: '¿Qué necesito para rentar un departamento?', html: caja('Lo esencial', ul([
+          'Busca una renta de máximo <b>25 % de lo que ganas</b>.',
+          'Junta antes de buscar: depósito, primer mes y la mudanza.',
+          'No pagues nada sin ver el depa y sin contrato firmado: así operan los fraudes.',
+          'El día que te entreguen, toma fotos de todo y anótalo en el contrato: te protege el depósito.',
+        ]))
+        + p('Según la Revista del Consumidor de PROFECO, esto es lo que suelen pedirte:')
+        + ul([
+          '<b>Tu identificación</b> y tus datos generales.',
+          '<b>Comprobantes de ingresos</b>: recibos de nómina u honorarios, o estados de cuenta.',
+          '<b>Referencias</b> personales o familiares.',
+          '<b>Un aval o fiador</b>, con sus datos y las escrituras de una propiedad libre de gravamen.',
+          '<b>Uno o dos meses de depósito</b> y el primer mes de renta.',
+          'A veces, una <b>investigación</b> de tus datos que te cobran aparte.',
+        ])
+        + p('Lo que piden depende de cada dueño o inmobiliaria: pregunta la lista completa, y cuánto cuesta cada cosa, antes de ir a ver el lugar.') },
+
+      { h2: '¿Cuánto debo ganar para rentar un departamento?', html: p('PROFECO recomienda destinar a la renta <b>como máximo una cuarta parte de tus ingresos</b>. Divide entre cuatro lo que te llega al mes: ese es tu tope. Suma también lo que vivir ahí te va a costar aparte, como transporte, gas, internet o mantenimiento.')
+        + ejemplo('Mariana tiene 22 años, gana $12,000 al mes libres y se va a mudar en enero por su trabajo nuevo. ¿Cuánto puede pagar de renta y cuánto necesita juntar para entrar?', ul([
+            'Su tope de renta: $12,000 ÷ 4 = <b>$3,000</b> al mes.',
+            'Para entrar con un mes de depósito: $3,000 de depósito + $3,000 del primer mes = <b>$6,000</b>.',
+            'Si le piden dos meses de depósito: $6,000 + $3,000 + $3,000 = <b>$12,000</b>, casi un mes entero de sueldo.',
+            'Mudanza y básicos (gas, cortinas, algo para dormir): calcula <b>$2,000</b>. Total con un mes de depósito: $6,000 + $2,000 = <b>$8,000</b>.',
+          ])
+          + p('Con esas cuentas, Mariana busca un cuarto o un depa compartido de $3,000, y negocia un solo mes de depósito antes de firmar.'))
+        + p(`Si no te sale con un depa para ti, compartir es lo más común. Para que tu sueldo aguante la renta mes a mes, arma primero ${a('/learn/finanzas/como-hacer-un-presupuesto-personal/', 'tu presupuesto personal')}.`) },
+
+      { h2: '¿Cómo rentar un departamento sin aval?', html: p('El aval responde por ti si no pagas, y muchos dueños lo piden con una propiedad a su nombre. Si no tienes a nadie, estas son las opciones que se usan en la práctica. Cuál acepta cada dueño se negocia.')
+        + tabla(['Opción', 'Cómo funciona', 'Qué cuidar'], [
+          ['Póliza jurídica', 'Un despacho de abogados revisa tus datos y, si algo sale mal, lleva el proceso legal por el dueño. Es la más común sin aval.', 'Muchas veces te piden pagarla a ti. Pide el costo por escrito y quién la contrata antes de dar dinero.'],
+          ['Más depósito o meses por adelantado', 'Pagas dos o tres meses de garantía en lugar de aval.', 'Que quede en el contrato cuánto diste, como qué y cuándo te lo devuelven.'],
+          ['Rentar con alguien que sí tenga aval', 'Compartes depa con alguien que ya lo resolvió.', 'Si no estás en el contrato, pide que el dueño te autorice por escrito: subarrendar sin permiso del dueño está prohibido (Código Civil Federal, artículo 2480).'],
+        ], 'No encontramos una fuente oficial con precios de pólizas jurídicas: varían por despacho y ciudad.') },
+
+      { h2: '¿Cómo saber si una renta es un fraude?', html: p('CONDUSEF describe así el fraude más común: un depa en una <b>zona muy buscada a un precio muy bajo</b>, un «dueño» que no te lo puede enseñar porque está de viaje o tuvo un accidente, y la presión de que hay muchos interesados. Te pide un anticipo de <b>hasta el 50 % de la renta</b> para apartar y una foto de tu INE. Cuando depositas, borra el anuncio y te bloquea.')
+        + tabla(['Señal de alerta', 'Qué hacer'], [
+          ['No te lo puede mostrar en persona', 'No hay trato. Sin visita no hay depósito, aunque te manden video.'],
+          ['Te pide un anticipo para apartar', 'CONDUSEF lo dice directo: no deposites nada por adelantado sin haber tratado en persona con quien renta.'],
+          ['Precio muy por debajo de la zona', 'Compara con otros anuncios de la misma colonia. Si está muy barato, desconfía.'],
+          ['Te pide foto de tu INE o de tu tarjeta', 'No la mandes antes de conocerlo. Pide tú una copia de su identificación.'],
+          ['Todo es por mensaje y con prisa', 'Un dueño real te da cita y un contrato para leer con calma.'],
+        ])
+        + p('El orden seguro, según CONDUSEF: <b>1)</b> ves el inmueble en persona, <b>2)</b> firmas el contrato, <b>3)</b> recibes las llaves y <b>4)</b> hasta entonces entregas renta o depósito.')
+        + p('Este mensaje es consejo nuestro. Cópialo y mándalo antes de visitar: si el «dueño» se molesta o deja de contestar, ya tienes tu respuesta.')
+        + caja('Mensaje para copiar', p('«Hola, me interesa el departamento. ¿Podemos agendar una visita esta semana? Para avanzar me gustaría ver tu identificación y algún documento que muestre que el depa es tuyo o que lo administras, como la escritura o el predial a tu nombre. Antes de pagar cualquier cosa quiero leer el contrato. ¿Me lo puedes mandar?»')) },
+
+      { h2: '¿Qué debe decir un contrato de arrendamiento?', html: p('El contrato de renta <b>debe ser por escrito</b>; si no lo hay, la falta es del dueño (Código Civil Federal, artículo 2406). Para vivienda, el artículo 2448-F dice que debe incluir, como mínimo, lo que está en esta lista. Úsala antes de firmar:')
+        + ul([
+          'Nombres del dueño (arrendador) y tuyo (arrendatario).',
+          'Dirección del depa.',
+          '<b>Descripción detallada</b> del depa, sus instalaciones y en qué estado están.',
+          'El monto de la renta, en pesos.',
+          'La garantía: depósito, aval o póliza.',
+          'Que es para vivienda.',
+          'Cuánto dura el contrato.',
+          'Las obligaciones extra que acuerden.',
+        ])
+        + p('PROFECO sugiere dejar escrito, además: fecha y forma de pago, el cargo si pagas tarde, si se permiten mascotas o más personas, qué pasa si te sales antes y cómo se entrega el depa al final. Pregunta también qué servicios incluye la renta y cómo va a subir cada año.')
+        + p('El Código Civil Federal no dice en cuánto tiempo se devuelve el depósito. Por eso conviene que quede en el contrato. Esta cláusula es consejo nuestro, para proponerla tal cual:')
+        + caja('Cláusula para proponer', p('«El arrendador devolverá el depósito en garantía dentro de los 30 días siguientes a la entrega del inmueble. Solo podrá descontar adeudos de renta o servicios y daños distintos al desgaste normal por el uso, que deberá comprobar con el inventario y las fotografías firmadas al inicio del contrato.»'))
+        + nota('Ojo: estos artículos son del Código Civil Federal. La renta entre particulares la regula el código civil de tu estado; muchos dicen lo mismo, pero revisa el tuyo o pregunta en la defensoría pública de tu estado.') },
+
+      { h2: '¿Qué revisar antes de rentar y el día que te entregan?', html: ol([
+          ['En la visita', 'Abre llaves y regaderas, prende todos los apagadores, revisa contactos, humedad en techos y muros, ventanas, chapas y el boiler. Pregunta dónde están los medidores y si hay adeudos de luz o agua.'],
+          ['Antes de firmar', 'Lee todo el contrato con calma, en casa si hace falta. No firmes hojas en blanco y pide tu copia firmada.'],
+          ['El día de la entrega', 'Haz un inventario y toma fotos y video de cada cuarto, con fecha. Anota los daños que ya tenía y que el dueño lo firme. Esto importa: si recibes el depa sin descripción, la ley presume que lo recibiste en buen estado (artículo 2443).'],
+          ['Al recibir las llaves', 'PROFECO recomienda cambiar las chapas.'],
+          ['Cada pago', 'Paga por transferencia o pide recibo. Guarda todos los comprobantes.'],
+        ]) },
+
+      { h2: '¿Cuáles son mis derechos y obligaciones como inquilino?', html: tabla(['Le toca al dueño', 'Te toca a ti'], [
+          ['Entregarte el depa en estado de servir, con higiene y seguridad (artículo 2412).', 'Pagar la renta en la forma y fechas acordadas (artículo 2425).'],
+          ['Hacer las reparaciones necesarias durante la renta. Si no las hace, puedes ir con un juez o terminar el contrato (artículos 2412 y 2416).', 'Avisarle pronto cuando algo se descomponga, o pagas los daños por no avisar (artículo 2415).'],
+          ['No meterse en tu uso del depa, salvo reparaciones urgentes (artículo 2412).', 'Arreglar los deterioros pequeños del uso diario (artículo 2444) y responder por lo que dañes.'],
+          ['—', 'Devolverlo como lo recibiste, salvo el desgaste por el tiempo (artículo 2442).'],
+        ], 'Código Civil Federal. Revisa el código civil de tu estado.')
+        + p('<b>¿Me puedo salir antes?</b> Para vivienda, el contrato dura <b>un año forzoso para los dos, salvo que acuerden otra cosa</b> (artículo 2448-C). Por eso importa la cláusula de salida anticipada. Si el plazo ya terminó y sigues ahí sin que nadie se oponga, el contrato pasa a tiempo indeterminado (artículo 2487), y cualquiera de los dos lo puede terminar avisando <b>por escrito con 15 días</b> de anticipación (artículo 2478). La renta se paga hasta el día que entregas (artículo 2429).') },
+
+      { h2: '¿Qué hago si ya pagué y era un fraude, o si no me devuelven el depósito?', html: ol([
+          ['Llama a tu banco de inmediato', 'Consejo nuestro: repórtalo en cuanto te des cuenta, por si se puede detener la transferencia o registrar tu reclamación.'],
+          ['Guarda evidencia', 'La Guardia Nacional pide guardar capturas, mensajes, el anuncio y tus comprobantes de pago, y no publicarlos.'],
+          ['Llama al 088', 'Es la línea de la Guardia Nacional: te orienta para presentar tu denuncia ante la autoridad que corresponda.'],
+          ['Si el problema es con tu casero', 'PROFECO aclara que los conflictos con el casero no son de su competencia: la ley solo le da a PROFECO los inmuebles que venden fraccionadores, constructores y promotores (LFPC, artículo 73). Ve a la defensoría pública de tu estado, que da asesoría gratuita, con tu contrato, tu inventario y tus recibos.'],
+        ])
+        + p('Con el contrato, las fotos del día uno y tus comprobantes, reclamar un depósito es mucho más fácil. Sin ellos, es tu palabra contra la del dueño.') },
+    ],
+    faq: [
+      { p: '¿Qué requisitos piden para rentar un departamento?', r: 'Normalmente identificación, comprobantes de ingresos, referencias, un aval o fiador con propiedad, uno o dos meses de depósito y el primer mes de renta. Algunos dueños cobran una investigación o piden póliza jurídica en lugar de aval.' },
+      { p: '¿Cuánto debo ganar para rentar un departamento?', r: 'PROFECO recomienda que la renta no pase de una cuarta parte de tus ingresos. Si ganas $12,000 al mes, tu tope sería $3,000. Cuenta además el depósito y el primer mes para entrar.' },
+      { p: '¿Cómo rentar un departamento sin aval?', r: 'Las opciones más comunes son una póliza jurídica, dar más depósito o meses por adelantado, o compartir con alguien que ya tenga contrato, con permiso del dueño por escrito. Cuál acepta cada dueño se negocia y debe quedar en el contrato.' },
+      { p: '¿El depósito de renta se regresa?', r: 'Sí, el depósito es una garantía y se devuelve al terminar si no debes renta ni servicios y no hay daños más allá del desgaste normal. El Código Civil Federal no fija el plazo, así que conviene escribir en el contrato en cuántos días te lo devuelven.' },
+      { p: '¿Cómo saber si un departamento en renta es fraude?', r: 'Desconfía si el precio está muy por debajo de la zona, si no te lo pueden mostrar en persona o si te piden un anticipo para apartar. CONDUSEF recomienda ver el inmueble, firmar el contrato y recibir las llaves antes de pagar cualquier cosa.' },
+      { p: '¿Cuánto dura un contrato de renta?', r: 'Lo que acuerden. Si no dice otra cosa, el Código Civil Federal pone un año forzoso para vivienda. Al terminar, si sigues ahí sin oposición, pasa a tiempo indeterminado y se termina avisando por escrito con 15 días.' },
+    ],
+    fuentes: [F.ccfRenta, F.profecoRenta, F.profecoRevista428, F.condusefRentar, F.gnVictima, F.lfpcInmuebles],
+    relacionadas: [S.papeles, S.seguro, S.afore],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
