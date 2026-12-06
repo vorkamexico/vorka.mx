@@ -26,6 +26,7 @@ export function puenteServicios({ pagina = '', texto, marcar = [] }) {
         <div class="trampa" aria-hidden="true"><label>No llenar <input name="empresa_web" tabindex="-1" autocomplete="off"></label></div>
         <label class="v4-campo"><span>Nombre</span><input name="nombre" autocomplete="name" required minlength="3" maxlength="100"></label>
         <label class="v4-campo"><span>Correo</span><input name="correo" type="email" autocomplete="email" inputmode="email" required maxlength="120"></label>
+        <label class="v4-campo"><span>WhatsApp</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="10 dígitos"></label>
         <label class="v4-campo"><span>Organización o negocio <small>(opcional)</small></span><input name="organizacion" autocomplete="organization" maxlength="140"></label>
         <fieldset class="v4-campo"><legend>¿En qué te podemos ayudar?</legend><div class="v4-chips">${ops}</div></fieldset>
         <label class="casilla v4-casilla"><input type="checkbox" name="acepta" value="1"> <span>Acepto el <a href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a> y que Vorka México me contacte.</span></label>

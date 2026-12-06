@@ -7,7 +7,7 @@ CORREO = 'hola@vorka.mx'
 WHATSAPP = '528117804869'
 # Mensaje de WhatsApp para quien todavía no nos conoce: corto y sin compromiso (antes: «ya decidí avanzar…», que espanta al que apenas explora)
 WA_MSG = 'Hola Vorka, me gustaría platicar sobre un proyecto.'
-VERSION = '38'
+VERSION = '39'
 
 def e(s):
     return html.escape(str(s), quote=True)
@@ -238,7 +238,7 @@ def cierre(titulo='Tu próxima gran decisión empieza con <span class="metal">un
 
 # ---------------------------------------------------------------- formulario corto «Platiquemos»
 # Va a os.vorka.mx › Prospectos por el endpoint corto POST /api/publico/vorka/interes (repo os: src/prospectos.js › interesCorto).
-# Acepta: nombre, correo (obligatorio), whatsapp, organizacion, intereses (claves de abajo), mensaje, refiere, origen, acepta.
+# Acepta: nombre, correo y whatsapp (obligatorios), organizacion, intereses (claves de abajo), mensaje, refiere, origen, acepta.
 # Las opciones usan las mismas claves y textos que os (INTERESES) para que en la bandeja se lean igual.
 # El envío lo hace /assets/v3/vorka.js (form.platiquemos). El diagnóstico largo (/agenda/) queda como paso opcional después.
 INTERESES = [('estrategia', 'Estrategia y consultoría'), ('equipos', 'Formación y liderazgo de equipos'), ('redes', 'Redes sociales y contenido'),
@@ -265,6 +265,7 @@ def platiquemos(pagina='/', marcar=(), area='', titulo='Tu próxima gran decisi�
         <div class="trampa" aria-hidden="true"><label>No llenar <input name="empresa_web" tabindex="-1" autocomplete="off"></label></div>
         <label class="v4-campo"><span>Nombre</span><input name="nombre" autocomplete="name" required minlength="3" maxlength="100"></label>
         <label class="v4-campo"><span>Correo</span><input name="correo" type="email" autocomplete="email" inputmode="email" required maxlength="120"></label>
+        <label class="v4-campo"><span>WhatsApp</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="10 dígitos"></label>
         <label class="v4-campo"><span>Organización o negocio <small>(opcional)</small></span><input name="organizacion" autocomplete="organization" maxlength="140"></label>
         <fieldset class="v4-campo"><legend>¿En qué te podemos ayudar?</legend><div class="v4-chips">{ops}</div></fieldset>
         <label class="casilla v4-casilla"><input type="checkbox" name="acepta" value="1"> <span>Acepto el <a href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a> y que Vorka México me contacte.</span></label>
