@@ -135,7 +135,8 @@ describe('Brindi en la tienda', () => {
     for (const id of ['que-es', 'como-funciona', 'demos', 'planes', 'ayuda']) expect(html).toContain(`id="${id}"`);
     expect(html).not.toContain('Sigue explorando');
     expect(html).not.toContain('Regla rápida');   // Brindi o Cupo queda en una línea
-    expect(html).toContain('href="/tienda/cupo/">Cupo</a> es gratis hasta 30 personas');
+    expect(html).toContain('<h2 class="h2">¿Qué vas a organizar?</h2>');
+    expect(html).toContain('href="/tienda/cupo/">Ver todo sobre eventos con registro</a>');
     expect(html).toContain('id="br-suma"');
     expect(html).toContain('value="brindi-100-invitados" data-precio="14900"');
     expect(html).toContain('<option value="brindi-celebracion" data-precio="55900" selected');

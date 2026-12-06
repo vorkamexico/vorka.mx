@@ -52,14 +52,14 @@ describe('Cupo en la tienda', () => {
   });
 });
 
-describe('Brindi o Cupo', () => {
+describe('Brindi: invitación o evento con registro', () => {
   it('la página de Brindi y la ficha de Cupo explican cuál conviene (la portada de la tienda queda ligera)', async () => {
     env.DB.raw.exec("UPDATE products SET activo = 1 WHERE id LIKE 'prod_brindi_%'");
     // En Cupo, el bloque completo; en Brindi, una línea al final (antes de comprar distraía)
     const cupo = await (await pedir('/tienda/cupo/')).text();
-    expect(cupo).toContain('¿Brindi o Cupo?');
-    expect(cupo).toContain('Regla rápida');
-    expect(await (await pedir('/tienda/brindi/')).text()).toContain('es gratis hasta 30 personas');
+    expect(cupo).toContain('¿Qué vas a organizar?');
+    expect(cupo).toContain('Brindi hace las dos cosas');
+    expect(await (await pedir('/tienda/brindi/')).text()).toContain('brindi/eventos?tema=posada');
     expect(await (await pedir('/tienda/cupo/')).text()).toContain('$149 MXN');
   });
 });
