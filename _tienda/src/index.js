@@ -26,7 +26,7 @@ import { apiCarrito, paginaCarrito } from './carrito.js';
 import { rutasSimulador, simuladores } from './simulador/index.js';
 import { crearReto, jugarReto, paginaReto, paginaRetoInicio, premiosRetos } from './simulador/reto.js';
 import { recordatoriosEstudio } from './simulador/estudio.js';
-import { entrarLiga, estadoLiga, globalLiga, rondaLiga, responderLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga, paginaLigaInicio, salirLiga } from './simulador/liga.js';
+import { estadoLiga, rondaLiga, responderLiga, nombreJugadorLiga, salirLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga } from './simulador/liga.js';
 import { rutasLearn } from './simulador/guias.js';
 import { rutasLearnExtra } from './learn/extra.js';
 import { rutasHerramientas } from './learn/herramientas.js';
@@ -479,18 +479,15 @@ async function atender(request, env, ctx, url) {
       if (!rp[2] || id !== rp[1]) return Response.redirect(`${url.origin}/reto/${id}/`, 301);
       return await paginaReto(env, id, simuladores());
     }
-    // Liga Vorka (simulador/liga.js): ligas semanales por examen, sin vidas. La XP sale solo de rondas calificadas aquí.
+    // Liga Vorka (simulador/liga.js): ranking semanal y modo juego solo con el simulador comprado. La XP sale solo de rondas calificadas aquí.
     if (request.method === 'POST' && url.pathname.startsWith('/api/liga/')) {
       const a = url.pathname.slice('/api/liga/'.length);
-      if (a === 'entrar') return await entrarLiga(request, env, dentroDelLimite);
       if (a === 'estado') return await estadoLiga(request, env, simuladores());
-      if (a === 'global') return await globalLiga(env);
       if (a === 'ronda') return await rondaLiga(request, env, simuladores(), dentroDelLimite);
       if (a === 'responder') return await responderLiga(request, env, simuladores());
-      if (a === 'salir') return await salirLiga(request, env);
+      if (a === 'nombre') return await nombreJugadorLiga(request, env, simuladores());
+      if (a === 'salir') return await salirLiga(request, env, simuladores());
     }
-    if ((url.pathname === '/liga/' || url.pathname === '/liga') && (request.method === 'GET' || request.method === 'HEAD'))
-      return url.pathname === '/liga' ? Response.redirect(`${url.origin}/liga/`, 301) : await paginaLigaInicio(env, simuladores());
     if (url.pathname === '/tienda/carrito/' && (request.method === 'GET' || request.method === 'HEAD')) return await paginaCarrito(env);
     if (url.pathname === '/tienda/carrito') return Response.redirect(`${url.origin}/tienda/carrito/`, 301);
     // Píxel de Meta + API de conversiones (src/meta.js): apagados mientras falten META_PIXEL_ID y META_CAPI_TOKEN

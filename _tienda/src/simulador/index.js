@@ -44,11 +44,11 @@ export async function rutasSimulador(req, env, url) {
     const r = sim && await paginaGratis(env, sim);
     if (r) return g[2] ? r : Response.redirect(`${url.origin}/${g[1]}/gratis/`, 301);
   }
-  // Liga semanal de cada examen: /<simulador>/liga/ (liga.js). También antes de las universidades.
+  // Liga semanal de cada examen (solo con el simulador comprado): /<simulador>/liga/ (liga.js). Antes de las universidades.
   const lg = url.pathname.match(/^\/(simulador-[a-z0-9-]+)\/liga(\/?)$/);
   if (lg && (req.method === 'GET' || req.method === 'HEAD')) {
     const sim = simuladorDe(lg[1]);
-    const r = sim && await paginaLiga(env, sim);
+    const r = sim && await paginaLiga(env, sim, req);
     if (r) return lg[2] ? r : Response.redirect(`${url.origin}/${lg[1]}/liga/`, 301);
   }
   // Páginas de la PAA por universidad: /simulador-paa/<universidad>/

@@ -5,16 +5,15 @@ export const LIGA = {
   grupo: 30,                 // personas por grupo semanal
   minPorExamen: 20,          // jugadores de un examen la semana pasada para que tenga su propia liga (si no: liga general)
   divisiones: ['Cachorro', 'Huella', 'Rastro', 'Aullido', 'Alfa'],
-  preguntas: { gratis: 5, completo: 10 },   // preguntas por ronda
-  tope: { gratis: 150, completo: 400 },     // XP máxima por día (después se sigue practicando, sin XP)
-  meta: 50,                  // meta diaria de XP: el día cuenta para la racha
+  preguntas: 10,             // preguntas por ronda del modo juego
+  largoMax: 200,             // modo juego: solo preguntas cortas (letras del enunciado; cada opción, hasta la mitad)
+  tope: 300,                 // XP máxima por día (después se sigue jugando, sin XP)
+  meta: 50,                  // XP del día con la que el día cuenta en la racha del simulador (la del lobito)
   xpPorDificultad: { 1: 10, 2: 15, 3: 20 },
-  bonoRepaso: 5,             // acertar una pregunta que habías fallado (repaso)
-  segundosMin: 4,            // contestar más rápido que esto no da XP (nadie lee y piensa en menos)
+  combo: { desde: 3, bono: 5 }, // a partir del 3.er acierto seguido en la ronda, cada acierto da 5 XP más
+  segundosMin: 3,            // contestar más rápido que esto no da XP (nadie lee y piensa en menos)
   minXpParaSubir: 60,        // para subir de división hay que haber jugado de verdad
-  repasoMax: 0.4,            // parte de cada ronda que puede ser repaso de errores
-  cajas: [1, 3, 7, 14],      // días hasta volver a ver una pregunta según su caja (repetición espaciada)
-  rondasDia: 40,             // rondas por día por jugador (antiabuso; no bloquea la práctica normal)
+  rondasDia: 40,             // rondas por día por jugador (antiabuso; no bloquea el juego normal)
 };
 
 const DIA = 864e5;
@@ -50,21 +49,13 @@ export function pesosExamen(banco) {
   return out;
 }
 
-// XP de una respuesta. motivo dice por qué no dio XP (rápido o tope del día).
-export function xpRespuesta({ correcta, dif, peso = 1, repaso = false, segundos, xpHoy = 0, completo = false }) {
+// XP de una respuesta. seguidas = aciertos seguidos en la ronda contando este. motivo dice por qué no dio XP.
+export function xpRespuesta({ correcta, dif, peso = 1, seguidas = 1, segundos, xpHoy = 0 }) {
   if (!correcta) return { xp: 0 };
   if (segundos != null && segundos < LIGA.segundosMin) return { xp: 0, motivo: 'rapido' };
-  const tope = completo ? LIGA.tope.completo : LIGA.tope.gratis;
-  const base = Math.round((LIGA.xpPorDificultad[dif] || LIGA.xpPorDificultad[2]) * peso) + (repaso ? LIGA.bonoRepaso : 0);
-  const xp = Math.max(0, Math.min(base, tope - xpHoy));
+  const base = Math.round((LIGA.xpPorDificultad[dif] || LIGA.xpPorDificultad[2]) * peso) + (seguidas >= LIGA.combo.desde ? LIGA.combo.bono : 0);
+  const xp = Math.max(0, Math.min(base, LIGA.tope - xpHoy));
   return xp > 0 ? { xp } : { xp: 0, motivo: 'tope' };
-}
-
-// Repetición espaciada: fallar regresa a la caja 0 (mañana); acertar en repaso sube de caja. null = ya se aprendió (sale del repaso).
-export function siguienteRepaso(caja, correcta, hoy) {
-  if (!correcta) return { caja: 0, proximo: sumarDias(hoy, LIGA.cajas[0]) };
-  const c = caja + 1;
-  return c >= LIGA.cajas.length ? null : { caja: c, proximo: sumarDias(hoy, LIGA.cajas[c]) };
 }
 
 // Al cerrar la semana: cuántos suben y cuántos bajan en un grupo de n personas de la división d.
@@ -82,14 +73,6 @@ export function cerrarGrupo(filas, division) {
     const resultado = k < sube && f.xp >= LIGA.minXpParaSubir ? 'sube' : k >= filas.length - baja ? 'baja' : 'queda';
     return { ...f, lugar: k + 1, resultado, siguiente: division + (resultado === 'sube' ? 1 : resultado === 'baja' ? -1 : 0) };
   });
-}
-
-// Racha: días seguidos (hasta hoy o ayer) con la meta diaria cumplida
-export function racha(dias, hoy) {
-  const set = new Set(dias);
-  let d = set.has(hoy) ? hoy : sumarDias(hoy, -1), n = 0;
-  while (set.has(d)) { n++; d = sumarDias(d, -1); }
-  return n;
 }
 
 // ---------- nombres: primer nombre + inicial del apellido, sin groserías ----------
