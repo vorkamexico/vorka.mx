@@ -135,8 +135,11 @@ describe('Brindi en la tienda', () => {
     for (const id of ['que-es', 'como-funciona', 'demos', 'planes', 'ayuda']) expect(html).toContain(`id="${id}"`);
     expect(html).not.toContain('Sigue explorando');
     expect(html).not.toContain('Regla rápida');   // Brindi o Cupo queda en una línea
-    expect(html).toContain('<h2 class="h2">¿Qué vas a organizar?</h2>');
-    expect(html).toContain('href="/tienda/cupo/">Ver todo sobre posadas y eventos con registro</a>');
+    // Lo primero es «¿Qué vas a celebrar?»: cada invitación abre la app con su tipo; posada y fiesta, el editor de eventos
+    expect(html).toContain('<p class="br-elige-t">¿Qué vas a celebrar?</p>');
+    expect(html).toContain('href="https://os.vorka.mx/brindi/?tipo=xv"');
+    expect(html).toContain('href="https://os.vorka.mx/brindi/eventos?tema=posada"');
+    expect(html).not.toContain('¿Qué vas a organizar?');
     expect(html).toContain('id="br-suma"');
     expect(html).toContain('value="brindi-100-invitados" data-precio="14900"');
     expect(html).toContain('<option value="brindi-celebracion" data-precio="55900" selected');
