@@ -144,7 +144,7 @@ ${todos.length ? seccionCompra({ titulo: 'Activa Brindi Pro', intro: `¿Tu event
     <div class="t-campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></div>
     <div class="t-campo"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"><small class="t-ayuda">Aquí te llega tu acceso a Brindi eventos. Si ya tienes eventos, usa el mismo correo.</small></div>
     <div id="puntos-cupo"></div>
-    <label class="t-casilla"><input type="checkbox" name="terminos" value="on" required><span>Acepto los <a href="/legal/terminos/" target="_blank">términos</a>, las <a href="/legal/cupo/" target="_blank">condiciones de Brindi eventos</a> y el <a href="/legal/cupo/privacidad/" target="_blank">aviso de privacidad de Cupo</a>.</span></label>
+    <label class="t-casilla"><input type="checkbox" name="terminos" value="on" required><span>Acepto los <a href="/legal/terminos/" target="_blank">términos</a>, las <a href="/legal/cupo/" target="_blank">condiciones de Brindi eventos</a> y el <a href="/legal/cupo/privacidad/" target="_blank">aviso de privacidad de Brindi eventos</a>.</span></label>
     <p class="t-error" id="error-compra" role="alert"${error ? '' : ' hidden'}>${esc(error)}</p>
     <button class="btn acento" type="submit" id="btn-compra">Ir a pagar ${FLECHA}</button>
     <p class="t-pago">${CANDADO_PAGO}<span><b>Pago 100% protegido</b> · Tarjeta u OXXO con Stripe · Te llega el acceso al confirmarse el pago</span></p>
@@ -152,7 +152,7 @@ ${todos.length ? seccionCompra({ titulo: 'Activa Brindi Pro', intro: `¿Tu event
 
 ${ELEGIR('cupo')}
 ${seccionResenas(rs)}
-${seccionFaq({ titulo: 'Antes de empezar', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join(''), pie: '<p class="t-nota t-legal"><a href="/legal/cupo/">Condiciones de Brindi eventos</a> · <a href="/legal/cupo/privacidad/">Aviso de privacidad</a> · <a href="/legal/cupo/privacidad-asistentes/">Privacidad para asistentes</a> · Cupo · Powered by vorka.mx</p>' })}
+${seccionFaq({ titulo: 'Antes de empezar', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join(''), pie: '<p class="t-nota t-legal"><a href="/legal/cupo/">Condiciones de Brindi eventos</a> · <a href="/legal/cupo/privacidad/">Aviso de privacidad</a> · <a href="/legal/cupo/privacidad-asistentes/">Privacidad para asistentes</a> · Brindi · Powered by vorka.mx</p>' })}
 <section class="t-sec"><div class="marco"><div class="cu-cierre"><p><b>Arma tu evento gratis y ve cómo queda.</b> Sin cuenta y sin pagar; Pro solo si lo necesitas.</p><a class="pm-btn" href="${OS}/cupo/#/nuevo">Crear mi evento gratis ${FLECHA}</a></div></div></section>
 ${await masTienda(env, 'eventos')}
 </div>`,
