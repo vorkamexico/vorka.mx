@@ -77,8 +77,9 @@ export function armarRonda(sim, { azar = Math.random, n = LIGA.preguntas, sec = 
 // ---------- jugador = la compra ----------
 async function compraDe(env, req, sim) {
   try {
-    const a = await sim.accesoDe(env, req);
-    return a && !a.cerrada ? { email: String(a.orden.email).toLowerCase(), nombre: a.orden.nombre || '', vence: a.vence || null } : null;
+    // accesoLigaDe: también entra quien solo renovó la Liga (soloLiga); accesoDe queda para los tests viejos con un stub
+    const a = await (sim.accesoLigaDe || sim.accesoDe)(env, req);
+    return a && !a.cerrada ? { email: String(a.orden.email).toLowerCase(), nombre: a.orden.nombre || '', vence: a.vence || null, soloLiga: !!a.soloLiga } : null;
   } catch { return null; }
 }
 // El jugador de esta compra; lo crea la primera vez con el nombre de la compra
@@ -425,12 +426,32 @@ export async function ocultarJugadorLiga(env, id, { oculto = true } = {}) {
   return { ok: true, oculto: !!oculto };
 }
 
+// ---------- renovar solo la Liga (migración 0110) ----------
+// Producto <app>-liga activo: { slug, precio } o null (sin él, solo se ofrece volver a comprar el simulador)
+async function ofertaLiga(env, sim) {
+  const p = await one(env, 'SELECT slug, precio_centavos FROM products WHERE slug = ? AND activo = 1', sim.slugLiga || `${sim.APP}-liga`).catch(() => null);
+  return p ? { slug: p.slug, precio: `$${Math.round(p.precio_centavos / 100).toLocaleString('es-MX')}` } : null;
+}
+// Formulario para quien ya no tiene acceso: nombre y correo de su compra, y al pago. /api/checkout revisa que ese correo
+// ya haya tenido el simulador.
+function formaRenovar(oferta, g) {
+  return `<form class="lg-caja lg-renov" id="renovar" style="margin-top:14px"><h2>¿Se te venció? Renueva solo la Liga</h2>
+  <p class="lg-chico">${oferta.precio} por 6 meses más de modo juego, misiones, logros y ranking del ${esc(g.examen)}. Usa el correo con el que compraste: tu racha, nivel y logros te esperan. No incluye los simulacros ni el tutor.</p>
+  <label class="vh" for="rn-n">Tu nombre</label><input id="rn-n" name="nombre" autocomplete="name" required minlength="2" maxlength="120" placeholder="Tu nombre">
+  <label class="vh" for="rn-e">Correo de tu compra</label><input id="rn-e" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="200" placeholder="Correo de tu compra">
+  <label class="lg-term"><input type="checkbox" name="terminos" required> Acepto los <a href="/legal/terminos/" target="_blank" rel="noopener">términos</a></label>
+  <p class="lg-err" role="alert" hidden></p>
+  <button class="btn acento lg-bt" type="submit">Renovar mi Liga · ${oferta.precio}</button></form>`;
+}
+const JS_RENOVAR = `(()=>{const f=document.getElementById('renovar');if(!f)return;f.onsubmit=e=>{e.preventDefault();const er=f.querySelector('.lg-err'),b=f.querySelector('button');er.hidden=true;b.disabled=true;const t=b.textContent;b.textContent='Abriendo el pago…';fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{slug:f.dataset.slug,cantidad:1}],nombre:f.nombre.value,email:f.email.value,terminos:f.terminos.checked})}).then(r=>r.json().then(d=>{if(!r.ok||!d.url)throw new Error(d.error||'No pudimos abrir el pago.');location.href=d.url})).catch(x=>{er.textContent=x.message;er.hidden=false;b.disabled=false;b.textContent=t})}})();`;
+
 // ---------- página: vorka.mx/<simulador>/liga/ ----------
 export async function paginaLiga(env, sim, req) {
   const g = GRATIS[sim.APP];
   if (!g) return null;
   const RUTA = sim.RUTA, color = colorDe(RUTA.slice(1));
   const compra = req ? await compraDe(env, req, sim) : null;
+  const oferta = await ofertaLiga(env, sim);
   const reglas = `<div class="lg-caja lg-reglas"><h2>Cómo funciona</h2><ul>
       <li>Tres modos: ronda clásica de ${LIGA.preguntas} preguntas cortas, Relámpago de ${JUEGO.relampago.segundos} segundos y Entrena una materia. Sin tutor: contestas, ves si fue correcta y sigues.</li>
       <li>Cada acierto da 10, 15 o 20 XP según su dificultad y lo que pesa esa materia en el ${esc(g.examen)}. Desde el ${LIGA.combo.desde}.er acierto seguido, ${LIGA.combo.bono} XP más. De 8 a 9 de la noche, doble XP.</li>
@@ -441,18 +462,19 @@ export async function paginaLiga(env, sim, req) {
     </ul></div>`;
   let cuerpoHtml, script = '', barraHtml = '', headExtra = '';
   if (compra) {
-    const datos = { app: sim.APP, examen: g.examen, ruta: RUTA, wolf: loboSVG({ mentor: true, animo: 'tranquilo' }).match(/src="([^"]+)"/)[1].replace(/tranquilo\.webp$/, ''), combo: LIGA.combo.desde, renovar: `${RUTA}/?plan=paquete#comprar` };
+    const datos = { app: sim.APP, examen: g.examen, ruta: RUTA, wolf: loboSVG({ mentor: true, animo: 'tranquilo' }).match(/src="([^"]+)"/)[1].replace(/tranquilo\.webp$/, ''), combo: LIGA.combo.desde,
+      soloLiga: compra.soloLiga, renovar: { completo: `${RUTA}/?plan=paquete#comprar`, liga: oferta, nombre: compra.nombre, email: compra.email } };
     script = `window.LG=${JSON.stringify(datos).replace(/</g, '\\u003c')};${JS}`;
     cuerpoHtml = `<section class="lg-zona"><div class="marco lg-g">
   <div class="lg-main"><div id="lg-app" class="lg-app"><p class="lg-cargando">Cargando tu liga…</p></div></div>
-  <div class="lg-lado">${reglas}<p class="lg-chico" style="margin-top:12px"><a href="${RUTA}/">Volver a mi simulador</a></p></div>
+  <div class="lg-lado">${reglas}<p class="lg-chico" style="margin-top:12px">${compra.soloLiga ? `Tienes la Liga sola. ¿Quieres otra vez los simulacros y el tutor? <a href="${RUTA}/?plan=paquete#comprar">Vuelve a comprar el simulador</a>` : `<a href="${RUTA}/">Volver a mi simulador</a>`}</p></div>
 </div></section>`;
   } else {
     const { tarjeta, barra } = await compraSimulador(env, { app: sim.APP, nombre: g.nombre,
       puntos: ['La Liga semanal: racha, misiones, logros y ranking', 'Exámenes como el real, con cronómetro', 'Tutor con pistas cuando fallas'] });
-    barraHtml = barra; headExtra = CSS_COMPRA;
+    barraHtml = barra; headExtra = CSS_COMPRA; if (oferta) script = JS_RENOVAR;
     cuerpoHtml = `<section class="lg-zona"><div class="marco lg-g">
-  <div class="lg-main">${tarjeta}<p class="lg-chico" style="margin-top:12px">¿Ya lo compraste? <a href="${RUTA}/entrar/">Entra con tu correo</a> y vuelve a esta página. ¿Se te venció? Renuévalo con el mismo correo: tu racha, nivel y logros te esperan.</p></div>
+  <div class="lg-main">${tarjeta}<p class="lg-chico" style="margin-top:12px">¿Ya lo compraste? <a href="${RUTA}/entrar/">Entra con tu correo</a> y vuelve a esta página.${oferta ? '' : ' ¿Se te venció? Renuévalo con el mismo correo: tu racha, nivel y logros te esperan.'}</p>${oferta ? formaRenovar(oferta, g).replace('id="renovar"', `id="renovar" data-slug="${esc(oferta.slug)}"`) : ''}</div>
   <div class="lg-lado">${reglas}</div>
 </div></section>`;
   }
@@ -568,6 +590,8 @@ const CSS = `
 .lg-form input{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box}
 .lg-dos{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
 .lg-err{color:#b02a30;font-size:14.5px;margin:8px 0 0}
+.lg-renov h2{font-size:18px;margin:0 0 6px}.lg-renov input:not([type=checkbox]){display:block;width:100%;font:inherit;padding:13px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card);color:var(--fg);margin-top:10px}
+.lg-term{display:flex;gap:8px;align-items:center;font-size:14px;margin:12px 0 4px}.lg-renov .lg-bt{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;text-align:center}.lg-renov .btn.acento{background:#6B2A85;border-color:#6B2A85;color:#fff}
 .lg-ronda{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px 18px}
 .lg-rcab{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .lg-rcab .lg-cerrar{position:static;width:32px;height:32px;margin-left:-6px}
@@ -684,7 +708,7 @@ else if(ahora<E.horaLobo.empieza){const b=el('div','lg-banner');b.append(ico('lu
 // Cómo le fue la semana pasada (una vez)
 const kp='lg-pasada-'+D.app+'-'+E.semana;if(E.pasada&&!localStorage.getItem(kp)){const p=E.pasada,b=el('div','lg-semana '+p.resultado);b.append(img(p.resultado==='sube'?'festejo':p.resultado==='baja'?'uy':'tranquilo'));const t=el('div');t.append(el('b','','La semana pasada quedaste '+p.lugar+'.º'),el('p','',p.resultado==='sube'?'Subiste a '+p.siguiente+'.':p.resultado==='baja'?'Bajaste a '+p.siguiente+'. Esta semana la recuperas.':'Sigues en '+p.siguiente+'.'));b.append(t);const ok=el('button','lg-cerrar');ok.type='button';ok.append(ico('x'));ok.setAttribute('aria-label','Cerrar');ok.onclick=()=>{localStorage.setItem(kp,'1');b.remove()};b.append(ok);c.append(b);if(p.resultado==='sube'){setTimeout(confeti,300);S.premio()}}
 // Renovación
-if(E.vence&&E.vence-ahora<14*864e5){const dd=Math.max(0,Math.ceil((E.vence-ahora)/864e5)),b=el('div','lg-banner renueva');b.append(ico('escudo'));const s=el('span','',(dd?'Tu acceso vence en '+dd+(dd===1?' día':' días'):'Tu acceso vence hoy')+'. Renueva y tu racha, nivel y logros siguen contigo. ');const a=el('a','','Renovar');a.href=D.renovar;s.append(a);b.append(s);c.append(b)}
+if(E.vence&&E.vence-ahora<14*864e5){const dd=Math.max(0,Math.ceil((E.vence-ahora)/864e5)),b=el('div','lg-banner renueva');b.append(ico('escudo'));const s=el('span','',(D.soloLiga?'Tu Liga vence ':'Tu acceso vence ')+(dd?'en '+dd+(dd===1?' día':' días'):'hoy')+'. Renueva y tu racha, nivel y logros siguen contigo. ');const a=el('a','','Renovar');a.href='#renovar';a.onclick=e=>{e.preventDefault();renovar()};s.append(a);b.append(s);c.append(b)}
 // Racha
 const rc=el('div','lg-caja lg-racha');const cab=el('div','lg-cab');cab.append(img(R.hecha?'festejo':R.racha?'feliz':'tranquilo'));const t=el('div');
 const falta=Math.max(0,E.meta-E.xpHoy);
@@ -725,6 +749,10 @@ if(E.jugador.titulo)lo.append(el('p','lg-chico','Tu título en el ranking: '+((E
 const cn=el('button','lg-salir','Cambiar mi nombre');cn.type='button';cn.onclick=()=>nombre(c,cn);
 const sal=el('button','lg-salir',E.jugador.oculto?'Volver a aparecer en las tablas':'No aparecer en las tablas');sal.type='button';sal.onclick=()=>{if(!E.jugador.oculto&&!confirm('Tu nombre dejará de verse en las tablas de los demás. Puedes seguir jugando.'))return;api('salir',{volver:!!E.jugador.oculto}).then(cargar)};
 const pie=el('div','lg-pie');pie.append(cn,sal);if(E.jugador.oculto)pie.append(el('p','lg-chico','Ahora no apareces en las tablas de los demás.'));c.append(pie);pinta(c)}
+function renovar(){const R=D.renovar,c=el('div','lg-renov');c.append(el('h2','','Sigue en la manada'),el('p','lg-chico',R.liga?'Renueva solo la Liga por 6 meses más: modo juego, misiones, logros y ranking. Tu racha, tu nivel y tus logros siguen contigo. No incluye los simulacros ni el tutor.':'Vuelve a comprar el simulador con este mismo correo y tu racha, tu nivel y tus logros siguen contigo.'));
+if(R.liga){const t=el('label','lg-term'),k=el('input');k.type='checkbox';const l=el('a','','términos');l.href='/legal/terminos/';l.target='_blank';l.rel='noopener';t.append(k,document.createTextNode(' Acepto los '),l);const er=el('p','lg-err');er.setAttribute('role','alert');er.hidden=true;const b=el('button','btn acento lg-bt','Renovar la Liga · '+R.liga.precio);b.type='button';
+b.onclick=()=>{if(!k.checked){er.textContent='Acepta los términos para continuar.';er.hidden=false;return}er.hidden=true;b.disabled=true;b.textContent='Abriendo el pago…';fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{slug:R.liga.slug,cantidad:1}],nombre:R.nombre||'Estudiante',email:R.email,terminos:true})}).then(r=>r.json().then(d=>{if(!r.ok||!d.url)throw new Error(d.error||'No pudimos abrir el pago.');location.href=d.url})).catch(x=>{er.textContent=x.message;er.hidden=false;b.disabled=false;b.textContent='Renovar la Liga · '+R.liga.precio})};c.append(t,er,b)}
+const a=el('a','btn blanco lg-bt',R.liga?'O vuelve a comprar el simulador completo':'Volver a comprar el simulador');a.href=R.completo;c.append(a);hoja(c)}
 function hoja(contenido){const f=el('div','lg-fondo');const h=el('div','lg-hoja');h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');const x=el('button','lg-cerrar');x.type='button';x.setAttribute('aria-label','Cerrar');x.append(ico('x'));const cerrar=()=>{f.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')cerrar()};x.onclick=cerrar;f.onclick=e=>{if(e.target===f)cerrar()};document.addEventListener('keydown',esc);h.append(x,contenido);f.append(h);document.body.append(f);x.focus();return cerrar}
 function logro(l){const c=el('div','lg-detalle');const m=el('span','med'+(l.nivel?' si':''));m.append(ico(ICO_LOGRO[l.id]||'estrella'));c.append(m,el('h2','',l.n));
 c.append(el('p','',l.nivel?'Ganado: '+l.texto+'.':'Para ganarlo: '+l.texto+'.'));const pts=el('div','lg-puntos');for(let k=0;k<l.de;k++)pts.append(el('i',k<l.nivel?'si':''));c.append(pts);

@@ -299,7 +299,7 @@ describe('Vorka OS: moderación y ARCO', () => {
 
 describe('pedirla al momento: liga pública, botón del simulador y simulacro de regalo', () => {
   const basePaa = () => env.DB.raw.prepare(`SELECT slug FROM products WHERE json_extract(contenido, '$.acceso.app') = 'simulador-paa'
-    AND COALESCE(json_extract(contenido, '$.acceso.tipo'), '') NOT IN ('intento', 'examen') ORDER BY precio_centavos LIMIT 1`).get().slug;
+    AND COALESCE(json_extract(contenido, '$.acceso.tipo'), '') NOT IN ('intento', 'examen', 'liga') ORDER BY precio_centavos LIMIT 1`).get().slug;
 
   it('/tienda/resena/ manda al instante la liga a quien compró y responde igual a quien no', async () => {
     orden({ dias: 1 });

@@ -28,7 +28,7 @@ export function enCarrito(p) {
   if (!p || p.creador_id) return false;
   const c = p.contenido || {}, t = c.acceso?.tipo, app = c.acceso?.app;
   if (c.suscripcion || c.complemento || c.instalacion_de || c.regalo_de) return false;
-  if (['intento', 'examen', 'grupo'].includes(t)) return false;            // adicionales de simulador y licencias para escuelas
+  if (['intento', 'examen', 'grupo', 'liga'].includes(t)) return false;           // adicionales de simulador y licencias para escuelas
   if (app === 'brindi' && ACCESORIOS_BRINDI.includes(t)) return false;
   if (/^simuladores-/.test(p.slug) || /-grupo-\d+$/.test(p.slug)) return false;   // paquetes viejos de simuladores
   return !c.oculto || OCULTOS_OK.includes(app);

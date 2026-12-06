@@ -143,7 +143,7 @@ async function pedirOrden(env, o, t) {
 // ---------------------------------------------------------------------------------------------------------------------
 
 // App del simulador de un producto (acceso.app) o null: solo los simuladores tienen simulacro de regalo
-export const appDe = r => { const a = contenidoDe(r).acceso; return a?.app && /^simulador-/.test(a.app) && a.tipo !== 'intento' && a.tipo !== 'examen' ? a.app : null; };
+export const appDe = r => { const a = contenidoDe(r).acceso; return a?.app && /^simulador-/.test(a.app) && a.tipo !== 'intento' && a.tipo !== 'examen' && a.tipo !== 'liga' ? a.app : null; };
 
 // Productos que esa persona puede calificar: [{ order_id, product_id, nombre, ... }], uno por producto (su compra más reciente)
 export async function porResenar(env, email) {

@@ -39,7 +39,7 @@ const contenido = c => { try { return typeof c === 'string' ? JSON.parse(c || '{
 export function appPrincipal(items) {
   for (const it of items) {
     const a = contenido(it.contenido).acceso;
-    if (a && REGLAS[a.app] && !['intento', 'examen', 'grupo'].includes(a.tipo)) return a.app;
+    if (a && REGLAS[a.app] && !['intento', 'examen', 'grupo', 'liga'].includes(a.tipo)) return a.app;
   }
   return null;
 }

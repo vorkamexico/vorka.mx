@@ -53,14 +53,18 @@ const ICONOS = {
 
 function bloques(o, v) {
   const acc = accesoDe(o);
-  const reintentar = acc?.tipo === 'intento'
-    ? `<div class="botones t-centro"><a class="btn tinta" href="${esc(acc.ruta)}">Volver al simulador ${FLECHA}</a></div>`
+  const reintentar = acc?.tipo === 'intento' || acc?.tipo === 'liga'
+    ? `<div class="botones t-centro"><a class="btn tinta" href="${esc(acc.ruta)}">${acc.tipo === 'liga' ? 'Volver a mi liga' : 'Volver al simulador'} ${FLECHA}</a></div>`
     : `<div class="botones t-centro"><a class="btn tinta" href="/tienda/${esc(o.slug || '')}#comprar">Intentar de nuevo ${FLECHA}</a><a class="btn blanco" href="/tienda/">Volver a la tienda</a></div>`;
   const pagado = o.regalo
     ? { clase: 'exito', icono: ICONOS.ok, titulo: o.unidades > 1 ? '¡Listo! Tus regalos van en camino' : '¡Listo! Tu regalo va en camino',
       texto: `Enviamos ${o.unidades > 1 ? `tus ${o.unidades} ligas de regalo` : 'tu liga de regalo'} a <b>${esc(correoOculto(o.email))}</b>. Mándale cada liga a una persona: funciona una sola vez y el acceso queda a su nombre.`,
       // Ruta de Impacto: sus ligas no cambian al reenviarlas (las da ruta.vorka.mx)
       extra: `<p class="t-nota">¿No te llegó? <a href="/descargas/reenviar">Pide que te lo reenviemos</a>${acc?.app === 'ruta' || acc?.app === 'liderazgo' ? ' (te mandamos las mismas ligas).' : ' (las ligas nuevas reemplazan a las que no se han usado).'}${SIN_CORREO}</p>` }
+    : acc?.tipo === 'liga'
+    ? { clase: 'exito', icono: ICONOS.ok, titulo: '¡Listo! Tu liga sigue 6 meses más',
+      texto: `Tu racha, tu nivel y tus logros siguen contigo. Te mandamos la liga de entrada a <b>${esc(correoOculto(o.email))}</b>; también puedes entrar con tu correo:`,
+      extra: `<div class="botones t-centro"><a class="btn tinta" href="${esc(acc.ruta.replace(/liga\/$/, ''))}entrar/">Entrar a mi liga ${FLECHA}</a></div>` }
     : acc?.tipo === 'intento'
     ? { clase: 'exito', icono: ICONOS.ok, titulo: '¡Listo! Ya tienes más simulacros',
       texto: 'Tus simulacros completos adicionales ya están disponibles en tu cuenta.',

@@ -54,6 +54,8 @@ export function venceDe(inicio, compra = inicio) {
   if (new Date(compra).getTime() < CORTE_VIGENCIA) return ini + 365 * 864e5;
   const d = new Date(ini); d.setUTCMonth(d.getUTCMonth() + VIGENCIA_MESES); return d.getTime();
 }
+// La Liga sola siempre dura VIGENCIA_MESES (salió después del corte del año)
+const sumarVigencia = ini => { const d = new Date(ini); d.setUTCMonth(d.getUTCMonth() + VIGENCIA_MESES); return d.getTime(); };
 const MAX_RESULTADO = 60_000;   // bytes de JSON por resultado
 const MAX_HISTORIAL = 60;       // resultados que se guardan por compra
 const ILIMITADO = 9999;
@@ -160,7 +162,9 @@ export function crearSimulador(c) {
     return filas.map(f => ({ ...f, acceso: accesoDeItem(f.contenido) })).filter(f => f.acceso);
   }
   // Compra base = el simulador; 'intento' suma simulacros Medios y 'examen' suma exámenes completos
-  const esBase = x => x.acceso.tipo !== 'intento' && x.acceso.tipo !== 'examen';
+  // 'liga' renueva solo la Liga semanal: tampoco es base (no abre los simulacros)
+  const esBase = x => x.acceso.tipo !== 'intento' && x.acceso.tipo !== 'examen' && x.acceso.tipo !== 'liga';
+  const esLiga = x => x.acceso.tipo === 'liga';
 
   // La cookie puede ser de la compra del simulador o de un adicional: el acceso siempre lo da la compra base más reciente
   // del mismo correo (pagada y vigente). Devuelve { orden (base), vence } o null.
@@ -173,6 +177,28 @@ export function crearSimulador(c) {
     if (vence < ahora) return null;
     const ordenBase = base.orden_id === orden.id ? orden : await one(env, 'SELECT * FROM orders WHERE id = ?', base.orden_id);
     return { orden: ordenBase, vence };
+  }
+
+  // Acceso a la Liga semanal: el del simulador o, si ya venció, el de la Liga sola. Cada compra de la Liga suma
+  // VIGENCIA_MESES desde que termina lo anterior (el simulador o la Liga ya pagada), así que renovar antes no pierde días.
+  // Devuelve { orden, vence } (con el simulador vigente), { orden, vence, soloLiga: true } o null.
+  async function ligaConAcceso(env, orderId, ahora = Date.now()) {
+    const orden = await one(env, "SELECT * FROM orders WHERE id = ? AND estado = 'paid'", orderId);
+    if (!orden) return null;
+    const compras = await comprasDe(env, orden.email);
+    const base = compras.find(esBase);
+    const venceBase = base ? venceDe(base.paid_at || base.created_at, base.compra_at) : 0;
+    let fin = venceBase, ultima = null;
+    for (const l of compras.filter(esLiga).reverse()) {   // comprasDe trae primero la más nueva
+      fin = sumarVigencia(Math.max(Date.parse(l.paid_at || l.created_at), fin)); ultima = l;
+    }
+    if (base && venceBase >= ahora) {
+      const ordenBase = base.orden_id === orden.id ? orden : await one(env, 'SELECT * FROM orders WHERE id = ?', base.orden_id);
+      return { orden: ordenBase, vence: Math.max(venceBase, fin) };
+    }
+    if (!ultima || fin < ahora) return null;
+    const ordenLiga = ultima.orden_id === orden.id ? orden : await one(env, 'SELECT * FROM orders WHERE id = ?', ultima.orden_id);
+    return { orden: ordenLiga, vence: fin, soloLiga: true };
   }
 
   // Intentos por tipo: 'calentamiento', 'corto' (Medio) o 'examen' (Oficial). Un intento abandonado también cuenta:
@@ -212,10 +238,13 @@ export function crearSimulador(c) {
   async function puedeComprarIntento(env, email) { return (await comprasDe(env, email)).some(esBase); }
 
   // { orden, vence, dispositivo } si hay acceso; { cerrada: true } si este dispositivo se cerró (entró otro); o null
-  async function accesoDe(env, req, ahora = Date.now()) {
+  async function accesoDe(env, req, ahora = Date.now()) { return accesoCon(env, req, ahora, ordenConAcceso); }
+  // Igual, para la Liga semanal: también entra quien solo tiene la Liga vigente (soloLiga: true)
+  async function accesoLigaDe(env, req, ahora = Date.now()) { return accesoCon(env, req, ahora, ligaConAcceso); }
+  async function accesoCon(env, req, ahora, conAcceso) {
     const k = await cookieValida(env, req, ahora);
     if (!k) return null;
-    const [a, d] = await Promise.all([ordenConAcceso(env, k.orderId, ahora),
+    const [a, d] = await Promise.all([conAcceso(env, k.orderId, ahora),
       one(env, 'SELECT email, usado_at, revocado_at, motivo FROM simulador_dispositivos WHERE id = ? AND app = ?', k.dev, APP)]);
     if (!a || !d || d.email !== String(a.orden.email).toLowerCase()) return null;
     if (d.revocado_at) return { cerrada: true, motivo: d.motivo };
@@ -260,6 +289,8 @@ export function crearSimulador(c) {
       const a = await accesoDe(env, req);
       if (a?.cerrada) return sesionCerrada(a.motivo);
       if (a) { const resena = await mostrarResena(env, a); return appShell(a, resena, resena ? null : await franjaSiguiente(env, a)); }
+      // Solo con la Liga vigente (el simulador venció): su app abre la Liga. Con ?plan= ve la venta para volver a comprarlo.
+      if (!url.searchParams.has('plan')) { const l = await accesoLigaDe(env, req); if (l?.soloLiga) return irAlSimulador(null, true); }
       // La app instalada abre con ?app=1: sin sesión va a «Entrar con mi correo», no a la página de venta
       if (url.searchParams.get('app') === '1') return new Response(null, { status: 303, headers: { location: `${RUTA}/entrar/?app=1`, 'cache-control': 'no-store' } });
       return c.venta(env, req, url);
@@ -312,14 +343,14 @@ export function crearSimulador(c) {
     if (!t || t.revocado) return errorAcceso('invalido');
     // El token de descarga dura 7 días, pero el acceso al simulador dura 6 meses desde la compra:
     // un token vencido sigue demostrando la compra (la vigencia la decide la orden).
-    const a = await ordenConAcceso(env, t.order_id);
+    const a = await ligaConAcceso(env, t.order_id);
     if (!a) {
       const pagada = await one(env, "SELECT paid_at FROM orders WHERE id = ? AND estado = 'paid'", t.order_id);
       return errorAcceso(pagada ? 'vencido' : 'revocado');
     }
     const email = String(a.orden.email).toLowerCase();
-    const ya = await accesoDe(env, req);
-    if (ya && !ya.cerrada && String(ya.orden.email).toLowerCase() === email) return irAlSimulador();
+    const ya = await accesoLigaDe(env, req);
+    if (ya && !ya.cerrada && String(ya.orden.email).toLowerCase() === email) return irAlSimulador(null, ya.soloLiga);
     const ua = req.headers.get('user-agent') || '';
     if (req.method === 'HEAD') return paginaCodigo({ email });
     if (req.method === 'GET') {
@@ -329,7 +360,7 @@ export function crearSimulador(c) {
       if (!usado || (usado.includes('|') && !usado.split('|')[1].split(',').includes(APP))) {
         const nuevo = usado ? `${usado},${APP}` : `${new Date().toISOString()}|${APP}`;
         const r = await run(env, 'UPDATE download_tokens SET simulador_usado_at = ? WHERE id = ? AND COALESCE(simulador_usado_at, \'\') = ?', nuevo, t.id, usado);
-        if (r.meta.changes) return irAlSimulador(await cookieDe(env, a.orden.id, a.vence, await nuevoDispositivo(env, email, ua)));
+        if (r.meta.changes) return irAlSimulador(await cookieDe(env, a.orden.id, a.vence, await nuevoDispositivo(env, email, ua)), a.soloLiga);
       }
       return paginaCodigo({ email });
     }
@@ -351,7 +382,7 @@ export function crearSimulador(c) {
       }
       const usado = await run(env, 'UPDATE simulador_codigos SET usado_at = ? WHERE id = ? AND usado_at IS NULL', new Date().toISOString(), fila.id);
       if (!usado.meta.changes) return paginaCodigo({ email, error: 'Ese código ya se usó. Pide uno nuevo.' });
-      return irAlSimulador(await cookieDe(env, a.orden.id, a.vence, await nuevoDispositivo(env, email, ua)));
+      return irAlSimulador(await cookieDe(env, a.orden.id, a.vence, await nuevoDispositivo(env, email, ua)), a.soloLiga);
     }
     // accion=enviar: código nuevo al correo del dueño (el último es el único que vale)
     if (!(await dentroDelLimite(env, `sim-env-ip:${ip}`, 10, 600)) || !(await dentroDelLimite(env, `sim-env:${APP}:${await sha256(email)}`, 3, 600)))
@@ -372,7 +403,8 @@ export function crearSimulador(c) {
     return paginaCodigo({ email, escribir: true, enviado: true, codigoLocal: !env.RESEND_API_KEY && !env.CORREO ? cod : null });
   }
 
-  const irAlSimulador = cookie => new Response(null, { status: 303, headers: { location: `${RUTA}/`, 'cache-control': 'no-store', ...SIN_REFERER, ...(cookie ? { 'set-cookie': cookie } : {}) } });
+  // soloLiga: quien solo tiene la Liga vigente entra directo a ella
+  const irAlSimulador = (cookie, soloLiga) => new Response(null, { status: 303, headers: { location: soloLiga ? `${RUTA}/liga/` : `${RUTA}/`, 'cache-control': 'no-store', ...SIN_REFERER, ...(cookie ? { 'set-cookie': cookie } : {}) } });
 
   function paginaCodigo({ email, escribir = false, enviado = false, error = '', codigoLocal = null }) {
     const campo = 'width:100%;font:inherit;font-size:28px;letter-spacing:10px;text-align:center;padding:14px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card);color:var(--fg)';
@@ -403,12 +435,12 @@ export function crearSimulador(c) {
   function errorAcceso(motivo) {
     const t = {
       invalido: ['Enlace no válido', 'Revisa que hayas abierto el enlace completo de tu correo de compra. Si sigue sin funcionar, pide uno nuevo con el correo con el que compraste.'],
-      vencido: ['Tu acceso terminó', `El acceso al simulador dura ${VIGENCIA_TXT} desde la compra. Puedes volver a comprarlo en la tienda.`],
+      vencido: ['Tu acceso terminó', `El acceso al simulador dura ${VIGENCIA_TXT} desde la compra. Puedes volver a comprarlo o renovar solo la Liga semanal: tu racha, nivel y logros siguen en tu correo.`],
       revocado: ['Este acceso ya no está activo', 'Si crees que es un error, escríbenos a <a href="mailto:hola@vorka.mx">hola@vorka.mx</a> y lo revisamos.'],
     }[motivo];
     const extra = motivo === 'invalido'
       ? `<div class="botones t-centro"><a class="btn tinta" href="/descargas/reenviar">Pedir un enlace nuevo ${FLECHA}</a></div>`
-      : motivo === 'vencido' ? `<div class="botones t-centro"><a class="btn tinta" href="${RUTA}/">Ir a la tienda ${FLECHA}</a></div>` : '';
+      : motivo === 'vencido' ? `<div class="botones t-centro"><a class="btn tinta" href="${RUTA}/?plan=paquete#comprar">Volver a comprarlo ${FLECHA}</a><a class="btn blanco" href="${RUTA}/liga/#renovar">Renovar solo la Liga</a></div>` : '';
     return pagina({ titulo: `${t[0]} · ${c.titulo}`, ruta: `${RUTA}/`, noindex: true, status: motivo === 'invalido' ? 404 : 410, headers: SIN_REFERER,
       cuerpo: aviso({ clase: 'alerta', titulo: t[0], texto: t[1], extra }) });
   }
@@ -501,8 +533,8 @@ export function crearSimulador(c) {
     const ua = req.headers.get('user-agent') || '';
     // ?app=1: viene de la app instalada (su start_url); el formulario no tiene action, así que la dirección se conserva
     const desdeApp = new URL(req.url).searchParams.get('app') === '1';
-    const ya = await accesoDe(env, req);
-    if (ya && !ya.cerrada) return irAlSimulador();
+    const ya = await accesoLigaDe(env, req);
+    if (ya && !ya.cerrada) return irAlSimulador(null, ya.soloLiga);
     if (req.method !== 'POST') return paginaCorreo({});
     const o = req.headers.get('origin');
     if (o && o !== new URL(env.SITE_URL).origin && o !== new URL(req.url).origin) return paginaCorreo({ error: 'Solicitud inválida. Vuelve a abrir la app.' });
@@ -510,7 +542,7 @@ export function crearSimulador(c) {
     const email = String(f?.get('email') || '').trim().toLowerCase().slice(0, 200);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return paginaCorreo({ error: 'Escribe el correo con el que compraste.' });
     const ip = await sha256(req.headers.get('cf-connecting-ip') || 'local');
-    const base = async () => { const b = (await comprasDe(env, email)).find(esBase); return b ? ordenConAcceso(env, b.orden_id) : null; };
+    const base = async () => { const b = (await comprasDe(env, email)).find(x => esBase(x) || esLiga(x)); return b ? ligaConAcceso(env, b.orden_id) : null; };
     if (f.get('accion') === 'codigo') {
       if (!(await dentroDelLimite(env, `sim-cod-ip:${ip}`, 30, 600))) return paginaCorreo({ email, codigo: true, error: 'Demasiados intentos. Espera unos minutos.' });
       const cod = String(f.get('codigo') || '').replace(/\D/g, '');
@@ -525,7 +557,7 @@ export function crearSimulador(c) {
       if (!a) return errorAcceso('vencido');
       const usado = await run(env, 'UPDATE simulador_codigos SET usado_at = ? WHERE id = ? AND usado_at IS NULL', new Date().toISOString(), fila.id);
       if (!usado.meta.changes) return paginaCorreo({ email, error: 'Ese código ya se usó. Pide uno nuevo.' });
-      return irAlSimulador(await cookieDe(env, a.orden.id, a.vence, await nuevoDispositivo(env, email, ua, { app: desdeApp })));
+      return irAlSimulador(await cookieDe(env, a.orden.id, a.vence, await nuevoDispositivo(env, email, ua, { app: desdeApp })), a.soloLiga);
     }
     // accion=enviar
     if (!(await dentroDelLimite(env, `sim-env-ip:${ip}`, 10, 600)) || !(await dentroDelLimite(env, `sim-env:${APP}:${await sha256(email)}`, 3, 600)))
@@ -694,5 +726,5 @@ ${resena ? `<a class="sim-resena" href="${RUTA}/resena"><span>¿Te está sirvien
   }
 
   return { APP, RUTA, COOKIE, BANCO, nombre: c.nombre, titulo: c.titulo, planes: c.planes, slugIntento: c.slugIntento, slugExamen: c.slugExamen,
-    rutas, accesoDe, cookieAcceso, ordenConAcceso, cuentaIntentos, vistosDe, puedeComprarIntento, planDe, estudioVigente };
+    slugLiga: `${APP}-liga`, rutas, accesoDe, accesoLigaDe, cookieAcceso, ordenConAcceso, ligaConAcceso, cuentaIntentos, vistosDe, puedeComprarIntento, planDe, estudioVigente };
 }
