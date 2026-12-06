@@ -45,11 +45,12 @@ export async function rutasSimulador(req, env, url) {
     if (r) return g[2] ? r : Response.redirect(`${url.origin}/${g[1]}/gratis/`, 301);
   }
   // Liga semanal de cada examen (solo con el simulador comprado): /<simulador>/liga/ (liga.js). Antes de las universidades.
-  const lg = url.pathname.match(/^\/(simulador-[a-z0-9-]+)\/liga(\/?)$/);
+  // Dentro de la app: /<simulador>/liga/ es la pestaña Jugar y /<simulador>/liga/comunidad/ la pestaña Comunidad
+  const lg = url.pathname.match(/^\/(simulador-[a-z0-9-]+)\/liga(\/comunidad)?(\/?)$/);
   if (lg && (req.method === 'GET' || req.method === 'HEAD')) {
     const sim = simuladorDe(lg[1]);
-    const r = sim && await paginaLiga(env, sim, req);
-    if (r) return lg[2] ? r : Response.redirect(`${url.origin}/${lg[1]}/liga/`, 301);
+    const r = sim && await paginaLiga(env, sim, req, lg[2] ? 'comunidad' : 'jugar');
+    if (r) return lg[3] ? r : Response.redirect(`${url.origin}/${lg[1]}/liga${lg[2] || ''}/`, 301);
   }
   // Páginas de la PAA por universidad: /simulador-paa/<universidad>/
   const u = url.pathname.match(/^\/simulador-paa\/([a-z-]{2,30})(\/?)$/);

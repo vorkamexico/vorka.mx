@@ -681,6 +681,56 @@ export function crearSimulador(c) {
   }
 
   // ---------- la app (con acceso) ----------
+  // Barra de abajo de la app: Estudiar (los simulacros) · Jugar (la Liga) · Comunidad. Con la Liga sola, Estudiar lleva a
+  // volver a comprar el simulador (está cerrado y se nota).
+  const ICO_TAB = {
+    estudiar: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+    jugar: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    comunidad: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.3c3 .1 5.5 2.6 5.5 5.7"/>',
+    candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  };
+  const svgTab = k => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO_TAB[k]}</svg>`;
+  function navApp(tab, soloLiga = false) {
+    const it = (k, href, txt, extra = '') => `<a href="${href}"${tab === k ? ' aria-current="page"' : ''}${extra}>${svgTab(soloLiga && k === 'estudiar' ? 'candado' : k)}<span>${txt}</span></a>`;
+    return `<nav class="sim-tabs" aria-label="Secciones de tu simulador">${it('estudiar', soloLiga ? `${RUTA}/?plan=paquete#comprar` : `${RUTA}/`, 'Estudiar', soloLiga ? ' title="Los simulacros vienen con el simulador completo"' : '')}${it('jugar', `${RUTA}/liga/`, 'Jugar')}${it('comunidad', `${RUTA}/liga/comunidad/`, 'Comunidad')}</nav>`;
+  }
+  // Pantallas de la app que no son los simulacros (Jugar y Comunidad): mismo encabezado, misma barra de abajo, instalable
+  function paginaApp({ titulo, cuerpo, head = '', script = '', tab, soloLiga = false }) {
+    const n = nonce(), cab = seguridad(n);
+    const html = `<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(titulo)} · ${c.titulo}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBFAF8">
+<link rel="manifest" href="${RUTA}/manifest.webmanifest">
+<link rel="icon" href="${iconoDe(APP, 'icono-192')}" type="image/png">
+<link rel="apple-touch-icon" href="${iconoDe(APP, 'apple-180')}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/v3/vorka.css?v=${VERSION}">
+<link rel="stylesheet" href="${RUTA}/app.css?v=${V_CSS}">
+${head}
+</head>
+<body class="sim">
+<a class="saltar" href="#app">Saltar al contenido</a>
+<header class="sim-barra">
+  <a class="sim-marca" href="${soloLiga ? `${RUTA}/liga/` : `${RUTA}/`}" aria-label="${c.titulo}, inicio">${LOGO}<span>Simulador <b>${c.nombre}</b></span></a>
+</header>
+<main id="app" class="sim-main" tabindex="-1">${cuerpo}</main>
+<footer class="sim-pie"><a href="https://vorka.mx/" target="_blank" rel="noopener">Powered by <b>vorka.mx</b></a></footer>
+${navApp(tab, soloLiga)}
+${script ? `<script nonce="${n}">${script}</script>` : ''}
+</body>
+</html>`;
+    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...cab } });
+  }
+
   function appShell(a, resena = false, siguiente = null) {
     const n = nonce();
     const cab = seguridad(n);
@@ -718,6 +768,7 @@ ${resena ? `<a class="sim-resena" href="${RUTA}/resena"><span>¿Te está sirvien
   <div class="sim-cargando"><span class="sim-giro" aria-hidden="true"></span>Preparando tu simulador…</div>
 </main>
 <footer class="sim-pie"><a href="https://vorka.mx/" target="_blank" rel="noopener">Powered by <b>vorka.mx</b></a></footer>
+${navApp('estudiar')}
 <script nonce="${n}">window.SIM = ${JSON.stringify({ nombre: a.orden.nombre.split(' ')[0], app: APP, ruta: RUTA, os: OS, logo: LOGO, check: CHECK, flecha: FLECHA, icono: iconoDe(APP, 'icono-192'), color: colorDe(APP) }).replace(/</g, '\\u003c')};</script>
 <script src="${RUTA}/app.js?v=${V_JS}" defer></script>
 </body>
@@ -726,5 +777,5 @@ ${resena ? `<a class="sim-resena" href="${RUTA}/resena"><span>¿Te está sirvien
   }
 
   return { APP, RUTA, COOKIE, BANCO, nombre: c.nombre, titulo: c.titulo, planes: c.planes, slugIntento: c.slugIntento, slugExamen: c.slugExamen,
-    slugLiga: `${APP}-liga`, rutas, accesoDe, accesoLigaDe, cookieAcceso, ordenConAcceso, ligaConAcceso, cuentaIntentos, vistosDe, puedeComprarIntento, planDe, estudioVigente };
+    slugLiga: `${APP}-liga`, paginaApp, rutas, accesoDe, accesoLigaDe, cookieAcceso, ordenConAcceso, ligaConAcceso, cuentaIntentos, vistosDe, puedeComprarIntento, planDe, estudioVigente };
 }

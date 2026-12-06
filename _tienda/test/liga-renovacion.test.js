@@ -78,7 +78,7 @@ describe('Liga sola para renovar', () => {
     expect((await pedir('/simulador-paa/?plan=paquete', null, cookie)).status).toBe(200);   // puede volver a comprarlo
     const html = await (await pedir('/simulador-paa/liga/', null, cookie)).text();
     expect(html).toContain('"soloLiga":true');
-    expect(html).toContain('Vuelve a comprar el simulador');
+    expect(html).toContain('Volver a comprar el simulador completo');
     // En otro simulador no cuenta
     expect(await simuladorDe('simulador-unam').ligaConAcceso(env, l.id)).toBeNull();
   });
@@ -132,6 +132,6 @@ describe('Liga sola para renovar', () => {
     const html = await (await pedir('/simulador-paa/liga/', null, cookie)).text();
     expect(html).toContain('"liga":{"slug":"simulador-paa-liga","precio":"$99"}');
     expect(html).toContain('"soloLiga":false');
-    expect(html).toContain('Volver a mi simulador');
+    expect(html).toContain('<a href="/simulador-paa/">');   // Estudiar, abierto, en la barra de la app
   });
 });
