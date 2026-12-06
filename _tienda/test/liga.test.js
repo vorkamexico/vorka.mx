@@ -290,7 +290,14 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     const p = await ligasPanel(env);
     expect(p.resumen.activos).toBe(2);
     const diana = p.jugadores.find(j => j.nombre === 'Diana S.');
+    expect(diana).toMatchObject({ examenes: ['PAA'], oculto: false });
+    expect(diana.nivel).toBeGreaterThanOrEqual(1);
+    expect(JSON.stringify(p)).not.toMatch(/@/);                       // el panel nunca trae correos
+    expect((await ligasPanel(env, { q: 'diána' })).jugadores.map(j => j.nombre)).toEqual(['Diana S.']);
     await ocultarJugadorLiga(env, diana.id, { oculto: true });
+    const oc = await ligasPanel(env, { filtro: 'ocultos' });
+    expect(oc.jugadores.map(j => j.nombre)).toEqual(['Diana S.']);
+    expect(oc.resumen.ocultos).toBe(1);
     expect((await estado(a)).todos.map(x => x.n)).not.toContain('Diana S.');
     await expect(ocultarJugadorLiga(env, 'NOEXISTE22')).rejects.toThrow();
   });

@@ -63,12 +63,12 @@ const TEMAS = [
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/learn/herramientas/reducir-peso/': [/no pide cuenta/, /no se sube a Vorka/, /no hace el registro por ti/],
       '/learn/herramientas/foto-tramites/': [/no pide cuenta/, /no se sube a Vorka/, /no está ligada al IMSS/, /no hace el trámite por ti/] }, aviso: null, sinPesos: false },
-  { S: FIESTAS, X: ARTICULOS_FIESTAS, T: TEMA_FIESTAS, n: 1,
+  { S: FIESTAS, X: ARTICULOS_FIESTAS, T: TEMA_FIESTAS, n: 2,
     // Fuentes oficiales: comunicados de PROFECO en gob.mx y su Registro Público de Contratos de Adhesión
     oficiales: /^https:\/\/(www\.gob\.mx\/profeco|rpca\.profeco\.gob\.mx)\//,
-    llamado: { 'como-hacer-invitaciones-digitales': '/tienda/brindi/' },
+    llamado: { 'como-hacer-invitaciones-digitales': '/tienda/brindi/', 'invitacion-para-posada-navidena': '/tienda/brindi/posadas/' },
     // Lo que el llamado debe decir, leído de la ficha de Brindi (src/brindi.js)
-    dice: { '/tienda/brindi/': [/pagas solo al publicarla/, /sin instalar nada/, /no manda mensajes por ti/] },
+    dice: { '/tienda/brindi/': [/pagas solo al publicarla/, /sin instalar nada/, /no manda mensajes por ti/], '/tienda/brindi/posadas/': [/Gratis hasta 30 personas/, /sin crear cuenta/, /no manda mensajes por ti/] },
     aviso: AVISO_FIESTAS, sinPesos: true, seccionRevisada: ['2026-11-06', 'noviembre de 2026'] },
 ];
 

@@ -1183,7 +1183,7 @@ export function paginaPrograma(env, { cuenta }) {
         <div class="pv-m-saldo"><small>TU SALDO · PLATA 20%</small><b>180</b><em>= $180 MXN para usar en la tienda</em></div>
         <div class="pv-m-barra"><i></i></div>
         <div class="pv-m-stats"><div><b>23</b><span>Visitas</span></div><div><b>4</b><span>Compras</span></div><div><b>+50</b><span>Puntos</span></div></div>
-        <div class="pv-m-card"><i></i><div><b>Brindi · Posadas y eventos</b>vorka.mx/tienda/cupo/?ref=ANA</div><em>+10%</em></div>
+        <div class="pv-m-card"><i></i><div><b>Brindi · Invitaciones y eventos</b>vorka.mx/tienda/brindi/?ref=ANA</div><em>+10%</em></div>
         <div class="pv-m-card"><i></i><div><b>Mi meta: Simulador PAA</b>Te faltan 7 ventas</div></div>
         <div class="pv-m-tabs"><span>Inicio</span><span>Compartir</span><span>Metas</span><span>Actividad</span></div>
       </div></div>
