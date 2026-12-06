@@ -89,7 +89,7 @@ export const GRATIS = {
 };
 
 // Sirve para el simulacro: opción única, sin figura ni tabla y con todo el tutor (pista, pasos y regla)
-const sirve = r => Array.isArray(r.opciones) && r.opciones.length >= 3 && r.opciones.length <= 5 && Number.isInteger(r.correcta)
+export const sirve = r => Array.isArray(r.opciones) && r.opciones.length >= 3 && r.opciones.length <= 5 && Number.isInteger(r.correcta)
   && r.correcta >= 0 && r.correcta < r.opciones.length && !r.figura && !r.tabla && r.pista && Array.isArray(r.pasos) && r.pasos.length && r.regla;
 // Azar con semilla (mulberry32): el Reto Vorka (reto.js) vuelve a sacar las mismas 10 preguntas con la semilla del simulacro
 export const azarDe = semilla => { let a = semilla >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
@@ -180,7 +180,7 @@ export async function paginaGratis(env, sim) {
 
 <section class="sg-zona"><div class="marco sg-g">
   <div class="sg-quiz"><div class="sd-caja">${MOTOR.HTML}</div></div>
-  <div class="sg-lado">${tarjeta}</div>
+  <div class="sg-lado">${tarjeta}<a class="sg-liga" href="${RUTA}/liga/"><b>Liga semanal del ${esc(g.examen)}</b><span>Rondas de 5 preguntas, XP y un grupo que se reinicia cada lunes. Gratis.</span></a></div>
 </div></section>
 
 <section class="t-sec suave"><div class="marco">
@@ -225,5 +225,6 @@ export const CSS_GRATIS = `
 .sg-nota{margin-top:14px;color:var(--fg-2);font-size:15px;max-width:720px}
 .sg-botones{margin-top:18px}
 .sg-reto .lead a{color:var(--morado);font-weight:650}
+.sg-liga{display:grid;gap:3px;margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--pm);color:var(--fg);text-decoration:none}.sg-liga span{color:var(--fg-2);font-size:14.5px}.sg-liga:hover{border-color:var(--pm)}
 .sg-ligas{margin-top:22px;color:var(--fg-2);font-size:15px}.sg-ligas a{color:var(--morado)}
 `;

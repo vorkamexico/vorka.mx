@@ -928,6 +928,7 @@ export async function sitemapTienda(env) {
     ...Object.keys(UNIVERSIDADES_EXANI).map(k => `<url><loc>${SITIO}/simulador-exani-ii/${k}/</loc><priority>0.7</priority></url>`),   // EXANI-II por universidad
     ...Object.keys(UNIVERSIDADES_EXCOBA).map(k => `<url><loc>${SITIO}/simulador-excoba/${k}/</loc><priority>0.7</priority></url>`),   // EXCOBA por universidad
     `<url><loc>${SITIO}/reto/</loc><priority>0.7</priority></url>`,   // Reto Vorka (simulador/reto.js)
+    `<url><loc>${SITIO}/liga/</loc><priority>0.6</priority></url>`,   // Liga Vorka (simulador/liga.js)
     // Simulacro gratis de 10 preguntas (simulador/gratis.js): uno por simulador a la venta
     ...Object.keys(GRATIS).filter(app => ps.some(p => p.contenido.acceso?.app === app)).map(app => `<url><loc>${SITIO}/${app}/gratis/</loc><priority>0.8</priority></url>`),
     // PIENSE II por escuela: solo cuando el simulador está a la venta
