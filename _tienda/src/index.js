@@ -24,7 +24,7 @@ import { recordarOrden, retomarPago, recordatoriosAutomaticos } from './recordat
 import { recordatoriosOxxo } from './recordatorio-oxxo.js';
 import { apiCarrito, paginaCarrito } from './carrito.js';
 import { rutasSimulador, simuladores } from './simulador/index.js';
-import { crearReto, jugarReto, paginaReto, paginaRetoInicio, premiosRetos } from './simulador/reto.js';
+import { crearReto, jugarReto, paginaReto, paginaRetoInicio, premiosRetos, retosPanel, borrarJugadaReto, borrarRetoPanel } from './simulador/reto.js';
 import { recordatoriosEstudio } from './simulador/estudio.js';
 import { rutasLearn } from './simulador/guias.js';
 import { rutasLearnExtra } from './learn/extra.js';
@@ -145,6 +145,10 @@ export class Admin extends WorkerEntrypoint {
   decidirResena(id, d) { return decidirResena(this.env, id, d || {}); }
   resenasPorAprobar() { return resenasPorAprobar(this.env); }
   puntajes() { return puntajesPanel(this.env); }
+  // Reto Vorka (simulador/reto.js): resumen, retos recientes con su tabla, quitar un nombre o borrar un reto completo
+  retos() { return retosPanel(this.env); }
+  borrarJugadaReto(id, d) { return borrarJugadaReto(this.env, Number(id), d || {}); }
+  borrarReto(id, d) { return borrarRetoPanel(this.env, String(id || ''), d || {}); }
   // Tests (vocacional y proyecto social): embudo por producto (inició, mitad, terminó, dejó correo, vio candado, abrió el
   // pago, compró, con cupón, recuperadas por el correo) y borrar las respuestas de un correo (ARCO)
   metricasTests(f) { return metricasTests(this.env, f || {}); }
