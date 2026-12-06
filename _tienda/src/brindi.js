@@ -396,8 +396,9 @@ const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('br')}
 .br-demo{display:grid;gap:4px;background:var(--card);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;border:1px solid var(--line);padding-bottom:14px}
 .br-demo img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}.br-demo b,.br-demo span{padding:0 16px}.br-demo b{font-size:16px;margin-top:8px}.br-demo span{color:var(--fg-2);font-size:14px}.br-demo .flecha{color:var(--br-vino-t);font-weight:700}
 .br-planes{display:grid;gap:16px;align-items:start}
-.br-plan-gratis{display:grid;gap:14px;margin:0 0 16px;align-items:center}.br-plan-gratis ul{margin:0}.br-plan-gratis .btn{justify-self:start}
-@media(min-width:900px){.br-plan-gratis{grid-template-columns:1fr 1.6fr auto;gap:28px}.br-plan-gratis ul{columns:2;column-gap:22px}.br-plan-gratis ul li{break-inside:avoid}}
+/* la tarjeta Gratis va a lo ancho: gana a planesParejos (display:flex!important en .br-plan) con un selector más específico */
+.br-plan.br-plan-gratis{display:grid!important;gap:14px;margin:0 0 16px;align-items:center}.br-plan.br-plan-gratis ul{margin:0}.br-plan.br-plan-gratis .btn{justify-self:start}
+@media(min-width:900px){.br-plan.br-plan-gratis{grid-template-columns:1fr 1.6fr auto;gap:28px}.br-plan.br-plan-gratis ul{columns:2;column-gap:22px}.br-plan.br-plan-gratis ul li{break-inside:avoid}}
 @media(min-width:700px){.br-planes{grid-template-columns:repeat(2,1fr);gap:22px}}
 .br-plan{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:8px}
 .br-plan.rec{border-color:var(--br-vino-t);box-shadow:0 24px 50px -28px rgba(138,46,74,.6)}
