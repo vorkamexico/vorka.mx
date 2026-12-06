@@ -359,7 +359,7 @@ export async function paginaVentaSimulador(sim, v, env, req, url) {
     ...(q.para?.length ? [{ p: '¿Para quién es?', html: `<ul class="sv-para">${q.para.map(([t, d]) => `<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ul>` }] : []),
     ...v.faq,
   ];
-  return pagina({ entrar: { url: '/descargas/reenviar?para=simulador', app: sim.titulo },
+  return pagina({ entrar: { url: `${RUTA}/entrar/`, app: sim.titulo },
     titulo: v.tituloSEO, ruta: `${RUTA}/`, descripcion: v.descripcion, imagen: v.og,
     headers: cookie ? { 'set-cookie': cookie } : {},
     script: (prod ? SCRIPT_COMPRA : '') + (prueba ? prueba.js : '') + UNI_PENDIENTE,
@@ -418,7 +418,7 @@ ${v.despuesHero || ''}
 <section class="t-sec" id="ayuda"><div class="marco sv-dos">
   <div class="sv-dos-t sv-pegado">
     <h2 class="h2">${esc(v.faqTitulo)}</h2>
-    <div class="sv-ya"><p><b>¿Ya lo compraste o te lo regalaron?</b> Entra con el botón de tu correo. Si cambiaste de dispositivo o no encuentras el correo, te mandamos un enlace nuevo.</p><a class="btn blanco chico" href="/descargas/reenviar">Recibir mi enlace ${FLECHA}</a></div>
+    <div class="sv-ya"><p><b>¿Ya lo compraste o te lo regalaron?</b> Entra con el correo de tu compra: te mandamos un código de 6 dígitos, sin contraseñas.</p><a class="btn blanco chico" href="${RUTA}/entrar/">Entrar a mi simulador ${FLECHA}</a></div>
   </div>
   <div class="t-faq">${faqPagina.map(f => `<details><summary>${esc(f.p)}</summary><div>${f.html || esc(f.r)}</div></details>`).join('')}</div>
 </div></section>

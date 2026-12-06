@@ -30,14 +30,14 @@ import { one, all, run, json, fail, enc, hex, iguales, aleatorio, sha256, correo
 import { hashToken } from '../entrega.js';
 import { pagina, aviso, nonce, seguridad, esc } from '../paginas.js';
 import { dentroDelLimite } from '../modelo.js';
-import { enviar, marco, boton, P } from '../correo.js';
+import { enviar, marco, boton, P, SOPORTE } from '../correo.js';
 import { FLECHA, CHECK, LOGO, VERSION } from '../marco.generado.js';
 import { APP_JS, APP_CSS } from './cliente.generado.js';
 import { crearDiagnostico } from './diagnostico.js';
 import { manifiesto, serviceWorker, iconoDe, colorDe } from './instalable.js';
 import { crearEstudio, tieneEstudio } from './estudio.js';
 import { VIDEOS } from './videos.generado.js';
-import { loboValido } from './lobo.js';
+import { loboValido, loboSVG } from './lobo.js';
 import { codigoDe, saldoDe, nivelActual } from '../puntos.js';
 import { NIVELES } from '../puntos-reglas.js';
 import { PCT_REFERIDO } from '../descuentos.js';
@@ -72,6 +72,8 @@ function etiquetaDe(ua = '') {
   return nav ? `${so} · ${nav}` : so;
 }
 const OS = 'https://os.vorka.mx'; // boletín de la Revista Sparks
+// Nombre corto de cada simulador para el aviso «tu correo tiene otro simulador»
+const NOMBRE_SIM = { paa: 'PAA', unam: 'UNAM', ipn: 'IPN', 'exani-ii': 'EXANI-II', excoba: 'EXCOBA', ecoems: 'ECOEMS', 'prepa-ug': 'prepa UG', 'piense-ii': 'PIENSE II' };
 const SIN_REFERER = { 'referrer-policy': 'no-referrer' };
 const versionDe = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
 const V_JS = versionDe(APP_JS), V_CSS = versionDe(APP_CSS);
@@ -406,21 +408,10 @@ export function crearSimulador(c) {
   // soloLiga: quien solo tiene la Liga vigente entra directo a ella
   const irAlSimulador = (cookie, soloLiga) => new Response(null, { status: 303, headers: { location: soloLiga ? `${RUTA}/liga/` : `${RUTA}/`, 'cache-control': 'no-store', ...SIN_REFERER, ...(cookie ? { 'set-cookie': cookie } : {}) } });
 
+  // Enlace del correo que ya se usó: confirma con un código al correo del dueño (misma pantalla que /entrar/)
   function paginaCodigo({ email, escribir = false, enviado = false, error = '', codigoLocal = null }) {
-    const campo = 'width:100%;font:inherit;font-size:28px;letter-spacing:10px;text-align:center;padding:14px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card);color:var(--fg)';
-    const err = error ? `<p class="t-nota" role="alert" style="color:var(--er);margin-top:14px">${esc(error)}</p>` : '';
-    const pedir = `<form method="post" style="margin-top:22px"><input type="hidden" name="accion" value="enviar"><button class="btn ${escribir ? 'blanco' : 'tinta'}" type="submit">${escribir ? 'Mandar otro código' : 'Enviarme el código'} ${FLECHA}</button></form>`;
-    const form = `<form method="post" style="margin-top:22px;max-width:320px;margin-left:auto;margin-right:auto"><input type="hidden" name="accion" value="codigo">
-      <label class="vh" for="codigo">Código de 6 dígitos</label><input id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus style="${campo}" placeholder="000000">
-      <button class="btn tinta" type="submit" style="margin-top:12px;width:100%">Entrar al simulador</button></form>`;
-    const local = codigoLocal ? `<p class="t-nota">Modo local, sin correo: tu código es <b>${codigoLocal}</b>.</p>` : '';
     // same-origin (no no-referrer): la liga no sale a otros sitios y el formulario manda su Origin (con no-referrer llega "null")
-    return pagina({ titulo: `Confirma que eres tú · ${c.titulo}`, ruta: `${RUTA}/`, noindex: true, headers: { 'cache-control': 'no-store', 'referrer-policy': 'same-origin' },
-      cuerpo: aviso({ titulo: escribir ? 'Escribe tu código' : 'Confirma que eres tú',
-        texto: escribir
-          ? `${enviado ? 'Te mandamos' : 'Mandamos'} un código de 6 dígitos a <b>${esc(correoOculto(email))}</b>. Vence en ${CODIGO_MIN} minutos.`
-          : `Esta liga ya se usó para entrar. Para abrir tu ${esc(c.titulo)} en este dispositivo, te mandaremos un código a <b>${esc(correoOculto(email))}</b>. Cada cuenta funciona en máximo ${MAX_DISPOSITIVOS} dispositivos.`,
-        extra: `${err}${local}${escribir ? form : ''}${pedir}` }) });
+    return pantallaEntrar({ paso: escribir ? 'codigo' : 'confirmar', email, enviado, error, codigoLocal, conEmail: false, ruta: `${RUTA}/`, titulo: `Confirma que eres tú · ${c.titulo}` });
   }
 
   function sesionCerrada(motivo) {
@@ -434,12 +425,12 @@ export function crearSimulador(c) {
 
   function errorAcceso(motivo) {
     const t = {
-      invalido: ['Enlace no válido', 'Revisa que hayas abierto el enlace completo de tu correo de compra. Si sigue sin funcionar, pide uno nuevo con el correo con el que compraste.'],
+      invalido: ['Enlace no válido', 'Revisa que hayas abierto el enlace completo de tu correo de compra. Si sigue sin funcionar, entra con tu correo: te mandamos un código de 6 dígitos.'],
       vencido: ['Tu acceso terminó', `El acceso al simulador dura ${VIGENCIA_TXT} desde la compra. Puedes volver a comprarlo o renovar solo la Liga semanal: tu racha, nivel y logros siguen en tu correo.`],
       revocado: ['Este acceso ya no está activo', 'Si crees que es un error, escríbenos a <a href="mailto:hola@vorka.mx">hola@vorka.mx</a> y lo revisamos.'],
     }[motivo];
     const extra = motivo === 'invalido'
-      ? `<div class="botones t-centro"><a class="btn tinta" href="/descargas/reenviar">Pedir un enlace nuevo ${FLECHA}</a></div>`
+      ? `<div class="botones t-centro"><a class="btn tinta" href="${RUTA}/entrar/">Entrar con mi correo ${FLECHA}</a></div>`
       : motivo === 'vencido' ? `<div class="botones t-centro"><a class="btn tinta" href="${RUTA}/?plan=paquete#comprar">Volver a comprarlo ${FLECHA}</a><a class="btn blanco" href="${RUTA}/liga/#renovar">Renovar solo la Liga</a></div>` : '';
     return pagina({ titulo: `${t[0]} · ${c.titulo}`, ruta: `${RUTA}/`, noindex: true, status: motivo === 'invalido' ? 404 : 410, headers: SIN_REFERER,
       cuerpo: aviso({ clase: 'alerta', titulo: t[0], texto: t[1], extra }) });
@@ -577,26 +568,112 @@ export function crearSimulador(c) {
         return paginaCorreo({ email, error: 'No pudimos mandar el código. Intenta de nuevo en un momento.' });
       }
       if (!env.RESEND_API_KEY && !env.CORREO) codigoLocal = cod;
-    }
+    } else await avisarOtroSimulador(env, email);
     return paginaCorreo({ email, codigo: true, enviado: true, codigoLocal });
   }
 
+  // Pidió entrar a ESTE simulador con un correo que no lo tiene, pero sí tiene otro: le avisamos por correo cuál tiene y dónde
+  // entrar. La página responde igual (no revela qué compró nadie); sin ninguna compra de simuladores no se manda nada.
+  async function avisarOtroSimulador(env, email) {
+    const filas = await all(env, `SELECT DISTINCT p.nombre, p.contenido FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id
+      WHERE o.email = ? AND o.estado = 'paid' AND o.regalo = 0 AND p.contenido LIKE '%"app":"simulador%'`, email).catch(() => []);
+    const apps = new Map();
+    for (const f of filas) {
+      let a; try { a = JSON.parse(f.contenido || '{}').acceso; } catch { continue; }
+      if (!a || ['intento', 'examen', 'liga'].includes(a.tipo)) continue;
+      for (const x of Array.isArray(a.apps) ? a.apps : [a.app]) if (/^simulador-[a-z0-9-]+$/.test(x || '') && x !== APP && !apps.has(x))
+        apps.set(x, NOMBRE_SIM[x.replace(/^simulador-/, '')] || x.replace(/^simulador-/, '').toUpperCase());
+    }
+    if (!apps.size) return;
+    const lista = [...apps].map(([app, n]) => ({ n: `Simulador ${n}`, url: `${env.SITE_URL}/${app}/entrar/` }));
+    try {
+      await enviar(env, { para: email, asunto: `Tu correo tiene el ${lista[0].n}, no el ${c.titulo}`, idempotencia: `sim-otro-${aleatorio(8)}`,
+        html: marco(`Entra a tu ${lista.length === 1 ? lista[0].n : 'simulador'}`, `<p style="${P}">Pediste entrar al <b>${esc(c.titulo)}</b> con este correo, pero tu compra es de otro simulador. Entra aquí con este mismo correo:</p>${lista.map(x => boton(x.url, `Entrar al ${x.n}`)).join('')}<p style="${P}">Si querías el ${esc(c.titulo)}, lo encuentras en <a href="${env.SITE_URL}${RUTA}/" style="color:#6b2a85;text-decoration:underline">vorka.mx${RUTA}</a>. Si no fuiste tú, ignora este correo.</p>`, { etiqueta: 'Simulador' }),
+        texto: `Pediste entrar al ${c.titulo} con este correo, pero tu compra es de otro simulador. Entra aquí con este mismo correo:\n\n${lista.map(x => `${x.n}: ${x.url}`).join('\n')}\n\nSi no fuiste tú, ignora este correo.` });
+    } catch (e) { console.error('simulador: aviso de otro simulador', e?.message); }
+  }
+
   function paginaCorreo({ email = '', codigo = false, enviado = false, error = '', codigoLocal = null }) {
-    const campo = 'width:100%;font:inherit;padding:14px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card);color:var(--fg)';
-    const err = error ? `<p class="t-nota" role="alert" style="color:var(--er);margin-top:14px">${esc(error)}</p>` : '';
-    const local = codigoLocal ? `<p class="t-nota">Modo local, sin correo: tu código es <b>${codigoLocal}</b>.</p>` : '';
-    const pedir = `<form method="post" style="margin-top:22px;max-width:340px;margin-left:auto;margin-right:auto"><input type="hidden" name="accion" value="enviar">
-      <label class="vh" for="email">Correo de tu compra</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required ${codigo ? '' : 'autofocus'} value="${esc(email)}" placeholder="tu@correo.com" style="${campo}">
-      <button class="btn ${codigo ? 'blanco' : 'tinta'}" type="submit" style="margin-top:12px;width:100%">${codigo ? 'Mandar otro código' : 'Enviarme un código'}</button></form>`;
-    const form = codigo ? `<form method="post" style="margin-top:22px;max-width:340px;margin-left:auto;margin-right:auto"><input type="hidden" name="accion" value="codigo"><input type="hidden" name="email" value="${esc(email)}">
-      <label class="vh" for="codigo">Código de 6 dígitos</label><input id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus style="${campo};font-size:28px;letter-spacing:10px;text-align:center" placeholder="000000">
-      <button class="btn tinta" type="submit" style="margin-top:12px;width:100%">Entrar al simulador</button></form>` : '';
-    return pagina({ titulo: `Entrar · ${c.titulo}`, ruta: `${RUTA}/entrar/`, noindex: true, headers: { 'cache-control': 'no-store', 'referrer-policy': 'same-origin' },
-      cuerpo: aviso({ titulo: codigo ? 'Escribe tu código' : `Entra a tu ${esc(c.titulo)}`,
-        texto: codigo
-          ? `Si <b>${esc(correoOculto(email))}</b> tiene acceso al ${esc(c.titulo)}, ${enviado ? 'le mandamos' : 'le mandaremos'} un código de 6 dígitos. Vence en ${CODIGO_MIN} minutos.`
-          : `Escribe el correo con el que compraste y te mandamos un código para entrar. Cada cuenta funciona en máximo ${MAX_DISPOSITIVOS} dispositivos.`,
-        extra: `${err}${local}${form}${pedir}<p class="t-nota" style="margin-top:22px">¿No tienes acceso? <a href="${RUTA}/">Conoce el ${esc(c.titulo)}</a></p>` }) });
+    return pantallaEntrar({ paso: codigo ? 'codigo' : 'correo', email, enviado, error, codigoLocal, conEmail: true, ruta: `${RUTA}/entrar/`, titulo: `Entrar · ${c.titulo}` });
+  }
+
+  // ---------- pantalla de entrada (vorka.mx/<simulador>/entrar/ y enlace del correo ya usado) ----------
+  // paso: 'correo' (pide el correo) · 'codigo' (6 cajas, se envía solo al llenarlas) · 'confirmar' (el enlace ya se usó).
+  // Sin JavaScript sigue funcionando: el campo del código es un input normal y las cajas solo lo pintan.
+  // conEmail: el flujo de /entrar/ manda el correo en cada formulario; el del enlace lo saca del token.
+  function pantallaEntrar({ paso, email = '', enviado = false, error = '', codigoLocal = null, conEmail, ruta, titulo }) {
+    const color = colorDe(RUTA.slice(1)), oc = email ? esc(correoOculto(email)) : '';
+    const hEmail = conEmail ? `<input type="hidden" name="email" value="${esc(email)}">` : '';
+    const err = error ? `<p class="en-err" role="alert">${esc(error)}</p>` : '';
+    const dom = String(email).split('@')[1] || '';
+    const buzon = /^(gmail|googlemail)\.com$/.test(dom) ? ['Abrir Gmail', 'https://mail.google.com/mail/u/0/#search/' + encodeURIComponent(`"código para entrar"`)]
+      : /^(outlook|hotmail|live|msn)\.(com|es|com\.mx)$/.test(dom) ? ['Abrir Outlook', 'https://outlook.live.com/mail/0/']
+      : /^yahoo\.(com|com\.mx|es)$/.test(dom) ? ['Abrir Yahoo Mail', 'https://mail.yahoo.com/']
+      : /^(icloud|me|mac)\.com$/.test(dom) ? ['Abrir iCloud Mail', 'https://www.icloud.com/mail/'] : null;
+    const otro = (txt, clase = 'en-bt2') => `<form method="post" class="en-otro"><input type="hidden" name="accion" value="enviar">${hEmail}<button class="${clase}" type="submit"${enviado && clase === 'en-bt2' ? ' data-espera="45"' : ''}>${txt}</button></form>`;
+    let cab, cuerpo;
+    if (paso === 'correo') {
+      cab = [`Entra a tu ${esc(c.titulo)}`, 'Escribe el correo de tu compra. Te mandamos un código de 6 dígitos para entrar, sin contraseñas.'];
+      cuerpo = `<form method="post" class="en-form" novalidate><input type="hidden" name="accion" value="enviar">
+        <label class="en-lbl" for="email">Correo de tu compra</label>
+        <input class="en-in" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required autofocus value="${esc(email)}" placeholder="tu@correo.com"${error ? ' aria-invalid="true"' : ''}>
+        ${err}<button class="en-bt" type="submit">Enviarme mi código</button></form>
+        <p class="en-nota">Tu avance, tu racha y tu lobito se guardan en tu cuenta. Funciona en hasta ${MAX_DISPOSITIVOS} dispositivos.</p>`;
+    } else if (paso === 'confirmar') {
+      cab = ['Confirma que eres tú', `Este enlace ya se usó para entrar. Para abrir tu ${esc(c.titulo)} en este dispositivo, te mandamos un código a <b>${oc}</b>.`];
+      cuerpo = `${err}${otro('Enviarme mi código', 'en-bt')}<p class="en-nota">Funciona en hasta ${MAX_DISPOSITIVOS} dispositivos. El código vence en ${CODIGO_MIN} minutos.</p>`;
+    } else {
+      cab = ['Revisa tu correo', conEmail
+        ? `Si <b>${oc}</b> tiene el ${esc(c.titulo)}, ${enviado ? 'ya te llegó' : 'te llega'} un código de 6 dígitos. Vence en ${CODIGO_MIN} minutos.`
+        : `${enviado ? 'Te mandamos' : 'Mandamos'} un código de 6 dígitos a <b>${oc}</b>. Vence en ${CODIGO_MIN} minutos.`];
+      cuerpo = `<form method="post" class="en-form" id="en-codigo"><input type="hidden" name="accion" value="codigo">${hEmail}
+        <label class="en-lbl" for="codigo">Código de 6 dígitos</label>
+        <div class="en-cod"><input class="en-in" id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus placeholder="000000"${error ? ' aria-invalid="true"' : ''}><div class="en-cajas" aria-hidden="true">${'<span></span>'.repeat(6)}</div></div>
+        ${err}${codigoLocal ? `<p class="en-nota">Modo local, sin correo: tu código es <b>${codigoLocal}</b>.</p>` : ''}
+        <button class="en-bt" type="submit">Entrar</button></form>
+        ${buzon ? `<a class="en-bt2 en-buzon" href="${buzon[1]}" target="_blank" rel="noopener">${buzon[0]}</a>` : ''}
+        ${otro('Mandar otro código')}
+        <p class="en-nota">Búscalo como «código para entrar al ${esc(c.titulo)}». Si no está, revisa Spam o Promociones.${conEmail ? ` <a href="${RUTA}/entrar/" data-otro>Usar otro correo</a>` : ''}</p>`;
+    }
+    const css = `<style>
+.en{--pm:${color};min-height:calc(100svh - 160px);display:grid;place-items:start center;padding:28px 18px 48px;background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--pm) 10%,transparent),transparent 70%)}
+.en-caja{width:100%;max-width:420px;background:var(--card,#fff);border:1px solid var(--line,#e7e3e8);border-radius:28px;padding:26px 22px 24px;box-shadow:0 30px 60px -40px rgba(40,20,50,.35)}
+.en-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.en-ico{width:52px;height:52px;border-radius:14px;flex:none;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--pm) 70%,transparent)}
+.en-app{font-size:15px;font-weight:700;line-height:1.2}.en-app small{display:block;font-weight:500;font-size:13px;color:var(--fg-2,#6f6a72)}
+.en-lobo{margin-left:auto;width:64px;height:64px}.en-lobo .lobo{width:64px;height:64px}
+.en h1{font-size:clamp(26px,7vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+.en-sub{margin:0 0 20px;color:var(--fg-2,#5f5a63);font-size:15.5px;line-height:1.5}.en-sub b{color:var(--fg,#141114);font-weight:600}
+.en-form{display:grid;gap:8px}.en-lbl{font-size:14px;font-weight:600}
+.en-in{width:100%;font:inherit;font-size:17px;padding:15px 16px;border-radius:16px;border:1.5px solid var(--line-2,#d9d4db);background:var(--bg,#fff);color:var(--fg,#141114);transition:border-color .15s,box-shadow .15s}
+.en-in:focus{outline:none;border-color:#6B2A85;box-shadow:0 0 0 4px rgba(107,42,133,.14)}.en-in[aria-invalid=true]{border-color:var(--er,#b02a30)}
+.en-bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:8px;border:0;border-radius:16px;background:#6B2A85;color:#fff;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer;box-shadow:0 12px 24px -14px rgba(107,42,133,.8);transition:transform .1s,background .15s}
+.en-bt:hover{background:#5a2270}.en-bt:active{transform:scale(.985)}.en-bt[disabled]{opacity:.7;cursor:progress}
+.en-bt2{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;border:1.5px solid var(--line-2,#d9d4db);border-radius:16px;background:transparent;color:var(--fg,#141114);font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.en-bt2[disabled]{color:var(--fg-2,#8b8790);cursor:default}.en-otro{margin:0}
+.en-err{margin:2px 0 0;color:var(--er,#b02a30);font-size:14px;font-weight:500}
+.en-nota{margin:16px 0 0;font-size:13.5px;line-height:1.5;color:var(--fg-2,#6f6a72)}.en-nota a,.en-pie a{color:#6B2A85;font-weight:600}
+.en-cod{position:relative}
+.en-cod.js .en-in{position:absolute;inset:0;opacity:0;font-size:16px;letter-spacing:0;caret-color:transparent;z-index:1;cursor:text}
+.en-cajas{display:none}.en-cod.js .en-cajas{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.en-cajas span{height:60px;border-radius:14px;border:1.5px solid var(--line-2,#d9d4db);background:var(--bg,#fff);display:grid;place-items:center;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+.en-cajas span.on{border-color:#6B2A85;box-shadow:0 0 0 4px rgba(107,42,133,.14)}.en-cajas span.lleno{border-color:color-mix(in srgb,#6B2A85 45%,var(--line-2,#d9d4db))}
+.en-cod.mal .en-cajas span{border-color:var(--er,#b02a30)}
+.en-cod:not(.js) .en-in{font-size:26px;letter-spacing:10px;text-align:center}
+.en-pie{max-width:420px;margin:18px auto 0;text-align:center;font-size:14px;line-height:1.6;color:var(--fg-2,#6f6a72)}
+@media (prefers-reduced-motion:reduce){.en-bt,.en-in,.en-cajas span{transition:none}}
+</style>`;
+    const js = `(()=>{const b=document.querySelector('.en-cod');if(b){const i=b.querySelector('input'),cs=[...b.querySelectorAll('.en-cajas span')],f=b.closest('form');b.classList.add('js');if(${error ? 'true' : 'false'})b.classList.add('mal');
+const pinta=()=>{const v=i.value.replace(/\\D/g,'').slice(0,6);if(v!==i.value)i.value=v;cs.forEach((c,k)=>{c.textContent=v[k]||'';c.classList.toggle('lleno',!!v[k]);c.classList.toggle('on',document.activeElement===i&&k===Math.min(v.length,5))});if(v.length===6&&!f.dataset.va){f.dataset.va='1';b.classList.remove('mal');const bt=f.querySelector('.en-bt');bt.disabled=true;bt.textContent='Entrando…';f.submit()}};
+i.addEventListener('input',()=>{b.classList.remove('mal');pinta()});i.addEventListener('focus',pinta);i.addEventListener('blur',pinta);i.value='';pinta()}
+document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',()=>{const bt=f.querySelector('button[type=submit]');if(bt&&f.id!=='en-codigo'){setTimeout(()=>{bt.disabled=true;bt.textContent='Enviando…'},0)}}));
+const o=document.querySelector('[data-otro]');if(o&&/app=1/.test(location.search))o.href=location.pathname+'?app=1';
+const e=document.querySelector('[data-espera]');if(e){let s=+e.dataset.espera;const t0=e.textContent;e.disabled=true;const tic=()=>{if(s<=0){e.disabled=false;e.textContent=t0;return}e.textContent=t0+' en 0:'+String(s).padStart(2,'0');s--;setTimeout(tic,1000)};tic()}})();`;
+    return pagina({ titulo, ruta, noindex: true, headers: { 'cache-control': 'no-store', 'referrer-policy': 'same-origin' }, head: css, script: js,
+      cuerpo: `<div class="en"><div><div class="en-caja">
+        <div class="en-top"><img class="en-ico" src="${iconoDe(APP, 'icono-192')}" width="52" height="52" alt=""><div class="en-app">${esc(c.titulo)}<small>Vorka México</small></div><div class="en-lobo">${loboSVG({ mentor: true, animo: paso === 'codigo' ? 'pensando' : 'feliz', ansioso: true })}</div></div>
+        <h1>${cab[0]}</h1><p class="en-sub">${cab[1]}</p>${cuerpo}</div>
+        <p class="en-pie">¿Todavía no lo tienes? <a href="${RUTA}/">Conoce el ${esc(c.titulo)}</a><br>¿No te llega el código? <a href="${SOPORTE.whatsapp}?text=${encodeURIComponent(`Hola Vorka, no puedo entrar a mi ${c.titulo}.`)}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p></div></div>` });
   }
 
   // Abre un simulacro: retoma el abierto o gasta un intento y arma los reactivos en el servidor

@@ -237,7 +237,7 @@ ${lista(items.map(i => esc(i.nombre) + (i.cantidad > 1 ? ` × ${i.cantidad}` : '
 ${boton(url, boton_)}
 <p style="${P}">${extra.cortesiaHasta ? esc(linea2Final) : linea2}</p>${tambien.map(t => `\n${boton(t.url, t.boton)}`).join('')}
 ${sig.html}
-<p style="${P}">Si el botón deja de funcionar o cambias de dispositivo, pide un enlace nuevo en <a href="${env.SITE_URL}/descargas/reenviar" style="color:#6b2a85;text-decoration:underline">vorka.mx/descargas/reenviar</a> con este mismo correo.</p>
+<p style="${P}">${/^simulador-/.test(acceso.app) ? `Si cambias de celular o computadora, entra en <a href="${env.SITE_URL}/${acceso.app}/entrar/" style="color:#6b2a85;text-decoration:underline">vorka.mx/${acceso.app}/entrar</a> con este mismo correo: te mandamos un código de 6 dígitos.` : `Si el botón deja de funcionar o cambias de dispositivo, pide un enlace nuevo en <a href="${env.SITE_URL}/descargas/reenviar" style="color:#6b2a85;text-decoration:underline">vorka.mx/descargas/reenviar</a> con este mismo correo.`}</p>
 <p style="${P}">¿Algún problema? Escríbenos a <a href="mailto:${SOPORTE.correo}" style="color:#6b2a85;text-decoration:underline">${SOPORTE.correo}</a> o por <a href="${SOPORTE.whatsapp}" style="color:#6b2a85;text-decoration:underline">WhatsApp</a> y lo resolvemos.</p>
 <p style="${P};color:#8b8790;font-size:13px">Orden ${esc(orden.id)}</p>`);
   const texto = `Hola, ${nombre}:
@@ -250,7 +250,7 @@ ${boton_}:
 ${url}
 
 ${linea2Final}${tambien.map(t => `\n\n${t.boton}:\n${t.url}`).join('')}${sig.texto ? `\n\n${sig.texto}\n` : ''}
-Si deja de funcionar, pide uno nuevo en ${env.SITE_URL}/descargas/reenviar con este mismo correo.
+${/^simulador-/.test(acceso.app) ? `Si cambias de celular o computadora, entra en ${env.SITE_URL}/${acceso.app}/entrar/ con este mismo correo: te mandamos un código de 6 dígitos.` : `Si deja de funcionar, pide uno nuevo en ${env.SITE_URL}/descargas/reenviar con este mismo correo.`}
 
 ¿Algún problema? Escríbenos a ${SOPORTE.correo} o por WhatsApp: ${SOPORTE.whatsapp}
 

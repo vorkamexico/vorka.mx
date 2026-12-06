@@ -78,7 +78,7 @@ describe('entrar con mi correo', () => {
     await comprar('simulador-paa-paquete');
     const nadie = await pedir('/simulador-paa/entrar/', { metodo: 'POST', form: { accion: 'enviar', email: 'otro@mail.com' } });
     const htmlNadie = await nadie.text();
-    expect(htmlNadie).toContain('Escribe tu código');
+    expect(htmlNadie).toContain('Revisa tu correo');
     expect(htmlNadie).not.toContain('tu código es <b>');
     expect(env.DB.raw.prepare("SELECT COUNT(*) n FROM simulador_codigos WHERE email = 'otro@mail.com'").get().n).toBe(0);
 
