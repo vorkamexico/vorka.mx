@@ -47,8 +47,8 @@ const TEMAS = [
     dice: { '/tienda/vuelve/': [/Apple Wallet/, /No manda WhatsApp/], '/tienda/agenda/': [/todavía no manda WhatsApp automáticos/, /lo mandas tú/],
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/cupo/': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 17,
-    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|cms\/uploads\/attachment\/file\/1047249|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx)\//,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 18,
+    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|cms\/uploads\/attachment\/file\/1047249|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/learn/camino/como-elegir-carrera/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
       'como-hacer-tu-cv-sin-experiencia': '/voluntariado/', 'como-hacer-una-carta-de-motivos-para-una-beca': 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta',
@@ -57,7 +57,8 @@ const TEMAS = [
       'primera-credencial-ine': '/voluntariado/', 'afore-como-saber-en-cual-estas': '/tienda/clara/',
       'llave-mx-como-crearla': '/learn/herramientas/reducir-peso/', 'cartilla-servicio-militar': '/voluntariado/',
       'curp-biometrica': '/learn/herramientas/reducir-peso/',
-      'seguro-imss-para-estudiantes': '/learn/herramientas/foto-tramites/', 'renovar-ine-2026': '/voluntariado/' },
+      'seguro-imss-para-estudiantes': '/learn/herramientas/foto-tramites/', 'renovar-ine-2026': '/voluntariado/',
+      'como-rentar-un-departamento': '/tienda/clara/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/learn/herramientas/reducir-peso/': [/no pide cuenta/, /no se sube a Vorka/, /no hace el registro por ti/],
@@ -268,5 +269,14 @@ describe('Vorka Learn › Negocio pequeño: la aritmética de los ejemplos cuadr
     // Evento: $3,600 ÷ $150 = 24 entradas; 40 × $150 = $6,000; ganancia $2,400
     expect(3600 / 150).toBe(24); expect(40 * 150).toBe(6000); expect(6000 - 3600).toBe(2400);
     expect(t).toContain('$3,600 ÷ $150 = <b>24 entradas</b>'); expect(t).toContain('$6,000 − $3,600 = <b>$2,400</b>');
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: la aritmética de la guía de renta cuadra', () => {
+  it('tope de renta, dinero para entrar y total con mudanza', () => {
+    const t = ARTICULOS_CAMINO.find(x => x.slug === 'como-rentar-un-departamento').secciones.map(y => y.html).join(' ');
+    // $12,000 ÷ 4 = $3,000; $3,000 + $3,000 = $6,000; con dos meses de depósito $12,000; con mudanza $8,000
+    expect(12000 / 4).toBe(3000); expect(3000 + 3000).toBe(6000); expect(3000 + 3000 + 3000 + 3000).toBe(12000); expect(6000 + 2000).toBe(8000);
+    for (const txt of ['$12,000 ÷ 4 = <b>$3,000</b>', '$3,000 del primer mes = <b>$6,000</b>', '$6,000 + $3,000 + $3,000 = <b>$12,000</b>', '$6,000 + $2,000 = <b>$8,000</b>']) expect(t).toContain(txt);
   });
 });
