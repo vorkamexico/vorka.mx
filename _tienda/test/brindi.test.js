@@ -51,9 +51,9 @@ describe('Brindi en la tienda', () => {
     const html = await (await pedir('/tienda/')).text();
     expect(html).toContain('Invitaciones digitales');
     // Una sola tarjeta de Brindi, con su portada y el precio del plan más barato
-    expect(html).toContain('Brindi · Invitaciones digitales');
+    expect(html).toContain('Brindi · Invitaciones y eventos');
     expect(html).toContain('/assets/tienda/v3/brindi-portada.webp');
-    expect(html).toContain('Desde $239 MXN');
+    expect(html).toContain('Gratis · desde $239 MXN');
     expect(html).not.toMatch(/<h3><a [^>]*>Brindi · Plan Premium/);      // sin tarjeta propia (solo como opción de «Elige tu opción»)
     expect(html.match(/class="t-card-img" href="\/tienda\/brindi\/"/g)).toHaveLength(1);
     const mapa = await (await pedir('/tienda/sitemap.xml')).text();
@@ -130,13 +130,13 @@ describe('Brindi en la tienda', () => {
     const html = await (await pedir('/tienda/brindi/')).text();
     // Encabezado con la marca (sin las pestañas de la tienda) e índice fijo a las partes de la página
     expect(html).toContain('class="pm-hero"');
-    expect(html).toContain('Tu invitación digital, <em>lista en minutos.</em>');
+    expect(html).toContain('Tu invitación o tu evento, <em>listo en minutos.</em>');
     expect(html).toContain('class="pm-indice"');
     for (const id of ['que-es', 'como-funciona', 'demos', 'planes', 'ayuda']) expect(html).toContain(`id="${id}"`);
     expect(html).not.toContain('Sigue explorando');
     expect(html).not.toContain('Regla rápida');   // Brindi o Cupo queda en una línea
     expect(html).toContain('<h2 class="h2">¿Qué vas a organizar?</h2>');
-    expect(html).toContain('href="/tienda/cupo/">Ver todo sobre eventos con registro</a>');
+    expect(html).toContain('href="/tienda/cupo/">Ver todo sobre posadas y eventos con registro</a>');
     expect(html).toContain('id="br-suma"');
     expect(html).toContain('value="brindi-100-invitados" data-precio="14900"');
     expect(html).toContain('<option value="brindi-celebracion" data-precio="55900" selected');

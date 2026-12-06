@@ -255,7 +255,7 @@ describe('página del producto y JSON-LD', () => {
     expect(producto(h).aggregateRating).toMatchObject({ ratingValue: 4, reviewCount: 1 });
     expect(producto(h).offers).toMatchObject({ '@type': 'AggregateOffer', url: 'https://vorka.mx/tienda/cupo/', lowPrice: '0.00', availability: 'https://schema.org/InStock',
       seller: { '@type': 'Organization', name: 'Vorka México', url: 'https://vorka.mx' } });
-    expect(ld(h).find(x => x['@type'] === 'BreadcrumbList').itemListElement.map(x => x.name)).toEqual(['Inicio', 'Tienda', 'Brindi eventos']);
+    expect(ld(h).find(x => x['@type'] === 'BreadcrumbList').itemListElement.map(x => x.name)).toEqual(['Inicio', 'Tienda', 'Brindi', 'Posadas y eventos']);
   });
 });
 

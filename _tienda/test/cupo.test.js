@@ -22,8 +22,8 @@ describe('Cupo en la tienda', () => {
     expect(ps.map(p => p.slug).sort()).toEqual(['cupo-paquete-5', 'cupo-paquete-5-100', 'cupo-paquete-5-1000', 'cupo-pro', 'cupo-pro-100', 'cupo-pro-1000', 'cupo-pro-3000']);
     const html = await (await pedir('/tienda/')).text();
     expect(html).toContain('data-linea="eventos"');   // su línea en el catálogo
-    expect(html).toContain('Gratis · Pro desde $99 MXN');
-    expect(html.match(/href="\/tienda\/cupo\/"/g)?.length).toBeGreaterThan(0);
+    expect(html).toContain('Brindi · Invitaciones y eventos');   // una sola tarjeta para invitaciones y eventos
+    expect(html).not.toContain('Brindi · Posadas');
     expect(html).not.toContain('/tienda/cupo-pro-1000/');   // una sola tarjeta de Cupo
     // Página única de Cupo: plan gratis, los 4 niveles, los 3 paquetes y el formulario
     const ficha = await (await pedir('/tienda/cupo/')).text();

@@ -76,7 +76,7 @@ export async function paginaCupo(env, req, url) {
     image: [og],
     // El plan gratis (hasta 30 personas) no está en la tienda: cuenta como una oferta más, desde $0
     ...(niveles.length ? { offers: ofertas({ ruta: RUTA_CUPO, centavos: todos.map(x => x.prod.precio_centavos), desde: 0, cuantas: todos.length + 1 }), ...ldResenas(rs) } : {}) },
-  migas('Brindi eventos', RUTA_CUPO),
+  migas('Posadas y eventos', RUTA_CUPO, [['Brindi', '/tienda/brindi/']]),
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }];
   const opcion = x => `<option value="${esc(x.slug)}"${elegido === x.slug ? ' selected' : ''}>${esc(x.etiqueta)} · ${precio(x.prod)}</option>`;
   return pagina({ navActual: 'catalogo', entrar: { url: `${OS}/cupo/#entrar`, app: 'Brindi eventos' },

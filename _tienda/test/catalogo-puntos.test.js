@@ -35,10 +35,10 @@ describe('catalogoPuntos', () => {
       expect(new URL(p.liga).pathname).toBe(new URL(p.url).pathname);
       if (p.imagen) expect(p.imagen).toMatch(/^https:\/\//);
     }
-    // Brindi y Cupo: una sola tarjeta que lleva a su página única
+    // Brindi es un solo producto: invitaciones y eventos con registro en una sola tarjeta
     expect(ps.filter(p => p.app === 'brindi')).toHaveLength(1);
     expect(ps.find(p => p.app === 'brindi').url).toBe('https://vorka.mx/tienda/brindi/');
-    expect(ps.find(p => p.app === 'cupo').url).toBe('https://vorka.mx/tienda/cupo/');
+    expect(ps.filter(p => p.app === 'cupo')).toHaveLength(0);
   });
 
   it('sin productos de creadores, sin ocultos (intentos y exámenes adicionales) y sin páginas por universidad', async () => {
