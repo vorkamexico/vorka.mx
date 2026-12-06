@@ -214,3 +214,11 @@ export const salaDe = sec => SALA_DE.get(sec) || null;
 export const salaPorId = id => SALAS.find(s => s.id === id) || null;
 // Reacciones fijas (sin chat): una por persona, por día, a cada quien
 export const REACCIONES = { aplauso: '👏', fuego: '🔥', fuerza: '💪' };
+// Retos 1 a 1 por materia: 10 preguntas, 48 h para contestar, hasta 10 retos nuevos al día y 1 abierto por pareja y sala
+export const RETOS = { preguntas: 10, horas: 48, maxDia: 10, abandono: 30 };
+// Ganador: más aciertos; si empatan, menos tiempo; si también empatan, empate (null)
+export function ganadorReto({ de_id, de_aciertos, de_ms, para_id, para_aciertos, para_ms }) {
+  if (de_aciertos !== para_aciertos) return de_aciertos > para_aciertos ? de_id : para_id;
+  if (de_ms !== para_ms) return de_ms < para_ms ? de_id : para_id;
+  return null;
+}

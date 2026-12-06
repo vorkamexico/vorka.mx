@@ -24,3 +24,30 @@ CREATE TABLE liga_reacciones (
   PRIMARY KEY (dia, de_id, para_id)
 );
 CREATE INDEX idx_liga_reacciones_para ON liga_reacciones (para_id, dia);
+
+-- Retos 1 a 1 por materia (desde la tabla de una sala). Quien reta juega 10 preguntas de esa materia; quien recibe el reto
+-- tiene RETOS.horas para jugar las suyas. Mismo simulador = las mismas preguntas; distinto = cada quien con su banco
+-- (nadie juega materias ni preguntas de un simulador que no compró). Gana más aciertos; si empatan, menos tiempo.
+-- estado: armando (quien reta está jugando) → pendiente (espera respuesta) → jugando → terminado | rechazado | vencido
+CREATE TABLE liga_retos (
+  id            TEXT PRIMARY KEY,
+  sala          TEXT NOT NULL,
+  de_id         TEXT NOT NULL REFERENCES liga_jugadores (id) ON DELETE CASCADE,
+  de_app        TEXT NOT NULL,
+  de_ronda      TEXT NOT NULL,
+  de_aciertos   INTEGER,
+  de_ms         INTEGER,
+  para_id       TEXT NOT NULL REFERENCES liga_jugadores (id) ON DELETE CASCADE,
+  para_app      TEXT NOT NULL,
+  para_ronda    TEXT,
+  para_aciertos INTEGER,
+  para_ms       INTEGER,
+  estado        TEXT NOT NULL DEFAULT 'armando' CHECK (estado IN ('armando', 'pendiente', 'jugando', 'terminado', 'rechazado', 'vencido')),
+  ganador_id    TEXT,
+  creado        TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  vence         TEXT
+);
+CREATE INDEX idx_liga_retos_para ON liga_retos (para_id, estado);
+CREATE INDEX idx_liga_retos_de ON liga_retos (de_id, creado);
+CREATE INDEX idx_liga_retos_rondas ON liga_retos (de_ronda);
+CREATE INDEX idx_liga_retos_para_ronda ON liga_retos (para_ronda);

@@ -26,7 +26,7 @@ import { compraSimulador, CSS_COMPRA } from './compra-arriba.js';
 import { colorDe } from './instalable.js';
 import { loboSVG, loboValido } from './lobo.js';
 import { LIGA, JUEGO, MISIONES, diaMX, semanaDe, semanaAnterior, cierreDe, sumarDias, nombreDivision, pesosExamen, xpRespuesta, cerrarGrupo, nombreLiga, nombreVisible,
-  horaLobo, horarioLobo, nivelDe, dominioDe, avanzarRacha, rachaHoy, misionesDe, progresoMision, logrosDe, nuevosLogros, tituloValido, textoTitulo, SALAS, salaDe, salaPorId, REACCIONES } from './liga-reglas.js';
+  horaLobo, horarioLobo, nivelDe, dominioDe, avanzarRacha, rachaHoy, misionesDe, progresoMision, logrosDe, nuevosLogros, tituloValido, textoTitulo, SALAS, salaDe, salaPorId, REACCIONES, RETOS, ganadorReto } from './liga-reglas.js';
 
 export { LIGA };
 const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -48,22 +48,30 @@ export function materiasLiga(sim) {
 }
 // Una ronda: lo que ve el navegador (sin respuesta) y lo que guarda el servidor (con respuesta). Sección al azar con el peso
 // del examen real (o solo la materia pedida); dentro de ella, una pregunta corta que no haya salido en la ronda.
-export function armarRonda(sim, { azar = Math.random, n = LIGA.preguntas, sec = null } = {}) {
+// secs: varias materias (las de una sala en ese simulador). ids: las mismas preguntas de otra ronda (reto del mismo simulador).
+export function armarRonda(sim, { azar = Math.random, n = LIGA.preguntas, sec = null, secs = null, ids = null } = {}) {
   const B = sim.BANCO, pesos = pesosExamen(B);
+  if (ids) {
+    const fijos = ids.map(id => B.REACTIVOS.find(x => x.id === id)).filter(Boolean);
+    return empaquetar(B, fijos, azar);
+  }
   const pool = {};
-  for (const x of B.REACTIVOS) if (corta(x) && (!sec || x.seccion === sec)) (pool[x.seccion] ||= []).push(x);
-  const secs = Object.keys(pool);
-  if (!secs.length) throw new Error(`Liga ${sim.APP}: no hay preguntas cortas`);
-  const peso = s => pesos[s] ?? 1, total = secs.reduce((t, s) => t + peso(s), 0);
+  for (const x of B.REACTIVOS) if (corta(x) && (!sec || x.seccion === sec) && (!secs || secs.includes(x.seccion))) (pool[x.seccion] ||= []).push(x);
+  const hay = Object.keys(pool);
+  if (!hay.length) throw new Error(`Liga ${sim.APP}: no hay preguntas cortas`);
+  const peso = s => pesos[s] ?? 1, total = hay.reduce((t, s) => t + peso(s), 0);
   const elegidos = [], usados = new Set();
   for (let guarda = 0; elegidos.length < n && guarda < n * 30; guarda++) {
-    let r = azar() * total, s = secs[secs.length - 1];
-    for (const c of secs) { r -= peso(c); if (r <= 0) { s = c; break; } }
+    let r = azar() * total, s = hay[hay.length - 1];
+    for (const c of hay) { r -= peso(c); if (r <= 0) { s = c; break; } }
     const libres = pool[s].filter(x => !usados.has(x.id));
     if (!libres.length) continue;
     const x = libres[Math.floor(azar() * libres.length)];
     elegidos.push(x); usados.add(x.id);
   }
+  return empaquetar(B, elegidos, azar);
+}
+function empaquetar(B, elegidos, azar) {
   const cliente = [], clave = [];
   for (const x of elegidos) {
     const orden = barajar(x.opciones.map((_, k) => k), azar);
@@ -176,6 +184,7 @@ export async function estadoLiga(req, env, sims, ahora = Date.now()) {
     horaLobo: { activa: horaLobo(ahora), empieza: hl.empieza, termina: hl.termina, factor: JUEGO.horaLobo.factor },
     pasada: pasada && pasada.lugar ? { lugar: pasada.lugar, resultado: pasada.resultado, division: nombreDivision(pasada.division), siguiente: nombreDivision(pasada.siguiente) } : null,
     vence: compra.vence,
+    retosPendientes: (await one(env, "SELECT COUNT(*) n FROM liga_retos WHERE para_id = ? AND para_app = ? AND estado = 'pendiente' AND vence > ?", jugador.id, sim.APP, new Date(ahora).toISOString()))?.n || 0,
   });
 }
 // Tabla del grupo con la zona de cada quien (sube, queda o baja si la semana cerrara ahora)
@@ -240,7 +249,7 @@ export async function comunidadLiga(req, env, sims, ahora = Date.now()) {
   });
   const hoyPub = await Promise.all(hoyFilas.map(f => filaPublica(env, f, jugador.id, hoy)));
   return json({ examen: examenDe(sim.APP), hoy: hoyPub.map(f => ({ ...f, reaccion: di.find(r => r.para_id === f.id)?.tipo || null })),
-    salas, recibidas: Object.fromEntries(recibidas.map(r => [r.tipo, r.n])), reacciones: REACCIONES });
+    salas, recibidas: Object.fromEntries(recibidas.map(r => [r.tipo, r.n])), reacciones: REACCIONES, retos: await retosDe(env, jugador.id, ahora) });
 }
 
 // POST /api/liga/sala { app, sala } → tabla semanal de la sala (todos los simuladores), quién va hoy y sus materias para entrenar
@@ -275,6 +284,120 @@ export async function reaccionLiga(req, env, sims, dentroDelLimite, ahora = Date
   if (dentroDelLimite && !(await dentroDelLimite(env, `liga-reac:${jugador.id}`, 60, 3600))) return fail('Ya mandaste muchas reacciones. Sigue en un rato.', 429);
   const r = await run(env, 'INSERT OR IGNORE INTO liga_reacciones (dia, de_id, para_id, tipo) VALUES (?,?,?,?)', hoy, jugador.id, para, tipo);
   return r.meta.changes ? json({ ok: true, tipo }) : fail('Hoy ya le mandaste una reacción.', 409);
+}
+
+
+// ---------- Retos 1 a 1 por materia ----------
+// Tiempo de una ronda: de que se armó a su última respuesta (ms)
+async function marcaRonda(env, rondaId) {
+  const [r, x] = await Promise.all([one(env, 'SELECT creado FROM liga_rondas WHERE id = ?', rondaId),
+    one(env, 'SELECT SUM(correcta) aciertos, MAX(ms) ultima FROM liga_respuestas WHERE ronda_id = ?', rondaId)]);
+  return { aciertos: x?.aciertos || 0, ms: x?.ultima && r ? Math.max(0, x.ultima - Date.parse(r.creado)) : 24 * 36e5 };
+}
+async function finalizarReto(env, reto, ahora) {
+  const p = await marcaRonda(env, reto.para_ronda);
+  const g = ganadorReto({ ...reto, para_aciertos: p.aciertos, para_ms: p.ms });
+  await run(env, "UPDATE liga_retos SET para_aciertos = ?, para_ms = ?, estado = 'terminado', ganador_id = ? WHERE id = ? AND estado = 'jugando'", p.aciertos, p.ms, g, reto.id);
+  return { ...reto, para_aciertos: p.aciertos, para_ms: p.ms, estado: 'terminado', ganador_id: g };
+}
+// Al terminar una ronda: si es de un reto, guarda el marcador (quien reta → pendiente; quien recibe → terminado)
+async function cerrarRondaReto(env, r, ahora, abandonada = false) {
+  const reto = await one(env, 'SELECT * FROM liga_retos WHERE de_ronda = ? OR para_ronda = ?', r.id, r.id);
+  if (!reto) return null;
+  if (reto.de_ronda === r.id && reto.estado === 'armando') {
+    const m = await marcaRonda(env, r.id);
+    if (abandonada && !(await one(env, 'SELECT 1 x FROM liga_respuestas WHERE ronda_id = ?', r.id))) { await run(env, "DELETE FROM liga_retos WHERE id = ? AND estado = 'armando'", reto.id); return null; }
+    const vence = new Date(ahora + RETOS.horas * 36e5).toISOString();
+    await run(env, "UPDATE liga_retos SET de_aciertos = ?, de_ms = ?, estado = 'pendiente', vence = ? WHERE id = ? AND estado = 'armando'", m.aciertos, m.ms, vence, reto.id);
+    return vistaReto(env, { ...reto, de_aciertos: m.aciertos, de_ms: m.ms, estado: 'pendiente', vence }, reto.de_id);
+  }
+  if (reto.para_ronda === r.id && reto.estado === 'jugando') return vistaReto(env, await finalizarReto(env, reto, ahora), reto.para_id);
+  return null;
+}
+// Lo vencido se cierra al consultarse: pendiente sin respuesta → vencido; ronda de reto abandonada (30 min) → cuenta
+// lo contestado (si quien reta no contestó nada, el reto no sale)
+async function vencerRetos(env, jugadorId, ahora) {
+  const t = new Date(ahora).toISOString(), viejo = new Date(ahora - RETOS.abandono * 6e4).toISOString();
+  await run(env, "UPDATE liga_retos SET estado = 'vencido' WHERE (de_id = ? OR para_id = ?) AND estado = 'pendiente' AND vence < ?", jugadorId, jugadorId, t);
+  for (const x of await all(env, "SELECT * FROM liga_retos WHERE (de_id = ? OR para_id = ?) AND estado = 'armando' AND creado < ?", jugadorId, jugadorId, viejo))
+    await cerrarRondaReto(env, { id: x.de_ronda }, ahora, true);
+  for (const x of await all(env, "SELECT r.* FROM liga_retos r JOIN liga_rondas o ON o.id = r.para_ronda WHERE (r.de_id = ? OR r.para_id = ?) AND r.estado = 'jugando' AND o.creado < ?", jugadorId, jugadorId, viejo))
+    await finalizarReto(env, x, ahora);
+}
+// Cómo lo ve cada quien: rival (nombre visible y examen), sala, marcador y resultado desde su lado
+async function vistaReto(env, x, yo) {
+  const soyDe = x.de_id === yo, rivalId = soyDe ? x.para_id : x.de_id;
+  const rv = await one(env, 'SELECT nombre, inicial, oculto FROM liga_jugadores WHERE id = ?', rivalId);
+  const mio = soyDe ? x.de_aciertos : x.para_aciertos, suyo = soyDe ? x.para_aciertos : x.de_aciertos;
+  return { id: x.id, sala: salaPorId(x.sala)?.nombre || x.sala, salaId: x.sala, rival: rv ? nombreVisible({ ...rv, oculto: 0 }) : 'Alguien',
+    rivalEx: examenDe(soyDe ? x.para_app : x.de_app), app: soyDe ? x.de_app : x.para_app, miEx: examenDe(soyDe ? x.de_app : x.para_app), yoReto: soyDe, estado: x.estado, vence: x.vence ? Date.parse(x.vence) : null,
+    mio: mio ?? null, suyo: x.estado === 'terminado' || soyDe ? suyo ?? null : x.de_aciertos, de: RETOS.preguntas,
+    resultado: x.estado !== 'terminado' ? null : !x.ganador_id ? 'empate' : x.ganador_id === yo ? 'ganaste' : 'perdiste' };
+}
+async function retosDe(env, jugadorId, ahora) {
+  await vencerRetos(env, jugadorId, ahora);
+  const filas = await all(env, `SELECT * FROM liga_retos WHERE (para_id = ? AND estado = 'pendiente') OR ((de_id = ? OR para_id = ?) AND estado <> 'armando' AND creado >= ?)
+    ORDER BY creado DESC LIMIT 20`, jugadorId, jugadorId, jugadorId, new Date(ahora - 7 * 864e5).toISOString());
+  const vistas = await Promise.all(filas.map(x => vistaReto(env, x, jugadorId)));
+  const g = await one(env, "SELECT COUNT(*) n FROM liga_retos WHERE ganador_id = ? AND estado = 'terminado'", jugadorId);
+  return { paraMi: vistas.filter(v => !v.yoReto && v.estado === 'pendiente'), recientes: vistas.filter(v => v.yoReto || v.estado !== 'pendiente'), ganados: g?.n || 0 };
+}
+
+// POST /api/liga/retar { app, sala, para } → reta a alguien de la tabla de esa sala; quien reta juega primero (devuelve su ronda)
+export async function retarLiga(req, env, sims, dentroDelLimite, ahora = Date.now()) {
+  const d = await cuerpo(req);
+  const c = await deLaCompra(req, env, sims, d.app);
+  if (c.error) return c.error;
+  const { sim, jugador } = c, sala = salaPorId(String(d.sala || '')), para = String(d.para || '').slice(0, 20);
+  if (!sala) return fail('Esa sala no existe.', 404);
+  const mia = salasDelSimulador(sim, []).find(s => s.id === sala.id);
+  if (!mia) return fail(`${sala.nombre} no viene en tu ${examenDe(sim.APP)}. Solo retas en las materias del simulador que compraste.`, 403);
+  if (para === jugador.id) return fail('No te puedes retar a ti.');
+  // El rival tiene que estar jugando esa sala esta semana: así sabemos que su simulador también trae esa materia
+  const rival = await one(env, `SELECT s.app FROM liga_salas s JOIN liga_jugadores j ON j.id = s.jugador_id WHERE s.semana = ? AND s.sala = ? AND s.jugador_id = ? AND s.xp > 0 AND j.oculto = 0`, semanaDe(ahora), sala.id, para);
+  if (!rival) return fail('Esa persona no está en la tabla de esta sala esta semana.', 404);
+  const abierto = await one(env, "SELECT id FROM liga_retos WHERE sala = ? AND estado IN ('armando','pendiente','jugando') AND ((de_id = ? AND para_id = ?) OR (de_id = ? AND para_id = ?))", sala.id, jugador.id, para, para, jugador.id);
+  if (abierto) return fail('Ya tienen un reto abierto en esta sala. Espera a que se resuelva.', 409);
+  const hoyN = await one(env, 'SELECT COUNT(*) n FROM liga_retos WHERE de_id = ? AND creado >= ?', jugador.id, `${diaMX(ahora)}T06:00:00.000Z`);
+  if ((hoyN?.n || 0) >= RETOS.maxDia) return fail(`Ya mandaste ${RETOS.maxDia} retos hoy. Mañana mandas más.`, 429);
+  if (dentroDelLimite && !(await dentroDelLimite(env, `liga-ronda:${jugador.id}`, LIGA.rondasDia, 86400))) return fail('Ya jugaste muchas rondas hoy. Descansa y regresa mañana.', 429);
+  await asegurarSemana(env, jugador, sim.APP, ahora);
+  const { cliente, clave } = armarRonda(sim, { n: RETOS.preguntas, secs: mia.secs.map(x => x.id) });
+  const ronda = `${jugador.id}${azarTexto(10)}`, id = azarTexto(12);
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO liga_rondas (id, jugador_id, app, preguntas, modo, sec, creado) VALUES (?,?,?,?,?,?,?)').bind(ronda, jugador.id, sim.APP, JSON.stringify(clave), 'materia', mia.secs[0].id, new Date(ahora).toISOString()),
+    env.DB.prepare('INSERT INTO liga_retos (id, sala, de_id, de_app, de_ronda, para_id, para_app, creado) VALUES (?,?,?,?,?,?,?,?)').bind(id, sala.id, jugador.id, sim.APP, ronda, para, rival.app, new Date(ahora).toISOString()),
+  ]);
+  return json({ ronda, modo: 'materia', reto: id, preguntas: cliente });
+}
+
+// POST /api/liga/reto { app, reto, accion: 'jugar' | 'rechazar' } → quien recibe el reto lo acepta (su ronda) o lo deja pasar
+export async function retoLiga(req, env, sims, dentroDelLimite, ahora = Date.now()) {
+  const d = await cuerpo(req);
+  const c = await deLaCompra(req, env, sims, d.app);
+  if (c.error) return c.error;
+  const { sim, jugador } = c;
+  await vencerRetos(env, jugador.id, ahora);
+  const x = await one(env, 'SELECT * FROM liga_retos WHERE id = ? AND para_id = ?', String(d.reto || ''), jugador.id);
+  if (!x) return fail('Ese reto no existe.', 404);
+  if (x.para_app !== sim.APP) return fail(`Ese reto es para tu ${examenDe(x.para_app)}: ábrelo desde ese simulador.`, 409);
+  if (x.estado !== 'pendiente') return fail(x.estado === 'vencido' ? 'Ese reto ya venció.' : 'Ese reto ya no está abierto.', 409);
+  if (d.accion === 'rechazar') {
+    await run(env, "UPDATE liga_retos SET estado = 'rechazado' WHERE id = ? AND estado = 'pendiente'", x.id);
+    return json({ ok: true });
+  }
+  if (dentroDelLimite && !(await dentroDelLimite(env, `liga-ronda:${jugador.id}`, LIGA.rondasDia, 86400))) return fail('Ya jugaste muchas rondas hoy. Descansa y regresa mañana.', 429);
+  const mia = salasDelSimulador(sim, []).find(s => s.id === x.sala);
+  if (!mia) return fail('Tu simulador no trae esa materia.', 403);
+  // Mismo simulador: las mismas preguntas (otro orden de opciones). Distinto: las de esa materia en su propio banco.
+  const deClave = x.para_app === x.de_app ? JSON.parse((await one(env, 'SELECT preguntas FROM liga_rondas WHERE id = ?', x.de_ronda))?.preguntas || '[]') : null;
+  const { cliente, clave } = deClave?.length ? armarRonda(sim, { ids: deClave.map(q => q.id) }) : armarRonda(sim, { n: RETOS.preguntas, secs: mia.secs.map(y => y.id) });
+  await asegurarSemana(env, jugador, sim.APP, ahora);
+  const ronda = `${jugador.id}${azarTexto(10)}`;
+  const u = await run(env, "UPDATE liga_retos SET estado = 'jugando', para_ronda = ? WHERE id = ? AND estado = 'pendiente'", ronda, x.id);
+  if (!u.meta.changes) return fail('Ese reto ya no está abierto.', 409);
+  await run(env, 'INSERT INTO liga_rondas (id, jugador_id, app, preguntas, modo, sec, creado) VALUES (?,?,?,?,?,?,?)', ronda, jugador.id, sim.APP, JSON.stringify(clave), 'materia', mia.secs[0].id, new Date(ahora).toISOString());
+  return json({ ronda, modo: 'materia', reto: x.id, preguntas: cliente, rival: { aciertos: x.de_aciertos, de: RETOS.preguntas } });
 }
 
 // POST /api/liga/nombre { app, nombre, apellido } → cambia cómo se ve en las tablas
@@ -464,7 +587,8 @@ export async function terminarRonda(req, env, sims, ahora = Date.now()) {
   ]);
   // «antes» = el jugador antes de cerrar la ronda (las respuestas ya se premiaron una por una)
   const premios = await premiar(env, jugador, r.app, ahora);
-  return json({ modo: r.modo, preguntas: n, contestadas: resp.length, aciertos, xp: xpRonda, perfecta, bono, premios });
+  const reto = await cerrarRondaReto(env, r, ahora);
+  return json({ modo: r.modo, preguntas: n, contestadas: resp.length, aciertos, xp: xpRonda, perfecta, bono, premios, ...(reto ? { reto } : {}) });
 }
 
 // ---------- cierre semanal (cron de cada hora; no hace nada si no hay semanas por cerrar) ----------
@@ -701,6 +825,15 @@ const CSS = `
 .lg-tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--morado);border-radius:99px;padding:2px 8px;margin-bottom:4px}
 .lg-recib{background:color-mix(in srgb,#E8A23A 14%,var(--card))}.lg-emo{font-size:17px;white-space:nowrap}
 .lg-tuyo{margin-top:14px}
+.lg-reto{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--morado) 7%,var(--card));margin-top:10px}.lg-reto>b{display:block;font-size:15px}
+.lg-reto .lg-bt{display:flex;width:100%;margin-top:10px}.lg-reto .lg-salir{margin-top:10px}
+.lg-retol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}.lg-retol li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.lg-retol li .lg-i{flex:none;width:22px;height:22px;color:var(--fg-2)}.lg-retol li.ganaste .lg-i{color:#C98A12}.lg-retol li.perdiste .lg-i{color:var(--morado)}
+.lg-retar{display:inline-flex;align-items:center;gap:4px;flex:none;font:inherit;font-size:13px;font-weight:700;color:var(--morado);background:color-mix(in srgb,var(--morado) 9%,transparent);border:0;border-radius:99px;padding:6px 10px;cursor:pointer}
+.lg-tabla li:has(.lg-retar){grid-template-columns:26px 1fr auto auto}
+.lg-retar .lg-i{width:14px;height:14px}.lg-retar:disabled{opacity:.5}
+.lg-retob{color:inherit;text-decoration:none}.lg-retob b{margin-left:auto;color:var(--morado)}
+.lg-retoinfo{margin:8px 0 0;font-size:13.5px;font-weight:600;color:var(--morado);text-align:center}
 .lg-detalle.lg-salah{text-align:left;justify-items:stretch}.lg-detalle.lg-salah h2,.lg-detalle.lg-salah>p{text-align:center}
 .lg-bt.acento{background:var(--morado,#6B2A85);color:#fff;border-color:transparent;box-shadow:0 8px 20px -10px rgba(107,42,133,.6)}.lg-bt.acento:hover{background:#5a2270}
 .lg-salah .lg-bt{display:flex;width:100%;margin-top:8px}
@@ -811,6 +944,7 @@ function comunidad(){api('comunidad').then(pintaCom).catch(x=>pinta(el('p','lg-e
 function pintaCom(C){const c=el('div','lg-panel lg-com');
 const tot=Object.values(C.recibidas).reduce((a,b)=>a+b,0);
 if(tot){const b=el('div','lg-banner lg-recib');b.append(el('span','lg-emo',Object.entries(C.recibidas).map(([k,n])=>C.reacciones[k]+' '+n).join('   ')),el('span','','Hoy te mandaron ánimo '+(tot===1?'1 vez':tot+' veces')+'.'));c.append(b)}
+c.append(cajaRetos(C.retos));
 const hz=el('div','lg-caja lg-hoy');const hh=el('div','lg-h');hh.append(el('h2','','Hoy en tu simulador'),el('small','',C.hoy.length?(C.hoy.length===1?'1 persona':C.hoy.length+' personas'):'Nadie todavía'));hz.append(hh);
 hz.append(el('p','lg-chico','Quienes tienen el simulador '+C.examen+' y ya jugaron hoy. Mándales ánimo: una reacción al día a cada quien.'));
 if(!C.hoy.length){const b=el('a','btn acento lg-bt','Sé la primera persona de hoy');b.href=D.ruta+'/liga/';hz.append(b)}
@@ -823,10 +957,31 @@ C.salas.forEach(s=>{const b=el('button','lg-sala'+(s.recomendada?' rec':''));b.t
 tt.append(el('small','',(s.jugadores?(s.jugadores===1?'1 persona':s.jugadores+' personas')+' esta semana'+(s.examenes>1?' · '+s.examenes+' exámenes':''):'Nadie esta semana: estrénala')+(s.hoy?' · '+s.hoy+' hoy':'')+(s.xp?' · tú: '+s.xp+' XP':'')));
 const hs=el('div','lg-huellas');for(let k=0;k<5;k++)hs.append(ico('huella',k<s.huellas?'si':''));b.append(tt,hs);b.onclick=()=>sala(s,b);sz.append(b)});
 c.append(sz);pinta(c)}
+function cajaRetos(R){const z=el('div','lg-caja lg-retos');const h=el('div','lg-h');h.append(el('h2','','Retos 1 a 1'),el('small','',R.ganados?(R.ganados===1?'Has ganado 1':'Has ganado '+R.ganados):'10 preguntas por reto'));z.append(h);
+R.paraMi.forEach(x=>{const t=el('div','lg-reto nuevo');t.append(el('b','',x.rival+' ('+x.rivalEx+') te retó en '+x.sala));
+ t.append(el('p','lg-chico','Sacó '+x.suyo+' de '+x.de+'. '+(x.rivalEx===x.miEx?'Te tocan las mismas preguntas.':'Tú contestas preguntas de '+x.sala+' de tu simulador '+x.miEx+'.')+' Vence en '+faltan(x.vence)+'.'));
+ if(x.app!==D.app){t.append(el('p','lg-chico','Ábrelo desde tu simulador '+x.miEx+'.'));z.append(t);return}
+ const si=el('button','btn acento lg-bt','Aceptar el reto');si.type='button';const no=el('button','lg-salir','Ahora no');no.type='button';
+ si.onclick=()=>{si.disabled=no.disabled=true;api('reto',{reto:x.id,accion:'jugar'}).then(r=>ronda(r,null,{rival:x.rival,sala:x.sala,suyo:x.suyo})).catch(e=>{si.disabled=no.disabled=false;aviso('x','No se pudo abrir el reto',e.message,'mal')})};
+ no.onclick=()=>{si.disabled=no.disabled=true;api('reto',{reto:x.id,accion:'rechazar'}).then(()=>t.remove()).catch(e=>{si.disabled=no.disabled=false;aviso('x','No se pudo',e.message,'mal')})};
+ t.append(si,no);z.append(t)});
+if(R.recientes.length){const ol=el('ul','lg-retol');R.recientes.forEach(x=>{const li=el('li',x.resultado||x.estado);const t=el('div','lg-quien');
+ const marca=x.mio!=null&&x.suyo!=null?' · '+x.mio+' a '+x.suyo:'';
+ const txt=x.estado==='terminado'?(x.resultado==='ganaste'?'Le ganaste a ':x.resultado==='perdiste'?'Te ganó ':'Empate con ')+x.rival+marca
+  :x.estado==='pendiente'?'Esperando a '+x.rival
+  :x.estado==='jugando'?(x.yoReto?x.rival+' está contestando tu reto':'Reto con '+x.rival+' en curso')
+  :x.estado==='rechazado'?(x.yoReto?x.rival+' lo dejó pasar':'Dejaste pasar el reto de '+x.rival):'Venció sin respuesta · '+x.rival;
+ t.append(el('b','',txt),el('small','',x.sala+' · '+x.rivalEx+(x.estado==='pendiente'?' · vence en '+faltan(x.vence):'')+(x.estado==='terminado'&&x.mio===x.suyo&&x.resultado!=='empate'?' · se decidió por tiempo':'')));
+ li.append(ico(x.resultado==='ganaste'?'corona':x.resultado==='perdiste'?'diana':'reloj'),t);ol.append(li)});z.append(ol)}
+if(!R.paraMi.length&&!R.recientes.length)z.append(el('p','lg-chico','Abre una sala y toca «Retar» junto a alguien de la tabla. Contestas tus 10 preguntas primero; la otra persona tiene 48 horas para superarte. Gana quien acierta más; si empatan, quien terminó más rápido.'));
+return z}
 function sala(s,bt){bt.disabled=true;api('sala',{sala:s.id}).then(j=>{bt.disabled=false;const c=el('div','lg-detalle lg-salah');c.append(el('h2','','Sala de '+j.sala.nombre));
 c.append(el('p','lg-chico',(j.examenes.length>1?'Esta semana compiten: '+j.examenes.join(', ')+'. ':'')+'Cada quien juega con las preguntas de su propio simulador. Se reinicia en '+faltan(j.cierre)+'.'));
-if(j.tabla.length){const ol=el('ol','lg-tabla');j.tabla.forEach(f=>{const li=el('li',f.yo?'yo':'');li.append(el('span','k',String(f.k)));const n=el('span','n');n.append(el('span','nm',f.n),el('small','',[f.ex,'Nivel '+f.lv,f.hoy?'jugó hoy':''].filter(Boolean).join(' · ')));li.append(n,el('span','x',f.xp+' XP'));ol.append(li)});c.append(ol)}
+if(j.tabla.length){const ol=el('ol','lg-tabla');j.tabla.forEach(f=>{const li=el('li',f.yo?'yo':'');li.append(el('span','k',String(f.k)));const n=el('span','n');n.append(el('span','nm',f.n),el('small','',[f.ex,'Nivel '+f.lv,f.hoy?'jugó hoy':''].filter(Boolean).join(' · ')));li.append(n,el('span','x',f.xp+' XP'));
+if(!f.yo){const rb=el('button','lg-retar');rb.type='button';rb.append(ico('rayo'),'Retar');rb.setAttribute('aria-label','Retar a '+f.n+' en '+j.sala.nombre);rb.onclick=()=>{rb.disabled=true;api('retar',{sala:j.sala.id,para:f.id}).then(r=>{const fo=document.querySelector('.lg-fondo');if(fo)fo.remove();ronda(r,null,{rival:f.n,sala:j.sala.nombre})}).catch(x=>{rb.disabled=false;aviso('x','No se mandó el reto',x.message,'mal')})};li.append(rb)}
+ol.append(li)});c.append(ol)}
 else c.append(el('p','lg-chico','Nadie ha jugado esta sala esta semana. Si entrenas ahora, quedas en primer lugar.'));
+if(j.tabla.some(f=>!f.yo))c.append(el('p','lg-chico','Toca «Retar» para un duelo de 10 preguntas de '+j.sala.nombre+'. Cada quien contesta con su simulador.'));
 c.append(el('p','lg-chico lg-tuyo','Entrenas con tu simulador '+D.examen+':'));
 j.secs.forEach(m=>{const b=el('a','btn acento lg-bt','Entrenar '+m.nombre);b.href=D.ruta+'/liga/?jugar=materia&sec='+encodeURIComponent(m.id);c.append(b)});hoja(c)}).catch(x=>{bt.disabled=false;aviso('x','No se pudo abrir la sala',x.message)})}
 function cargar(){api('estado').then(j=>{E=j;panel();const q=new URLSearchParams(location.search);if(q.get('jugar')==='materia'&&q.get('sec')){history.replaceState(null,'',location.pathname);jugar('materia',q.get('sec'))}}).catch(x=>pinta(el('p','lg-err',x.message)))}
@@ -839,6 +994,7 @@ const nv=el('div','lg-nivel');nv.title='Tu nivel';nv.append(el('b','','Nivel '+E
 const bs=el('button','lg-son');bs.type='button';const ponSon=()=>{bs.textContent='';bs.append(ico(son?'sonido':'mudo'));bs.setAttribute('aria-label',son?'Quitar sonido':'Poner sonido')};ponSon();bs.onclick=()=>{son=!son;localStorage.setItem('lg-son',son?'1':'0');ponSon();if(son)S.bien()};top.append(bs);c.append(top);
 // Hora del lobo
 const ahora=Date.now();
+if(E.retosPendientes){const b=el('a','lg-banner lg-retob');b.href=D.ruta+'/liga/comunidad/';b.append(ico('rayo'),el('span','',(E.retosPendientes===1?'Te retaron: 1 reto':'Te retaron: '+E.retosPendientes+' retos')+' esperando tu respuesta.'),el('b','','Ver'));c.append(b)}
 if(E.horaLobo.activa){const b=el('div','lg-banner lobo-on');b.append(ico('luna'),el('span','','Hora del lobo: doble XP hasta las '+hora(E.horaLobo.termina)+'.'));c.append(b)}
 else if(ahora<E.horaLobo.empieza){const b=el('div','lg-banner');b.append(ico('luna'),el('span','','Hoy a las '+hora(E.horaLobo.empieza)+', Hora del lobo: doble XP por una hora.'));c.append(b)}
 // Cómo le fue la semana pasada (una vez)
@@ -903,11 +1059,11 @@ f.onsubmit=e=>{e.preventDefault();const er=f.querySelector('.lg-err');er.hidden=
 // ---------- rondas ----------
 function jugar(modo,sec,bt){if(bt)bt.disabled=true;api('ronda',{modo,sec}).then(r=>ronda(r,sec)).catch(x=>{if(bt)bt.disabled=false;aviso('x','No se pudo empezar',x.message,'mal')})}
 const BIEN=['¡Bien!','¡Eso!','Correcto.','¡Muy bien!','¡Así se hace!'];
-function ronda(r,sec){let i=0,suma=0,bien=0,mejor=0,seguidas=0,acabo=false,timer=null;const N=r.preguntas.length,rel=r.modo==='relampago',premios=[];
+function ronda(r,sec,rt){const volver=()=>D.vista==='comunidad'?comunidad():cargar();let i=0,suma=0,bien=0,mejor=0,seguidas=0,acabo=false,timer=null;const N=r.preguntas.length,rel=r.modo==='relampago',premios=[];
 const c=el('div','lg-ronda'+(rel?' rel':''));const cab=el('div','lg-rcab');const salir=el('button','lg-cerrar');salir.type='button';salir.setAttribute('aria-label','Salir de la ronda');salir.append(ico('x'));
-salir.onclick=()=>{if(confirm('¿Salir de la ronda? La XP que ya ganaste se queda.')){clearInterval(timer);acabo=true;cargar()}};
+salir.onclick=()=>{if(confirm(r.reto?'¿Salir del reto? Cuenta lo que ya contestaste.':'¿Salir de la ronda? La XP que ya ganaste se queda.')){clearInterval(timer);acabo=true;if(r.reto)api('terminar',{ronda:r.ronda}).catch(()=>{}).then(volver);else volver()}};
 const pb=barra(0,1,rel?'tiempo':'');const combo=el('span','lg-combo');const xpb=el('b','lg-xpr');const xpn=el('span','','0');xpb.append('+',xpn,' XP');cab.append(salir,pb,combo,xpb);
-const zona=el('div','lg-rzona');c.append(cab,zona);pinta(c);subir();
+const zona=el('div','lg-rzona');c.append(cab);if(r.reto&&rt)c.append(el('p','lg-retoinfo','Reto '+(rt.suyo!=null?'de ':'a ')+rt.rival+' · '+rt.sala+(rt.suyo!=null?' · sacó '+rt.suyo+' de 10':'')));c.append(zona);pinta(c);subir();
 const ponCombo=()=>{combo.textContent=seguidas>=2?seguidas+' seguidas':'';combo.classList.toggle('on',seguidas>=D.combo);if(seguidas>=D.combo&&!quieto){combo.classList.remove('pop');void combo.offsetWidth;combo.classList.add('pop')}};
 const ponXp=x=>{const de=suma;suma+=x;contar(xpn,de,suma,400)};
 let fin=0;if(rel){fin=Date.now()+r.segundos*1000;const reloj=el('b','lg-reloj',String(r.segundos));cab.insertBefore(reloj,combo);let ult=r.segundos;
@@ -941,7 +1097,12 @@ const resumen=t=>{pila.textContent='';const todo=premios.concat([t.premios]).fil
  if(rac){const b=el('div','lg-premio fuego');b.append(ico('huella'));b.append(el('span','',(rac.racha===1?'Empezaste tu racha: 1 día':'Racha de '+rac.racha+' días')+(rac.gano?'. Ganaste un escudo.':rac.usados?'. Un escudo la cuidó.':'')));z.append(b)}
  if(niv){const b=el('div','lg-premio morado');b.append(ico('flecha'),el('span','','Subiste a nivel '+niv.ahora));z.append(b)}
  log.forEach(l=>{const b=el('div','lg-premio oro');b.append(ico(ICO_LOGRO[l.id]||'estrella'),el('span','','Logro: '+l.n+' · '+l.texto));z.append(b)});
- const otra=el('button','btn acento lg-bt','Otra '+(rel?'ronda Relámpago':'ronda'));otra.onclick=()=>jugar(r.modo,sec,otra);const v=el('button','btn blanco lg-bt','Volver a mi liga');v.onclick=cargar;z.append(otra,v);
+ if(t.reto){const x=t.reto,b=el('div','lg-premio '+(x.resultado==='ganaste'?'oro':x.resultado==='perdiste'?'':'morado'));b.append(ico(x.resultado==='ganaste'?'corona':'rayo'));
+ b.append(el('span','',x.estado==='pendiente'?'Reto enviado a '+x.rival+': tiene 48 horas para superar tus '+x.mio+' aciertos.'
+  :x.resultado==='ganaste'?'Le ganaste a '+x.rival+': '+x.mio+' a '+x.suyo+(x.mio===x.suyo?', por terminar más rápido.':'.')
+  :x.resultado==='perdiste'?'Te ganó '+x.rival+': '+x.suyo+' a '+x.mio+(x.mio===x.suyo?', por terminar más rápido.':'. Puedes volver a retar desde la sala.'):'Empate con '+x.rival+': '+x.mio+' a '+x.suyo+'.'));z.append(b)}
+const v=el('button','btn '+(t.reto?'acento':'blanco')+' lg-bt',D.vista==='comunidad'?'Volver a la comunidad':'Volver a mi liga');v.onclick=volver;
+if(t.reto)z.append(v);else{const otra=el('button','btn acento lg-bt','Otra '+(rel?'ronda Relámpago':'ronda'));otra.onclick=()=>jugar(r.modo,sec,otra);z.append(otra,v)}
  pinta(z);subir();S.fin();if(grande)setTimeout(confeti,250)};
 una()}
 if(D.vista==='comunidad')comunidad();else cargar()})();`;
