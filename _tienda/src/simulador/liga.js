@@ -614,19 +614,33 @@ export async function cerrarLigas(env, ahora = Date.now()) {
 }
 
 // ---------- panel de Vorka OS (Tienda › Liga): resumen y moderar nombres ----------
-export async function ligasPanel(env, ahora = Date.now()) {
+// Panel de Vorka OS (Tienda › Liga): resumen de la semana y jugadores para moderar nombres. Sin correos.
+// f.q busca por nombre; f.filtro 'ocultos' trae solo a quienes no salen en las tablas.
+export async function ligasPanel(env, f = {}, ahora = Date.now()) {
+  if (typeof f === 'number') { ahora = f; f = {}; }
   const semana = semanaDe(ahora), desde = `${semana}T06:00:00Z`;
+  const q = String(f.q || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zñ ]/g, '').slice(0, 40);
+  const donde = [], args = [semana];
+  if (f.filtro === 'ocultos') donde.push('j.oculto = 1');
+  if (q) { donde.push('LOWER(j.nombre) LIKE ?'); args.push(`%${q.split(' ')[0]}%`); }
   const [res, porApp, jugadores] = await Promise.all([
     one(env, `SELECT (SELECT COUNT(*) FROM liga_jugadores) AS jugadores,
+      (SELECT COUNT(*) FROM liga_jugadores WHERE oculto = 1) AS ocultos,
       (SELECT COUNT(DISTINCT jugador_id) FROM liga_semanas WHERE semana = ? AND xp > 0) AS activos,
       (SELECT COALESCE(SUM(xp), 0) FROM liga_semanas WHERE semana = ?) AS xp,
       (SELECT COUNT(*) FROM liga_rondas WHERE creado >= ?) AS rondas,
-      (SELECT COUNT(*) FROM liga_respuestas WHERE motivo = 'rapido' AND ms >= ?) AS rapidas`, semana, semana, desde, Date.parse(desde)),
+      (SELECT COUNT(*) FROM liga_retos WHERE creado >= ? AND estado <> 'armando') AS retos,
+      (SELECT COUNT(*) FROM liga_respuestas WHERE motivo = 'rapido' AND ms >= ?) AS rapidas`, semana, semana, desde, desde, Date.parse(desde)),
     all(env, 'SELECT app, COUNT(*) AS jugadores, SUM(xp) AS xp FROM liga_semanas WHERE semana = ? AND xp > 0 GROUP BY app ORDER BY jugadores DESC', semana),
-    all(env, `SELECT j.id, j.nombre, j.inicial, j.oculto, j.creado, COALESCE(SUM(s.xp), 0) AS xp FROM liga_jugadores j
-      LEFT JOIN liga_semanas s ON s.jugador_id = j.id AND s.semana = ? GROUP BY j.id ORDER BY j.creado DESC LIMIT 100`, semana),
+    all(env, `SELECT j.id, j.nombre, j.inicial, j.oculto, j.creado, j.xp_total, j.racha_max,
+      (SELECT COALESCE(SUM(s.xp), 0) FROM liga_semanas s WHERE s.jugador_id = j.id AND s.semana = ?) AS xp,
+      (SELECT GROUP_CONCAT(DISTINCT s.app) FROM liga_semanas s WHERE s.jugador_id = j.id) AS apps,
+      (SELECT MAX(d.dia) FROM liga_dias d WHERE d.jugador_id = j.id) AS ultimo
+      FROM liga_jugadores j ${donde.length ? 'WHERE ' + donde.join(' AND ') : ''} ORDER BY j.creado DESC LIMIT 100`, ...args),
   ]);
-  return { reglas: { ...LIGA }, semana, resumen: res, porApp, jugadores: jugadores.map(j => ({ ...j, nombre: nombreVisible(j), oculto: !!j.oculto })) };
+  return { reglas: { ...LIGA }, semana, resumen: res, porApp: porApp.map(a => ({ ...a, examen: examenDe(a.app) || a.app })),
+    jugadores: jugadores.map(j => ({ id: j.id, nombre: nombreVisible(j), oculto: !!j.oculto, creado: j.creado, xp: j.xp, nivel: nivelDe(j.xp_total).nivel,
+      racha_max: j.racha_max, ultimo: j.ultimo || null, examenes: String(j.apps || '').split(',').filter(Boolean).map(a => examenDe(a) || a) })) };
 }
 export async function ocultarJugadorLiga(env, id, { oculto = true } = {}) {
   if (!ID_JUGADOR.test(String(id))) throw new Error('Jugador inválido.');

@@ -147,7 +147,7 @@ export class Admin extends WorkerEntrypoint {
   resenasPorAprobar() { return resenasPorAprobar(this.env); }
   puntajes() { return puntajesPanel(this.env); }
   // Liga Vorka (simulador/liga.js): resumen de la semana y ocultar el nombre de un jugador de todas las tablas
-  ligaVorka() { return ligasPanel(this.env); }
+  ligaVorka(f) { return ligasPanel(this.env, f || {}); }
   ocultarJugadorLigaVorka(id, d) { return ocultarJugadorLiga(this.env, String(id || ''), d || {}); }
   // Tests (vocacional y proyecto social): embudo por producto (inició, mitad, terminó, dejó correo, vio candado, abrió el
   // pago, compró, con cupón, recuperadas por el correo) y borrar las respuestas de un correo (ARCO)
