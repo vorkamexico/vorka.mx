@@ -81,14 +81,14 @@ const enlace = p => p.contenido?.acceso?.ruta || `/tienda/${p.slug}/`;
 export const PORTADA_BRINDI = '/assets/tienda/v3/brindi-portada.webp';
 const BRINDI = {
   nombre: 'Brindi · Invitaciones digitales',
-  texto: 'Invitaciones digitales para bodas, XV años, bautizos y cumpleaños. Se comparten por WhatsApp, reciben confirmaciones y controlan el acceso con QR.',
+  texto: 'Invitaciones digitales para XV años, bodas, bautizos y cumpleaños. Se comparten por WhatsApp, reciben confirmaciones y controlan el acceso con QR. También para posadas y eventos con registro.',
   incluye: ['Seis diseños premium que personalizas a tu gusto', 'Confirmaciones y control de acompañantes', 'Pase con QR para la entrada de tu evento'],
 };
 const esBrindi = p => p.contenido?.acceso?.app === 'brindi';
 const CUPO = {
-  nombre: 'Cupo · Eventos con registro',
-  texto: 'La página de tu evento en un minuto: registro sin cuentas, entrada con QR y check-in. Gratis hasta 30 personas; con Pro, correos, cover sin comisión y ligas para RPs.',
-  incluye: ['Gratis hasta 30 personas', 'Cupo Pro desde $99 según tu aforo', 'Cover directo a ti y ligas para RPs'],
+  nombre: 'Brindi · Posadas y eventos con registro',
+  texto: 'La página de tu posada o evento en un minuto: registro sin cuentas, entrada con QR y check-in. Gratis hasta 30 personas; con Brindi Pro, correos, cover sin comisión y ligas para RPs.',
+  incluye: ['Gratis hasta 30 personas', 'Brindi Pro desde $99 según tu aforo', 'Cover directo a ti y ligas para RPs'],
 };
 const esCupo = p => p.contenido?.acceso?.app === 'cupo';
 // Agenda se cobra por profesional: la tarjeta lo dice junto al precio
@@ -419,7 +419,7 @@ const NECESIDADES = [
   { id: 'negocios', linea: 'Tu negocio', titulo: 'Para tu negocio', si: (v, g) => g.id === 'negocios',
     texto: 'Que tus clientes reserven solos, regresen y te paguen fácil. Cada app se prueba gratis; si quieres todo junto, Negocio Completo.' },
   { id: 'eventos', linea: 'Eventos', titulo: 'Para tus eventos', si: (v, g) => g.id === 'eventos',
-    texto: 'Brindi: invitaciones digitales para bodas, XV años y toda celebración. Cupo: registro, cover y check-in con QR, gratis hasta 30 personas.' },
+    texto: 'Brindi: invitaciones digitales para XV años, bodas y toda celebración, y la página de tu posada o evento con registro y QR, gratis hasta 30 personas.' },
   { id: 'finanzas', linea: 'Tu dinero', titulo: 'Para tu dinero', si: (v, g) => g.id === 'finanzas',
     texto: 'Clara: tus tarjetas, fechas de pago y gastos claros, gratis con 1 tarjeta. Cuentas: lo que prestas a familiares y amigos, al día.' },
   { id: 'servicios', linea: 'Lo hacemos por ti', titulo: 'Que lo hagamos por ti', si: (v, g) => g.id === 'servicios',

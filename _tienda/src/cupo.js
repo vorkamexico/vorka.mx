@@ -42,11 +42,11 @@ function temporada(d = new Date(Date.now() - 6 * 3600e3)) {
 }
 const demosDe = t => [t || 'fiesta', ...['networking', 'fiesta', 'halloween'].filter(k => k !== (t || 'fiesta'))].slice(0, 3).map(k => DEMOS[k]);
 const FAQ = [
-  ['¿Puedo usar Cupo gratis?', `Sí. Los eventos de hasta 30 personas son gratis: página, registro con acompañantes, entrada con QR, check-in y hasta cover cobrado en la puerta. Entra a <a href="${OS}/cupo/">os.vorka.mx/cupo</a>, arma tu evento sin cuenta y publícalo. Pro lo activas solo si necesitas más lugares, correos, cobro por transferencia o RPs.`],
+  ['¿Puedo usar Brindi eventos gratis?', `Sí. Los eventos de hasta 30 personas son gratis: página, registro con acompañantes, entrada con QR, check-in y hasta cover cobrado en la puerta. Entra a <a href="${OS}/cupo/">os.vorka.mx/cupo</a>, arma tu evento sin cuenta y publícalo. Pro lo activas solo si necesitas más lugares, correos, cobro por transferencia o RPs.`],
   ['¿Puedo armar mi evento antes de pagar?', `Sí. Arma todo (portada, cover, preguntas, tu liga) y ve cómo queda. Al publicar eliges: gratis, o Pro según tu aforo.`],
-  ['¿Cuánto cuesta si van más personas?', 'Cupo Pro se paga una vez por evento según tu aforo: hasta 100 personas $99, hasta 300 $149, hasta 1,000 $299 y hasta 3,000 $599. Si se te llena, subes de nivel desde tu evento.'],
+  ['¿Cuánto cuesta si van más personas?', 'Brindi Pro se paga una vez por evento según tu aforo: hasta 100 personas $99, hasta 300 $149, hasta 1,000 $299 y hasta 3,000 $599. Si se te llena, subes de nivel desde tu evento.'],
   ['¿Los correos son gratis?', 'No: la entrada por correo, los recordatorios y los avisos vienen con Pro. En el plan gratis cada persona ve su entrada al registrarse, se la manda por WhatsApp con un botón y, si la pierde, la recupera en la página del evento con su correo y un NIP.'],
-  ['¿Cupo cobra comisión por mi cover?', 'No. Las personas te pagan directo a ti. Si solo cobras en la puerta, es gratis hasta 30 personas: al escanear su QR te avisa a quién le falta pagar. Para que te paguen antes por transferencia o con tu liga de pago (y confirmar cada pago con un toque) necesitas Pro. Cupo solo cobra el plan Pro.'],
+  ['¿Brindi cobra comisión por mi cover?', 'No. Las personas te pagan directo a ti. Si solo cobras en la puerta, es gratis hasta 30 personas: al escanear su QR te avisa a quién le falta pagar. Para que te paguen antes por transferencia o con tu liga de pago (y confirmar cada pago con un toque) necesitas Pro. Brindi solo cobra el plan Pro.'],
   ['¿Mis invitados pueden llevar a alguien?', 'Sí, si lo activas en tu evento (hasta 5 acompañantes por registro). Quien se registra escribe sus nombres y cada quien recibe su propio QR, que se manda por WhatsApp. Todos cuentan en tu cupo y en la puerta sabes quién llegó.'],
   ['¿Y si no hay señal en la puerta?', 'El check-in guarda la lista en tu celular al abrirlo. Si se cae la señal sigue validando entradas, sin dejar pasar dos veces el mismo QR, y sincroniza solo cuando vuelve.'],
   ['¿Sirve para escuelas o empresas?', 'Sí. Con Pro agregas hasta 6 preguntas al registro (texto, opciones, número o sí/no), como matrícula, grupo o grado en una escuela, o empresa y puesto en un evento de negocios, y las descargas en tu lista de Excel. Esos datos los decide y es responsable de ellos el organizador; Vorka México solo los guarda por su cuenta y los borra junto con el evento. No se permite pedir datos de salud, religión, bancarios, contraseñas ni identificaciones oficiales.'],
@@ -54,9 +54,9 @@ const FAQ = [
   ['¿Cómo funcionan las ligas de RP?', 'En tu evento entras a “RPs”, escribes el nombre de cada uno y le compartes su liga y su panel. Tú ves el ranking (registros, pagos y llegadas) y cada RP ve solo a su gente, sin correos ni teléfonos.'],
   ['¿Alguien puede entrar con el QR de otra persona?', 'No dos veces: el check-in muestra el nombre de cada entrada y no deja pasar el mismo QR otra vez. Y nadie saca la entrada de otra persona con solo su correo: se necesita su liga personal, su NIP o su correo.'],
   ['¿Qué son los paquetes?', 'Cinco eventos Pro para usar en 12 meses, hasta 20 % más baratos que comprarlos sueltos. Los aplicas al publicar cada evento.'],
-  ['¿Cómo lo uso después de pagar?', 'Te llega un correo con el botón “Entrar a Cupo”. Al publicar tu evento eliges usar tu evento Pro; si ya está publicado, lo activas desde el evento.'],
-  ['¿Cupo o Brindi?', 'Cupo es para lo rápido e informal: fiestas, antros, Halloween, networking y talleres. Para una boda, XV años o bautizo, donde la invitación es parte del recuerdo, te conviene <a href="/tienda/brindi/">Brindi</a>.'],
-  ['¿Cómo pago? ¿Hay reembolsos?', 'Pago único con tarjeta u OXXO, procesado por Stripe. Con tarjeta tu acceso llega al instante; en OXXO el pago se confirma hasta 1 día hábil después. Si no has aplicado tu evento Pro a ningún evento publicado, te devolvemos tu dinero si lo pides dentro de los 10 días naturales siguientes. Detalles en las <a href="/legal/cupo/">condiciones de Cupo</a>.'],
+  ['¿Cómo lo uso después de pagar?', 'Te llega un correo con el botón para entrar a tus eventos. Al publicar tu evento eliges usar tu evento Pro; si ya está publicado, lo activas desde el evento.'],
+  ['¿Y para una boda o XV años?', 'Para una boda, XV años o bautizo, donde la invitación es parte del recuerdo, Brindi también hace <a href="/tienda/brindi/">invitaciones con diseño</a> y confirmación por invitado. La página de evento con registro es para posadas, fiestas, Halloween, networking y talleres.'],
+  ['¿Cómo pago? ¿Hay reembolsos?', 'Pago único con tarjeta u OXXO, procesado por Stripe. Con tarjeta tu acceso llega al instante; en OXXO el pago se confirma hasta 1 día hábil después. Si no has aplicado tu evento Pro a ningún evento publicado, te devolvemos tu dinero si lo pides dentro de los 10 días naturales siguientes. Detalles en las <a href="/legal/cupo/">condiciones de Brindi eventos</a>.'],
 ];
 
 export async function paginaCupo(env, req, url) {
@@ -71,17 +71,17 @@ export async function paginaCupo(env, req, url) {
   const desde = niveles.length ? Math.min(...niveles.map(n => n.prod.precio_centavos)) : null;
   const t = temporada(), demos = demosDe(t), og = 'https://vorka.mx/assets/tienda/v3/cupo-og.jpg';
   const rs = niveles.length ? await resenasDe(env, RUTA_CUPO) : null;
-  const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: 'Cupo · Eventos con registro, cover y QR', brand: { '@type': 'Brand', name: 'Cupo' },
-    description: 'Página de tu evento, registro sin cuentas, entrada con QR y check-in. Gratis hasta 30 personas; Cupo Pro desde $99 MXN con correos, cover sin comisión y ligas para RPs.',
+  const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: 'Brindi eventos · Eventos y posadas con registro, cover y QR', brand: { '@type': 'Brand', name: 'Brindi' },
+    description: 'Página de tu evento, registro sin cuentas, entrada con QR y check-in. Gratis hasta 30 personas; Brindi Pro desde $99 MXN con correos, cover sin comisión y ligas para RPs.',
     image: [og],
     // El plan gratis (hasta 30 personas) no está en la tienda: cuenta como una oferta más, desde $0
     ...(niveles.length ? { offers: ofertas({ ruta: RUTA_CUPO, centavos: todos.map(x => x.prod.precio_centavos), desde: 0, cuantas: todos.length + 1 }), ...ldResenas(rs) } : {}) },
-  migas('Cupo', RUTA_CUPO),
+  migas('Brindi eventos', RUTA_CUPO),
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }];
   const opcion = x => `<option value="${esc(x.slug)}"${elegido === x.slug ? ' selected' : ''}>${esc(x.etiqueta)} · ${precio(x.prod)}</option>`;
-  return pagina({ navActual: 'catalogo', entrar: { url: `${OS}/cupo/#entrar`, app: 'Cupo' },
-    titulo: 'Cupo: registro y QR para tu evento | Gratis hasta 30 personas', ruta: RUTA_CUPO, imagen: og,
-    descripcion: 'La página de tu evento en un minuto: registro sin cuentas, entrada con QR y check-in. Gratis hasta 30 personas; Cupo Pro desde $99, cover sin comisión.',
+  return pagina({ navActual: 'catalogo', entrar: { url: `${OS}/cupo/#entrar`, app: 'Brindi eventos' },
+    titulo: 'Posadas y eventos con registro y QR | Brindi, gratis hasta 30', ruta: RUTA_CUPO, imagen: og,
+    descripcion: 'La página de tu evento en un minuto: registro sin cuentas, entrada con QR y check-in. Gratis hasta 30 personas; Brindi Pro desde $99, cover sin comisión.',
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
     headers: cookie ? { 'set-cookie': cookie } : {},
     script: SCRIPT,
@@ -89,7 +89,7 @@ export async function paginaCupo(env, req, url) {
 ${heroMarca('cupo', {
   apoyo: 'Una página bonita para tu fiesta, posada, taller o evento de negocio. La gente aparta su lugar (y el de sus acompañantes) en segundos, sin cuenta, se manda su entrada por WhatsApp y en la puerta escaneas su QR.',
   botones: `<a class="pm-btn" href="${OS}/cupo/#/nuevo">Crear mi evento gratis ${FLECHA}</a><a class="pm-btn sec" href="#planes">Ver precios</a>`,
-  despues: `<p class="pm-precio"><b>Gratis hasta 30 personas.</b> Cupo Pro desde ${desde ? precio({ precio_centavos: desde }) : '$99 MXN'} por evento · sin comisión por tu cover · sin mensualidades</p><p class="t-ya">¿Ya tienes cuenta? <a href="${OS}/cupo/#entrar">Entra aquí</a></p>`,
+  despues: `<p class="pm-precio"><b>Gratis hasta 30 personas.</b> Brindi Pro desde ${desde ? precio({ precio_centavos: desde }) : '$99 MXN'} por evento · sin comisión por tu cover · sin mensualidades</p><p class="t-ya">¿Ya tienes cuenta? <a href="${OS}/cupo/#entrar">Entra aquí</a></p>`,
 })}
 ${indiceProducto('cupo', [['que-es', 'Qué es'], ['demo', 'Pruébalo'], ['como', 'Cómo funciona'], ['ejemplos', 'Ejemplos'], ['planes', 'Precios'], ['ayuda', 'Preguntas']], `<a class="pm-btn" href="${OS}/cupo/#/nuevo">Crear mi evento gratis</a>`)}
 ${seccionQueEs('cupo', { titulo: 'La página de tu evento, con registro y entrada con QR.',
@@ -110,14 +110,14 @@ ${seccionDemo('cupo', demoDe('cupo'))}
   <div class="cu-demos-h">${demos.map(([s, og, t, d], i) => `<a class="cu-demo${i === 0 ? ' g' : ''}" href="${OS}/e/${s}" target="_blank" rel="noopener"><img src="${OS}/cupo/og/${og}.png" alt="" loading="lazy" width="1200" height="630"><span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div>
 </div></section>
 
-${barraCompra({ titulo: 'Cupo', detalle: `Gratis hasta 30 personas · Pro desde ${desde ? precio({ precio_centavos: desde }) : '$99 MXN'} por evento`, href: '#planes', boton: 'Ver planes' })}
+${barraCompra({ titulo: 'Brindi eventos', detalle: `Gratis hasta 30 personas · Pro desde ${desde ? precio({ precio_centavos: desde }) : '$99 MXN'} por evento`, href: '#planes', boton: 'Ver planes' })}
 <section class="t-sec suave" id="planes"><div class="marco">
   <div class="cab rv"><span class="etiqueta">Precios</span><h2 class="h2">Gratis para empezar. Pro según tu aforo.</h2><p class="lead">Pago único por evento, en pesos mexicanos con IVA incluido. Sin mensualidades ni comisión por boleto.</p></div>
   <div class="cu-planes">
     <article class="cu-plan"><h3>Gratis</h3><p class="cu-para">Para probar y eventos chicos</p><p class="cu-precio"><b>$0</b></p>
       <ul>${GRATIS.map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul>
       <a class="btn blanco" href="${OS}/cupo/#/nuevo">Crear mi evento gratis</a></article>
-    <article class="cu-plan rec"><span class="cu-sello">Para eventos grandes, con cobro anticipado o RPs</span><h3>Cupo Pro</h3><p class="cu-para">Elige según cuántas personas recibes</p>
+    <article class="cu-plan rec"><span class="cu-sello">Para eventos grandes, con cobro anticipado o RPs</span><h3>Brindi Pro</h3><p class="cu-para">Elige según cuántas personas recibes</p>
       <div class="cu-niveles">${niveles.map(n => `<a class="cu-nivel${n.recomendado ? ' dest' : ''}" href="?plan=${n.slug}#comprar" data-plan="${n.slug}"><span><b>Hasta ${n.personas} personas</b><small>${n.para}</small></span><b class="num">${precio(n.prod)}</b></a>`).join('')}</div>
       <ul>${PRO.map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul></article>
   ${paquetes.length ? `<div class="cu-paq"><div><span class="etiqueta">Paquetes de 5 eventos</span><h3>Si haces eventos seguido, hasta 20 % menos</h3><p>Todo lo de Pro en cada evento, para usar en 12 meses.</p></div>
@@ -126,25 +126,25 @@ ${barraCompra({ titulo: 'Cupo', detalle: `Gratis hasta 30 personas · Pro desde 
 </div></section>
 
 <section class="t-sec"><div class="marco">
-  <div class="cab rv"><span class="etiqueta">Para quien organiza en serio</span><h2 class="h2">Lo que te ahorra Cupo Pro</h2></div>
+  <div class="cab rv"><span class="etiqueta">Para quien organiza en serio</span><h2 class="h2">Lo que te ahorra Brindi Pro</h2></div>
   <ul class="cu-ben">${[['🎟️', 'Cover sin comisión', 'La gente te paga directo a ti. Avisan que ya pagaron y tú confirmas con un toque: les llega su entrada.'],
     ['📣', 'Ligas para tus RPs', 'Una liga y un QR por RP. Ves cuántos trajo cada quien, cuántos pagaron y cuántos llegaron. Se acabaron las capturas.'],
     ['📬', 'Correos y recordatorios', 'Cada persona recibe su entrada y un recordatorio un día antes y otro dos horas antes. Menos faltistas.'],
-    ['📊', 'Tus números', 'Pon tus gastos y la ganancia que quieres: Cupo te dice cuántas entradas vender y cómo vas.']].map(([i, t, d], k) => `<li class="rv" style="--d:${(k % 2) * .05}s"><span aria-hidden="true">${i}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ul>
+    ['📊', 'Tus números', 'Pon tus gastos y la ganancia que quieres: Brindi te dice cuántas entradas vender y cómo vas.']].map(([i, t, d], k) => `<li class="rv" style="--d:${(k % 2) * .05}s"><span aria-hidden="true">${i}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ul>
 </div></section>
 
-${todos.length ? seccionCompra({ titulo: 'Activa Cupo Pro', intro: `¿Tu evento es de hasta 30 personas? No necesitas comprar nada: <a href="${OS}/cupo/#/nuevo">créalo gratis</a>.`,
+${todos.length ? seccionCompra({ titulo: 'Activa Brindi Pro', intro: `¿Tu evento es de hasta 30 personas? No necesitas comprar nada: <a href="${OS}/cupo/#/nuevo">créalo gratis</a>.`,
   pasos: [['Eliges según tu aforo', 'O un paquete de 5 eventos si haces varios.'], ['Pagas con tarjeta u OXXO', 'Un pago por evento, sin comisión por boleto.'], ['Te llega tu acceso por correo', 'Pro se aplica al publicar tu evento.']],
   garantias: ['Pago seguro con Stripe: nunca vemos tu tarjeta', 'El cover de tus asistentes llega directo a ti', 'Soporte de personas por correo y WhatsApp'],
   form: `<form class="t-form t-compra" id="form-cupo" method="post" action="/api/checkout" novalidate${attrPlanesCarrito(todos.map(x => x.prod))}>
     ${code ? `<input type="hidden" name="ref" value="${esc(code)}">` : ''}
     <div class="t-campo"><label for="slug">¿Qué quieres comprar?</label><select id="slug" name="slug">
-      <optgroup label="Cupo Pro (un evento)">${niveles.map(n => opcion({ ...n, etiqueta: `Hasta ${n.personas} personas` })).join('')}</optgroup>
+      <optgroup label="Brindi Pro (un evento)">${niveles.map(n => opcion({ ...n, etiqueta: `Hasta ${n.personas} personas` })).join('')}</optgroup>
       ${paquetes.length ? `<optgroup label="Paquetes (5 eventos, 12 meses)">${paquetes.map(x => opcion({ ...x, etiqueta: x.nombre })).join('')}</optgroup>` : ''}</select></div>
     <div class="t-campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></div>
-    <div class="t-campo"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"><small class="t-ayuda">Aquí te llega tu acceso a Cupo. Si ya tienes eventos, usa el mismo correo.</small></div>
+    <div class="t-campo"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"><small class="t-ayuda">Aquí te llega tu acceso a Brindi eventos. Si ya tienes eventos, usa el mismo correo.</small></div>
     <div id="puntos-cupo"></div>
-    <label class="t-casilla"><input type="checkbox" name="terminos" value="on" required><span>Acepto los <a href="/legal/terminos/" target="_blank">términos</a>, las <a href="/legal/cupo/" target="_blank">condiciones de Cupo</a> y el <a href="/legal/cupo/privacidad/" target="_blank">aviso de privacidad de Cupo</a>.</span></label>
+    <label class="t-casilla"><input type="checkbox" name="terminos" value="on" required><span>Acepto los <a href="/legal/terminos/" target="_blank">términos</a>, las <a href="/legal/cupo/" target="_blank">condiciones de Brindi eventos</a> y el <a href="/legal/cupo/privacidad/" target="_blank">aviso de privacidad de Cupo</a>.</span></label>
     <p class="t-error" id="error-compra" role="alert"${error ? '' : ' hidden'}>${esc(error)}</p>
     <button class="btn acento" type="submit" id="btn-compra">Ir a pagar ${FLECHA}</button>
     <p class="t-pago">${CANDADO_PAGO}<span><b>Pago 100% protegido</b> · Tarjeta u OXXO con Stripe · Te llega el acceso al confirmarse el pago</span></p>
@@ -152,7 +152,7 @@ ${todos.length ? seccionCompra({ titulo: 'Activa Cupo Pro', intro: `¿Tu evento 
 
 ${ELEGIR('cupo')}
 ${seccionResenas(rs)}
-${seccionFaq({ titulo: 'Antes de empezar', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join(''), pie: '<p class="t-nota t-legal"><a href="/legal/cupo/">Condiciones de Cupo</a> · <a href="/legal/cupo/privacidad/">Aviso de privacidad</a> · <a href="/legal/cupo/privacidad-asistentes/">Privacidad para asistentes</a> · Cupo · Powered by vorka.mx</p>' })}
+${seccionFaq({ titulo: 'Antes de empezar', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join(''), pie: '<p class="t-nota t-legal"><a href="/legal/cupo/">Condiciones de Brindi eventos</a> · <a href="/legal/cupo/privacidad/">Aviso de privacidad</a> · <a href="/legal/cupo/privacidad-asistentes/">Privacidad para asistentes</a> · Cupo · Powered by vorka.mx</p>' })}
 <section class="t-sec"><div class="marco"><div class="cu-cierre"><p><b>Arma tu evento gratis y ve cómo queda.</b> Sin cuenta y sin pagar; Pro solo si lo necesitas.</p><a class="pm-btn" href="${OS}/cupo/#/nuevo">Crear mi evento gratis ${FLECHA}</a></div></div></section>
 ${await masTienda(env, 'eventos')}
 </div>`,
@@ -160,8 +160,8 @@ ${await masTienda(env, 'eventos')}
 }
 
 const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('cu')}
-/* Marca de producto: blanco, tinta y un solo color (el morado de Cupo); en oscuro se aclara con la tinta del tema */
-.cu{--pm:#6D28D9;--cu-a:#6D28D9;--cu-at:color-mix(in srgb,#6D28D9 70%,var(--fg));--cu-t:var(--fg);--cu-f:var(--bg-2)}
+/* Marca de producto: blanco, tinta y un solo color (el burdeos de Brindi); en oscuro se aclara con la tinta del tema */
+.cu{--pm:#8A2E4A;--cu-a:#8A2E4A;--cu-at:color-mix(in srgb,#8A2E4A 80%,var(--fg));--cu-t:var(--fg);--cu-f:var(--bg-2)}
 .pm-precio{margin:16px 0 0;font-size:15px;color:var(--fg-2)}.pm-precio b{color:var(--fg)}
 .cu .t-sec{padding-top:clamp(64px,8vw,96px)}
 .cu .etiqueta{color:var(--cu-at)}.cu .etiqueta::before{background:var(--cu-a)}

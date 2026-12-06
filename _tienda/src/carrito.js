@@ -52,7 +52,7 @@ const cubre = c => [...(c.acceso.apps || [c.acceso.app]), ...(c.acceso.pagina ? 
 // Condiciones de cada app (las que su página pide aceptar)
 const LEGAL = { agenda: ['Agenda', '/legal/agenda/'], vuelve: ['Vuelve', '/legal/vuelve/'], mostrador: ['Vuelve', '/legal/vuelve/'], academias: ['Vuelve', '/legal/vuelve/'],
   brillo: ['Brillo', '/legal/brillo/'], vende: ['Vende', '/legal/vende/'], clara: ['Clara', '/legal/clara/'], cuentas: ['Cuentas', '/legal/cuentas/'],
-  'pagina-web': ['tu página web (plan de 12 meses)', '/servicios/pagina-web/#t-cond'], brindi: ['Brindi', '/legal/brindi/'], cupo: ['Cupo', '/legal/cupo/'] };
+  'pagina-web': ['tu página web (plan de 12 meses)', '/servicios/pagina-web/#t-cond'], brindi: ['Brindi', '/legal/brindi/'], cupo: ['Brindi eventos', '/legal/cupo/'] };
 // Apps que combinan bien (aunque no haya paquete): [app, por qué en una línea]
 const COMBINA = {
   agenda: [['vuelve', 'Quien ya reservó contigo regresa más seguido si junta sellos en su celular.']],
