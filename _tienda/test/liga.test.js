@@ -1,0 +1,435 @@
+// Liga Vorka (src/simulador/liga.js + liga-reglas.js): ranking semanal y modo juego SOLO con el simulador comprado,
+// sin vidas, XP calificada en el servidor, combo de aciertos, tope diario, cierre de semana con subir/bajar y moderación.
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { d1 } from './d1.js';
+import worker from '../src/index.js';
+import { simuladores, simuladorDe, cookieAcceso } from '../src/simulador/index.js';
+import { GRATIS } from '../src/simulador/gratis.js';
+import { armarRonda, corta, cerrarLigas, ligasPanel, ocultarJugadorLiga, materiasLiga } from '../src/simulador/liga.js';
+import { LIGA, JUEGO, MISIONES, semanaDe, diaMX, cierreDe, pesosExamen, xpRespuesta, movimientos, cerrarGrupo, nombreLiga, nombreGrosero,
+  nivelDe, avanzarRacha, rachaHoy, misionesDe, logrosDe, nuevosLogros, tituloValido, textoTitulo, horaLobo, dominioDe } from '../src/simulador/liga-reglas.js';
+import { crearOrden, aplicarPago } from '../src/modelo.js';
+import { sitemapTienda } from '../src/tienda.js';
+import { APP_JS } from '../src/simulador/cliente.generado.js';
+
+describe('reglas de la liga', () => {
+  it('la semana empieza el lunes a las 0:00 del centro de México (UTC−6)', () => {
+    expect(semanaDe(Date.parse('2026-12-07T05:30:00Z'))).toBe('2026-11-30');   // domingo 23:30 en CDMX
+    expect(semanaDe(Date.parse('2026-12-07T06:00:00Z'))).toBe('2026-12-07');
+    expect(diaMX(Date.parse('2026-12-07T05:59:00Z'))).toBe('2026-12-06');
+    expect(new Date(cierreDe('2026-11-30')).toISOString()).toBe('2026-12-07T06:00:00.000Z');
+  });
+
+  it('la XP pesa las materias como el examen real', () => {
+    const unam = pesosExamen(simuladorDe('simulador-unam').BANCO);
+    expect(unam.matematicas).toBeGreaterThan(unam.filosofia);
+    const paa = pesosExamen(simuladorDe('simulador-paa').BANCO);
+    expect(paa.matematicas).toBeGreaterThan(paa.redaccion);
+    for (const s of simuladores()) for (const v of Object.values(pesosExamen(s.BANCO))) { expect(v).toBeGreaterThanOrEqual(0.5); expect(v).toBeLessThanOrEqual(2); }
+  });
+
+  it('XP por dificultad, combo de aciertos seguidos, nada por ir demasiado rápido y tope diario sin bloquear', () => {
+    expect(xpRespuesta({ correcta: true, dif: 1, segundos: 10 }).xp).toBe(10);
+    expect(xpRespuesta({ correcta: true, dif: 3, segundos: 10, peso: 1.5 }).xp).toBe(30);
+    expect(xpRespuesta({ correcta: true, dif: 2, segundos: 10, seguidas: LIGA.combo.desde - 1 }).xp).toBe(15);
+    expect(xpRespuesta({ correcta: true, dif: 2, segundos: 10, seguidas: LIGA.combo.desde }).xp).toBe(15 + LIGA.combo.bono);
+    expect(xpRespuesta({ correcta: false, dif: 3, segundos: 10 }).xp).toBe(0);
+    expect(xpRespuesta({ correcta: true, dif: 2, segundos: 1 })).toEqual({ xp: 0, motivo: 'rapido' });
+    expect(xpRespuesta({ correcta: true, dif: 3, segundos: 10, xpHoy: LIGA.tope - 5 }).xp).toBe(5);
+    expect(xpRespuesta({ correcta: true, dif: 3, segundos: 10, xpHoy: LIGA.tope })).toEqual({ xp: 0, motivo: 'tope' });
+  });
+
+  it('suben los primeros; en grupos chicos nadie baja; en la división más alta nadie sube', () => {
+    expect(movimientos(30, 2)).toEqual({ sube: 6, baja: 6 });
+    expect(movimientos(6, 3)).toEqual({ sube: 2, baja: 0 });
+    expect(movimientos(2, 1)).toEqual({ sube: 1, baja: 0 });
+    expect(movimientos(30, 1).baja).toBe(0);
+    expect(movimientos(30, LIGA.divisiones.length).sube).toBe(0);
+    const g = cerrarGrupo([{ xp: 300 }, { xp: 40 }, ...Array(10).fill({ xp: 100 })].sort((a, b) => b.xp - a.xp), 2);
+    expect(g[0]).toMatchObject({ lugar: 1, resultado: 'sube', siguiente: 3 });
+    expect(g.at(-1)).toMatchObject({ resultado: 'baja', siguiente: 1 });
+    expect(cerrarGrupo([{ xp: 20 }, { xp: 10 }], 1)[0].resultado).toBe('queda');   // para subir hay que haber jugado de verdad
+  });
+
+  it('nombres: primer nombre + inicial, sin groserías y sin falsos positivos comunes', () => {
+    expect(nombreLiga('  ana laura ', 'lópez')).toEqual({ nombre: 'Ana', inicial: 'L' });
+    expect(nombreLiga('Penélope', '')).toEqual({ nombre: 'Penélope', inicial: '' });
+    expect(nombreLiga('Ignacio', 'Ruiz')).toEqual({ nombre: 'Ignacio', inicial: 'R' });
+    expect(nombreLiga('<b>', 'x')).toBeNull();
+    expect(nombreLiga('pendejo')).toBeNull();
+    expect(nombreGrosero('P3nd3j0')).toBe(true);
+  });
+});
+
+describe('modo juego', () => {
+  it('rondas de 10 preguntas cortas, sin lecturas, sin tutor y sin la respuesta en el navegador, en los 8 simuladores', () => {
+    for (const s of simuladores()) {
+      const g = armarRonda(s);
+      expect(g.cliente, s.APP).toHaveLength(LIGA.preguntas);
+      expect(new Set(g.clave.map(c => c.id)).size).toBe(LIGA.preguntas);
+      expect(JSON.stringify(g.cliente)).not.toMatch(/"k"|"correcta"|"pasos"|"regla"|"pista"|"x":/);
+      for (const [i, c] of g.clave.entries()) {
+        const x = s.BANCO.REACTIVOS.find(y => y.id === c.id);
+        expect(corta(x)).toBe(true);
+        expect(x.texto).toBeFalsy();
+        expect(g.cliente[i].e.length).toBeLessThanOrEqual(LIGA.largoMax);
+        expect(g.cliente[i].o[c.k]).toBe(x.opciones[x.correcta]);
+      }
+    }
+  });
+});
+
+describe('juego de largo plazo: reglas', () => {
+  it('nivel de por vida: cada nivel cuesta un poco más y sigue subiendo durante meses', () => {
+    expect(nivelDe(0)).toEqual({ nivel: 1, desde: 0, hasta: 100 });
+    expect(nivelDe(100).nivel).toBe(2);
+    expect(nivelDe(219).nivel).toBe(2);
+    expect(nivelDe(220).nivel).toBe(3);
+    // 6 meses a 100 XP diarios ≈ 18,000 XP: todavía no se acaba
+    expect(nivelDe(18000).nivel).toBeGreaterThan(30);
+    expect(nivelDe(18000).nivel).toBeLessThan(100);
+  });
+
+  it('racha: sigue, se reinicia si faltas y los escudos (uno cada 7 días, máximo 2) la cuidan', () => {
+    expect(avanzarRacha({}, '2026-12-08')).toMatchObject({ racha: 1, racha_max: 1, escudos: 0 });
+    expect(avanzarRacha({ racha: 3, racha_max: 3, racha_dia: '2026-12-07' }, '2026-12-08')).toMatchObject({ racha: 4 });
+    expect(avanzarRacha({ racha: 4, racha_max: 4, racha_dia: '2026-12-08' }, '2026-12-08')).toMatchObject({ racha: 4, usados: 0 });   // mismo día
+    expect(avanzarRacha({ racha: 4, racha_max: 9, racha_dia: '2026-12-05' }, '2026-12-08')).toMatchObject({ racha: 1, racha_max: 9 });   // faltó 2 días sin escudos
+    expect(avanzarRacha({ racha: 6, racha_dia: '2026-12-07' }, '2026-12-08')).toMatchObject({ racha: 7, escudos: 1, gano: 1 });
+    expect(avanzarRacha({ racha: 13, racha_dia: '2026-12-07', escudos: 2 }, '2026-12-08')).toMatchObject({ racha: 14, escudos: 2, gano: 0 });   // tope de 2
+    expect(avanzarRacha({ racha: 9, racha_dia: '2026-12-06', escudos: 1 }, '2026-12-08')).toMatchObject({ racha: 10, escudos: 0, usados: 1 });
+    expect(rachaHoy({ racha: 5, racha_dia: '2026-12-08' }, '2026-12-08')).toMatchObject({ racha: 5, hecha: true });
+    expect(rachaHoy({ racha: 5, racha_dia: '2026-12-07' }, '2026-12-08')).toMatchObject({ racha: 5, hecha: false, enRiesgo: true });
+    expect(rachaHoy({ racha: 5, racha_dia: '2026-12-06', escudos: 1 }, '2026-12-08')).toMatchObject({ racha: 5, protegida: 1 });
+    expect(rachaHoy({ racha: 5, racha_dia: '2026-12-05', escudos: 1 }, '2026-12-08')).toMatchObject({ racha: 0, perdio: 5 });
+  });
+
+  it('misiones: 3 al día (fácil, media, difícil), iguales todo el día y distintas entre días', () => {
+    const m = misionesDe('ABCDEFGHJK', '2026-12-08');
+    expect(m).toHaveLength(3);
+    expect(m.map(id => MISIONES[id].nivel)).toEqual([1, 2, 3]);
+    expect(misionesDe('ABCDEFGHJK', '2026-12-08')).toEqual(m);
+    const dias = new Set(Array.from({ length: 20 }, (_, k) => misionesDe('ABCDEFGHJK', `2026-12-${String(k + 1).padStart(2, '0')}`).join()));
+    expect(dias.size).toBeGreaterThan(3);
+  });
+
+  it('logros por niveles, nuevos al subir, y títulos solo de lo ganado', () => {
+    const L = logrosDe({ racha_max: 8, rondas: 12, xp_total: 0 });
+    expect(L.find(x => x.id === 'racha')).toMatchObject({ nivel: 2, siguiente: 14, texto: 'Racha de 7 días' });
+    expect(L.find(x => x.id === 'rondas')).toMatchObject({ nivel: 2, siguiente: 50 });
+    expect(L.find(x => x.id === 'perfectas')).toMatchObject({ nivel: 0, texto: 'Una ronda perfecta' });
+    expect(nuevosLogros({ rondas: 9 }, { rondas: 10 })).toEqual([expect.objectContaining({ id: 'rondas', nivel: 2 })]);
+    expect(nuevosLogros({ rondas: 10 }, { rondas: 11 })).toEqual([]);
+    expect(tituloValido({ racha_max: 8 }, 'racha:2')).toBe('racha:2');
+    expect(tituloValido({ racha_max: 8 }, 'racha:3')).toBeNull();
+    expect(tituloValido({ racha_max: 8 }, '<b>')).toBeNull();
+    expect(textoTitulo('racha:2')).toBe('Racha de 7 días');
+  });
+
+  it('Hora del lobo: doble XP de 8 a 9 de la noche (centro de México), sin pasar el tope', () => {
+    expect(horaLobo(Date.parse('2026-12-09T02:30:00Z'))).toBe(true);    // 20:30 CDMX
+    expect(horaLobo(Date.parse('2026-12-09T03:00:00Z'))).toBe(false);   // 21:00
+    expect(horaLobo(Date.parse('2026-12-08T20:30:00Z'))).toBe(false);   // 14:30
+    expect(xpRespuesta({ correcta: true, dif: 2, segundos: 10, factor: 2 }).xp).toBe(30);
+    expect(xpRespuesta({ correcta: true, dif: 2, segundos: 10, factor: 2, xpHoy: LIGA.tope - 10 }).xp).toBe(10);
+    expect(xpRespuesta({ correcta: true, dif: 2, segundos: 2, minSeg: JUEGO.relampago.segundosMin }).xp).toBe(15);
+  });
+
+  it('dominio: 5 huellas por materia y cada simulador tiene materias para entrenar', () => {
+    expect([0, 9, 10, 59, 60, 160, 999].map(dominioDe)).toEqual([0, 0, 1, 2, 3, 5, 5]);
+    for (const s of simuladores()) {
+      const m = materiasLiga(s);
+      expect(m.length, s.APP).toBeGreaterThan(0);
+      const r = armarRonda(s, { sec: m[0].id });
+      expect(r.clave.every(q => q.sec === m[0].id), s.APP).toBe(true);
+    }
+  });
+});
+
+describe('la liga de punta a punta (solo con el simulador)', () => {
+  let env, ahora, n = 0;
+  const pedir = (ruta, body, cookie = '') => worker.fetch(new Request(`https://vorka.mx${ruta}`, {
+    method: body ? 'POST' : 'GET', redirect: 'manual',
+    headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.2.0.1', ...(cookie ? { cookie } : {}) }, body: body ? JSON.stringify(body) : undefined,
+  }), env);
+  const avanzar = s => { ahora += s * 1000; vi.setSystemTime(ahora); };
+  async function comprar(nombre = 'Ana López', app = 'simulador-paa') {
+    const o = await crearOrden(env, { items: [{ slug: app }], email: `c${++n}@mail.com`, nombre });
+    await aplicarPago(env, o.id, { resultado: 'aprobado', monto_centavos: o.monto_centavos ?? 24900, moneda: 'MXN', metodo_pago: 'card' });
+    return (await cookieAcceso(env, o.id, Date.now() + 30 * 864e5)).split(';')[0];
+  }
+  const estado = async (cookie, app = 'simulador-paa') => (await pedir('/api/liga/estado', { app }, cookie)).json();
+  const clave = id => JSON.parse(env.DB.raw.prepare('SELECT preguntas FROM liga_rondas WHERE id = ?').get(id).preguntas);
+  // Juega una ronda contestando bien (o mal) cada pregunta, 6 s por respuesta
+  async function jugar(cookie, { app = 'simulador-paa', bien = true, modo, sec, seg = 6, cuantas, terminar = false } = {}) {
+    const r = await (await pedir('/api/liga/ronda', { app, modo, sec }, cookie)).json();
+    const c = clave(r.ronda), out = [];
+    for (let i = 0; i < (cuantas ?? c.length); i++) {
+      avanzar(seg);
+      const ok = typeof bien === 'function' ? bien(i) : bien;
+      out.push(await (await pedir('/api/liga/responder', { app, ronda: r.ronda, i, opcion: ok ? c[i].k : (c[i].k + 1) % c[i].orden.length }, cookie)).json());
+    }
+    const fin = terminar ? await (await pedir('/api/liga/terminar', { app, ronda: r.ronda }, cookie)).json() : null;
+    return { r, out, fin };
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    ahora = Date.parse('2026-12-08T18:00:00Z');   // martes, 12:00 en CDMX
+    vi.setSystemTime(ahora);
+    env = { DB: d1(), SITE_URL: 'https://vorka.mx', DOWNLOAD_TOKEN_SECRET: 's'.repeat(64), PRODUCTOS: { head: async () => ({ size: 1 }) } };
+    env.DB.raw.exec('UPDATE products SET activo = 1');
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('sin el simulador no hay liga: la página vende y la API no deja jugar; no hay liga pública ni en el sitemap', async () => {
+    for (const app of Object.keys(GRATIS)) {
+      const r = await pedir(`/${app}/liga/`);
+      expect(r.status, app).toBe(200);
+      const html = await r.text();
+      expect(html).toContain('ca-caja');          // compra arriba
+      expect(html).toContain('noindex');
+      expect(html).not.toContain('window.LG');
+      expect((await pedir(`/${app}/liga`)).status).toBe(301);
+    }
+    for (const a of ['estado', 'ronda', 'responder', 'terminar', 'titulo', 'nombre', 'salir']) expect((await pedir(`/api/liga/${a}`, { app: 'simulador-paa' })).status, a).toBe(401);
+    expect((await pedir('/liga/')).status).not.toBe(200);
+    expect(await sitemapTienda(env).then(x => typeof x === 'string' ? x : x.text())).not.toContain('/liga/');
+    expect(await (await pedir('/simulador-paa/gratis/')).text()).not.toContain('/liga/');
+  });
+
+  it('la app del simulador comprado lleva a la liga', () => {
+    expect(APP_JS).toContain("RUTA + '/liga/");
+    expect(APP_JS).toContain('Liga semanal');
+  });
+
+  it('con el simulador: el nombre sale de la compra, la ronda se califica en el servidor y aparece en el ranking', async () => {
+    const cookie = await comprar('ana laura López');
+    const html = await (await pedir('/simulador-paa/liga/', null, cookie)).text();
+    expect(html).toContain('window.LG');
+    const e0 = await estado(cookie);
+    expect(e0).toMatchObject({ jugador: { nombre: 'Ana L.' }, xp: 0, division: 1, divisionNombre: LIGA.divisiones[0], tope: LIGA.tope, preguntas: LIGA.preguntas });
+    const { out } = await jugar(cookie);
+    expect(out).toHaveLength(LIGA.preguntas);
+    expect(out.every(x => x.correcta && x.xp > 0)).toBe(true);
+    expect(JSON.stringify(out)).not.toMatch(/pasos|regla|pista/);   // sin tutor
+    expect(out[LIGA.combo.desde - 1].seguidas).toBe(LIGA.combo.desde);
+    const suma = out.reduce((t, x) => t + x.xp, 0);
+    // Las misiones cumplidas suman a la semana (fuera del tope diario)
+    const bono = out.flatMap(x => x.premios.misiones).reduce((t, m) => t + m.premio, 0);
+    const e = await estado(cookie);
+    expect(e).toMatchObject({ xp: suma + bono, xpHoy: suma, lugar: 1, ambito: 'general' });
+    expect(e.grupo).toEqual([expect.objectContaining({ n: 'Ana L.', xp: suma + bono, yo: true })]);
+    expect(e.todos).toEqual([expect.objectContaining({ k: 1, n: 'Ana L.', xp: suma + bono, yo: true })]);
+    expect(JSON.stringify(e)).not.toMatch(/@/);
+    // Al pasar la meta del día cuenta en la racha del lobito
+    expect(env.DB.raw.prepare("SELECT dia FROM simulador_dias WHERE app = 'simulador-paa'").all().map(x => x.dia)).toEqual([diaMX(ahora)]);
+  });
+
+  it('fallar corta el combo y no dice cómo resolverla; solo cuál era la correcta', async () => {
+    const cookie = await comprar();
+    const { out } = await jugar(cookie, { bien: i => i !== 1 });
+    expect(out[1]).toMatchObject({ correcta: false, xp: 0, seguidas: 0 });
+    expect(typeof out[1].k).toBe('number');
+    expect(out[2].seguidas).toBe(1);
+    expect(out[4].seguidas).toBe(3);
+  });
+
+  it('antitrampa: no se contesta dos veces, lo rápido no suma y la ronda es solo de su dueño', async () => {
+    const yo = await comprar(), otro = await comprar('Beto Ruiz');
+    const r = await (await pedir('/api/liga/ronda', { app: 'simulador-paa' }, yo)).json();
+    const c = clave(r.ronda);
+    avanzar(1);
+    expect(await (await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r.ronda, i: 0, opcion: c[0].k }, yo)).json()).toMatchObject({ correcta: true, xp: 0, motivo: 'rapido' });
+    expect((await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r.ronda, i: 0, opcion: c[0].k }, yo)).status).toBe(409);
+    avanzar(10);
+    expect((await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r.ronda, i: 1, opcion: c[1].k }, otro)).status).toBe(404);
+    expect((await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r.ronda, i: 99, opcion: 0 }, yo)).status).toBe(400);
+    // La compra de un simulador no abre la liga de otro
+    expect((await pedir('/api/liga/ronda', { app: 'simulador-unam' }, yo)).status).toBe(401);
+  });
+
+  it('tope diario: después se sigue jugando sin sumar; al día siguiente vuelve a contar', async () => {
+    const cookie = await comprar();
+    for (let k = 0; k < 4; k++) await jugar(cookie);
+    expect((await estado(cookie)).xpHoy).toBe(LIGA.tope);
+    const extra = await jugar(cookie);   // no se bloquea
+    expect(extra.out.every(x => x.xp === 0 && x.motivo === 'tope')).toBe(true);
+    avanzar(864e2);
+    await jugar(cookie);
+    expect((await estado(cookie)).xpHoy).toBeGreaterThan(0);
+  });
+
+  it('el lunes se reinicia: el primero sube de división y el examen con muchos jugadores estrena su liga', async () => {
+    const cookies = [];
+    for (let k = 0; k < LIGA.minPorExamen; k++) cookies.push(await comprar(`Jugador${'abcdefghijklmnopqrstuvwxyz'[k]} X`));
+    for (const [k, c] of cookies.entries()) await jugar(c, { bien: k === 0 ? true : i => i % 2 === 0 });
+    ahora = Date.parse('2026-12-14T06:30:00Z'); vi.setSystemTime(ahora);   // lunes siguiente, 0:30 en CDMX
+    expect((await cerrarLigas(env, ahora)).cerrados).toBe(1);
+    expect((await cerrarLigas(env, ahora)).cerrados).toBe(0);   // una sola vez
+    const filas = env.DB.raw.prepare("SELECT resultado, siguiente, lugar FROM liga_semanas WHERE semana = '2026-12-07' ORDER BY lugar").all();
+    expect(filas[0]).toMatchObject({ lugar: 1, resultado: 'sube', siguiente: 2 });
+    expect(filas.some(f => f.resultado === 'baja')).toBe(false);   // en la primera división nadie baja
+    const e = await estado(cookies[0]);
+    expect(e).toMatchObject({ division: 2, xp: 0, grupo: [] });   // semana nueva, desde cero
+    await jugar(cookies[0]);
+    expect(await estado(cookies[0])).toMatchObject({ division: 2, divisionNombre: LIGA.divisiones[1], ambito: 'simulador-paa' });
+  });
+
+  it('cambiar el nombre, no aparecer en las tablas y moderar desde Vorka OS', async () => {
+    const a = await comprar('Carlos Méndez'), b = await comprar('Diana Soto');
+    await jugar(a); await jugar(b);
+    expect((await pedir('/api/liga/nombre', { app: 'simulador-paa', nombre: 'verga' }, a)).status).toBe(400);
+    expect(await (await pedir('/api/liga/nombre', { app: 'simulador-paa', nombre: 'Charly', apellido: 'M' }, a)).json()).toMatchObject({ nombre: 'Charly M.' });
+    expect((await estado(b)).todos.map(x => x.n)).toContain('Charly M.');
+    await pedir('/api/liga/salir', { app: 'simulador-paa' }, a);
+    expect((await estado(b)).todos.map(x => x.n)).not.toContain('Charly M.');
+    expect((await estado(a)).todos.some(x => x.yo)).toBe(true);   // se sigue viendo a sí mismo
+    await pedir('/api/liga/salir', { app: 'simulador-paa', volver: true }, a);
+    expect((await estado(b)).todos.map(x => x.n)).toContain('Charly M.');
+    const p = await ligasPanel(env);
+    expect(p.resumen.activos).toBe(2);
+    const diana = p.jugadores.find(j => j.nombre === 'Diana S.');
+    await ocultarJugadorLiga(env, diana.id, { oculto: true });
+    expect((await estado(a)).todos.map(x => x.n)).not.toContain('Diana S.');
+    await expect(ocultarJugadorLiga(env, 'NOEXISTE22')).rejects.toThrow();
+  });
+  it('terminar la ronda: cuenta rondas, premia la perfecta (+10), da logros y no se cobra dos veces', async () => {
+    const cookie = await comprar();
+    const r = await (await pedir('/api/liga/ronda', { app: 'simulador-paa' }, cookie)).json();
+    expect((await pedir('/api/liga/terminar', { app: 'simulador-paa', ronda: r.ronda }, cookie)).status).toBe(409);   // faltan preguntas
+    const { fin } = await jugar(cookie, { terminar: true });
+    expect(fin).toMatchObject({ aciertos: LIGA.preguntas, perfecta: true, bono: JUEGO.perfecta.bono });
+    const ids = [...fin.premios.logros.map(l => l.id)];
+    expect(ids).toEqual(expect.arrayContaining(['rondas', 'perfectas']));
+    const j = env.DB.raw.prepare('SELECT rondas, perfectas, mejor_combo, xp_total FROM liga_jugadores').get();
+    expect(j).toMatchObject({ rondas: 1, perfectas: 1, mejor_combo: LIGA.preguntas });
+    const e = await estado(cookie);
+    expect(e.nivel.xp).toBe(j.xp_total);
+    expect(e.logros.find(l => l.id === 'perfectas').nivel).toBe(1);
+    // Una ronda con un error no es perfecta
+    const otra = await jugar(cookie, { bien: i => i !== 3, terminar: true });
+    expect(otra.fin).toMatchObject({ perfecta: false, bono: 0 });
+    expect((await pedir('/api/liga/terminar', { app: 'simulador-paa', ronda: otra.r.ronda }, cookie)).status).toBe(409);   // ya terminó
+    expect((await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: otra.r.ronda, i: 0, opcion: 0 }, cookie)).status).toBe(409);
+  });
+
+  it('racha de la liga: sigue día con día, se pierde si faltas y un escudo la cuida', async () => {
+    const cookie = await comprar();
+    await jugar(cookie);
+    expect((await estado(cookie)).racha).toMatchObject({ racha: 1, hecha: true });
+    avanzar(864e2); await jugar(cookie);
+    expect((await estado(cookie)).racha).toMatchObject({ racha: 2, hecha: true });
+    avanzar(864e2 * 2);   // faltó un día, sin escudos
+    expect((await estado(cookie)).racha).toMatchObject({ racha: 0, perdio: 2 });
+    const { out } = await jugar(cookie);
+    expect(out.find(x => x.premios.racha).premios.racha).toMatchObject({ racha: 1 });
+    // Con un escudo: falta un día y la racha sigue
+    env.DB.raw.exec("UPDATE liga_jugadores SET racha = 6, escudos = 1");
+    avanzar(864e2 * 2);
+    expect((await estado(cookie)).racha).toMatchObject({ racha: 6, protegida: 1 });
+    const x = await jugar(cookie);
+    expect(x.out.find(y => y.premios.racha).premios.racha).toMatchObject({ racha: 7, usados: 1, gano: 1, escudos: 1 });
+    expect((await estado(cookie)).semana7.filter(d => d.hecho).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('misiones: se cumplen jugando, se cobran una sola vez y suman a la semana', async () => {
+    const cookie = await comprar();
+    const e0 = await estado(cookie);
+    expect(e0.misiones).toHaveLength(3);
+    expect(e0.misiones.every(m => m.va === 0 && !m.hecha)).toBe(true);
+    await jugar(cookie, { terminar: true });
+    await jugar(cookie, { terminar: true });
+    const e = await estado(cookie);
+    const hechas = e.misiones.filter(m => m.hecha);
+    expect(hechas.length).toBeGreaterThan(0);
+    const dia = env.DB.raw.prepare('SELECT misiones, bono FROM liga_dias').get();
+    expect(dia.misiones.split(',').sort()).toEqual(hechas.map(m => m.id).sort());
+    expect(dia.bono).toBe(hechas.reduce((t, m) => t + m.premio, 0) + 2 * JUEGO.perfecta.bono);
+  });
+
+  it('Relámpago: hasta 30 preguntas en 60 segundos; después ya no se aceptan respuestas', async () => {
+    const cookie = await comprar();
+    const r = await (await pedir('/api/liga/ronda', { app: 'simulador-paa', modo: 'relampago' }, cookie)).json();
+    expect(r).toMatchObject({ modo: 'relampago', segundos: JUEGO.relampago.segundos });
+    expect(r.preguntas).toHaveLength(JUEGO.relampago.preguntas);
+    const c = clave(r.ronda);
+    expect((await pedir('/api/liga/terminar', { app: 'simulador-paa', ronda: r.ronda }, cookie)).status).toBe(409);   // todavía hay tiempo
+    for (let i = 0; i < 12; i++) { avanzar(2); expect((await (await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r.ronda, i, opcion: c[i].k }, cookie)).json()).xp).toBeGreaterThan(0); }
+    avanzar(34);   // 58 s: el navegador ya dice que se acabó; el servidor deja cerrar aunque todavía acepte respuestas por la gracia
+    expect((await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r.ronda, i: 12, opcion: c[12].k }, cookie)).status).toBe(200);
+    const fin = await (await pedir('/api/liga/terminar', { app: 'simulador-paa', ronda: r.ronda }, cookie)).json();
+    avanzar(26);
+    expect((await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r.ronda, i: 13, opcion: c[13].k }, cookie)).status).toBe(409);
+    // Y si no cierra a tiempo, después de los 65 s ya no se aceptan respuestas
+    const r2 = await (await pedir('/api/liga/ronda', { app: 'simulador-paa', modo: 'relampago' }, cookie)).json();
+    avanzar(66);
+    expect((await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r2.ronda, i: 0, opcion: clave(r2.ronda)[0].k }, cookie)).status).toBe(409);
+    expect(fin).toMatchObject({ modo: 'relampago', aciertos: 13, contestadas: 13, perfecta: false });
+    expect(env.DB.raw.prepare('SELECT mejor_relampago FROM liga_jugadores').get().mejor_relampago).toBe(13);
+    expect(fin.premios.logros.map(l => l.id)).toContain('relampago');
+  });
+
+  it('Entrena una materia: solo esa materia y suma huellas', async () => {
+    const cookie = await comprar();
+    const m = materiasLiga(simuladorDe('simulador-paa'))[0];
+    expect((await pedir('/api/liga/ronda', { app: 'simulador-paa', modo: 'materia', sec: 'no-existe' }, cookie)).status).toBe(400);
+    const { r, out } = await jugar(cookie, { modo: 'materia', sec: m.id, terminar: true });
+    expect(clave(r.ronda).every(q => q.sec === m.id)).toBe(true);
+    expect(out.find(x => x.huella)?.huella).toMatchObject({ sec: m.id, huellas: 1 });
+    const e = await estado(cookie);
+    expect(e.materias.find(x => x.id === m.id)).toMatchObject({ huellas: 1, aciertos: LIGA.preguntas });
+  });
+
+  it('Hora del lobo: de 8 a 9 de la noche cada acierto vale doble', async () => {
+    const cookie = await comprar();
+    ahora = Date.parse('2026-12-09T02:10:00Z'); vi.setSystemTime(ahora);   // 20:10 CDMX
+    const { out } = await jugar(cookie, { cuantas: 1 });
+    expect(out[0]).toMatchObject({ correcta: true, doble: true });
+    expect(out[0].xp % 2).toBe(0);
+    expect((await estado(cookie)).horaLobo.activa).toBe(true);
+  });
+
+  it('título: solo un logro ganado, y se ve en el ranking', async () => {
+    const cookie = await comprar();
+    expect((await pedir('/api/liga/titulo', { app: 'simulador-paa', titulo: 'rondas:1' }, cookie)).status).toBe(400);
+    await jugar(cookie, { terminar: true });
+    expect(await (await pedir('/api/liga/titulo', { app: 'simulador-paa', titulo: 'rondas:1' }, cookie)).json()).toMatchObject({ ok: true, texto: 'Tu primera ronda' });
+    const e = await estado(cookie);
+    expect(e.jugador.titulo).toBe('rondas:1');
+    expect(e.grupo[0]).toMatchObject({ t: 'Tu primera ronda', lv: e.nivel.nivel });
+    expect(await (await pedir('/api/liga/titulo', { app: 'simulador-paa', titulo: '' }, cookie)).json()).toMatchObject({ titulo: '' });
+  });
+
+  it('el cierre del lunes cuenta logros de liga: división alcanzada y primer lugar', async () => {
+    const cs = [await comprar('Ana A'), await comprar('Beto B'), await comprar('Caro C')];
+    await jugar(cs[0]); await jugar(cs[1], { bien: i => i % 2 === 0 }); await jugar(cs[2], { bien: i => i % 3 === 0 });
+    ahora = Date.parse('2026-12-14T06:30:00Z'); vi.setSystemTime(ahora);
+    await cerrarLigas(env, ahora);
+    const j = env.DB.raw.prepare("SELECT nombre, division_max, primeros FROM liga_jugadores ORDER BY nombre").all();
+    expect(j[0]).toMatchObject({ nombre: 'Ana', division_max: 2, primeros: 1 });
+    expect(j[1]).toMatchObject({ primeros: 0 });
+    const e = await estado(cs[0]);
+    expect(e.pasada).toMatchObject({ lugar: 1, resultado: 'sube', siguiente: LIGA.divisiones[1] });
+    expect(e.logros.find(l => l.id === 'primero').nivel).toBe(1);
+    expect(e.vence).toBeGreaterThan(Date.now());
+  });
+
+  it('el progreso es del correo: si vence el acceso se cierra la liga, y al renovar todo sigue', async () => {
+    const o = await crearOrden(env, { items: [{ slug: 'simulador-paa' }], email: 'r@mail.com', nombre: 'Rosa Paz' });
+    await aplicarPago(env, o.id, { resultado: 'aprobado', monto_centavos: o.monto_centavos ?? 24900, moneda: 'MXN', metodo_pago: 'card' });
+    const cookie = (await cookieAcceso(env, o.id, Date.now() + 400 * 864e5)).split(';')[0];
+    await jugar(cookie, { terminar: true });
+    const xp = env.DB.raw.prepare('SELECT xp_total FROM liga_jugadores').get().xp_total;
+    avanzar(200 * 864e2);   // más de 6 meses
+    expect((await pedir('/api/liga/estado', { app: 'simulador-paa' }, cookie)).status).toBe(401);
+    const html = await (await pedir('/simulador-paa/liga/', null, cookie)).text();
+    expect(html).toContain('Renuévalo con el mismo correo');
+    const o2 = await crearOrden(env, { items: [{ slug: 'simulador-paa' }], email: 'r@mail.com', nombre: 'Rosa Paz' });
+    await aplicarPago(env, o2.id, { resultado: 'aprobado', monto_centavos: o2.monto_centavos ?? 24900, moneda: 'MXN', metodo_pago: 'card' });
+    const nueva = (await cookieAcceso(env, o2.id, Date.now() + 30 * 864e5)).split(';')[0];
+    const e = await estado(nueva);
+    expect(e.nivel.xp).toBe(xp);
+    expect(e.logros.find(l => l.id === 'rondas').nivel).toBe(1);
+  });
+});

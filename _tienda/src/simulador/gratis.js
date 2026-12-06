@@ -89,7 +89,7 @@ export const GRATIS = {
 };
 
 // Sirve para el simulacro: opción única, sin figura ni tabla y con todo el tutor (pista, pasos y regla)
-const sirve = r => Array.isArray(r.opciones) && r.opciones.length >= 3 && r.opciones.length <= 5 && Number.isInteger(r.correcta)
+export const sirve = r => Array.isArray(r.opciones) && r.opciones.length >= 3 && r.opciones.length <= 5 && Number.isInteger(r.correcta)
   && r.correcta >= 0 && r.correcta < r.opciones.length && !r.figura && !r.tabla && r.pista && Array.isArray(r.pasos) && r.pasos.length && r.regla;
 // Azar con semilla (mulberry32): el Reto Vorka (reto.js) vuelve a sacar las mismas 10 preguntas con la semilla del simulacro
 export const azarDe = semilla => { let a = semilla >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };

@@ -26,6 +26,7 @@ import { apiCarrito, paginaCarrito } from './carrito.js';
 import { rutasSimulador, simuladores } from './simulador/index.js';
 import { crearReto, jugarReto, paginaReto, paginaRetoInicio, premiosRetos } from './simulador/reto.js';
 import { recordatoriosEstudio } from './simulador/estudio.js';
+import { estadoLiga, rondaLiga, responderLiga, nombreJugadorLiga, salirLiga, terminarRonda, tituloLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga } from './simulador/liga.js';
 import { rutasLearn } from './simulador/guias.js';
 import { rutasLearnExtra } from './learn/extra.js';
 import { rutasHerramientas } from './learn/herramientas.js';
@@ -145,6 +146,9 @@ export class Admin extends WorkerEntrypoint {
   decidirResena(id, d) { return decidirResena(this.env, id, d || {}); }
   resenasPorAprobar() { return resenasPorAprobar(this.env); }
   puntajes() { return puntajesPanel(this.env); }
+  // Liga Vorka (simulador/liga.js): resumen de la semana y ocultar el nombre de un jugador de todas las tablas
+  ligaVorka() { return ligasPanel(this.env); }
+  ocultarJugadorLigaVorka(id, d) { return ocultarJugadorLiga(this.env, String(id || ''), d || {}); }
   // Tests (vocacional y proyecto social): embudo por producto (inició, mitad, terminó, dejó correo, vio candado, abrió el
   // pago, compró, con cupón, recuperadas por el correo) y borrar las respuestas de un correo (ARCO)
   metricasTests(f) { return metricasTests(this.env, f || {}); }
@@ -391,6 +395,8 @@ export default {
     // Simuladores: seguimiento del diagnóstico gratis (retomar, tema débil, 10 % personal) y, después de la reseña, el puntaje real
     ctx.waitUntil(seguimientoDiagnosticos(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: seguimiento', JSON.stringify(r)); }).catch(e => console.error('simulador: seguimiento', e?.message)));
     ctx.waitUntil(pedirPuntajes(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisadas) console.log('simulador: puntajes', JSON.stringify(r)); }).catch(e => console.error('simulador: puntajes', e?.message)));
+    // Liga Vorka: los lunes a las 0:00 (centro de México) cierra la semana de cada grupo (suben y bajan de división)
+    ctx.waitUntil(cerrarLigas(env, event?.scheduledTime ?? Date.now()).then(r => { if (r.cerrados) console.log('liga: cierre', JSON.stringify(r)); }).catch(e => console.error('liga: cierre', e?.message)));
     ctx.waitUntil(premiosRetos(env, simuladores()).then(r => { if (r.enviados) console.log('reto: premios', JSON.stringify(r)); }).catch(e => console.error('reto: premios', e?.message)));
     ctx.waitUntil(pedirResenas(env, new Date(event?.scheduledTime ?? Date.now())).then(r => { if (r.revisadas) console.log('resenas', JSON.stringify(r)); }).catch(e => console.error('resenas', e?.message)));
     // Tests: el único recordatorio «tu resultado te espera» (al día siguiente, con consentimiento) y, una vez al día, borrar
@@ -472,6 +478,17 @@ async function atender(request, env, ctx, url) {
       const id = rp[1].toUpperCase();
       if (!rp[2] || id !== rp[1]) return Response.redirect(`${url.origin}/reto/${id}/`, 301);
       return await paginaReto(env, id, simuladores());
+    }
+    // Liga Vorka (simulador/liga.js): ranking semanal y modo juego solo con el simulador comprado. La XP sale solo de rondas calificadas aquí.
+    if (request.method === 'POST' && url.pathname.startsWith('/api/liga/')) {
+      const a = url.pathname.slice('/api/liga/'.length);
+      if (a === 'estado') return await estadoLiga(request, env, simuladores());
+      if (a === 'ronda') return await rondaLiga(request, env, simuladores(), dentroDelLimite);
+      if (a === 'responder') return await responderLiga(request, env, simuladores());
+      if (a === 'nombre') return await nombreJugadorLiga(request, env, simuladores());
+      if (a === 'salir') return await salirLiga(request, env, simuladores());
+      if (a === 'terminar') return await terminarRonda(request, env, simuladores());
+      if (a === 'titulo') return await tituloLiga(request, env, simuladores());
     }
     if (url.pathname === '/tienda/carrito/' && (request.method === 'GET' || request.method === 'HEAD')) return await paginaCarrito(env);
     if (url.pathname === '/tienda/carrito') return Response.redirect(`${url.origin}/tienda/carrito/`, 301);
