@@ -439,6 +439,17 @@
 .sim-pie { text-align: center; padding: 0 16px calc(28px + env(safe-area-inset-bottom)); }
 .sim-pie a { font-size: 12.5px; color: var(--fg-3); text-decoration: none; letter-spacing: .01em; }
 .sim-pie a b { color: var(--fg-2); font-weight: 700; }
+/* Barra de abajo de la app: Estudiar · Jugar · Comunidad (motor.js navApp) */
+body.sim:has(.sim-tabs) { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+/* En un examen (pie con cronómetro), un video o una ronda de la Liga, la barra se esconde: no tapa ni distrae */
+body.sim:has(.sim-tpie), body.sim:has(.sim-q), body.sim:has(.lg-ronda), body.sim.sv-abierto { padding-bottom: 0; }
+body.sim:has(.sim-tpie) .sim-tabs, body.sim:has(.sim-q) .sim-tabs, body.sim:has(.lg-ronda) .sim-tabs, body.sim.sv-abierto .sim-tabs { display: none; }
+.sim-tabs { box-sizing: border-box; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; display: flex; justify-content: center; gap: 4px; padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg, #FBFAF8) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+.sim-tabs a { flex: 1; max-width: 160px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 14px; color: var(--fg-2); text-decoration: none; font-size: 12px; font-weight: 600; }
+.sim-tabs svg { width: 23px; height: 23px; }
+.sim-tabs a[aria-current="page"] { color: var(--morado, #6B2A85); background: color-mix(in srgb, var(--morado, #6B2A85) 10%, transparent); }
+.sim-tabs a[aria-current="page"] svg { stroke-width: 2.4; }
+@media print { .sim-tabs { display: none; } }
 .sim-pie a:hover b { color: var(--fg); }
 .sim-giro.chico { display: inline-block; width: 14px; height: 14px; border-width: 2px; vertical-align: -2px; margin-right: 4px; }
 

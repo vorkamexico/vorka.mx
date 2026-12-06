@@ -193,12 +193,14 @@ function correoAcceso(env, orden, items, token, acceso, mismaApp = items.length 
   const tambien = (items.length === 1 || mismaApp ? acceso.tambien || [] : []).filter(t => /^https:\/\/[a-z0-9.-]+\.vorka\.mx\//.test(t.url || '')).map(t => ({ url: `${t.url}${token}`, boton: t.boton || 'Entrar' }));
   const nombre = orden.nombre.split(' ')[0];
   const origen = origenDe(orden);
-  const intento = acceso.tipo === 'intento', regalo = origen === 'cortesia' || origen === 'regalo';
-  const asunto = intento ? 'Tus simulacros adicionales ya están listos' : regalo ? `Tu regalo está activo: ${items[0].nombre}` : `Tu acceso: ${items[0].nombre}`;
+  const intento = acceso.tipo === 'intento', liga = acceso.tipo === 'liga', regalo = origen === 'cortesia' || origen === 'regalo';
+  const asunto = intento ? 'Tus simulacros adicionales ya están listos' : liga ? 'Tu Liga semanal sigue: 6 meses más' : regalo ? `Tu regalo está activo: ${items[0].nombre}` : `Tu acceso: ${items[0].nombre}`;
   const linea1 = intento ? '¡Gracias por tu compra! Tus simulacros completos adicionales ya están disponibles en tu cuenta.'
+    : liga ? '¡Gracias por renovar! Tu Liga semanal sigue activa 6 meses más, con tu racha, tu nivel y tus logros.'
     : regalo ? `¡Te ${orden.proveedor === 'cortesia' ? 'regalamos' : 'regalaron'} ${items[0].nombre}! Tu acceso ya está activo y queda a tu nombre.`
     : '¡Gracias por tu compra! Tu pago quedó confirmado y tu acceso ya está activo.';
   const linea2 = intento ? 'Entra al simulador con el mismo correo y los verás en el contador de simulacros completos.'
+    : liga ? 'Con este botón entras a tu liga. La renovación es solo de la Liga (modo juego, misiones y ranking); los simulacros y el tutor vienen con el simulador completo. Para volver a entrar después, usa este mismo correo en la página de la liga.'
     : acceso.app === 'simuladores' ? `Con este botón ves tus simuladores (${(acceso.nombres || []).join(', ')}) y entras a cada uno. Tienes el plan Completo de cada uno durante 6 meses. Para volver a entrar después, usa este mismo correo en la página de cada simulador.`
     : acceso.app === 'cupo' ? 'Con este botón entras a Brindi eventos. Tus eventos Pro quedan guardados en tu cuenta y se aplican al publicar cada evento. Para volver a entrar después, usa este mismo correo en os.vorka.mx/cupo.'
     : acceso.app === 'agenda' ? 'Con este botón entras a Agenda. Tu suscripción ya está activa y tu página de citas sigue tal cual: se renueva sola y la puedes cancelar cuando quieras desde Agenda › Cuenta. Para volver a entrar después, usa este mismo correo en agenda.vorka.mx.'

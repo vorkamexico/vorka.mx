@@ -424,7 +424,7 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     avanzar(200 * 864e2);   // más de 6 meses
     expect((await pedir('/api/liga/estado', { app: 'simulador-paa' }, cookie)).status).toBe(401);
     const html = await (await pedir('/simulador-paa/liga/', null, cookie)).text();
-    expect(html).toContain('Renuévalo con el mismo correo');
+    expect(html).toContain('Renueva solo la Liga');
     const o2 = await crearOrden(env, { items: [{ slug: 'simulador-paa' }], email: 'r@mail.com', nombre: 'Rosa Paz' });
     await aplicarPago(env, o2.id, { resultado: 'aprobado', monto_centavos: o2.monto_centavos ?? 24900, moneda: 'MXN', metodo_pago: 'card' });
     const nueva = (await cookieAcceso(env, o2.id, Date.now() + 30 * 864e5)).split(';')[0];

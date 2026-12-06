@@ -167,6 +167,9 @@ export async function checkout(req, env, ctx) {
     const appSim = p?.contenido?.acceso?.app;
     if (['intento', 'examen'].includes(p?.contenido?.acceso?.tipo) && !(await puedeComprarIntento(env, d.email, appSim)))
       return error(`Para comprar simulacros adicionales primero necesitas el ${simuladorDe(appSim)?.titulo || 'simulador'}, con el mismo correo de tu compra.`, 403);
+    // La Liga sola es para renovar: solo la compra quien ya tuvo ese simulador (aunque ya le haya vencido)
+    if (p?.contenido?.acceso?.tipo === 'liga' && !(await puedeComprarIntento(env, d.email, appSim)))
+      return error(`La Liga sola es para renovar: primero necesitas haber comprado el ${simuladorDe(appSim)?.titulo || 'simulador'} con este mismo correo.`, 403);
     if (d.regalo && p && !p.contenido?.regalable) return error('Este producto no se puede regalar.');
     // La instalación solo se contrata junto con su plan (casilla instalacion), nunca sola
     if (p?.contenido?.instalacion_de && !sus) return error('La instalación se contrata junto con su plan mensual.');

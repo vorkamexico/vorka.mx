@@ -26,7 +26,7 @@ import { compraSimulador, CSS_COMPRA } from './compra-arriba.js';
 import { colorDe } from './instalable.js';
 import { loboSVG, loboValido } from './lobo.js';
 import { LIGA, JUEGO, MISIONES, diaMX, semanaDe, semanaAnterior, cierreDe, sumarDias, nombreDivision, pesosExamen, xpRespuesta, cerrarGrupo, nombreLiga, nombreVisible,
-  horaLobo, horarioLobo, nivelDe, dominioDe, avanzarRacha, rachaHoy, misionesDe, progresoMision, logrosDe, nuevosLogros, tituloValido, textoTitulo } from './liga-reglas.js';
+  horaLobo, horarioLobo, nivelDe, dominioDe, avanzarRacha, rachaHoy, misionesDe, progresoMision, logrosDe, nuevosLogros, tituloValido, textoTitulo, SALAS, salaDe, salaPorId, REACCIONES, RETOS, ganadorReto } from './liga-reglas.js';
 
 export { LIGA };
 const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -48,22 +48,30 @@ export function materiasLiga(sim) {
 }
 // Una ronda: lo que ve el navegador (sin respuesta) y lo que guarda el servidor (con respuesta). Sección al azar con el peso
 // del examen real (o solo la materia pedida); dentro de ella, una pregunta corta que no haya salido en la ronda.
-export function armarRonda(sim, { azar = Math.random, n = LIGA.preguntas, sec = null } = {}) {
+// secs: varias materias (las de una sala en ese simulador). ids: las mismas preguntas de otra ronda (reto del mismo simulador).
+export function armarRonda(sim, { azar = Math.random, n = LIGA.preguntas, sec = null, secs = null, ids = null } = {}) {
   const B = sim.BANCO, pesos = pesosExamen(B);
+  if (ids) {
+    const fijos = ids.map(id => B.REACTIVOS.find(x => x.id === id)).filter(Boolean);
+    return empaquetar(B, fijos, azar);
+  }
   const pool = {};
-  for (const x of B.REACTIVOS) if (corta(x) && (!sec || x.seccion === sec)) (pool[x.seccion] ||= []).push(x);
-  const secs = Object.keys(pool);
-  if (!secs.length) throw new Error(`Liga ${sim.APP}: no hay preguntas cortas`);
-  const peso = s => pesos[s] ?? 1, total = secs.reduce((t, s) => t + peso(s), 0);
+  for (const x of B.REACTIVOS) if (corta(x) && (!sec || x.seccion === sec) && (!secs || secs.includes(x.seccion))) (pool[x.seccion] ||= []).push(x);
+  const hay = Object.keys(pool);
+  if (!hay.length) throw new Error(`Liga ${sim.APP}: no hay preguntas cortas`);
+  const peso = s => pesos[s] ?? 1, total = hay.reduce((t, s) => t + peso(s), 0);
   const elegidos = [], usados = new Set();
   for (let guarda = 0; elegidos.length < n && guarda < n * 30; guarda++) {
-    let r = azar() * total, s = secs[secs.length - 1];
-    for (const c of secs) { r -= peso(c); if (r <= 0) { s = c; break; } }
+    let r = azar() * total, s = hay[hay.length - 1];
+    for (const c of hay) { r -= peso(c); if (r <= 0) { s = c; break; } }
     const libres = pool[s].filter(x => !usados.has(x.id));
     if (!libres.length) continue;
     const x = libres[Math.floor(azar() * libres.length)];
     elegidos.push(x); usados.add(x.id);
   }
+  return empaquetar(B, elegidos, azar);
+}
+function empaquetar(B, elegidos, azar) {
   const cliente = [], clave = [];
   for (const x of elegidos) {
     const orden = barajar(x.opciones.map((_, k) => k), azar);
@@ -77,8 +85,9 @@ export function armarRonda(sim, { azar = Math.random, n = LIGA.preguntas, sec = 
 // ---------- jugador = la compra ----------
 async function compraDe(env, req, sim) {
   try {
-    const a = await sim.accesoDe(env, req);
-    return a && !a.cerrada ? { email: String(a.orden.email).toLowerCase(), nombre: a.orden.nombre || '', vence: a.vence || null } : null;
+    // accesoLigaDe: también entra quien solo renovó la Liga (soloLiga); accesoDe queda para los tests viejos con un stub
+    const a = await (sim.accesoLigaDe || sim.accesoDe)(env, req);
+    return a && !a.cerrada ? { email: String(a.orden.email).toLowerCase(), nombre: a.orden.nombre || '', vence: a.vence || null, soloLiga: !!a.soloLiga } : null;
   } catch { return null; }
 }
 // El jugador de esta compra; lo crea la primera vez con el nombre de la compra
@@ -175,6 +184,7 @@ export async function estadoLiga(req, env, sims, ahora = Date.now()) {
     horaLobo: { activa: horaLobo(ahora), empieza: hl.empieza, termina: hl.termina, factor: JUEGO.horaLobo.factor },
     pasada: pasada && pasada.lugar ? { lugar: pasada.lugar, resultado: pasada.resultado, division: nombreDivision(pasada.division), siguiente: nombreDivision(pasada.siguiente) } : null,
     vence: compra.vence,
+    retosPendientes: (await one(env, "SELECT COUNT(*) n FROM liga_retos WHERE para_id = ? AND para_app = ? AND estado = 'pendiente' AND vence > ?", jugador.id, sim.APP, new Date(ahora).toISOString()))?.n || 0,
   });
 }
 // Tabla del grupo con la zona de cada quien (sube, queda o baja si la semana cerrara ahora)
@@ -194,6 +204,200 @@ async function rankingExamen(env, app, semana, yo) {
   const visibles = filas.filter(f => !f.oculto || f.jugador_id === yo).map((f, k) => ({ k: k + 1, n: nombreVisible(f), xp: f.xp, div: nombreDivision(f.division), yo: f.jugador_id === yo, t: textoTitulo(f.titulo), lv: nivelDe(f.xp_total).nivel }));
   const top = visibles.slice(0, 50), mia = visibles.find(f => f.yo);
   return mia && !top.includes(mia) ? [...top, mia] : top;
+}
+
+// ---------- Comunidad (sin chat): quién estudia hoy, salas por materia y reacciones fijas ----------
+const inicioDia = dia => `${dia}T06:00:00.000Z`;   // 0:00 del centro de México (UTC−6)
+// Fila pública de un jugador: nombre visible, nivel, racha vigente y su lobito. id = el de la liga (aleatorio, no es dato personal)
+async function filaPublica(env, f, yo, hoy) {
+  let lobo = null; try { lobo = loboValido(JSON.parse(f.lobo || 'null')); } catch { }
+  const m = /src="([^"]+)"/.exec(loboSVG(lobo ? { pelaje: lobo.pelaje, playera: lobo.playera, animo: 'feliz' } : { mentor: true, animo: 'feliz' }));
+  return { id: f.jugador_id, n: nombreVisible(f), lv: nivelDe(f.xp_total).nivel, racha: rachaHoy(f, hoy).racha, t: textoTitulo(f.titulo), img: m ? m[1] : '', yo: f.jugador_id === yo };
+}
+// Materias del simulador agrupadas en sus salas, con el dominio del jugador (huellas): la más floja primero = recomendada
+function salasDelSimulador(sim, dominio) {
+  const m = new Map();
+  for (const x of materiasLiga(sim)) {
+    const id = salaDe(x.id); if (!id) continue;
+    const s = m.get(id) || { id, nombre: salaPorId(id).nombre, secs: [], aciertos: 0 };
+    const a = dominio.find(d => d.sec === x.id)?.aciertos || 0;
+    s.secs.push({ id: x.id, nombre: x.nombre }); s.aciertos += a; m.set(id, s);
+  }
+  return [...m.values()].map(s => ({ ...s, huellas: dominioDe(Math.round(s.aciertos / s.secs.length)) })).sort((a, b) => a.huellas - b.huellas || a.aciertos - b.aciertos);
+}
+
+// POST /api/liga/comunidad { app } → hoy en su simulador, salas de sus materias (recomendadas primero) y reacciones de hoy
+export async function comunidadLiga(req, env, sims, ahora = Date.now()) {
+  const d = await cuerpo(req);
+  const c = await deLaCompra(req, env, sims, d.app);
+  if (c.error) return c.error;
+  const { sim, jugador } = c, semana = semanaDe(ahora), hoy = diaMX(ahora);
+  const [hoyFilas, dominio, porSala, mias, recibidas, di] = await Promise.all([
+    all(env, `SELECT s.jugador_id, s.xp, j.nombre, j.inicial, j.oculto, j.titulo, j.xp_total, j.racha, j.racha_dia, j.escudos, l.datos lobo
+      FROM liga_semanas s JOIN liga_jugadores j ON j.id = s.jugador_id LEFT JOIN simulador_lobos l ON l.email = j.email
+      WHERE s.semana = ? AND s.app = ? AND s.xp > 0 AND s.actualizado >= ? AND (j.oculto = 0 OR j.id = ?) ORDER BY s.actualizado DESC LIMIT 30`, semana, sim.APP, inicioDia(hoy), jugador.id),
+    all(env, 'SELECT sec, aciertos FROM liga_dominio WHERE jugador_id = ? AND app = ?', jugador.id, sim.APP),
+    all(env, `SELECT sala, COUNT(*) n, COUNT(DISTINCT app) examenes, SUM(CASE WHEN actualizado >= ? THEN 1 ELSE 0 END) hoy FROM liga_salas WHERE semana = ? AND xp > 0 GROUP BY sala`, inicioDia(hoy), semana),
+    all(env, 'SELECT sala, xp FROM liga_salas WHERE semana = ? AND jugador_id = ?', semana, jugador.id),
+    all(env, 'SELECT tipo, COUNT(*) n FROM liga_reacciones WHERE para_id = ? AND dia = ? GROUP BY tipo', jugador.id, hoy),
+    all(env, 'SELECT para_id, tipo FROM liga_reacciones WHERE de_id = ? AND dia = ?', jugador.id, hoy),
+  ]);
+  const salas = salasDelSimulador(sim, dominio).map((s, k) => {
+    const x = porSala.find(y => y.sala === s.id) || {};
+    return { id: s.id, nombre: s.nombre, secs: s.secs, huellas: s.huellas, recomendada: k < 2 && s.huellas < JUEGO.dominio.length,
+      jugadores: x.n || 0, hoy: x.hoy || 0, examenes: x.examenes || 0, xp: mias.find(y => y.sala === s.id)?.xp || 0 };
+  });
+  const hoyPub = await Promise.all(hoyFilas.map(f => filaPublica(env, f, jugador.id, hoy)));
+  return json({ examen: examenDe(sim.APP), hoy: hoyPub.map(f => ({ ...f, reaccion: di.find(r => r.para_id === f.id)?.tipo || null })),
+    salas, recibidas: Object.fromEntries(recibidas.map(r => [r.tipo, r.n])), reacciones: REACCIONES, retos: await retosDe(env, jugador.id, ahora) });
+}
+
+// POST /api/liga/sala { app, sala } → tabla semanal de la sala (todos los simuladores), quién va hoy y sus materias para entrenar
+export async function salaLiga(req, env, sims, ahora = Date.now()) {
+  const d = await cuerpo(req);
+  const c = await deLaCompra(req, env, sims, d.app);
+  if (c.error) return c.error;
+  const sala = salaPorId(String(d.sala || ''));
+  if (!sala) return fail('Esa sala no existe.', 404);
+  const { sim, jugador } = c, semana = semanaDe(ahora), hoy = diaMX(ahora);
+  const mia = salasDelSimulador(sim, []).find(s => s.id === sala.id);
+  if (!mia) return fail(`${sala.nombre} no viene en tu ${examenDe(sim.APP)}. Solo entras a las salas de las materias del simulador que compraste.`, 403);
+  const filas = await all(env, `SELECT s.jugador_id, s.xp, s.app, s.actualizado, j.nombre, j.inicial, j.oculto, j.titulo, j.xp_total, j.racha, j.racha_dia, j.escudos, l.datos lobo
+    FROM liga_salas s JOIN liga_jugadores j ON j.id = s.jugador_id LEFT JOIN simulador_lobos l ON l.email = j.email
+    WHERE s.semana = ? AND s.sala = ? AND s.xp > 0 AND (j.oculto = 0 OR j.id = ?) ORDER BY s.xp DESC, s.actualizado ASC LIMIT 100`, semana, sala.id, jugador.id);
+  const tabla = await Promise.all(filas.map(async (f, k) => ({ k: k + 1, ...(await filaPublica(env, f, jugador.id, hoy)), xp: f.xp, ex: examenDe(f.app), hoy: f.actualizado >= inicioDia(hoy) })));
+  const top = tabla.slice(0, 30), yo = tabla.find(f => f.yo);
+  return json({ sala: { id: sala.id, nombre: sala.nombre }, secs: mia.secs, tabla: yo && !top.includes(yo) ? [...top, yo] : top,
+    examenes: [...new Set(tabla.map(f => f.ex).filter(Boolean))], cierre: cierreDe(semana) });
+}
+
+// POST /api/liga/reaccion { app, para, tipo } → una reacción fija por día a cada quien que jugó esta semana (no a uno mismo)
+export async function reaccionLiga(req, env, sims, dentroDelLimite, ahora = Date.now()) {
+  const d = await cuerpo(req);
+  const c = await deLaCompra(req, env, sims, d.app);
+  if (c.error) return c.error;
+  const { jugador } = c, hoy = diaMX(ahora), para = String(d.para || '').slice(0, 20), tipo = String(d.tipo || '');
+  if (!REACCIONES[tipo]) return fail('Reacción inválida.');
+  if (para === jugador.id) return fail('A ti mismo no.');
+  const otro = await one(env, 'SELECT j.id FROM liga_jugadores j WHERE j.id = ? AND j.oculto = 0 AND EXISTS (SELECT 1 FROM liga_semanas s WHERE s.jugador_id = j.id AND s.semana = ? AND s.xp > 0)', para, semanaDe(ahora));
+  if (!otro) return fail('No encontramos a esa persona en la liga de esta semana.', 404);
+  if (dentroDelLimite && !(await dentroDelLimite(env, `liga-reac:${jugador.id}`, 60, 3600))) return fail('Ya mandaste muchas reacciones. Sigue en un rato.', 429);
+  const r = await run(env, 'INSERT OR IGNORE INTO liga_reacciones (dia, de_id, para_id, tipo) VALUES (?,?,?,?)', hoy, jugador.id, para, tipo);
+  return r.meta.changes ? json({ ok: true, tipo }) : fail('Hoy ya le mandaste una reacción.', 409);
+}
+
+
+// ---------- Retos 1 a 1 por materia ----------
+// Tiempo de una ronda: de que se armó a su última respuesta (ms)
+async function marcaRonda(env, rondaId) {
+  const [r, x] = await Promise.all([one(env, 'SELECT creado FROM liga_rondas WHERE id = ?', rondaId),
+    one(env, 'SELECT SUM(correcta) aciertos, MAX(ms) ultima FROM liga_respuestas WHERE ronda_id = ?', rondaId)]);
+  return { aciertos: x?.aciertos || 0, ms: x?.ultima && r ? Math.max(0, x.ultima - Date.parse(r.creado)) : 24 * 36e5 };
+}
+async function finalizarReto(env, reto, ahora) {
+  const p = await marcaRonda(env, reto.para_ronda);
+  const g = ganadorReto({ ...reto, para_aciertos: p.aciertos, para_ms: p.ms });
+  await run(env, "UPDATE liga_retos SET para_aciertos = ?, para_ms = ?, estado = 'terminado', ganador_id = ? WHERE id = ? AND estado = 'jugando'", p.aciertos, p.ms, g, reto.id);
+  return { ...reto, para_aciertos: p.aciertos, para_ms: p.ms, estado: 'terminado', ganador_id: g };
+}
+// Al terminar una ronda: si es de un reto, guarda el marcador (quien reta → pendiente; quien recibe → terminado)
+async function cerrarRondaReto(env, r, ahora, abandonada = false) {
+  const reto = await one(env, 'SELECT * FROM liga_retos WHERE de_ronda = ? OR para_ronda = ?', r.id, r.id);
+  if (!reto) return null;
+  if (reto.de_ronda === r.id && reto.estado === 'armando') {
+    const m = await marcaRonda(env, r.id);
+    if (abandonada && !(await one(env, 'SELECT 1 x FROM liga_respuestas WHERE ronda_id = ?', r.id))) { await run(env, "DELETE FROM liga_retos WHERE id = ? AND estado = 'armando'", reto.id); return null; }
+    const vence = new Date(ahora + RETOS.horas * 36e5).toISOString();
+    await run(env, "UPDATE liga_retos SET de_aciertos = ?, de_ms = ?, estado = 'pendiente', vence = ? WHERE id = ? AND estado = 'armando'", m.aciertos, m.ms, vence, reto.id);
+    return vistaReto(env, { ...reto, de_aciertos: m.aciertos, de_ms: m.ms, estado: 'pendiente', vence }, reto.de_id);
+  }
+  if (reto.para_ronda === r.id && reto.estado === 'jugando') return vistaReto(env, await finalizarReto(env, reto, ahora), reto.para_id);
+  return null;
+}
+// Lo vencido se cierra al consultarse: pendiente sin respuesta → vencido; ronda de reto abandonada (30 min) → cuenta
+// lo contestado (si quien reta no contestó nada, el reto no sale)
+async function vencerRetos(env, jugadorId, ahora) {
+  const t = new Date(ahora).toISOString(), viejo = new Date(ahora - RETOS.abandono * 6e4).toISOString();
+  await run(env, "UPDATE liga_retos SET estado = 'vencido' WHERE (de_id = ? OR para_id = ?) AND estado = 'pendiente' AND vence < ?", jugadorId, jugadorId, t);
+  for (const x of await all(env, "SELECT * FROM liga_retos WHERE (de_id = ? OR para_id = ?) AND estado = 'armando' AND creado < ?", jugadorId, jugadorId, viejo))
+    await cerrarRondaReto(env, { id: x.de_ronda }, ahora, true);
+  for (const x of await all(env, "SELECT r.* FROM liga_retos r JOIN liga_rondas o ON o.id = r.para_ronda WHERE (r.de_id = ? OR r.para_id = ?) AND r.estado = 'jugando' AND o.creado < ?", jugadorId, jugadorId, viejo))
+    await finalizarReto(env, x, ahora);
+}
+// Cómo lo ve cada quien: rival (nombre visible y examen), sala, marcador y resultado desde su lado
+async function vistaReto(env, x, yo) {
+  const soyDe = x.de_id === yo, rivalId = soyDe ? x.para_id : x.de_id;
+  const rv = await one(env, 'SELECT nombre, inicial, oculto FROM liga_jugadores WHERE id = ?', rivalId);
+  const mio = soyDe ? x.de_aciertos : x.para_aciertos, suyo = soyDe ? x.para_aciertos : x.de_aciertos;
+  return { id: x.id, sala: salaPorId(x.sala)?.nombre || x.sala, salaId: x.sala, rival: rv ? nombreVisible({ ...rv, oculto: 0 }) : 'Alguien',
+    rivalEx: examenDe(soyDe ? x.para_app : x.de_app), app: soyDe ? x.de_app : x.para_app, miEx: examenDe(soyDe ? x.de_app : x.para_app), yoReto: soyDe, estado: x.estado, vence: x.vence ? Date.parse(x.vence) : null,
+    mio: mio ?? null, suyo: x.estado === 'terminado' || soyDe ? suyo ?? null : x.de_aciertos, de: RETOS.preguntas,
+    resultado: x.estado !== 'terminado' ? null : !x.ganador_id ? 'empate' : x.ganador_id === yo ? 'ganaste' : 'perdiste' };
+}
+async function retosDe(env, jugadorId, ahora) {
+  await vencerRetos(env, jugadorId, ahora);
+  const filas = await all(env, `SELECT * FROM liga_retos WHERE (para_id = ? AND estado = 'pendiente') OR ((de_id = ? OR para_id = ?) AND estado <> 'armando' AND creado >= ?)
+    ORDER BY creado DESC LIMIT 20`, jugadorId, jugadorId, jugadorId, new Date(ahora - 7 * 864e5).toISOString());
+  const vistas = await Promise.all(filas.map(x => vistaReto(env, x, jugadorId)));
+  const g = await one(env, "SELECT COUNT(*) n FROM liga_retos WHERE ganador_id = ? AND estado = 'terminado'", jugadorId);
+  return { paraMi: vistas.filter(v => !v.yoReto && v.estado === 'pendiente'), recientes: vistas.filter(v => v.yoReto || v.estado !== 'pendiente'), ganados: g?.n || 0 };
+}
+
+// POST /api/liga/retar { app, sala, para } → reta a alguien de la tabla de esa sala; quien reta juega primero (devuelve su ronda)
+export async function retarLiga(req, env, sims, dentroDelLimite, ahora = Date.now()) {
+  const d = await cuerpo(req);
+  const c = await deLaCompra(req, env, sims, d.app);
+  if (c.error) return c.error;
+  const { sim, jugador } = c, sala = salaPorId(String(d.sala || '')), para = String(d.para || '').slice(0, 20);
+  if (!sala) return fail('Esa sala no existe.', 404);
+  const mia = salasDelSimulador(sim, []).find(s => s.id === sala.id);
+  if (!mia) return fail(`${sala.nombre} no viene en tu ${examenDe(sim.APP)}. Solo retas en las materias del simulador que compraste.`, 403);
+  if (para === jugador.id) return fail('No te puedes retar a ti.');
+  // El rival tiene que estar jugando esa sala esta semana: así sabemos que su simulador también trae esa materia
+  const rival = await one(env, `SELECT s.app FROM liga_salas s JOIN liga_jugadores j ON j.id = s.jugador_id WHERE s.semana = ? AND s.sala = ? AND s.jugador_id = ? AND s.xp > 0 AND j.oculto = 0`, semanaDe(ahora), sala.id, para);
+  if (!rival) return fail('Esa persona no está en la tabla de esta sala esta semana.', 404);
+  const abierto = await one(env, "SELECT id FROM liga_retos WHERE sala = ? AND estado IN ('armando','pendiente','jugando') AND ((de_id = ? AND para_id = ?) OR (de_id = ? AND para_id = ?))", sala.id, jugador.id, para, para, jugador.id);
+  if (abierto) return fail('Ya tienen un reto abierto en esta sala. Espera a que se resuelva.', 409);
+  const hoyN = await one(env, 'SELECT COUNT(*) n FROM liga_retos WHERE de_id = ? AND creado >= ?', jugador.id, `${diaMX(ahora)}T06:00:00.000Z`);
+  if ((hoyN?.n || 0) >= RETOS.maxDia) return fail(`Ya mandaste ${RETOS.maxDia} retos hoy. Mañana mandas más.`, 429);
+  if (dentroDelLimite && !(await dentroDelLimite(env, `liga-ronda:${jugador.id}`, LIGA.rondasDia, 86400))) return fail('Ya jugaste muchas rondas hoy. Descansa y regresa mañana.', 429);
+  await asegurarSemana(env, jugador, sim.APP, ahora);
+  const { cliente, clave } = armarRonda(sim, { n: RETOS.preguntas, secs: mia.secs.map(x => x.id) });
+  const ronda = `${jugador.id}${azarTexto(10)}`, id = azarTexto(12);
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO liga_rondas (id, jugador_id, app, preguntas, modo, sec, creado) VALUES (?,?,?,?,?,?,?)').bind(ronda, jugador.id, sim.APP, JSON.stringify(clave), 'materia', mia.secs[0].id, new Date(ahora).toISOString()),
+    env.DB.prepare('INSERT INTO liga_retos (id, sala, de_id, de_app, de_ronda, para_id, para_app, creado) VALUES (?,?,?,?,?,?,?,?)').bind(id, sala.id, jugador.id, sim.APP, ronda, para, rival.app, new Date(ahora).toISOString()),
+  ]);
+  return json({ ronda, modo: 'materia', reto: id, preguntas: cliente });
+}
+
+// POST /api/liga/reto { app, reto, accion: 'jugar' | 'rechazar' } → quien recibe el reto lo acepta (su ronda) o lo deja pasar
+export async function retoLiga(req, env, sims, dentroDelLimite, ahora = Date.now()) {
+  const d = await cuerpo(req);
+  const c = await deLaCompra(req, env, sims, d.app);
+  if (c.error) return c.error;
+  const { sim, jugador } = c;
+  await vencerRetos(env, jugador.id, ahora);
+  const x = await one(env, 'SELECT * FROM liga_retos WHERE id = ? AND para_id = ?', String(d.reto || ''), jugador.id);
+  if (!x) return fail('Ese reto no existe.', 404);
+  if (x.para_app !== sim.APP) return fail(`Ese reto es para tu ${examenDe(x.para_app)}: ábrelo desde ese simulador.`, 409);
+  if (x.estado !== 'pendiente') return fail(x.estado === 'vencido' ? 'Ese reto ya venció.' : 'Ese reto ya no está abierto.', 409);
+  if (d.accion === 'rechazar') {
+    await run(env, "UPDATE liga_retos SET estado = 'rechazado' WHERE id = ? AND estado = 'pendiente'", x.id);
+    return json({ ok: true });
+  }
+  if (dentroDelLimite && !(await dentroDelLimite(env, `liga-ronda:${jugador.id}`, LIGA.rondasDia, 86400))) return fail('Ya jugaste muchas rondas hoy. Descansa y regresa mañana.', 429);
+  const mia = salasDelSimulador(sim, []).find(s => s.id === x.sala);
+  if (!mia) return fail('Tu simulador no trae esa materia.', 403);
+  // Mismo simulador: las mismas preguntas (otro orden de opciones). Distinto: las de esa materia en su propio banco.
+  const deClave = x.para_app === x.de_app ? JSON.parse((await one(env, 'SELECT preguntas FROM liga_rondas WHERE id = ?', x.de_ronda))?.preguntas || '[]') : null;
+  const { cliente, clave } = deClave?.length ? armarRonda(sim, { ids: deClave.map(q => q.id) }) : armarRonda(sim, { n: RETOS.preguntas, secs: mia.secs.map(y => y.id) });
+  await asegurarSemana(env, jugador, sim.APP, ahora);
+  const ronda = `${jugador.id}${azarTexto(10)}`;
+  const u = await run(env, "UPDATE liga_retos SET estado = 'jugando', para_ronda = ? WHERE id = ? AND estado = 'pendiente'", ronda, x.id);
+  if (!u.meta.changes) return fail('Ese reto ya no está abierto.', 409);
+  await run(env, 'INSERT INTO liga_rondas (id, jugador_id, app, preguntas, modo, sec, creado) VALUES (?,?,?,?,?,?,?)', ronda, jugador.id, sim.APP, JSON.stringify(clave), 'materia', mia.secs[0].id, new Date(ahora).toISOString());
+  return json({ ronda, modo: 'materia', reto: x.id, preguntas: cliente, rival: { aciertos: x.de_aciertos, de: RETOS.preguntas } });
 }
 
 // POST /api/liga/nombre { app, nombre, apellido } → cambia cómo se ve en las tablas
@@ -234,7 +438,8 @@ export async function rondaLiga(req, env, sims, dentroDelLimite, ahora = Date.no
   const { sim, jugador } = c;
   const modo = JUEGO.modos.includes(d.modo) ? d.modo : 'clasica';
   const sec = modo === 'materia' ? materiasLiga(sim).find(m => m.id === d.sec)?.id : null;
-  if (modo === 'materia' && !sec) return fail('Elige una materia.');
+  // Solo materias de SU simulador (con su banco): comprar uno no abre las materias de otro
+  if (modo === 'materia' && !sec) return fail(d.sec ? `Esa materia no viene en tu ${examenDe(sim.APP)}. Solo juegas con las materias y preguntas del simulador que compraste.` : 'Elige una materia.');
   if (dentroDelLimite && !(await dentroDelLimite(env, `liga-ronda:${jugador.id}`, LIGA.rondasDia, 86400)))
     return fail('Ya jugaste muchas rondas hoy. Descansa y regresa mañana.', 429);
   await asegurarSemana(env, jugador, sim.APP, ahora);
@@ -327,6 +532,10 @@ export async function responderLiga(req, env, sims, ahora = Date.now()) {
       env.DB.prepare(`INSERT INTO liga_dominio (jugador_id, app, sec, aciertos, intentos) VALUES (?,?,?,?,1) ON CONFLICT (jugador_id, app, sec) DO UPDATE SET
         aciertos = aciertos + excluded.aciertos, intentos = intentos + 1`).bind(jugador.id, r.app, q.sec, bien),
       env.DB.prepare('UPDATE liga_jugadores SET xp_total = xp_total + ?, mejor_combo = MAX(mejor_combo, ?) WHERE id = ?').bind(x.xp, seguidas, jugador.id),
+      // Comunidad: la XP de esta materia cuenta en su sala (junta a todos los simuladores)
+      ...(salaDe(q.sec) ? [env.DB.prepare(`INSERT INTO liga_salas (semana, sala, jugador_id, app, xp, aciertos, actualizado) VALUES (?,?,?,?,?,?,?)
+        ON CONFLICT (semana, sala, jugador_id) DO UPDATE SET xp = xp + excluded.xp, aciertos = aciertos + excluded.aciertos, app = excluded.app, actualizado = excluded.actualizado`)
+        .bind(semana, salaDe(q.sec), jugador.id, r.app, x.xp, bien, new Date(ahora).toISOString())] : []),
     ]);
   } catch (e) {
     if (/UNIQUE|PRIMARY/i.test(e?.message || '')) return fail('Ya contestaste esa pregunta.', 409);
@@ -378,7 +587,8 @@ export async function terminarRonda(req, env, sims, ahora = Date.now()) {
   ]);
   // «antes» = el jugador antes de cerrar la ronda (las respuestas ya se premiaron una por una)
   const premios = await premiar(env, jugador, r.app, ahora);
-  return json({ modo: r.modo, preguntas: n, contestadas: resp.length, aciertos, xp: xpRonda, perfecta, bono, premios });
+  const reto = await cerrarRondaReto(env, r, ahora);
+  return json({ modo: r.modo, preguntas: n, contestadas: resp.length, aciertos, xp: xpRonda, perfecta, bono, premios, ...(reto ? { reto } : {}) });
 }
 
 // ---------- cierre semanal (cron de cada hora; no hace nada si no hay semanas por cerrar) ----------
@@ -425,12 +635,32 @@ export async function ocultarJugadorLiga(env, id, { oculto = true } = {}) {
   return { ok: true, oculto: !!oculto };
 }
 
+// ---------- renovar solo la Liga (migración 0110) ----------
+// Producto <app>-liga activo: { slug, precio } o null (sin él, solo se ofrece volver a comprar el simulador)
+async function ofertaLiga(env, sim) {
+  const p = await one(env, 'SELECT slug, precio_centavos FROM products WHERE slug = ? AND activo = 1', sim.slugLiga || `${sim.APP}-liga`).catch(() => null);
+  return p ? { slug: p.slug, precio: `$${Math.round(p.precio_centavos / 100).toLocaleString('es-MX')}` } : null;
+}
+// Formulario para quien ya no tiene acceso: nombre y correo de su compra, y al pago. /api/checkout revisa que ese correo
+// ya haya tenido el simulador.
+function formaRenovar(oferta, g) {
+  return `<form class="lg-caja lg-renov" id="renovar" style="margin-top:14px"><h2>¿Se te venció? Renueva solo la Liga</h2>
+  <p class="lg-chico">${oferta.precio} por 6 meses más de modo juego, misiones, logros y ranking del ${esc(g.examen)}. Usa el correo con el que compraste: tu racha, nivel y logros te esperan. No incluye los simulacros ni el tutor.</p>
+  <label class="vh" for="rn-n">Tu nombre</label><input id="rn-n" name="nombre" autocomplete="name" required minlength="2" maxlength="120" placeholder="Tu nombre">
+  <label class="vh" for="rn-e">Correo de tu compra</label><input id="rn-e" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="200" placeholder="Correo de tu compra">
+  <label class="lg-term"><input type="checkbox" name="terminos" required> Acepto los <a href="/legal/terminos/" target="_blank" rel="noopener">términos</a></label>
+  <p class="lg-err" role="alert" hidden></p>
+  <button class="btn acento lg-bt" type="submit">Renovar mi Liga · ${oferta.precio}</button></form>`;
+}
+const JS_RENOVAR = `(()=>{const f=document.getElementById('renovar');if(!f)return;f.onsubmit=e=>{e.preventDefault();const er=f.querySelector('.lg-err'),b=f.querySelector('button');er.hidden=true;b.disabled=true;const t=b.textContent;b.textContent='Abriendo el pago…';fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{slug:f.dataset.slug,cantidad:1}],nombre:f.nombre.value,email:f.email.value,terminos:f.terminos.checked})}).then(r=>r.json().then(d=>{if(!r.ok||!d.url)throw new Error(d.error||'No pudimos abrir el pago.');location.href=d.url})).catch(x=>{er.textContent=x.message;er.hidden=false;b.disabled=false;b.textContent=t})}})();`;
+
 // ---------- página: vorka.mx/<simulador>/liga/ ----------
-export async function paginaLiga(env, sim, req) {
+export async function paginaLiga(env, sim, req, vista = 'jugar') {
   const g = GRATIS[sim.APP];
   if (!g) return null;
   const RUTA = sim.RUTA, color = colorDe(RUTA.slice(1));
   const compra = req ? await compraDe(env, req, sim) : null;
+  const oferta = await ofertaLiga(env, sim);
   const reglas = `<div class="lg-caja lg-reglas"><h2>Cómo funciona</h2><ul>
       <li>Tres modos: ronda clásica de ${LIGA.preguntas} preguntas cortas, Relámpago de ${JUEGO.relampago.segundos} segundos y Entrena una materia. Sin tutor: contestas, ves si fue correcta y sigues.</li>
       <li>Cada acierto da 10, 15 o 20 XP según su dificultad y lo que pesa esa materia en el ${esc(g.examen)}. Desde el ${LIGA.combo.desde}.er acierto seguido, ${LIGA.combo.bono} XP más. De 8 a 9 de la noche, doble XP.</li>
@@ -441,18 +671,27 @@ export async function paginaLiga(env, sim, req) {
     </ul></div>`;
   let cuerpoHtml, script = '', barraHtml = '', headExtra = '';
   if (compra) {
-    const datos = { app: sim.APP, examen: g.examen, ruta: RUTA, wolf: loboSVG({ mentor: true, animo: 'tranquilo' }).match(/src="([^"]+)"/)[1].replace(/tranquilo\.webp$/, ''), combo: LIGA.combo.desde, renovar: `${RUTA}/?plan=paquete#comprar` };
-    script = `window.LG=${JSON.stringify(datos).replace(/</g, '\\u003c')};${JS}`;
-    cuerpoHtml = `<section class="lg-zona"><div class="marco lg-g">
-  <div class="lg-main"><div id="lg-app" class="lg-app"><p class="lg-cargando">Cargando tu liga…</p></div></div>
-  <div class="lg-lado">${reglas}<p class="lg-chico" style="margin-top:12px"><a href="${RUTA}/">Volver a mi simulador</a></p></div>
-</div></section>`;
-  } else {
+    const datos = { app: sim.APP, examen: g.examen, ruta: RUTA, vista, wolf: loboSVG({ mentor: true, animo: 'tranquilo' }).match(/src="([^"]+)"/)[1].replace(/tranquilo\.webp$/, ''), combo: LIGA.combo.desde,
+      soloLiga: compra.soloLiga, renovar: { completo: `${RUTA}/?plan=paquete#comprar`, liga: oferta, nombre: compra.nombre, email: compra.email } };
+    const com = vista === 'comunidad';
+    const solo = compra.soloLiga ? `<p class="lg-chico lg-solo">Tienes la Liga sola: juegas con las preguntas de tu ${esc(g.examen)}, sin los simulacros ni el tutor. <a href="${RUTA}/?plan=paquete#comprar">Volver a comprar el simulador completo</a></p>` : '';
+    // Dentro de la app del simulador: mismo encabezado y barra de abajo (Estudiar · Jugar · Comunidad)
+    return sim.paginaApp({ titulo: com ? 'Comunidad' : 'Jugar', tab: com ? 'comunidad' : 'jugar', soloLiga: compra.soloLiga,
+      head: `<style>${CSS}</style>`,
+      script: `window.LG=${JSON.stringify(datos).replace(/</g, '\\u003c')};${JS}`,
+      cuerpo: `<div class="lg lg-en-app" style="--pm:${color}">
+  <h1 class="lg-titulo">${com ? 'Comunidad' : 'Jugar'}<small>${com ? `Quienes estudian el ${esc(g.examen)} y salas por materia` : `Liga semanal del ${esc(g.examen)}`}</small></h1>
+  ${solo}
+  <div id="lg-app" class="lg-app"><p class="lg-cargando">${com ? 'Cargando tu comunidad…' : 'Cargando tu liga…'}</p></div>
+  ${com ? '' : `<details class="lg-caja lg-reglas lg-plegable"><summary>Cómo funciona la liga</summary>${reglas.replace(/^<div class="lg-caja lg-reglas"><h2>Cómo funciona<\/h2>/, '').replace(/<\/div>$/, '')}</details>`}
+</div>` });
+  }
+  {
     const { tarjeta, barra } = await compraSimulador(env, { app: sim.APP, nombre: g.nombre,
       puntos: ['La Liga semanal: racha, misiones, logros y ranking', 'Exámenes como el real, con cronómetro', 'Tutor con pistas cuando fallas'] });
-    barraHtml = barra; headExtra = CSS_COMPRA;
+    barraHtml = barra; headExtra = CSS_COMPRA; if (oferta) script = JS_RENOVAR;
     cuerpoHtml = `<section class="lg-zona"><div class="marco lg-g">
-  <div class="lg-main">${tarjeta}<p class="lg-chico" style="margin-top:12px">¿Ya lo compraste? <a href="${RUTA}/entrar/">Entra con tu correo</a> y vuelve a esta página. ¿Se te venció? Renuévalo con el mismo correo: tu racha, nivel y logros te esperan.</p></div>
+  <div class="lg-main">${tarjeta}<p class="lg-chico" style="margin-top:12px">¿Ya lo compraste? <a href="${RUTA}/entrar/">Entra con tu correo</a> y vuelve a esta página.${oferta ? '' : ' ¿Se te venció? Renuévalo con el mismo correo: tu racha, nivel y logros te esperan.'}</p>${oferta ? formaRenovar(oferta, g).replace('id="renovar"', `id="renovar" data-slug="${esc(oferta.slug)}"`) : ''}</div>
   <div class="lg-lado">${reglas}</div>
 </div></section>`;
   }
@@ -568,6 +807,38 @@ const CSS = `
 .lg-form input{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box}
 .lg-dos{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
 .lg-err{color:#b02a30;font-size:14.5px;margin:8px 0 0}
+.lg-en-app{display:grid;gap:12px}.lg-en-app>*{min-width:0}.lg-en-app:has(.lg-ronda) .lg-titulo,.lg-en-app:has(.lg-ronda) .lg-plegable,.lg-en-app:has(.lg-ronda) .lg-solo{display:none}.lg-en-app .lg-app{display:block}
+.lg-titulo{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:4px 0 0;line-height:1.15}.lg-titulo small{display:block;font-size:14px;font-weight:500;color:var(--fg-2);letter-spacing:0;margin-top:2px}
+.lg-plegable summary{cursor:pointer;font-weight:700;font-size:15px}.lg-plegable ul{margin:10px 0 0;padding-left:18px}.lg-plegable li{font-size:14px;margin:6px 0;color:var(--fg-2)}
+.lg-solo{padding:10px 14px;border-radius:14px;background:color-mix(in srgb,#1E5BB8 9%,var(--card))}.lg-solo a{color:var(--morado);font-weight:700}
+.lg-gente{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.lg-gente li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.lg-gente li.yo{box-shadow:inset 0 0 0 2px var(--pm,var(--morado))}
+.lg-gente .lobo{width:46px;height:46px;flex:none}
+.lg-quien{flex:1;min-width:0}.lg-quien b{display:block;font-size:15px}.lg-quien small{display:block;font-size:12.5px;color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-reac{display:flex;gap:4px;flex:none}
+.lg-reac button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer;line-height:1}
+.lg-reac button:disabled{opacity:.35;cursor:default}.lg-reac button.si{opacity:1;border-color:var(--pm,var(--morado));background:color-mix(in srgb,var(--pm,var(--morado)) 12%,var(--card))}
+.lg-sala{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;cursor:pointer}
+.lg-sala b{display:block;font-size:15.5px}.lg-sala small{display:block;font-size:12.5px;color:var(--fg-2);margin-top:2px}
+.lg-sala.rec b{color:var(--morado)}
+.lg-tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--morado);border-radius:99px;padding:2px 8px;margin-bottom:4px}
+.lg-recib{background:color-mix(in srgb,#E8A23A 14%,var(--card))}.lg-emo{font-size:17px;white-space:nowrap}
+.lg-tuyo{margin-top:14px}
+.lg-reto{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--morado) 7%,var(--card));margin-top:10px}.lg-reto>b{display:block;font-size:15px}
+.lg-reto .lg-bt{display:flex;width:100%;margin-top:10px}.lg-reto .lg-salir{margin-top:10px}
+.lg-retol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}.lg-retol li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.lg-retol li .lg-i{flex:none;width:22px;height:22px;color:var(--fg-2)}.lg-retol li.ganaste .lg-i{color:#C98A12}.lg-retol li.perdiste .lg-i{color:var(--morado)}
+.lg-retar{display:inline-flex;align-items:center;gap:4px;flex:none;font:inherit;font-size:13px;font-weight:700;color:var(--morado);background:color-mix(in srgb,var(--morado) 9%,transparent);border:0;border-radius:99px;padding:6px 10px;cursor:pointer}
+.lg-tabla li:has(.lg-retar){grid-template-columns:26px 1fr auto auto}
+.lg-retar .lg-i{width:14px;height:14px}.lg-retar:disabled{opacity:.5}
+.lg-retob{color:inherit;text-decoration:none}.lg-retob b{margin-left:auto;color:var(--morado)}
+.lg-retoinfo{margin:8px 0 0;font-size:13.5px;font-weight:600;color:var(--morado);text-align:center}
+.lg-detalle.lg-salah{text-align:left;justify-items:stretch}.lg-detalle.lg-salah h2,.lg-detalle.lg-salah>p{text-align:center}
+.lg-bt.acento{background:var(--morado,#6B2A85);color:#fff;border-color:transparent;box-shadow:0 8px 20px -10px rgba(107,42,133,.6)}.lg-bt.acento:hover{background:#5a2270}
+.lg-salah .lg-bt{display:flex;width:100%;margin-top:8px}
+.lg-renov h2{font-size:18px;margin:0 0 6px}.lg-renov input:not([type=checkbox]){display:block;width:100%;font:inherit;padding:13px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card);color:var(--fg);margin-top:10px}
+.lg-term{display:flex;gap:8px;align-items:center;font-size:14px;margin:12px 0 4px}.lg-renov .lg-bt{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;text-align:center}.lg-renov .btn.acento{background:#6B2A85;border-color:#6B2A85;color:#fff}
 .lg-ronda{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px 18px}
 .lg-rcab{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .lg-rcab .lg-cerrar{position:static;width:32px;height:32px;margin-left:-6px}
@@ -669,7 +940,51 @@ const pinta=(...n)=>{caja.textContent='';n.forEach(x=>caja.append(x))};
 const subir=()=>{const y=caja.getBoundingClientRect().top+scrollY-84;if(Math.abs(scrollY-y)>40)window.scrollTo({top:y,behavior:quieto?'auto':'smooth'})};
 const barra=(va,de,clase)=>{const b=el('div','lg-barra '+(clase||''));const i=el('i');i.style.width=Math.min(100,de?va/de*100:0)+'%';b.append(i);return b};
 const tabla=(filas,ex)=>{const ol=el('ol','lg-tabla');filas.forEach(f=>{const li=el('li',(f.yo?'yo ':'')+(f.zona||''));li.append(el('span','k',String(f.k)));const n=el('span','n');n.append(el('span','nm',f.n));const sub=[ex?f.ex:f.div,f.lv?'Nivel '+f.lv:'',f.t].filter(Boolean).join(' · ');if(sub)n.append(el('small','',sub));li.append(n,el('span','x',f.xp+' XP'));ol.append(li)});return ol};
-function cargar(){api('estado').then(j=>{E=j;panel()}).catch(x=>pinta(el('p','lg-err',x.message)))}
+function comunidad(){api('comunidad').then(pintaCom).catch(x=>pinta(el('p','lg-err',x.message)))}
+function pintaCom(C){const c=el('div','lg-panel lg-com');
+const tot=Object.values(C.recibidas).reduce((a,b)=>a+b,0);
+if(tot){const b=el('div','lg-banner lg-recib');b.append(el('span','lg-emo',Object.entries(C.recibidas).map(([k,n])=>C.reacciones[k]+' '+n).join('   ')),el('span','','Hoy te mandaron ánimo '+(tot===1?'1 vez':tot+' veces')+'.'));c.append(b)}
+c.append(cajaRetos(C.retos));
+const hz=el('div','lg-caja lg-hoy');const hh=el('div','lg-h');hh.append(el('h2','','Hoy en tu simulador'),el('small','',C.hoy.length?(C.hoy.length===1?'1 persona':C.hoy.length+' personas'):'Nadie todavía'));hz.append(hh);
+hz.append(el('p','lg-chico','Quienes tienen el simulador '+C.examen+' y ya jugaron hoy. Mándales ánimo: una reacción al día a cada quien.'));
+if(!C.hoy.length){const b=el('a','btn acento lg-bt','Sé la primera persona de hoy');b.href=D.ruta+'/liga/';hz.append(b)}
+const ul=el('ul','lg-gente');C.hoy.forEach(f=>{const li=el('li',f.yo?'yo':'');const i=el('img','lobo');i.src=f.img;i.alt='';i.width=46;i.height=46;i.loading='lazy';const t=el('div','lg-quien');t.append(el('b','',f.n+(f.yo?' (tú)':'')),el('small','',['Nivel '+f.lv,f.racha?'racha de '+f.racha+(f.racha===1?' día':' días'):''].filter(Boolean).join(' · ')));li.append(i,t);
+if(!f.yo){const rs=el('div','lg-reac');Object.entries(C.reacciones).forEach(([k,e])=>{const b=el('button',f.reaccion===k?'si':'',e);b.type='button';b.setAttribute('aria-label','Mandar '+e+' a '+f.n);b.disabled=!!f.reaccion;b.onclick=()=>{[...rs.children].forEach(x=>x.disabled=true);api('reaccion',{para:f.id,tipo:k}).then(()=>{b.classList.add('si');f.reaccion=k;S.bien();vibra(20)}).catch(x=>{aviso('x','No se mandó',x.message);if(!/ya le mandaste/.test(x.message))[...rs.children].forEach(y=>y.disabled=false)})};rs.append(b)});li.append(rs)}
+ul.append(li)});hz.append(ul);c.append(hz);
+const sz=el('div','lg-caja lg-salas');const sh=el('div','lg-h');sh.append(el('h2','','Salas por materia'),el('small','','Se reinician el lunes'));sz.append(sh);
+sz.append(el('p','lg-chico','Cada sala junta a quienes estudian esa materia en todos los simuladores de Vorka. Tú juegas siempre con las preguntas de tu simulador '+C.examen+' y por eso solo ves las salas de sus materias. Tu XP de esa materia cuenta en la tabla de la sala.'));
+C.salas.forEach(s=>{const b=el('button','lg-sala'+(s.recomendada?' rec':''));b.type='button';const tt=el('div');if(s.recomendada)tt.append(el('span','lg-tag','Te recomendamos'));tt.append(el('b','',s.nombre));
+tt.append(el('small','',(s.jugadores?(s.jugadores===1?'1 persona':s.jugadores+' personas')+' esta semana'+(s.examenes>1?' · '+s.examenes+' exámenes':''):'Nadie esta semana: estrénala')+(s.hoy?' · '+s.hoy+' hoy':'')+(s.xp?' · tú: '+s.xp+' XP':'')));
+const hs=el('div','lg-huellas');for(let k=0;k<5;k++)hs.append(ico('huella',k<s.huellas?'si':''));b.append(tt,hs);b.onclick=()=>sala(s,b);sz.append(b)});
+c.append(sz);pinta(c)}
+function cajaRetos(R){const z=el('div','lg-caja lg-retos');const h=el('div','lg-h');h.append(el('h2','','Retos 1 a 1'),el('small','',R.ganados?(R.ganados===1?'Has ganado 1':'Has ganado '+R.ganados):'10 preguntas por reto'));z.append(h);
+R.paraMi.forEach(x=>{const t=el('div','lg-reto nuevo');t.append(el('b','',x.rival+' ('+x.rivalEx+') te retó en '+x.sala));
+ t.append(el('p','lg-chico','Sacó '+x.suyo+' de '+x.de+'. '+(x.rivalEx===x.miEx?'Te tocan las mismas preguntas.':'Tú contestas preguntas de '+x.sala+' de tu simulador '+x.miEx+'.')+' Vence en '+faltan(x.vence)+'.'));
+ if(x.app!==D.app){t.append(el('p','lg-chico','Ábrelo desde tu simulador '+x.miEx+'.'));z.append(t);return}
+ const si=el('button','btn acento lg-bt','Aceptar el reto');si.type='button';const no=el('button','lg-salir','Ahora no');no.type='button';
+ si.onclick=()=>{si.disabled=no.disabled=true;api('reto',{reto:x.id,accion:'jugar'}).then(r=>ronda(r,null,{rival:x.rival,sala:x.sala,suyo:x.suyo})).catch(e=>{si.disabled=no.disabled=false;aviso('x','No se pudo abrir el reto',e.message,'mal')})};
+ no.onclick=()=>{si.disabled=no.disabled=true;api('reto',{reto:x.id,accion:'rechazar'}).then(()=>t.remove()).catch(e=>{si.disabled=no.disabled=false;aviso('x','No se pudo',e.message,'mal')})};
+ t.append(si,no);z.append(t)});
+if(R.recientes.length){const ol=el('ul','lg-retol');R.recientes.forEach(x=>{const li=el('li',x.resultado||x.estado);const t=el('div','lg-quien');
+ const marca=x.mio!=null&&x.suyo!=null?' · '+x.mio+' a '+x.suyo:'';
+ const txt=x.estado==='terminado'?(x.resultado==='ganaste'?'Le ganaste a ':x.resultado==='perdiste'?'Te ganó ':'Empate con ')+x.rival+marca
+  :x.estado==='pendiente'?'Esperando a '+x.rival
+  :x.estado==='jugando'?(x.yoReto?x.rival+' está contestando tu reto':'Reto con '+x.rival+' en curso')
+  :x.estado==='rechazado'?(x.yoReto?x.rival+' lo dejó pasar':'Dejaste pasar el reto de '+x.rival):'Venció sin respuesta · '+x.rival;
+ t.append(el('b','',txt),el('small','',x.sala+' · '+x.rivalEx+(x.estado==='pendiente'?' · vence en '+faltan(x.vence):'')+(x.estado==='terminado'&&x.mio===x.suyo&&x.resultado!=='empate'?' · se decidió por tiempo':'')));
+ li.append(ico(x.resultado==='ganaste'?'corona':x.resultado==='perdiste'?'diana':'reloj'),t);ol.append(li)});z.append(ol)}
+if(!R.paraMi.length&&!R.recientes.length)z.append(el('p','lg-chico','Abre una sala y toca «Retar» junto a alguien de la tabla. Contestas tus 10 preguntas primero; la otra persona tiene 48 horas para superarte. Gana quien acierta más; si empatan, quien terminó más rápido.'));
+return z}
+function sala(s,bt){bt.disabled=true;api('sala',{sala:s.id}).then(j=>{bt.disabled=false;const c=el('div','lg-detalle lg-salah');c.append(el('h2','','Sala de '+j.sala.nombre));
+c.append(el('p','lg-chico',(j.examenes.length>1?'Esta semana compiten: '+j.examenes.join(', ')+'. ':'')+'Cada quien juega con las preguntas de su propio simulador. Se reinicia en '+faltan(j.cierre)+'.'));
+if(j.tabla.length){const ol=el('ol','lg-tabla');j.tabla.forEach(f=>{const li=el('li',f.yo?'yo':'');li.append(el('span','k',String(f.k)));const n=el('span','n');n.append(el('span','nm',f.n),el('small','',[f.ex,'Nivel '+f.lv,f.hoy?'jugó hoy':''].filter(Boolean).join(' · ')));li.append(n,el('span','x',f.xp+' XP'));
+if(!f.yo){const rb=el('button','lg-retar');rb.type='button';rb.append(ico('rayo'),'Retar');rb.setAttribute('aria-label','Retar a '+f.n+' en '+j.sala.nombre);rb.onclick=()=>{rb.disabled=true;api('retar',{sala:j.sala.id,para:f.id}).then(r=>{const fo=document.querySelector('.lg-fondo');if(fo)fo.remove();ronda(r,null,{rival:f.n,sala:j.sala.nombre})}).catch(x=>{rb.disabled=false;aviso('x','No se mandó el reto',x.message,'mal')})};li.append(rb)}
+ol.append(li)});c.append(ol)}
+else c.append(el('p','lg-chico','Nadie ha jugado esta sala esta semana. Si entrenas ahora, quedas en primer lugar.'));
+if(j.tabla.some(f=>!f.yo))c.append(el('p','lg-chico','Toca «Retar» para un duelo de 10 preguntas de '+j.sala.nombre+'. Cada quien contesta con su simulador.'));
+c.append(el('p','lg-chico lg-tuyo','Entrenas con tu simulador '+D.examen+':'));
+j.secs.forEach(m=>{const b=el('a','btn acento lg-bt','Entrenar '+m.nombre);b.href=D.ruta+'/liga/?jugar=materia&sec='+encodeURIComponent(m.id);c.append(b)});hoja(c)}).catch(x=>{bt.disabled=false;aviso('x','No se pudo abrir la sala',x.message)})}
+function cargar(){api('estado').then(j=>{E=j;panel();const q=new URLSearchParams(location.search);if(q.get('jugar')==='materia'&&q.get('sec')){history.replaceState(null,'',location.pathname);jugar('materia',q.get('sec'))}}).catch(x=>pinta(el('p','lg-err',x.message)))}
 // ---------- panel ----------
 function chip(icono,valor,etiqueta,clase){const c=el('div','lg-chip '+(clase||''));c.title=etiqueta;c.append(ico(icono),el('b','',String(valor)));c.append(el('span','vh',etiqueta));return c}
 function panel(){const c=el('div','lg-panel'),R=E.racha;
@@ -679,12 +994,13 @@ const nv=el('div','lg-nivel');nv.title='Tu nivel';nv.append(el('b','','Nivel '+E
 const bs=el('button','lg-son');bs.type='button';const ponSon=()=>{bs.textContent='';bs.append(ico(son?'sonido':'mudo'));bs.setAttribute('aria-label',son?'Quitar sonido':'Poner sonido')};ponSon();bs.onclick=()=>{son=!son;localStorage.setItem('lg-son',son?'1':'0');ponSon();if(son)S.bien()};top.append(bs);c.append(top);
 // Hora del lobo
 const ahora=Date.now();
+if(E.retosPendientes){const b=el('a','lg-banner lg-retob');b.href=D.ruta+'/liga/comunidad/';b.append(ico('rayo'),el('span','',(E.retosPendientes===1?'Te retaron: 1 reto':'Te retaron: '+E.retosPendientes+' retos')+' esperando tu respuesta.'),el('b','','Ver'));c.append(b)}
 if(E.horaLobo.activa){const b=el('div','lg-banner lobo-on');b.append(ico('luna'),el('span','','Hora del lobo: doble XP hasta las '+hora(E.horaLobo.termina)+'.'));c.append(b)}
 else if(ahora<E.horaLobo.empieza){const b=el('div','lg-banner');b.append(ico('luna'),el('span','','Hoy a las '+hora(E.horaLobo.empieza)+', Hora del lobo: doble XP por una hora.'));c.append(b)}
 // Cómo le fue la semana pasada (una vez)
 const kp='lg-pasada-'+D.app+'-'+E.semana;if(E.pasada&&!localStorage.getItem(kp)){const p=E.pasada,b=el('div','lg-semana '+p.resultado);b.append(img(p.resultado==='sube'?'festejo':p.resultado==='baja'?'uy':'tranquilo'));const t=el('div');t.append(el('b','','La semana pasada quedaste '+p.lugar+'.º'),el('p','',p.resultado==='sube'?'Subiste a '+p.siguiente+'.':p.resultado==='baja'?'Bajaste a '+p.siguiente+'. Esta semana la recuperas.':'Sigues en '+p.siguiente+'.'));b.append(t);const ok=el('button','lg-cerrar');ok.type='button';ok.append(ico('x'));ok.setAttribute('aria-label','Cerrar');ok.onclick=()=>{localStorage.setItem(kp,'1');b.remove()};b.append(ok);c.append(b);if(p.resultado==='sube'){setTimeout(confeti,300);S.premio()}}
 // Renovación
-if(E.vence&&E.vence-ahora<14*864e5){const dd=Math.max(0,Math.ceil((E.vence-ahora)/864e5)),b=el('div','lg-banner renueva');b.append(ico('escudo'));const s=el('span','',(dd?'Tu acceso vence en '+dd+(dd===1?' día':' días'):'Tu acceso vence hoy')+'. Renueva y tu racha, nivel y logros siguen contigo. ');const a=el('a','','Renovar');a.href=D.renovar;s.append(a);b.append(s);c.append(b)}
+if(E.vence&&E.vence-ahora<14*864e5){const dd=Math.max(0,Math.ceil((E.vence-ahora)/864e5)),b=el('div','lg-banner renueva');b.append(ico('escudo'));const s=el('span','',(D.soloLiga?'Tu Liga vence ':'Tu acceso vence ')+(dd?'en '+dd+(dd===1?' día':' días'):'hoy')+'. Renueva y tu racha, nivel y logros siguen contigo. ');const a=el('a','','Renovar');a.href='#renovar';a.onclick=e=>{e.preventDefault();renovar()};s.append(a);b.append(s);c.append(b)}
 // Racha
 const rc=el('div','lg-caja lg-racha');const cab=el('div','lg-cab');cab.append(img(R.hecha?'festejo':R.racha?'feliz':'tranquilo'));const t=el('div');
 const falta=Math.max(0,E.meta-E.xpHoy);
@@ -725,6 +1041,10 @@ if(E.jugador.titulo)lo.append(el('p','lg-chico','Tu título en el ranking: '+((E
 const cn=el('button','lg-salir','Cambiar mi nombre');cn.type='button';cn.onclick=()=>nombre(c,cn);
 const sal=el('button','lg-salir',E.jugador.oculto?'Volver a aparecer en las tablas':'No aparecer en las tablas');sal.type='button';sal.onclick=()=>{if(!E.jugador.oculto&&!confirm('Tu nombre dejará de verse en las tablas de los demás. Puedes seguir jugando.'))return;api('salir',{volver:!!E.jugador.oculto}).then(cargar)};
 const pie=el('div','lg-pie');pie.append(cn,sal);if(E.jugador.oculto)pie.append(el('p','lg-chico','Ahora no apareces en las tablas de los demás.'));c.append(pie);pinta(c)}
+function renovar(){const R=D.renovar,c=el('div','lg-renov');c.append(el('h2','','Sigue en la manada'),el('p','lg-chico',R.liga?'Renueva solo la Liga por 6 meses más: modo juego, misiones, logros y ranking. Tu racha, tu nivel y tus logros siguen contigo. No incluye los simulacros ni el tutor.':'Vuelve a comprar el simulador con este mismo correo y tu racha, tu nivel y tus logros siguen contigo.'));
+if(R.liga){const t=el('label','lg-term'),k=el('input');k.type='checkbox';const l=el('a','','términos');l.href='/legal/terminos/';l.target='_blank';l.rel='noopener';t.append(k,document.createTextNode(' Acepto los '),l);const er=el('p','lg-err');er.setAttribute('role','alert');er.hidden=true;const b=el('button','btn acento lg-bt','Renovar la Liga · '+R.liga.precio);b.type='button';
+b.onclick=()=>{if(!k.checked){er.textContent='Acepta los términos para continuar.';er.hidden=false;return}er.hidden=true;b.disabled=true;b.textContent='Abriendo el pago…';fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{slug:R.liga.slug,cantidad:1}],nombre:R.nombre||'Estudiante',email:R.email,terminos:true})}).then(r=>r.json().then(d=>{if(!r.ok||!d.url)throw new Error(d.error||'No pudimos abrir el pago.');location.href=d.url})).catch(x=>{er.textContent=x.message;er.hidden=false;b.disabled=false;b.textContent='Renovar la Liga · '+R.liga.precio})};c.append(t,er,b)}
+const a=el('a','btn blanco lg-bt',R.liga?'O vuelve a comprar el simulador completo':'Volver a comprar el simulador');a.href=R.completo;c.append(a);hoja(c)}
 function hoja(contenido){const f=el('div','lg-fondo');const h=el('div','lg-hoja');h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');const x=el('button','lg-cerrar');x.type='button';x.setAttribute('aria-label','Cerrar');x.append(ico('x'));const cerrar=()=>{f.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')cerrar()};x.onclick=cerrar;f.onclick=e=>{if(e.target===f)cerrar()};document.addEventListener('keydown',esc);h.append(x,contenido);f.append(h);document.body.append(f);x.focus();return cerrar}
 function logro(l){const c=el('div','lg-detalle');const m=el('span','med'+(l.nivel?' si':''));m.append(ico(ICO_LOGRO[l.id]||'estrella'));c.append(m,el('h2','',l.n));
 c.append(el('p','',l.nivel?'Ganado: '+l.texto+'.':'Para ganarlo: '+l.texto+'.'));const pts=el('div','lg-puntos');for(let k=0;k<l.de;k++)pts.append(el('i',k<l.nivel?'si':''));c.append(pts);
@@ -739,11 +1059,11 @@ f.onsubmit=e=>{e.preventDefault();const er=f.querySelector('.lg-err');er.hidden=
 // ---------- rondas ----------
 function jugar(modo,sec,bt){if(bt)bt.disabled=true;api('ronda',{modo,sec}).then(r=>ronda(r,sec)).catch(x=>{if(bt)bt.disabled=false;aviso('x','No se pudo empezar',x.message,'mal')})}
 const BIEN=['¡Bien!','¡Eso!','Correcto.','¡Muy bien!','¡Así se hace!'];
-function ronda(r,sec){let i=0,suma=0,bien=0,mejor=0,seguidas=0,acabo=false,timer=null;const N=r.preguntas.length,rel=r.modo==='relampago',premios=[];
+function ronda(r,sec,rt){const volver=()=>D.vista==='comunidad'?comunidad():cargar();let i=0,suma=0,bien=0,mejor=0,seguidas=0,acabo=false,timer=null;const N=r.preguntas.length,rel=r.modo==='relampago',premios=[];
 const c=el('div','lg-ronda'+(rel?' rel':''));const cab=el('div','lg-rcab');const salir=el('button','lg-cerrar');salir.type='button';salir.setAttribute('aria-label','Salir de la ronda');salir.append(ico('x'));
-salir.onclick=()=>{if(confirm('¿Salir de la ronda? La XP que ya ganaste se queda.')){clearInterval(timer);acabo=true;cargar()}};
+salir.onclick=()=>{if(confirm(r.reto?'¿Salir del reto? Cuenta lo que ya contestaste.':'¿Salir de la ronda? La XP que ya ganaste se queda.')){clearInterval(timer);acabo=true;if(r.reto)api('terminar',{ronda:r.ronda}).catch(()=>{}).then(volver);else volver()}};
 const pb=barra(0,1,rel?'tiempo':'');const combo=el('span','lg-combo');const xpb=el('b','lg-xpr');const xpn=el('span','','0');xpb.append('+',xpn,' XP');cab.append(salir,pb,combo,xpb);
-const zona=el('div','lg-rzona');c.append(cab,zona);pinta(c);subir();
+const zona=el('div','lg-rzona');c.append(cab);if(r.reto&&rt)c.append(el('p','lg-retoinfo','Reto '+(rt.suyo!=null?'de ':'a ')+rt.rival+' · '+rt.sala+(rt.suyo!=null?' · sacó '+rt.suyo+' de 10':'')));c.append(zona);pinta(c);subir();
 const ponCombo=()=>{combo.textContent=seguidas>=2?seguidas+' seguidas':'';combo.classList.toggle('on',seguidas>=D.combo);if(seguidas>=D.combo&&!quieto){combo.classList.remove('pop');void combo.offsetWidth;combo.classList.add('pop')}};
 const ponXp=x=>{const de=suma;suma+=x;contar(xpn,de,suma,400)};
 let fin=0;if(rel){fin=Date.now()+r.segundos*1000;const reloj=el('b','lg-reloj',String(r.segundos));cab.insertBefore(reloj,combo);let ult=r.segundos;
@@ -777,7 +1097,12 @@ const resumen=t=>{pila.textContent='';const todo=premios.concat([t.premios]).fil
  if(rac){const b=el('div','lg-premio fuego');b.append(ico('huella'));b.append(el('span','',(rac.racha===1?'Empezaste tu racha: 1 día':'Racha de '+rac.racha+' días')+(rac.gano?'. Ganaste un escudo.':rac.usados?'. Un escudo la cuidó.':'')));z.append(b)}
  if(niv){const b=el('div','lg-premio morado');b.append(ico('flecha'),el('span','','Subiste a nivel '+niv.ahora));z.append(b)}
  log.forEach(l=>{const b=el('div','lg-premio oro');b.append(ico(ICO_LOGRO[l.id]||'estrella'),el('span','','Logro: '+l.n+' · '+l.texto));z.append(b)});
- const otra=el('button','btn acento lg-bt','Otra '+(rel?'ronda Relámpago':'ronda'));otra.onclick=()=>jugar(r.modo,sec,otra);const v=el('button','btn blanco lg-bt','Volver a mi liga');v.onclick=cargar;z.append(otra,v);
+ if(t.reto){const x=t.reto,b=el('div','lg-premio '+(x.resultado==='ganaste'?'oro':x.resultado==='perdiste'?'':'morado'));b.append(ico(x.resultado==='ganaste'?'corona':'rayo'));
+ b.append(el('span','',x.estado==='pendiente'?'Reto enviado a '+x.rival+': tiene 48 horas para superar tus '+x.mio+' aciertos.'
+  :x.resultado==='ganaste'?'Le ganaste a '+x.rival+': '+x.mio+' a '+x.suyo+(x.mio===x.suyo?', por terminar más rápido.':'.')
+  :x.resultado==='perdiste'?'Te ganó '+x.rival+': '+x.suyo+' a '+x.mio+(x.mio===x.suyo?', por terminar más rápido.':'. Puedes volver a retar desde la sala.'):'Empate con '+x.rival+': '+x.mio+' a '+x.suyo+'.'));z.append(b)}
+const v=el('button','btn '+(t.reto?'acento':'blanco')+' lg-bt',D.vista==='comunidad'?'Volver a la comunidad':'Volver a mi liga');v.onclick=volver;
+if(t.reto)z.append(v);else{const otra=el('button','btn acento lg-bt','Otra '+(rel?'ronda Relámpago':'ronda'));otra.onclick=()=>jugar(r.modo,sec,otra);z.append(otra,v)}
  pinta(z);subir();S.fin();if(grande)setTimeout(confeti,250)};
 una()}
-cargar()})();`;
+if(D.vista==='comunidad')comunidad();else cargar()})();`;

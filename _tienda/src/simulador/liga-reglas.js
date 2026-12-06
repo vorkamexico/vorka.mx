@@ -191,3 +191,34 @@ export function textoTitulo(titulo) {
   const L = m && LOGROS.find(x => x.id === m[1]);
   return L && L.niveles[Number(m[2]) - 1] != null ? L.d(L.niveles[Number(m[2]) - 1]) : '';
 }
+
+// ---------- Comunidad: salas por materia ----------
+// Cada sala junta la misma materia de todos los simuladores (Geografía de UNAM y ECOEMS, Inglés de PAA, IPN, EXANI-II…):
+// la XP que alguien gana en esa materia en SU simulador cuenta en la tabla semanal de la sala. Toda materia cae en una sala.
+export const SALAS = [
+  { id: 'matematicas', nombre: 'Matemáticas', secs: ['matematicas', 'habilidad_matematica', 'pensamiento_matematico', 'aritmetica', 'probabilidad_estadistica', 'pri_matematicas', 'sec_matematicas', 'mat_estadistica', 'mat_calculo'] },
+  { id: 'espanol', nombre: 'Español y redacción', secs: ['espanol', 'redaccion', 'redaccion_indirecta', 'escrita', 'lectora', 'habilidad_verbal', 'lenguaje', 'pri_espanol', 'sec_espanol'] },
+  { id: 'ingles', nombre: 'Inglés', secs: ['ingles'] },
+  { id: 'biologia', nombre: 'Biología y salud', secs: ['biologia', 'ciencias_salud'] },
+  { id: 'quimica', nombre: 'Química', secs: ['quimica'] },
+  { id: 'fisica', nombre: 'Física', secs: ['fisica'] },
+  { id: 'ciencias', nombre: 'Ciencias', secs: ['ciencias_experimentales', 'pensamiento_cientifico', 'sec_ciencias_naturales'] },
+  { id: 'historia', nombre: 'Historia', secs: ['historia', 'historia_universal', 'historia_mexico'] },
+  { id: 'geografia', nombre: 'Geografía', secs: ['geografia'] },
+  { id: 'sociales', nombre: 'Sociales, civismo y economía', secs: ['ciencias_sociales', 'sec_ciencias_sociales', 'formacion_civica', 'derecho', 'administracion', 'economico_admin'] },
+  { id: 'humanidades', nombre: 'Literatura y humanidades', secs: ['literatura', 'filosofia', 'humanidades', 'psicologia'] },
+  { id: 'razonamiento', nombre: 'Razonamiento', secs: ['habilidad_cognoscitiva'] },
+];
+const SALA_DE = new Map(SALAS.flatMap(s => s.secs.map(x => [x, s.id])));
+export const salaDe = sec => SALA_DE.get(sec) || null;
+export const salaPorId = id => SALAS.find(s => s.id === id) || null;
+// Reacciones fijas (sin chat): una por persona, por día, a cada quien
+export const REACCIONES = { aplauso: '👏', fuego: '🔥', fuerza: '💪' };
+// Retos 1 a 1 por materia: 10 preguntas, 48 h para contestar, hasta 10 retos nuevos al día y 1 abierto por pareja y sala
+export const RETOS = { preguntas: 10, horas: 48, maxDia: 10, abandono: 30 };
+// Ganador: más aciertos; si empatan, menos tiempo; si también empatan, empate (null)
+export function ganadorReto({ de_id, de_aciertos, de_ms, para_id, para_aciertos, para_ms }) {
+  if (de_aciertos !== para_aciertos) return de_aciertos > para_aciertos ? de_id : para_id;
+  if (de_ms !== para_ms) return de_ms < para_ms ? de_id : para_id;
+  return null;
+}

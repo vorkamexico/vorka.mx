@@ -1,0 +1,38 @@
+-- Liga sola para renovar (vorka.mx, rama feature/liga-renovacion; va después de 0109_liga.sql).
+-- Cuando vence el simulador (6 meses), quien quiera seguir jugando renueva SOLO la Liga semanal: racha, misiones, logros,
+-- modo juego y ranking por 6 meses más. No abre los simulacros, el tutor ni el plan de estudio (acceso.tipo 'liga' no es
+-- compra base en motor.js). Solo la compra quien ya tuvo ese simulador con el mismo correo (lo revisa /api/checkout).
+-- Oculta en el catálogo: se compra desde /<simulador>/liga/. Precio propuesto $99 MXN, se cambia aquí o desde el admin.
+INSERT OR IGNORE INTO products (id, slug, nombre, descripcion_corta, precio_centavos, activo, categoria, orden, r2_keys, imagen, contenido) VALUES
+('prod_paa_liga', 'simulador-paa-liga', 'Liga semanal · 6 meses más · Simulador PAA',
+  'Renueva solo la Liga semanal de tu Simulador PAA por 6 meses: racha, misiones, logros, modo juego y ranking.',
+  9900, 1, 'Exámenes', 99, '[]', '/assets/tienda/v3/simulador-paa-portada.webp',
+  '{"oculto":true,"acceso":{"app":"simulador-paa","ruta":"/simulador-paa/liga/","boton":"Entrar a mi liga","tipo":"liga"}}'),
+('prod_unam_liga', 'simulador-unam-liga', 'Liga semanal · 6 meses más · Simulador UNAM',
+  'Renueva solo la Liga semanal de tu Simulador UNAM por 6 meses: racha, misiones, logros, modo juego y ranking.',
+  9900, 1, 'Exámenes', 99, '[]', '/assets/tienda/v3/simulador-unam-portada.webp',
+  '{"oculto":true,"acceso":{"app":"simulador-unam","ruta":"/simulador-unam/liga/","boton":"Entrar a mi liga","tipo":"liga"}}'),
+('prod_ecoems_liga', 'simulador-ecoems-liga', 'Liga semanal · 6 meses más · Simulador ECOEMS',
+  'Renueva solo la Liga semanal de tu Simulador ECOEMS por 6 meses: racha, misiones, logros, modo juego y ranking.',
+  9900, 1, 'Exámenes', 99, '[]', '/assets/tienda/v3/simulador-ecoems-portada.webp',
+  '{"oculto":true,"acceso":{"app":"simulador-ecoems","ruta":"/simulador-ecoems/liga/","boton":"Entrar a mi liga","tipo":"liga"}}'),
+('prod_prepa_ug_liga', 'simulador-prepa-ug-liga', 'Liga semanal · 6 meses más · Simulador Prepa UG',
+  'Renueva solo la Liga semanal de tu Simulador Prepa UG por 6 meses: racha, misiones, logros, modo juego y ranking.',
+  9900, 1, 'Exámenes', 99, '[]', '/assets/tienda/v3/simulador-prepa-ug-portada.webp',
+  '{"oculto":true,"acceso":{"app":"simulador-prepa-ug","ruta":"/simulador-prepa-ug/liga/","boton":"Entrar a mi liga","tipo":"liga"}}'),
+('prod_ipn_liga', 'simulador-ipn-liga', 'Liga semanal · 6 meses más · Simulador IPN',
+  'Renueva solo la Liga semanal de tu Simulador IPN por 6 meses: racha, misiones, logros, modo juego y ranking.',
+  9900, 1, 'Exámenes', 99, '[]', '/assets/tienda/v3/simulador-ipn-portada.webp',
+  '{"oculto":true,"acceso":{"app":"simulador-ipn","ruta":"/simulador-ipn/liga/","boton":"Entrar a mi liga","tipo":"liga"}}'),
+('prod_exani_ii_liga', 'simulador-exani-ii-liga', 'Liga semanal · 6 meses más · Simulador EXANI-II',
+  'Renueva solo la Liga semanal de tu Simulador EXANI-II por 6 meses: racha, misiones, logros, modo juego y ranking.',
+  9900, 1, 'Exámenes', 99, '[]', '/assets/tienda/v3/simulador-exani-ii-portada.webp',
+  '{"oculto":true,"acceso":{"app":"simulador-exani-ii","ruta":"/simulador-exani-ii/liga/","boton":"Entrar a mi liga","tipo":"liga"}}'),
+('prod_excoba_liga', 'simulador-excoba-liga', 'Liga semanal · 6 meses más · Simulador EXCOBA',
+  'Renueva solo la Liga semanal de tu Simulador EXCOBA por 6 meses: racha, misiones, logros, modo juego y ranking.',
+  9900, 1, 'Exámenes', 99, '[]', '/assets/tienda/v3/simulador-excoba-portada.webp',
+  '{"oculto":true,"acceso":{"app":"simulador-excoba","ruta":"/simulador-excoba/liga/","boton":"Entrar a mi liga","tipo":"liga"}}'),
+('prod_piense_ii_liga', 'simulador-piense-ii-liga', 'Liga semanal · 6 meses más · Simulador PIENSE II',
+  'Renueva solo la Liga semanal de tu Simulador PIENSE II por 6 meses: racha, misiones, logros, modo juego y ranking.',
+  9900, 1, 'Exámenes', 99, '[]', '/assets/tienda/v3/simulador-piense-ii-portada.webp',
+  '{"oculto":true,"acceso":{"app":"simulador-piense-ii","ruta":"/simulador-piense-ii/liga/","boton":"Entrar a mi liga","tipo":"liga"}}');

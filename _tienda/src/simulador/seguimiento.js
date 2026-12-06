@@ -244,7 +244,7 @@ export async function pedirPuntajes(env, ahora = new Date(), sims = []) {
     LEFT JOIN simulador_estudio e ON e.email = lower(o.email) AND e.app = json_extract(p.contenido, '$.acceso.app')
     WHERE o.estado = 'paid' AND o.regalo = 0 AND (o.monto_centavos > 0 OR o.proveedor = 'regalo')
       AND json_extract(p.contenido, '$.acceso.app') LIKE 'simulador-%'
-      AND COALESCE(json_extract(p.contenido, '$.acceso.tipo'), '') NOT IN ('intento', 'examen')
+      AND COALESCE(json_extract(p.contenido, '$.acceso.tipo'), '') NOT IN ('intento', 'examen', 'liga')
       AND o.paid_at BETWEEN ? AND ?
       AND EXISTS (SELECT 1 FROM simulador_resultados r WHERE r.order_id = o.id)
       AND NOT EXISTS (SELECT 1 FROM simulador_puntajes s WHERE s.email = lower(o.email) AND s.app = json_extract(p.contenido, '$.acceso.app'))
