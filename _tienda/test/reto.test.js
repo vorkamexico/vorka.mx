@@ -3,7 +3,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import vm from 'node:vm';
 import { d1 } from './d1.js';
-import worker from '../src/index.js';
+import worker, { Admin } from '../src/index.js';
 import { simuladores, simuladorDe } from '../src/simulador/index.js';
 import { GRATIS, armarGratis, azarDe } from '../src/simulador/gratis.js';
 import { RETO, nombreTabla, premiosRetos, preguntasReto } from '../src/simulador/reto.js';
@@ -135,5 +135,27 @@ describe('Reto Vorka', () => {
     expect(html).toContain('/simulador-paa/gratis/');
     expect(html).toContain(`${RETO.pct} %`);
     expect(await (await sitemapTienda(env)).text()).toContain('https://vorka.mx/reto/');
+  });
+
+  it('panel de Vorka OS: resumen, tabla, quitar nombres y borrar el reto (y su código)', async () => {
+    const j = await (await crear({ email: 'ana@correo.mx', acepto: true })).json();
+    await pedir(`/api/reto/${j.id}/jugar`, { metodo: 'POST', body: { nombre: 'Grosero', aciertos: 4 } });
+    const A = new Admin({}, env);
+    let p = await A.retos();
+    expect(p.resumen).toMatchObject({ retos: 1, retos7: 1, amigos: 1, amigos_por_reto: 1, compras: 0 });
+    expect(p.retos[0]).toMatchObject({ id: j.id, nombre: 'Ana', jugadas: 2, con_correo: true, vigente: true });
+    expect(JSON.stringify(p)).not.toContain('ana@correo.mx');
+    const amigo = p.retos[0].tabla.find(x => !x.creador), creador = p.retos[0].tabla.find(x => x.creador);
+    expect((await A.borrarJugadaReto(amigo.id, { por: 'x' })).anonimo).toBe(false);
+    expect((await A.borrarJugadaReto(creador.id, { por: 'x' })).anonimo).toBe(true);
+    p = await A.retos();
+    expect(p.retos[0].nombre).toBe('Anónimo');
+    expect(p.retos[0].tabla.map(x => x.nombre)).toEqual(['Anónimo']);
+    expect(await (await pedir(`/reto/${j.id}/`)).text()).toContain('Anónimo sacó');
+    await A.borrarReto(j.id, { por: 'x' });
+    expect((await pedir(`/reto/${j.id}/`)).status).toBe(404);
+    expect((await evaluarCodigo(env, j.codigo)).valido).toBe(false);
+    await expect(A.borrarReto(j.id)).rejects.toThrow();
+    await expect(A.borrarJugadaReto(999999)).rejects.toThrow();
   });
 });

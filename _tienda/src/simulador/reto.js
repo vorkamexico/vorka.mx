@@ -262,3 +262,57 @@ const CSS = `
 .ri-e b{font-size:19px;letter-spacing:-.01em}.ri-e span{color:var(--fg-2);font-size:15px}.ri-e small{color:var(--fg-2);font-size:13.5px;margin-top:4px}
 .ri-e:hover{border-color:var(--pm)}
 `;
+
+// ---------- panel de Vorka OS (Tienda › Reto Vorka): resumen, retos recientes y moderar nombres ----------
+// Nunca manda correos al panel: solo si quien retó dejó correo (para el premio). `por` = quien del equipo hizo el cambio.
+export async function retosPanel(env, ahora = Date.now()) {
+  const hace7 = new Date(ahora - 7 * DIA).toISOString(), hace30 = new Date(ahora - 30 * DIA).toISOString();
+  const [r, j, c, retos] = await Promise.all([
+    one(env, `SELECT COUNT(*) AS total, SUM(creado >= ?) AS d7, SUM(creado >= ?) AS d30, SUM(premio_at IS NOT NULL) AS premios FROM retos`, hace7, hace30),
+    one(env, `SELECT SUM(creador = 0) AS amigos, SUM(creador = 0 AND creado >= ?) AS amigos7 FROM reto_jugadas`, hace7),
+    one(env, `SELECT COUNT(*) AS compras, COALESCE(SUM(monto_centavos), 0) AS centavos, SUM(paid_at >= ?) AS compras7
+      FROM orders WHERE estado = 'paid' AND monto_centavos > 0 AND descuento_codigo LIKE 'GRUPO-%'`, hace7),
+    all(env, `SELECT r.id, r.app, r.nombre, r.codigo, r.creado, r.hasta, r.premio_at, (r.email IS NOT NULL) AS con_correo, COALESCE(c.usos, 0) AS compras, c.activo,
+      (SELECT COUNT(*) FROM reto_jugadas j WHERE j.reto_id = r.id) AS jugadas
+      FROM retos r LEFT JOIN codigos_descuento c ON c.codigo = r.codigo ORDER BY r.creado DESC LIMIT 60`),
+  ]);
+  const ids = retos.map(x => x.id);
+  const jug = ids.length ? await all(env, `SELECT id, reto_id, nombre, aciertos, a2, creador, creado FROM reto_jugadas WHERE reto_id IN (${ids.map(() => '?').join(',')})
+    ORDER BY reto_id, aciertos DESC, a2 DESC, id ASC`, ...ids) : [];
+  const total = r?.total || 0, amigos = j?.amigos || 0;
+  return {
+    reglas: { ...RETO },
+    resumen: { retos: total, retos7: r?.d7 || 0, retos30: r?.d30 || 0, amigos, amigos7: j?.amigos7 || 0,
+      amigos_por_reto: total ? Math.round(10 * amigos / total) / 10 : 0, compras: c?.compras || 0, compras7: c?.compras7 || 0,
+      cobrado_centavos: c?.centavos || 0, premios: r?.premios || 0 },
+    retos: retos.map(x => ({ ...x, con_correo: !!x.con_correo, vigente: Date.parse(x.hasta) > ahora && x.activo !== 0, url: `${env.SITE_URL}/reto/${x.id}/`,
+      tabla: jug.filter(y => y.reto_id === x.id).map(({ reto_id, ...y }) => ({ ...y, creador: !!y.creador })) })),
+  };
+}
+
+// Borrar el nombre de una jugada: la de un amigo se quita de la tabla; la de quien retó se cambia por «Anónimo» (el reto sigue)
+export async function borrarJugadaReto(env, id, { por = '' } = {}) {
+  const j = Number.isInteger(id) ? await one(env, 'SELECT id, reto_id, creador FROM reto_jugadas WHERE id = ?', id) : null;
+  if (!j) throw new Error('Esa jugada ya no existe.');
+  if (j.creador) {
+    await env.DB.batch([
+      env.DB.prepare(`UPDATE reto_jugadas SET nombre = 'Anónimo' WHERE id = ?`).bind(j.id),
+      env.DB.prepare(`UPDATE retos SET nombre = 'Anónimo' WHERE id = ?`).bind(j.reto_id),
+    ]);
+  } else await run(env, 'DELETE FROM reto_jugadas WHERE id = ?', j.id);
+  console.log('reto: jugada borrada', j.reto_id, j.id, por ? 'por equipo' : '');
+  return { ok: true, anonimo: !!j.creador };
+}
+
+// Borrar un reto completo: su página deja de existir y su código de grupo deja de servir
+export async function borrarRetoPanel(env, id, { por = '' } = {}) {
+  const r = ID_RETO.test(String(id)) ? await one(env, 'SELECT id, codigo FROM retos WHERE id = ?', id) : null;
+  if (!r) throw new Error('Ese reto ya no existe.');
+  await env.DB.batch([
+    env.DB.prepare('UPDATE codigos_descuento SET activo = 0 WHERE codigo = ?').bind(r.codigo),
+    env.DB.prepare('DELETE FROM reto_jugadas WHERE reto_id = ?').bind(r.id),
+    env.DB.prepare('DELETE FROM retos WHERE id = ?').bind(r.id),
+  ]);
+  console.log('reto: borrado', r.id, por ? 'por equipo' : '');
+  return { ok: true };
+}
