@@ -77,19 +77,15 @@ const esAcceso = p => !!p.contenido?.acceso;
 const vigenciaDe = p => String(p.contenido?.acceso?.app || '').startsWith('simulador') ? '6 meses' : 'un año';
 const enlace = p => p.contenido?.acceso?.ruta || `/tienda/${p.slug}/`;
 
-// Brindi se vende por planes en su propia página: en el catálogo es una sola tarjeta con su portada y "desde"
+// Brindi es un solo producto (invitaciones y eventos con registro): en el catálogo es una sola tarjeta que lleva a /tienda/brindi/
 export const PORTADA_BRINDI = '/assets/tienda/v3/brindi-portada.webp';
 const BRINDI = {
-  nombre: 'Brindi · Invitaciones digitales',
-  texto: 'Invitaciones digitales para XV años, bodas, bautizos y cumpleaños. Se comparten por WhatsApp, reciben confirmaciones y controlan el acceso con QR. También para posadas y eventos con registro.',
-  incluye: ['Seis diseños premium que personalizas a tu gusto', 'Confirmaciones y control de acompañantes', 'Pase con QR para la entrada de tu evento'],
+  nombre: 'Brindi · Invitaciones y eventos',
+  texto: 'Invitaciones digitales para XV años, bodas, bautizos y cumpleaños, y la página de tu posada, fiesta o evento con registro. Se comparten por WhatsApp, reciben confirmaciones y tienen entrada con QR.',
+  incluye: ['Diseños premium para XV años, bodas y bautizos', 'Posadas y eventos con registro, gratis hasta 30 personas', 'Confirmaciones y entrada con QR'],
 };
+export const RUTA_BRINDI = '/tienda/brindi/';
 const esBrindi = p => p.contenido?.acceso?.app === 'brindi';
-const CUPO = {
-  nombre: 'Brindi · Posadas y eventos con registro',
-  texto: 'La página de tu posada o evento en un minuto: registro sin cuentas, entrada con QR y check-in. Gratis hasta 30 personas; con Brindi Pro, correos, cover sin comisión y ligas para RPs.',
-  incluye: ['Gratis hasta 30 personas', 'Brindi Pro desde $99 según tu aforo', 'Cover directo a ti y ligas para RPs'],
-};
 const esCupo = p => p.contenido?.acceso?.app === 'cupo';
 // Agenda se cobra por profesional: la tarjeta lo dice junto al precio
 const AGENDA = {
@@ -114,9 +110,10 @@ const esSimulador = p => /^simulador(es$|-)/.test(p.contenido?.acceso?.app || ''
 function vistas(productos, desdeBrindi) {
   const vistos = new Map();
   return productos.map(p => {
-    const url = esSimulador(p) ? HUB_SIMULADORES : enlace(p);
+    const url = esSimulador(p) ? HUB_SIMULADORES : esCupo(p) ? RUTA_BRINDI : enlace(p);   // los eventos con registro son parte de Brindi
     // varios productos con la misma página (los planes del Simulador PAA): una tarjeta "Desde" el más barato
-    if (vistos.has(url)) { const v = vistos.get(url); if (v.min != null && p.precio_centavos < v.min) { v.min = p.precio_centavos; v.precio = `Desde ${precio(p)}`; } else if (v.min != null && !v.precio.startsWith('Desde')) v.precio = `Desde ${precio({ precio_centavos: v.min })}`; return null; }
+    if (vistos.has(url)) { const v = vistos.get(url); if (esCupo(v.p) && esBrindi(p)) v.p = p;   // la tarjeta de Brindi abre los planes de invitación
+      if (v.min != null && p.precio_centavos < v.min) { v.min = p.precio_centavos; v.precio = `Desde ${precio(p)}`; } else if (v.min != null && !v.precio.startsWith('Desde')) v.precio = `Desde ${precio({ precio_centavos: v.min })}`; return null; }
     const v = vista(p, url, desdeBrindi);
     vistos.set(url, v);
     return v;
@@ -163,10 +160,8 @@ function vista(p, url, desdeBrindi) {
     // SaaS de un creador por suscripción: "por <creador>" y el precio por periodo
     if (esSaas(p)) return { p, url, nombre: p.nombre, texto: `Por ${p.creador_nombre || 'un creador'}. ${p.descripcion_corta || ''}`.trim(), incluye: (p.contenido?.incluye || []).slice(0, 3).map(x => x.titulo || x),
       cat: 'Suscripción', img: p, precio: precioSaas(p), regalable: false, min: p.precio_centavos };
-    if (esBrindi(p)) return { p, url, nombre: BRINDI.nombre, texto: BRINDI.texto, incluye: BRINDI.incluye, cat: 'Acceso en línea',
-      img: { ...p, imagen: p.imagen || PORTADA_BRINDI }, precio: `Desde ${precio({ precio_centavos: desdeBrindi ?? p.precio_centavos })}`, regalable: false };
-    if (esCupo(p)) return { p, url, nombre: CUPO.nombre, texto: CUPO.texto, incluye: CUPO.incluye, cat: 'Acceso en línea',
-      img: { ...p, imagen: p.imagen || '/assets/tienda/v3/cupo-portada.webp' }, precio: 'Gratis · Pro desde $99 MXN', regalable: false };
+    if (esBrindi(p) || esCupo(p)) return { p, url, nombre: BRINDI.nombre, texto: BRINDI.texto, incluye: BRINDI.incluye, cat: 'Acceso en línea',
+      img: { ...p, imagen: esBrindi(p) && p.imagen || PORTADA_BRINDI }, precio: `Gratis · desde ${precio({ precio_centavos: desdeBrindi ?? 23900 })}`, regalable: false };
     if (esNegocio(p)) return { p, url, nombre: NEGOCIO.nombre, texto: NEGOCIO.texto, incluye: NEGOCIO.incluye, cat: 'Servicio',
       img: { ...p, imagen: p.imagen || '/assets/tienda/v3/negocio-completo-portada.webp' }, precio: `${precio(p)} al mes`, regalable: false, min: p.precio_centavos };
     if (esAgenda(p)) return { p, url, nombre: AGENDA.nombre, texto: AGENDA.texto, incluye: AGENDA.incluye, cat: 'Acceso en línea',
@@ -202,7 +197,7 @@ export const seccionCompra = ({ titulo, intro = '', pasos, garantias, form }) =>
 const faqHtml = l => l.map(f => `<details><summary>${esc(f.p)}</summary><div>${f.r}</div></details>`).join('');
 
 // Barra de la tienda en cada página de producto: brincar a otra línea sin regresar al inicio
-const NAV_TIENDA = [['examenes', 'Exámenes', '/tienda/#examenes'], ['ruta', 'Proyectos · Ruta de Impacto', '/tienda/ruta-de-impacto/'], ['invitaciones', 'Invitaciones · Brindi', '/tienda/brindi/'], ['eventos', 'Eventos · Cupo', '/tienda/cupo/'],
+const NAV_TIENDA = [['examenes', 'Exámenes', '/tienda/#examenes'], ['ruta', 'Proyectos · Ruta de Impacto', '/tienda/ruta-de-impacto/'], ['invitaciones', 'Invitaciones y eventos · Brindi', '/tienda/brindi/'],
   ['salones', 'Salones · Brillo', '/tienda/brillo/'], ['citas', 'Citas · Agenda', '/tienda/agenda/'], ['lealtad', 'Lealtad · Vuelve', '/tienda/vuelve/'], ['vende', 'Ventas · Vende', '/tienda/vende/'], ['mostrador', 'Negocios · Mostrador', '/tienda/mostrador/'], ['academias', 'Academias', '/tienda/academias/'], ['inmobiliarias', 'Inmobiliarias · Portales', '/tienda/portales/'], ['finanzas', 'Préstamos · Cuentas', '/tienda/cuentas/'], ['emprender', 'Kits para emprender', '/tienda/#emprender'], ['puntos', 'Puntos Vorka', '/tienda/puntos/']];
 export const navTienda = actual => `<nav class="t-nav-tienda" aria-label="Tienda"><a class="t-nav-inicio" href="/tienda/">← Toda la tienda</a>${NAV_TIENDA.map(([id, n, u]) => `<a href="${u}"${id === actual ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
 const seccionDe = p => seccionesCatalogo([p])[0]?.id;

@@ -27,7 +27,7 @@ export const FIESTAS = {
   clave: 'fiestas', nombre: 'Fiestas y eventos', corto: 'Fiestas',
   indice: {
     titulo: 'Fiestas y eventos: guías para organizar tu celebración',
-    descripcion: 'Guías para organizar tus XV años, tu boda o tu fiesta: la invitación digital, la confirmación de asistencia y qué revisar antes de contratar el salón.',
+    descripcion: 'Guías para tus XV años, boda, cumpleaños o posada: la invitación digital, la confirmación de asistencia y qué revisar antes de contratar el salón.',
     h1: 'Guías para organizar tu fiesta',
     lead: 'La invitación, las confirmaciones y los proveedores de tu celebración, con consejos prácticos y lo que recomienda PROFECO antes de firmar un contrato.',
   },
@@ -40,24 +40,31 @@ const F = {
   rpca: { nombre: 'PROFECO: Registro Público de Contratos de Adhesión (consulta de contratos registrados)', url: 'https://rpca.profeco.gob.mx/' },
 };
 
-const S = { invitacion: 'como-hacer-invitaciones-digitales' };
+const S = { invitacion: 'como-hacer-invitaciones-digitales', posada: 'invitacion-para-posada-navidena' };
 
 const LLAMADO = {
   brindi: llamadoProducto({ etiqueta: 'Conoce Brindi', producto: 'Brindi', de: 'Invitaciones digitales · Vorka México', icono: 'sobre', chip: 'Créala gratis',
     titulo: '¿Quieres tu invitación digital lista hoy?',
-    texto: 'Para XV años, bodas, bautizos, graduaciones y posadas. La creas gratis y pagas solo al publicarla, un pago único por evento.',
+    texto: 'Para XV años, bodas, cumpleaños, baby shower, bautizos y posadas. La creas gratis y pagas solo al publicarla, un pago único por evento.',
     puntos: ['Tus invitados la abren en cualquier celular, <b>sin instalar nada</b>.', 'Mapa, itinerario, vestimenta y mesa de regalos en un solo enlace.', 'Confirman cuántos van y tú ves en tiempo real quién viene.', 'Según el plan, enlace personal por invitado o pase con QR para la entrada.'],
     nota: 'Brindi no manda mensajes por ti: tú compartes la invitación desde tu propio WhatsApp.',
     href: '/tienda/brindi/', boton: 'Crear mi invitación', href2: '/tienda/brindi/xv-anos/', boton2: 'Ver la de XV años' }),
+  posada: llamadoProducto({ etiqueta: 'Conoce Brindi', producto: 'Brindi', de: 'Posadas y eventos · Vorka México', icono: 'sobre', chip: 'Gratis hasta 30',
+    titulo: '¿Quieres la liga de tu posada lista hoy?',
+    texto: 'Armas la página de tu posada en un minuto, la compartes por WhatsApp y cada quien aparta su lugar. Gratis hasta 30 personas.',
+    puntos: ['Apartan su lugar (y el de sus acompañantes) <b>sin crear cuenta</b>.', 'Fecha, lugar con mapa y qué llevar en una sola liga.', 'Ves en tiempo real cuántos van.', 'Cada quien recibe su entrada con QR y la escaneas en la puerta.'],
+    nota: 'Brindi no manda mensajes por ti: tú compartes la liga desde tu propio WhatsApp.',
+    href: '/tienda/brindi/posadas/', boton: 'Armar mi posada', href2: '/tienda/brindi/', boton2: 'Ver todo Brindi' }),
 };
 
 // ---------- los artículos ----------
 export const ARTICULOS_FIESTAS = [
   {
     slug: S.invitacion, llamado: 'brindi',
-    titulo: 'Cómo hacer invitaciones digitales para tu fiesta',
-    descripcion: 'Cómo hacer la invitación digital de tus XV años, boda o fiesta: qué poner, cuándo mandarla, cómo pedir que confirmen y qué revisar del salón.',
-    h1: 'Cómo hacer invitaciones digitales para tus XV años, boda o fiesta',
+    titulo: 'Cómo hacer una invitación digital con confirmación',
+    descripcion: 'Cómo hacer tu invitación digital de XV años, boda o cumpleaños con ubicación y confirmación de asistencia: qué poner y cuándo mandarla.',
+    h1: 'Cómo hacer una invitación digital con ubicación y confirmación de asistencia',
+    actualizado: '2026-12-06', actualizadoTxt: 'diciembre de 2026',
     lead: 'Una invitación digital llega en segundos, se corrige sin reimprimir y te dice quién va. Para que funcione hay que cuidar tres cosas: lo que pones, cuándo la mandas y cómo pides que confirmen. Aquí está cada una, y lo que recomienda PROFECO antes de contratar el salón.',
     secciones: [
       { h2: 'Qué poner en la invitación', html: p('Esto es consejo nuestro. Ordénala como la van a leer tus invitados: primero qué se celebra y cuándo, luego dónde, y al final los detalles.')
@@ -113,7 +120,62 @@ export const ARTICULOS_FIESTAS = [
       { p: '¿Qué revisar antes de contratar un salón de fiestas?', r: 'PROFECO recomienda cotizar con al menos tres proveedores, revisar que el contrato esté registrado en su Registro Público de Contratos de Adhesión, preguntar por cobros extra por servicios externos y pedir comprobante de lo que pagas.' },
     ],
     fuentes: [F.profecoSalones, F.profecoGraduaciones, F.rpca],
-    relacionadas: [], relExtra: deNegocio('como-organizar-un-evento-y-cobrar-entradas'),
+    relacionadas: [S.posada], relExtra: deNegocio('como-organizar-un-evento-y-cobrar-entradas'),
+  },
+  {
+    slug: S.posada, llamado: 'posada', actualizado: '2026-12-06', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Invitación para posada navideña 2026: qué poner y textos',
+    descripcion: 'Cómo hacer la invitación de tu posada navideña 2026, de la familia o la empresa: qué poner, textos para WhatsApp y cómo saber cuántos van.',
+    h1: 'Invitación para posada navideña 2026: qué poner, textos y cómo confirmar',
+    lead: 'La posada se organiza en pocas semanas y todos tienen otras tres en el calendario. Una invitación clara, mandada a tiempo y con una forma fácil de confirmar te dice cuántos van antes de comprar la comida. Aquí está qué poner, textos para copiar y qué revisar si rentas un salón.',
+    secciones: [
+      { h2: 'Qué poner en la invitación de tu posada', html: caja('Lo esencial', ul([
+          '<b>Qué, cuándo y dónde</b>: «Posada de la familia Ramírez», la fecha, la hora y el lugar con mapa.',
+          '<b>Qué llevar</b>: el platillo, la colación o el regalo para el intercambio, con su monto si lo hay.',
+          '<b>Cuántos lugares</b> y si pueden llevar acompañantes.',
+          '<b>Una fecha límite para confirmar</b>, para saber cuánta comida comprar.',
+        ]))
+        + p('Esto es consejo nuestro. Si es de la empresa, agrega si se pide algo al llegar (gafete o registro) y si hay transporte o estacionamiento.') },
+      { h2: 'Textos para la invitación de posada', html: p('Puedes copiarlos y cambiar los datos:')
+        + tabla(['Para', 'Texto'], [
+          ['La familia', '«¡Ya llegó la posada! Te esperamos el sábado 19 de diciembre a las 7:00 p.m. en casa de la abuela. Trae un platillo para compartir y un regalo de 200 pesos para el intercambio. Aparta tu lugar aquí antes del 15».'],
+          ['Los amigos', '«Posada con piñata, ponche y karaoke el viernes 18 a las 8:00 p.m. Dinos si vas y con cuántos antes del miércoles para calcular la comida».'],
+          ['La empresa', '«Te invitamos a la posada del equipo el jueves 17 de diciembre a las 7:00 p.m. en Terraza Los Pinos. Registra tu asistencia aquí antes del 10 de diciembre; en la entrada te pediremos tu QR».'],
+        ]) },
+      { h2: 'Cuándo mandarla', html: p('Esto es consejo nuestro; diciembre se llena rápido:')
+        + tabla(['Posada', 'Cuándo'], [
+          ['En casa, con familia o amigos', 'De 2 a 3 semanas antes, con fecha límite de confirmación.'],
+          ['De la empresa', 'De 4 a 6 semanas antes, para apartar lugar y comida con tiempo.'],
+          ['Recordatorio', 'Una semana antes, solo a quien no ha respondido.'],
+        ]) },
+      { h2: 'Cómo saber cuántos van', html: ol([
+          ['Usa una liga para confirmar', 'Que cada quien aparte su lugar desde el celular, sin crear cuentas. Así no tienes que contar respuestas en el grupo.'],
+          ['Pregunta por acompañantes', 'Que cada quien diga con cuántos va; el total es lo que importa para la comida.'],
+          ['Pon fecha límite', 'Sin fecha, nadie siente que tiene que responder.'],
+          ['Ten la lista a la mano el día de la posada', 'Si entregas algo en la puerta (regalo, boleto de rifa), sabrás quién falta.'],
+        ]) + nota('Consejo nuestro: manda la liga tú, desde tu WhatsApp. La gente abre más lo que le llega de alguien que conoce.') },
+      { h2: 'Si rentas un salón para la posada', html: p('PROFECO recomienda, al contratar un salón de fiestas:')
+        + ul([
+          '<b>Cotizar con al menos tres proveedores</b> antes de contratar.',
+          '<b>Revisar que el contrato esté registrado</b> en el Registro Público de Contratos de Adhesión de PROFECO (rpca.profeco.gob.mx).',
+          'Preguntar si cobran de más por servicios externos, como meseros, música o comida que tú lleves.',
+          'Tomar en cuenta que suelen pedir un anticipo, frecuentemente del 50 %.',
+        ]) + p('Y si contratas un paquete (salón con banquete, por ejemplo), PROFECO pide que el contrato especifique los servicios, las fechas, los costos, las formas de pago y las penalizaciones por cancelación, y que pidas factura, recibo o comprobante de lo que pagas.')
+        + nota('Fuentes: comunicados de PROFECO sobre salones de fiestas (4 de julio de 2025) y paquetes de graduación (17 de julio de 2026).') },
+      { h2: 'Antes de mandarla, revisa', html: ul([
+          '¿La fecha y la hora están bien escritas?',
+          '¿El mapa abre en el lugar correcto?',
+          '¿Dice qué llevar y el monto del intercambio?',
+          '¿Tiene fecha límite para confirmar?',
+        ]) },
+    ],
+    faq: [
+      { p: '¿Qué debe decir una invitación para posada?', r: 'Qué se celebra, la fecha, la hora, el lugar con mapa, qué llevar (platillo o regalo para el intercambio), si pueden llevar acompañantes y una fecha límite para confirmar.' },
+      { p: '¿Con cuánto tiempo se manda la invitación de una posada?', r: 'Como consejo nuestro, de 2 a 3 semanas antes si es en casa y de 4 a 6 semanas si es de la empresa, con un recordatorio una semana antes a quien no ha respondido.' },
+      { p: '¿Cómo hago una invitación de posada gratis?', r: 'Puedes armar la página de tu posada con Brindi, gratis hasta 30 personas: la compartes por WhatsApp, cada quien aparta su lugar y recibe su entrada con QR.' },
+    ],
+    fuentes: [F.profecoSalones, F.profecoGraduaciones, F.rpca],
+    relacionadas: [S.invitacion], relExtra: deNegocio('como-organizar-un-evento-y-cobrar-entradas'),
   },
 ];
 
