@@ -194,6 +194,42 @@ describe('Brindi en la tienda', () => {
     expect((await pedir('/tienda/brindi/xyz/')).status).not.toBe(200);
   });
 
+  it('invitación gratis: solo se ofrece si Vorka OS dice que está prendida; si no contesta, no se promete', async () => {
+    env.DB.raw.exec("UPDATE products SET activo = 1 WHERE id LIKE 'prod_brindi_%'");
+    const conOS = estado => { const pedidos = []; env.OS = { fetch: async r => { pedidos.push(r.url); if (estado instanceof Error) throw estado; return new Response(JSON.stringify(estado), { headers: { 'content-type': 'application/json' } }); } }; return pedidos; };
+    // Sin binding: igual que hoy (ni tarjeta ni pregunta de «gratis»)
+    let html = await (await pedir('/tienda/brindi/')).text();
+    expect(html).not.toContain('id="plan-gratis"');
+    expect(html).not.toContain('¿De verdad es gratis?');
+    // Apagada
+    conOS({ gratis: false, max_invitados: null });
+    html = await (await pedir('/tienda/brindi/')).text();
+    expect(html).not.toContain('id="plan-gratis"');
+    expect(html).toContain('un pago por evento');
+    // Prendida: tarjeta Gratis antes de los planes, botón en «¿Cuál me conviene?», precio arriba y la pregunta (también en JSON-LD)
+    const pedidos = conOS({ gratis: true, max_invitados: 50 });
+    html = await (await pedir('/tienda/brindi/')).text();
+    expect(pedidos[0]).toBe('https://os.vorka.mx/api/brindi/estado');
+    expect(html).toContain('id="plan-gratis"');
+    expect(html).toContain('Gratis hasta 50 invitados');
+    expect(html).toContain('data-ver="gratis"');
+    expect(html).toContain('Publícala gratis para hasta 50 invitados');
+    expect(html.indexOf('id="plan-gratis"')).toBeLessThan(html.indexOf('id="plan-brindi-intimo"'));
+    expect(html.split('¿De verdad es gratis?').length - 1).toBe(2);   // visible y en las preguntas para Google
+    expect(html).toContain('Invitación hecha gratis con Brindi');
+    // Se recuerda un minuto: la segunda visita no vuelve a preguntar
+    await pedir('/tienda/brindi/');
+    expect(pedidos).toHaveLength(1);
+    // Vorka OS no contesta: apagada
+    conOS(new Error('sin red'));
+    html = await (await pedir('/tienda/brindi/')).text();
+    expect(html).not.toContain('id="plan-gratis"');
+    // Respuesta rara: apagada
+    conOS({ gratis: 'si', max_invitados: 50 });
+    html = await (await pedir('/tienda/brindi/')).text();
+    expect(html).not.toContain('id="plan-gratis"');
+  });
+
   it('quien llega desde el pie de una invitación crea su cuenta marcada con ese origen', async () => {
     const html = await (await pedir('/tienda/brindi/?desde=invitacion&utm_source=invitacion')).text();
     expect(html).toContain('href="https://os.vorka.mx/brindi/?origen=invitacion"');
