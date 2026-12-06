@@ -14,6 +14,7 @@ import { MOTOR, mas } from '../demos/simulador.js';
 import { compraSimulador, CSS_COMPRA } from './compra-arriba.js';
 import { colorDe } from './instalable.js';
 import { CSS_MANADA } from './venta.js';
+import { RETO } from './reto-reglas.js';
 
 export const N_GRATIS = 10;   // dic 2026: Brandon lo bajó de 20 a 10, para que se queden con ganas de más
 const L = 'ABCDE';
@@ -90,6 +91,9 @@ export const GRATIS = {
 // Sirve para el simulacro: opción única, sin figura ni tabla y con todo el tutor (pista, pasos y regla)
 const sirve = r => Array.isArray(r.opciones) && r.opciones.length >= 3 && r.opciones.length <= 5 && Number.isInteger(r.correcta)
   && r.correcta >= 0 && r.correcta < r.opciones.length && !r.figura && !r.tabla && r.pista && Array.isArray(r.pasos) && r.pasos.length && r.regla;
+// Azar con semilla (mulberry32): el Reto Vorka (reto.js) vuelve a sacar las mismas 10 preguntas con la semilla del simulacro
+export const azarDe = semilla => { let a = semilla >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+export const semillaNueva = () => (crypto.getRandomValues(new Uint32Array(1))[0] % 2147483646) + 1;
 const barajar = (a, azar) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // Las preguntas de un intento, ya en el formato del motor: { r: [...], lec: { id: { t, p } } }.
@@ -140,21 +144,23 @@ export async function paginaGratis(env, sim) {
   const g = GRATIS[sim.APP];
   if (!g) return null;
   const RUTA = sim.RUTA, ruta = `${RUTA}/gratis/`, n = N_GRATIS;
-  const { r, lec } = armarGratis(sim, g);
+  const semilla = semillaNueva();
+  const { r, lec } = armarGratis(sim, g, azarDe(semilla));
   const { tarjeta, barra } = await compraSimulador(env, { app: sim.APP, nombre: g.nombre, gratis: true, nota: 'Al terminar el simulacro gratis te damos un 15 % de descuento por 2 horas.' });
   const faq = faqDe(g, n);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
     migas('Simulacro gratis', ruta, [[g.nombre, `${RUTA}/`]]),
   ];
-  const datos = { gratis: true, examen: g.examen, secciones: g.secciones, ruta: `${RUTA}/`, mas: mas(), cta: `Quiero el ${g.nombre} completo`, r, lec };
+  const datos = { gratis: true, examen: g.examen, secciones: g.secciones, ruta: `${RUTA}/`, mas: mas(), cta: `Quiero el ${g.nombre} completo`, r, lec,
+    semilla, retoPct: RETO.pct, retoPremio: RETO.premioCompras };   // Reto Vorka: al terminar puede retar a sus amigos con estas mismas 10
   const color = colorDe(RUTA.slice(1));
   const secciones = [];
   for (const x of r) { const s = secciones.find(y => y.s === x.s); s ? s.n++ : secciones.push({ s: x.s, n: 1 }); }
   return pagina({
     titulo: `${g.frase} 2027: ${n} preguntas con resultado | Vorka México`, ruta,
     descripcion: `${g.frase}: ${n} preguntas tipo ${g.examen} con cronómetro, pistas del tutor y resultado por sección al instante. Sin cuenta y sin tarjeta.`,
-    head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS_MANADA}${MOTOR.CSS}${CSS}</style>${CSS_COMPRA}`,
+    head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS_MANADA}${MOTOR.CSS}${CSS_GRATIS}</style>${CSS_COMPRA}`,
     script: `window.SD=${JSON.stringify(datos).replace(/</g, '\\u003c')};${MOTOR.JS}`,
     cuerpo: `<div class="sg" style="--pm:${color};--pm-s:color-mix(in srgb,${color} 11%,#fff)">
 <section class="sg-hero"><div class="marco">
@@ -185,6 +191,11 @@ export async function paginaGratis(env, sim) {
   <div class="sg-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Ver el ${esc(g.nombre)} completo ${FLECHA}</a></div>
 </div></section>
 
+<section class="t-sec"><div class="marco sg-reto">
+  <h2 class="h2">Hazlo con tus amigos</h2>
+  <p class="lead">Al terminar puedes retarlos con estas mismas ${n} preguntas y ver quién saca más. Si compran el simulador con el código del reto, cada quien paga ${RETO.pct} % menos. <a href="/reto/">Así funciona el Reto Vorka</a></p>
+</div></section>
+
 <section class="t-sec"><div class="marco">
   <h2 class="h2">Preguntas frecuentes del ${esc(g.frase.replace('Simulador', 'simulador'))}</h2>
   <div class="t-faq" style="margin-top:22px">${faq.map(f => `<details><summary>${esc(f.p)}</summary><div>${esc(f.r)}</div></details>`).join('')}</div>
@@ -197,7 +208,7 @@ ${barra}
   });
 }
 
-const CSS = `
+export const CSS_GRATIS = `
 .sg-hero{padding:clamp(12px,3vw,36px) 0 8px}
 .sg-hero h1{margin-top:14px;max-width:820px}.sg-hero .t-lead{margin-top:12px;max-width:720px}
 .sg-esencial{margin-top:18px;max-width:720px;padding:16px 18px;border-radius:var(--r);background:var(--card);border-left:3px solid var(--pm)}
@@ -213,5 +224,6 @@ const CSS = `
 .sg-lista li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15.5px}
 .sg-nota{margin-top:14px;color:var(--fg-2);font-size:15px;max-width:720px}
 .sg-botones{margin-top:18px}
+.sg-reto .lead a{color:var(--morado);font-weight:650}
 .sg-ligas{margin-top:22px;color:var(--fg-2);font-size:15px}.sg-ligas a{color:var(--morado)}
 `;
