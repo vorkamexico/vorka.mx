@@ -66,9 +66,9 @@ const LLAMADO = {
   cupo: llamadoProducto({ etiqueta: 'Conoce Brindi eventos', producto: 'Brindi eventos', de: 'Registro y entradas para eventos · Vorka México', icono: 'boleto', chip: 'Gratis hasta 30 personas',
     titulo: '¿Vas a organizar tu próximo evento?',
     texto: 'Brindi te arma la página de tu evento con registro sin cuentas y entrada con QR.',
-    puntos: ['Check-in desde tu celular, también sin señal.', 'Es gratis hasta 30 personas.', 'Para más lugares, correos o cobro anticipado está Cupo Pro, que se paga por evento.'],
-    nota: 'Cupo no cobra comisión por tus entradas: la gente te paga directo a ti.',
-    href: '/tienda/cupo/', boton: 'Conoce Cupo' }),
+    puntos: ['Check-in desde tu celular, también sin señal.', 'Es gratis hasta 30 personas.', 'Para más lugares, correos o cobro anticipado está Brindi Pro, que se paga por evento.'],
+    nota: 'Brindi no cobra comisión por tus entradas: la gente te paga directo a ti.',
+    href: '/tienda/cupo/', boton: 'Conoce Brindi eventos' }),
 };
 // Después del llamado a la app: el puente a servicios («¿Lo hacemos por ti?»), con el formulario corto (origen 'learn')
 const PUENTE = puenteServicios({ marcar: ['web', 'redes'],
@@ -238,7 +238,7 @@ export const ARTICULOS_NEGOCIO = [
   {
     slug: S.cupo, llamado: 'cupo',
     titulo: 'Cómo organizar un evento y cobrar entradas',
-    descripcion: 'Cupo, registro, cobro de entradas, reembolsos y lista de asistencia: cómo organizar un taller, una fiesta o un evento de tu negocio sin enredos.',
+    descripcion: 'Brindi eventos, registro, cobro de entradas, reembolsos y lista de asistencia: cómo organizar un taller, una fiesta o un evento de tu negocio sin enredos.',
     h1: 'Cómo organizar un evento y cobrar entradas sin enredos',
     lead: 'Un taller, una noche de karaoke, una posada o la presentación de tu producto: el reto no es la idea, es saber cuánta gente viene, quién ya pagó y quién está en la puerta. Esto es lo que conviene decidir antes, durante y después.',
     secciones: [
@@ -287,7 +287,7 @@ export const ARTICULOS_NEGOCIO = [
   },
 ];
 
-const NOTA_PIE = `Vorka Learn es la sección de guías de Vorka México. ${AVISO_NEGOCIO} No estamos afiliados al INEGI, a PROFECO ni al SAT. Vuelve, Agenda, Vende y Cupo son apps de Vorka México.`;
+const NOTA_PIE = `Vorka Learn es la sección de guías de Vorka México. ${AVISO_NEGOCIO} No estamos afiliados al INEGI, a PROFECO ni al SAT. Vuelve, Agenda, Vende y Brindi son apps de Vorka México.`;
 
 export const TEMA_NEGOCIO = crearTema({
   seccion: NEGOCIO, articulos: ARTICULOS_NEGOCIO, llamados: LLAMADO, actualizado: ACTUALIZADO_NEG, actualizadoTxt: ACTUALIZADO_TXT,

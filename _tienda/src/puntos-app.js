@@ -96,7 +96,7 @@ function mensajes(c, liga) {
   const cierre = c.creador ? `: ${liga}` : `. Con mi liga tienes ${PCT_REFERIDO} % de descuento en tu primer pago${c.tipo === 'tienda' ? ' en productos de Vorka México' : ''}: ${liga}`;
   if (c.tipo === 'simulador') return [`¿Vas a presentar tu examen de admisión? Este simulador te dice en qué temas vas bien y en cuáles no, con un tutor que te explica cada respuesta${cierre}`, `Yo lo recomiendo para practicar antes del examen${cierre}`];
   if (c.tipo === 'brindi') return [`¿Tienes boda, XV años o bautizo? Con Brindi mandas la invitación por WhatsApp, recibes las confirmaciones y controlas la entrada con QR${cierre}`, `Las invitaciones digitales de Brindi se ven increíbles y te quitan el lío de las confirmaciones${cierre}`];
-  if (c.tipo === 'cupo') return [`Si organizas fiestas, talleres o eventos: con Cupo tienes página de registro, cover y entrada con QR. Gratis hasta 30 personas${cierre}`, `Para tu próximo evento prueba Cupo, el registro y el check-in quedan resueltos${cierre}`];
+  if (c.tipo === 'cupo') return [`Si organizas fiestas, talleres o eventos: con Brindi tienes página de registro, cover y entrada con QR. Gratis hasta 30 personas${cierre}`, `Para tu próximo evento prueba Brindi, el registro y el check-in quedan resueltos${cierre}`];
   if (c.tipo === 'tienda') return [`Mira la tienda de Vorka México: simulador de la PAA, invitaciones digitales, eventos con registro y kits para emprender${cierre}`];
   return [`Te recomiendo «${c.titulo}»: ${String(c.texto || '').trim().replace(/[.\s]+$/, '')}${cierre}`.replace(/\s+/g, ' '), `Esto te puede servir: ${c.titulo}${cierre}`];
 }
@@ -1173,7 +1173,7 @@ export function paginaPrograma(env, { cuenta }) {
       ${navTienda('puntos')}
       <p class="pv-et" style="margin-top:22px"><i></i>Puntos Vorka · la app</p>
       <h1>Recomienda.<br>Gana hasta <span class="pv-metal">${NIVELES.at(-1).pct}%.</span></h1>
-      <p class="lead">Tu propia app para compartir el Simulador PAA, Brindi, Cupo y todo lo de la tienda. Cada compra con tu liga te da del ${NIVELES[0].pct}% al ${NIVELES.at(-1).pct}% en puntos, y cada punto vale $1. Y por ser parte del ecosistema Vorka, quien compra con tu liga tiene ${PCT_REFERIDO} % de descuento en su primer pago.</p>
+      <p class="lead">Tu propia app para compartir el Simulador PAA, Brindi y todo lo de la tienda. Cada compra con tu liga te da del ${NIVELES[0].pct}% al ${NIVELES.at(-1).pct}% en puntos, y cada punto vale $1. Y por ser parte del ecosistema Vorka, quien compra con tu liga tiene ${PCT_REFERIDO} % de descuento en su primer pago.</p>
       <div class="botones">${cuenta ? `<a class="pv-btn oro" href="/tienda/cuenta/">Abrir mi app ${I.flecha}</a>` : `<a class="pv-btn oro" href="#entrar">Crear mi cuenta gratis ${I.flecha}</a><a class="pv-btn vidrio" href="/tienda/cuenta/">Ya tengo cuenta</a>`}</div>
       <div class="pv-chips"><span>Gratis</span><span>${PCT_REFERIDO} % para quien compra</span><span>Hasta ${NIVELES.at(-1).pct}%</span><span>Avisos al instante</span></div>
     </div>
@@ -1183,11 +1183,11 @@ export function paginaPrograma(env, { cuenta }) {
         <div class="pv-m-saldo"><small>TU SALDO · PLATA 20%</small><b>180</b><em>= $180 MXN para usar en la tienda</em></div>
         <div class="pv-m-barra"><i></i></div>
         <div class="pv-m-stats"><div><b>23</b><span>Visitas</span></div><div><b>4</b><span>Compras</span></div><div><b>+50</b><span>Puntos</span></div></div>
-        <div class="pv-m-card"><i></i><div><b>Cupo · Eventos</b>vorka.mx/tienda/cupo/?ref=ANA</div><em>+10%</em></div>
+        <div class="pv-m-card"><i></i><div><b>Brindi · Posadas y eventos</b>vorka.mx/tienda/cupo/?ref=ANA</div><em>+10%</em></div>
         <div class="pv-m-card"><i></i><div><b>Mi meta: Simulador PAA</b>Te faltan 7 ventas</div></div>
         <div class="pv-m-tabs"><span>Inicio</span><span>Compartir</span><span>Metas</span><span>Actividad</span></div>
       </div></div>
-      <div class="pv-notif"><img src="/tienda/cuenta/iconos/192.png" alt="" width="34" height="34"><div><b>¡Puntos extra! +60 puntos</b><span>Alguien compró Cupo Pro con tu liga.</span></div></div>
+      <div class="pv-notif"><img src="/tienda/cuenta/iconos/192.png" alt="" width="34" height="34"><div><b>¡Puntos extra! +60 puntos</b><span>Alguien compró Brindi Pro con tu liga.</span></div></div>
     </div>
   </div>
 </div></section>

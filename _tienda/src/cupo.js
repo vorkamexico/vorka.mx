@@ -160,8 +160,8 @@ ${await masTienda(env, 'eventos')}
 }
 
 const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('cu')}
-/* Marca de producto: blanco, tinta y un solo color (el morado de Cupo); en oscuro se aclara con la tinta del tema */
-.cu{--pm:#6D28D9;--cu-a:#6D28D9;--cu-at:color-mix(in srgb,#6D28D9 70%,var(--fg));--cu-t:var(--fg);--cu-f:var(--bg-2)}
+/* Marca de producto: blanco, tinta y un solo color (el burdeos de Brindi); en oscuro se aclara con la tinta del tema */
+.cu{--pm:#8A2E4A;--cu-a:#8A2E4A;--cu-at:color-mix(in srgb,#8A2E4A 80%,var(--fg));--cu-t:var(--fg);--cu-f:var(--bg-2)}
 .pm-precio{margin:16px 0 0;font-size:15px;color:var(--fg-2)}.pm-precio b{color:var(--fg)}
 .cu .t-sec{padding-top:clamp(64px,8vw,96px)}
 .cu .etiqueta{color:var(--cu-at)}.cu .etiqueta::before{background:var(--cu-a)}
