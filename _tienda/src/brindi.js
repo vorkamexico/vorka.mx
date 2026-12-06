@@ -150,32 +150,44 @@ const VISIBLES_FAQ = 8;
 import { GUIAS } from './brindi-guias.js';
 
 export const VARIANTES = {
-  '': { titulo: 'Invitaciones digitales y eventos con QR: XV años, bodas y posadas | Brindi',
-    descripcion: 'Invitaciones digitales para XV años, bodas, bautizos y cumpleaños, y la página de tu posada o evento con registro. Créala gratis, compártela por WhatsApp y recibe confirmaciones.',
+  '': { titulo: 'Invitaciones digitales gratis, con confirmación de asistencia | Brindi',
+    descripcion: 'Invitaciones digitales para XV años, bodas, cumpleaños, baby shower, bautizos y posadas. Créala gratis, mándala por WhatsApp y ve quién confirma, con ubicación y QR.',
     h1: 'Tu invitación o tu evento, [listo en minutos.]', lead: 'Dinos qué vas a celebrar y la armas desde tu celular. La mandas por WhatsApp, la gente confirma y tú ves quién viene.',
     demo: 'demo-boda', evento: 'mi evento' },
-  bodas: { titulo: 'Invitaciones digitales para boda con confirmación por WhatsApp | Brindi',
+  bodas: { tipo: 'boda', titulo: 'Invitaciones digitales para boda gratis, con confirmación | Brindi',
     descripcion: 'Invitación digital de boda con sobre que se abre, padrinos, itinerario, mesa de regalos y confirmación por invitado. Créala gratis; desde $239 MXN.',
     h1: 'La invitación de su boda, [digital y con estilo.]', lead: 'Con padres y padrinos, itinerario, mesa de regalos y hospedaje. La mandan por WhatsApp, cada invitado confirma los lugares que le reservaron y ustedes saben quién viene.',
     demo: 'demo-boda', primero: ['demo-boda', 'demo-boda-editorial'], evento: 'mi boda', corta: 'Bodas' },
-  'xv-anos': { titulo: 'Invitaciones digitales para XV años con QR | Brindi',
-    descripcion: 'Invitación digital de XV años con vals, padrinos, cuenta regresiva y galería. Se manda por WhatsApp y cada invitado confirma. Desde $239 MXN.',
-    h1: 'Invitaciones digitales [para XV años.]', lead: 'Con padrinos, cuenta regresiva, itinerario de la noche y galería. La mandas por WhatsApp, cada invitado confirma sus lugares y tú llegas a la fiesta sabiendo quién viene.',
+  'xv-anos': { tipo: 'xv', titulo: 'Invitación digital de XV años gratis, con confirmación | Brindi',
+    descripcion: 'Invitación digital de XV años (15 años) con vals, padrinos, cuenta regresiva y galería. Se manda por WhatsApp, cada invitado confirma y entra con su QR. Créala gratis.',
+    h1: 'Invitación digital [de XV años.]', lead: 'Con padrinos, cuenta regresiva, itinerario de la noche y galería. La mandas por WhatsApp, cada invitado confirma sus lugares y tú llegas a la fiesta sabiendo quién viene.',
     demo: 'demo-xv', primero: ['demo-xv'], evento: 'unos XV años', corta: 'XV años' },
-  bautizo: { titulo: 'Invitaciones digitales para bautizo | Brindi',
+  bautizo: { tipo: 'bautizo', titulo: 'Invitación digital de bautizo gratis, con confirmación | Brindi',
     descripcion: 'Invitación digital de bautizo con papás y padrinos, ceremonia, comida, mapa y confirmación de asistencia. Créala gratis; desde $239 MXN.',
     h1: 'Invitaciones digitales [para bautizo.]', lead: 'Con papás y padrinos, la ceremonia, la comida y el mapa para llegar. La mandas por WhatsApp y tus invitados confirman desde su celular.',
     demo: 'demo-bautizo', primero: ['demo-bautizo'], evento: 'un bautizo', corta: 'Bautizo' },
-  graduacion: { titulo: 'Invitaciones digitales para graduación | Brindi',
+  graduacion: { tipo: 'graduacion', titulo: 'Invitación digital de graduación gratis, con confirmación | Brindi',
     descripcion: 'Invitación digital de graduación con ceremonia, cena, programa y confirmación de asistencia. Compártela por WhatsApp o QR. Desde $239 MXN.',
     h1: 'Invitaciones digitales [para tu graduación.]', lead: 'Ceremonia, cena y brindis en una sola invitación. La mandas por WhatsApp, tus invitados confirman y tú sabes cuántos lugares apartar.',
     demo: 'demo-graduacion', primero: ['demo-graduacion'], evento: 'una graduación', corta: 'Graduación' },
   // Temporada (nov–dic): la posada de la familia o los amigos además de la de la empresa. Sin plan preseleccionado: la familia
   // elige por número de invitados; la guía sigue explicando el QR de Premium para empresas.
-  posadas: { titulo: 'Invitaciones digitales para posadas: familia, amigos y empresa | Brindi',
-    descripcion: 'Invitación digital para tu posada navideña, con la familia, los amigos o la empresa. Se manda por WhatsApp y cada quien confirma. Créala gratis; desde $239 MXN.',
-    h1: 'Invitaciones para tu posada, [con confirmación por WhatsApp.]', lead: 'Para la posada de la familia, de los amigos o de la empresa. La mandas por WhatsApp, cada invitado confirma desde su celular y sabes cuántos van para la comida, los aguinaldos y la piñata. Para empresas, con Premium tu equipo escanea los pases con QR en la entrada.',
+  posadas: { eventos: 'posada', titulo: 'Invitación para posada navideña 2026, gratis | Brindi',
+    descripcion: 'Invitación para tu posada navideña de la familia, los amigos o la empresa: cada quien aparta su lugar desde WhatsApp y entra con QR. Gratis hasta 30 personas.',
+    h1: 'Invitación para tu posada navideña, [gratis y con confirmación.]', lead: 'Para la posada de la familia, de los amigos o de la empresa. Compartes una liga, cada quien aparta su lugar (y el de sus acompañantes) sin crear cuenta y sabes cuántos van para la comida y la piñata. En la puerta escaneas su QR. Gratis hasta 30 personas',
     demo: 'demo-graduacion', primero: ['demo-graduacion', 'demo-boda-editorial'], evento: 'una posada', corta: 'Posadas' },
+  cumpleanos: { tipo: 'cumpleanos', titulo: 'Invitación de cumpleaños digital para WhatsApp, gratis | Brindi',
+    descripcion: 'Invitación de cumpleaños digital para mandar por WhatsApp: fecha, lugar con mapa, confirmación de asistencia y galería. Para niños y adultos. Créala gratis.',
+    h1: 'Invitación de cumpleaños digital, [lista para WhatsApp.]', lead: 'Para el cumpleaños de los niños, tus 30 o la fiesta de la abuela. La mandas por WhatsApp, cada invitado confirma desde su celular y sabes cuántos van antes de comprar el pastel.',
+    demo: 'demo-cumple', primero: ['demo-cumple'], evento: 'un cumpleaños', corta: 'Cumpleaños' },
+  'baby-shower': { tipo: 'otro', titulo: 'Invitación digital de baby shower gratis, con confirmación | Brindi',
+    descripcion: 'Invitación digital para baby shower o revelación de género: fecha, lugar con mapa, mesa de regalos y confirmación de asistencia por WhatsApp. Créala gratis.',
+    h1: 'Invitación digital [de baby shower.]', lead: 'Para el baby shower o la revelación de género. Pones la fecha, el lugar y la mesa de regalos, la mandas por WhatsApp y cada invitada confirma desde su celular.',
+    demo: 'demo-bautizo', primero: ['demo-bautizo', 'demo-cumple'], evento: 'un baby shower', corta: 'Baby shower' },
+  'primera-comunion': { tipo: 'otro', titulo: 'Invitación digital de primera comunión gratis | Brindi',
+    descripcion: 'Invitación digital de primera comunión para niño o niña: misa, padrinos, comida, mapa y confirmación de asistencia por WhatsApp. Créala gratis.',
+    h1: 'Invitación digital [de primera comunión.]', lead: 'Con la misa, los padrinos, la comida y el mapa para llegar. La mandas por WhatsApp y tus invitados confirman desde su celular, sin imprimir nada.',
+    demo: 'demo-bautizo', primero: ['demo-bautizo'], evento: 'una primera comunión', corta: 'Primera comunión' },
   organizadores: { titulo: 'Invitaciones digitales para organizadores, salones y fotógrafos | Brindi',
     descripcion: 'Invitaciones digitales para tus clientes: 5 eventos Celebración en un paquete y puntos por cada cliente que contrate con tu liga. Para wedding planners.',
     h1: 'Invitaciones digitales [para tus clientes.]', lead: 'Para wedding planners, salones, fotógrafos y organizadores: armas la invitación de cada evento desde tu cuenta, tus clientes la mandan por WhatsApp y tú ves quién confirma.',
@@ -246,7 +258,10 @@ export async function paginaBrindi(env, req, url, clave = '') {
   // Página general: lo primero es «¿Qué vas a celebrar?». Las invitaciones abren la app con el tipo ya elegido; posada y fiesta, el editor de eventos.
   const conTipo = t => { const u = new URL(APP); u.searchParams.set('tipo', t); return u.href; };
   const ELIGE = `<div class="br-elige"><p class="br-elige-t">¿Qué vas a celebrar?</p><div class="br-elige-l">${[['xv', 'XV años'], ['boda', 'Boda'], ['bautizo', 'Bautizo'], ['cumpleanos', 'Cumpleaños'], ['graduacion', 'Graduación'], ['aniversario', 'Aniversario']].map(([t, n]) => `<a href="${conTipo(t)}" rel="noopener">${n}</a>`).join('')}<a href="${OS}/brindi/eventos?tema=posada" rel="noopener">Posada</a><a href="${OS}/brindi/eventos?tema=fiesta" rel="noopener">Fiesta o evento abierto</a><a href="${conTipo('otro')}" rel="noopener">Otro</a></div>${aLaVenta ? '<a class="br-elige-p" href="#planes">Ver precios</a>' : ''}</div>`;
-  const otras = Object.entries(VARIANTES).filter(([k]) => k && k !== clave);
+  const IR = V.eventos ? `${OS}/brindi/eventos?tema=${V.eventos}` : V.tipo ? conTipo(V.tipo) : APP;   // a dónde lleva «Créala gratis» en esta página
+  // En el orden en que más se buscan (autocompletado de Google México, dic-2026)
+  const ORDEN_V = ['xv-anos', 'bodas', 'cumpleanos', 'baby-shower', 'bautizo', 'primera-comunion', 'graduacion', 'posadas', 'organizadores'];
+  const otras = Object.entries(VARIANTES).filter(([k]) => k && k !== clave).sort(([a], [b]) => (ORDEN_V.indexOf(a) + 1 || 99) - (ORDEN_V.indexOf(b) + 1 || 99));
   return pagina({ navActual: 'catalogo', entrar: { url: `${OS}/brindi/`, app: 'Brindi' },
     titulo: V.titulo, ruta, imagen: 'https://vorka.mx/assets/tienda/v3/brindi-og.jpg', descripcion: V.descripcion, whatsappTexto: msgWa,
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
@@ -256,7 +271,7 @@ export async function paginaBrindi(env, req, url, clave = '') {
     cuerpo: `<div class="br">
 ${heroMarca('brindi', {
   titular: V.h1, apoyo: V.lead,
-  botones: clave ? `<a class="pm-btn" id="br-cta" href="${APP}" rel="noopener">Créala gratis ${FLECHA}</a>${aLaVenta ? '<a class="pm-btn sec" href="#planes">Ver precios</a>' : ''}` : ELIGE,
+  botones: clave ? `<a class="pm-btn" id="br-cta" href="${IR}" rel="noopener">Créala gratis ${FLECHA}</a>${aLaVenta ? '<a class="pm-btn sec" href="#planes">Ver precios</a>' : ''}` : ELIGE,
   despues: `<p class="pm-precio">${gratis ? `<b>Gratis hasta ${gratis.max_invitados} invitados</b>${aLaVenta ? ` · para más, planes desde ${precio({ precio_centavos: desde })} en un solo pago` : ''}` : aLaVenta ? `<b>Desde ${precio({ precio_centavos: desde })}</b> un pago por evento · pagas solo cuando la quieras publicar, sin mensualidades` : 'Muy pronto a la venta. Ya puedes crear tu invitación gratis y verla en vista previa.'}</p><p class="t-ya">¿Ya tienes cuenta? <a href="${OS}/brindi/">Entra aquí</a></p>`,
 })}
 ${indiceProducto('brindi', [['que-es', 'Qué es'], ['como-funciona', 'Cómo funciona'], ...(GUIAS[clave] ? [['guia', V.corta]] : []), ...(clave === 'organizadores' ? [['organizadores', 'Para organizadores']] : []), ['demos', 'Pruébala'], ['planes', 'Precios'], ['ayuda', 'Preguntas']],
@@ -366,10 +381,10 @@ ${seccionFaq({ titulo: 'Lo que más nos preguntan', whatsappTexto: msgWa, items:
   <nav class="br-tipos" aria-label="Brindi por tipo de evento"><b>Brindi para:</b>${otras.map(([k, v]) => `<a href="/tienda/brindi/${k}/">${esc(v.corta)}</a>`).join('')}<a href="/tienda/cupo/">Eventos con registro</a>${clave ? '<a href="/tienda/brindi/">Todas las celebraciones</a>' : ''}</nav>
   <div class="br-confianza">${[['Pago seguro', 'Stripe procesa el pago; nunca vemos tu tarjeta. Factura disponible escribiendo a hola@vorka.mx.'], ['Tus datos, tuyos', 'Invitaciones fuera de Google por defecto, enlaces con códigos aleatorios y borrado cuando tú quieras.'],
     ['Soporte de personas', 'Escríbenos desde tu panel o a hola@vorka.mx. Respondemos en horario laboral de México.'], ['Respaldo', `Brindi es una marca desarrollada por Vorka México. ${IMPACTO}`]].map(([t, d]) => `<div><b>${t}</b><p>${d}</p></div>`).join('')}</div>
-  <div class="br-cierre"><p><b>Créala gratis y ve cómo queda.</b> Pagas solo cuando la quieras publicar.</p><a class="pm-btn" href="${APP}" rel="noopener">Créala gratis ${FLECHA}</a></div>
+  <div class="br-cierre"><p>${V.eventos ? '<b>Arma tu posada gratis y ve cómo queda.</b> Gratis hasta 30 personas, sin tarjeta.' : '<b>Créala gratis y ve cómo queda.</b> Pagas solo cuando la quieras publicar.'}</p><a class="pm-btn" href="${IR}" rel="noopener">Créala gratis ${FLECHA}</a></div>
   <p class="t-nota t-legal"><a href="/legal/brindi/">Condiciones de Brindi</a> · <a href="/legal/brindi/privacidad/">Aviso de privacidad</a> · <a href="/legal/brindi/privacidad-invitados/">Privacidad para invitados</a> · <a href="/legal/reembolsos/">Reembolsos</a> · Hecha con Brindi · Powered by vorka.mx</p>
 </div></section>
-<div class="t-barra br-barra" id="barra-brindi" data-ocultar="#form-brindi"><div><b>Créala gratis</b><small>Pagas solo al publicar</small></div><a class="btn tinta chico" href="${APP}" rel="noopener">Empezar ${FLECHA}</a></div>
+<div class="t-barra br-barra" id="barra-brindi" data-ocultar="#form-brindi"><div><b>Créala gratis</b><small>${V.eventos ? 'Gratis hasta 30 personas' : 'Pagas solo al publicar'}</small></div><a class="btn tinta chico" href="${IR}" rel="noopener">Empezar ${FLECHA}</a></div>
 </div>`,
   });
 }
