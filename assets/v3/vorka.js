@@ -191,9 +191,11 @@
       e.preventDefault();
       var f = new FormData(pf);
       var x = { nombre: String(f.get('nombre') || '').trim().replace(/\s+/g, ' '), correo: String(f.get('correo') || '').trim().toLowerCase(),
-        organizacion: String(f.get('organizacion') || '').trim(), intereses: f.getAll('intereses'), acepta: !!f.get('acepta'), empresa_web: String(f.get('empresa_web') || '') };
+        whatsapp: String(f.get('whatsapp') || '').trim(), organizacion: String(f.get('organizacion') || '').trim(), intereses: f.getAll('intereses'), acepta: !!f.get('acepta'), empresa_web: String(f.get('empresa_web') || '') };
       if (x.nombre.length < 3) return falla('Escribe tu nombre.', 'nombre');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.correo)) return falla('Revisa tu correo: ahí te escribimos.', 'correo');
+      // WhatsApp obligatorio (desde 2026-12-05): solo si la página ya trae el campo, para no trabar páginas viejas en caché
+      if (pf.querySelector('[name="whatsapp"]') && x.whatsapp.replace(/\D/g, '').length < 10) return falla('Escribe tu WhatsApp a 10 dígitos: por ahí te contactamos.', 'whatsapp');
       if (!x.intereses.length) return falla('Elige al menos una opción de lo que te interesa.');
       if (!x.acepta) return falla('Necesitamos que aceptes el aviso de privacidad.');
       falla('');
