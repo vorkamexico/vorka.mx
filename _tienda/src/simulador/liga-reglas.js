@@ -50,10 +50,11 @@ export function pesosExamen(banco) {
 }
 
 // XP de una respuesta. seguidas = aciertos seguidos en la ronda contando este. motivo dice por qué no dio XP.
-export function xpRespuesta({ correcta, dif, peso = 1, seguidas = 1, segundos, xpHoy = 0 }) {
+// factor: 2 en la Hora del lobo. minSeg: en Relámpago se vale contestar más rápido.
+export function xpRespuesta({ correcta, dif, peso = 1, seguidas = 1, segundos, xpHoy = 0, factor = 1, minSeg = LIGA.segundosMin }) {
   if (!correcta) return { xp: 0 };
-  if (segundos != null && segundos < LIGA.segundosMin) return { xp: 0, motivo: 'rapido' };
-  const base = Math.round((LIGA.xpPorDificultad[dif] || LIGA.xpPorDificultad[2]) * peso) + (seguidas >= LIGA.combo.desde ? LIGA.combo.bono : 0);
+  if (segundos != null && segundos < minSeg) return { xp: 0, motivo: 'rapido' };
+  const base = (Math.round((LIGA.xpPorDificultad[dif] || LIGA.xpPorDificultad[2]) * peso) + (seguidas >= LIGA.combo.desde ? LIGA.combo.bono : 0)) * factor;
   const xp = Math.max(0, Math.min(base, LIGA.tope - xpHoy));
   return xp > 0 ? { xp } : { xp: 0, motivo: 'tope' };
 }
@@ -89,3 +90,104 @@ export function nombreLiga(nombre, apellido = '') {
   return { nombre: limpio[0].toLocaleUpperCase('es-MX') + limpio.slice(1).toLocaleLowerCase('es-MX'), inicial: ini.toLocaleUpperCase('es-MX') };
 }
 export const nombreVisible = j => j.inicial ? `${j.nombre} ${j.inicial}.` : j.nombre;
+
+// ---------- juego de largo plazo (dic 2026): racha, escudos, nivel, misiones, logros, dominio ----------
+// Pensado para que se siga jugando meses después del examen. Nada se compra: todo se gana jugando.
+export const JUEGO = {
+  modos: ['clasica', 'relampago', 'materia'],
+  relampago: { segundos: 60, gracia: 5, preguntas: 30, segundosMin: 1.5 },
+  perfecta: { bono: 10, maxDia: 3 },          // ronda sin fallas (clásica o materia): +10, hasta 3 al día
+  horaLobo: { desde: 20, hasta: 21, factor: 2 }, // doble XP de 8 a 9 de la noche (centro de México)
+  escudos: { cada: 7, max: 2 },               // cada 7 días de racha ganas un escudo; protege un día sin jugar
+  dominio: [10, 30, 60, 100, 160],            // aciertos en una materia para cada huella (5 = dominada)
+};
+const HORA = 36e5;
+export const horaLobo = (ms = Date.now()) => { const h = new Date(ms + MX).getUTCHours(); return h >= JUEGO.horaLobo.desde && h < JUEGO.horaLobo.hasta; };
+// Milisegundos (reales) en que empieza y termina la Hora del lobo de hoy
+export function horarioLobo(ms = Date.now()) {
+  const dia = Date.parse(`${diaMX(ms)}T00:00:00Z`) - MX;
+  return { empieza: dia + JUEGO.horaLobo.desde * HORA, termina: dia + JUEGO.horaLobo.hasta * HORA };
+}
+// Nivel de por vida: cada nivel cuesta 20 XP más que el anterior (nivel 2 = 100 XP; nivel 10 ≈ 1,600; nivel 40 ≈ 19,500)
+export function nivelDe(xp = 0) {
+  let nivel = 1, desde = 0, costo = 100;
+  while (xp >= desde + costo) { desde += costo; nivel++; costo = 100 + 20 * (nivel - 1); }
+  return { nivel, desde, hasta: desde + costo };
+}
+export const dominioDe = aciertos => JUEGO.dominio.filter(t => aciertos >= t).length;
+const diasEntre = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / DIA);
+// Al cumplir la meta del día: sigue la racha, usa escudos si faltó algún día o vuelve a empezar
+export function avanzarRacha({ racha = 0, racha_max = 0, racha_dia = null, escudos = 0 }, hoy) {
+  if (racha_dia === hoy) return { racha, racha_max, racha_dia, escudos, usados: 0, gano: 0 };
+  const faltas = racha_dia ? diasEntre(racha_dia, hoy) - 1 : null;
+  let usados = 0;
+  if (faltas === 0) racha++;
+  else if (faltas != null && faltas > 0 && faltas <= escudos && racha > 0) { usados = faltas; escudos -= faltas; racha++; }
+  else racha = 1;
+  let gano = 0;
+  if (racha % JUEGO.escudos.cada === 0 && escudos < JUEGO.escudos.max) { escudos++; gano = 1; }
+  return { racha, racha_max: Math.max(racha_max, racha), racha_dia: hoy, escudos, usados, gano };
+}
+// La racha que se ve hoy: viva si se jugó hoy o ayer, o si los escudos alcanzan para los días que faltó
+export function rachaHoy({ racha = 0, racha_dia = null, escudos = 0 }, hoy) {
+  if (!racha_dia || !racha) return { racha: 0, hecha: false, enRiesgo: false };
+  const faltas = diasEntre(racha_dia, hoy) - 1;
+  if (faltas < 0) return { racha, hecha: true, enRiesgo: false };
+  if (faltas === 0) return { racha, hecha: false, enRiesgo: true };
+  if (faltas <= escudos) return { racha, hecha: false, enRiesgo: true, protegida: faltas };
+  return { racha: 0, hecha: false, enRiesgo: false, perdio: racha };
+}
+
+// Misiones del día: 3 (una fácil, una media, una difícil), iguales todo el día para cada quien
+export const MISIONES = {
+  xp: { t: 'Gana 60 XP', meta: 60, premio: 10, nivel: 1, campo: 'xp' },
+  rondas: { t: 'Termina 2 rondas', meta: 2, premio: 10, nivel: 1, campo: 'rondas' },
+  aciertos: { t: 'Contesta bien 15 preguntas', meta: 15, premio: 10, nivel: 1, campo: 'aciertos' },
+  combo: { t: 'Logra 5 aciertos seguidos', meta: 5, premio: 15, nivel: 2, campo: 'mejor_seguidas' },
+  relampago: { t: 'Acierta 8 en un Relámpago', meta: 8, premio: 15, nivel: 2, campo: 'mejor_relampago' },
+  materia: { t: 'Termina una ronda de Entrena una materia', meta: 1, premio: 15, nivel: 2, campo: 'materias' },
+  perfecta: { t: 'Haz una ronda perfecta', meta: 1, premio: 20, nivel: 3, campo: 'perfectas' },
+  combo8: { t: 'Logra 8 aciertos seguidos', meta: 8, premio: 20, nivel: 3, campo: 'mejor_seguidas' },
+};
+const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+export function misionesDe(jugadorId, dia) {
+  return [1, 2, 3].map(n => { const ids = Object.keys(MISIONES).filter(k => MISIONES[k].nivel === n); return ids[hash(`${jugadorId}|${dia}|${n}`) % ids.length]; });
+}
+export const progresoMision = (id, d = {}) => Math.min(MISIONES[id].meta, Number(d[MISIONES[id].campo]) || 0);
+
+// Logros con niveles. Se calculan de los contadores del jugador: no hace falta guardarlos aparte.
+export const LOGROS = [
+  { id: 'racha', n: 'Constancia', campo: 'racha_max', niveles: [3, 7, 14, 30, 60, 100, 180, 365], d: v => `Racha de ${v} días` },
+  { id: 'rondas', n: 'En juego', campo: 'rondas', niveles: [1, 10, 50, 100, 250, 500, 1000], d: v => v === 1 ? 'Tu primera ronda' : `${v} rondas terminadas` },
+  { id: 'perfectas', n: 'Sin fallar', campo: 'perfectas', niveles: [1, 5, 25, 100], d: v => v === 1 ? 'Una ronda perfecta' : `${v} rondas perfectas` },
+  { id: 'combo', n: 'Imparable', campo: 'mejor_combo', niveles: [5, 10, 15, 20], d: v => `${v} aciertos seguidos` },
+  { id: 'relampago', n: 'Relámpago', campo: 'mejor_relampago', niveles: [8, 12, 16, 20], d: v => `${v} aciertos en un Relámpago` },
+  { id: 'nivel', n: 'Experiencia', campo: 'nivel', niveles: [5, 10, 25, 50, 75, 100], d: v => `Nivel ${v}` },
+  { id: 'dominio', n: 'Maestría', campo: 'maestrias', niveles: [1, 3, 6], d: v => v === 1 ? 'Una materia dominada' : `${v} materias dominadas` },
+  { id: 'division', n: 'La manada', campo: 'division_max', niveles: [2, 3, 4, 5], d: v => `Llegar a ${LIGA.divisiones[v - 1]}` },
+  { id: 'primero', n: 'Primer lugar', campo: 'primeros', niveles: [1, 5, 20], d: v => v === 1 ? 'Primer lugar de tu grupo' : `${v} semanas en primer lugar` },
+];
+// Contadores → { id, n, nivel (cuántos niveles lleva), de (cuántos hay), valor, siguiente, texto }
+export function logrosDe(st = {}) {
+  return LOGROS.map(L => {
+    const valor = L.campo === 'nivel' ? nivelDe(st.xp_total).nivel : Number(st[L.campo]) || 0;
+    const nivel = L.niveles.filter(v => valor >= v).length;
+    return { id: L.id, n: L.n, nivel, de: L.niveles.length, valor, siguiente: L.niveles[nivel] ?? null, sig: L.niveles[nivel] != null ? L.d(L.niveles[nivel]) : null, texto: nivel ? L.d(L.niveles[nivel - 1]) : L.d(L.niveles[0]) };
+  });
+}
+export function nuevosLogros(antes, despues) {
+  const a = logrosDe(antes);
+  return logrosDe(despues).filter((L, k) => L.nivel > a[k].nivel).map(L => ({ id: L.id, n: L.n, nivel: L.nivel, texto: L.texto }));
+}
+// Título que se ve en el ranking: «racha:3» = el 3.er nivel de Constancia (solo si ya lo ganó)
+export function tituloValido(st, titulo) {
+  const m = /^([a-z]+):(\d+)$/.exec(String(titulo || ''));
+  if (!m) return null;
+  const L = logrosDe(st).find(x => x.id === m[1]), k = Number(m[2]);
+  return L && k >= 1 && k <= L.nivel ? `${m[1]}:${k}` : null;
+}
+export function textoTitulo(titulo) {
+  const m = /^([a-z]+):(\d+)$/.exec(String(titulo || ''));
+  const L = m && LOGROS.find(x => x.id === m[1]);
+  return L && L.niveles[Number(m[2]) - 1] != null ? L.d(L.niveles[Number(m[2]) - 1]) : '';
+}

@@ -1,4 +1,5 @@
--- Liga Vorka (dic 2026): ranking semanal y «modo juego» SOLO para quienes compraron el simulador. Ver src/simulador/liga.js.
+-- Liga Vorka (dic 2026): ranking semanal, «modo juego» y progreso de largo plazo (racha, nivel, misiones, logros, dominio)
+-- SOLO para quienes compraron el simulador. Ver src/simulador/liga.js.
 -- SIN vidas: jugar nunca se bloquea. La XP solo sale de rondas que arma y califica el servidor (la respuesta correcta
 -- nunca llega al navegador antes de contestar), con tope diario y tiempo mínimo por respuesta.
 --
@@ -9,6 +10,20 @@ CREATE TABLE liga_jugadores (
   nombre      TEXT NOT NULL,             -- primer nombre limpio
   inicial     TEXT NOT NULL DEFAULT '',  -- inicial del apellido (una letra) o vacío
   oculto      INTEGER NOT NULL DEFAULT 0, -- moderado desde Vorka OS o salió de la liga: no sale en las tablas de otros
+  -- Progreso de largo plazo (no se reinicia el lunes; sigue aunque venza el acceso y vuelve al renovar)
+  xp_total    INTEGER NOT NULL DEFAULT 0, -- de aquí sale el nivel (nivelDe)
+  racha       INTEGER NOT NULL DEFAULT 0, -- días seguidos con la meta cumplida
+  racha_max   INTEGER NOT NULL DEFAULT 0,
+  racha_dia   TEXT,                       -- último día (centro de México) con la meta cumplida
+  escudos     INTEGER NOT NULL DEFAULT 0, -- protegen la racha un día sin jugar; se ganan cada 7 días
+  rondas      INTEGER NOT NULL DEFAULT 0,
+  perfectas   INTEGER NOT NULL DEFAULT 0,
+  mejor_combo INTEGER NOT NULL DEFAULT 0,
+  mejor_relampago INTEGER NOT NULL DEFAULT 0,
+  maestrias   INTEGER NOT NULL DEFAULT 0, -- materias con las 5 huellas
+  division_max INTEGER NOT NULL DEFAULT 1,
+  primeros    INTEGER NOT NULL DEFAULT 0, -- semanas en primer lugar de su grupo
+  titulo      TEXT,                       -- logro elegido para verse en el ranking («racha:3»)
   creado      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 
@@ -44,10 +59,19 @@ CREATE INDEX idx_liga_semanas_global ON liga_semanas (semana, app, xp);
 CREATE INDEX idx_liga_semanas_jugador ON liga_semanas (jugador_id, app, semana);
 
 -- XP por día (hora del centro de México), para el tope diario
+-- y para las misiones del día (contadores del día)
 CREATE TABLE liga_dias (
   jugador_id  TEXT NOT NULL REFERENCES liga_jugadores (id) ON DELETE CASCADE,
   dia         TEXT NOT NULL,
-  xp          INTEGER NOT NULL DEFAULT 0,
+  xp          INTEGER NOT NULL DEFAULT 0, -- XP de respuestas (la del tope diario)
+  bono        INTEGER NOT NULL DEFAULT 0, -- XP de misiones y rondas perfectas (fuera del tope, con su propio límite)
+  rondas      INTEGER NOT NULL DEFAULT 0,
+  aciertos    INTEGER NOT NULL DEFAULT 0,
+  mejor_seguidas INTEGER NOT NULL DEFAULT 0,
+  mejor_relampago INTEGER NOT NULL DEFAULT 0,
+  materias    INTEGER NOT NULL DEFAULT 0, -- rondas de «Entrena una materia»
+  perfectas   INTEGER NOT NULL DEFAULT 0,
+  misiones    TEXT NOT NULL DEFAULT '',   -- misiones ya cobradas hoy, separadas por coma
   PRIMARY KEY (jugador_id, dia)
 );
 
@@ -57,6 +81,9 @@ CREATE TABLE liga_rondas (
   jugador_id  TEXT NOT NULL REFERENCES liga_jugadores (id) ON DELETE CASCADE,
   app         TEXT NOT NULL,
   preguntas   TEXT NOT NULL,
+  modo        TEXT NOT NULL DEFAULT 'clasica', -- clasica | relampago | materia
+  sec         TEXT,                      -- la materia, en modo materia
+  terminada_at TEXT,
   creado      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 CREATE INDEX idx_liga_rondas_jugador ON liga_rondas (jugador_id, creado);
@@ -67,8 +94,19 @@ CREATE TABLE liga_respuestas (
   i           INTEGER NOT NULL,
   opcion      INTEGER NOT NULL,
   correcta    INTEGER NOT NULL,
+  sec         TEXT,
   xp          INTEGER NOT NULL DEFAULT 0,
   motivo      TEXT,                      -- por qué no dio XP: rapido | tope
   ms          INTEGER NOT NULL,          -- Date.now() al contestar
   PRIMARY KEY (ronda_id, i)
+);
+
+-- Dominio de cada materia (huellas): aciertos acumulados por jugador, examen y materia
+CREATE TABLE liga_dominio (
+  jugador_id  TEXT NOT NULL REFERENCES liga_jugadores (id) ON DELETE CASCADE,
+  app         TEXT NOT NULL,
+  sec         TEXT NOT NULL,
+  aciertos    INTEGER NOT NULL DEFAULT 0,
+  intentos    INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (jugador_id, app, sec)
 );

@@ -26,7 +26,7 @@ import { apiCarrito, paginaCarrito } from './carrito.js';
 import { rutasSimulador, simuladores } from './simulador/index.js';
 import { crearReto, jugarReto, paginaReto, paginaRetoInicio, premiosRetos } from './simulador/reto.js';
 import { recordatoriosEstudio } from './simulador/estudio.js';
-import { estadoLiga, rondaLiga, responderLiga, nombreJugadorLiga, salirLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga } from './simulador/liga.js';
+import { estadoLiga, rondaLiga, responderLiga, nombreJugadorLiga, salirLiga, terminarRonda, tituloLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga } from './simulador/liga.js';
 import { rutasLearn } from './simulador/guias.js';
 import { rutasLearnExtra } from './learn/extra.js';
 import { rutasHerramientas } from './learn/herramientas.js';
@@ -487,6 +487,8 @@ async function atender(request, env, ctx, url) {
       if (a === 'responder') return await responderLiga(request, env, simuladores());
       if (a === 'nombre') return await nombreJugadorLiga(request, env, simuladores());
       if (a === 'salir') return await salirLiga(request, env, simuladores());
+      if (a === 'terminar') return await terminarRonda(request, env, simuladores());
+      if (a === 'titulo') return await tituloLiga(request, env, simuladores());
     }
     if (url.pathname === '/tienda/carrito/' && (request.method === 'GET' || request.method === 'HEAD')) return await paginaCarrito(env);
     if (url.pathname === '/tienda/carrito') return Response.redirect(`${url.origin}/tienda/carrito/`, 301);
