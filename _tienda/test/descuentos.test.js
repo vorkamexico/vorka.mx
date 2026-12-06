@@ -287,6 +287,22 @@ describe('5 % por recomendación', () => {
     expect(ultima()).toMatchObject({ descuento_centavos: 0, descuento_codigo: null });
   });
 
+  it('código de grupo del Reto: da su descuento pero no puntos de referido (ni por la liga ni escrito); sin él, la liga sí cuenta', async () => {
+    env.DB.raw.exec("INSERT INTO codigos_descuento (codigo, pct, activo, max_usos, nombre, sus_apps) VALUES ('GRUPO-ABC123', 20, 1, 30, 'Reto paa', '')");
+    const r = await resolverDescuento(env, { escrito: 'GRUPO-ABC123', liga: 'ANA', email: 'amigo@prueba.mx' });
+    expect(r.descuento).toMatchObject({ codigo: 'GRUPO-ABC123', pct: 20 });
+    expect(r.ref).toBeNull();
+    // compra directa con la liga del embajador (sin el código del reto): sigue contando y da el 5 %
+    const d = await resolverDescuento(env, { liga: 'ANA', email: 'amigo@prueba.mx' });
+    expect(d.ref).toBe('ANA');
+    expect(d.descuento).toMatchObject({ codigo: 'REFERIDO', pct: 5 });
+    // otro código normal con la liga: quien recomendó conserva sus puntos (como siempre)
+    expect((await resolverDescuento(env, { escrito: 'FUNDADOR30', liga: 'ANA', email: 'otro@prueba.mx', sus: { intervalo: 'month', app: 'vuelve' } })).ref).toBe('ANA');
+    // la orden queda sin ref_code
+    await pedir('/api/checkout', { method: 'POST', cookie: 'vorka_ref=ANA', body: { nombre: 'Amigo Reto', email: 'amigo@prueba.mx', terminos: true, slug: 'de-idea-a-proyecto', codigo: 'GRUPO-ABC123' } });
+    expect(ultima()).toMatchObject({ descuento_codigo: 'GRUPO-ABC123', ref_code: null });
+  });
+
   it('autorreferido con alias de Gmail (puntos o +sufijo, googlemail.com): tampoco da el 5 % ni puntos', async () => {
     env.DB.raw.exec("INSERT INTO affiliates (code, nombre, email, comision_pct, tipo) VALUES ('LUISA', 'Luisa Pérez', 'cliente.ficticio@gmail.com', 0, 'puntos')");
     for (const email of ['clienteficticio+1@gmail.com', 'C.L.I.E.N.T.E.ficticio@googlemail.com', ' Cliente.Ficticio+compras@Gmail.com ']) {

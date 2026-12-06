@@ -21,6 +21,7 @@ import { compraSimulador, CSS_COMPRA } from './compra-arriba.js';
 import { colorDe } from './instalable.js';
 import { CSS_MANADA } from './venta.js';
 import { RETO } from './reto-reglas.js';
+import { PREFIJO_RETO } from '../descuentos.js';
 
 export { RETO };
 const DIA = 864e5;
@@ -69,7 +70,7 @@ export async function crearReto(request, env, sims, dentroDelLimite) {
   if (dentroDelLimite && !(await dentroDelLimite(env, `reto:${ip}`, 10, 86400))) return Response.json({ error: 'Ya creaste varios retos hoy. Intenta mañana.' }, { status: 429 });
   const hasta = new Date(Date.now() + RETO.dias * DIA).toISOString();
   for (let i = 0; i < 4; i++) {
-    const id = azarTexto(8), codigo = `GRUPO-${azarTexto(6)}`;
+    const id = azarTexto(8), codigo = `${PREFIJO_RETO}${azarTexto(6)}`;
     try {
       await env.DB.batch([
         env.DB.prepare(`INSERT INTO codigos_descuento (codigo, pct, meses, solo_mensual, activo, desde, hasta, max_usos, max_por_app, nombre, sus_apps)

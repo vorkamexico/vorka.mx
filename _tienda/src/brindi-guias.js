@@ -64,7 +64,7 @@ export const GUIAS = {
       ['El día anterior', 'Si cambia la hora de la misa, lo corriges y todos ven el dato nuevo.'],
     ],
     preguntas: [
-      ['¿Vale la pena para pocos invitados?', 'El plan más pequeño es para hasta 150 invitados y es un solo pago. Si es una reunión muy pequeña e informal, Cupo es gratis hasta 30 personas.'],
+      ['¿Vale la pena para pocos invitados?', 'El plan más pequeño es para hasta 150 invitados y es un solo pago. Si es una reunión muy pequeña o una posada, la página de evento con registro de Brindi es gratis hasta 30 personas.'],
       ['¿Mis invitados necesitan descargar algo?', 'No. La invitación se abre como una página web en cualquier celular.'],
       ['¿Puedo saber quién no ha confirmado?', 'Sí. En tu panel ves quién confirmó, cuántos van y quién falta por responder.'],
     ],

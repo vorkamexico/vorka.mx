@@ -14,6 +14,11 @@ import { COBRO_MINIMO } from './puntos-reglas.js';
 import { lineaDe, LINEAS } from './lineas.js';
 
 export const PCT_REFERIDO = 5;
+// Códigos de grupo del Reto Vorka (simulador/reto.js). Decisión del dueño (6-dic-2026): lo que sale de lo gratis no da puntos
+// de referido; quien recomendó solo gana cuando la persona compra directo con su liga o su código. El reto tiene su propio
+// premio (simulador de regalo a quien lo creó).
+export const PREFIJO_RETO = 'GRUPO-';
+export const esCodigoReto = c => normalizar(c).startsWith(PREFIJO_RETO);
 export const REFERIDO = 'REFERIDO';   // descuento_codigo de la orden cuando el descuento fue el 5 % por recomendación
 export const NOMBRE_APP = { vuelve: 'Vuelve', agenda: 'Agenda', 'agenda-vuelve': 'Agenda + Vuelve', brillo: 'Brillo', 'brillo-paquete': 'Brillo + Vuelve + Agenda', vende: 'Vende Pro', 'vende-vuelve': 'Vende + Vuelve', 'academias-vuelve': 'Academias + Vuelve', 'academias-chica': 'Academias (hasta 25 alumnos)', 'mostrador-vuelve': 'Mostrador + Vuelve', mostrador: 'Mostrador', cuentas: 'Cuentas', clara: 'Clara Pro', 'app-medida': 'App a la medida', 'diseno-pymes': 'Diseño para PyMEs' };
 const SIN_APP = 'tienda';             // tope por app en una compra que no es suscripción
@@ -157,7 +162,7 @@ export async function resolverDescuento(env, { escrito, liga, email = null, sus 
     else if (ev) avisos.push(ev.mensaje);
     else ref = await afiliado(env, escrito);
   }
-  if (!ref && liga) ref = await afiliado(env, liga);
+  if (!ref && liga && !(codigo && esCodigoReto(codigo.codigo))) ref = await afiliado(env, liga);
   // Comprarse a sí mismo con su propio código no da el 5 % (tampoco da puntos)
   const propio = ref && mismoCorreo(ref.email, email);   // también con alias de Gmail (+sufijo o puntos)
   const porRef = ref && !propio ? { tipo: 'referido', codigo: REFERIDO, pct: PCT_REFERIDO, meses: null, app: null, texto: textoReferido(sus) } : null;
