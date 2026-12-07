@@ -137,8 +137,12 @@ describe('Brindi en la tienda', () => {
     expect(html).not.toContain('Regla rápida');   // Brindi o Cupo queda en una línea
     // Lo primero es «¿Qué vas a celebrar?»: cada invitación abre la app con su tipo; posada y fiesta, el editor de eventos
     expect(html).toContain('<p class="br-elige-t">¿Qué vas a celebrar?</p>');
-    expect(html).toContain('href="https://os.vorka.mx/brindi/?tipo=xv"');
-    expect(html).toContain('href="https://os.vorka.mx/brindi/eventos?tema=posada"');
+    expect(html).toContain('href="https://os.vorka.mx/brindi/?tipo=xv#/nuevo"');
+    expect(html).toContain('href="https://os.vorka.mx/brindi/eventos?tema=posada#/nuevo"');
+    // Brindi eventos se explica aquí mismo (precio, ejemplos) y se empieza sin cuenta
+    expect(html).toContain('id="eventos-abiertos"');
+    expect(html).toContain('https://os.vorka.mx/e/demo-posada');
+    expect(html).toContain('Arma tu evento gratis');
     expect(html).not.toContain('¿Qué vas a organizar?');
     expect(html).toContain('id="br-suma"');
     expect(html).toContain('value="brindi-100-invitados" data-precio="14900"');
@@ -184,7 +188,7 @@ describe('Brindi en la tienda', () => {
     env.DB.raw.exec("UPDATE products SET activo = 1 WHERE id LIKE 'prod_brindi_%'");
     const xv = await (await pedir('/tienda/brindi/xv-anos/')).text();
     expect(xv).toContain('<title>Invitación digital de XV años gratis, con confirmación | Brindi</title>');
-    expect(xv).toContain('href="https://os.vorka.mx/brindi/?tipo=xv"');   // «Créala gratis» abre la app con el tipo ya elegido
+    expect(xv).toContain('href="https://os.vorka.mx/brindi/?tipo=xv#/nuevo"');   // «Créala gratis» abre la app con el tipo ya elegido
     for (const [k, demo] of [['cumpleanos', 'demo-cumple'], ['baby-shower', 'demo-bautizo'], ['primera-comunion', 'demo-bautizo']]) {
       const h = await (await pedir(`/tienda/brindi/${k}/`)).text();
       expect(h, k).toContain(`<link rel="canonical" href="https://vorka.mx/tienda/brindi/${k}/">`);
@@ -209,7 +213,7 @@ describe('Brindi en la tienda', () => {
     const pos = await (await pedir('/tienda/brindi/posadas/')).text();
     expect(pos).not.toContain('<option value="brindi-premium" data-precio="102900" selected');   // posadas también de familia: sin Premium preseleccionado
     expect(pos).toContain('de la familia, de los amigos o de la empresa');
-    expect(pos).toContain('href="https://os.vorka.mx/brindi/eventos?tema=posada"');
+    expect(pos).toContain('href="https://os.vorka.mx/brindi/eventos?tema=posada#/nuevo"');
     expect((await pedir('/tienda/brindi/bodas')).status).toBe(301);
     expect((await pedir('/tienda/brindi/xyz/')).status).not.toBe(200);
   });
@@ -252,7 +256,7 @@ describe('Brindi en la tienda', () => {
 
   it('quien llega desde el pie de una invitación crea su cuenta marcada con ese origen', async () => {
     const html = await (await pedir('/tienda/brindi/?desde=invitacion&utm_source=invitacion')).text();
-    expect(html).toContain('href="https://os.vorka.mx/brindi/?origen=invitacion"');
+    expect(html).toContain('href="https://os.vorka.mx/brindi/?origen=invitacion#/nuevo"');
   });
 
   it('codigoPuntos: la liga del anfitrión se crea una vez y se reutiliza', async () => {
