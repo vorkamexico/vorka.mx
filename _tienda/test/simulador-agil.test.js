@@ -64,6 +64,12 @@ describe('simulador ágil', () => {
     expect(inicio).not.toContain("sparks('inicio')");
     expect(inicio).not.toContain('ilimitados con tu Práctica');
     expect(APP_JS).toContain('id="b-invita"');
+    // Mi perfil: avatar en la barra, nombre editable, ecosistema Vorka y cerrar sesión
+    expect(APP_JS).toContain('id="b-perfil"');
+    const pf = APP_JS.slice(APP_JS.indexOf('function perfil('), APP_JS.indexOf('function editarNombre('));
+    for (const x of ['pf-nombre', 'pf-lobo', 'pf-salir', 'recoHTML(PUNTOS)', 'clara.vorka.mx', '/test-vocacional/', 'liderazgo.vorka.mx']) expect(pf, x).toContain(x);
+    expect(pf).not.toContain('tel:');
+    expect(inicio).not.toContain('b-nombre');
     expect(APP_JS).toContain('invitaReporteHTML() +');
   });
 });

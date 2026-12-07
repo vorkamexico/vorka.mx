@@ -133,7 +133,7 @@
       pintarBarra();
       uniPendiente();
       subirManada();
-      if (!miLobo()) pantallaLobo(true); else inicio();
+      if (!miLobo()) pantallaLobo(true); else if (location.hash === '#perfil') perfil(false); else inicio();
     });
   }
   function iniciar() {
@@ -151,12 +151,15 @@
 
   function pintarBarra(tiempo) {
     if (tiempo) { barra.innerHTML = tiempo; return; }
-    barra.innerHTML = '<button class="sim-invita-b" id="b-invita" type="button" aria-haspopup="dialog"><span aria-hidden="true">🎁</span>Invita y gana</button><button class="sim-link" id="b-salir" type="button">Salir</button>';
+    var ini = (SIM.nombre || (YO && YO.nombre) || '?').trim().charAt(0).toLocaleUpperCase('es-MX') || '?';
+    barra.innerHTML = '<button class="sim-invita-b" id="b-invita" type="button" aria-haspopup="dialog"><span aria-hidden="true">🎁</span>Invita y gana</button>' +
+      '<button class="sim-avatar" id="b-perfil" type="button" aria-label="Mi perfil">' + esc(ini) + '</button>';
     document.getElementById('b-invita').onclick = function () { abrirInvita('barra'); };
-    document.getElementById('b-salir').onclick = function () {
-      if (!confirm('¿Cerrar sesión en este dispositivo? Para volver a entrar escribes tu correo y te mandamos un código.')) return;
-      api('salir', { method: 'POST' }).finally(function () { location.reload(); });
-    };
+    document.getElementById('b-perfil').onclick = function () { perfil(); };
+  }
+  function salir() {
+    if (!confirm('¿Cerrar sesión en este dispositivo? Para volver a entrar escribes tu correo y te mandamos un código.')) return;
+    api('salir', { method: 'POST' }).finally(function () { location.reload(); });
   }
 
   // ---------- armar simulacros ----------
@@ -388,7 +391,7 @@
     // Computadora: dos columnas (practicar a la izquierda; tu estado, meta y banco a la derecha).
     // Celular: una sola columna; el orden lo dan las clases o-* (las columnas se vuelven display: contents).
     h(
-      '<section class="sim-hola"><div><span class="etiqueta">Simulador ' + esc(CFG.examen) + '</span><h1>Hola' + (SIM.nombre ? ', ' + esc(SIM.nombre) : '') + '</h1><div id="nombre-caja"><button type="button" class="sim-nombre-b" id="b-nombre">' + (SIM.nombre ? '¿No es tu nombre? Cámbialo' : '¿Cómo te llamas?') + '</button></div><p>Practica con tiempo real. Si fallas, Vorka Wolf te da una pista para intentarlo de nuevo.</p></div>' + manadaHTML() + '</section>' +
+      '<section class="sim-hola"><div><span class="etiqueta">Simulador ' + esc(CFG.examen) + '</span><h1>Hola' + (SIM.nombre ? ', ' + esc(SIM.nombre) : '') + '</h1><p>Practica con tiempo real. Si fallas, Vorka Wolf te da una pista para intentarlo de nuevo.</p></div>' + manadaHTML() + '</section>' +
       retomar +
       '<div class="sim-home">' +
         '<div class="sim-col sim-col-main">' +
@@ -458,7 +461,6 @@
     app.querySelectorAll('[data-hist]').forEach(function (b) { b.onclick = function () { reporte(YO.historial[Number(b.dataset.hist)], true); }; });
     conectarEstudio();
     conectarTuyo();
-    conectarNombre();
     conectarManada();
     precargarManada();
   }
@@ -644,26 +646,79 @@
     if (bs) bs.onclick = function () { navigator.share({ title: 'Simulador ' + (CFG.examen || ''), text: mensajeReco(PUNTOS.liga) }).catch(function () { }); };
   }
 
-  // ---------- «¿No es tu nombre?»: así lo saluda el simulador y así sale en la Liga ----------
-  function conectarNombre() {
-    var b = document.getElementById('b-nombre'); if (!b) return;
-    b.onclick = function () {
-      var caja = document.getElementById('nombre-caja');
-      caja.innerHTML = '<form class="sim-nombre-f" id="f-nombre" novalidate><label for="in-nombre">¿Cómo te llamas?</label><div class="sim-nombre-fila">' +
-        '<input id="in-nombre" name="nombre" autocomplete="name" autocapitalize="words" maxlength="40" required value="' + esc(YO.nombre || SIM.nombre || '') + '" placeholder="Nombre y apellido">' +
-        '<button class="btn tinta chico" type="submit">Guardar</button></div><p class="sim-nota" id="nombre-nota">Así te saluda el simulador y así sales en la Liga, con tu nombre y la inicial de tu apellido.</p>' +
-        '<button type="button" class="sim-link" id="nombre-x">Cancelar</button></form>';
-      var f = document.getElementById('f-nombre'), inp = document.getElementById('in-nombre'), nota = document.getElementById('nombre-nota');
-      inp.focus(); inp.select();
-      document.getElementById('nombre-x').onclick = function () { repintar(); };
-      f.onsubmit = function (e) {
-        e.preventDefault();
-        var v = inp.value.trim(); if (v.length < 2) { nota.textContent = 'Escribe tu nombre, de 2 letras o más.'; nota.classList.add('mal'); inp.focus(); return; }
-        var bt = f.querySelector('[type=submit]'); bt.disabled = true; bt.textContent = 'Guardando…';
-        api('nombre', { method: 'POST', body: JSON.stringify({ nombre: v }) }).then(function (d) {
-          YO.nombre = d.nombre; SIM.nombre = d.corto; repintar(); avisoNombre('Listo, ' + d.corto + '.');
-        }, function (er) { bt.disabled = false; bt.textContent = 'Guardar'; nota.textContent = er.message || 'No pudimos guardarlo. Intenta de nuevo.'; nota.classList.add('mal'); inp.focus(); });
-      };
+  // ---------- Mi perfil: su cuenta, sus puntos, su progreso y el resto del ecosistema Vorka ----------
+  // Se abre con el círculo de la barra (o #perfil). Atrás del celular regresa al inicio.
+  var WA_SOPORTE = 'https://wa.me/528117804869';
+  function perfil(push) {
+    detenerReloj(); pintarBarra();
+    if (push !== false && location.hash !== '#perfil') try { history.pushState({ v: 'perfil' }, '', '#perfil'); } catch (e) { }
+    var nombre = YO.nombre || SIM.nombre || '', d = diasPractica(), ra = L.racha(d, hoy()), lg = L.logros(YO.historial, d, meta()), ok = lg.filter(function (x) { return x.ok; }).length;
+    var fila = function (o) {
+      var a = o.href ? '<a class="sim-pf-fila" href="' + esc(o.href) + '"' + (o.ext ? ' target="_blank" rel="noopener"' : '') + '>' : '<button class="sim-pf-fila" type="button" id="' + o.id + '">';
+      return a + '<span class="sim-pf-i" aria-hidden="true">' + o.i + '</span><span class="sim-pf-t"><b>' + o.t + '</b>' + (o.s ? '<small>' + o.s + '</small>' : '') + '</span>' +
+        (o.v ? '<span class="sim-pf-v">' + o.v + '</span>' : '') + '<span class="sim-pf-f" aria-hidden="true">' + (o.ext ? '↗' : '›') + '</span>' + (o.href ? '</a>' : '</button>');
+    };
+    var eco = [
+      { href: RUTA + '/liga/', i: '⚡', t: 'Liga semanal', s: 'Racha, misiones y ranking cada semana' },
+      { href: RUTA + '/liga/comunidad/', i: '👥', t: 'Comunidad', s: 'Quién estudia hoy, salas y retos 1 a 1' },
+      { href: 'https://clara.vorka.mx/', ext: 1, i: '💸', t: 'Clara', s: 'Tus finanzas en orden: gastos, ahorro y metas' },
+      { href: '/test-vocacional/', ext: 1, i: '🧭', t: 'Test vocacional', s: 'Qué carreras van contigo' },
+      { href: '/que-proyecto-social/', ext: 1, i: '🌱', t: '¿Qué proyecto social hago?', s: 'Encuentra el tuyo; suma en tu solicitud' },
+      { href: 'https://liderazgo.vorka.mx/', ext: 1, i: '🦁', t: 'Evaluación de liderazgo', s: 'Descubre tu estilo y cómo crecerlo' },
+      { href: '/tienda/ruta-de-impacto/', ext: 1, i: '🚀', t: 'Ruta de Impacto', s: 'Saca adelante tu proyecto con un tutor' },
+      { href: '/learn/', ext: 1, i: '📚', t: 'Vorka Learn', s: 'Guías y herramientas gratis' },
+      { href: '/sparks/', ext: 1, i: '✨', t: 'Revista Sparks', s: 'Historias de jóvenes que ya están construyendo' },
+    ];
+    h('<section class="sim-pf">' +
+      '<button type="button" class="sim-pf-volver" id="pf-volver"><span aria-hidden="true">‹</span> Inicio</button>' +
+      '<div class="sim-pf-hero"><div class="sim-pf-lobo">' + lobo('feliz') + '</div><div class="sim-pf-quien"><h1>' + esc(nombre || 'Tu perfil') + '</h1><p>' + esc(YO.email || '') + '</p>' +
+        '<span class="sim-pf-plan">' + (nombrePlan() !== 'Tu simulador' ? esc(nombrePlan()) + ' · ' : '') + (venceTxt() ? 'Acceso hasta el ' + esc(venceTxt()) : '') + '</span></div></div>' +
+      '<div class="sim-pf-stats"><div><b class="num">' + ra + '</b><span>' + (ra === 1 ? 'día' : 'días') + ' de racha</span></div><div><b class="num">' + ok + '</b><span>de ' + lg.length + ' logros</span></div><div><b class="num">' + L.miles(L.preguntasDe(YO.historial)) + '</b><span>preguntas</span></div></div>' +
+      '<h2 class="sim-pf-h">Tu cuenta</h2><div class="sim-pf-lista" id="pf-cuenta">' +
+        fila({ id: 'pf-nombre', i: '✏️', t: 'Tu nombre', s: 'Así te saluda el simulador y sales en la Liga', v: esc(nombre.split(' ')[0] || 'Agrégalo') }) +
+        fila({ id: 'pf-lobo', i: '🐺', t: 'Tu lobito', s: 'Pelaje, accesorio, playera y nombre', v: esc(nombreLobo()) }) +
+        fila({ id: 'pf-logros', i: '🏅', t: 'Tus logros', v: ok + ' de ' + lg.length }) +
+        fila({ href: '/tienda/cuenta/', ext: 1, i: '🛍️', t: 'Mis compras y puntos', s: 'Tu cuenta de la tienda Vorka' }) +
+      '</div>' +
+      '<h2 class="sim-pf-h">Invita y gana</h2><div id="reco-caja">' + recoHTML(PUNTOS) + '</div>' + regaloHTML() +
+      '<h2 class="sim-pf-h">Más de Vorka para ti</h2><div class="sim-pf-lista">' + eco.map(fila).join('') + '</div>' +
+      '<h2 class="sim-pf-h">Ayuda</h2><div class="sim-pf-lista">' +
+        fila({ href: WA_SOPORTE + '?text=' + encodeURIComponent('Hola Vorka, tengo una duda con mi ' + (CFG.examen ? 'Simulador ' + CFG.examen : 'simulador') + '.'), ext: 1, i: '💬', t: 'Escríbenos por WhatsApp', s: 'Dudas con tu cuenta, tu acceso o tus pagos' }) +
+        fila({ href: RUTA + '/resena', i: '⭐', t: 'Deja tu reseña', s: 'Y te regalamos 20 % en otro producto' }) +
+        fila({ href: '/legal/terminos/', ext: 1, i: '📄', t: 'Términos' }) +
+        fila({ href: '/privacidad/', ext: 1, i: '🔒', t: 'Aviso de privacidad' }) +
+      '</div>' +
+      '<div class="sim-pf-salir"><p>Tu cuenta funciona en hasta 2 dispositivos a la vez. Para entrar en otro, escribe tu correo y te mandamos un código.</p><button class="btn blanco" type="button" id="pf-salir">Cerrar sesión en este dispositivo</button></div>' +
+      '</section>');
+    document.getElementById('pf-volver').onclick = function () { if (history.state && history.state.v === 'perfil') history.back(); else { try { history.replaceState(null, '', RUTA + '/'); } catch (e) { } inicio(); } };
+    document.getElementById('pf-salir').onclick = salir;
+    document.getElementById('pf-lobo').onclick = function () { pantallaLobo(false); };
+    document.getElementById('pf-logros').onclick = pantallaLogros;
+    document.getElementById('pf-nombre').onclick = editarNombre;
+    conectarReco();
+  }
+  // Del lobito o de los logros se regresa a donde estaba (el perfil o el inicio)
+  function volverDeLobo() { if (location.hash === '#perfil') perfil(false); else inicio(); }
+  window.addEventListener('popstate', function () { if (location.hash !== '#perfil' && document.querySelector('.sim-pf')) inicio(); else if (location.hash === '#perfil' && !document.querySelector('.sim-pf') && YO) perfil(false); });
+  // Editar el nombre dentro de Mi perfil (la fila se vuelve formulario)
+  function editarNombre() {
+    var b = document.getElementById('pf-nombre'); if (!b) return;
+    var f = document.createElement('form'); f.className = 'sim-nombre-f'; f.noValidate = true;
+    f.innerHTML = '<label for="in-nombre">¿Cómo te llamas?</label><div class="sim-nombre-fila">' +
+      '<input id="in-nombre" name="nombre" autocomplete="name" autocapitalize="words" maxlength="40" value="' + esc(YO.nombre || SIM.nombre || '') + '" placeholder="Nombre y apellido">' +
+      '<button class="btn tinta chico" type="submit">Guardar</button></div><p class="sim-nota" id="nombre-nota">Así te saluda el simulador y así sales en la Liga, con tu nombre y la inicial de tu apellido.</p>' +
+      '<button type="button" class="sim-link" id="nombre-x">Cancelar</button>';
+    b.replaceWith(f);
+    var inp = f.querySelector('input'), nota = f.querySelector('#nombre-nota');
+    inp.focus(); inp.select();
+    f.querySelector('#nombre-x').onclick = function () { perfil(false); };
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var v = inp.value.trim(); if (v.length < 2) { nota.textContent = 'Escribe tu nombre, de 2 letras o más.'; nota.classList.add('mal'); inp.focus(); return; }
+      var bt = f.querySelector('[type=submit]'); bt.disabled = true; bt.textContent = 'Guardando…';
+      api('nombre', { method: 'POST', body: JSON.stringify({ nombre: v }) }).then(function (d) {
+        YO.nombre = d.nombre; SIM.nombre = d.corto; perfil(false); avisoNombre('Listo, ' + d.corto + '.');
+      }, function (er) { bt.disabled = false; bt.textContent = 'Guardar'; nota.textContent = er.message || 'No pudimos guardarlo. Intenta de nuevo.'; nota.classList.add('mal'); inp.focus(); });
     };
   }
   function avisoNombre(t) {
@@ -1287,8 +1342,8 @@
     var d = diasPractica(), lg = L.logros(YO.historial, d, meta()), ok = lg.filter(function (x) { return x.ok; }).length;
     h('<section class="sim-intro sim-logros"><div class="sim-logros-c">' + lobo(ok ? 'feliz' : 'tranquilo') + '<div><h1>Tus logros</h1><p class="sim-lead">' + ok + ' de ' + lg.length + '. Mejor racha: <b>' + L.mejorRacha(d) + ' ' + (L.mejorRacha(d) === 1 ? 'día' : 'días') + '</b> · preguntas contestadas: <b class="num">' + L.miles(L.preguntasDe(YO.historial)) + '</b></p></div></div>' +
       '<ul class="sim-logros-l">' + lg.map(function (x) { return '<li class="' + (x.ok ? 'si' : 'no') + '"><span class="sim-logro-m" aria-hidden="true">' + (x.ok ? ICONO.ok : ICONO.candado) + '</span><span><b>' + esc(x.nombre) + '</b><small>' + esc(x.texto) + '</small></span><span class="sr">' + (x.ok ? 'Ganado' : 'Pendiente') + '</span></li>'; }).join('') + '</ul>' +
-      '<div class="botones"><button class="btn tinta" id="b-inicio">Volver al inicio</button></div></section>');
-    document.getElementById('b-inicio').onclick = inicio;
+      '<div class="botones"><button class="btn tinta" id="b-inicio">' + (location.hash === '#perfil' ? 'Volver a mi perfil' : 'Volver al inicio') + '</button></div></section>');
+    document.getElementById('b-inicio').onclick = volverDeLobo;
   }
   // Arma tu lobito: pelaje, accesorio, playera y nombre. La primera vez sale antes del inicio («Después» deja uno gris).
   function pantallaLobo(primera) {
@@ -1312,8 +1367,8 @@
       '</div></div><div class="botones"><button class="btn tinta" id="b-lobo-ok">' + (primera ? 'Empezar' : 'Guardar') + ' ' + FL + '</button>' + (primera ? '<button class="btn blanco" id="b-lobo-no">Después</button>' : '<button class="btn blanco" id="b-lobo-no">Cancelar</button>') + '</div></section>');
     pinta();
     app.querySelectorAll('.sim-lobo-op').forEach(function (b) { b.onclick = function () { x[b.dataset.k] = b.dataset.v; pinta(); }; });
-    document.getElementById('b-lobo-ok').onclick = function () { x.nombre = document.getElementById('lobo-nombre').value.trim().slice(0, 20); guardarLobo(x); inicio(); };
-    document.getElementById('b-lobo-no').onclick = function () { if (primera) guardarLobo({ pelaje: 'gris', accesorio: 'ninguno', playera: 'morado', nombre: '' }); inicio(); };
+    document.getElementById('b-lobo-ok').onclick = function () { x.nombre = document.getElementById('lobo-nombre').value.trim().slice(0, 20); guardarLobo(x); volverDeLobo(); };
+    document.getElementById('b-lobo-no').onclick = function () { if (primera) guardarLobo({ pelaje: 'gris', accesorio: 'ninguno', playera: 'morado', nombre: '' }); volverDeLobo(); };
   }
   // Universidad que eligió en la página de venta o en la de su universidad (vorka.mx/simulador-paa/<uni>/ → «Ponerme esa meta»)
   function uniPendiente() {
