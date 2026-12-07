@@ -77,7 +77,7 @@ const PLANES = [
   { slug: 'brindi-intimo', nombre: 'Íntimo', para: 'Una reunión en familia', invitados: '150', items: ['Tu invitación con tu diseño, fotos y textos', 'Un enlace y un QR para compartir con todos', 'Mapa para llegar', 'Tus invitados confirman desde su celular', 'Ves quién viene en tiempo real'] },
   { slug: 'brindi-esencial', nombre: 'Esencial', para: 'Una fiesta sencilla', invitados: '300', items: ['Todo lo de Íntimo', 'El doble de lugares: hasta 300 invitados', 'Ideal para cumpleaños, bautizos y fiestas grandes'] },
   { slug: 'brindi-celebracion', nombre: 'Celebración', para: 'Bodas, XV años y graduaciones', invitados: '600', recomendado: true, items: ['Todo lo de Esencial', 'Un enlace personal por invitado, listo para WhatsApp', 'Lugares contados por invitado (nadie lleva de más)', 'Sube tu lista desde Excel', 'Galería, cuenta regresiva e itinerario'] },
-  { slug: 'brindi-premium', nombre: 'Premium', para: 'Eventos grandes con control en la entrada', invitados: '1,000', items: ['Todo lo de Celebración', 'Diseños premium', 'Pase con QR de acceso para cada invitado', 'Tu equipo lo escanea en la entrada con el celular', 'Nadie entra dos veces con el mismo pase', 'Álbum de fotos de tus invitados', 'Música y mensaje de voz', 'Atención prioritaria'] },
+  { slug: 'brindi-premium', nombre: 'Premium', para: 'Eventos grandes con control en la entrada', invitados: '1,000', items: ['Todo lo de Celebración', 'Diseño Gala incluido', 'Pase con QR de acceso para cada invitado', 'Tu equipo lo escanea en la entrada con el celular', 'Nadie entra dos veces con el mismo pase', 'Álbum de fotos con QR por 6 meses', 'Música y mensaje de voz', 'Atención prioritaria'] },
 ];
 // Complementos agrupados por la necesidad de quien ya tiene su invitación (el Paquete Organizador va con los planes)
 const GRUPOS_EXTRA = [
@@ -107,22 +107,23 @@ const PASOS = [
   ['Recibe confirmaciones', 'Tus invitados confirman desde su celular y tú ves quién viene y cuántos son.'],
 ];
 const TUTORIAL = [
-  ['Entra a Brindi', `Abre <a href="${OS}/brindi/">os.vorka.mx/brindi</a> y escribe tu correo. La primera vez te llega un enlace para entrar; ya adentro creas tu contraseña y la próxima entras directo.`],
-  ['Crea tu evento', 'Toca “Nueva invitación”, elige el tipo (boda, XV años, bautizo, cumpleaños…) y pon la fecha y el lugar.'],
-  ['Elige un diseño', 'Escoge una de las plantillas. Puedes cambiar la paleta de colores y la tipografía cuando quieras.'],
+  ['Entra a Brindi', `Abre <a href="${OS}/brindi/">os.vorka.mx/brindi</a> y escribe tu correo. Te mandamos un código de 6 dígitos y lo escribes ahí mismo para entrar; ya adentro puedes crear tu contraseña y la próxima entras directo.`],
+  ['Crea tu evento', 'Toca “Nueva invitación”, elige qué celebras (boda, XV años, bautizo, cumpleaños, graduación, aniversario u otra celebración a la que tú le pones nombre) y pon la fecha y el lugar. La invitación ya viene con las secciones que le van a ese evento.'],
+  ['Elige un diseño', 'Escoge uno de los 7 diseños. Cambias la paleta de colores (hay 21) y la tipografía (hay 13) cuando quieras.'],
   ['Personalízala', 'Cambia los textos, sube tu foto de portada y elige qué secciones aparecen: padrinos, itinerario, vestimenta, mesa de regalos, hospedaje… La vista previa se actualiza mientras editas.'],
   ['Agrega a tus invitados', 'Escríbelos uno por uno o sube tu lista desde Excel (Celebración y Premium). A cada uno le pones cuántos lugares tiene.'],
   ['Publícala', 'Cuando te guste, toca “Publicar”. Si aún no tienes plan, ahí mismo te lleva a comprarlo; con el mismo correo se activa solo.'],
   ['Compártela', 'Copia el enlace o descarga el QR. En Celebración y Premium, junto a cada invitado hay un botón que abre WhatsApp con su mensaje y su enlace personal.'],
   ['Sigue las confirmaciones', 'En tu panel ves quién confirmó, cuántos van y quién falta. Puedes poner fecha límite y recordarles a los que no han contestado.'],
   ['El día del evento', 'En Premium, cada invitado confirmado trae su pase con QR. Tu equipo lo escanea en la entrada desde el celular y ve cuántos lugares tiene.'],
-  ['Después del evento', 'Descarga tu lista en Excel. La invitación sigue en línea 30 días después del evento y luego muestra un mensaje de agradecimiento.'],
+  ['Después del evento', 'Descarga tu lista en Excel. La invitación sigue en línea 30 días después del evento y luego muestra un mensaje de agradecimiento. Si tienes álbum de fotos, sigue abierto 6 meses para que tus invitados suban sus fotos.'],
 ];
 const DEMOS = [['demo-boda-editorial', 'Boda', 'Atelier · editorial de lujo', 'revista'], ['demo-boda', 'Boda', 'Aurora · romántica, con sobre que se abre', 'aurora'],
   ['demo-xv', 'XV años', 'Gala · glamour para una noche de fiesta', 'gala'], ['demo-bautizo', 'Bautizo', 'Jardín · botánica contemporánea', 'jardin'],
   ['demo-graduacion', 'Graduación', 'Línea · moderna y arquitectónica', 'linea'], ['demo-cumple', 'Cumpleaños', 'Confeti · expresiva y colorida', 'confeti']];
 // Las primeras 8 se ven siempre; el resto, en "Más preguntas"
 const FAQ = [
+  ['¿Para qué eventos sirve?', 'Para cualquiera: bodas, XV años, bautizos, primeras comuniones, baby showers, cumpleaños, graduaciones, aniversarios, posadas y eventos de empresa. Eliges qué celebras y la invitación ya trae las secciones que le van; si tu evento no está en la lista, eliges «Otra celebración» y le pones nombre. Para una posada o una fiesta abierta con registro, Brindi arma <a href="/tienda/cupo/">la página de tu evento</a> con QR en la puerta.'],
   ['¿Puedo probar antes de pagar?', `Sí. En <a href="${OS}/brindi/">os.vorka.mx/brindi</a> creas tu invitación gratis y la ves en vista previa. Solo pagas cuando la quieres publicar.`],
   ['¿Mis invitados tienen que instalar algo?', 'No. La invitación se abre en el navegador del celular desde WhatsApp, un mensaje o escaneando el QR. No necesitan cuenta.'],
   ['¿Cómo la comparto por WhatsApp?', 'Tú la mandas desde tu propio WhatsApp (Brindi no envía mensajes por ti): en tu panel tocas el ícono junto a cada invitado y el mensaje sale listo con su enlace personal (planes Celebración y Premium). También puedes mandar un enlace general a grupos.'],
@@ -132,7 +133,7 @@ const FAQ = [
   ['¿Cómo pago? ¿Hay reembolsos?', 'Pago único con tarjeta u OXXO, procesado por Stripe. Con tarjeta tu acceso llega al instante; en OXXO el pago se confirma hasta 1 día hábil después. Nunca vemos los datos de tu tarjeta. Si no has publicado ninguna invitación con tu plan, te devolvemos tu dinero completo si lo pides dentro de los 10 días naturales siguientes a la compra. Detalles en las <a href="/legal/brindi/">condiciones de Brindi</a>.'],
   ['¿Sirve para una posada o una fiesta abierta?', 'Sí. Para bodas, XV años, bautizos y aniversarios Brindi hace la invitación con diseño de autor y confirmación por invitado. Para una posada, una fiesta, un taller o un evento con cover, Brindi arma <a href="/tienda/cupo/">la página de tu evento</a>: registro en segundos, entrada con QR y cover directo a ti. Es gratis hasta 30 personas.'],
   ['¿Cómo uso un complemento?', 'Cómpralo con el mismo correo de tu cuenta de Brindi. Luego entra a tu invitación → Ajustes → “Aplicar un complemento” y toca “Aplicar a este evento”.'],
-  ['¿Qué tanto puedo personalizar?', 'Mucho: eliges entre seis diseños y cualquiera de sus 18 paletas y 12 tipografías, ajustas colores, tamaño de los títulos y el encuadre de tu foto de portada, y sumas fotos destacadas y galería. También decides qué secciones aparecen y en qué orden: padres y padrinos, ubicaciones, itinerario, vestimenta, mesa de regalos, hospedaje, transporte y secciones libres. El contraste se corrige solo para que tu invitación siempre se lea bien.'],
+  ['¿Qué tanto puedo personalizar?', 'Mucho: eliges entre 7 diseños y cualquiera de sus 21 paletas y 13 tipografías, ajustas colores, tamaño de los títulos y el encuadre de tu foto de portada, y sumas fotos destacadas y galería. También decides qué secciones aparecen y en qué orden: padres y padrinos, ubicaciones, itinerario, vestimenta, mesa de regalos, hospedaje, transporte y secciones libres. El contraste se corrige solo para que tu invitación siempre se lea bien.'],
   ['¿Cómo funcionan las confirmaciones?', 'Cada invitado dice si asiste, cuántas personas van (hasta los lugares que le reservaste) y si tiene alguna preferencia de alimentación. Tú ves todo en tiempo real y puedes poner una fecha límite.'],
   ['¿Qué diferencia hay entre el QR de invitación y el QR de acceso?', 'El QR de invitación abre la invitación (general o personal). El QR de acceso es el pase personal de cada invitado confirmado (plan Premium): en la entrada lo escaneas, ves cuántos lugares tiene y registras quién llegó. Si alguien intenta entrar dos veces con el mismo pase, te avisa.'],
   ['¿Puedo importar mi lista de invitados?', 'Sí, en Celebración y Premium: subes un Excel o CSV, o pegas las filas de tu hoja de cálculo. Antes de importar te mostramos qué filas tienen errores o están repetidas.'],
@@ -151,8 +152,8 @@ import { GUIAS } from './brindi-guias.js';
 
 export const VARIANTES = {
   '': { titulo: 'Invitaciones digitales gratis, con confirmación de asistencia | Brindi',
-    descripcion: 'Invitaciones digitales para XV años, bodas, cumpleaños, baby shower, bautizos y posadas. Créala gratis, mándala por WhatsApp y ve quién confirma, con ubicación y QR.',
-    h1: 'Tu invitación o tu evento, [listo en minutos.]', lead: 'Dinos qué vas a celebrar y la armas desde tu celular. La mandas por WhatsApp, la gente confirma y tú ves quién viene.',
+    descripcion: 'Invitaciones digitales para cualquier evento: XV años, bodas, cumpleaños, baby shower, bautizos, posadas y empresas. Personalízala, mándala por WhatsApp y ve quién confirma.',
+    h1: 'Invitaciones digitales para [cualquier evento.]', lead: 'Dinos qué vas a celebrar y tu invitación ya viene armada para eso. Cambias diseño, colores, letras, fotos y secciones desde tu celular, la mandas por WhatsApp y ves quién confirma.',
     demo: 'demo-boda', evento: 'mi evento' },
   bodas: { tipo: 'boda', titulo: 'Invitaciones digitales para boda gratis, con confirmación | Brindi',
     descripcion: 'Invitación digital de boda con sobre que se abre, padrinos, itinerario, mesa de regalos y confirmación por invitado. Créala gratis; desde $239 MXN.',
@@ -276,10 +277,10 @@ ${heroMarca('brindi', {
 })}
 ${indiceProducto('brindi', [['que-es', 'Qué es'], ['como-funciona', 'Cómo funciona'], ...(GUIAS[clave] ? [['guia', V.corta]] : []), ...(clave === 'organizadores' ? [['organizadores', 'Para organizadores']] : []), ['demos', 'Pruébala'], ['planes', 'Precios'], ['ayuda', 'Preguntas']],
   `<a class="pm-btn" href="${APP}" rel="noopener">Créala gratis</a>`)}
-${seccionQueEs('brindi', { titulo: 'Tu invitación o tu evento, por WhatsApp.',
-  texto: 'Para una boda o unos XV eliges un diseño y cambias textos, fotos y colores; para una posada o una fiesta armas la página del evento en un minuto. Lo compartes con un enlace y un QR, <b>la gente confirma desde su celular</b> y tú ves quién viene y cuántos son, en tiempo real. Sin imprenta y sin que instalen nada.',
-  para: [['Bodas, XV años y graduaciones', 'Cada invitado recibe su enlace y confirma solo los lugares que le reservaste.'], ['Bautizos, cumpleaños y reuniones en familia', 'Una invitación bonita, el mapa para llegar y saber quién viene, sin imprimir nada.'],
-    ['Posadas, fiestas y eventos con registro', `Una página con los datos, la gente aparta su lugar en segundos y en la puerta escaneas su QR.`]] })}
+${seccionQueEs('brindi', { titulo: 'Una invitación digital hecha a la medida de tu evento.',
+  texto: 'Eliges qué celebras y tu invitación ya viene armada para eso: en una boda, padrinos, ceremonia, recepción y mesa de regalos; en unos XV, padres, padrinos, vals e itinerario; en un bautizo, papás, padrinos, misa y recepción. Luego la haces tuya: diseño, colores, letras, fotos, textos y qué secciones aparecen y en qué orden. La compartes por WhatsApp con un enlace y un QR, <b>tus invitados confirman desde su celular</b> y tú ves quién viene y cuántos son, en tiempo real. Sin imprenta y sin que nadie instale nada.',
+  para: [['Bodas, XV años y graduaciones', 'Cada invitado recibe su enlace y confirma solo los lugares que le reservaste.'], ['Bautizos, comuniones, baby showers y cumpleaños', 'Una invitación bonita con el mapa para llegar, y sabes quién viene sin perseguir a nadie.'],
+    ['Posadas, fiestas y eventos con registro', 'Una página con los datos: la gente aparta su lugar en segundos y en la puerta escaneas su QR.'], ['Empresas, escuelas y comunidades', 'Lanzamientos, cenas, ceremonias y congresos, con lista de invitados y control en la entrada.']] })}
 
 <section class="t-sec" id="como-funciona"><div class="marco">
   <div class="cab rv"><span class="etiqueta">Cómo funciona</span><h2 class="h2">Cuatro pasos y listo</h2></div>
@@ -310,9 +311,11 @@ ${clave === 'organizadores' ? `
 </div></section>` : `
 <section class="t-sec suave"><div class="marco">
   <div class="cab rv"><span class="etiqueta">Beneficios</span><h2 class="h2">Por qué Brindi</h2></div>
-  <ul class="br-ben">${[['💌', 'Se ve increíble', 'Diseños de autor —un sobre que se abre, un arco floral, una portada de revista— que haces tuyos sin saber de diseño.'],
-    ['⚡', 'La mandas en segundos', 'Un enlace y un QR para todos, o uno personal por invitado listo para WhatsApp.'], ['🌱', 'Cero impresión', 'Sin imprenta ni mensajería. Si cambia un dato, lo corriges y todos lo ven al instante.'],
-    ['✅', 'Sabes quién viene', 'Quién confirma, cuántos son y qué comen, en tiempo real. Con fecha límite y lista de quién falta.'], ['👪', 'Nadie lleva de más', 'Cada invitado confirma solo los lugares que le reservaste.'],
+  <ul class="br-ben">${[['💌', 'Se ve increíble', '7 diseños de autor (un sobre que se abre, un arco floral, una portada de revista, flores de acuarela) con 21 paletas y 13 tipografías. Los haces tuyos sin saber de diseño.'],
+    ['🎉', 'A la medida de tu evento', 'Padrinos, vals, misa, itinerario, vestimenta, mesa de regalos, hospedaje, transporte o secciones libres: pones las que tu evento necesita, en el orden que quieras.'],
+    ['⚡', 'La mandas en segundos', 'Un enlace y un QR para todos, o uno personal por invitado listo para WhatsApp. Si cambia un dato, lo corriges y todos lo ven al instante.'],
+    ['✅', 'Sabes quién viene', 'Quién confirma, cuántos son y qué comen, en tiempo real. Cada invitado confirma solo los lugares que le reservaste.'],
+    ['📸', 'Álbum de fotos con QR', `Tus invitados escanean un QR y suben sus fotos desde su celular. Tú eliges cuáles se ven y las descargas todas. Dura 6 meses${extras.find(x => x.slug === 'brindi-album') ? ` · ${precio(extras.find(x => x.slug === 'brindi-album').prod)} o incluido en Premium` : ''}.`],
     ['🎟️', 'Entrada ordenada', 'En Premium, cada invitado trae su pase con QR y tu equipo lo escanea en la puerta.']].map(([i, t, d], k) => `<li class="rv" style="--d:${(k % 3) * .05}s"><span aria-hidden="true">${i}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ul>
 </div></section>`}
 
@@ -356,7 +359,7 @@ ${grupos.length ? `<section class="t-sec" id="complementos"><div class="marco">
 </div></section>` : ''}
 
 ${aLaVenta ? seccionCompra({ titulo: clave === 'organizadores' ? 'Compra tu paquete' : '¿Ya la creaste? Paga aquí', intro: 'Usa el mismo correo de tu cuenta de Brindi y el plan se activa solo. ¿Todavía no la haces? <a href="' + APP + '">Créala gratis primero</a>: pagas al publicar.',
-  pasos: [['Eliges tu plan', 'Y si quieres, le sumas complementos en la misma compra.'], ['Pagas con tarjeta u OXXO', 'Un solo pago, sin mensualidades.'], ['Te llega tu acceso por correo', 'Entras con un toque, sin contraseña.'], ['Terminas y publicas tu invitación', 'Y la compartes por WhatsApp.']],
+  pasos: [['Eliges tu plan', 'Y si quieres, le sumas complementos en la misma compra.'], ['Pagas con tarjeta u OXXO', 'Un solo pago, sin mensualidades.'], ['Te llega tu acceso por correo', 'Entras con el botón del correo o con tu correo y un código de 6 dígitos.'], ['Terminas y publicas tu invitación', 'Y la compartes por WhatsApp.']],
   garantias: ['Pago seguro con Stripe: nunca vemos tu tarjeta', 'Si no has publicado, te devolvemos tu dinero en los primeros 10 días', 'Soporte de personas por correo y WhatsApp'],
   form: `<form class="t-form t-compra" id="form-brindi" method="post" action="/api/checkout" novalidate${attrPlanesCarrito([...planes.map(x => x.prod), org])}>
     ${code ? `<input type="hidden" name="ref" value="${esc(code)}">` : ''}

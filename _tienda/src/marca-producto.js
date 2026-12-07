@@ -16,7 +16,7 @@ export const MARCAS = {
   'simulador-excoba': ['#0B7285', 'Simulador EXCOBA', 'Para la UAQ y la UG, [con las asignaturas de tu carrera.]', ['Preguntas **distintas** en cada intento', '**9** asignaturas', '**180** preguntas por examen']],
   'simulador-piense-ii': ['#B7791F', 'Simulador PIENSE II', 'Prepárate para el PIENSE II [de PrepaTec.]', ['Preguntas **distintas** en cada intento', '**4** pruebas', '**154** ejercicios en 2 h 35 min']],
   'simulador-prepa-ug': ['#2B8A3E', 'Simulador prepa UG', 'Prepárate para el EXANI-I [de la prepa de la UG.]', ['Preguntas **distintas** en cada intento', '**5** áreas', '**160** reactivos en 4.5 h']],
-  brindi: ['#8A2E4A', 'Brindi', 'Tu invitación digital, [lista en minutos.]', ['**6** diseños premium', 'Confirmaciones **al momento**', 'Pase con **QR**']],
+  brindi: ['#8A2E4A', 'Brindi', 'Tu invitación digital, [lista en minutos.]', ['**7** diseños de autor', 'Para **todo** tipo de evento', 'Álbum de fotos con **QR**']],
   cupo: ['#8A2E4A', 'Brindi eventos', 'Tu evento o posada, con registro [y entrada con QR.]', ['**Gratis** hasta 30 personas', 'Cover **sin comisión**', 'Check-in con **QR**']],
   brillo: ['#A3245E', 'Brillo', 'Tu salón en orden, [aunque no estés.]', ['Registro en **segundos**', 'Corte de caja **diario**', 'Prueba **7 días** gratis']],
   agenda: ['#05785A', 'Agenda', 'Tus clientes reservan solos, [a cualquier hora.]', ['Confirmación **al instante**', 'Recordatorios **automáticos**', 'Prueba **7 días** gratis']],
