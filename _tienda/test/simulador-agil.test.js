@@ -111,4 +111,11 @@ describe('simulador ágil', () => {
     expect(APP_CSS).toContain(':root[data-sim][data-tema="oscuro"] {');
     expect(APP_CSS).not.toMatch(/prefers-color-scheme: dark\) \{ \.sim-beca/);
   });
+
+  it('Mi perfil en compu: dos columnas y cerrar sesión en cada una', () => {
+    const pf = APP_JS.slice(APP_JS.indexOf('function perfil('), APP_JS.indexOf('function editarNombre('));
+    for (const x of ['sim-pf-grid', 'sim-pf-lado', 'sim-pf-cont', "salirHTML('sim-pf-salir-compu')", "salirHTML('sim-pf-salir-cel')", 'sim-pf-lista dos']) expect(pf, x).toContain(x);
+    expect(APP_CSS).toContain('@media (min-width: 1000px)');
+    expect(APP_CSS).toMatch(/\.sim-pf-grid \{ display: grid; grid-template-columns: 360px/);
+  });
 });

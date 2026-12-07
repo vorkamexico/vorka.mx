@@ -684,6 +684,8 @@
     ];
     h('<section class="sim-pf">' +
       '<button type="button" class="sim-pf-volver" id="pf-volver"><span aria-hidden="true">‹</span> Inicio</button>' +
+      // Celular: una columna. Compu: a la izquierda (fija) quién eres y tu cuenta; a la derecha recomendaciones y ecosistema.
+      '<div class="sim-pf-grid"><aside class="sim-pf-lado">' +
       '<div class="sim-pf-hero"><div class="sim-pf-lobo">' + lobo('feliz') + '</div><div class="sim-pf-quien"><h1>' + esc(nombre || 'Tu perfil') + '</h1><p>' + esc(YO.email || '') + '</p>' +
         '<span class="sim-pf-plan">' + (nombrePlan() !== 'Tu simulador' ? esc(nombrePlan()) + ' · ' : '') + (venceTxt() ? 'Acceso hasta el ' + esc(venceTxt()) : '') + '</span></div></div>' +
       '<div class="sim-pf-stats"><div><b class="num">' + ra + '</b><span>' + (ra === 1 ? 'día' : 'días') + ' de racha</span></div><div><b class="num">' + ok + '</b><span>de ' + lg.length + ' logros</span></div><div><b class="num">' + L.miles(L.preguntasDe(YO.historial)) + '</b><span>preguntas</span></div></div>' +
@@ -694,24 +696,29 @@
         fila({ href: '/tienda/cuenta/', ext: 1, i: vk('#6B2A85'), t: 'Mis compras y puntos', s: 'Tu cuenta de la tienda Vorka' }) +
       '</div>' +
       '<h2 class="sim-pf-h">Apariencia</h2>' + temaHTML() +
-      '<h2 class="sim-pf-h">Recomendado para ti</h2><div class="sim-pf-recos">' + claraHTML() + brindiHTML() + '</div>' +
+      salirHTML('sim-pf-salir-compu') +
+      '</aside><div class="sim-pf-cont">' +
+      '<h2 class="sim-pf-h sim-pf-h1">Recomendado para ti</h2><div class="sim-pf-recos">' + claraHTML() + brindiHTML() + '</div>' +
       '<h2 class="sim-pf-h">Invita y gana</h2><div id="reco-caja">' + recoHTML(PUNTOS) + '</div>' + regaloHTML() +
-      '<h2 class="sim-pf-h">Más de Vorka para ti</h2><div class="sim-pf-lista">' + eco.map(fila).join('') + '</div>' +
-      '<h2 class="sim-pf-h">Ayuda</h2><div class="sim-pf-lista">' +
+      '<h2 class="sim-pf-h">Más de Vorka para ti</h2><div class="sim-pf-lista dos">' + eco.map(fila).join('') + '</div>' +
+      '<h2 class="sim-pf-h">Ayuda</h2><div class="sim-pf-lista dos">' +
         fila({ href: WA_SOPORTE + '?text=' + encodeURIComponent('Hola Vorka, tengo una duda con mi ' + (CFG.examen ? 'Simulador ' + CFG.examen : 'simulador') + '.'), ext: 1, i: icono('chat'), t: 'Escríbenos por WhatsApp', s: 'Dudas con tu cuenta, tu acceso o tus pagos' }) +
         fila({ href: RUTA + '/resena', i: icono('estrella'), t: 'Deja tu reseña', s: 'Y te regalamos 20 % en otro producto' }) +
         fila({ href: '/legal/terminos/', ext: 1, i: icono('hoja'), t: 'Términos' }) +
         fila({ href: '/privacidad/', ext: 1, i: icono('candado'), t: 'Aviso de privacidad' }) +
       '</div>' +
-      '<div class="sim-pf-salir"><p>Tu cuenta funciona en hasta 2 dispositivos a la vez. Para entrar en otro, escribe tu correo y te mandamos un código.</p><button class="btn blanco" type="button" id="pf-salir">Cerrar sesión en este dispositivo</button></div>' +
-      '</section>');
+      salirHTML('sim-pf-salir-cel') +
+      '</div></div></section>');
     document.getElementById('pf-volver').onclick = function () { if (history.state && history.state.v === 'perfil') history.back(); else { try { history.replaceState(null, '', RUTA + '/'); } catch (e) { } inicio(); } };
-    document.getElementById('pf-salir').onclick = salir;
+    [].forEach.call(document.querySelectorAll('.pf-salir'), function (b) { b.onclick = salir; });
     document.getElementById('pf-lobo').onclick = function () { pantallaLobo(false); };
     document.getElementById('pf-logros').onclick = pantallaLogros;
     document.getElementById('pf-nombre').onclick = editarNombre;
     conectarReco();
     conectarClara();
+  }
+  function salirHTML(cl) {
+    return '<div class="sim-pf-salir ' + cl + '"><p>Tu cuenta funciona en hasta 2 dispositivos a la vez. Para entrar en otro, escribe tu correo y te mandamos un código.</p><button class="btn blanco pf-salir" type="button">Cerrar sesión en este dispositivo</button></div>';
   }
   // Del lobito o de los logros se regresa a donde estaba (el perfil o el inicio)
   function volverDeLobo() { if (location.hash === '#perfil') perfil(false); else inicio(); }
