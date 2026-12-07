@@ -53,6 +53,7 @@ const FAQ = [
   ['¿Cómo funciona para quien asiste y para quien organiza?', 'Tenemos un tutorial paso a paso para cada uno en <a href="https://os.vorka.mx/cupo/#/como-funciona/organizador">os.vorka.mx/cupo/#/como-funciona</a>. Quien asiste no descarga nada ni crea cuenta: abre la liga, aparta su lugar y muestra su QR en la puerta.'],
   ['¿Cómo funcionan las ligas de RP?', 'En tu evento entras a “RPs”, escribes el nombre de cada uno y le compartes su liga y su panel. Tú ves el ranking (registros, pagos y llegadas) y cada RP ve solo a su gente, sin correos ni teléfonos.'],
   ['¿Alguien puede entrar con el QR de otra persona?', 'No dos veces: el check-in muestra el nombre de cada entrada y no deja pasar el mismo QR otra vez. Y nadie saca la entrada de otra persona con solo su correo: se necesita su liga personal, su NIP o su correo.'],
+  ['¿Mis invitados pueden compartir sus fotos?', 'Sí, con el álbum de fotos ($149 por evento, también para eventos gratis). Imprimes el QR o lo mandas por WhatsApp; tus invitados lo escanean y suben sus fotos desde su celular, sin instalar nada. Tú eliges cuáles se ven y las descargas todas. Abre el día del evento, dura 6 meses y guarda hasta 200 fotos.'],
   ['¿Qué son los paquetes?', 'Cinco eventos Pro para usar en 12 meses, hasta 20 % más baratos que comprarlos sueltos. Los aplicas al publicar cada evento.'],
   ['¿Cómo lo uso después de pagar?', 'Te llega un correo con el botón para entrar a tus eventos. Al publicar tu evento eliges usar tu evento Pro; si ya está publicado, lo activas desde el evento.'],
   ['¿Y para una boda o XV años?', 'Para una boda, XV años o bautizo, donde la invitación es parte del recuerdo, Brindi también hace <a href="/tienda/brindi/">invitaciones con diseño</a> y confirmación por invitado. La página de evento con registro es para posadas, fiestas, Halloween, networking y talleres.'],
@@ -63,9 +64,11 @@ export async function paginaCupo(env, req, url) {
   const { code, cookie } = await refDeVisita(env, req, url);
   const niveles = (await Promise.all(NIVELES.map(async n => ({ ...n, prod: await productoPorSlug(env, n.slug) })))).filter(n => n.prod);
   const paquetes = (await Promise.all(PAQUETES.map(async x => ({ ...x, prod: await productoPorSlug(env, x.slug) })))).filter(x => x.prod);
+  // Complemento por evento (también para eventos gratis): el álbum de fotos con QR
+  const album = await productoPorSlug(env, 'cupo-album').then(prod => prod ? { slug: 'cupo-album', prod } : null);
   const rec = niveles.find(n => n.recomendado) || niveles[0];
   if (rec && !BOT.test(req.headers.get('user-agent') || '')) await registrarAnalitica(env, 'view_product', { product_id: rec.prod.id, ref_code: code }, req);
-  const todos = [...niveles, ...paquetes];
+  const todos = [...niveles, ...paquetes, ...(album ? [album] : [])];
   const elegido = todos.some(x => x.slug === url.searchParams.get('plan')) ? url.searchParams.get('plan') : rec?.slug;
   const error = url.searchParams.get('error') || '';
   const desde = niveles.length ? Math.min(...niveles.map(n => n.prod.precio_centavos)) : null;
@@ -122,6 +125,8 @@ ${barraCompra({ titulo: 'Brindi eventos', detalle: `Gratis hasta 30 personas · 
       <ul>${PRO.map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul></article>
   ${paquetes.length ? `<div class="cu-paq"><div><span class="etiqueta">Paquetes de 5 eventos</span><h3>Si haces eventos seguido, hasta 20 % menos</h3><p>Todo lo de Pro en cada evento, para usar en 12 meses.</p></div>
     <div class="cu-paq-l">${paquetes.map(x => `<a class="cu-nivel" href="?plan=${x.slug}#comprar" data-plan="${x.slug}"><span><b>${x.nombre}</b><small>${x.texto}</small></span><b class="num">${precio(x.prod)}</b></a>`).join('')}</div></div>` : ''}
+  ${album ? `<div class="cu-paq" id="album"><div><span class="etiqueta">Para cualquier evento, también el gratis</span><h3>Álbum de fotos con QR</h3><p>Tus invitados escanean un QR y suben sus fotos desde su celular, sin instalar nada. Tú eliges cuáles se ven y las descargas todas. Dura 6 meses desde el día del evento, hasta 200 fotos.</p></div>
+    <div class="cu-paq-l"><a class="cu-nivel" href="?plan=cupo-album#comprar" data-plan="cupo-album"><span><b>Álbum de fotos</b><small>Pago único por evento</small></span><b class="num">${precio(album.prod)}</b></a></div></div>` : ''}
   </div>
 </div></section>
 
@@ -140,7 +145,8 @@ ${todos.length ? seccionCompra({ titulo: 'Activa Brindi Pro', intro: `¿Tu event
     ${code ? `<input type="hidden" name="ref" value="${esc(code)}">` : ''}
     <div class="t-campo"><label for="slug">¿Qué quieres comprar?</label><select id="slug" name="slug">
       <optgroup label="Brindi Pro (un evento)">${niveles.map(n => opcion({ ...n, etiqueta: `Hasta ${n.personas} personas` })).join('')}</optgroup>
-      ${paquetes.length ? `<optgroup label="Paquetes (5 eventos, 12 meses)">${paquetes.map(x => opcion({ ...x, etiqueta: x.nombre })).join('')}</optgroup>` : ''}</select></div>
+      ${paquetes.length ? `<optgroup label="Paquetes (5 eventos, 12 meses)">${paquetes.map(x => opcion({ ...x, etiqueta: x.nombre })).join('')}</optgroup>` : ''}
+      ${album ? `<optgroup label="Complemento">${opcion({ ...album, etiqueta: 'Álbum de fotos con QR (un evento)' })}</optgroup>` : ''}</select></div>
     <div class="t-campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></div>
     <div class="t-campo"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"><small class="t-ayuda">Aquí te llega tu acceso a Brindi eventos. Si ya tienes eventos, usa el mismo correo.</small></div>
     <div id="puntos-cupo"></div>

@@ -86,12 +86,12 @@ const GRUPOS_EXTRA = [
     ['brindi-extension-90', '90 días más en línea', 'Tu invitación y tu lista siguen disponibles 90 días más después del evento.'],
   ] },
   { titulo: '¿Quieres más funciones?', items: [
+    ['brindi-album', 'Álbum de fotos con QR', 'Tus invitados escanean un QR y suben sus fotos desde su celular, sin instalar nada. Tú eliges cuáles se ven y las descargas todas. Dura 6 meses · hasta 200 fotos. Sirve también con la invitación gratis.'],
     ['brindi-mejora-esencial', 'Subir de Íntimo a Esencial', 'Tu lista pasó de 150: llega hasta 300 invitados. Pagas solo la diferencia.'],
     ['brindi-mejora-celebracion', 'Subir de Esencial a Celebración', 'Para tener enlaces personales por invitado. Pagas solo la diferencia.'],
     ['brindi-mejora-premium', 'Subir de Celebración a Premium', 'Para tener pases con QR en la entrada. Pagas solo la diferencia.'],
     ['brindi-plantilla-premium', 'Diseño Gala', 'Usa el diseño Gala (glamour) sin cambiar de plan.'],
     ['brindi-musica', 'Música y mensaje de voz', 'Tu invitación suena al abrirla: elige una pieza de nuestra biblioteca o sube un mensaje de voz de hasta un minuto. Escucha el ejemplo de boda.'],
-    ['brindi-album', 'Álbum de invitados', 'El día del evento tus invitados suben sus fotos desde la invitación; tú eliges cuáles se ven y las descargas todas.'],
   ] },
   { titulo: '¿Prefieres que lo hagamos por ti?', items: [
     ['brindi-configuracion-asistida', 'Te ayudamos a configurarla', 'Una videollamada de 30 minutos: cargamos tu lista contigo y la dejamos lista.'],
@@ -139,7 +139,7 @@ const FAQ = [
   ['¿Cuánto tiempo está en línea?', 'Hasta 30 días después de la fecha de tu evento. Después mostramos un mensaje de agradecimiento y guardamos tus datos 90 días más para que los descargues; luego se borran. Puedes extenderlo con el complemento de 90 días.'],
   ['¿Qué pasa con los datos de mis invitados?', 'Solo tú los ves. Las invitaciones no aparecen en Google (salvo que tú lo actives) y los enlaces personales usan códigos aleatorios que no revelan nombres. No vendemos ni compartimos datos y puedes borrar todo cuando quieras. Lee el <a href="/legal/brindi/privacidad-invitados/">aviso de privacidad para invitados</a>.'],
   ['¿Tienen soporte?', 'Sí. Escríbenos desde la sección Ayuda de tu panel o a <a href="mailto:hola@vorka.mx">hola@vorka.mx</a>. En Premium te atendemos con prioridad. Si prefieres que lo hagamos contigo, existe la configuración asistida.'],
-  ['¿Mis invitados pueden compartir sus fotos?', 'Sí, con el álbum de invitados (incluido en Premium; complemento en Esencial y Celebración). Desde el día del evento, en la misma invitación aparece “Subir mis fotos”: no instalan nada. Tú revisas cada foto antes de que la vean los demás y al final descargas todas. Hasta 400 fotos por evento.'],
+  ['¿Mis invitados pueden compartir sus fotos?', 'Sí, con el álbum de fotos con QR: incluido en Premium y por $149 en cualquier otra invitación, también la gratis. Pones el QR en las mesas o lo mandas por WhatsApp, y desde el día del evento tus invitados suben sus fotos desde su celular o desde la misma invitación, sin instalar nada. Tú revisas cada foto antes de que la vean los demás y las descargas todas. Dura 6 meses y guarda hasta 200 fotos.'],
   ['¿Puedo ponerle música?', 'Sí, con el complemento Música y mensaje de voz ($99; incluido en Premium). Eliges una pieza de nuestra biblioteca (Canon en Re, marcha nupcial, vals, Gymnopédie y más, con licencia para usarse en invitaciones) o subes un mensaje de voz o una pieza tuya de hasta un minuto. Suena cuando tus invitados abren la invitación y tienen un botón para pausarla. Canciones comerciales no se pueden subir: necesitan permiso de sus autores.'],
   ['¿Sirve para eventos de empresa?', 'Sí: lanzamientos, posadas, congresos o cenas de gala. Con Premium controlas el acceso en la entrada. Para varios eventos al año, el paquete Organizador sale más barato.'],
 ];

@@ -164,7 +164,7 @@ describe('Brindi en la tienda', () => {
     expect(html).toContain('Diseño Gala · incluido en Premium o +$149 MXN en otro plan');
     // Gala no se ofrece junto con Premium (ya lo incluye)
     expect(html).toContain('value="brindi-plantilla-premium" data-precio="14900" data-incluido-en="brindi-premium"');
-    expect(html).toContain('value="brindi-album" data-precio="19900" data-incluido-en="brindi-premium"');
+    expect(html).toContain('value="brindi-album" data-precio="14900" data-incluido-en="brindi-premium"');
     expect(html).toContain('Álbum de fotos de tus invitados');
     expect(html).toContain('value="brindi-musica" data-precio="9900" data-incluido-en="brindi-premium"');
     expect(html).toContain('Escuchar ejemplo</a>');
