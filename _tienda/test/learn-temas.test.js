@@ -47,8 +47,8 @@ const TEMAS = [
     dice: { '/tienda/vuelve/': [/Apple Wallet/, /No manda WhatsApp/], '/tienda/agenda/': [/todavía no manda WhatsApp automáticos/, /lo mandas tú/],
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/cupo/': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 18,
-    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|cms\/uploads\/attachment\/file\/1047249|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx)\//,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 19,
+    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|cms\/uploads\/attachment\/file\/1047249|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.gob\.mx\/cms\/uploads\/attachment\/file\/1041076)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/learn/camino/como-elegir-carrera/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
       'como-hacer-tu-cv-sin-experiencia': '/voluntariado/', 'como-hacer-una-carta-de-motivos-para-una-beca': 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta',
@@ -58,7 +58,7 @@ const TEMAS = [
       'llave-mx-como-crearla': '/learn/herramientas/reducir-peso/', 'cartilla-servicio-militar': '/voluntariado/',
       'curp-biometrica': '/learn/herramientas/reducir-peso/',
       'seguro-imss-para-estudiantes': '/learn/herramientas/foto-tramites/', 'renovar-ine-2026': '/voluntariado/',
-      'como-rentar-un-departamento': '/tienda/clara/' },
+      'como-rentar-un-departamento': '/tienda/clara/', 'como-calcular-el-finiquito': '/tienda/clara/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/learn/herramientas/reducir-peso/': [/no pide cuenta/, /no se sube a Vorka/, /no hace el registro por ti/],
@@ -278,5 +278,27 @@ describe('Vorka Learn › Elegir tu camino: la aritmética de la guía de renta 
     // $12,000 ÷ 4 = $3,000; $3,000 + $3,000 = $6,000; con dos meses de depósito $12,000; con mudanza $8,000
     expect(12000 / 4).toBe(3000); expect(3000 + 3000).toBe(6000); expect(3000 + 3000 + 3000 + 3000).toBe(12000); expect(6000 + 2000).toBe(8000);
     for (const txt of ['$12,000 ÷ 4 = <b>$3,000</b>', '$3,000 del primer mes = <b>$6,000</b>', '$6,000 + $3,000 + $3,000 = <b>$12,000</b>', '$6,000 + $2,000 = <b>$8,000</b>']) expect(t).toContain(txt);
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: la aritmética de la guía del finiquito cuadra', () => {
+  const t = () => ARTICULOS_CAMINO.find(x => x.slug === 'como-calcular-el-finiquito').secciones.map(y => y.html).join(' ');
+  const r2 = n => Math.round(n * 100) / 100;
+  it('finiquito por renuncia (Daniela): $10,443.84', () => {
+    // Del 1 de julio de 2026 al 31 de enero de 2027 son 215 días; enero tiene 31
+    const dias = (Date.UTC(2027, 0, 31) - Date.UTC(2026, 6, 1)) / 864e5 + 1;
+    expect(dias).toBe(215);
+    const agui = r2(15 * 31 / 365 * 400), vac = r2(12 * 215 / 365 * 400), prima = r2(vac * 0.25);
+    expect([agui, vac, prima]).toEqual([509.59, 2827.4, 706.85]);
+    expect(r2(16 * 400 + agui + vac + prima)).toBe(10443.84);
+    for (const txt of ['$12,000 ÷ 30 = <b>$400</b>', '16 × $400 = <b>$6,400</b>', '15 × 31 ÷ 365 × $400 = <b>$509.59</b>', '12 × 215 ÷ 365 × $400 = <b>$2,827.40</b>',
+      '25 % de $2,827.40 = <b>$706.85</b>', '$6,400 + $509.59 + $2,827.40 + $706.85 = <b>$10,443.84</b>']) expect(t()).toContain(txt);
+  });
+  it('liquidación por despido (Jorge): $59,509.59, y $13,909.59 si firmara renuncia; topes con el mínimo 2026', () => {
+    expect(r2(6400 + 509.59 + 5600 + 1400)).toBe(13909.59);
+    expect(r2(13909.59 + 3 * 12000 + 12 * 2 * 400)).toBe(59509.59);
+    expect(r2(315.04 * 2)).toBe(630.08); expect(r2(440.87 * 2)).toBe(881.74);
+    for (const txt of ['14 × $400 = <b>$5,600</b>', '3 × $12,000 = <b>$36,000</b>', '12 × 2 años × $400 = <b>$9,600</b>',
+      '$6,400 + $509.59 + $5,600 + $1,400 + $36,000 + $9,600 = <b>$59,509.59</b>', '<b>$13,909.59</b>', '$630.08', '$881.74']) expect(t()).toContain(txt);
   });
 });

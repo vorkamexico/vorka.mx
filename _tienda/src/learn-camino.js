@@ -50,6 +50,9 @@
 //    compra «Proceso para rentar casa o departamento» y Revista del Consumidor 428; CONDUSEF sobre fraudes en rentas, y
 //    Guardia Nacional CERT-MX) se revisó el 6 de diciembre de 2026. La renta entre particulares la regula el código civil
 //    de cada estado y la guía lo dice.
+//    La de cómo calcular el finiquito (LFT vigente, reforma DOF 14-05-2026: artículos 33, 47 a 50, 52, 79, 80, 87, 89, 162,
+//    486, 516, 518, 684-B y 684-E; tabla de salarios mínimos 2026 de la CONASAMI, y PROFEDET sobre renuncia y despido del 7
+//    de septiembre de 2026) se revisó el 7 de diciembre de 2026. El salario mínimo de 2027 no estaba publicado ese día.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -174,10 +177,14 @@ const F = {
   profecoRevista428: { nombre: 'PROFECO, Revista del Consumidor 428: vender, comprar o rentar un inmueble (octubre de 2012)', url: 'https://bibliotecadelconsumidor.profeco.gob.mx/media/revistas/RC-428%20Octubre%202012.pdf' },
   condusefRentar: { nombre: 'CONDUSEF: ¿Buscas rentar?, ¡cuídate de un fraude! (17 de julio de 2020)', url: 'https://www.gob.mx/condusef/articulos/97865' },
   gnVictima: { nombre: 'Guardia Nacional, CERT-MX: Recomendaciones en caso de ser víctima de un ciberdelito (2 de julio de 2024)', url: 'https://www.gob.mx/gncertmx/articulos/recomendaciones-en-caso-de-ser-victima-de-un-ciberdelito' },
+  // Finiquito y liquidación (revisadas el 7 de diciembre de 2026)
+  lftFiniquito: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 33, 47, 48, 49, 50, 52, 79, 80, 87, 89, 162, 486, 516, 518, 684-B y 684-E), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+  profedetRenuncia: { nombre: 'PROFEDET: ¿Sabes cuáles son tus derechos en caso de renuncia o despido injustificado? (7 de septiembre de 2026)', url: 'https://www.gob.mx/profedet/articulos/sabes-cuales-son-tus-derechos-en-caso-de-renuncia-o-despido-injustificado' },
+  conasami2026: { nombre: 'CONASAMI: Tabla de salarios mínimos generales y profesionales vigentes a partir del 1 de enero de 2026', url: 'https://www.gob.mx/cms/uploads/attachment/file/1041076/Tabla_de_Salarios_M_nimos_2026.pdf' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', finiquito: 'como-calcular-el-finiquito' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -302,6 +309,13 @@ const LLAMADO = {
     texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
     puntos: ['El resumen de tu mes, para ver cuánto te queda después de la renta y los servicios.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago.', 'Con Clara Pro: metas de ahorro con fecha, por ejemplo para juntar tu depósito, y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
     nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
+  // Clara para quien cambia de trabajo: que el finiquito alcance hasta el primer sueldo nuevo (mismos datos de su ficha, src/clara.js)
+  claraFiniquito: llamadoProducto({ etiqueta: 'Haz que tu finiquito te alcance con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Te cae el finiquito y quieres que dure hasta tu próximo sueldo?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['El resumen de tu mes, para ver cuánto te queda mientras llega el trabajo nuevo.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera ni legal.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
@@ -1641,9 +1655,131 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.ccfRenta, F.profecoRenta, F.profecoRevista428, F.condusefRentar, F.gnVictima, F.lfpcInmuebles],
     relacionadas: [S.papeles, S.seguro, S.afore],
   },
+  // =============== 19. Cómo calcular el finiquito (Clara) ===============
+  // Revisada el 7 de diciembre de 2026: LFT vigente (reforma DOF 14-05-2026): artículo 33 (no se renuncia a lo devengado;
+  // convenio por escrito y ratificado), 47 (aviso escrito de despido; sin aviso se presume injustificado), 48 (tres meses o
+  // reinstalación; salarios vencidos hasta 12 meses), 49 y 50 (20 días por año cuando el patrón no reinstala), 52 (si te
+  // separas por culpa del patrón, indemnización del 50), 79 y 80 (vacaciones proporcionales y prima), 87 (aguinaldo
+  // proporcional), 89 (salario base de indemnizaciones; mensual entre 30), 162 y 486 (prima de antigüedad: 12 días por año,
+  // tope de dos salarios mínimos; por renuncia solo con 15 años), 516 y 518 (un año y dos meses para reclamar), 684-B y 684-E
+  // (conciliación obligatoria y asesoría gratuita). Salarios mínimos 2026 de la CONASAMI ($315.04 y $440.87). PROFEDET, 7 de
+  // septiembre de 2026 (qué incluye el finiquito por renuncia y la liquidación; documentos para la primera visita; servicios
+  // gratuitos). La LFT no fija en cuántos días se paga el finiquito: se dice. Cómo se cuenta la prima de antigüedad en años
+  // incompletos no se afirma: el ejemplo usa años completos. La carta de renuncia, la lista de revisión y pedir el desglose
+  // por escrito son consejo nuestro y se dicen así. Personas y cifras de los ejemplos: inventadas.
+  {
+    slug: S.finiquito, llamado: 'claraFiniquito', actualizado: '2026-12-07', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo calcular el finiquito si renuncias o te despiden',
+    descripcion: 'Calcula tu finiquito o tu liquidación con fórmulas y dos ejemplos, revisa el recibo antes de firmar y sabe qué hacer si no te pagan.',
+    h1: 'Cómo calcular el finiquito: por renuncia, por despido y cuándo te toca liquidación',
+    lead: 'Si renuncias, te toca el <b>finiquito</b>: lo que ya ganaste y no te han pagado (días trabajados, aguinaldo, vacaciones y prima vacacional proporcionales). Si te despiden sin causa justificada, además te toca la <b>liquidación</b>: tres meses de salario y la prima de antigüedad. Aquí haces la cuenta con tu propio sueldo, en cinco pasos, y revisas el recibo antes de firmar.',
+    secciones: [
+      { h2: '¿Qué incluye el finiquito?', html: caja('Lo esencial', ul([
+          'El finiquito te toca <b>siempre</b>, renuncies o te despidan: es dinero que ya ganaste.',
+          'La liquidación se suma solo si te despiden sin causa justificada.',
+          'No firmes nada en blanco ni un recibo con montos que no entiendes: pide el desglose.',
+          'Si no te pagan, la asesoría de la PROFEDET es <b>gratis</b>. Tienes <b>dos meses</b> si te despidieron y un año para lo demás.',
+        ]))
+        + p('Según la PROFEDET, cuando renuncias el finiquito incluye la parte proporcional de:')
+        + ul([
+          '<b>Aguinaldo</b>: 15 días de salario por año, por lo menos, en proporción al tiempo trabajado (Ley Federal del Trabajo, artículo 87).',
+          '<b>Vacaciones</b> que no tomaste y su <b>prima vacacional</b>, de por lo menos 25 % (artículos 79 y 80).',
+          '<b>Prima de antigüedad</b>, solo si tienes <b>15 años o más</b> en ese trabajo (artículo 162).',
+          'Las <b>prestaciones de tu contrato</b>, como vales o fondo de ahorro.',
+        ])
+        + p('Suma también los <b>días trabajados</b> que todavía no te pagan, por ejemplo tu última quincena incompleta. La ley dice que nadie puede renunciar a los salarios ya ganados (artículo 33), aunque firme un papel que diga lo contrario.') },
+
+      { h2: '¿Cuál es la diferencia entre finiquito y liquidación?', html: tabla(['', 'Finiquito', 'Liquidación'], [
+          ['Cuándo te toca', 'Siempre que termina el trabajo: renuncia, fin de contrato, despido.', 'Cuando te despiden sin causa justificada, o te vas por culpa del patrón.'],
+          ['Qué incluye', 'Días trabajados, aguinaldo, vacaciones y prima vacacional proporcionales.', 'El finiquito <b>más</b> tres meses de salario y la prima de antigüedad.'],
+          ['Prima de antigüedad', 'Solo con 15 años o más.', 'Sí, sin importar cuántos años tengas: 12 días de salario por año.'],
+          ['Artículos de la ley', '33, 79, 80, 87 y 162.', '48, 50, 52 y 162.'],
+        ], 'Ley Federal del Trabajo y PROFEDET.')
+        + p('Hay un extra que casi nadie menciona: <b>20 días de salario por cada año</b> trabajado. Se suma cuando el patrón se niega a reinstalarte en los casos que permite la ley (artículos 49 y 50) o cuando tú te separas por una falta del patrón, como que te baje el sueldo o te maltrate (artículo 52). Si es tu caso, que la PROFEDET haga la cuenta contigo.') },
+
+      { h2: '¿Cómo calcular mi finiquito paso a paso?', html: p('Necesitas tu recibo de nómina, la fecha en que entraste y tu último día. Haz la cuenta con lápiz o en la calculadora del celular:')
+        + ol([
+          ['Saca tu salario diario', 'Si te pagan por mes, divide entre 30; si te pagan por semana, entre 7 (artículo 89). Ejemplo: $12,000 ÷ 30 = $400 al día.'],
+          ['Días trabajados sin pagar', 'Cuenta los días desde tu último pago hasta tu último día y multiplícalos por tu salario diario.'],
+          ['Aguinaldo proporcional', '15 × días trabajados en el año ÷ 365 × salario diario. Cuenta desde el 1 de enero, o desde que entraste si fue este año. Si tu contrato da más de 15 días, usa ese número.'],
+          ['Vacaciones', 'Si no has cumplido el año: 12 × días trabajados ÷ 365 × salario diario. Si ya lo cumpliste y no tomaste tus días, te los deben completos según la tabla de la ley. Resta los días que ya disfrutaste.'],
+          ['Prima vacacional', '25 % de lo que salió en el paso 4, o el porcentaje de tu contrato si es mayor.'],
+        ])
+        + p(`Suma los pasos 2 a 5 y agrega lo que te deba tu empresa por contrato. ¿Cuántos días de vacaciones te tocan según tus años? Están en ${a(r(S.vacaciones), 'la guía de vacaciones')}.`)
+        + ejemplo('Daniela tiene 21 años, gana $12,000 al mes en una tienda y entró el 1 de julio de 2026. Ya cobró su aguinaldo de 2026, no ha tomado vacaciones y renuncia con último día el 31 de enero de 2027. Le deben la segunda quincena de enero.', ul([
+            'Salario diario: $12,000 ÷ 30 = <b>$400</b>.',
+            'Días sin pagar: 16 × $400 = <b>$6,400</b>.',
+            'Aguinaldo de 2027 (31 días de enero): 15 × 31 ÷ 365 × $400 = <b>$509.59</b>.',
+            'Vacaciones (215 días trabajados): 12 × 215 ÷ 365 × $400 = <b>$2,827.40</b>.',
+            'Prima vacacional: 25 % de $2,827.40 = <b>$706.85</b>.',
+            'Finiquito: $6,400 + $509.59 + $2,827.40 + $706.85 = <b>$10,443.84</b>, antes de impuestos.',
+          ]))
+        + p('Una parte puede llevar retención de ISR. Tu recibo debe decir cuánto te retienen y por qué concepto.') },
+
+      { h2: '¿Cuánto me toca de liquidación si me despiden?', html: p('Si te despiden sin causa justificada, puedes pedir que te regresen a tu trabajo o que te indemnicen con <b>tres meses de salario</b> (artículo 48). A eso se suman la <b>prima de antigüedad</b> y tu finiquito.')
+        + p('La prima de antigüedad es de <b>12 días de salario por cada año</b> trabajado (artículo 162). Para calcularla, el salario tiene tope: <b>el doble del salario mínimo</b> (artículo 486). En 2026 el mínimo es de <b>$315.04</b> al día, así que el tope es $630.08; en la zona libre de la frontera norte, el mínimo es de <b>$440.87</b> y el tope, $881.74. El salario mínimo cambia el 1 de enero: revisa el de 2027 cuando lo publique la CONASAMI.')
+        + ejemplo('Jorge tiene 24 años, gana $12,000 al mes y entró el 1 de febrero de 2025. Lo despiden sin aviso por escrito con último día el 31 de enero de 2027: dos años exactos. Ya tomó sus vacaciones del primer año, no las del segundo, y le deben la segunda quincena de enero.', ul([
+            'Días sin pagar: 16 × $400 = <b>$6,400</b>.',
+            'Aguinaldo de 2027: 15 × 31 ÷ 365 × $400 = <b>$509.59</b>.',
+            'Vacaciones del segundo año: 14 × $400 = <b>$5,600</b>. Prima vacacional: 25 % = <b>$1,400</b>.',
+            'Tres meses de salario: 3 × $12,000 = <b>$36,000</b>.',
+            'Prima de antigüedad: 12 × 2 años × $400 = <b>$9,600</b>. Su salario no pasa el tope, así que se usa completo.',
+            'Total: $6,400 + $509.59 + $5,600 + $1,400 + $36,000 + $9,600 = <b>$59,509.59</b>, antes de impuestos.',
+          ])
+          + p('Si Jorge firmara una renuncia en lugar de reclamar el despido, solo le tocarían los primeros cuatro conceptos: <b>$13,909.59</b>. Por eso no se firma una renuncia que no escribiste tú.'))
+        + p('Dos detalles que suben la cuenta: para las indemnizaciones se usa el salario con la parte proporcional de tus prestaciones, no solo el sueldo base (artículos 84 y 89), y si llegas a juicio y el patrón no prueba la causa, también te deben los salarios que dejaste de cobrar, <b>hasta por 12 meses</b> (artículo 48).') },
+
+      { h2: '¿Cómo saber si me despidieron justificadamente?', html: p('La ley tiene una lista de causas para despedir sin pagar indemnización, como faltar <b>más de tres veces en 30 días</b> sin permiso ni causa, cometer faltas de honradez, presentarte borracho o desobedecer sin justificación (artículo 47). Si no hay una de esas causas, el despido es injustificado.')
+        + p('Lo más importante: el patrón tiene que darte un <b>aviso por escrito</b> con la conducta y las fechas que motivan el despido. Si no te lo da, la ley <b>presume que el despido fue injustificado</b>, salvo que el patrón pruebe lo contrario. Y el plazo para reclamar no empieza a correr hasta que recibas ese aviso (artículo 47).')
+        + nota('Si te dicen «mejor renuncia y así no te queda mal en tu historial», es una forma de ahorrarse la liquidación. Antes de firmar, llama a la PROFEDET.') },
+
+      { h2: '¿Qué revisar antes de firmar el finiquito?', html: p('Esta lista es consejo nuestro. Úsala con el recibo en la mano:')
+        + ul([
+          'Que <b>cada concepto</b> venga por separado: días trabajados, aguinaldo, vacaciones, prima vacacional y, si aplica, indemnización y prima de antigüedad.',
+          'Que el salario diario con el que calcularon sea el tuyo y que tus fechas de entrada y salida estén bien.',
+          'Que el total cuadre con tu cuenta del paso a paso. Si no cuadra, pregunta concepto por concepto.',
+          'Que no diga «renuncia voluntaria» si en realidad te despidieron.',
+          'Que no haya hojas en blanco ni espacios vacíos. Pide <b>copia</b> de todo lo que firmes.',
+          'Si te pagan con cheque o transferencia, que la fecha y el monto del recibo coincidan con lo que recibes.',
+        ])
+        + p('Un convenio de terminación es válido si es por escrito, dice qué se paga y por qué, y se ratifica ante el Centro de Conciliación. Si incluye que renuncias a derechos que te da la ley, esa parte se puede reclamar (artículo 33).') },
+
+      { h2: '¿Cómo hacer una carta de renuncia?', html: p('Si tú decides irte, entrega tu renuncia por escrito, con dos copias: una se queda en la empresa y en la otra te firman de recibido. Este modelo es consejo nuestro; cambia los datos entre corchetes:')
+        + caja('Carta de renuncia para copiar', p('[Ciudad], a [fecha]<br>[Nombre de la empresa]<br>At’n: [nombre de tu jefa o jefe, o de Recursos Humanos]')
+          + p('Por medio de la presente, yo, [tu nombre completo], que me desempeño como [puesto] desde el [fecha de entrada], presento mi renuncia voluntaria a mi empleo, con efectos a partir del [último día de trabajo].')
+          + p('Solicito que se me entregue el finiquito con el desglose de los conceptos que me corresponden por ley: días trabajados, parte proporcional de aguinaldo, vacaciones y prima vacacional, así como mi constancia de empleo.')
+          + p('Agradezco la oportunidad de trabajar con ustedes.<br>Atentamente,<br>[Firma]<br>[Nombre completo]'))
+        + p('Pon la fecha real y nunca firmes una renuncia sin fecha o con datos en blanco: alguien más los podría llenar después.') },
+
+      { h2: '¿Cuánto tiempo tienen para pagarme mi finiquito?', html: p('La Ley Federal del Trabajo <b>no fija un número de días</b> para pagar el finiquito. Consejo nuestro: pide por escrito la fecha de pago y el desglose desde que entregas tu renuncia.')
+        + p('Lo que sí fija la ley es cuánto tiempo tienes tú para reclamar:')
+        + tabla(['Qué reclamas', 'Plazo'], [
+          ['Te despidieron y quieres liquidación o volver a tu trabajo', '<b>Dos meses</b> desde el día siguiente al despido (artículo 518).'],
+          ['Finiquito, aguinaldo, vacaciones u otras prestaciones', '<b>Un año</b> desde que te las debían pagar (artículo 516).'],
+        ], 'Ley Federal del Trabajo. El plazo por despido se suspende mientras dura la conciliación.') },
+
+      { h2: '¿Qué hago si no me pagan mi finiquito?', html: ol([
+          ['Pídelo por escrito', 'Un correo o un mensaje a Recursos Humanos con tu fecha de salida, los conceptos y el monto que calculaste. Guarda la respuesta.'],
+          ['Llama o ve a la PROFEDET', 'La Procuraduría Federal de la Defensa del Trabajo te orienta, hace la cuenta contigo y te puede representar, <b>gratis</b>. Lleva identificación oficial, el nombre de tu patrón, la dirección del trabajo y tu recibo de nómina si lo tienes. Publica los teléfonos 800 911 7877 y 800 717 2942.'],
+          ['Pide la conciliación', 'Antes de demandar, la ley obliga a pasar por el Centro de Conciliación (federal o de tu estado). Ahí también te dan asesoría gratuita sobre tus derechos y tus plazos (artículos 684-B y 684-E).'],
+          ['Si no hay acuerdo, demanda', 'Con la constancia de no conciliación puedes ir al tribunal laboral. La PROFEDET te puede representar.'],
+        ])
+        + p('Guarda desde hoy tus recibos de nómina, tu contrato y cualquier mensaje sobre tu salida. Sin papeles, reclamar es mucho más difícil.') },
+    ],
+    faq: [
+      { p: '¿Cuánto me toca de finiquito si renuncio?', r: 'Los días trabajados sin pagar, más la parte proporcional de aguinaldo, vacaciones y prima vacacional. La prima de antigüedad solo te toca por renuncia si tienes 15 años o más. Con un sueldo de $12,000 al mes y siete meses trabajados, salen unos $10,400 si te deben media quincena.' },
+      { p: '¿Si renuncio me pagan mis vacaciones?', r: 'Sí. Las vacaciones que no tomaste se pagan en el finiquito: completas si ya cumpliste el año y proporcionales si no (artículo 79 de la Ley Federal del Trabajo), más la prima vacacional.' },
+      { p: '¿Finiquito y liquidación es lo mismo?', r: 'No. El finiquito es lo que ya ganaste y te toca siempre. La liquidación es una indemnización que se suma cuando te despiden sin causa justificada: tres meses de salario y la prima de antigüedad.' },
+      { p: '¿Es mejor renunciar antes o después del aguinaldo?', r: 'El aguinaldo te toca de todos modos: si te vas antes del 20 de diciembre, te deben la parte proporcional en el finiquito (artículo 87). Si te quedas hasta después, lo cobras completo con tu nómina. Lo que cambia es solo cuándo llega el dinero.' },
+      { p: '¿Cuánto tiempo tienen para pagarme mi finiquito?', r: 'La ley no fija un número de días. Tú tienes un año para reclamar el finiquito y dos meses si te despidieron y quieres liquidación. Pide la fecha de pago por escrito.' },
+      { p: '¿Me pueden obligar a firmar mi renuncia?', r: 'No. Si te despiden, el patrón debe darte un aviso por escrito con el motivo; sin ese aviso, la ley presume que el despido fue injustificado. Si te presionan para firmar, pide asesoría gratuita en la PROFEDET antes.' },
+    ],
+    fuentes: [F.lftFiniquito, F.profedetRenuncia, F.profedet, F.conasami2026],
+    relacionadas: [S.vacaciones, S.papeles, S.cv],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, a los Centros de Conciliación ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
