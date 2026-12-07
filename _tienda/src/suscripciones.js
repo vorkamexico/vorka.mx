@@ -305,6 +305,27 @@ export async function portalApp(env, email, app, volver) {
   return { url: p.url };
 }
 
+// Reintentar el cobro de una suscripción atrasada (past_due) con la tarjeta que ya tiene, sin esperar al reintento automático
+// de Stripe (por ejemplo, la persona ya puso saldo). Cobra solo la factura abierta de ESA suscripción; nunca crea un cargo nuevo.
+// El webhook invoice.paid pone la suscripción al día. Devuelve { pagada } o { pagada: false, mensaje } (tarjeta rechazada).
+export async function reintentarPagoApp(env, email, app) {
+  email = String(email || '').trim().toLowerCase();
+  const v = await vigente(env, email, app);
+  if (!v) return { pagada: false, mensaje: 'No encontramos una suscripción activa con este correo.' };
+  if (v.metodo === 'transferencia') return { pagada: false, transferencia: true, mensaje: 'Tu plan se paga por transferencia: manda tu comprobante a hola@vorka.mx.' };
+  if (v.estado !== 'past_due') return { pagada: true, al_dia: true };
+  const fs = await llamar(env, 'GET', `/invoices?subscription=${encodeURIComponent(v.id)}&status=open&limit=3`);
+  const f = (fs.data || [])[0];
+  if (!f) return { pagada: false, mensaje: 'No hay un cobro pendiente. Recarga en un minuto.' };
+  try {
+    const r = await llamar(env, 'POST', `/invoices/${f.id}/pay`, {});
+    return r.status === 'paid' ? { pagada: true, monto_centavos: r.amount_paid } : { pagada: false, mensaje: 'El banco no confirmó el cobro. Intenta en unos minutos o actualiza tu tarjeta.' };
+  } catch (e) {
+    const rechazo = e.code === 'card_declined' || /declin|insufficient|rechaz/i.test(e.message);
+    return { pagada: false, mensaje: rechazo ? 'Tu banco rechazó el cobro otra vez. Revisa que la tarjeta tenga saldo o usa otra en «Actualizar tarjeta».' : 'No se pudo hacer el cobro ahora. Intenta en unos minutos o actualiza tu tarjeta.', liga: f.hosted_invoice_url || null };
+  }
+}
+
 // La app borró la cuenta de esa persona (por ejemplo, Clara › Borrar mi cuenta): ya no se le vuelve a cobrar.
 // Se cancela al final del periodo que ya pagó (no hay cobro nuevo ni reembolso automático; los reembolsos siguen su política).
 // Solo la suscripción propia de la app: un paquete que abre otras apps no se toca (motivo 'paquete').
