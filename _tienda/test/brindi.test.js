@@ -192,7 +192,12 @@ describe('Brindi en la tienda', () => {
       expect(h, k).toContain('id="guia"');
     }
     expect(xv).toContain('<link rel="canonical" href="https://vorka.mx/tienda/brindi/xv-anos/">');
-    expect(xv).toContain('<iframe src="https://os.vorka.mx/i/demo-xv"');
+    expect(xv).toContain('<iframe id="br-iframe" src="https://os.vorka.mx/i/demo-xv"');
+    // Guía por momentos, sin emojis, y tocar un diseño lo abre en el celular de la página
+    expect(xv).toContain('De hoy a la fiesta, así te acompaña');
+    expect(xv).toContain('class="br-cuando">Después</span>');
+    expect(xv).toContain('data-demo="https://os.vorka.mx/i/demo-pradera"');
+    expect(xv).not.toMatch(/<span aria-hidden="true">(💌|🎉|📸)<\/span>/);
     const org = await (await pedir('/tienda/brindi/organizadores/')).text();
     expect(org).toContain('<option value="brindi-paquete-organizador" data-precio="189900" selected');
     expect(org).toContain('Gana con tu liga');
