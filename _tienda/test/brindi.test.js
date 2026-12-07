@@ -39,7 +39,7 @@ describe('Brindi en la tienda', () => {
     expect(r.status).toBe(200);
     expect(r.headers.get('content-security-policy')).toContain("frame-src 'self' https://os.vorka.mx");
     const html = await r.text();
-    for (const t of ['$239 MXN', '$359 MXN', '$559 MXN', '$1,029 MXN', 'Hasta <b>150</b>', 'Hasta <b>600</b>', 'Recomendado', 'id="form-brindi"', 'value="brindi-celebracion" data-precio="55900" selected', '+100 invitados', '/i/demo-xv', 'QR de acceso', 'Powered by vorka.mx', 'FAQPage'])
+    for (const t of ['$239 MXN', '$359 MXN', '$559 MXN', '$1,029 MXN', 'hasta 150 invitados', 'hasta 600 invitados', 'Recomendado', 'id="form-brindi"', 'value="brindi-celebracion" data-precio="55900" selected', '+100 invitados', '/i/demo-xv', 'QR de acceso', 'Powered by vorka.mx', 'FAQPage'])
       expect(html, t).toContain(t);
     expect((await pedir('/tienda/brindi')).status).toBe(301);
     // Las páginas de los planes ocultos llevan a la ficha
@@ -150,7 +150,7 @@ describe('Brindi en la tienda', () => {
     expect(html).not.toMatch(/name="extra" value="brindi-mejora/);   // las mejoras no se suman a un plan nuevo
     // Una sola página: los precios de eventos con registro se ven y se compran aquí; /tienda/cupo/ redirige
     expect(html).toContain('id="precios-eventos"');
-    expect(html).toMatch(/<optgroup label="Eventos con registro \(un evento\)"><option value="cupo-pro-100"/);
+    expect(html).toMatch(/<optgroup label="Registro abierto \(un evento\)"><option value="cupo-pro-100"/);
     const vieja = await pedir('/tienda/cupo/?plan=cupo-pro');
     expect(vieja.status).toBe(301);
     expect(vieja.headers.get('location')).toBe('/tienda/brindi/?plan=cupo-pro#comprar');
@@ -161,9 +161,11 @@ describe('Brindi en la tienda', () => {
     env.DB.raw.exec("UPDATE products SET activo = 1 WHERE id LIKE 'prod_brindi_%'");
     const html = await (await pedir('/tienda/brindi/')).text();
     expect(html).toContain('id="barra-brindi"');
-    expect(html.match(/>Empezar gratis</g)).toHaveLength(4);
-    expect(html).toContain('¿Ya la creaste? Paga Premium aquí');
-    expect(html).toContain('¿Ya la creaste? Paga aquí');
+    // Calculadora: una tarjeta por respuesta, cada una lleva a crearla gratis y, si ya la creó, a pagar ese plan
+    expect(html.match(/>Créala gratis</g).length).toBeGreaterThanOrEqual(4);
+    expect(html).toContain('href="?plan=brindi-premium#comprar" data-plan="brindi-premium">¿Ya la armaste? Paga aquí');
+    expect(html).toContain('¿Ya la armaste? Paga aquí');
+    expect(html.match(/<article class="br-plan br-res[^"]*" id="plan-[^"]+" data-modo="[a-z]+">/g)).toHaveLength(1);   // solo se ve una
     expect(html).toContain('<details class="br-compl">');   // complementos plegados
     expect(html).toContain('href="https://soyimpacto.org/"');
     expect(html).toContain('Imprimir 200 invitaciones con sobre: desde $9,000 MXN');
@@ -241,7 +243,7 @@ describe('Brindi en la tienda', () => {
     expect(html).toContain('id="plan-gratis"');
     expect(html).toContain('Gratis hasta 50 invitados');
     expect(html).toContain('data-ver="gratis"');
-    expect(html).toContain('Publícala gratis para hasta 50 invitados');
+    expect(html).toContain('y hasta 50 con invitación');
     expect(html.indexOf('id="plan-gratis"')).toBeLessThan(html.indexOf('id="plan-brindi-intimo"'));
     expect(html.split('¿De verdad es gratis?').length - 1).toBe(2);   // visible y en las preguntas para Google
     expect(html).toContain('Invitación hecha gratis con Brindi');

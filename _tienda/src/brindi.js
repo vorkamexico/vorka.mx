@@ -87,7 +87,7 @@ const GRUPOS_EXTRA = [
     ['brindi-extension-90', '90 días más en línea', 'Tu invitación y tu lista siguen disponibles 90 días más después del evento.'],
   ] },
   { titulo: '¿Quieres más funciones?', items: [
-    ['brindi-album', 'Álbum de fotos con QR', 'Tus invitados escanean un QR y suben sus fotos desde su celular, sin instalar nada. Tú eliges cuáles se ven y las descargas todas. Dura 6 meses · hasta 200 fotos. Sirve también con la invitación gratis.'],
+    ['brindi-album', 'Álbum de fotos con QR', 'Tus invitados escanean un QR y suben sus fotos desde su celular, sin instalar nada. Tú eliges cuáles se ven y las descargas todas. Sigue abierto durante 6 meses · hasta 200 fotos. Sirve para cualquier evento: invitación, registro abierto o el gratis.'],
     ['brindi-mejora-esencial', 'Subir de Íntimo a Esencial', 'Tu lista pasó de 150: llega hasta 300 invitados. Pagas solo la diferencia.'],
     ['brindi-mejora-celebracion', 'Subir de Esencial a Celebración', 'Para tener enlaces personales por invitado. Pagas solo la diferencia.'],
     ['brindi-mejora-premium', 'Subir de Celebración a Premium', 'Para tener pases con QR en la entrada. Pagas solo la diferencia.'],
@@ -132,12 +132,12 @@ const FAQ = [
   ['¿Puedo probar antes de pagar?', `Sí. En <a href="${OS}/brindi/">os.vorka.mx/brindi</a> creas tu invitación gratis y la ves en vista previa. Solo pagas cuando la quieres publicar.`],
   ['¿Mis invitados tienen que instalar algo?', 'No. La invitación se abre en el navegador del celular desde WhatsApp, un mensaje o escaneando el QR. No necesitan cuenta.'],
   ['¿Cómo la comparto por WhatsApp?', 'Tú la mandas desde tu propio WhatsApp (Brindi no envía mensajes por ti): en tu panel tocas el ícono junto a cada invitado y el mensaje sale listo con su enlace personal (planes Celebración y Premium). También puedes mandar un enlace general a grupos.'],
-  ['¿Qué plan me conviene?', 'Según cuántos invitados tienes: hasta 150, Íntimo; hasta 300, Esencial. Para una boda, XV años o graduación, Celebración (hasta 600): cada invitado recibe su enlace y confirma sus lugares. Si son más de 600 o quieres controlar quién entra, Premium.'],
+  ['¿Qué plan me conviene?', 'Responde las dos preguntas de <a href="#planes">los precios</a> y te sale el tuyo. Para una invitación con lista, según cuántos invitados tienes: hasta 150, Íntimo; hasta 300, Esencial. Para una boda, XV años o graduación, Celebración (hasta 600): cada invitado recibe su enlace y confirma sus lugares. Si son más de 600 o quieres controlar quién entra, Premium.'],
   ['¿Puedo cambiar algo después de publicar?', 'Sí, cuantas veces quieras. Editas y tocas “Publicar cambios”; el enlace y los QR no cambian. Si cambia la fecha del evento, la actualizas igual y la vigencia se recalcula.'],
   ['¿Y si necesito más invitados?', 'Compras un paquete de +100 invitados y lo aplicas a tu evento desde Ajustes. O subes de plan pagando solo la diferencia.'],
   ['¿Cómo pago? ¿Hay reembolsos?', 'Pago único con tarjeta u OXXO, procesado por Stripe. Con tarjeta tu acceso llega al instante; en OXXO el pago se confirma hasta 1 día hábil después. Nunca vemos los datos de tu tarjeta. Si no has publicado ninguna invitación con tu plan, te devolvemos tu dinero completo si lo pides dentro de los 10 días naturales siguientes a la compra. Detalles en las <a href="/legal/brindi/">condiciones de Brindi</a>.'],
   ['¿Sirve para una posada o una fiesta abierta?', 'Sí. Para bodas, XV años, bautizos y aniversarios Brindi hace la invitación con diseño de autor y confirmación por invitado. Para una posada, una fiesta, un taller o un evento con cover, Brindi arma <a href="#eventos-abiertos">la página de tu evento</a>: registro en segundos, entrada con QR y cover directo a ti. Es gratis hasta 30 personas, y queda en tu misma cuenta junto con tus invitaciones.'],
-  ['¿Cuánto cuesta un evento con registro para más de 30 personas?', 'Un solo pago por evento según cuántos van, desde $99 MXN para hasta 100 personas (los demás niveles los ves arriba, en los precios de eventos con registro). Incluye entradas y recordatorios por correo, cobro de cover por transferencia, ligas para RPs y check-in con tu equipo. Si se te llena, subes de nivel desde tu evento.'],
+  ['¿Cuánto cuesta un evento con registro para más de 30 personas?', 'Un solo pago por evento según cuántos van, desde $99 MXN para hasta 100 personas (los demás los ves en <a href="#planes">Tu precio en dos preguntas</a>, eligiendo «Con registro abierto»). Incluye entradas y recordatorios por correo, cobro de cover por transferencia, ligas para RPs y check-in con tu equipo. Si se te llena, subes de nivel desde tu evento.'],
   ['¿Brindi cobra comisión por el cover de mi evento?', 'No. Las personas te pagan directo a ti, en la puerta o (con Pro) por transferencia o tu liga de pago, y tú confirmas cada pago con un toque. Brindi solo cobra el plan.'],
   ['¿Dónde veo todo lo que he hecho?', `En <a href="${OS}/brindi/">tu cuenta de Brindi</a>: ahí ves juntas tus invitaciones y tus eventos con registro, sigues quién confirmó o se registró y creas los que siguen con el mismo correo.`],
   ['¿Cómo uso un complemento?', 'Cómpralo con el mismo correo de tu cuenta de Brindi. Luego entra a tu invitación → Ajustes → “Aplicar un complemento” y toca “Aplicar a este evento”.'],
@@ -255,7 +255,7 @@ export async function paginaBrindi(env, req, url, clave = '') {
   const desde = planes.filter(p => p.prod).map(p => p.prod.precio_centavos).sort((a, b) => a - b)[0];
   const ahorroOrg = org && rec.prod ? rec.prod.precio_centavos * 5 - org.precio_centavos : 0;
   const error = url.searchParams.get('error') || '';
-  const elegido = url.searchParams.get('plan') || (V.plan === ORGANIZADOR && !org ? null : V.plan) || rec.slug;
+  const elegido = url.searchParams.get('plan') || (V.plan === ORGANIZADOR && !org ? null : V.plan) || (V.eventos && (ev.niveles.find(n => n.recomendado) || ev.niveles[0])?.slug) || rec.slug;
   const msgWa = `Hola, tengo dudas sobre Brindi para ${V.evento}.`;
   const ordenDemos = V.primero ? [...V.primero.map(s => DEMOS.find(d => d[0] === s)).filter(Boolean), ...DEMOS.filter(d => !V.primero.includes(d[0]))] : DEMOS;
   // Reseñas: las de todo Brindi (sus planes viven en /tienda/brindi/), en la página general y en cada tipo de evento
@@ -276,6 +276,23 @@ export async function paginaBrindi(env, req, url, clave = '') {
   const IR = V.eventos ? `${OS}/brindi/eventos?tema=${V.eventos}#/nuevo` : V.tipo ? conTipo(V.tipo) : APP;   // a dónde lleva «Créala gratis» en esta página
   // En el orden en que más se buscan (autocompletado de Google México, dic-2026)
   const ORDEN_V = ['xv-anos', 'bodas', 'cumpleanos', 'baby-shower', 'bautizo', 'primera-comunion', 'graduacion', 'posadas', 'organizadores'];
+  // Calculadora «Tu precio en dos preguntas»: cómo invitas (con lista o con registro abierto) y cuántas personas → una sola tarjeta
+  const crearInv = V.tipo ? conTipo(V.tipo) : APP, crearReg = `${appEventos}#/nuevo`;
+  const TARJ = {
+    inv: [...(gratis ? [{ id: 'gratis', nombre: 'Gratis', para: 'Para una reunión pequeña, sin tarjeta', n: String(gratis.max_invitados), items: ['Tu invitación con tu diseño y tus textos', 'Un enlace y un QR para compartir', 'Mapa para llegar', 'Tus invitados confirman desde su celular', 'Al pie dice «Invitación hecha gratis con Brindi»'] }] : []),
+      ...planes.map(p => ({ id: p.slug, nombre: p.nombre, para: p.para, n: p.invitados, items: p.items, prod: p.prod, rec: p.recomendado, pronto: !p.prod }))],
+    reg: [{ id: 'reg-gratis', nombre: 'Gratis', para: 'Para probar y eventos chicos', n: '30', items: EV_GRATIS.slice(1, 6) },
+      ...ev.niveles.map((x, i) => ({ id: x.slug, nombre: `Registro ${x.personas}`, para: x.para, n: x.personas, items: [i ? `Todo lo de Registro ${ev.niveles[i - 1].personas}, para más gente` : 'Todo lo del gratis, para más gente', ...EV_PRO.slice(0, 4)], prod: x.prod, rec: x.recomendado }))],
+  };
+  const pedido = url.searchParams.get('plan');
+  const modo = TARJ.reg.some(t => t.id === elegido) || (V.eventos && !TARJ.inv.some(t => t.id === pedido)) ? 'reg' : 'inv';
+  const defInv = TARJ.inv.some(t => t.id === elegido) ? elegido : rec.slug;
+  const defReg = TARJ.reg.some(t => t.id === elegido) ? elegido : (TARJ.reg.find(t => t.rec) || TARJ.reg[0]).id;
+  const tarjeta = (m, t) => `<article class="br-plan br-res${t.rec ? ' rec' : ''}" id="plan-${t.id}" data-modo="${m}"${m === modo && t.id === (m === 'inv' ? defInv : defReg) ? '' : ' hidden'}>${t.rec ? '<span class="br-sello">Recomendado</span>' : ''}
+    <div class="br-res-a"><span class="br-cuando">${m === 'inv' ? 'Invitación con lista' : 'Registro abierto'} · hasta ${t.n} ${m === 'inv' ? 'invitados' : 'personas'}</span><h3>${t.nombre}</h3><p class="br-para">${t.para}</p>
+    <p class="br-precio">${t.prod ? `<b>${precio(t.prod)}</b><small>un solo pago por evento</small>` : t.pronto ? '<b>Muy pronto</b>' : '<b>Gratis</b><small>sin tarjeta</small>'}</p>
+    <div class="br-res-b"><a class="btn tinta" href="${m === 'inv' ? crearInv : crearReg}" rel="noopener">${m === 'inv' ? 'Créala gratis' : 'Arma tu evento gratis'}</a>${t.prod ? `<a class="br-ya" href="?plan=${t.id}#comprar" data-plan="${t.id}">¿Ya la armaste? Paga aquí</a>` : `<small class="br-res-n">${t.pronto ? 'Ya puedes crearla y verla en vista previa.' : 'Si después necesitas más lugares, pagas solo la diferencia.'}</small>`}</div></div>
+    <ul>${t.items.map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul></article>`;
   const otras = Object.entries(VARIANTES).filter(([k]) => k && k !== clave).sort(([a], [b]) => (ORDEN_V.indexOf(a) + 1 || 99) - (ORDEN_V.indexOf(b) + 1 || 99));
   return pagina({ navActual: 'catalogo', entrar: { url: `${OS}/brindi/`, app: 'Brindi' },
     titulo: V.titulo, ruta, imagen: 'https://vorka.mx/assets/tienda/v3/brindi-og.jpg', descripcion: V.descripcion, whatsappTexto: msgWa,
@@ -291,7 +308,7 @@ ${heroMarca('brindi', {
   botones: clave ? `<a class="pm-btn" id="br-cta" href="${IR}" rel="noopener">Créala gratis ${FLECHA}</a>${aLaVenta ? '<a class="pm-btn sec" href="#planes">Ver precios</a>' : ''}` : ELIGE,
   despues: `<p class="pm-precio">${gratis ? `<b>Gratis hasta ${gratis.max_invitados} invitados</b>${aLaVenta ? ` · para más, planes desde ${precio({ precio_centavos: desde })} en un solo pago` : ''}` : aLaVenta ? `<b>Desde ${precio({ precio_centavos: desde })}</b> un pago por evento · pagas solo cuando la quieras publicar, sin mensualidades` : 'Muy pronto a la venta. Ya puedes crear tu invitación gratis y verla en vista previa.'}</p><p class="t-ya">¿Ya tienes cuenta? <a href="${OS}/brindi/">Entra aquí</a></p>`,
 })}
-${indiceProducto('brindi', [['demos', 'Pruébala'], ['que-es', 'Qué es'], ['como-funciona', 'Cómo funciona'], ...(clave === 'organizadores' ? [] : [['eventos-abiertos', 'Posadas y fiestas']]), ...(GUIAS[clave] ? [['guia', V.corta]] : []), ...(clave === 'organizadores' ? [['organizadores', 'Para organizadores']] : []), ['planes', 'Precios'], ['ayuda', 'Preguntas']],
+${indiceProducto('brindi', [['demos', 'Pruébala'], ['que-es', 'Qué es'], ['como-funciona', 'Cómo funciona'], ...(clave === 'organizadores' ? [] : [['eventos-abiertos', 'Lista o registro']]), ...(GUIAS[clave] ? [['guia', V.corta]] : []), ...(clave === 'organizadores' ? [['organizadores', 'Para organizadores']] : []), ['planes', 'Precios'], ['ayuda', 'Preguntas']],
   `<a class="pm-btn" href="${APP}" rel="noopener">Créala gratis</a>`)}
 <section class="t-sec" id="demos"><div class="marco">
   <div class="cab rv"><span class="etiqueta">Pruébala aquí</span><h2 class="h2">Ábrela como si fueras invitado</h2><p class="lead">Toca un diseño para verlo en el celular. Son de demostración: puedes tocar todo y las respuestas no se guardan.</p></div>
@@ -318,14 +335,20 @@ ${seccionQueEs('brindi', { titulo: 'Una invitación digital hecha a la medida de
 </div></section>
 ${clave === 'organizadores' ? '' : `
 <section class="t-sec suave" id="eventos-abiertos"><div class="marco">
-  <div class="cab rv"><span class="etiqueta">Posadas, fiestas y eventos abiertos</span><h2 class="h2">¿Tu evento no tiene lista de invitados?</h2>
-    <p class="lead">Con <b>Brindi eventos</b> armas la página de tu posada, fiesta, taller o evento con cover. Compartes una liga, cada quien aparta su lugar (con sus acompañantes) y en la puerta escaneas su QR. Si cobras, el dinero te llega directo a ti, sin comisión.</p></div>
-  <ul class="br-ben">${[['Gratis hasta 30 personas', 'Registro, entrada con QR y lista de quién viene, sin tarjeta.'],
-    ['Para más gente, un pago por evento', `${cuPro ? `Brindi eventos Pro desde ${precio(cuPro)}` : 'Brindi eventos Pro'}: más lugares, entradas y recordatorios por correo. Si se te llena, subes de nivel desde tu evento.`],
-    ['Álbum de fotos con QR', `Tus invitados suben sus fotos con un QR durante 6 meses${cuAlbum ? ` · ${precio(cuAlbum)} por evento` : ''}.`]]
-    .map(([t, d], k) => `<li class="rv" style="--d:${k * .05}s"><b>${t}</b><p>${d}</p></li>`).join('')}</ul>
-  <p class="br-ev-demos">Míralos como invitado: ${[['demo-posada', 'Posada'], ['demo-fiesta', 'Fiesta'], ['demo-muertos', 'Día de Muertos'], ['demo-networking', 'Evento de negocios']].map(([s, n]) => `<a href="${OS}/e/${s}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>
-  <div class="pm-ctas"><a class="btn tinta" href="${appEventos}" rel="noopener">Arma tu evento gratis ${FLECHA}</a>${ev.niveles.length ? '<a class="btn" href="#precios-eventos">Ver precios de eventos</a>' : ''}</div>
+  <div class="cab rv"><span class="etiqueta">Para cualquier evento</span><h2 class="h2">Dos formas de invitar, una sola Brindi</h2>
+    <p class="lead">Al crear tu evento eliges cómo quieres invitar. Las dos se arman gratis desde tu celular, se mandan por WhatsApp y quedan en tu misma cuenta.</p></div>
+  <div class="br-formas">
+    <article class="br-forma rv"><span class="br-cuando">Tienes tu lista de invitados</span><h3>Invitación con diseño</h3>
+      <p>Para bodas, XV años, bautizos, cumpleaños y aniversarios. Tú decides a quién invitas y cuántos lugares tiene cada quien; ellos confirman desde su celular.</p>
+      <ul>${['7 diseños de autor que haces tuyos', 'Un enlace personal por invitado, listo para WhatsApp', 'Pase con QR para entrar, si lo necesitas', 'Álbum de fotos con QR para tus invitados'].map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul>
+      <a class="btn tinta" href="${V.tipo ? conTipo(V.tipo) : APP}" rel="noopener">Crear mi invitación ${FLECHA}</a></article>
+    <article class="br-forma rv"><span class="br-cuando">Cualquiera con la liga puede ir</span><h3>Página con registro abierto</h3>
+      <p>Para posadas, fiestas, talleres y eventos con cover. Compartes una liga, cada quien aparta su lugar (con sus acompañantes) sin crear cuenta y en la puerta escaneas su QR.</p>
+      <ul>${['Registro en segundos y entrada con QR', 'Lista de quién viene y lista de espera', 'Si cobras cover, la gente te paga directo a ti: Brindi no cobra comisión', 'Ligas para tus RPs, si las usas'].map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul>
+      <a class="btn tinta" href="${appEventos}#/nuevo" rel="noopener">Crear mi evento ${FLECHA}</a>
+      <p class="br-ev-demos">Míralos como invitado: ${[['demo-posada', 'Posada'], ['demo-fiesta', 'Fiesta'], ['demo-muertos', 'Día de Muertos'], ['demo-networking', 'Evento de negocios']].map(([s, n]) => `<a href="${OS}/e/${s}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p></article>
+  </div>
+  <p class="br-gratis">Gratis hasta 30 personas con registro abierto${gratis ? ` y hasta ${gratis.max_invitados} con invitación` : ''}. <a href="#planes">Calcula cuánto cuesta el tuyo</a></p>
 </div></section>`}
 ${GUIAS[clave] ? `
 <section class="t-sec" id="guia"><div class="marco">
@@ -359,55 +382,44 @@ ${TESTIMONIOS.length ? `
   <ul class="br-testi">${TESTIMONIOS.map(t => `<li class="rv"><blockquote>“${esc(t.texto)}”</blockquote><b>${esc(t.quien)}</b><small>${esc(t.evento)}</small></li>`).join('')}</ul>
 </div></section>` : ''}
 
-<section class="t-sec suave" id="planes"><div class="marco">
-  <div class="cab rv"><span class="etiqueta">Precios</span><h2 class="h2">Un solo pago por evento</h2><p class="lead">${gratis ? `Publícala gratis para hasta ${gratis.max_invitados} invitados. Para más, un solo pago según cuántos invitados tienes, sin mensualidades.` : 'Sin mensualidades. Créala gratis y paga solo cuando la quieras publicar, según cuántos invitados tienes.'} Precios en pesos con IVA incluido.</p></div>
-  <div class="br-guia" role="group" aria-label="¿Qué plan me conviene?"><b>¿Cuál me conviene?</b>${gratis ? `<button type="button" data-ver="gratis"><span>Hasta ${gratis.max_invitados} invitados</span><em>Gratis</em></button>` : ''}${planes.map(p => `<button type="button" data-ver="${p.slug}"><span>${{ 'brindi-intimo': 'Hasta 150 invitados', 'brindi-esencial': 'Hasta 300 invitados', 'brindi-celebracion': 'Boda o XV · hasta 600' }[p.slug] || 'Más de 600 o control en la puerta'}</span><em>${p.nombre}</em></button>`).join('')}</div>
-  ${gratis ? `<article class="br-plan br-plan-gratis" id="plan-gratis"><div><h3>Gratis</h3><p class="br-para">Para una reunión pequeña, sin tarjeta</p><p class="br-inv">Hasta <b>${gratis.max_invitados}</b> invitados</p></div>
-    <ul>${['Tu invitación con tu diseño y tus textos', 'Un enlace y un QR para compartir', 'Mapa para llegar', 'Tus invitados confirman desde su celular', 'Al pie dice «Invitación hecha gratis con Brindi»'].map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul>
-    <a class="btn tinta" href="${APP}" rel="noopener">Créala gratis</a></article>` : ''}
-  <div class="br-planes">${planes.map(p => `<article class="br-plan${p.recomendado ? ' rec' : ''}" id="plan-${p.slug}">${p.recomendado ? '<span class="br-sello">Recomendado</span>' : ''}<h3>${p.nombre}</h3><p class="br-para">${p.para}</p>
-    <p class="br-precio">${p.prod ? `<b>${precio(p.prod)}</b><small>un solo pago</small>` : '<b>Muy pronto</b>'}</p><p class="br-inv">Hasta <b>${p.invitados}</b> invitados</p>
-    <ul>${p.items.map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul>
-    <a class="btn ${p.recomendado ? 'tinta' : 'blanco'}" href="${APP}" rel="noopener">Empezar gratis</a>
-    ${p.prod ? `<a class="br-ya" href="?plan=${p.slug}#comprar" data-plan="${p.slug}">¿Ya la creaste? Paga ${p.nombre} aquí</a>` : ''}</article>`).join('')}</div>
-  <p class="br-gratis">Tu diseño se guarda: <a href="${APP}" rel="noopener">créala gratis</a> y eliges ${gratis ? 'gratis o un plan' : 'plan'} al publicar. Si ya creaste tu invitación, el plan se activa solo con el mismo correo.</p>
-  ${org ? `<div class="br-org"><div><b>¿Organizas eventos?</b><span>Paquete Organizador: 5 eventos Celebración por ${precio(org)}${ahorroOrg > 0 ? ` (ahorras ${precio({ precio_centavos: ahorroOrg })})` : ''}. Para salones, fotógrafos y planners.</span></div><span class="br-org-a">${clave === 'organizadores' ? '' : '<a class="btn blanco chico" href="/tienda/brindi/organizadores/">Ver para organizadores</a>'}<a class="btn ${clave === 'organizadores' ? 'tinta' : 'blanco'} chico" href="?plan=${ORGANIZADOR}#comprar" data-plan="${ORGANIZADOR}">Quiero el paquete</a></span></div>` : ''}
+<section class="t-sec suave" id="planes"><div class="marco"><span id="precios-eventos" aria-hidden="true"></span>
+  <div class="cab rv"><span class="etiqueta">Precios</span><h2 class="h2">Tu precio en dos preguntas</h2><p class="lead">La creas gratis y pagas solo si tu evento lo necesita: un solo pago por evento, sin mensualidades. Precios en pesos con IVA incluido.</p></div>
+  <div class="br-calc" data-modo="${modo}" data-def-inv="${defInv}" data-def-reg="${defReg}">
+    <div><p class="br-q-t">¿Cómo vas a invitar?</p>
+      <div class="br-modos" role="group" aria-label="¿Cómo vas a invitar?">
+        <button type="button" data-modo-sel="inv" aria-pressed="${modo === 'inv'}"><b>Con lista de invitados</b><span>Bodas, XV años, bautizos, cumpleaños, aniversarios</span></button>
+        <button type="button" data-modo-sel="reg" aria-pressed="${modo === 'reg'}"><b>Con registro abierto</b><span>Posadas, fiestas, talleres, eventos con cover</span></button></div></div>
+    <div><p class="br-q-t">¿Cuántas personas, como máximo?</p>
+      <div class="br-chips" role="group" aria-label="¿Cuántas personas?">${['inv', 'reg'].map(m => TARJ[m].map(t => `<button type="button" data-ver="${t.id}" data-modo="${m}" aria-pressed="${t.id === (m === 'inv' ? defInv : defReg)}"${m === modo ? '' : ' hidden'}><span>Hasta ${t.n}</span><em>${t.prod ? precio(t.prod) : t.pronto ? 'Muy pronto' : 'Gratis'}</em></button>`).join('')).join('')}</div></div>
+    <div class="br-res-l" aria-live="polite">${['inv', 'reg'].map(m => TARJ[m].map(t => tarjeta(m, t)).join('')).join('')}</div>
+  </div>
+  <details class="br-todos"><summary>Ver todos los precios juntos</summary><div class="br-tabla">
+    ${[['inv', 'Invitación con lista', 'invitados'], ['reg', 'Registro abierto', 'personas']].map(([m, n, q]) => `<div><h3>${n}</h3><ul>${TARJ[m].map(t => `<li><span>${t.nombre} · hasta ${t.n} ${q}</span><b class="num">${t.prod ? precio(t.prod) : t.pronto ? 'Muy pronto' : 'Gratis'}</b></li>`).join('')}</ul></div>`).join('')}
+  </div></details>
+  ${org || ev.paquetes.length ? `<div class="br-seg"><div><b>¿Haces eventos seguido?</b><span>Paquetes para varios eventos, más baratos que comprarlos uno por uno. Para salones, planners, fotógrafos, cafés y comunidades.</span></div>
+    <div class="br-evp-l">${org ? `<a class="br-evp-n" href="?plan=${ORGANIZADOR}#comprar" data-plan="${ORGANIZADOR}"><span><b>5 invitaciones Celebración</b><small>Paquete Organizador${ahorroOrg > 0 ? ` · ahorras ${precio({ precio_centavos: ahorroOrg })}` : ''}</small></span><b class="num">${precio(org)}</b></a>` : ''}${ev.paquetes.map(x => `<a class="br-evp-n" href="?plan=${x.slug}#comprar" data-plan="${x.slug}"><span><b>Registro abierto: ${esc(x.nombre)}</b><small>${esc(x.texto)} Los usas en 12 meses.</small></span><b class="num">${precio(x.prod)}</b></a>`).join('')}</div>
+    ${clave === 'organizadores' ? '' : '<p class="br-org-mas"><a href="/tienda/brindi/organizadores/">Ver todo para organizadores</a></p>'}</div>` : ''}
   ${COMPARA_PAPEL && rec.prod ? `<div class="br-papel"><b>Contra la invitación impresa</b><span>Imprimir ${COMPARA_PAPEL.invitados} invitaciones con sobre: desde ${precio({ precio_centavos: COMPARA_PAPEL.impresa_centavos })}, más llevarlas una por una. Brindi Celebración, hasta 600 invitados y sin repartir nada: ${precio(rec.prod)}.</span><small>${esc(COMPARA_PAPEL.fuente)} <a href="${esc(COMPARA_PAPEL.url)}" target="_blank" rel="noopener nofollow">Ver fuente</a></small></div>` : ''}
 </div></section>
 
-${ev.niveles.length && clave !== 'organizadores' ? `<section class="t-sec" id="precios-eventos"><div class="marco">
-  <div class="cab rv"><span class="etiqueta">Precios · Eventos con registro</span><h2 class="h2">Posadas, fiestas y eventos abiertos</h2><p class="lead">Gratis hasta 30 personas. Para más gente, un solo pago por evento según cuántos van, sin mensualidades ni comisión por tu cover.</p></div>
-  <div class="br-evp">
-    <article class="br-evp-c"><h3>Gratis</h3><p class="br-para">Para probar y eventos chicos</p>
-      <ul>${EV_GRATIS.slice(0, 5).map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul>
-      <a class="btn blanco" href="${appEventos}" rel="noopener">Arma tu evento gratis</a></article>
-    <article class="br-evp-c rec"><h3>Brindi eventos Pro</h3><p class="br-para">Elige según cuántas personas recibes</p>
-      <div class="br-evp-l">${ev.niveles.map(n => `<a class="br-evp-n${n.recomendado ? ' dest' : ''}" href="?plan=${n.slug}#comprar" data-plan="${n.slug}"><span><b>Hasta ${n.personas} personas</b><small>${n.para}</small></span><b class="num">${precio(n.prod)}</b></a>`).join('')}</div>
-      <ul>${EV_PRO.slice(0, 4).map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul></article>
-  </div>
-  ${ev.paquetes.length || ev.album ? `<div class="br-evp-x">${ev.paquetes.length ? `<div><b>¿Haces eventos seguido?</b><span>Paquetes de 5 eventos Pro para usar en 12 meses, hasta 20 % menos.</span><div class="br-evp-l">${ev.paquetes.map(x => `<a class="br-evp-n" href="?plan=${x.slug}#comprar" data-plan="${x.slug}"><span><b>${esc(x.nombre)}</b><small>${esc(x.texto)}</small></span><b class="num">${precio(x.prod)}</b></a>`).join('')}</div></div>` : ''}
-    ${ev.album ? `<div><b>Álbum de fotos con QR</b><span>Para cualquier evento, también el gratis: tus invitados suben sus fotos con un QR durante 6 meses.</span><div class="br-evp-l"><a class="br-evp-n" href="?plan=cupo-album#comprar" data-plan="cupo-album"><span><b>Álbum de fotos</b><small>Pago único por evento</small></span><b class="num">${precio(ev.album.prod)}</b></a></div></div>` : ''}</div>` : ''}
-  <p class="br-gratis">Arma tu evento sin cuenta y elige al publicar. Si ya lo armaste, compra con el mismo correo y se aplica desde tu evento. Todo queda en tu misma cuenta de Brindi, junto con tus invitaciones.</p>
-</div></section>` : ''}
-
 ${grupos.length ? `<section class="t-sec" id="complementos"><div class="marco">
-  <details class="br-compl"><summary><span class="etiqueta">Complementos</span><b>¿Ya tienes tu invitación? Agrégale lo que te falte</b><small>Más invitados, más tiempo en línea, subir de plan o que lo hagamos por ti. No son necesarios para empezar.</small></summary>
+  <details class="br-compl"><summary><span class="etiqueta">Complementos</span><b>Complementos opcionales</b><small>Álbum de fotos, música, más invitados, subir de plan o que lo hagamos por ti. No los necesitas para empezar.</small></summary>
   <ol class="br-como"><li><i>1</i><span>Compra con el <b>mismo correo</b> de tu cuenta de Brindi</span></li><li><i>2</i><span>Entra a tu invitación → <b>Ajustes</b></span></li><li><i>3</i><span>Toca <b>“Aplicar a este evento”</b></span></li></ol>
-  <div class="br-grupos">${grupos.map(g => `<div class="br-grupo"><h3>${g.titulo}</h3>${g.items.map(x => `<div class="br-extra"><div><b>${esc(x.titulo)}</b><span>${esc(x.texto)}${x.slug === 'brindi-musica' ? ` <a href="${OS}/i/demo-boda" target="_blank" rel="noopener">Escuchar ejemplo</a>` : ''}</span></div><span class="br-extra-p"><b class="num">${precio(x.prod)}</b><a class="btn blanco chico" href="?plan=${x.slug}#comprar" data-plan="${x.slug}">Agregar</a></span></div>`).join('')}</div>`).join('')}</div>
+  <div class="br-grupos">${grupos.map(g => `<div class="br-grupo"><h3>${g.titulo}</h3>${g.items.map(x => `<div class="br-extra"><div><b>${esc(x.titulo)}</b><span>${esc(x.texto)}${x.slug === 'brindi-musica' ? ` <a href="${OS}/i/demo-boda" target="_blank" rel="noopener">Escuchar ejemplo</a>` : ''}</span></div><span class="br-extra-p"><b class="num">${precio(x.prod)}</b><a class="btn blanco chico" href="?plan=${x.slug}#comprar" data-plan="${x.slug}"${x.slug === 'brindi-album' && ev.album ? ' data-inv="brindi-album" data-reg="cupo-album"' : ''}>Agregar</a></span></div>`).join('')}</div>`).join('')}</div>
   </details>
 </div></section>` : ''}
 
-${aLaVenta || evTodos.length ? seccionCompra({ titulo: clave === 'organizadores' ? 'Compra tu paquete' : '¿Ya la creaste? Paga aquí', intro: 'Usa el mismo correo de tu cuenta de Brindi y el plan se activa solo. ¿Todavía no la haces? <a href="' + APP + '">Créala gratis primero</a>: pagas al publicar.',
+${aLaVenta || evTodos.length ? seccionCompra({ titulo: clave === 'organizadores' ? 'Compra tu paquete' : '¿Ya la armaste? Paga aquí', intro: 'Usa el mismo correo de tu cuenta de Brindi y el plan se activa solo. ¿Todavía no la haces? <a href="' + APP + '">Créala gratis primero</a>: pagas al publicar.',
   pasos: [['Eliges tu plan', 'Y si quieres, le sumas complementos en la misma compra.'], ['Pagas con tarjeta u OXXO', 'Un solo pago, sin mensualidades.'], ['Te llega tu acceso por correo', 'Entras con el botón del correo o con tu correo y un código de 6 dígitos.'], ['Terminas y publicas tu invitación', 'Y la compartes por WhatsApp.']],
   garantias: ['Pago seguro con Stripe: nunca vemos tu tarjeta', 'Si no has publicado, te devolvemos tu dinero en los primeros 10 días', 'Soporte de personas por correo y WhatsApp'],
   form: `<form class="t-form t-compra" id="form-brindi" method="post" action="/api/checkout" novalidate${attrPlanesCarrito([...planes.map(x => x.prod), org, ...evTodos.map(x => x.prod)])}>
     ${code ? `<input type="hidden" name="ref" value="${esc(code)}">` : ''}
-    <div class="t-campo"><label for="slug">¿Qué vas a comprar?</label><select id="slug" name="slug">
-      <optgroup label="Planes (para un evento)">${planes.filter(p => p.prod).map(p => opcion(p.prod, `Plan ${p.nombre} · hasta ${p.invitados} invitados`)).join('')}${org ? opcion(org, 'Paquete Organizador · 5 eventos') : ''}</optgroup>
-      ${extras.length ? `<optgroup label="Complementos (si ya tienes tu invitación)">${extras.map(x => opcion(x.prod, x.titulo)).join('')}</optgroup>` : ''}
-      ${ev.niveles.length ? `<optgroup label="Eventos con registro (un evento)">${ev.niveles.map(n => opcion(n.prod, `Brindi eventos Pro · hasta ${n.personas} personas`)).join('')}</optgroup>` : ''}
-      ${ev.paquetes.length ? `<optgroup label="Eventos con registro (paquetes, 12 meses)">${ev.paquetes.map(x => opcion(x.prod, `Paquete · ${x.nombre}`)).join('')}</optgroup>` : ''}
-      ${ev.album ? `<optgroup label="Complemento de eventos con registro">${opcion(ev.album.prod, 'Álbum de fotos con QR para un evento con registro')}</optgroup>` : ''}</select></div>
+    <div class="br-elegido" id="br-elegido" hidden><div><small>Vas a pagar</small><b id="br-el-n"></b></div><b class="num" id="br-el-p"></b><button type="button" class="br-cambiar" id="br-cambiar">Cambiar</button></div>
+    <div class="t-campo" id="br-campo-slug"><label for="slug">¿Qué vas a comprar?</label><select id="slug" name="slug">
+      <optgroup label="Invitación con lista (un evento)">${planes.filter(p => p.prod).map(p => opcion(p.prod, `Invitación ${p.nombre} · hasta ${p.invitados} invitados`)).join('')}</optgroup>
+      ${ev.niveles.length ? `<optgroup label="Registro abierto (un evento)">${ev.niveles.map(n => opcion(n.prod, `Registro abierto · hasta ${n.personas} personas`)).join('')}</optgroup>` : ''}
+      ${org || ev.paquetes.length ? `<optgroup label="Paquetes para varios eventos">${org ? opcion(org, 'Paquete Organizador · 5 invitaciones Celebración') : ''}${ev.paquetes.map(x => opcion(x.prod, `Registro abierto · ${x.nombre}`)).join('')}</optgroup>` : ''}
+      ${extras.length || ev.album ? `<optgroup label="Complementos">${extras.map(x => opcion(x.prod, x.slug === 'brindi-album' ? 'Álbum de fotos con QR · para una invitación' : x.titulo)).join('')}${ev.album ? opcion(ev.album.prod, 'Álbum de fotos con QR · para un evento con registro') : ''}</optgroup>` : ''}</select></div>
     ${conPlan.length ? `<fieldset class="br-suma" id="br-suma" hidden><legend>¿Le agregas algo a tu plan? <small>(opcional, en la misma compra)</small></legend>
       ${conPlan.map(x => `<label class="t-casilla"><input type="checkbox" name="extra" value="${esc(x.slug)}" data-precio="${x.prod.precio_centavos}"${incluido(x.slug)}><span><b>${esc(x.titulo)}</b> · ${precio(x.prod)}</span></label>`).join('')}
       <p class="br-total">Total: <b class="num" id="br-total"></b></p></fieldset>` : ''}
@@ -525,6 +537,33 @@ const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('br')}
 .br-confianza{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}.br-confianza div{border-top:2px solid var(--br-vino);padding-top:10px}.br-confianza p{margin:4px 0 0;color:var(--fg-2);font-size:15px}
 .br-cierre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin:40px 0 8px;padding:28px;border-radius:24px;background:var(--bg-2)}.br-cierre p{margin:0;font-size:15.5px;color:var(--fg-2);max-width:36em}.br-cierre b{color:var(--fg)}
 .br-cierre .pm-btn{color:#fff}
+/* Dos formas de invitar */
+.br-formas{display:grid;gap:18px}@media(min-width:900px){.br-formas{grid-template-columns:1fr 1fr;gap:22px}}
+.br-forma{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,28px);display:flex;flex-direction:column;gap:10px}
+.br-forma h3{font-weight:800;font-size:24px;letter-spacing:-.03em;margin:0}.br-forma>p{margin:0;color:var(--fg-2);line-height:1.55}
+.br-forma ul{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:8px;flex:1 0 auto;align-content:start}.br-forma li{display:flex;gap:8px;font-size:15px}.br-forma li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--br-vino-t)}
+.br-forma .btn{align-self:flex-start}.br-forma .br-ev-demos{margin:6px 0 0;font-size:14px}
+/* Calculadora de precio */
+.br .br-plan[hidden],.br .br-chips [hidden]{display:none!important}
+.br-calc{display:grid;gap:24px;background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,30px)}
+.br-q-t{margin:0 0 10px;font-weight:700;font-size:17px}
+.br-modos{display:grid;gap:10px}@media(min-width:640px){.br-modos{grid-template-columns:1fr 1fr}}
+.br-modos button,.br-chips button{display:grid;gap:2px;text-align:left;border:1.5px solid var(--line-2);background:var(--bg);font:inherit;color:var(--fg);cursor:pointer;min-height:44px;transition:border-color .15s,background .15s}
+.br-modos button{padding:14px 16px;border-radius:16px}.br-modos button b{font-size:17px}.br-modos button span{font-size:14px;color:var(--fg-2)}
+.br-chips{display:flex;flex-wrap:wrap;gap:8px}.br-chips button{padding:8px 16px;border-radius:14px}.br-chips button span{font-weight:700}.br-chips button em{font-style:normal;font-size:13px;color:var(--fg-2)}
+.br-modos button[aria-pressed=true],.br-chips button[aria-pressed=true]{border-color:var(--br-vino);background:color-mix(in srgb,var(--br-vino) 7%,var(--card));box-shadow:0 0 0 1.5px var(--br-vino)}
+.br .br-res{border-color:var(--br-vino-t);background:var(--bg)}
+.br-res-a{display:grid;gap:8px}.br .br-res .br-precio{flex-wrap:wrap;gap:2px 10px}.br .br-res .br-precio b{white-space:nowrap}.br-res-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:8px}.br-res-b .br-ya{justify-self:auto}.br-res-n{color:var(--fg-2)}
+@media(min-width:800px){.br .br-res{display:grid!important;grid-template-columns:1fr 1.15fr;gap:8px 40px;align-items:start;padding:28px}.br-res>ul{margin:4px 0 0}}
+.br-todos{margin-top:14px}.br-todos>summary{cursor:pointer;font-weight:700;color:var(--br-vino-t);padding:10px 0;min-height:44px}
+.br-tabla{display:grid;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}@media(min-width:800px){.br-tabla{grid-template-columns:1fr 1fr;gap:36px}}
+.br-tabla h3{font-size:16px;margin:0 0 4px}.br-tabla ul{list-style:none;margin:0;padding:0}.br-tabla li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.br-tabla li:last-child{border-bottom:0}
+.br-seg{margin-top:16px;display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px}.br-seg>div>b{display:block;font-size:18px;margin-bottom:2px}.br-seg>div>span{color:var(--fg-2)}
+@media(min-width:900px){.br-seg .br-evp-l{grid-template-columns:repeat(2,1fr)}}.br-seg .br-org-mas{margin:0}
+/* Compra: lo elegido, con «Cambiar» */
+.br-elegido{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:12px 16px;border:1.5px solid var(--br-vino);border-radius:14px;background:color-mix(in srgb,var(--br-vino) 5%,var(--card))}
+.br-elegido>div{flex:1;min-width:12em}.br-elegido small{display:block;color:var(--fg-2);font-size:13px}.br-elegido .num{font-size:18px}
+.br-cambiar{background:none;border:0;padding:0 4px;font:inherit;color:var(--br-vino-t);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 /* Precios de eventos con registro (antes /tienda/cupo/) */
 .br-evp{display:grid;gap:18px;align-items:start}@media(min-width:900px){.br-evp{grid-template-columns:.85fr 1.15fr;column-gap:22px}}
 .br-evp-c{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:8px}.br-evp-c.rec{border-color:var(--br-vino)}
@@ -546,15 +585,28 @@ const SCRIPT = `(function(){
     var r=ifr.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) ifr.parentNode.scrollIntoView({behavior:'smooth',block:'center'});
   }); });
   // La barra fija la maneja barra-compra.js (se esconde con el formulario de pago: data-ocultar)
-  document.querySelectorAll('[data-ver]').forEach(function(b){ b.addEventListener('click',function(){
-    document.querySelectorAll('[data-ver]').forEach(function(x){ x.classList.toggle('si', x===b); });
-    document.querySelectorAll('.br-plan').forEach(function(p){ p.classList.toggle('si', p.id==='plan-'+b.dataset.ver); });
-    var p=document.getElementById('plan-'+b.dataset.ver); if(p) p.scrollIntoView({behavior:'smooth',block:'center'});
-  }); });
+  // Calculadora: cómo invitas + cuántas personas → se ve una sola tarjeta con su precio
+  var calc=document.querySelector('.br-calc');
+  if(calc){ var modo=calc.dataset.modo, sel={inv:calc.dataset.defInv, reg:calc.dataset.defReg};
+    var pintar=function(){
+      [].forEach.call(calc.querySelectorAll('[data-modo-sel]'),function(b){ b.setAttribute('aria-pressed', String(b.dataset.modoSel===modo)); });
+      [].forEach.call(calc.querySelectorAll('[data-ver]'),function(b){ b.hidden=b.dataset.modo!==modo; b.setAttribute('aria-pressed', String(b.dataset.ver===sel[modo])); });
+      [].forEach.call(calc.querySelectorAll('.br-res'),function(t){ t.hidden=t.id!=='plan-'+sel[modo]; });
+      // El álbum de los complementos: el de invitación o el de registro, según lo elegido aquí
+      [].forEach.call(document.querySelectorAll('a[data-reg]'),function(a){ var v=modo==='reg'?a.dataset.reg:a.dataset.inv; a.dataset.plan=v; a.href='?plan='+v+'#comprar'; });
+    };
+    calc.addEventListener('click',function(e){ var b=e.target.closest('[data-modo-sel],[data-ver]'); if(!b) return; if(b.dataset.modoSel) modo=b.dataset.modoSel; else sel[modo]=b.dataset.ver; pintar(); });
+    pintar(); }
   var f=document.getElementById('form-brindi'); if(!f||!window.fetch) return;
   document.querySelectorAll('[data-plan]').forEach(function(a){ a.addEventListener('click',function(e){ var s=document.getElementById('slug'); if(!s) return; e.preventDefault(); s.value=a.dataset.plan; s.dispatchEvent(new Event('change')); document.getElementById('comprar').scrollIntoView({behavior:'smooth'}); setTimeout(function(){ f.nombre.focus({preventScroll:true}); },500); }); });
   // Complementos en la misma compra: solo cuando lo elegido es un plan
   var suma=document.getElementById('br-suma'), tot=document.getElementById('br-total');
+  // Arriba del formulario solo se ve lo que eligió («Vas a pagar: … · Cambiar»); la lista completa, si toca «Cambiar»
+  var res=document.getElementById('br-elegido'), campo=document.getElementById('br-campo-slug');
+  function resumen(){ if(!res) return; var o=f.slug.options[f.slug.selectedIndex]; if(!o) return; var t=o.textContent.split(' · '); var p=t.pop();
+    document.getElementById('br-el-n').textContent=t.join(' · '); document.getElementById('br-el-p').textContent=p; }
+  if(res&&campo){ res.hidden=false; campo.hidden=true; resumen();
+    document.getElementById('br-cambiar').addEventListener('click',function(){ res.hidden=true; campo.hidden=false; f.slug.focus(); }); }
   function esPlan(){ return /^brindi-(intimo|esencial|celebracion|premium)$/.test(f.slug.value); }
   function extrasElegidos(){ return suma&&esPlan()?[].slice.call(suma.querySelectorAll('input[name=extra]:checked')):[]; }
   function precioDe(){ var o=f.slug.options[f.slug.selectedIndex]; return o?+o.dataset.precio||0:0; }
@@ -563,7 +615,7 @@ const SCRIPT = `(function(){
     [].forEach.call(suma.querySelectorAll('[data-incluido-en]'),function(x){ var dentro=x.dataset.incluidoEn===f.slug.value; x.closest('label').hidden=dentro; if(dentro) x.checked=false; });
     // b: la parte a la que aplica el descuento (un cupón de regalo de un producto no descuenta los complementos)
     var c=precioDe(), b=VD.en(f.slug.value)?c:0; extrasElegidos().forEach(function(x){ c+=+x.dataset.precio; if(VD.en(x.value)) b+=+x.dataset.precio; }); tot.textContent=VD.pesos(VD.hoy(c,b)); }
-  document.addEventListener('vorka:descuento',total); f.slug.addEventListener('change',total); if(suma) suma.addEventListener('change',total); total();
+  document.addEventListener('vorka:descuento',total); f.slug.addEventListener('change',function(){ total(); resumen(); }); if(suma) suma.addEventListener('change',total); total();
   var err=document.getElementById('error-compra'), btn=document.getElementById('btn-compra'), txt=btn.innerHTML;
   function mostrar(m){ err.textContent=m; err.hidden=false; btn.disabled=false; btn.innerHTML=txt; }
   f.addEventListener('submit',function(e){
