@@ -70,11 +70,13 @@ describe('Brindi: invitación o evento con registro', () => {
   it('una sola página explica las dos (invitación o evento con registro) y vende ambas', async () => {
     env.DB.raw.exec("UPDATE products SET activo = 1 WHERE id LIKE 'prod_brindi_%'");
     const b = await (await pedir('/tienda/brindi/')).text();
-    expect(b).toContain('¿Tu evento no tiene lista de invitados?');
+    expect(b).toContain('Dos formas de invitar, una sola Brindi');
+    expect(b).toContain('data-modo-sel="reg"');   // la calculadora pregunta primero cómo vas a invitar
     expect(b).toContain('brindi/eventos?tema=posada');
-    expect(b).toContain('href="#precios-eventos"');
-    expect(b).toMatch(/<optgroup label="Planes \(para un evento\)"><option value="brindi-/);
-    expect(b).toContain('<optgroup label="Eventos con registro (un evento)">');
+    expect(b).toContain('id="precios-eventos"');   // ligas viejas siguen llegando a los precios
+    expect(b).toMatch(/<optgroup label="Invitación con lista \(un evento\)"><option value="brindi-/);
+    expect(b).toContain('<optgroup label="Registro abierto (un evento)">');
+    expect(b).toContain('id="br-elegido"');   // la compra muestra lo elegido, no la lista larga
   });
 });
 
