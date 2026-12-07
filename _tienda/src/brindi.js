@@ -120,7 +120,8 @@ const TUTORIAL = [
 ];
 const DEMOS = [['demo-boda-editorial', 'Boda', 'Atelier · editorial de lujo', 'revista'], ['demo-boda', 'Boda', 'Aurora · romántica, con sobre que se abre', 'aurora'],
   ['demo-xv', 'XV años', 'Gala · glamour para una noche de fiesta', 'gala'], ['demo-bautizo', 'Bautizo', 'Jardín · botánica contemporánea', 'jardin'],
-  ['demo-graduacion', 'Graduación', 'Línea · moderna y arquitectónica', 'linea'], ['demo-cumple', 'Cumpleaños', 'Confeti · expresiva y colorida', 'confeti']];
+  ['demo-graduacion', 'Graduación', 'Línea · moderna y arquitectónica', 'linea'], ['demo-cumple', 'Cumpleaños', 'Confeti · expresiva y colorida', 'confeti'],
+  ['demo-pradera', 'Aniversario', 'Pradera · flores de acuarela', 'flores']];
 // Las primeras 8 se ven siempre; el resto, en "Más preguntas"
 const FAQ = [
   ['¿Puedo probar antes de pagar?', `Sí. En <a href="${OS}/brindi/">os.vorka.mx/brindi</a> creas tu invitación gratis y la ves en vista previa. Solo pagas cuando la quieres publicar.`],
@@ -183,7 +184,7 @@ export const VARIANTES = {
   'baby-shower': { tipo: 'otro', titulo: 'Invitación digital de baby shower gratis, con confirmación | Brindi',
     descripcion: 'Invitación digital para baby shower o revelación de género: fecha, lugar con mapa, mesa de regalos y confirmación de asistencia por WhatsApp. Créala gratis.',
     h1: 'Invitación digital [de baby shower.]', lead: 'Para el baby shower o la revelación de género. Pones la fecha, el lugar y la mesa de regalos, la mandas por WhatsApp y cada invitada confirma desde su celular.',
-    demo: 'demo-bautizo', primero: ['demo-bautizo', 'demo-cumple'], evento: 'un baby shower', corta: 'Baby shower' },
+    demo: 'demo-bautizo', primero: ['demo-bautizo', 'demo-pradera'], evento: 'un baby shower', corta: 'Baby shower' },
   'primera-comunion': { tipo: 'otro', titulo: 'Invitación digital de primera comunión gratis | Brindi',
     descripcion: 'Invitación digital de primera comunión para niño o niña: misa, padrinos, comida, mapa y confirmación de asistencia por WhatsApp. Créala gratis.',
     h1: 'Invitación digital [de primera comunión.]', lead: 'Con la misa, los padrinos, la comida y el mapa para llegar. La mandas por WhatsApp y tus invitados confirman desde su celular, sin imprimir nada.',

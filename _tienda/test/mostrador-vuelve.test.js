@@ -110,7 +110,7 @@ describe('Mostrador + Vuelve', () => {
     await pagar('mostrador-vuelve-mensual');
     const A = new Admin({}, env);
     expect(await A.suscripcionApp('ana@consultorio.mx', 'vuelve')).toMatchObject({ vigente: true, paquete: 'mostrador-vuelve' });
-    expect(correos[0].texto).toMatch(/https:\/\/os\.vorka\.mx\/vuelve\/entrar\/[a-f0-9]{64}/);
+    expect(correos[0].texto).toMatch(/https:\/\/os\.vorka\.mx\/vuelve\/\n[\s\S]*código de 6 dígitos/);
     expect(correos[0].texto).toContain('Mi mostrador');
     expect((await comprar({ slug: 'vuelve-mensual' })).status).toBe(409);
   });

@@ -117,7 +117,7 @@ describe('webhooks de suscripción', () => {
     expect(fila('SELECT * FROM suscripciones')).toMatchObject({ id: 'sub_1', email: 'laura@cafe.mx', app: 'vuelve', product_id: 'prod_vuelve_mensual', order_id: order,
       estado: 'active', intervalo: 'month', sucursales: 2, monto_centavos: 39900 + 2 * 19900, periodo_fin: '2030-01-01T00:00:00.000Z' });
     expect(correos).toHaveLength(1);
-    expect(correos[0].texto).toMatch(/https:\/\/os\.vorka\.mx\/vuelve\/entrar\/[a-f0-9]{64}/);
+    expect(correos[0].texto).toMatch(/https:\/\/os\.vorka\.mx\/vuelve\/\n[\s\S]*código de 6 dígitos/);
     expect(correos[0].texto).toMatch(/se renueva sola/);
   });
 

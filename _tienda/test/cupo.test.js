@@ -43,7 +43,7 @@ describe('Cupo en la tienda', () => {
     const o = await comprar('cupo-paquete-5');
     const items = await env.DB.prepare('SELECT i.*, p.contenido FROM order_items i JOIN products p ON p.id = i.product_id WHERE i.order_id = ?').bind(o.id).all();
     const c = correoEntrega(env, { ...o, regalo_de: null }, items.results, 'a'.repeat(64));
-    expect(c.html).toContain(`https://os.vorka.mx/cupo/entrar/${'a'.repeat(64)}`);
+    expect(c.html).toContain('href="https://os.vorka.mx/cupo/"');
     expect(c.texto).toMatch(/Entrar a Cupo|os\.vorka\.mx\/cupo/);
     const compras = await A.comprasApp('org@mail.com', 'cupo');
     expect(compras[0].items[0].acceso).toMatchObject({ app: 'cupo', tipo: 'paquete', unidades: 5, meses: 12, personas: 300 });

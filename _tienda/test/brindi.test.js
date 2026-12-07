@@ -66,7 +66,7 @@ describe('Brindi en la tienda', () => {
     const o = await comprar('brindi-celebracion');
     const items = await env.DB.prepare('SELECT i.*, p.contenido FROM order_items i JOIN products p ON p.id = i.product_id WHERE i.order_id = ?').bind(o.id).all();
     const c = correoEntrega(env, { ...o, regalo_de: null }, items.results, 'a'.repeat(64));
-    expect(c.html).toContain(`https://os.vorka.mx/brindi/entrar/${'a'.repeat(64)}`);
+    expect(c.html).toContain('href="https://os.vorka.mx/brindi/"'); expect(c.html).not.toContain('brindi/entrar/'); expect(c.html).toContain('código de 6 dígitos');
     expect(c.texto).toContain('os.vorka.mx/brindi');
     expect(c.html).toContain('Crear mi invitación');
   });
@@ -119,7 +119,7 @@ describe('Brindi en la tienda', () => {
     await aplicarPago(env, o.id, { resultado: 'aprobado', monto_centavos: o.monto_centavos, moneda: 'MXN', metodo_pago: 'card' });
     const items = await env.DB.prepare('SELECT i.*, p.contenido FROM order_items i JOIN products p ON p.id = i.product_id WHERE i.order_id = ?').bind(o.id).all();
     const c = correoEntrega(env, { ...o, regalo_de: null }, items.results, 'b'.repeat(64));
-    expect(c.html).toContain(`https://os.vorka.mx/brindi/entrar/${'b'.repeat(64)}`);
+    expect(c.html).toContain('href="https://os.vorka.mx/brindi/"');
     const compras = await A.comprasApp('multi@mail.com', 'brindi');
     expect(compras).toHaveLength(1);
     expect(compras[0].items.map(x => x.slug).sort()).toEqual(['brindi-100-invitados', 'brindi-celebracion', 'brindi-configuracion-asistida']);
