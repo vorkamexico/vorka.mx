@@ -153,7 +153,7 @@
   function pintarBarra(tiempo) {
     if (tiempo) { barra.innerHTML = tiempo; return; }
     var ini = (SIM.nombre || (YO && YO.nombre) || '?').trim().charAt(0).toLocaleUpperCase('es-MX') || '?';
-    barra.innerHTML = '<button class="sim-invita-b" id="b-invita" type="button" aria-haspopup="dialog">' + GIFT + 'Invita y gana</button>' +
+    barra.innerHTML = '<button class="sim-invita-b" id="b-invita" type="button" aria-haspopup="dialog" aria-label="Invita y gana">' + GIFT + '<span class="sim-invita-tx">Invita y gana</span></button>' +
       '<button class="sim-avatar" id="b-perfil" type="button" aria-label="Mi perfil' + (CLARA && CLARA.estado === 'disponible' ? ', tienes un regalo' : '') + '">' + esc(ini) + (CLARA && CLARA.estado === 'disponible' ? '<i class="sim-avatar-p" aria-hidden="true"></i>' : '') + '</button>';
     document.getElementById('b-invita').onclick = function () { abrirInvita('barra'); };
     document.getElementById('b-perfil').onclick = function () { perfil(); };

@@ -875,7 +875,7 @@ button, a, .sim-opc, .sim-op, label { touch-action: manipulation; -webkit-tap-hi
 /* «Invita y gana»: botón de la barra, hoja y tarjeta del reporte */
 .sim-invita-b { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #e8dcef; background: #f6f0f9; color: #6b2a85; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .sim-invita-b:hover { background: #efe4f4; }
-.sim-invita-b span { font-size: 15px; }
+.sim-invita-b span { font-size: inherit; }
 @media (max-width: 380px) { .sim-invita-b { padding: 0 10px; font-size: 13px; } }
 body.con-hoja { overflow: hidden; }
 .sim-hoja-f { position: fixed; inset: 0; z-index: 250; display: flex; align-items: flex-end; justify-content: center; background: rgba(20, 17, 20, 0); transition: background .25s; }
@@ -969,3 +969,5 @@ body.con-hoja { overflow: hidden; }
 .sim-pf-reco-a .btn.acento { background: var(--c); border-color: var(--c); color: #fff; }
 .sim-pf-reco .sim-pf-ok { color: var(--fg); font-size: 13.5px; width: 100%; }
 @media (min-width: 560px) { .sim-pf-reco { grid-template-columns: 150px 1fr; } }
+
+@media (max-width: 359px) { .sim-invita-tx { display: none; } .sim-invita-b { width: 36px; padding: 0; justify-content: center; } }
