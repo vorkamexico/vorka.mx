@@ -100,11 +100,14 @@ const GRUPOS_EXTRA = [
 ];
 const ORGANIZADOR = 'brindi-paquete-organizador';
 // Tutorial: los 4 pasos de siempre y, abierto a quien quiera, el detalle de cada uno
+// El camino completo, por momentos: de hoy a después de la fiesta
 const PASOS = [
-  ['Créala gratis', 'Entra con tu correo, elige un diseño y cambia textos, fotos y colores. Ves cómo queda al instante. Todavía no pagas nada.'],
-  ['Elige tu plan', 'Según cuántos invitados tienes. Un solo pago por evento, con tarjeta u OXXO.'],
-  ['Publica y comparte', 'Te damos un enlace y un QR. Mándalo por WhatsApp a cada invitado o a tus grupos.'],
-  ['Recibe confirmaciones', 'Tus invitados confirman desde su celular y tú ves quién viene y cuántos son.'],
+  ['Hoy', 'La armas en minutos', 'Eliges qué celebras y un diseño, y tu invitación ya trae las secciones de tu evento. Cambias fotos, colores y textos y ves cómo queda al instante. Todavía no pagas nada.'],
+  ['Cuando te guste', 'La publicas', 'Hasta 30 invitados es gratis. Si son más, eliges tu plan con un solo pago, con tarjeta u OXXO.'],
+  ['Al mandarla', 'Llega por WhatsApp', 'Un enlace y un QR para tus grupos, o uno personal para cada invitado. Se abre en cualquier celular, sin instalar nada.'],
+  ['Antes del día', 'Sabes quién viene', 'Ves quién confirmó, cuántos son y quién falta, y les recuerdas a los que no han contestado. Si cambia un dato, lo corriges y todos lo ven.'],
+  ['El día del evento', 'Todo en orden', 'Con Premium, cada invitado llega con su pase QR y tu equipo lo escanea en la entrada. En las mesas, el QR del álbum para que suban sus fotos.'],
+  ['Después', 'Te quedas con las fotos', 'Las fotos de tus invitados quedan en tu álbum por 6 meses y las descargas todas. También bajas tu lista en Excel.'],
 ];
 const TUTORIAL = [
   ['Entra a Brindi', `Abre <a href="${OS}/brindi/">os.vorka.mx/brindi</a> y escribe tu correo. Te mandamos un código de 6 dígitos y lo escribes ahí mismo para entrar; ya adentro puedes crear tu contraseña y la próxima entras directo.`],
@@ -276,16 +279,26 @@ ${heroMarca('brindi', {
   botones: clave ? `<a class="pm-btn" id="br-cta" href="${IR}" rel="noopener">Créala gratis ${FLECHA}</a>${aLaVenta ? '<a class="pm-btn sec" href="#planes">Ver precios</a>' : ''}` : ELIGE,
   despues: `<p class="pm-precio">${gratis ? `<b>Gratis hasta ${gratis.max_invitados} invitados</b>${aLaVenta ? ` · para más, planes desde ${precio({ precio_centavos: desde })} en un solo pago` : ''}` : aLaVenta ? `<b>Desde ${precio({ precio_centavos: desde })}</b> un pago por evento · pagas solo cuando la quieras publicar, sin mensualidades` : 'Muy pronto a la venta. Ya puedes crear tu invitación gratis y verla en vista previa.'}</p><p class="t-ya">¿Ya tienes cuenta? <a href="${OS}/brindi/">Entra aquí</a></p>`,
 })}
-${indiceProducto('brindi', [['que-es', 'Qué es'], ['como-funciona', 'Cómo funciona'], ...(GUIAS[clave] ? [['guia', V.corta]] : []), ...(clave === 'organizadores' ? [['organizadores', 'Para organizadores']] : []), ['demos', 'Pruébala'], ['planes', 'Precios'], ['ayuda', 'Preguntas']],
+${indiceProducto('brindi', [['demos', 'Pruébala'], ['que-es', 'Qué es'], ['como-funciona', 'Cómo funciona'], ...(GUIAS[clave] ? [['guia', V.corta]] : []), ...(clave === 'organizadores' ? [['organizadores', 'Para organizadores']] : []), ['planes', 'Precios'], ['ayuda', 'Preguntas']],
   `<a class="pm-btn" href="${APP}" rel="noopener">Créala gratis</a>`)}
+<section class="t-sec" id="demos"><div class="marco">
+  <div class="cab rv"><span class="etiqueta">Pruébala aquí</span><h2 class="h2">Ábrela como si fueras invitado</h2><p class="lead">Toca un diseño para verlo en el celular. Son de demostración: puedes tocar todo y las respuestas no se guardan.</p></div>
+  <div class="br-vivo">
+  <div class="br-tel" aria-label="Ejemplo de invitación en un celular"><iframe id="br-iframe" src="${OS}/i/${V.demo}" title="Demostración de una invitación" loading="lazy"></iframe><span class="br-tel-cinta">Toca y explora · demostración</span></div>
+  <div class="br-demos">${ordenDemos.map(([s, t, d, og]) => `<a class="br-demo rv${s === V.demo ? ' si' : ''}" href="${OS}/i/${s}" data-demo="${OS}/i/${s}" target="_blank" rel="noopener"><img src="${OS}/brindi/og/${og}.webp" alt="" loading="lazy" width="1200" height="630"><b>${t}</b><span>${d}</span>${og === 'gala' ? `<span class="br-demo-nota">Diseño Gala · incluido en Premium${gala ? ` o +${precio(gala.prod)} en otro plan` : ''}</span>` : ''}<span class="flecha">Ver en el celular</span></a>`).join('')}</div>
+  </div>
+  <div class="pm-demo-acc br-comp" style="--pm:${colorDe('brindi')}"><a class="pm-btn" id="br-abrir" href="${OS}/i/${V.demo}" target="_blank" rel="noopener">Abrir en pantalla completa</a>
+    <a class="pm-btn sec" href="https://wa.me/?text=${encodeURIComponent(`Mira esta invitación de ejemplo de Brindi y ábrela como si fueras invitado: ${OS}/i/${V.demo}`)}" target="_blank" rel="noopener">${WA} Mandar por WhatsApp</a>
+    <button class="pm-btn sec" type="button" data-copiar="${OS}/i/${V.demo}">Copiar liga</button></div>
+</div></section>
 ${seccionQueEs('brindi', { titulo: 'Una invitación digital hecha a la medida de tu evento.',
-  texto: 'Eliges qué celebras y tu invitación ya viene armada para eso: en una boda, padrinos, ceremonia, recepción y mesa de regalos; en unos XV, padres, padrinos, vals e itinerario; en un bautizo, papás, padrinos, misa y recepción. Luego la haces tuya: diseño, colores, letras, fotos, textos y qué secciones aparecen y en qué orden. La compartes por WhatsApp con un enlace y un QR, <b>tus invitados confirman desde su celular</b> y tú ves quién viene y cuántos son, en tiempo real. Sin imprenta y sin que nadie instale nada.',
+  texto: 'Eliges qué celebras y tu invitación ya viene armada para eso: padrinos y mesa de regalos en una boda, vals en unos XV, misa en un bautizo. La haces tuya con tu diseño, tus fotos y tus textos, la mandas por WhatsApp y <b>ves quién viene, en tiempo real</b>. Nadie tiene que instalar nada.',
   para: [['Bodas, XV años y graduaciones', 'Cada invitado recibe su enlace y confirma solo los lugares que le reservaste.'], ['Bautizos, comuniones, baby showers y cumpleaños', 'Una invitación bonita con el mapa para llegar, y sabes quién viene sin perseguir a nadie.'],
     ['Posadas, fiestas y eventos con registro', 'Una página con los datos: la gente aparta su lugar en segundos y en la puerta escaneas su QR.'], ['Empresas, escuelas y comunidades', 'Lanzamientos, cenas, ceremonias y congresos, con lista de invitados y control en la entrada.']] })}
 
 <section class="t-sec" id="como-funciona"><div class="marco">
-  <div class="cab rv"><span class="etiqueta">Cómo funciona</span><h2 class="h2">Cuatro pasos y listo</h2></div>
-  <ol class="br-pasos">${PASOS.map(([t, d], i) => `<li class="rv" style="--d:${i * .05}s"><span class="br-num" aria-hidden="true">${i + 1}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
+  <div class="cab rv"><span class="etiqueta">Cómo funciona</span><h2 class="h2">De hoy a la fiesta, así te acompaña</h2></div>
+  <ol class="br-momentos">${PASOS.map(([c, t, d], i) => `<li class="rv" style="--d:${(i % 3) * .05}s"><span class="br-cuando">${c}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
   ${clave ? `<p class="br-tuto-fin"><a href="/tienda/brindi/#tutorial">Ver el tutorial paso a paso</a></p>` : `  <details class="br-tuto" id="tutorial"><summary><span>Ver el tutorial paso a paso</span><small>${TUTORIAL.length} pasos · 3 minutos de lectura</small></summary>
     <ol>${TUTORIAL.map(([t, d]) => `<li><b>${t}</b><p>${d.replaceAll(`${OS}/brindi/"`, `${APP}"`)}</p></li>`).join('')}</ol>
     <p class="br-tuto-fin"><a class="btn tinta" href="${APP}" rel="noopener">Empezar mi invitación gratis ${FLECHA}</a></p>
@@ -303,33 +316,20 @@ ${GUIAS[clave] ? `
 ${clave === 'organizadores' ? `
 <section class="t-sec suave" id="organizadores"><div class="marco">
   <div class="cab rv"><span class="etiqueta">Para organizadores</span><h2 class="h2">Un servicio más para tus clientes, sin trabajo extra</h2><p class="lead"><a class="btn tinta" href="${OS}/brindi/#/organizador" rel="noopener">Entrar a mi portal de organizador ${FLECHA}</a></p></div>
-  <ul class="br-ben">${[['📦', 'Paquete de 5 eventos', `5 eventos Celebración${org ? ` por ${precio(org)}${ahorroOrg > 0 ? `: ahorras ${precio({ precio_centavos: ahorroOrg })} contra comprarlos uno por uno` : ''}` : ''}. Los usas cuando quieras, uno por evento.`],
-    ['🔗', 'Gana con tu liga', `Con <a href="/tienda/puntos/">Puntos Vorka</a> tienes una liga para recomendar Brindi. Cada cliente que contrata con ella te da del 10% al 30% de lo que pagó en puntos (1 punto = $1 en la tienda), y tu cliente tiene ${PCT_REFERIDO} % de descuento en su primer pago.`],
-    ['🎨', 'Diseños con tu marca', `Nuestro equipo diseña contigo una plantilla con tu logo, tus colores y tu tipografía para usarla con todos tus clientes. La pides desde tu <a href="${OS}/brindi/#/organizador">portal de organizador</a> y te cotizamos sin compromiso.`],
-    ['📋', 'Tu portal de organizador', `En <a href="${OS}/brindi/#/organizador">os.vorka.mx/brindi</a> ves tus paquetes, tu saldo de puntos y tu liga, y sigues cada pedido de diseño.`],
-    ['🤝', 'Te ayudamos con el primero', 'Con la configuración asistida cargamos contigo la lista de invitados de tu primer evento en una videollamada de 30 minutos.']]
-    .map(([i, t, d]) => `<li class="rv"><span aria-hidden="true">${i}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ul>
+  <ul class="br-ben">${[['Paquete de 5 eventos', `5 eventos Celebración${org ? ` por ${precio(org)}${ahorroOrg > 0 ? `: ahorras ${precio({ precio_centavos: ahorroOrg })} contra comprarlos uno por uno` : ''}` : ''}. Los usas cuando quieras, uno por evento.`],
+    ['Gana con tu liga', `Con <a href="/tienda/puntos/">Puntos Vorka</a> tienes una liga para recomendar Brindi. Cada cliente que contrata con ella te da del 10% al 30% de lo que pagó en puntos (1 punto = $1 en la tienda), y tu cliente tiene ${PCT_REFERIDO} % de descuento en su primer pago.`],
+    ['Diseños con tu marca', `Nuestro equipo diseña contigo una plantilla con tu logo, tus colores y tu tipografía para usarla con todos tus clientes. La pides desde tu <a href="${OS}/brindi/#/organizador">portal de organizador</a> y te cotizamos sin compromiso.`],
+    ['Tu portal de organizador', `En <a href="${OS}/brindi/#/organizador">os.vorka.mx/brindi</a> ves tus paquetes, tu saldo de puntos y tu liga, y sigues cada pedido de diseño.`],
+    ['Te ayudamos con el primero', 'Con la configuración asistida cargamos contigo la lista de invitados de tu primer evento en una videollamada de 30 minutos.']]
+    .map(([t, d]) => `<li class="rv"><b>${t}</b><p>${d}</p></li>`).join('')}</ul>
 </div></section>` : `
 <section class="t-sec suave"><div class="marco">
-  <div class="cab rv"><span class="etiqueta">Beneficios</span><h2 class="h2">Por qué Brindi</h2></div>
-  <ul class="br-ben">${[['💌', 'Se ve increíble', '7 diseños de autor (un sobre que se abre, un arco floral, una portada de revista, flores de acuarela) con 21 paletas y 13 tipografías. Los haces tuyos sin saber de diseño.'],
-    ['🎉', 'A la medida de tu evento', 'Padrinos, vals, misa, itinerario, vestimenta, mesa de regalos, hospedaje, transporte o secciones libres: pones las que tu evento necesita, en el orden que quieras.'],
-    ['⚡', 'La mandas en segundos', 'Un enlace y un QR para todos, o uno personal por invitado listo para WhatsApp. Si cambia un dato, lo corriges y todos lo ven al instante.'],
-    ['✅', 'Sabes quién viene', 'Quién confirma, cuántos son y qué comen, en tiempo real. Cada invitado confirma solo los lugares que le reservaste.'],
-    ['📸', 'Álbum de fotos con QR', `Tus invitados escanean un QR y suben sus fotos desde su celular. Tú eliges cuáles se ven y las descargas todas. Dura 6 meses${extras.find(x => x.slug === 'brindi-album') ? ` · ${precio(extras.find(x => x.slug === 'brindi-album').prod)} o incluido en Premium` : ''}.`],
-    ['🎟️', 'Entrada ordenada', 'En Premium, cada invitado trae su pase con QR y tu equipo lo escanea en la puerta.']].map(([i, t, d], k) => `<li class="rv" style="--d:${(k % 3) * .05}s"><span aria-hidden="true">${i}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ul>
+  <div class="cab rv"><span class="etiqueta">Lo que la hace especial</span><h2 class="h2">Fina para tus invitados, fácil para ti</h2></div>
+  <ul class="br-ben">${[['Se ve increíble', '7 diseños de autor (un sobre que se abre, un arco floral, una portada de revista, flores de acuarela) con 21 paletas y 13 tipografías. Los haces tuyos sin saber de diseño.'],
+    ['A la medida de tu evento', 'Padrinos, vals, misa, itinerario, vestimenta, mesa de regalos, hospedaje, transporte o secciones libres: pones las que tu evento necesita, en el orden que quieras.'],
+    ['Álbum de fotos con QR', `Tus invitados escanean un QR y suben sus fotos desde su celular. Tú eliges cuáles se ven y las descargas todas. Dura 6 meses${extras.find(x => x.slug === 'brindi-album') ? ` · ${precio(extras.find(x => x.slug === 'brindi-album').prod)} o incluido en Premium` : ''}.`]].map(([t, d], k) => `<li class="rv" style="--d:${(k % 3) * .05}s"><b>${t}</b><p>${d}</p></li>`).join('')}</ul>
 </div></section>`}
 
-<section class="t-sec" id="demos"><div class="marco">
-  <div class="cab rv"><span class="etiqueta">Pruébala aquí</span><h2 class="h2">Ábrelas como si fueras invitado</h2><p class="lead">Son de demostración: puedes tocar todo, las respuestas no se guardan.</p>
-    <div class="pm-demo-acc br-comp" style="--pm:${colorDe('brindi')}"><a class="pm-btn" href="${OS}/i/${V.demo}" target="_blank" rel="noopener">Abrir en pantalla completa</a>
-      <a class="pm-btn sec" href="https://wa.me/?text=${encodeURIComponent(`Mira esta invitación de ejemplo de Brindi y ábrela como si fueras invitado: ${OS}/i/${V.demo}`)}" target="_blank" rel="noopener">${WA} Mandar por WhatsApp</a>
-      <button class="pm-btn sec" type="button" data-copiar="${OS}/i/${V.demo}">Copiar liga</button></div></div>
-  <div class="br-vivo">
-  <div class="br-tel" aria-label="Ejemplo de invitación en un celular"><iframe src="${OS}/i/${V.demo}" title="Demostración de una invitación" loading="lazy"></iframe><span class="br-tel-cinta">Toca y explora · demostración</span></div>
-  <div class="br-demos">${ordenDemos.map(([s, t, d, og]) => `<a class="br-demo rv" href="${OS}/i/${s}" target="_blank" rel="noopener"><img src="${OS}/brindi/og/${og}.webp" alt="" loading="lazy" width="1200" height="630"><b>${t}</b><span>${d}</span>${og === 'gala' ? `<span class="br-demo-nota">Diseño Gala · incluido en Premium${gala ? ` o +${precio(gala.prod)} en otro plan` : ''}</span>` : ''}<span class="flecha">Abrir ${FLECHA}</span></a>`).join('')}</div>
-  </div>
-</div></section>
 ${TESTIMONIOS.length ? `
 <section class="t-sec suave" id="testimonios"><div class="marco">
   <div class="cab rv"><span class="etiqueta">Lo que dicen</span><h2 class="h2">Quienes ya celebraron con Brindi</h2></div>
@@ -412,8 +412,17 @@ const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('br')}
 .br-tel iframe{width:100%;height:100%;border:0;display:block}
 .br-tel-cinta{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(31,26,29,.85);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none}
 .br-ben{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.br-ben li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}.br-ben span{font-size:28px}.br-ben b{display:block;font-size:16px;margin:8px 0 4px}.br-ben p{margin:0;color:var(--fg-2)}
+.br-ben{gap:28px 36px}.br-ben li{border-top:2px solid var(--br-vino);padding:18px 0 0}.br-ben b{display:block;font-size:19px;letter-spacing:-.02em;margin:0 0 6px}.br-ben p{margin:0;color:var(--fg-2);line-height:1.55}
+/* el camino por momentos: línea de tiempo en celular, 3 columnas en compu */
+.br-momentos{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.br-momentos li{position:relative;padding:0 0 30px 26px;border-left:2px solid color-mix(in srgb,var(--br-vino) 30%,transparent)}.br-momentos li:last-child{padding-bottom:0;border-left-color:transparent}
+.br-momentos li::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--br-vino)}
+.br-cuando{display:block;color:var(--br-vino-t);font-weight:700;font-size:14px;margin-bottom:4px}.br-momentos b{display:block;font-size:19px;letter-spacing:-.02em}.br-momentos p{margin:6px 0 0;color:var(--fg-2);line-height:1.55}
+@media(min-width:900px){.br-momentos{grid-template-columns:repeat(3,1fr);gap:40px 36px}.br-momentos li{border-left:0;border-top:2px solid color-mix(in srgb,var(--br-vino) 30%,transparent);padding:22px 0 0}.br-momentos li:last-child{border-top-color:color-mix(in srgb,var(--br-vino) 30%,transparent)}.br-momentos li::before{left:0;top:-7px}}
 .br-demos{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.br-demo{align-content:start}.br-vivo+.br-comp{justify-content:center;margin-top:28px}.br-comp .pm-btn{min-height:44px}
+.br-demo.si{border-color:var(--br-vino);box-shadow:0 0 0 1.5px var(--br-vino)}
+@media(max-width:959px){.br-demos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*var(--pad,20px));padding:4px var(--pad,20px) 8px;scrollbar-width:none}.br-demos::-webkit-scrollbar{display:none}.br-demo{flex:0 0 74%;scroll-snap-align:center}.br-vivo{gap:24px}.br-vivo .br-demos{order:-1}}
 .br-demo{display:grid;gap:4px;background:var(--card);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;border:1px solid var(--line);padding-bottom:14px}
 .br-demo img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}.br-demo b,.br-demo span{padding:0 16px}.br-demo b{font-size:16px;margin-top:8px}.br-demo span{color:var(--fg-2);font-size:14px}.br-demo .flecha{color:var(--br-vino-t);font-weight:700}
 .br-planes{display:grid;gap:16px;align-items:start}
@@ -427,9 +436,6 @@ const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('br')}
 .br-plan h3{font-weight:800;font-size:26px;letter-spacing:-.035em;margin:4px 0 0}.br-para{color:var(--fg-2);margin:0}
 .br-precio{margin:6px 0 0;display:flex;align-items:baseline;gap:8px}.br-precio b{font-size:34px;letter-spacing:-.02em}.br-precio small{color:var(--fg-2)}
 .br-inv{margin:0;color:var(--fg)}.br-plan ul{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:8px}.br-plan li{display:flex;gap:8px;align-items:flex-start;font-size:15px}.br-plan li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--br-vino-t)}.br-plan li span{min-width:0}
-.br-pasos{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
-.br-pasos li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}.br-pasos b{display:block;font-size:16px;margin:10px 0 4px}.br-pasos p{margin:0;color:var(--fg-2)}
-.br-num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--br-vino);color:#fff;font-weight:800;font-size:15.5px}
 .br-tuto{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 20px}
 .br-tuto summary{cursor:pointer;list-style:none;padding:18px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-weight:700;font-size:15.5px;color:var(--br-vino-t)}
 .br-tuto summary::-webkit-details-marker{display:none}.br-tuto summary span::after{content:" ↓"}.br-tuto[open] summary span::after{content:" ↑"}.br-tuto summary small{font-weight:500;color:var(--fg-2);font-size:14px}
@@ -469,6 +475,14 @@ const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('br')}
 .br-cierre .pm-btn{color:#fff}`;
 
 const SCRIPT = `(function(){
+  // Tocar un diseño lo abre en el celular de la página (con Ctrl/⌘ se abre aparte, como cualquier liga)
+  var ifr=document.getElementById('br-iframe');
+  if(ifr) document.querySelectorAll('[data-demo]').forEach(function(a){ a.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault();
+    ifr.src=a.dataset.demo; document.querySelectorAll('[data-demo]').forEach(function(x){ x.classList.toggle('si', x===a); });
+    var c=document.querySelector('.br-comp [data-copiar]'), o=document.getElementById('br-abrir'); if(c) c.dataset.copiar=a.dataset.demo; if(o) o.href=a.dataset.demo;
+    var r=ifr.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) ifr.parentNode.scrollIntoView({behavior:'smooth',block:'center'});
+  }); });
   // La barra fija la maneja barra-compra.js (se esconde con el formulario de pago: data-ocultar)
   document.querySelectorAll('[data-ver]').forEach(function(b){ b.addEventListener('click',function(){
     document.querySelectorAll('[data-ver]').forEach(function(x){ x.classList.toggle('si', x===b); });
