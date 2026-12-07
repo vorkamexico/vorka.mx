@@ -4,6 +4,7 @@
 
 **2.** Llena:
 - **Título.** Corto y con nombre propio: *"María López gana el Premio Estatal de Ciencia"*. Es lo que la gente busca en Google.
+  En noticias de servicio, el título empieza con las palabras que la gente escribe en Google: *"Predial Celaya 2026: …"*, *"Subasta ISSEG 2026: …"*, *"Segundo depósito de la Tarjeta Rosa: …"*. Si una nota ya publicada sale mucho en Google y casi nadie le da clic, se le pone un título solo para Google en `_sparks/seo.json` (no cambia el que se ve en la página).
 - **Link corto (opcional).** Cómo se verá el link, igual que un usuario de Instagram: `mariafer.lopez` → **vorka.mx/sparks/celaya/mariafer.lopez**. Solo letras, números, punto, guion o guion bajo, sin espacios. Si lo dejas vacío, se arma uno corto con el título (ej. `maria-fernanda-lopez-gana`). Si ya existe, se le agrega `-2`.
 - **Persona o protagonista.** Nombre completo.
 - **Categoría** y **Fecha**.

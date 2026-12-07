@@ -1,0 +1,67 @@
+{
+  "_nota": "Título y descripción para Google de notas puntuales, con la frase que la gente busca (sale de Search Console). No cambia el título visible de la nota. Clave: edición → slug.",
+  "celaya": {
+    "casas-desde-212-mil-pesos-el-isseg-subasta-29-inmuebles-en-g": {
+      "titulo": "Subasta ISSEG 2026: casas desde $212 mil en Celaya y Guanajuato",
+      "descripcion": "El ISSEG subasta en línea 29 inmuebles: casas, un departamento y terrenos en ocho municipios, Celaya incluido. Precios, requisitos y cómo registrarse."
+    },
+    "paseo-por-las-luminarias-la-edicion-25-recorre-celaya-el-dom": {
+      "titulo": "Paseo de las Luminarias Celaya 2026: ruta, horario y cierres viales",
+      "descripcion": "Qué pasó en la edición 25 del Paseo de las Luminarias: la ruta por San Antonio, Tierrasnegras y Santiaguito, a qué hora empezó y las calles cerradas."
+    },
+    "tarjeta-rosa-el-segundo-deposito-llega-el-17-de-noviembre-y": {
+      "titulo": "Segundo depósito de la Tarjeta Rosa: cae el 17 de noviembre",
+      "descripcion": "Cuándo llega el segundo depósito de la Tarjeta Rosa en noviembre: 3 mil pesos para el padrón regular y 6 mil para la inscripción extraordinaria, sin trámite."
+    },
+    "prepa-sin-fichas-abre-el-registro-para-entrar-a-la-preparato": {
+      "titulo": "Registro SUREMS: inscripciones a la prepa 2027-2028 en Guanajuato",
+      "descripcion": "Cuándo son las inscripciones para la prepa 2027-2028: el registro SUREMS en línea está abierto hasta el 11 de diciembre para tercero de secundaria y egresados."
+    },
+    "predial-en-celaya-descuento-de-90-en-recargos-y-de-100-en-re": {
+      "titulo": "Predial Celaya 2026: 90% de descuento en recargos hasta diciembre",
+      "descripcion": "Descuento del predial en Celaya: 90% en recargos y 100% en recargos de multas si pagas el adeudo completo antes del 31 de diciembre de 2026."
+    },
+    "primera-tormenta-invernal-lluvias-fuertes-jueves-y-viernes-y": {
+      "titulo": "Primera tormenta invernal en Guanajuato: lluvias y frío",
+      "descripcion": "Por qué está lloviendo en noviembre: la primera tormenta invernal trae hasta 75 mm de lluvia, viento y frío a Guanajuato, y posible aguanieve en la sierra."
+    },
+    "viernes-de-la-gente-el-festival-del-globo-abre-gratis-el-13": {
+      "titulo": "Viernes de la Gente 2026: Festival del Globo gratis el 13 de noviembre",
+      "descripcion": "El FIG 2026 abre con entrada libre el viernes 13: despegue de 200 globos, Noche Mágica y concierto de Los Ángeles Azules en León."
+    },
+    "saboreando-celaya-el-9-festival-de-la-cajeta-llega-al-jardin": {
+      "titulo": "Festival de la Cajeta Celaya 2026: fechas, horario y entrada libre",
+      "descripcion": "La feria de la cajeta en Celaya 2026 es del 12 al 15 de noviembre en el Jardín Principal, de 10:00 a 22:00, gratis y con Sayula, Jalisco, como invitado."
+    },
+    "centenario-de-jose-alfredo-dolores-hidalgo-le-canta-al-rey-c": {
+      "titulo": "Tributo a José Alfredo: Lupita Infante, Camila Fernández y Majo Aguilar",
+      "descripcion": "Cómo fue el homenaje por el centenario de José Alfredo en Dolores Hidalgo: tres días de conciertos gratis con mariachi, Sin Bandera y una estampilla postal."
+    },
+    "mariano-abasolo-cerrada-por-obra-seis-rutas-de-camion-cambia": {
+      "titulo": "Calle Abasolo en Celaya cerrada: así cambian seis rutas de camión",
+      "descripcion": "Mariano Abasolo está en obra de agua y drenaje entre Mariano Jiménez y Salamanca desde el 18 de noviembre. Solo pasan vecinos; así cambian las rutas."
+    },
+    "feria-de-navidad-celaya-flans-bronco-molotov-y-kumbia-kings": {
+      "titulo": "Feria de Navidad Celaya 2026: Molotov, Flans, Bronco y Kumbia Kings",
+      "descripcion": "Del 18 de diciembre al 3 de enero en el Ecofórum Celaya, con entrada general de $50 y show casi cada noche en el Teatro del Pueblo. La agenda completa."
+    },
+    "buen-fin-a-la-mitad-compras-desde-250-con-tarjeta-entran-al": {
+      "titulo": "Buen Fin 2026: compras desde $250 con tarjeta entran al sorteo del SAT",
+      "descripcion": "Las compras con tarjeta desde 250 pesos participan por una bolsa de 500 millones del SAT. Premio de hasta 250 mil pesos y cómo evitar falsas ofertas."
+    },
+    "gusano-barrenador-guanajuato-suma-1-172-casos-y-celaya-pide": {
+      "titulo": "Gusano barrenador en Guanajuato: 1,172 casos y cómo reconocerlo",
+      "descripcion": "Celaya pide revisar heridas en mascotas y personas por el gusano barrenador. Cómo reconocer la plaga y dónde reportarla."
+    }
+  },
+  "cortazar": {
+    "predial-2027-en-cortazar-adultos-mayores-pensionados-y-casas": {
+      "titulo": "Predial Cortazar 2027: cuota mínima para adultos mayores",
+      "descripcion": "Adultos mayores, pensionados y casas de interés social de Cortazar pueden pagar la cuota mínima del predial. El trámite es en noviembre, de 8:00 a 15:00."
+    },
+    "calle-nino-artillero-arranca-su-pavimentacion": {
+      "titulo": "Calle Niño Artillero en Cortazar: arranca su pavimentación",
+      "descripcion": "Después de más de 30 años, la calle Niño Artillero de la colonia Centro tendrá concreto hidráulico, banquetas, drenaje nuevo y luminarias LED."
+    }
+  }
+}

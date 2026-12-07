@@ -240,6 +240,16 @@ def cargar_historias_os(cfg):
 DIR_ARCHIVO = os.path.join(AQUI, "archivo")
 
 
+def cargar_seo(municipio):
+    """Título y descripción para Google de notas puntuales (_sparks/seo.json, sale de Search Console).
+    No cambia el título visible: solo <title>, la descripción y el sitemap de noticias."""
+    ruta = os.path.join(AQUI, "seo.json")
+    if not os.path.exists(ruta):
+        return {}
+    with open(ruta, encoding="utf-8") as f:
+        return json.load(f).get(municipio, {})
+
+
 def cargar_archivo(cfg):
     municipio = cfg["ruta"].rstrip("/").split("/")[-1]
     ruta = os.path.join(DIR_ARCHIVO, municipio + ".json")
@@ -1012,8 +1022,12 @@ class Sitio:
                 {"@type": "ListItem", "position": 2, "name": n["categoria"], "item": c["sitio"].rstrip("/") + self.url_seccion(n["categoria"])},
                 {"@type": "ListItem", "position": 3, "name": n["titulo"], "item": url_abs}]}]
         extra = '<meta property="article:published_time" content="%s">' % n["_d"].strftime("%Y-%m-%dT%H:%M:%S-06:00")
-        titulo_pag = "%s | %s" % (n["titulo"], c["nombre"])
-        return self.pagina(titulo_pag, n["resumen"] or n["titulo"], url_abs, self.og_de(n), cuerpo,
+        if n.get("_seo_t"):
+            # El título para Google ya trae la frase buscada; la marca solo si cabe (Google corta cerca de 60)
+            titulo_pag = n["_seo_t"] if len(n["_seo_t"]) + len(c["nombre"]) + 3 > 65 else "%s | %s" % (n["_seo_t"], c["nombre"])
+        else:
+            titulo_pag = "%s | %s" % (n["titulo"], c["nombre"])
+        return self.pagina(titulo_pag, n.get("_seo_d") or n["resumen"] or n["titulo"], url_abs, self.og_de(n), cuerpo,
                            tipo="article", jsonld=jsonld, extra_head=extra)
 
     # ---- índices
@@ -1057,7 +1071,7 @@ class Sitio:
                 continue
             urls.append('<url><loc>%s/%s/</loc><news:news><news:publication><news:name>%s</news:name><news:language>es</news:language>'
                         '</news:publication><news:publication_date>%s</news:publication_date><news:title>%s</news:title></news:news></url>' % (
-                            self.abs, n["slug"], esc(self.cfg["nombre"]), n["_d"].strftime("%Y-%m-%dT%H:%M:%S-06:00"), esc(n["titulo"])))
+                            self.abs, n["slug"], esc(self.cfg["nombre"]), n["_d"].strftime("%Y-%m-%dT%H:%M:%S-06:00"), esc(n.get("_seo_t") or n["titulo"])))
             if len(urls) >= 1000:
                 break
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -1227,6 +1241,7 @@ def construir(cfg, args):
             return None
 
     usados = set()
+    seo = cargar_seo(cfg["ruta"].rstrip("/").split("/")[-1])
     for n in noticias:
         # Seguridad: el slug se vuelve carpeta. Solo a-z 0-9 . _ - y sin repetirse.
         base = re.sub(r"[^a-z0-9._-]+", "-", (n.get("slug") or "").lower()).strip("._-")[:60] or "noticia"
@@ -1249,6 +1264,10 @@ def construir(cfg, args):
         n.setdefault("categoria", "Noticias")
         n["categoria"] = cfg.get("unirCategorias", {}).get(n["categoria"], n["categoria"])
         n.setdefault("destacada", False)
+        # Para Google: lo de seo.json manda; si Vorka México algún día manda titulo_seo/descripcion_seo, también sirve
+        fijo = seo.get(slug, {})
+        n["_seo_t"] = (fijo.get("titulo") or n.get("titulo_seo") or "").strip()
+        n["_seo_d"] = (fijo.get("descripcion") or n.get("descripcion_seo") or "").strip()
     noticias.sort(key=lambda n: (n["_d"], n["_c"]), reverse=True)
 
     manifest_path = os.path.join(destino, "fotos.json")
