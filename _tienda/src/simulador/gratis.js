@@ -193,7 +193,7 @@ export async function paginaGratis(env, sim) {
 
 <section class="t-sec"><div class="marco sg-reto">
   <h2 class="h2">Hazlo con tus amigos</h2>
-  <p class="lead">Al terminar puedes retarlos con estas mismas ${n} preguntas y ver quién saca más. Si compran el simulador con el código del reto, cada quien paga ${RETO.pct} % menos. <a href="/reto/">Así funciona el Reto Vorka</a></p>
+  <p class="lead">Al terminar te damos una liga para retar a tus amigos con estas mismas ${n} preguntas. Ellos pagan ${RETO.pct} % menos con tu código y tú ganas el simulador completo cuando ${RETO.premioCompras} compran. <a href="/reto/">Así funciona el Reto Vorka</a></p>
 </div></section>
 
 <section class="t-sec"><div class="marco">

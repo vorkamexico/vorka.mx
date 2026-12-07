@@ -136,4 +136,33 @@ describe('Reto Vorka', () => {
     expect(html).toContain(`${RETO.pct} %`);
     expect(await (await sitemapTienda(env)).text()).toContain('https://vorka.mx/reto/');
   });
+  it('quien creó el reto ve su tabla y su avance con su llave, y deja su correo después', async () => {
+    const j = await (await crear()).json();
+    expect(j.llave).toMatch(/^[0-9a-f]{24}$/);
+    expect((await pedir(`/api/reto/${j.id}/mio?llave=${'0'.repeat(24)}`)).status).toBe(404);
+    expect((await pedir(`/api/reto/${j.id}/mio`)).status).toBe(404);
+    await pedir(`/api/reto/${j.id}/jugar`, { metodo: 'POST', body: { nombre: 'Beto', aciertos: 9, a2: 0, segundos: 300 } });
+    env.DB.raw.prepare('UPDATE codigos_descuento SET usos = 1 WHERE codigo = ?').run(j.codigo);
+    const m = await (await pedir(`/api/reto/${j.id}/mio?llave=${j.llave}`)).json();
+    expect(m).toMatchObject({ total: 2, compras: 1, premio: RETO.premioCompras, conCorreo: false, premioListo: false });
+    expect(m.tabla[0]).toMatchObject({ n: 'Beto', a: 9, creador: false });
+    // Correo después: sin llave buena no; sin aviso no; con todo sí, y entonces el premio sí sale
+    expect((await pedir(`/api/reto/${j.id}/correo`, { metodo: 'POST', body: { llave: 'x'.repeat(24), email: 'ana@correo.mx', acepto: true } })).status).toBe(404);
+    expect((await pedir(`/api/reto/${j.id}/correo`, { metodo: 'POST', body: { llave: j.llave, email: 'ana@correo.mx' } })).status).toBe(400);
+    expect((await pedir(`/api/reto/${j.id}/correo`, { metodo: 'POST', body: { llave: j.llave, email: 'ana@correo.mx', acepto: true } })).status).toBe(200);
+    expect((await (await pedir(`/api/reto/${j.id}/mio?llave=${j.llave}`)).json()).conCorreo).toBe(true);
+    env.DB.raw.prepare('UPDATE codigos_descuento SET usos = 3 WHERE codigo = ?').run(j.codigo);
+    expect((await premiosRetos(env, simuladores())).enviados).toBe(1);
+    expect((await pedir(`/api/reto/${j.id}/correo`, { metodo: 'POST', body: { llave: j.llave, email: 'otra@correo.mx', acepto: true } })).status).toBe(409);
+  });
+
+  it('la página del reto trae el panel de quien lo creó y /reto/ explica qué gana cada quien', async () => {
+    const j = await (await crear()).json();
+    const html = await (await pedir(`/reto/${j.id}/`)).text();
+    expect(html).toContain(`id="rt-mio" hidden data-id="${j.id}"`);
+    expect(html).toContain('vorka-retos');
+    expect(html).not.toContain(j.llave);
+    const ri = await (await pedir('/reto/')).text();
+    for (const x of ['Todos ganan', 'Tus amigos', 'Tus retos', `${RETO.premioCompras} compran`]) expect(ri, x).toContain(x);
+  });
 });

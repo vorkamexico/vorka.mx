@@ -145,6 +145,12 @@ const CSS = `
 .sd-rt-tabla{list-style:none;margin:4px 0;padding:0;display:grid;gap:5px}
 .sd-rt-tabla li{display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:8px 10px;border-radius:9px;background:#fff;font-size:15px}
 .sd-rt-tabla li.yo{outline:2px solid var(--pm,#6B2A85)}
+.sd-rt-gana{list-style:none;margin:4px 0 2px;padding:0;display:grid;gap:6px}
+.sd-rt-gana li{padding:9px 12px;border-radius:10px;background:#fff;font-size:14.5px;color:#4a4550;line-height:1.4}
+.sd-rt-gana b{color:#141114;font-size:14.5px}
+.sd-rt-correo{display:grid;gap:8px;margin-top:6px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--pm,#6B2A85) 20%,#fff)}
+.sd-rt-correo>b{font-size:15.5px}.sd-rt-correo>span{color:#4a4550;font-size:14px}
+.sd-rt-liga input{color:#4a4550;font-size:14px}
 .sd-g-det{margin:0 0 16px}.sd-g-det summary{cursor:pointer;font-weight:650;font-size:14.5px;padding:8px 0}.sd-g-det .sd-res{margin-top:8px}
 `;
 
@@ -283,49 +289,68 @@ function reporteGratis(){
    (D.reto?'<a class="sd-btn sd-sec" href="'+D.ruta+'gratis/">Crear mi propio reto con preguntas nuevas</a>':'<button class="sd-btn sd-sec" type="button" id="sd-otra">Hacer otro simulacro con preguntas nuevas</button>');
   if(D.reto){const cc=document.getElementById('sd-cupon');if(cc)cc.remove()}else cupon();retoBloque(a1,a2);
 }
-// Reto Vorka (src/simulador/reto.js): retar a los amigos con estas mismas preguntas, o ver tu lugar en el reto de alguien
+// Reto Vorka (src/simulador/reto.js): retar a los amigos con estas mismas preguntas, o ver tu lugar en el reto de alguien.
+// Quien crea el reto solo escribe su nombre; después comparte y, si quiere su premio, deja su correo (POST /api/reto/<id>/correo).
+// Sus retos se guardan en este navegador (vorka-retos) para volver a ver su tabla en la misma liga.
 function retoBloque(a1,a2){
   const c=document.getElementById('sd-reto');if(!c)return;
   if(!D.reto&&!D.semilla){c.remove();return}
   const seg=Math.round(st.reduce((t,s)=>t+s.t,0));
   const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
-  const compartir=(liga,texto)=>'<div class="sd-rt-liga"><input readonly value="'+esc(liga)+'" aria-label="Liga del reto"></div>'+
-    '<div class="sd-rt-bt"><a class="sd-btn pm" href="'+wa(texto+' '+liga)+'" target="_blank" rel="noopener">Mandar por WhatsApp</a><button class="sd-btn sd-sec" type="button" data-copiar="'+esc(texto+' '+liga)+'">Copiar para mi historia</button>'+
-    (navigator.share?'<button class="sd-btn sd-sec" type="button" data-compartir="'+esc(liga)+'" data-texto="'+esc(texto)+'">Compartir</button>':'')+'</div>';
-  const codigo=j=>j.codigo?'<p class="sd-rt-cod">Código de grupo <b>'+esc(j.codigo)+'</b>: cada quien paga '+j.pct+' % menos el simulador completo durante 7 días.</p>':'';
+  const compartir=(liga,texto)=>'<div class="sd-rt-bt"><a class="sd-btn pm" href="'+wa(texto+' '+liga)+'" target="_blank" rel="noopener">Mandar por WhatsApp</a><button class="sd-btn sd-sec" type="button" data-copiar="'+esc(texto+' '+liga)+'">Copiar liga</button>'+
+    (navigator.share?'<button class="sd-btn sd-sec" type="button" data-compartir="'+esc(liga)+'" data-texto="'+esc(texto)+'">Más opciones</button>':'')+'</div>'+
+    '<div class="sd-rt-liga"><input readonly value="'+esc(liga)+'" aria-label="Liga del reto"></div>';
+  const ganan='<ul class="sd-rt-gana"><li><b>Tus amigos</b> pagan '+D.retoPct+' % menos con tu código.</li><li><b>Tú</b> ganas el simulador completo cuando '+D.retoPremio+' compran.</li></ul>';
+  const correoForm='<form id="sd-rc" class="sd-rt-correo" novalidate><b>¿A qué correo te mandamos tu premio?</b><span>Solo lo usamos para eso y nunca se ve en la tabla.</span>'+
+    '<input name="email" type="email" inputmode="email" placeholder="Tu correo" autocomplete="email" maxlength="254">'+
+    '<label class="sd-acepto"><input type="checkbox" name="acepto"><span>Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a>.</span></label>'+
+    '<button class="sd-btn" type="submit">Guardar mi correo</button><p class="sd-msg" role="status"></p></form>';
   if(D.reto){
-    c.innerHTML='<b>¿En qué lugar quedaste en el reto de '+esc(D.reto.de)+'?</b><span>Escribe tu nombre para entrar a la tabla. Solo se ve tu primer nombre y tus aciertos.</span>'+
+    c.innerHTML='<b>¿Le ganaste a '+esc(D.reto.de)+'?</b><span>Escribe tu nombre para ver tu lugar en la tabla.</span>'+
      '<form id="sd-rf" novalidate><input name="nombre" placeholder="Tu nombre" autocomplete="given-name" maxlength="40"><button class="sd-btn pm" type="submit">Ver mi lugar</button><p class="sd-msg" role="status"></p></form>';
   }else{
-    c.innerHTML='<b>Reta a tus amigos con estas mismas '+N+' preguntas</b><span>Les mandas una liga, contestan lo mismo y ven quién sacó más. Si compran el simulador con el código de tu reto, cada quien paga '+D.retoPct+' % menos, y a la '+D.retoPremio+'.ª compra te regalamos un simulador completo.</span>'+
-     '<form id="sd-rf" novalidate><input name="nombre" placeholder="Tu nombre" autocomplete="given-name" maxlength="40"><input name="email" type="email" inputmode="email" placeholder="Tu correo para mandarte tu premio (opcional)" autocomplete="email" maxlength="254">'+
-     '<label class="sd-acepto"><input type="checkbox" name="acepto"><span>Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a>. Solo si dejo mi correo.</span></label>'+
-     '<button class="sd-btn pm" type="submit">Crear mi reto</button><p class="sd-msg" role="status"></p></form>';
+    c.innerHTML='<b>Reta a tus amigos</b><span>Les mandas una liga, contestan tus mismas '+N+' preguntas y ven quién sacó más.</span>'+ganan+
+     '<form id="sd-rf" novalidate><input name="nombre" placeholder="Tu nombre" autocomplete="given-name" maxlength="40"><button class="sd-btn pm" type="submit">Crear mi reto</button><p class="sd-msg" role="status"></p></form>';
   }
   c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.copiar!==undefined){const t=b.dataset.copiar;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado! Pégalo en tu historia'}).catch(()=>{const i=c.querySelector('.sd-rt-liga input');if(i){i.select()}})}
+    if(b.dataset.copiar!==undefined){const t=b.dataset.copiar;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiada!'}).catch(()=>{const i=c.querySelector('.sd-rt-liga input');if(i){i.select()}})}
     if(b.dataset.compartir!==undefined){navigator.share({title:'Reto Vorka',text:b.dataset.texto,url:b.dataset.compartir}).catch(()=>{})}});
+  const enviar=(url,body)=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json().then(j=>({ok:r.ok,j:j})));
   c.addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=f.querySelector('.sd-msg'),b=f.querySelector('button[type=submit]');
     const msg=t=>{m.textContent=t;m.className='sd-msg'};
+    if(f.id==='sd-rc'){
+      const email=f.email.value.trim();
+      if(!email||!f.email.checkValidity())return msg('Escribe un correo válido.');
+      if(!f.acepto.checked)return msg('Acepta el aviso de privacidad para mandarte tu premio.');
+      b.disabled=true;b.textContent='Guardando…';
+      enviar('/api/reto/'+f.dataset.id+'/correo',{llave:f.dataset.llave,email:email,acepto:true}).then(x=>{
+        if(!x.ok){msg((x.j&&x.j.error)||'No se pudo. Intenta de nuevo.');b.disabled=false;b.textContent='Guardar mi correo';return}
+        f.outerHTML='<p class="sd-rt-cod">Listo. Cuando '+D.retoPremio+' compren con tu código te mandamos tu simulador a '+esc(email)+'.</p>';
+      }).catch(()=>{msg('Sin conexión. Intenta de nuevo.');b.disabled=false;b.textContent='Guardar mi correo'});
+      return;
+    }
     if(f.nombre.value.trim().length<2)return msg('Escribe tu nombre.');
-    const email=f.email?f.email.value.trim():'';
-    if(email&&!f.email.checkValidity())return msg('Escribe un correo válido o déjalo vacío.');
-    if(email&&!f.acepto.checked)return msg('Acepta el aviso de privacidad para mandarte tu premio.');
     b.disabled=true;b.textContent=D.reto?'Buscando tu lugar…':'Creando tu reto…';
     const url=D.reto?'/api/reto/'+D.reto.id+'/jugar':'/api/reto';
-    const body=D.reto?{nombre:f.nombre.value,aciertos:a1,a2:a2,segundos:seg}:{app:APP,semilla:D.semilla,nombre:f.nombre.value,email:email,acepto:!!(f.acepto&&f.acepto.checked),aciertos:a1,a2:a2,segundos:seg};
-    fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json().then(j=>({ok:r.ok,j:j}))).then(x=>{
+    const body=D.reto?{nombre:f.nombre.value,aciertos:a1,a2:a2,segundos:seg}:{app:APP,semilla:D.semilla,nombre:f.nombre.value,aciertos:a1,a2:a2,segundos:seg};
+    enviar(url,body).then(x=>{
       if(!x.ok){msg((x.j&&x.j.error)||'No se pudo. Intenta de nuevo.');b.disabled=false;b.textContent=D.reto?'Ver mi lugar':'Crear mi reto';return}
       const j=x.j;
       if(D.reto){
         const liga=location.origin+location.pathname;
-        c.innerHTML='<b>Quedaste en el lugar '+j.lugar+' de '+j.total+'</b>'+
+        const yo=j.tabla.findIndex(t=>t.yo),cr=j.tabla.findIndex(t=>t.creador);
+        const titulo=j.lugar===1?'¡Vas en primer lugar!':(yo>=0&&cr>=0&&yo<cr)?'¡Le ganaste a '+esc(D.reto.de)+'!':'Quedaste en el lugar '+j.lugar+' de '+j.total;
+        c.innerHTML='<b>'+titulo+'</b>'+(j.lugar===1?'<span>De '+j.total+' que lo han jugado.</span>':(yo>=0&&cr>=0&&yo<cr)?'<span>Vas en el lugar '+j.lugar+' de '+j.total+'.</span>':'')+
          '<ol class="sd-rt-tabla">'+j.tabla.map((t,k)=>'<li'+(t.yo?' class="yo"':'')+'><span class="num">'+(k+1)+'</span><b>'+esc(t.n)+(t.yo?' (tú)':'')+'</b><span class="num">'+t.a+' de '+N+'</span></li>').join('')+'</ol>'+
-         codigo(j)+'<span>Pásaselo a alguien más del grupo:</span>'+compartir(liga,'Quedé en el lugar '+j.lugar+' de '+j.total+' en el reto de '+D.reto.de+' ('+D.examen+'). ¿Te animas?');
+         (j.codigo?'<p class="sd-rt-cod">Con el código <b>'+esc(j.codigo)+'</b> pagas '+j.pct+' % menos el simulador completo.</p>':'')+
+         '<span>Pásalo a alguien más:</span>'+compartir(liga,'Quedé en el lugar '+j.lugar+' de '+j.total+' en el reto de '+D.reto.de+' ('+D.examen+'). ¿Me ganas?')+
+         '<a class="sd-btn sd-sec" href="'+D.ruta+'gratis/">Crear mi propio reto</a>';
       }else{
-        c.innerHTML='<b>¡Tu reto está listo!</b><span>Mándalo a tus amigos. Cada quien que lo conteste aparece en tu tabla.</span>'+
-         compartir(j.liga,'Saqué '+a1+' de '+N+' en el simulacro '+D.examen+' de Vorka. ¿Me ganas? Son las mismas '+N+' preguntas:')+codigo(j)+
-         (email?'<p class="sd-rt-cod">Cuando '+j.premio+' compras usen tu código, te mandamos tu simulador de regalo a tu correo.</p>':'');
+        try{const k='vorka-retos',l=JSON.parse(localStorage.getItem(k)||'[]').filter(r=>r.id!==j.id);l.unshift({id:j.id,llave:j.llave,examen:D.examen,aciertos:a1,creado:Date.now()});localStorage.setItem(k,JSON.stringify(l.slice(0,20)))}catch(_){}
+        c.innerHTML='<b>Tu reto está listo</b><span>Mándalo al grupo de tus amigos o del salón. Quien lo conteste aparece en tu tabla.</span>'+
+         compartir(j.liga,'Saqué '+a1+' de '+N+' en el simulacro '+D.examen+'. ¿Me ganas? Son mis mismas '+N+' preguntas, gratis y sin cuenta:')+
+         correoForm.replace('id="sd-rc"','id="sd-rc" data-id="'+j.id+'" data-llave="'+j.llave+'"')+
+         '<p class="sd-rt-cod">Abre tu liga cuando quieras para ver tu tabla y cuántos llevan.</p>';
       }
     }).catch(()=>{msg('Sin conexión. Intenta de nuevo.');b.disabled=false;b.textContent=D.reto?'Ver mi lugar':'Crear mi reto'});
   });

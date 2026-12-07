@@ -24,7 +24,7 @@ import { recordarOrden, retomarPago, recordatoriosAutomaticos } from './recordat
 import { recordatoriosOxxo } from './recordatorio-oxxo.js';
 import { apiCarrito, paginaCarrito } from './carrito.js';
 import { rutasSimulador, simuladores } from './simulador/index.js';
-import { crearReto, jugarReto, paginaReto, paginaRetoInicio, premiosRetos } from './simulador/reto.js';
+import { crearReto, jugarReto, miReto, correoReto, paginaReto, paginaRetoInicio, premiosRetos } from './simulador/reto.js';
 import { recordatoriosEstudio } from './simulador/estudio.js';
 import { estadoLiga, rondaLiga, responderLiga, nombreJugadorLiga, salirLiga, terminarRonda, tituloLiga, comunidadLiga, salaLiga, reaccionLiga, retarLiga, retoLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga } from './simulador/liga.js';
 import { rutasLearn } from './simulador/guias.js';
@@ -472,6 +472,9 @@ async function atender(request, env, ctx, url) {
     if (url.pathname === '/api/reto' && request.method === 'POST') return await crearReto(request, env, simuladores(), dentroDelLimite);
     const rj = url.pathname.match(/^\/api\/reto\/([A-Z2-9]{8})\/jugar$/);
     if (rj && request.method === 'POST') return await jugarReto(request, env, rj[1], dentroDelLimite);
+    const rm = url.pathname.match(/^\/api\/reto\/([A-Z2-9]{8})\/(mio|correo)$/);
+    if (rm && rm[2] === 'mio' && request.method === 'GET') return await miReto(env, rm[1], url.searchParams.get('llave'));
+    if (rm && rm[2] === 'correo' && request.method === 'POST') return await correoReto(request, env, rm[1], dentroDelLimite);
     if ((url.pathname === '/reto/' || url.pathname === '/reto') && (request.method === 'GET' || request.method === 'HEAD'))
       return url.pathname === '/reto' ? Response.redirect(`${url.origin}/reto/${url.search}`, 301) : await paginaRetoInicio(env, simuladores());
     const rp = url.pathname.match(/^\/reto\/([A-Za-z0-9]{8})(\/?)$/);
