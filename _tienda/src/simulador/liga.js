@@ -732,7 +732,7 @@ ${barraHtml}
   });
 }
 
-const CSS = `.lg{--pm:var(--pm0)}:root[data-tema="oscuro"] .lg{--pm:color-mix(in srgb,var(--pm0) 52%,#fff)}
+const CSS = `.lg{--pm:var(--pm0)}:root[data-tema="oscuro"] .lg{--pm:color-mix(in srgb,var(--pm0) 40%,#fff)}:root[data-tema="oscuro"] .lg-nivel b{color:var(--fg)}
 
 .lg-hero{padding:clamp(22px,4.5vw,56px) 0 6px}
 .lg-h1{font-family:Inter,system-ui,sans-serif;font-weight:300;letter-spacing:-.035em;line-height:1.05;font-size:clamp(30px,5.2vw,56px);max-width:880px;margin:0}
