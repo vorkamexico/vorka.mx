@@ -285,10 +285,27 @@ export async function paginaRetoInicio(env, sims) {
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
     script: JS_MIO,
     cuerpo: `<div class="ri">
-<section class="ri-hero"><div class="marco">
-  <h1 class="ri-h1"><span>Reta a tus amigos</span> y estudien juntos</h1>
-  <p class="t-lead">Haces el simulacro gratis de tu examen y mandas la liga. Tus amigos contestan tus mismas ${N_GRATIS} preguntas y ven quién sacó más.</p>
-  <p class="ri-bt"><a class="btn acento" href="#examen">Elegir mi examen ${FLECHA}</a></p>
+<section class="ri-hero"><div class="marco ri-hero-g">
+  <div class="ri-hero-t">
+    <p class="ri-eti">Reto Vorka · gratis</p>
+    <h1 class="ri-h1"><span>¿Quién de tus amigos</span> saca más en el examen?</h1>
+    <p class="t-lead">Haces el simulacro gratis de tu examen, mandas tu liga y tus amigos contestan tus mismas ${N_GRATIS} preguntas. Al final, una tabla dice quién ganó.</p>
+    <div class="ri-bt"><a class="btn acento" href="#examen">Crear mi reto ${FLECHA}</a><a class="btn" href="#como">Cómo funciona</a></div>
+    <p class="ri-mini">Sin cuenta, sin tarjeta y en unos 15 minutos.</p>
+  </div>
+  <div class="ri-demo" aria-hidden="true">
+    <div class="ri-demo-c">
+      <div class="ri-demo-h"><img src="/assets/simulador/manada/lobito-canela-morado-festejo.webp" alt="" width="64" height="64"><div><b>Reto de Sofía</b><span>Simulacro PAA · ${N_GRATIS} preguntas</span></div></div>
+      <ol class="ri-demo-t">
+        <li><span>1</span><b>Diego</b><em>9 de ${N_GRATIS}</em></li>
+        <li class="cr"><span>2</span><b>Sofía</b><em>7 de ${N_GRATIS}</em></li>
+        <li><span>3</span><b>Ana</b><em>6 de ${N_GRATIS}</em></li>
+        <li class="tu"><span>4</span><b>Tú</b><em>Te toca</em></li>
+      </ol>
+      <p class="ri-demo-p">Con el código del reto, cada quien paga ${RETO.pct} % menos el simulador.</p>
+    </div>
+    <img class="ri-demo-l" src="/assets/simulador/manada/lobito-gris-azul-festejo.webp" alt="" width="120" height="120">
+  </div>
 </div></section>
 
 <section class="t-sec" id="ri-mios" hidden><div class="marco"><h2 class="h2">Tus retos</h2><ul class="ri-mios"></ul></div></section>
@@ -296,23 +313,28 @@ export async function paginaRetoInicio(env, sims) {
 <section class="t-sec"><div class="marco">
   <h2 class="h2">Todos ganan</h2>
   <div class="ri-gana">
-    <div><h3>Tus amigos</h3><p>Con el código de tu reto pagan <b>${RETO.pct} % menos</b> el simulador completo durante ${RETO.dias} días.</p></div>
-    <div><h3>Tú</h3><p>Cuando <b>${RETO.premioCompras} compran</b> con tu código, te regalamos el simulador completo. Si ya lo tienes, se lo regalas a quien quieras.</p></div>
+    <div><img src="/assets/simulador/manada/lobito-canela-verde-festejo.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Tus amigos</h3><p>Con el código de tu reto pagan <b>${RETO.pct} % menos</b> el simulador completo durante ${RETO.dias} días.</p></div></div>
+    <div><img src="/assets/simulador/manada/vorka-wolf-feliz.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Tú</h3><p>Cuando <b>${RETO.premioCompras} compran</b> con tu código te regalamos el simulador completo. Si ya lo tienes, se lo regalas a quien quieras.</p></div></div>
   </div>
 </div></section>
 
-<section class="t-sec suave"><div class="marco">
+<section class="t-sec suave" id="como"><div class="marco">
   <h2 class="h2">Así funciona</h2>
   <div class="ri-como">
-    <div><h3>Haces el simulacro</h3><p>${N_GRATIS} preguntas de tu examen con reloj y las pistas de Vorka Wolf. Unos 15 minutos.</p></div>
-    <div><h3>Mandas tu liga</h3><p>Escribes tu nombre y la mandas por WhatsApp. Quien la conteste aparece en tu tabla.</p></div>
-    <div><h3>Ves tu tabla</h3><p>Abre tu liga cuando quieras para ver quién va ganando y cuánto te falta para tu premio.</p></div>
+    <div><i class="ri-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6M12 4v3"/><circle cx="12" cy="14" r="7"/><path d="M12 11v3l2 2"/></svg></i><h3>Haces el simulacro</h3><p>${N_GRATIS} preguntas de tu examen con reloj y las pistas de Vorka Wolf.</p></div>
+    <div><i class="ri-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></i><h3>Mandas tu liga</h3><p>Escribes tu nombre y la mandas al grupo por WhatsApp.</p></div>
+    <div><i class="ri-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg></i><h3>Ves quién gana</h3><p>Abre tu liga cuando quieras: tu tabla y cuánto te falta para tu premio.</p></div>
   </div>
 </div></section>
 
 <section class="t-sec" id="examen"><div class="marco">
-  <h2 class="h2">¿Para qué examen te preparas?</h2>
-  <div class="ri-ex">${lista.map(({ s, p }) => `<a class="ri-e" href="${s.RUTA}/gratis/" style="--pm:${colorDe(s.RUTA.slice(1))}"><b>${esc(GRATIS[s.APP].examen)}</b><span>Simulacro gratis y reto</span><small>Simulador completo: $${Math.round(p.precio_centavos / 100).toLocaleString('es-MX')} MXN</small></a>`).join('')}</div>
+  <h2 class="h2">Elige tu examen y empieza</h2>
+  <div class="ri-ex">${lista.map(({ s, p }) => `<a class="ri-e" href="${s.RUTA}/gratis/" style="--pm:${colorDe(s.RUTA.slice(1))}"><i></i><span class="ri-e-t"><b>${esc(GRATIS[s.APP].examen)}</b><small>Simulacro gratis · completo $${Math.round(p.precio_centavos / 100).toLocaleString('es-MX')}</small></span><span class="ri-e-f">${FLECHA}</span></a>`).join('')}</div>
+</div></section>
+
+<section class="ri-banda"><div class="marco ri-banda-g">
+  <div><h2>Mándalo al grupo del salón</h2><p>Funciona igual con tus amigos, tus primos o todo tu grupo. Si eres maestro u orientador, también.</p></div>
+  <a class="btn ri-banda-b" href="#examen">Crear mi reto ${FLECHA}</a>
 </div></section>
 
 <section class="t-sec"><div class="marco">
@@ -334,15 +356,42 @@ const CSS = `
 .rt-mas{margin:8px 0 0;color:var(--fg-2);font-size:14px}
 .rt-grupo b{font-size:16.5px}.rt-grupo p{margin:6px 0 12px;color:var(--fg-2);font-size:15px}
 .rt-cod{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--fg);background:color-mix(in srgb,var(--fg) 8%,transparent);padding:2px 6px;border-radius:6px}
-.ri-hero{padding:clamp(28px,6vw,72px) 0 12px}
-.ri-h1{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.04;font-size:clamp(34px,6vw,64px);max-width:900px;margin:0}
-.ri-h1 span{font-weight:300}.ri-h1 em{font-style:normal;color:var(--morado)}
-.ri-hero .t-lead{margin-top:16px;max-width:720px}.ri-bt{margin-top:22px}
+.ri-hero{padding:clamp(24px,5vw,64px) 0 clamp(20px,4vw,48px);overflow:hidden}
+.ri-hero-g{display:grid;gap:36px;align-items:center}@media(min-width:960px){.ri-hero-g{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px}}
+.ri-eti{margin:0 0 14px;font-size:14px;font-weight:650;color:var(--morado)}
+.ri-h1{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.03;font-size:clamp(36px,5.6vw,66px);margin:0}
+.ri-h1 span{display:block;font-weight:300}
+.ri-hero .t-lead{margin-top:18px;max-width:560px}
+.ri-bt{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.ri-mini{margin:14px 0 0;color:var(--fg-2);font-size:14.5px}
+.ri-demo{position:relative;max-width:440px;width:100%;justify-self:center;padding:18px 18px 34px;box-sizing:border-box}
+.ri-demo::before{content:"";position:absolute;inset:34px 0 10px 34px;border-radius:24px;background:var(--morado-suave,#efe6f3);transform:rotate(4deg)}
+.ri-demo-c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sombra)}
+.ri-demo-h{display:flex;gap:12px;align-items:center;margin-bottom:14px}.ri-demo-h img{width:56px;height:56px;object-fit:contain}
+.ri-demo-h b{display:block;font-size:18px;letter-spacing:-.01em}.ri-demo-h span{color:var(--fg-2);font-size:14px}
+.ri-demo-t{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ri-demo-t li{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--fg) 5%,transparent);font-size:15.5px}
+.ri-demo-t span{color:var(--fg-2);font-weight:700}.ri-demo-t em{font-style:normal;font-weight:700}
+.ri-demo-t li.cr{box-shadow:inset 3px 0 0 var(--morado)}
+.ri-demo-t li.tu{background:transparent;border:1.5px dashed color-mix(in srgb,var(--morado) 55%,transparent)}.ri-demo-t li.tu em{color:var(--morado)}
+.ri-demo-p{margin:14px 0 0;font-size:14px;color:var(--fg-2);padding-right:70px}
+.ri-demo-l{position:absolute;right:-6px;bottom:-4px;width:104px;height:104px;object-fit:contain}
+@media(max-width:520px){.ri-demo-l{width:78px;height:78px;right:-4px}}
 .ri-como,.ri-gana{display:grid;gap:14px;margin-top:20px}@media(min-width:860px){.ri-como{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:700px){.ri-gana{grid-template-columns:1fr 1fr}}
-.ri-como div,.ri-gana div{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
-.ri-gana div{border-top:3px solid var(--morado)}
+@media(min-width:760px){.ri-gana{grid-template-columns:1fr 1fr}}
+.ri-como>div,.ri-gana>div{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.ri-gana>div{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}.ri-gana img{width:72px;height:72px;object-fit:contain}
 .ri-como h3,.ri-gana h3{margin:0 0 6px;font-size:19px;letter-spacing:-.015em}.ri-como p,.ri-gana p{margin:0;color:var(--fg-2);font-size:15.5px}.ri-gana b{color:var(--fg)}
+.ri-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--morado-suave,#efe6f3);color:var(--morado);margin-bottom:14px}.ri-ic svg{width:22px;height:22px}
+.ri-ex{margin-top:20px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.ri-e{display:grid;grid-template-columns:10px 1fr auto;gap:14px;align-items:center;padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);color:var(--fg);text-decoration:none;transition:border-color .15s,transform .15s}
+.ri-e>i{width:10px;height:10px;border-radius:50%;background:var(--pm)}
+.ri-e-t{display:grid;gap:2px}.ri-e b{font-size:18px;letter-spacing:-.01em}.ri-e small{color:var(--fg-2);font-size:13.5px}
+.ri-e-f{color:var(--fg-2);display:flex}.ri-e:hover{border-color:var(--pm);transform:translateY(-1px)}.ri-e:hover .ri-e-f{color:var(--fg)}
+.ri-banda{background:#3D1A4D;color:#fff;padding:clamp(32px,5vw,56px) 0}
+.ri-banda-g{display:grid;gap:18px;align-items:center}@media(min-width:820px){.ri-banda-g{grid-template-columns:1fr auto;gap:40px}}
+.ri-banda h2{margin:0;font-size:clamp(24px,3.2vw,34px);letter-spacing:-.025em;color:#fff}.ri-banda p{margin:8px 0 0;color:rgba(255,255,255,.78);max-width:560px}
+.ri-banda .ri-banda-b{background:#fff;color:#3D1A4D;border-color:#fff;justify-self:start}
 .ri-mios{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .ri-mios a{display:grid;gap:2px;padding:14px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);color:var(--fg);text-decoration:none}
 .ri-mios a:hover{border-color:var(--morado)}.ri-mios span{color:var(--fg-2);font-size:14.5px}
@@ -359,8 +408,4 @@ const CSS = `
 .rt-correo{display:grid;gap:8px}.rt-correo input[type=email]{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--fg)}
 .rt-correo label{font-size:14px;color:var(--fg-2)}.rt-correo label a{color:var(--morado)}.rt-msg{margin:0;color:#b42318;font-size:14px}
 .rt-ok{margin:0;padding:14px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
-.ri-ex{margin-top:20px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.ri-e{display:grid;gap:3px;padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--pm);color:var(--fg);text-decoration:none}
-.ri-e b{font-size:19px;letter-spacing:-.01em}.ri-e span{color:var(--fg-2);font-size:15px}.ri-e small{color:var(--fg-2);font-size:13.5px;margin-top:4px}
-.ri-e:hover{border-color:var(--pm)}
 `;
