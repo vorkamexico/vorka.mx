@@ -1048,6 +1048,21 @@ class Sitio:
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n%s\n</urlset>\n') % "\n".join(urls)
 
+    def sitemap_noticias(self):
+        """Sitemap de Google News: solo noticias (no historias de vida) publicadas en las últimas 48 horas."""
+        limite = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(hours=6) - timedelta(days=2)
+        urls = []
+        for n in self.noticias:
+            if not self.con_fecha(n) or n["_d"] < limite:
+                continue
+            urls.append('<url><loc>%s/%s/</loc><news:news><news:publication><news:name>%s</news:name><news:language>es</news:language>'
+                        '</news:publication><news:publication_date>%s</news:publication_date><news:title>%s</news:title></news:news></url>' % (
+                            self.abs, n["slug"], esc(self.cfg["nombre"]), n["_d"].strftime("%Y-%m-%dT%H:%M:%S-06:00"), esc(n["titulo"])))
+            if len(urls) >= 1000:
+                break
+        return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n%s\n</urlset>\n') % "\n".join(urls)
+
     def rss(self):
         items = []
         for n in self.noticias[:40]:
@@ -1060,6 +1075,65 @@ class Sitio:
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>%s</title><link>%s/</link>'
                 '<description>%s</description><language>es-mx</language>%s</channel></rss>\n') % (
             esc(c["nombre"]), self.abs, esc(c["descripcion"]), "".join(items))
+
+
+# ---------------------------------------------------------------- avisos a buscadores
+
+INDEXNOW_LLAVE = "c9c5faf4cdec898d9e5f6324cec66a06"   # la misma de la tienda: vive en https://vorka.mx/<llave>.txt
+
+
+def avisar_indexnow(urls):
+    """Avisa a Bing (y a los buscadores de IndexNow) de notas nuevas. Solo en GitHub o con SPARKS_INDEXNOW=1, y nunca
+    detiene la publicación si falla."""
+    urls = sorted({u for u in urls if u.startswith("https://vorka.mx/")})
+    if not urls or not (os.environ.get("GITHUB_ACTIONS") or os.environ.get("SPARKS_INDEXNOW")):
+        return
+    cuerpo = json.dumps({"host": "vorka.mx", "key": INDEXNOW_LLAVE, "keyLocation": "https://vorka.mx/%s.txt" % INDEXNOW_LLAVE,
+                         "urlList": urls[:10000]}).encode()
+    try:
+        r = urllib.request.urlopen(urllib.request.Request("https://api.indexnow.org/indexnow", data=cuerpo,
+                                                          headers={"content-type": "application/json; charset=utf-8"}), timeout=20)
+        print("IndexNow: %d URL → %s" % (len(urls), r.status))
+    except Exception as e:
+        print("IndexNow no respondió (no pasa nada, se publica igual): %s" % e)
+
+
+def locs(ruta):
+    """Las URL de un sitemap ya publicado (para saber qué notas son nuevas)."""
+    try:
+        return set(re.findall(r"<loc>([^<]+)</loc>", open(ruta, encoding="utf-8").read()))
+    except OSError:
+        return set()
+
+
+def agregar_a_robots(salida, linea):
+    robots = os.path.join(salida, "robots.txt")
+    actual = open(robots, encoding="utf-8").read() if os.path.exists(robots) else "User-agent: *\nAllow: /\n"
+    if linea not in actual:
+        escribir(robots, actual.rstrip("\n") + ("\n" if "Sitemap:" in actual else "\n\n") + linea + "\n")
+
+
+def sitemap_revista(salida, cfgs):
+    """/sparks/sitemap.xml: la portada de la revista y la de cada edición con la fecha de su nota más reciente
+    (se lee del sitemap de cada edición, así no hay que rehacer las que no cambiaron)."""
+    raiz = "https://vorka.mx/sparks/"
+    ediciones = []
+    for cfg in cfgs:
+        mapa = os.path.join(salida, cfg["ruta"].strip("/"), "sitemap.xml")
+        try:
+            fecha = (re.search(r"<lastmod>([0-9-]{10})</lastmod>", open(mapa, encoding="utf-8").read()) or [None, ""])[1]
+        except OSError:
+            continue
+        ediciones.append((cfg["sitio"].rstrip("/") + "/" + cfg["ruta"].strip("/") + "/", fecha))
+    fechas = [f for _, f in ediciones if f]
+    urls = ['<url><loc>%s</loc>%s<changefreq>hourly</changefreq></url>' % (raiz, "<lastmod>%s</lastmod>" % max(fechas) if fechas else "")]
+    for url, fecha in ediciones:
+        urls.append('<url><loc>%s</loc>%s<changefreq>hourly</changefreq></url>' % (url, "<lastmod>%s</lastmod>" % fecha if fecha else ""))
+    for estatica in ("sumate",):   # /sparks/anunciate/ sigue en el sitemap principal con su fecha
+        if os.path.exists(os.path.join(salida, "sparks", estatica, "index.html")):
+            urls.append('<url><loc>%s%s/</loc></url>' % (raiz, estatica))
+    escribir(os.path.join(salida, "sparks", "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % "\n".join(urls))
+    agregar_a_robots(salida, "Sitemap: %ssitemap.xml" % raiz)
 
 
 # ---------------------------------------------------------------- principal
@@ -1085,10 +1159,12 @@ def main():
     for a in archivos:
         with open(os.path.join(AQUI, a), encoding="utf-8") as f:
             cfgs.append(json.load(f))
-    resumen, con_revista, cambio = {}, None, False
+    resumen, con_revista, cambio, sitios = {}, None, False, []
     for cfg in cfgs:
         r = construir(cfg, args)
         if r:
+            if r[0] is not None:
+                sitios.append(r[0])
             resumen[cfg["ruta"].rstrip("/")] = r[1]
             cambio = cambio or r[0] is not None
             if cfg.get("revista"):
@@ -1102,6 +1178,9 @@ def main():
     # La portada /sparks/ se escribe al final, ya con el número de notas y la más reciente de cada edición
     if con_revista:
         escribir(os.path.join(args.salida, "sparks", "index.html"), con_revista.revista(resumen))
+    # El sitemap de la revista se rehace si cambió alguna edición (o si todavía no existe)
+    if sitios or not os.path.exists(os.path.join(args.salida, "sparks", "sitemap.xml")):
+        sitemap_revista(args.salida, cfgs)
 
 
 def construir(cfg, args):
@@ -1205,14 +1284,17 @@ def construir(cfg, args):
     for n in noticias:
         escribir(os.path.join(destino, n["slug"], "index.html"), sitio.articulo(n))
     escribir(os.path.join(destino, "noticias.json"), sitio.indice_json())
+    antes = locs(os.path.join(destino, "sitemap.xml"))
     escribir(os.path.join(destino, "sitemap.xml"), sitio.sitemap())
+    escribir(os.path.join(destino, "sitemap-noticias.xml"), sitio.sitemap_noticias())
     escribir(os.path.join(destino, "feed.xml"), sitio.rss())
+    # Notas nuevas → aviso a Bing con la portada de la edición y la de la revista (si es la primera vez, no se avisa de todo)
+    nuevas = locs(os.path.join(destino, "sitemap.xml")) - antes
+    if antes and nuevas:
+        avisar_indexnow(list(nuevas) + [sitio.abs + "/", "https://vorka.mx/sparks/"])
 
-    robots = os.path.join(args.salida, "robots.txt")
-    linea = "Sitemap: %s/sitemap.xml" % sitio.abs
-    actual = open(robots, encoding="utf-8").read() if os.path.exists(robots) else "User-agent: *\nAllow: /\n"
-    if linea not in actual:
-        escribir(robots, actual.rstrip("\n") + ("\n" if "Sitemap:" in actual else "\n\n") + linea + "\n")
+    agregar_a_robots(args.salida, "Sitemap: %s/sitemap.xml" % sitio.abs)
+    agregar_a_robots(args.salida, "Sitemap: %s/sitemap-noticias.xml" % sitio.abs)
     if sitio.ads_cliente:
         pub = sitio.ads_cliente.replace("ca-", "")
         escribir(os.path.join(args.salida, "ads.txt"), "google.com, %s, DIRECT, f08c47fec0942fa0\n" % pub)
