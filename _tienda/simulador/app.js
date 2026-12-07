@@ -57,7 +57,9 @@
   function uniId() { var x = leer(K_UNI); return x === 'otra' || unis().some(function (u) { return u.id === x; }) ? x : null; }
   function uniInfo() { var id = uniId(); for (var i = 0; i < unis().length; i++) if (unis()[i].id === id) return unis()[i]; return null; }
   function seccion(id) { for (var i = 0; i < B.secciones.length; i++) if (B.secciones[i].id === id) return B.secciones[i]; return { id: id, nombre: 'Práctica', minutos: 0, reactivos: 0 }; }
-  function h(html) { app.innerHTML = html; app.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  // MANTENER: al contestar se vuelve a pintar la misma pregunta; no se brinca hasta arriba
+  var MANTENER = false;
+  function h(html) { var y = window.scrollY; app.innerHTML = html; app.focus({ preventScroll: true }); window.scrollTo(0, MANTENER ? y : 0); }
   function api(ruta, op) {
     return fetch('/api/' + APP + '/' + ruta, Object.assign({ credentials: 'same-origin', headers: { 'content-type': 'application/json' } }, op || {}))
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw Object.assign(new Error(d.error || 'Algo falló'), { status: r.status, datos: d }); return d; }); });
@@ -131,7 +133,7 @@
       pintarBarra();
       uniPendiente();
       subirManada();
-      if (!miLobo()) pantallaLobo(true); else inicio();
+      if (!miLobo()) pantallaLobo(true); else if (location.hash === '#perfil') perfil(false); else inicio();
     });
   }
   function iniciar() {
@@ -139,6 +141,7 @@
       // App instalable (service worker) y, con plan Completo, el plan de estudio. #hoy = vino de un recordatorio
       registrarSW();
       cargarVideos();
+      api('clara').then(function (d) { CLARA = d; var c = document.getElementById('clara-caja'); if (c) { c.outerHTML = claraHTML(); conectarClara(); } if (!document.querySelector('.sim-q-cab')) pintarBarra(); }, function () { });
       if (location.hash === '#hoy' || /[?&]app=1/.test(location.search)) try { history.replaceState(null, '', RUTA + '/'); } catch (e2) { }
     }).catch(function (e) {
       if (e.status === 401) { location.reload(); return; }
@@ -149,11 +152,15 @@
 
   function pintarBarra(tiempo) {
     if (tiempo) { barra.innerHTML = tiempo; return; }
-    barra.innerHTML = '<button class="sim-link" id="b-salir" type="button">Cerrar sesión</button>';
-    document.getElementById('b-salir').onclick = function () {
-      if (!confirm('¿Cerrar sesión en este dispositivo? Para volver a entrar necesitarás el enlace de tu correo de compra.')) return;
-      api('salir', { method: 'POST' }).finally(function () { location.reload(); });
-    };
+    var ini = (SIM.nombre || (YO && YO.nombre) || '?').trim().charAt(0).toLocaleUpperCase('es-MX') || '?';
+    barra.innerHTML = '<button class="sim-invita-b" id="b-invita" type="button" aria-haspopup="dialog" aria-label="Invita y gana">' + GIFT + '<span class="sim-invita-tx">Invita y gana</span></button>' +
+      '<button class="sim-avatar" id="b-perfil" type="button" aria-label="Mi perfil' + (CLARA && CLARA.estado === 'disponible' ? ', tienes un regalo' : '') + '">' + esc(ini) + (CLARA && CLARA.estado === 'disponible' ? '<i class="sim-avatar-p" aria-hidden="true"></i>' : '') + '</button>';
+    document.getElementById('b-invita').onclick = function () { abrirInvita('barra'); };
+    document.getElementById('b-perfil').onclick = function () { perfil(); };
+  }
+  function salir() {
+    if (!confirm('¿Cerrar sesión en este dispositivo? Para volver a entrar escribes tu correo y te mandamos un código.')) return;
+    api('salir', { method: 'POST' }).finally(function () { location.reload(); });
   }
 
   // ---------- armar simulacros ----------
@@ -220,6 +227,8 @@
       if (it.disponibles <= 0) return comprar(modo);
       if (!confirm('Este ' + nombre + ' usa 1 de tus ' + cuantos + '. Aunque no lo termines, el intento cuenta.' + (ex && it.tutorSiguiente ? ' Este primero va con tutor: si fallas, te da una pista y el reloj se pausa mientras la lees.' : '') + (ex ? ' Son ' + exTotales().reactivos + ' reactivos y ' + horas(exTotales().minutos) + ', como el examen real' + (infoArea() ? ' (' + infoArea().nombre + ')' : '') + '; puedes pausar y seguir después.' : '') + ' ¿Empezar?')) return;
     }
+    var bt = app.querySelector('[data-modo="' + modo + '"]'); if (bt) { bt.classList.add('cargando'); bt.setAttribute('aria-busy', 'true'); }
+    var listo = function () { if (bt) { bt.classList.remove('cargando'); bt.removeAttribute('aria-busy'); } };
     api('iniciar', { method: 'POST', body: JSON.stringify({ tipo: ex ? 'examen' : ca ? 'calentamiento' : 'corto', area: areaActual() }) }).then(function (d) {
       if (ex) YO.examenes = d.intentos; else if (ca) YO.calentamientos = d.intentos; else YO.intentos = d.intentos;
       // Las secciones vienen del servidor cuando dependen del área (UNAM); si no, son las fijas del banco (PAA)
@@ -227,6 +236,7 @@
       var secs = base.map(function (s, i) { return { id: s.id, items: d.items[i], idx: 0, limite: s.minutos * 60, usado: 0, cerrada: false }; });
       run = nuevoRun(modo, secs); run.intento = d.id; run.area = areaActual(); if (ex && d.tutor) run.conTutor = true; else if (ex) run.sinTutor = true; guardar(K_RUN, run); introSeccion();
     }).catch(function (e) {
+      listo();
       if (e.status === 402) { var c = (e.datos || {}).intentos; if (c) { if (ex) YO.examenes = c; else if (ca) YO.calentamientos = c; else YO.intentos = c; } comprar(modo); }
       else alert(e.message || 'No pudimos abrir el simulacro. Revisa tu conexión.');
     });
@@ -364,15 +374,17 @@
     if (run && esIntento(run.modo) && (!cuentaDe(run.modo).abierto || cuentaDe(run.modo).abierto.id !== run.intento)) { run = null; guardar(K_RUN, null); retomar = ''; }
     var abiertoSrv = !run && (ie.abierto ? 'examen' : it.abierto ? 'completo' : ic.abierto ? 'calentamiento' : null);
     if (abiertoSrv) retomar = '<div class="sim-aviso"><div><b>Tienes ' + (abiertoSrv === 'examen' ? 'un examen completo' : abiertoSrv === 'calentamiento' ? 'un calentamiento' : 'un simulacro de nivel Medio') + ' abierto.</b><span>Lo empezaste en otro dispositivo o no lo terminaste. Puedes retomarlo sin gastar otro intento (las respuestas empiezan de cero).</span></div><div class="botones"><button class="btn tinta chico" id="b-ret-srv">Retomar</button></div></div>';
-    var cajaIntentos = function (c, txt, extra, id) {
-      if (c.ilimitado) return '<div class="sim-intentos ilimitado"><div><b class="num" aria-hidden="true">∞</b><span>' + esc(txt.replace(/ disponibles?$/, '')) + ' ilimitados con tu Práctica</span></div></div>';
-      return '<div class="sim-intentos' + (c.disponibles ? '' : ' agotados') + '"><div><b class="num">' + c.disponibles + '</b><span>de ' + c.incluidos + ' ' + txt + '</span></div>' +
-        (extra ? '<button class="btn ' + (c.disponibles ? 'blanco' : 'tinta') + ' chico" id="' + id + '">Comprar más · ' + precio(extra.precio_centavos) + ' c/u</button>' : '') + '</div>';
-    };
-    var intentos = cajaIntentos(it, 'simulacros Medios disponibles', YO.intentoExtra, 'b-comprar');
-    var intentosEx = cajaIntentos(ie, ie.incluidos === 1 ? 'examen completo disponible' : 'exámenes completos disponibles', YO.examenExtra, 'b-comprar-ex');
-    var intentosCa = cajaIntentos(ic, 'calentamientos disponibles', null, '');
     var caR = calTotales().reactivos, caM = calTotales().minutos, exR = exTotales().reactivos, exM = exTotales().minutos;
+    // Una tarjeta por nivel: arriba el nivel y cuántos le quedan; abajo qué es y cuánto dura. Si se le acaban y se
+    // pueden comprar más, la compra va pegada a la misma tarjeta.
+    var nivel = function (o) {
+      var c = o.cuenta, quedan = c.ilimitado ? 'Sin límite' : c.disponibles ? 'Te ' + (c.disponibles === 1 ? 'queda 1' : 'quedan ' + c.disponibles) + ' de ' + c.incluidos : 'Ya los usaste';
+      var pie = o.extra && !c.ilimitado && !c.disponibles ? '<div class="sim-nivel-pie' + (c.disponibles ? '' : ' agotado') + '"><span>' + (c.disponibles ? '¿Quieres más?' : 'Puedes comprar otro') + '</span><button class="btn ' + (c.disponibles ? 'blanco' : 'acento') + ' chico" type="button" id="' + o.id + '">Comprar 1 · ' + precio(o.extra.precio_centavos) + '</button></div>' : '';
+      return '<div class="sim-nivel' + (pie ? ' con-pie' : '') + '"><button class="sim-op sim-op-grande sim-op-nivel ' + o.clase + '" data-modo="' + o.modo + '"><span class="sim-op-t">' +
+        '<span class="sim-nivel-cab"><span class="sim-op-tag ' + o.tag + '">' + o.n + '</span><span class="sim-nivel-q' + (c.ilimitado ? ' sin' : c.disponibles ? '' : ' cero') + '">' + quedan + '</span></span>' +
+        '<b>' + o.titulo + '</b><small class="sim-nivel-que">' + o.que + '</small><small class="sim-nivel-d">' + o.datos + '</small></span><span class="sim-op-f">' + FL + '</span></button>' + pie + '</div>';
+    };
+    var tutorEx = ie.tutorSiguiente || (ie.abierto && ie.abierto.tutor);
     var hayCal = !!(B.calentamiento || infoArea()), hayExamen = !!(B.examen || infoArea());
     // UNAM: el examen se arma con la distribución del área (cambia el peso de cada materia)
     var AT = CFG.areaTexto || {}, selArea = areas() ? '<div class="sim-card sim-area"><span class="etiqueta">' + esc(AT.titulo || 'Tu área') + '</span><p class="sim-nota">' + esc(AT.nota || 'El examen y los simulacros se arman con las materias y el peso de tu área.') + '</p><div class="sim-area-ops" role="radiogroup" aria-label="' + esc(AT.titulo || 'Elige tu área') + '">' +
@@ -388,10 +400,12 @@
           '<div class="o-0 sim-est-caja" id="est-card">' + tarjetaEstudio() + '</div>' +
           '<section class="o-4">' + selArea + '<a class="sim-op sim-op-grande sim-op-liga" href="' + RUTA + '/liga/"><span class="sim-op-t"><span class="sim-op-tag">Modo juego</span><b>Liga semanal</b><small>Racha diaria, misiones, logros y un ranking que se reinicia cada lunes. Preguntas cortas, sin tutor.</small></span><span class="sim-op-f">' + FL + '</span></a>' + '<h2 class="sim-h2 sim-h2-top">Sube de nivel</h2><p class="sim-nota" style="margin-top:-4px">Empieza en Calentamiento, entrena en Medio y cierra con el examen completo, que tiene la dificultad y el tiempo del examen real.</p>' +
           (!puedePracticar() ? tarjetaPlan('practica', 'Llega al examen con práctica de sobra') : '') +
-          (puedePracticar() && hayCal ? '<button class="sim-op sim-op-grande sim-op-nivel" data-modo="calentamiento"><span class="sim-op-t"><span class="sim-op-tag n1">Nivel 1 · para entrar en ritmo</span><b>Calentamiento</b><small>' + caR + ' reactivos · ' + caM + ' minutos · preguntas de dificultad básica e intermedia · con tutor</small></span><span class="sim-op-f">' + FL + '</span></button>' + intentosCa : '') +
-          (puedePracticar() ? '<button class="sim-op sim-op-grande sim-op-nivel" data-modo="completo"><span class="sim-op-t"><span class="sim-op-tag n2">Nivel 2 · para ya estar bien</span><b>Medio</b><small>' + totalR + ' reactivos · ' + totalM + ' minutos · la mayoría de dificultad alta, como el examen real · con tutor</small></span><span class="sim-op-f">' + FL + '</span></button>' + intentos : '') +
+          (puedePracticar() && hayCal ? nivel({ modo: 'calentamiento', clase: '', tag: 'n1', n: 'Nivel 1', cuenta: ic, titulo: 'Calentamiento', que: 'Para agarrar ritmo con preguntas básicas e intermedias.', datos: caR + ' preguntas · ' + caM + ' min · con tutor' }) : '') +
+          (puedePracticar() ? nivel({ modo: 'completo', clase: '', tag: 'n2', n: 'Nivel 2', cuenta: it, extra: YO.intentoExtra, id: 'b-comprar', titulo: 'Medio', que: 'Más corto que el examen, con casi todas las preguntas difíciles.', datos: totalR + ' preguntas · ' + totalM + ' min · con tutor' }) : '') +
           (hayExamen && !tieneExamen() ? tarjetaPlan('completo', 'Cuando estés listo, mídete con el examen real') : '') +
-          (hayExamen && tieneExamen() ? '<button class="sim-op sim-op-grande sim-op-examen" data-modo="examen"><span class="sim-op-t"><span class="sim-op-tag">Nivel 3 · como el examen real</span><b>Examen ' + esc(CFG.examen) + ' completo</b><small>' + exR + ' reactivos · ' + horas(exM) + ' · ' + (infoArea() ? 'las materias de tu área con su peso' : 'las ' + B.examen.length + (esPAA() ? ' secciones' : ' materias') + ' cronometradas y con la dificultad del examen') + (ie.tutorSiguiente || (ie.abierto && ie.abierto.tutor) ? ' · <strong class="sim-op-dest">el primero, con tutor</strong>: si fallas te da una pista, para que veas cómo es el examen sin presión. El segundo, sin pistas como el día del examen' : ' · sin pistas, la revisión va al final') + '</small></span><span class="sim-op-f">' + FL + '</span></button>' + intentosEx : '') +
+          (hayExamen && tieneExamen() ? nivel({ modo: 'examen', clase: 'sim-op-examen', tag: 'n3', n: 'Nivel 3', cuenta: ie, extra: YO.examenExtra, id: 'b-comprar-ex', titulo: 'Examen ' + esc(CFG.examen) + ' completo',
+            que: (infoArea() ? 'Igual que el examen: las materias de tu área con su peso y su tiempo.' : 'Igual que el examen: las ' + B.examen.length + (esPAA() ? ' secciones' : ' materias') + ' con su tiempo y su dificultad.') + (tutorEx ? ' El primero trae pistas del tutor; el segundo va sin pistas, como el día del examen.' : ' Sin pistas: la revisión va al final.'),
+            datos: exR + ' preguntas · ' + horas(exM) }) : '') +
           (puedePracticar() ? '<p class="sim-nota sim-libre">Práctica libre, sin gastar intentos:</p>' +
           (conTemas ? '<button class="sim-op sim-op-temas" id="b-temas"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Elige qué temas practicar</b><small>' + (esPAA() ? 'Sección' : 'Materia') + ' y temas que tú quieras · ' + Object.keys(B.temas).length + ' temas en el banco · sin cronómetro y con tutor</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
           '<div class="sim-secs">' + B.secciones.map(function (s) {
@@ -403,7 +417,6 @@
           (puedePracticar() && debiles.length ? '<button class="sim-op sim-op-practica" data-modo="practica" data-temas="' + debiles.map(function (t) { return t.id; }).join(',') + '"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Practicar mis temas débiles</b><small>' + esc(debiles.map(function (t) { return t.nombre; }).join(' · ')) + '</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
           '</section>' +
           '<section class="o-5">' + historial() + '</section>' +
-          '<section class="o-8">' + masVorkaHTML() + '</section>' +
         '</div>' +
         '<aside class="sim-col sim-col-lado">' +
           '<div class="o-1">' + resumen + '</div>' +
@@ -413,10 +426,7 @@
           : '<div class="o-2 sim-card sim-meta"><span class="etiqueta">Tu meta de aciertos</span><div class="sim-meta-v"><b class="num" id="meta-v">' + m + '</b><small>de ' + CFG.examenReactivos + '</small></div>' +
             '<input type="range" id="meta" min="' + CFG.meta.min + '" max="' + CFG.meta.max + '" step="' + CFG.meta.paso + '" value="' + m + '" aria-label="Meta de aciertos (de ' + CFG.examenReactivos + ')">' +
             '<p class="sim-nota">' + esc(CFG.metaNota || 'Se entra por número de aciertos hasta llenar el cupo de cada carrera. Revisa los aciertos de concursos anteriores de la tuya y ponlos aquí.') + '</p></div>') +
-          '<div class="o-r" id="reco-caja">' + recoHTML(PUNTOS) + '</div>' +
           '<div class="o-3">' + bancoHTML() + '</div>' +
-          '<div class="o-6">' + regaloHTML() + '</div>' +
-          '<div class="o-7">' + sparks('inicio') + '</div>' +
         '</aside>' +
       '</div>'
     );
@@ -450,10 +460,8 @@
     var bce = document.getElementById('b-comprar-ex'); if (bce) bce.onclick = function () { comprar('examen'); };
     app.querySelectorAll('[data-plan]').forEach(function (b) { b.onclick = function () { comprarPlan(b.dataset.plan); }; });
     app.querySelectorAll('[data-hist]').forEach(function (b) { b.onclick = function () { reporte(YO.historial[Number(b.dataset.hist)], true); }; });
-    conectarSparks();
     conectarEstudio();
     conectarTuyo();
-    conectarReco();
     conectarManada();
     precargarManada();
   }
@@ -639,12 +647,183 @@
     if (bs) bs.onclick = function () { navigator.share({ title: 'Simulador ' + (CFG.examen || ''), text: mensajeReco(PUNTOS.liga) }).catch(function () { }); };
   }
 
+  // ---------- Mi perfil: su cuenta, sus puntos, su progreso y el resto del ecosistema Vorka ----------
+  // Se abre con el círculo de la barra (o #perfil). Atrás del celular regresa al inicio.
+  var WA_SOPORTE = 'https://wa.me/528117804869';
+  // Apariencia: Automático (sigue al celular), Claro u Oscuro. tema.js (en el <head>) guarda la elección y la aplica.
+  var TEMA_OPS = [
+    ['auto', 'Automático', '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>'],
+    ['claro', 'Claro', '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>'],
+    ['oscuro', 'Oscuro', '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>']
+  ];
+  function temaHTML() {
+    var p = window.vorkaTema ? window.vorkaTema.pref() : 'auto';
+    return '<div class="sim-tema" role="radiogroup" aria-label="Apariencia">' + TEMA_OPS.map(function (o) {
+      return '<button type="button" role="radio" data-tema-op="' + o[0] + '" aria-checked="' + (p === o[0]) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + o[2] + '</svg><span>' + o[1] + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function perfil(push) {
+    detenerReloj(); pintarBarra();
+    if (push !== false && location.hash !== '#perfil') try { history.pushState({ v: 'perfil' }, '', '#perfil'); } catch (e) { }
+    var nombre = YO.nombre || SIM.nombre || '', d = diasPractica(), ra = L.racha(d, hoy()), lg = L.logros(YO.historial, d, meta()), ok = lg.filter(function (x) { return x.ok; }).length;
+    var fila = function (o) {
+      var a = o.href ? '<a class="sim-pf-fila" href="' + esc(o.href) + '"' + (o.ext ? ' target="_blank" rel="noopener"' : '') + '>' : '<button class="sim-pf-fila" type="button" id="' + o.id + '">';
+      return a + o.i + '<span class="sim-pf-t"><b>' + o.t + '</b>' + (o.s ? '<small>' + o.s + '</small>' : '') + '</span>' +
+        (o.v ? '<span class="sim-pf-v">' + o.v + '</span>' : '') + '<span class="sim-pf-f" aria-hidden="true">' + (o.ext ? '↗' : '›') + '</span>' + (o.href ? '</a>' : '</button>');
+    };
+    // Productos de Vorka: la «V» de la marca en el color de cada uno (los mismos de sus portadas, marca-producto.js)
+    var eco = [
+      { href: RUTA + '/liga/', i: icono('rayo'), t: 'Liga semanal', s: 'Racha, misiones y ranking cada semana' },
+      { href: RUTA + '/liga/comunidad/', i: icono('grupo'), t: 'Comunidad', s: 'Quién estudia hoy, salas y retos 1 a 1' },
+      { href: '/test-vocacional/', ext: 1, i: vk('#5B1F7A'), t: 'Test vocacional', s: 'Qué carreras van contigo' },
+      { href: '/que-proyecto-social/', ext: 1, i: vk('#A8501F'), t: '¿Qué proyecto social hago?', s: 'Encuentra el tuyo; suma en tu solicitud' },
+      { href: 'https://liderazgo.vorka.mx/', ext: 1, i: vk('#5B2A63'), t: 'Evaluación de liderazgo', s: 'Descubre tu estilo y cómo crecerlo' },
+      { href: '/tienda/ruta-de-impacto/', ext: 1, i: vk('#4338CA'), t: 'Ruta de Impacto', s: 'Saca adelante tu proyecto con un tutor' },
+      { href: '/learn/', ext: 1, i: vk('#6B2A85'), t: 'Vorka Learn', s: 'Guías y herramientas gratis' },
+      { href: '/sparks/', ext: 1, i: vk('#141114'), t: 'Revista Sparks', s: 'Historias de jóvenes que ya están construyendo' },
+    ];
+    h('<section class="sim-pf">' +
+      '<button type="button" class="sim-pf-volver" id="pf-volver"><span aria-hidden="true">‹</span> Inicio</button>' +
+      '<div class="sim-pf-hero"><div class="sim-pf-lobo">' + lobo('feliz') + '</div><div class="sim-pf-quien"><h1>' + esc(nombre || 'Tu perfil') + '</h1><p>' + esc(YO.email || '') + '</p>' +
+        '<span class="sim-pf-plan">' + (nombrePlan() !== 'Tu simulador' ? esc(nombrePlan()) + ' · ' : '') + (venceTxt() ? 'Acceso hasta el ' + esc(venceTxt()) : '') + '</span></div></div>' +
+      '<div class="sim-pf-stats"><div><b class="num">' + ra + '</b><span>' + (ra === 1 ? 'día' : 'días') + ' de racha</span></div><div><b class="num">' + ok + '</b><span>de ' + lg.length + ' logros</span></div><div><b class="num">' + L.miles(L.preguntasDe(YO.historial)) + '</b><span>preguntas</span></div></div>' +
+      '<h2 class="sim-pf-h">Tu cuenta</h2><div class="sim-pf-lista" id="pf-cuenta">' +
+        fila({ id: 'pf-nombre', i: icono('persona'), t: 'Tu nombre', s: 'Así te saluda el simulador y sales en la Liga', v: esc(nombre.split(' ')[0] || 'Agrégalo') }) +
+        fila({ id: 'pf-lobo', i: '<span class="sim-pf-i sim-pf-lob">' + lobo('feliz') + '</span>', t: 'Tu lobito', s: 'Pelaje, accesorio, playera y nombre', v: esc(nombreLobo()) }) +
+        fila({ id: 'pf-logros', i: icono('trofeo'), t: 'Tus logros', v: ok + ' de ' + lg.length }) +
+        fila({ href: '/tienda/cuenta/', ext: 1, i: vk('#6B2A85'), t: 'Mis compras y puntos', s: 'Tu cuenta de la tienda Vorka' }) +
+      '</div>' +
+      '<h2 class="sim-pf-h">Apariencia</h2>' + temaHTML() +
+      '<h2 class="sim-pf-h">Recomendado para ti</h2><div class="sim-pf-recos">' + claraHTML() + brindiHTML() + '</div>' +
+      '<h2 class="sim-pf-h">Invita y gana</h2><div id="reco-caja">' + recoHTML(PUNTOS) + '</div>' + regaloHTML() +
+      '<h2 class="sim-pf-h">Más de Vorka para ti</h2><div class="sim-pf-lista">' + eco.map(fila).join('') + '</div>' +
+      '<h2 class="sim-pf-h">Ayuda</h2><div class="sim-pf-lista">' +
+        fila({ href: WA_SOPORTE + '?text=' + encodeURIComponent('Hola Vorka, tengo una duda con mi ' + (CFG.examen ? 'Simulador ' + CFG.examen : 'simulador') + '.'), ext: 1, i: icono('chat'), t: 'Escríbenos por WhatsApp', s: 'Dudas con tu cuenta, tu acceso o tus pagos' }) +
+        fila({ href: RUTA + '/resena', i: icono('estrella'), t: 'Deja tu reseña', s: 'Y te regalamos 20 % en otro producto' }) +
+        fila({ href: '/legal/terminos/', ext: 1, i: icono('hoja'), t: 'Términos' }) +
+        fila({ href: '/privacidad/', ext: 1, i: icono('candado'), t: 'Aviso de privacidad' }) +
+      '</div>' +
+      '<div class="sim-pf-salir"><p>Tu cuenta funciona en hasta 2 dispositivos a la vez. Para entrar en otro, escribe tu correo y te mandamos un código.</p><button class="btn blanco" type="button" id="pf-salir">Cerrar sesión en este dispositivo</button></div>' +
+      '</section>');
+    document.getElementById('pf-volver').onclick = function () { if (history.state && history.state.v === 'perfil') history.back(); else { try { history.replaceState(null, '', RUTA + '/'); } catch (e) { } inicio(); } };
+    document.getElementById('pf-salir').onclick = salir;
+    document.getElementById('pf-lobo').onclick = function () { pantallaLobo(false); };
+    document.getElementById('pf-logros').onclick = pantallaLogros;
+    document.getElementById('pf-nombre').onclick = editarNombre;
+    conectarReco();
+    conectarClara();
+  }
+  // Del lobito o de los logros se regresa a donde estaba (el perfil o el inicio)
+  function volverDeLobo() { if (location.hash === '#perfil') perfil(false); else inicio(); }
+  // Íconos del perfil: la «V» de Vorka en el color del producto, o un trazo fino en morado para lo de su cuenta
+  var GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zM12 8c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg>';
+  var V_SVG = '<svg viewBox="69 225 940 909" fill="currentColor" aria-hidden="true"><path d="M69 226H311L652 877L526 1133Z"/><path d="M605 225H1009C930 290 830 380 800 473C775 360 700 270 605 225Z"/></svg>';
+  function vk(color) { return '<span class="sim-pf-i vk" style="--c:' + color + '" aria-hidden="true">' + V_SVG + '</span>'; }
+  var TRAZOS = {
+    persona: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>',
+    trofeo: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a2.5 2.5 0 0 0 3 4M16 6h3a2.5 2.5 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
+    chat: '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>',
+    estrella: '<path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6L12 16.6 7 19.2l1-5.6-4-3.9 5.6-.8z"/>',
+    hoja: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    candado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    rayo: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+    grupo: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17 14.6c1.8.5 3 1.9 3.6 4.4"/>',
+  };
+  function icono(k) { return '<span class="sim-pf-i tr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + TRAZOS[k] + '</svg></span>'; }
+
+  // Clara de Vorka: 3 meses de Pro gratis por estudiar con Vorka (api/clara: GET cómo va, POST la activa)
+  var CLARA = null;
+  function fechaLarga(iso) { try { return new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
+  function claraHTML() {
+    var c = CLARA || {}, abrir = '<a class="btn blanco chico" href="https://clara.vorka.mx/entrar" target="_blank" rel="noopener">Abrir Clara</a>';
+    var pie = !CLARA ? '<span class="sim-nota">Revisando tu regalo…</span>'
+      : c.estado === 'disponible' ? '<button class="btn acento chico" type="button" id="b-clara">Activar 3 meses gratis</button>'
+      : c.estado === 'activo' ? '<p class="sim-pf-ok">Tienes Clara Pro hasta el <b>' + esc(fechaLarga(c.hasta)) + '</b>. Entra con <b>' + esc(YO.email) + '</b>.</p>' + abrir
+      : c.estado === 'pro' ? '<p class="sim-pf-ok">Ya tienes Clara Pro.</p>' + abrir
+      : abrir;
+    return '<article class="sim-pf-reco" style="--c:#1F5FD6" id="clara-caja"><div class="sim-pf-reco-img"><img src="/assets/tienda/v3/clara-objeto.webp" alt="" loading="lazy" width="672" height="1200"></div>' +
+      '<div class="sim-pf-reco-t"><p class="sim-pf-marca"><span>' + V_SVG + '</span><b>Clara</b><small>by Vorka México</small></p>' +
+      '<h3>' + (c.estado === 'disponible' || !CLARA ? '3 meses de Pro, gratis por invertir en tu conocimiento' : 'Tu dinero claro, como tu examen') + '</h3>' +
+      '<p>La app para controlar tus gastos, tu tarjeta y tus ahorros. Pensada para jóvenes, sin conectar tu banco.</p><div class="sim-pf-reco-a">' + pie + '</div></div></article>';
+  }
+  function conectarClara() {
+    var pinta = function () { var c = document.getElementById('clara-caja'); if (c) { c.outerHTML = claraHTML(); conectarClara(); } };
+    if (!CLARA) { api('clara').then(function (d) { CLARA = d; pinta(); }, function () { CLARA = { estado: 'no' }; pinta(); }); return; }
+    var b = document.getElementById('b-clara');
+    if (b) b.onclick = function () {
+      b.disabled = true; b.textContent = 'Activando…';
+      api('clara', { method: 'POST', body: '{}' }).then(function (d) { CLARA = d; pinta(); pintarBarra(); avisoNombre('Listo: ya tienes Clara Pro.'); },
+        function (er) { b.disabled = false; b.textContent = 'Activar 3 meses gratis'; alert(er.message || 'No pudimos activarlo. Intenta de nuevo.'); });
+    };
+  }
+  function brindiHTML() {
+    return '<article class="sim-pf-reco" style="--c:#8A2E4A"><div class="sim-pf-reco-img"><img src="/assets/tienda/v3/brindi-objeto.webp" alt="" loading="lazy" width="672" height="1200"></div>' +
+      '<div class="sim-pf-reco-t"><p class="sim-pf-marca"><span>' + V_SVG + '</span><b>Brindi</b><small>by Vorka México</small></p>' +
+      '<h3>La invitación de tu graduación o tus XV, lista en minutos</h3>' +
+      '<p>Invitaciones digitales con diseños premium, confirmaciones al momento y pase con QR.</p>' +
+      '<div class="sim-pf-reco-a"><a class="btn blanco chico" href="/tienda/brindi/" target="_blank" rel="noopener">Crear mi invitación</a></div></div></article>';
+  }
+  window.addEventListener('popstate', function () { if (location.hash !== '#perfil' && document.querySelector('.sim-pf')) inicio(); else if (location.hash === '#perfil' && !document.querySelector('.sim-pf') && YO) perfil(false); });
+  // Editar el nombre dentro de Mi perfil (la fila se vuelve formulario)
+  function editarNombre() {
+    var b = document.getElementById('pf-nombre'); if (!b) return;
+    var f = document.createElement('form'); f.className = 'sim-nombre-f'; f.noValidate = true;
+    f.innerHTML = '<label for="in-nombre">¿Cómo te llamas?</label><div class="sim-nombre-fila">' +
+      '<input id="in-nombre" name="nombre" autocomplete="name" autocapitalize="words" maxlength="40" value="' + esc(YO.nombre || SIM.nombre || '') + '" placeholder="Nombre y apellido">' +
+      '<button class="btn tinta chico" type="submit">Guardar</button></div><p class="sim-nota" id="nombre-nota">Así te saluda el simulador y así sales en la Liga, con tu nombre y la inicial de tu apellido.</p>' +
+      '<button type="button" class="sim-link" id="nombre-x">Cancelar</button>';
+    b.replaceWith(f);
+    var inp = f.querySelector('input'), nota = f.querySelector('#nombre-nota');
+    inp.focus(); inp.select();
+    f.querySelector('#nombre-x').onclick = function () { perfil(false); };
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var v = inp.value.trim(); if (v.length < 2) { nota.textContent = 'Escribe tu nombre, de 2 letras o más.'; nota.classList.add('mal'); inp.focus(); return; }
+      var bt = f.querySelector('[type=submit]'); bt.disabled = true; bt.textContent = 'Guardando…';
+      api('nombre', { method: 'POST', body: JSON.stringify({ nombre: v }) }).then(function (d) {
+        YO.nombre = d.nombre; SIM.nombre = d.corto; perfil(false); avisoNombre('Listo, ' + d.corto + '.');
+      }, function (er) { bt.disabled = false; bt.textContent = 'Guardar'; nota.textContent = er.message || 'No pudimos guardarlo. Intenta de nuevo.'; nota.classList.add('mal'); inp.focus(); });
+    };
+  }
+  function avisoNombre(t) {
+    var a = document.createElement('div'); a.className = 'sim-toast'; a.setAttribute('role', 'status'); a.textContent = t; document.body.appendChild(a);
+    setTimeout(function () { a.classList.add('fuera'); setTimeout(function () { a.remove(); }, 400); }, 2200);
+  }
+
+  // ---------- «Invita y gana»: hoja que sale desde la barra y del reporte, no del inicio ----------
+  // Junta lo que antes vivía en el inicio: su liga de Puntos Vorka (Recomienda y gana) y regalar el simulador.
+  function abrirInvita(desde) {
+    var previo = document.activeElement;
+    var fondo = document.createElement('div'); fondo.className = 'sim-hoja-f';
+    fondo.innerHTML = '<div class="sim-hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-t"><div class="sim-hoja-c"><span class="sim-hoja-asa" aria-hidden="true"></span>' +
+      '<button type="button" class="sim-hoja-x" aria-label="Cerrar">×</button>' +
+      '<h2 class="sim-hoja-t" id="hoja-t">Invita y gana</h2>' +
+      '<div id="reco-caja">' + recoHTML(PUNTOS) + '</div>' + regaloHTML() + '</div></div>';
+    document.body.appendChild(fondo); document.body.classList.add('con-hoja');
+    requestAnimationFrame(function () { fondo.classList.add('ver'); });
+    var cerrar = function () {
+      fondo.classList.remove('ver'); document.body.classList.remove('con-hoja'); document.removeEventListener('keydown', tecla);
+      setTimeout(function () { fondo.remove(); }, 260); if (previo && previo.focus) previo.focus({ preventScroll: true });
+    };
+    var tecla = function (e) { if (e.key === 'Escape') cerrar(); };
+    document.addEventListener('keydown', tecla);
+    fondo.onclick = function (e) { if (e.target === fondo) cerrar(); };
+    fondo.querySelector('.sim-hoja-x').onclick = cerrar;
+    fondo.querySelector('.sim-hoja-x').focus({ preventScroll: true });
+    conectarReco();
+    void desde;
+  }
+  // Tarjeta del reporte: aparece al terminar, cuando ya vio lo que le sirvió
+  function invitaReporteHTML() {
+    return '<button type="button" class="sim-invita-rep" id="b-invita-rep"><span class="sim-invita-rep-e" aria-hidden="true">' + GIFT + '</span><span><b>¿A quién más le serviría?</b><small>Invita a tus amigos: ellos estudian con descuento y tú ganas puntos para la tienda.</small></span><span class="sim-op-f">' + FL + '</span></button>';
+  }
+
   // ---------- Más de Vorka para su camino (se pueden pagar con sus puntos) ----------
   function masVorkaHTML() {
     var items = [
-      ['/test-vocacional/', '🧭', 'Test vocacional', 'Descubre qué carreras van contigo. El test es gratis y el reporte completo, opcional.'],
-      ['/que-proyecto-social/', '🌱', '¿Qué proyecto social hago?', 'Encuentra el proyecto ideal para ti; suma mucho en tu solicitud a la universidad.'],
-      ['/tienda/ruta-de-impacto/', '🚀', 'Ruta de Impacto', 'Curso para sacar adelante tu proyecto social, con un tutor que te guía paso a paso.'],
+      ['/test-vocacional/', vk('#5B1F7A'), 'Test vocacional', 'Descubre qué carreras van contigo. El test es gratis y el reporte completo, opcional.'],
+      ['/que-proyecto-social/', vk('#A8501F'), '¿Qué proyecto social hago?', 'Encuentra el proyecto ideal para ti; suma mucho en tu solicitud a la universidad.'],
+      ['/tienda/ruta-de-impacto/', vk('#4338CA'), 'Ruta de Impacto', 'Curso para sacar adelante tu proyecto social, con un tutor que te guía paso a paso.'],
     ];
     return '<h2 class="sim-h2">Más para tu camino</h2><p class="sim-nota" style="margin-top:-4px">De Vorka, para lo que sigue después del examen. Puedes pagarlos con tus puntos.</p>' +
       '<div class="sim-mas">' + items.map(function (x) {
@@ -654,7 +833,7 @@
 
   // Regalar: abre la ficha de la tienda (con sesión, /simulador-paa/ muestra la app y no la página de venta)
   function regaloHTML() {
-    return '<a class="sim-regalo" href="' + esc(CFG.regalo || '/tienda/simulador-paa/?regalo=1#comprar') + '"><span class="sim-regalo-i" aria-hidden="true">🎁</span><span><b>¿Conoces a alguien que va a presentar?</b><small>Regálale el simulador: le llega una liga de un solo uso con tu mensaje.</small></span><span class="sim-op-f">' + FL + '</span></a>';
+    return '<a class="sim-regalo" href="' + esc(CFG.regalo || '/tienda/simulador-paa/?regalo=1#comprar') + '"><span class="sim-regalo-i" aria-hidden="true">' + GIFT + '</span><span><b>¿Conoces a alguien que va a presentar?</b><small>Regálale el simulador: le llega una liga de un solo uso con tu mensaje.</small></span><span class="sim-op-f">' + FL + '</span></a>';
   }
   // Niveles: 'calentamiento' · 'completo' = Medio · 'examen' = Oficial (examen completo). Los tres gastan intento.
   function esIntento(m) { return m === 'completo' || m === 'examen' || m === 'calentamiento'; }
@@ -937,9 +1116,10 @@
     } else if (st.fase === 'r2') {
       st.sel2 = v; st.ok2 = esCorrecta(r, v); st.fase = 'fin';
     }
-    guardar(K_RUN, run);
-    pregunta();
+    MANTENER = true; pregunta(); MANTENER = false;
     var t = document.getElementById('tutor'); if (t && t.firstChild) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // Guardar en el celular después de pintar: la respuesta se ve al instante
+    setTimeout(function () { guardar(K_RUN, run); }, 0);
     void s;
   }
   function conectarPregunta(r, st, orden) {
@@ -1226,8 +1406,8 @@
     var d = diasPractica(), lg = L.logros(YO.historial, d, meta()), ok = lg.filter(function (x) { return x.ok; }).length;
     h('<section class="sim-intro sim-logros"><div class="sim-logros-c">' + lobo(ok ? 'feliz' : 'tranquilo') + '<div><h1>Tus logros</h1><p class="sim-lead">' + ok + ' de ' + lg.length + '. Mejor racha: <b>' + L.mejorRacha(d) + ' ' + (L.mejorRacha(d) === 1 ? 'día' : 'días') + '</b> · preguntas contestadas: <b class="num">' + L.miles(L.preguntasDe(YO.historial)) + '</b></p></div></div>' +
       '<ul class="sim-logros-l">' + lg.map(function (x) { return '<li class="' + (x.ok ? 'si' : 'no') + '"><span class="sim-logro-m" aria-hidden="true">' + (x.ok ? ICONO.ok : ICONO.candado) + '</span><span><b>' + esc(x.nombre) + '</b><small>' + esc(x.texto) + '</small></span><span class="sr">' + (x.ok ? 'Ganado' : 'Pendiente') + '</span></li>'; }).join('') + '</ul>' +
-      '<div class="botones"><button class="btn tinta" id="b-inicio">Volver al inicio</button></div></section>');
-    document.getElementById('b-inicio').onclick = inicio;
+      '<div class="botones"><button class="btn tinta" id="b-inicio">' + (location.hash === '#perfil' ? 'Volver a mi perfil' : 'Volver al inicio') + '</button></div></section>');
+    document.getElementById('b-inicio').onclick = volverDeLobo;
   }
   // Arma tu lobito: pelaje, accesorio, playera y nombre. La primera vez sale antes del inicio («Después» deja uno gris).
   function pantallaLobo(primera) {
@@ -1251,8 +1431,8 @@
       '</div></div><div class="botones"><button class="btn tinta" id="b-lobo-ok">' + (primera ? 'Empezar' : 'Guardar') + ' ' + FL + '</button>' + (primera ? '<button class="btn blanco" id="b-lobo-no">Después</button>' : '<button class="btn blanco" id="b-lobo-no">Cancelar</button>') + '</div></section>');
     pinta();
     app.querySelectorAll('.sim-lobo-op').forEach(function (b) { b.onclick = function () { x[b.dataset.k] = b.dataset.v; pinta(); }; });
-    document.getElementById('b-lobo-ok').onclick = function () { x.nombre = document.getElementById('lobo-nombre').value.trim().slice(0, 20); guardarLobo(x); inicio(); };
-    document.getElementById('b-lobo-no').onclick = function () { if (primera) guardarLobo({ pelaje: 'gris', accesorio: 'ninguno', playera: 'morado', nombre: '' }); inicio(); };
+    document.getElementById('b-lobo-ok').onclick = function () { x.nombre = document.getElementById('lobo-nombre').value.trim().slice(0, 20); guardarLobo(x); volverDeLobo(); };
+    document.getElementById('b-lobo-no').onclick = function () { if (primera) guardarLobo({ pelaje: 'gris', accesorio: 'ninguno', playera: 'morado', nombre: '' }); volverDeLobo(); };
   }
   // Universidad que eligió en la página de venta o en la de su universidad (vorka.mx/simulador-paa/<uni>/ → «Ponerme esa meta»)
   function uniPendiente() {
@@ -1326,8 +1506,9 @@
       (htmlFuertes ? '<div class="sim-grid2">' + htmlTemas + htmlFuertes + '</div>' : '<div class="sim-grid2 uno">' + htmlTemas + '</div>') +
       revision +
       '<p class="sim-nota sim-disc">' + (esPAA() ? 'El puntaje es una estimación de Vorka México basada en tus aciertos ponderados por dificultad; no es una calificación oficial del College Board.' : 'Los aciertos estimados se calculan sobre un examen de ' + CFG.examenReactivos + ' reactivos con reactivos originales de Vorka México; no es un resultado oficial de ' + esc(CFG.oficial) + '.') + ' Úsalo para orientar tu estudio y medir tu avance.</p>' +
-      regaloHTML() +
+      invitaReporteHTML() +
       sparks('reporte') +
+      masVorkaHTML() +
       '<div class="botones sim-fin"><button class="btn tinta" id="b-inicio">Volver al inicio</button>' + (res.modo === 'practica' && L.hayTemas(B) ? '<button class="btn blanco" id="b-otros-temas">Elegir otros temas</button>' : '') + (esIntento(res.modo) ? '' : '<button class="btn blanco" data-modo-otra="completo">Hacer un simulacro corto</button>') + '</div>' +
       '</section>');
     document.getElementById('b-inicio').onclick = inicio;
@@ -1335,6 +1516,7 @@
     app.querySelectorAll('[data-practica]').forEach(function (b) { b.onclick = function () { empezar('practica', b.dataset.practica.split(',')); }; });
     app.querySelectorAll('[data-modo-otra]').forEach(function (o) { o.onclick = function () { empezar(o.dataset.modoOtra); }; });
     app.querySelectorAll('[data-plan]').forEach(function (b) { b.onclick = function () { comprarPlan(b.dataset.plan); }; });
+    var bir = document.getElementById('b-invita-rep'); if (bir) bir.onclick = function () { abrirInvita('reporte'); };
     conectarSparks();
   }
 

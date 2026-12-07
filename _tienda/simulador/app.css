@@ -710,7 +710,6 @@ body.sv-abierto { overflow: hidden; }
 .sim-beca-t { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14.5px; margin: 0; }
 .sim-beca-ok { margin: 0; font-weight: 700; color: #1d7a4a; }
 .sim-beca-no { margin: 0; font-weight: 600; color: #8a4b12; }
-@media (prefers-color-scheme: dark) { .sim-beca-ok { color: #5fd39a; } .sim-beca-no { color: #f0b067; } }
 
 .sim-becas { margin-top: 12px; display: grid; gap: 6px; }
 .sim-becas-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -719,7 +718,6 @@ body.sv-abierto { overflow: hidden; }
 .sim-becas-l small { font-size: 12.5px; color: var(--fg-2); line-height: 1.4; }
 .sim-becas-l .btn { flex: none; }
 .sim-becas-sel { flex: none; font-size: 12.5px; font-weight: 700; color: #1d7a4a; }
-@media (prefers-color-scheme: dark) { .sim-becas-sel { color: #5fd39a; } }
 
 /* Respuesta semiconstruida (EXCOBA): seleccionar varios, clasificar y escribir con unidad */
 .sim-cuantas { margin: 0 0 8px; }
@@ -831,3 +829,217 @@ html, body { overscroll-behavior-y: contain; }
 .sim-ptr-aviso { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 60; transform: translateX(-50%); max-width: calc(100% - 32px);
   padding: 11px 18px; border-radius: 12px; background: var(--fg); color: var(--card); font-size: 14.5px; font-weight: 600; box-shadow: 0 1px 2px rgba(20, 17, 20, .06), 0 6px 20px rgba(20, 17, 20, .10); }
 @media (prefers-reduced-motion: reduce) { .actualizando .sim-barra .sim-marca svg, .actualizando .sim-ptr span { animation-duration: 2.4s; } }
+
+/* ---------- dic 2026: más ágil al picar, niveles claros, nombre y «Invita y gana» ---------- */
+/* Sin la espera del doble toque y con respuesta visual inmediata */
+button, a, .sim-opc, .sim-op, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sim-op, .sim-opc { transition-duration: .1s; }
+.sim-op:active, .sim-opc:active:not(:disabled) { transform: scale(.985); transition-duration: .05s; }
+@media (hover: none) { .sim-op:hover { transform: none; box-shadow: var(--sombra); } .sim-op-grande:hover { background: var(--fg); border-color: var(--fg); } }
+.sim-op.cargando { pointer-events: none; }
+.sim-op.cargando .sim-op-f { position: relative; color: transparent !important; }
+.sim-op.cargando .sim-op-f::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 2.5px solid rgba(255, 255, 255, .3); border-top-color: #fff; animation: sim-giro .7s linear infinite; }
+
+/* Niveles: una tarjeta por nivel, con cuántos le quedan adentro */
+.sim-nivel { margin-top: 12px; }
+.sim-nivel .sim-op-grande { margin: 0; }
+.sim-nivel.con-pie .sim-op-grande { border-radius: 18px 18px 0 0; }
+.sim-nivel-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sim-nivel-cab .sim-op-tag { margin: 0; }
+.sim-op-tag.n3 { background: #f3ecf6; color: #6b2a85; }
+.sim-nivel-q { font-size: 12.5px; font-weight: 650; color: rgba(255, 255, 255, .78); white-space: nowrap; }
+.sim-nivel-q.sin { color: #9fe0b8; }
+.sim-nivel-q.cero { color: #f3c98b; }
+.sim-op-grande .sim-op-t small.sim-nivel-que { color: rgba(255, 255, 255, .86); font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
+.sim-op-grande .sim-op-t small.sim-nivel-d { color: rgba(255, 255, 255, .55); font-size: 13px; margin-top: 6px; }
+.sim-op-examen.sim-op-grande { box-shadow: var(--sombra); }
+.sim-nivel-pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px 10px 22px; border-radius: 0 0 18px 18px; background: #2a252b; color: rgba(255, 255, 255, .72); font-size: 13.5px; }
+.sim-nivel-pie.agotado { background: #3a2f22; color: #f3d9b0; }
+
+/* «¿No es tu nombre?» */
+.sim-nombre-b { margin: -2px 0 12px; padding: 4px 0; border: 0; background: none; color: var(--fg-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+.sim-nombre-b:hover { color: var(--morado, #6b2a85); }
+.sim-nombre-f { margin: 2px 0 14px; padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--sombra); max-width: 520px; }
+.sim-nombre-f label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.sim-nombre-fila { display: flex; gap: 8px; }
+.sim-nombre-fila input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--bg); font: inherit; font-size: 16px; color: var(--fg); }
+.sim-nombre-fila input:focus { outline: none; border-color: var(--morado, #6b2a85); box-shadow: 0 0 0 4px rgba(107, 42, 133, .14); }
+.sim-nombre-f .sim-nota { margin: 10px 0 4px; }
+.sim-nombre-f .sim-nota.mal { color: #b42318; font-weight: 600; }
+.sim-hola .sim-nombre-f p { font-size: 13.5px; }
+.sim-toast { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 300; transform: translateX(-50%); padding: 12px 18px; border-radius: 999px; background: var(--fg); color: #fff; font-weight: 650; font-size: 14.5px; box-shadow: 0 12px 30px rgba(20, 17, 20, .25); animation: sim-entra .25s var(--ease); transition: opacity .3s, transform .3s; }
+.sim-toast.fuera { opacity: 0; transform: translate(-50%, 8px); }
+
+/* «Invita y gana»: botón de la barra, hoja y tarjeta del reporte */
+.sim-invita-b { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #e8dcef; background: #f6f0f9; color: #6b2a85; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.sim-invita-b:hover { background: #efe4f4; }
+.sim-invita-b span { font-size: inherit; }
+@media (max-width: 380px) { .sim-invita-b { padding: 0 10px; font-size: 13px; } }
+body.con-hoja { overflow: hidden; }
+.sim-hoja-f { position: fixed; inset: 0; z-index: 250; display: flex; align-items: flex-end; justify-content: center; background: rgba(20, 17, 20, 0); transition: background .25s; }
+.sim-hoja-f.ver { background: rgba(20, 17, 20, .45); }
+.sim-hoja { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; border-radius: 26px 26px 0 0; background: var(--bg); box-shadow: 0 -12px 40px rgba(20, 17, 20, .2); transform: translateY(100%); transition: transform .28s var(--ease); overscroll-behavior: contain; }
+.sim-hoja-f.ver .sim-hoja { transform: none; }
+@media (min-width: 700px) { .sim-hoja-f { align-items: center; } .sim-hoja { border-radius: 26px; transform: translateY(24px); opacity: 0; transition: transform .25s var(--ease), opacity .2s; } .sim-hoja-f.ver .sim-hoja { opacity: 1; } }
+.sim-hoja-c { position: relative; padding: 12px 18px max(22px, env(safe-area-inset-bottom)); }
+.sim-hoja-asa { display: block; width: 40px; height: 5px; margin: 0 auto 10px; border-radius: 3px; background: var(--line-2); }
+.sim-hoja-x { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--bg-2); color: var(--fg); font-size: 24px; line-height: 1; cursor: pointer; }
+.sim-hoja-t { font-size: 22px; font-weight: 750; letter-spacing: -.03em; margin: 6px 48px 14px 2px; }
+.sim-hoja .sim-reco { margin: 0; box-shadow: none; }
+.sim-hoja .sim-regalo { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .sim-hoja, .sim-hoja-f { transition: none; } }
+.sim-invita-rep { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 24px; padding: 18px; border-radius: 20px; border: 1px solid #e8dcef; background: linear-gradient(135deg, #f8f2fb, #fbfaf8); text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.sim-invita-rep b { display: block; font-size: 16.5px; letter-spacing: -.015em; }
+.sim-invita-rep small { display: block; margin-top: 2px; font-size: 14px; color: var(--fg-2); }
+.sim-invita-rep-e { font-size: 28px; }
+.sim-invita-rep .sim-op-f { margin-left: auto; color: #6b2a85; }
+.sim-op-t .sim-op-tag { align-self: flex-start; }
+.sim-hoja-f { z-index: 1000; }
+.sim-hoja .sim-reco > .etiqueta { display: none; }
+.sim-hoja .sim-reco h3 { margin-top: 0; }
+
+/* ---------- Mi perfil ---------- */
+.sim-avatar { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #6b2a85; color: #fff; font: inherit; font-weight: 750; font-size: 16px; cursor: pointer; box-shadow: 0 0 0 3px #f1e8f5; flex: none; }
+.sim-avatar:hover { background: #5a2270; }
+.sim-pf { max-width: 640px; margin: 0 auto; }
+.sim-pf-volver { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 14px -6px; padding: 6px; border: 0; background: none; color: var(--fg-2); font: inherit; font-weight: 650; font-size: 15px; cursor: pointer; }
+.sim-pf-volver span { font-size: 22px; line-height: 1; }
+.sim-pf-hero { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 24px; background: linear-gradient(140deg, #6b2a85, #3d1650); color: #fff; box-shadow: var(--sombra); }
+.sim-pf-lobo { flex: none; width: 84px; height: 84px; border-radius: 50%; background: rgba(255, 255, 255, .14); display: grid; place-items: center; overflow: hidden; }
+.sim-pf-lobo img, .sim-pf-lobo svg { width: 76px; height: 76px; object-fit: contain; }
+.sim-pf-quien { min-width: 0; }
+.sim-pf-quien h1 { font-size: 26px; font-weight: 750; letter-spacing: -.035em; line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
+.sim-pf-quien p { margin: 4px 0 10px; color: rgba(255, 255, 255, .75); font-size: 14px; overflow-wrap: anywhere; }
+.sim-pf-plan { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .16); font-size: 12.5px; font-weight: 650; }
+.sim-pf-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.sim-pf-stats div { padding: 14px 10px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); text-align: center; }
+.sim-pf-stats b { display: block; font-size: 22px; font-weight: 750; letter-spacing: -.03em; }
+.sim-pf-stats span { font-size: 12.5px; color: var(--fg-2); }
+.sim-pf-h { font-size: 15px; font-weight: 700; color: var(--fg-2); margin: 26px 4px 10px; letter-spacing: -.01em; }
+.sim-pf-lista { border-radius: 20px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+.sim-pf-fila { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 12px 16px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.sim-pf-lista > :first-child, .sim-pf-lista > .sim-nombre-f:first-child { border-top: 0; }
+.sim-pf-fila:active { background: var(--bg-2); }
+@media (hover: hover) { .sim-pf-fila:hover { background: var(--bg); } }
+.sim-pf-i { flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--bg-2); display: grid; place-items: center; font-size: 18px; }
+.sim-pf-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sim-pf-t b { font-size: 15.5px; font-weight: 650; letter-spacing: -.01em; }
+.sim-pf-t small { font-size: 13px; color: var(--fg-2); margin-top: 1px; }
+.sim-pf-v { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--fg-2); }
+.sim-pf-f { flex: none; color: var(--fg-3, #a8a4a9); font-size: 20px; line-height: 1; }
+.sim-pf-lista .sim-nombre-f { margin: 0; border: 0; border-radius: 0; box-shadow: none; border-top: 1px solid var(--line); max-width: none; }
+.sim-pf .sim-reco { margin: 0; }
+.sim-pf .sim-reco > .etiqueta { display: none; }
+.sim-pf .sim-regalo { margin-top: 10px; }
+.sim-pf-salir { margin: 28px 0 8px; text-align: center; }
+.sim-pf-salir p { font-size: 13.5px; color: var(--fg-2); margin: 0 auto 12px; max-width: 420px; }
+
+/* Íconos del ecosistema: la «V» de Vorka en el color de cada producto, o trazo fino morado */
+.sim-pf-i { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; }
+.sim-pf-i.vk { background: var(--c); color: #fff; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .12); }
+.sim-pf-i.vk svg { width: 17px; height: 17px; }
+.sim-pf-i.tr { background: #f3ecf6; color: #6b2a85; }
+.sim-pf-i.tr svg { width: 20px; height: 20px; }
+.sim-pf-i.sim-pf-lob { background: #f3ecf6; overflow: hidden; }
+.sim-pf-i.sim-pf-lob img, .sim-pf-i.sim-pf-lob svg { width: 34px; height: 34px; object-fit: contain; }
+.sim-mas-e { font-size: 0; }
+.sim-regalo-i, .sim-invita-rep-e { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #f3ecf6; color: #6b2a85; font-size: 0; }
+.sim-regalo-i svg, .sim-invita-rep-e svg { width: 24px; height: 24px; }
+.sim-invita-b svg { width: 17px; height: 17px; }
+.sim-avatar { position: relative; }
+.sim-avatar-p { position: absolute; top: -1px; right: -1px; width: 11px; height: 11px; border-radius: 50%; background: #1F5FD6; box-shadow: 0 0 0 2px var(--bg); }
+
+/* Recomendado para ti: Clara y Brindi con el objeto de su portada */
+.sim-pf-recos { display: grid; gap: 12px; }
+.sim-pf-reco { display: grid; grid-template-columns: 112px 1fr; overflow: hidden; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--sombra); }
+.sim-pf-reco-img { background: color-mix(in srgb, var(--c) 10%, #f1f1f3); position: relative; overflow: hidden; }
+.sim-pf-reco-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; mix-blend-mode: multiply; transform: scale(1.35); }
+.sim-pf-reco-t { padding: 16px 16px 16px 16px; min-width: 0; }
+.sim-pf-marca { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 13px; }
+.sim-pf-marca span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--c); color: #fff; }
+.sim-pf-marca span svg { width: 10px; height: 10px; }
+.sim-pf-marca b { color: var(--c); font-weight: 750; }
+.sim-pf-marca small { color: var(--fg-2); font-size: 12px; }
+.sim-pf-reco h3 { font-size: 16.5px; font-weight: 750; letter-spacing: -.02em; line-height: 1.25; margin: 0 0 6px; }
+.sim-pf-reco p { font-size: 13.5px; color: var(--fg-2); margin: 0; line-height: 1.45; }
+.sim-pf-reco-a { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sim-pf-reco-a .btn { white-space: nowrap; font-size: 13.5px; padding: 0 16px; height: 38px; min-height: 0; line-height: 1; }
+@media (max-width: 380px) { .sim-pf-reco { grid-template-columns: 92px 1fr; } .sim-pf-reco-t { padding: 14px 14px 14px 14px; } .sim-pf-reco-a .btn { font-size: 12.5px; padding: 0 13px; height: 34px; } }
+.sim-pf-reco-a .btn.acento { background: var(--c); border-color: var(--c); color: #fff; }
+.sim-pf-reco .sim-pf-ok { color: var(--fg); font-size: 13.5px; width: 100%; }
+@media (min-width: 560px) { .sim-pf-reco { grid-template-columns: 150px 1fr; } }
+
+@media (max-width: 359px) { .sim-invita-tx { display: none; } .sim-invita-b { width: 36px; padding: 0; justify-content: center; } }
+
+/* ---------- Modo oscuro (dic 2026) ----------
+   Mismo selector que el resto de Vorka (tema.js): Automático sigue al celular; Claro u Oscuro se eligen en Mi perfil.
+   Tokens iguales a los de tienda.css; abajo, las piezas que traían colores claros fijos. */
+:root[data-sim][data-tema="oscuro"] {
+  --bg: #141216; --bg-2: #1B181E; --bg-3: #242027; --card: #1D1A21;
+  --fg: #F3F1F4; --fg-2: #B6B1B8; --fg-3: #8C878F; --line: #2D2930; --line-2: #3B363F;
+  --noche: #0D0B0F; --noche-2: #151218; --noche-3: #1F1B22;
+  --morado: #C08ADB; --morado-suave: rgba(192, 138, 219, .14);
+  --verde: #5CC48B; --verde-suave: rgba(92, 196, 139, .13);
+  --sombra: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .28);
+  --sombra-2: 0 2px 4px rgba(0, 0, 0, .35), 0 24px 60px -12px rgba(0, 0, 0, .6);
+  --o-dorado: rgba(226, 194, 122, .1); --o-dorado-l: rgba(226, 194, 122, .28); --o-dorado-t: #E2C27A;
+  --o-rojo: rgba(255, 138, 128, .12); --o-rojo-l: rgba(255, 138, 128, .34); --o-rojo-t: #FF9A8F;
+  --o-morado-l: rgba(192, 138, 219, .3);
+  color-scheme: dark;
+}
+.tema-cambio, .tema-cambio * { transition: background-color .25s, border-color .25s, color .25s !important; }
+:root[data-sim][data-tema="oscuro"] .sim-barra { background: rgba(20, 18, 22, .86); }
+:root[data-sim][data-tema="oscuro"] .btn.tinta { background: var(--fg); color: var(--bg); }
+:root[data-sim][data-tema="oscuro"] .sim-primera { background: var(--bg-3); border-color: var(--line-2); }
+/* Contornos morados claros */
+:root[data-sim][data-tema="oscuro"] .sim-aviso, :root[data-sim][data-tema="oscuro"] .sim-op-practica, :root[data-sim][data-tema="oscuro"] .sim-op-temas,
+:root[data-sim][data-tema="oscuro"] .sim-tutor.sol, :root[data-sim][data-tema="oscuro"] .sim-logro-nuevo { border-color: var(--o-morado-l); }
+/* Superficies blancas fijas */
+:root[data-sim][data-tema="oscuro"] .sim-opc.sel, :root[data-sim][data-tema="oscuro"] .sim-abierta input, :root[data-sim][data-tema="oscuro"] .sim-tutor-i,
+:root[data-sim][data-tema="oscuro"] .sim-cat { background: var(--bg-3); color: var(--fg); }
+:root[data-sim][data-tema="oscuro"] .sim-opc.sel { box-shadow: 0 0 0 3px rgba(255, 255, 255, .08); }
+:root[data-sim][data-tema="oscuro"] .sim-tabla-c th { background: var(--card); }
+:root[data-sim][data-tema="oscuro"] .sim-beca, :root[data-sim][data-tema="oscuro"] .sim-becas-l li { background: var(--bg-3); }
+/* Lobito: su mosaico se queda claro para que se vea igual que en la tienda */
+:root[data-sim][data-tema="oscuro"] .sim-lobo-ver { background: #F4F2EF; border-color: transparent; }
+/* Errores en rojo */
+:root[data-sim][data-tema="oscuro"] .sim-opc.mal, :root[data-sim][data-tema="oscuro"] .sim-clas-f.mal, :root[data-sim][data-tema="oscuro"] .sim-cat.mal { background: var(--o-rojo); border-color: var(--o-rojo-l); }
+:root[data-sim][data-tema="oscuro"] .sim-opc.tachada .sim-marca, :root[data-sim][data-tema="oscuro"] .sim-opc.mal .sim-marca, :root[data-sim][data-tema="oscuro"] .sim-clas-f.mal .sim-marca,
+:root[data-sim][data-tema="oscuro"] .sim-cat.mal, :root[data-sim][data-tema="oscuro"] .sim-no, :root[data-sim][data-tema="oscuro"] .sim-error { color: var(--o-rojo-t); }
+:root[data-sim][data-tema="oscuro"] .c-bajo { background: var(--o-rojo); color: var(--o-rojo-t); }
+/* Dorados (pistas, intentos agotados, regalar, Invita y gana) */
+:root[data-sim][data-tema="oscuro"] .sim-tutor.pista, :root[data-sim][data-tema="oscuro"] .sim-intentos.agotados, :root[data-sim][data-tema="oscuro"] .sim-regalo,
+:root[data-sim][data-tema="oscuro"] .sim-reco { background: var(--o-dorado); border-color: var(--o-dorado-l); }
+:root[data-sim][data-tema="oscuro"] .sim-reco-liga, :root[data-sim][data-tema="oscuro"] .sim-reco-pts { border-color: var(--o-dorado-l); }
+:root[data-sim][data-tema="oscuro"] .c-medio, :root[data-sim][data-tema="oscuro"] .sim-uni-aviso, :root[data-sim][data-tema="oscuro"] .sim-apunte-v { background: var(--o-dorado); color: var(--o-dorado-t); }
+:root[data-sim][data-tema="oscuro"] .sim-tutor.pista .sim-tutor-i, :root[data-sim][data-tema="oscuro"] .sim-estado.e-medio, :root[data-sim][data-tema="oscuro"] .sim-aviso-g,
+:root[data-sim][data-tema="oscuro"] .sim-apunte-v small, :root[data-sim][data-tema="oscuro"] .sim-op-tag.n2 { color: var(--o-dorado-t); }
+:root[data-sim][data-tema="oscuro"] .sim-op-tag.n2 { background: var(--o-dorado); }
+/* Verdes */
+:root[data-sim][data-tema="oscuro"] .sim-beca-ok, :root[data-sim][data-tema="oscuro"] .sim-becas-sel { color: #5fd39a; }
+:root[data-sim][data-tema="oscuro"] .sim-op-tag.n1 { background: var(--verde-suave); color: var(--verde); }
+/* Morados fijos: en oscuro el texto morado se aclara para que se lea */
+:root[data-sim][data-tema="oscuro"] .sim-op-tag, :root[data-sim][data-tema="oscuro"] .sim-op-tag.n3, :root[data-sim][data-tema="oscuro"] .sim-pf-i.tr,
+:root[data-sim][data-tema="oscuro"] .sim-pf-i.sim-pf-lob, :root[data-sim][data-tema="oscuro"] .sim-regalo-i, :root[data-sim][data-tema="oscuro"] .sim-invita-rep-e { background: var(--morado-suave); color: var(--morado); }
+:root[data-sim][data-tema="oscuro"] .sim-invita-b { background: var(--morado-suave); border-color: var(--o-morado-l); color: var(--morado); }
+:root[data-sim][data-tema="oscuro"] .sim-invita-b:hover { background: rgba(192, 138, 219, .22); }
+:root[data-sim][data-tema="oscuro"] .sim-invita-rep { background: linear-gradient(135deg, rgba(192, 138, 219, .12), var(--card)); border-color: var(--o-morado-l); }
+:root[data-sim][data-tema="oscuro"] .sim-invita-rep .sim-op-f { color: var(--morado); }
+:root[data-sim][data-tema="oscuro"] .sim-pf-reco-a .btn:not(.acento) { background: var(--bg-3); border-color: var(--line-2); color: var(--fg); }
+
+/* Apariencia en Mi perfil */
+.sim-tema { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.sim-tema button { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 11px 6px 9px; border: 0; border-radius: 13px; background: none; color: var(--fg-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.sim-tema button svg { width: 21px; height: 21px; }
+.sim-tema button[aria-checked="true"] { background: var(--morado-suave); color: var(--morado); }
+:root[data-sim][data-tema="oscuro"] .sim-pf-marca b { color: color-mix(in srgb, var(--c) 50%, #fff); }
+/* Piezas en tinta con letra blanca: en oscuro la tinta es clara, así que la letra va oscura */
+:root[data-sim][data-tema="oscuro"] .sim-opc.sel .sim-letra, :root[data-sim][data-tema="oscuro"] .sim-reloj, :root[data-sim][data-tema="oscuro"] .sim-pe-dia input:checked + span,
+:root[data-sim][data-tema="oscuro"] .sim-pe-tema input:checked + span, :root[data-sim][data-tema="oscuro"] .sv-escenas button.sel, :root[data-sim][data-tema="oscuro"] .sim-tuyo-guia li::before,
+:root[data-sim][data-tema="oscuro"] .sim-cat.sel, :root[data-sim][data-tema="oscuro"] .sim-toast { color: var(--bg); }
+:root[data-sim][data-tema="oscuro"] .sim-reloj.pausa { color: var(--fg-2); }
+:root[data-sim][data-tema="oscuro"] .sim-reloj.poco:not(.pausa) { background: #E5544B; color: #fff; }
+:root[data-sim][data-tema="oscuro"] .sim-toast { box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+/* Tarjetas grandes de nivel y examen: morado profundo en vez de tinta */
+:root[data-sim][data-tema="oscuro"] .sim-op-grande, :root[data-sim][data-tema="oscuro"] .sim-op-grande:hover { background: #2C1F36; border-color: rgba(192, 138, 219, .32); }
+:root[data-sim][data-tema="oscuro"] .sim-opc.sel { border-color: var(--morado); box-shadow: 0 0 0 3px rgba(192, 138, 219, .18); } :root[data-sim][data-tema="oscuro"] .sim-opc.sel .sim-letra { background: var(--morado); color: #141216; }
