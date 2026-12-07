@@ -45,6 +45,7 @@ import { NIVELES } from '../puntos-reglas.js';
 import { PCT_REFERIDO } from '../descuentos.js';
 import { ligaResena, yaReseno } from '../resenas.js';
 import { siguienteDe } from '../siguiente.js';
+import { TEMA_HEAD } from '../tema.js';
 
 // Vigencia: 6 meses desde la compra. Lo comprado antes del corte conserva el año que se le prometió (un regalo cuenta
 // por la fecha en que se compró, no en la que se abrió).
@@ -846,13 +847,14 @@ const e=document.querySelector('[data-espera]');if(e){let s=+e.dataset.espera;co
   function paginaApp({ titulo, cuerpo, head = '', script = '', tab, soloLiga = false }) {
     const n = nonce(), cab = seguridad(n);
     const html = `<!doctype html>
-<html lang="es-MX">
+<html lang="es-MX" data-sim>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(titulo)} · ${c.titulo}</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FBFAF8">
+<meta name="theme-color" content="#FBFAF8" data-claro="#FBFAF8" data-oscuro="#141216">
+<script nonce="${n}">${TEMA_HEAD}</script>
 <link rel="manifest" href="${RUTA}/manifest.webmanifest">
 <link rel="icon" href="${iconoDe(APP, 'icono-192')}" type="image/png">
 <link rel="apple-touch-icon" href="${iconoDe(APP, 'apple-180')}">
@@ -885,13 +887,14 @@ ${script ? `<script nonce="${n}">${script}</script>` : ''}
     // El botón del boletín de la Revista Sparks se suscribe directo en os.vorka.mx (CORS para vorka.mx)
     cab['content-security-policy'] = cab['content-security-policy'].replace("connect-src 'self'", `connect-src 'self' ${OS}`);
     const html = `<!doctype html>
-<html lang="es-MX">
+<html lang="es-MX" data-sim>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${c.titulo} · Vorka México</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FBFAF8">
+<meta name="theme-color" content="#FBFAF8" data-claro="#FBFAF8" data-oscuro="#141216">
+<script nonce="${n}">${TEMA_HEAD}</script>
 <link rel="manifest" href="${RUTA}/manifest.webmanifest">
 <link rel="icon" href="${iconoDe(APP, 'icono-192')}" type="image/png">
 <link rel="apple-touch-icon" href="${iconoDe(APP, 'apple-180')}">

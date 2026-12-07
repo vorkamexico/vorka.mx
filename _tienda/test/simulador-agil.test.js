@@ -5,7 +5,7 @@ import { d1 } from './d1.js';
 import worker from '../src/index.js';
 import { cookieAcceso } from '../src/simulador/index.js';
 import { crearOrden, aplicarPago } from '../src/modelo.js';
-import { APP_JS } from '../src/simulador/cliente.generado.js';
+import { APP_JS, APP_CSS } from '../src/simulador/cliente.generado.js';
 import { suscripcionApp } from '../src/suscripciones.js';
 
 describe('simulador ágil', () => {
@@ -94,5 +94,21 @@ describe('simulador ágil', () => {
     expect((await (await pedir('/api/simulador-paa/clara', {}, yo)).json()).estado).toBe('activo');
     expect(env.DB.raw.prepare("SELECT COUNT(*) n FROM orders WHERE proveedor = 'cortesia' AND email = 'dani@mail.com'").get().n).toBe(1);
     expect(env.DB.raw.prepare("SELECT monto_centavos m FROM orders WHERE proveedor = 'cortesia'").get().m).toBe(0);
+  });
+
+  it('modo oscuro: tema.js en el <head>, selector en Mi perfil y colores en tokens', async () => {
+    const yo = await comprar('Eli Mar');
+    const html = await (await pedir('/simulador-paa/', null, yo)).text();
+    expect(html).toContain('<html lang="es-MX" data-sim>');
+    expect(html).toContain('vorka-tema');
+    expect(html).toContain('data-oscuro="#141216"');
+    const liga = await (await pedir('/simulador-paa/liga/', null, yo)).text();
+    expect(liga).toContain('vorka-tema');
+    expect(liga).toContain('--pm0:');
+    const pf = APP_JS.slice(APP_JS.indexOf('function perfil('), APP_JS.indexOf('function editarNombre('));
+    expect(pf).toContain('temaHTML()');
+    for (const v of ['auto', 'claro', 'oscuro']) expect(APP_JS).toContain(`'${v}', '`);
+    expect(APP_CSS).toContain(':root[data-sim][data-tema="oscuro"] {');
+    expect(APP_CSS).not.toMatch(/prefers-color-scheme: dark\) \{ \.sim-beca/);
   });
 });

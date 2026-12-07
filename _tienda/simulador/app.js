@@ -650,6 +650,18 @@
   // ---------- Mi perfil: su cuenta, sus puntos, su progreso y el resto del ecosistema Vorka ----------
   // Se abre con el círculo de la barra (o #perfil). Atrás del celular regresa al inicio.
   var WA_SOPORTE = 'https://wa.me/528117804869';
+  // Apariencia: Automático (sigue al celular), Claro u Oscuro. tema.js (en el <head>) guarda la elección y la aplica.
+  var TEMA_OPS = [
+    ['auto', 'Automático', '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>'],
+    ['claro', 'Claro', '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>'],
+    ['oscuro', 'Oscuro', '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>']
+  ];
+  function temaHTML() {
+    var p = window.vorkaTema ? window.vorkaTema.pref() : 'auto';
+    return '<div class="sim-tema" role="radiogroup" aria-label="Apariencia">' + TEMA_OPS.map(function (o) {
+      return '<button type="button" role="radio" data-tema-op="' + o[0] + '" aria-checked="' + (p === o[0]) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + o[2] + '</svg><span>' + o[1] + '</span></button>';
+    }).join('') + '</div>';
+  }
   function perfil(push) {
     detenerReloj(); pintarBarra();
     if (push !== false && location.hash !== '#perfil') try { history.pushState({ v: 'perfil' }, '', '#perfil'); } catch (e) { }
@@ -681,6 +693,7 @@
         fila({ id: 'pf-logros', i: icono('trofeo'), t: 'Tus logros', v: ok + ' de ' + lg.length }) +
         fila({ href: '/tienda/cuenta/', ext: 1, i: vk('#6B2A85'), t: 'Mis compras y puntos', s: 'Tu cuenta de la tienda Vorka' }) +
       '</div>' +
+      '<h2 class="sim-pf-h">Apariencia</h2>' + temaHTML() +
       '<h2 class="sim-pf-h">Recomendado para ti</h2><div class="sim-pf-recos">' + claraHTML() + brindiHTML() + '</div>' +
       '<h2 class="sim-pf-h">Invita y gana</h2><div id="reco-caja">' + recoHTML(PUNTOS) + '</div>' + regaloHTML() +
       '<h2 class="sim-pf-h">Más de Vorka para ti</h2><div class="sim-pf-lista">' + eco.map(fila).join('') + '</div>' +

@@ -696,7 +696,7 @@ export async function paginaLiga(env, sim, req, vista = 'jugar') {
     return sim.paginaApp({ titulo: com ? 'Comunidad' : 'Jugar', tab: com ? 'comunidad' : 'jugar', soloLiga: compra.soloLiga,
       head: `<style>${CSS}</style>`,
       script: `window.LG=${JSON.stringify(datos).replace(/</g, '\\u003c')};${JS}`,
-      cuerpo: `<div class="lg lg-en-app" style="--pm:${color}">
+      cuerpo: `<div class="lg lg-en-app" style="--pm0:${color}">
   <h1 class="lg-titulo">${com ? 'Comunidad' : 'Jugar'}<small>${com ? `Quienes estudian el ${esc(g.examen)} y salas por materia` : `Liga semanal del ${esc(g.examen)}`}</small></h1>
   ${solo}
   <div id="lg-app" class="lg-app"><p class="lg-cargando">${com ? 'Cargando tu comunidad…' : 'Cargando tu liga…'}</p></div>
@@ -719,7 +719,7 @@ export async function paginaLiga(env, sim, req, vista = 'jugar') {
     headers: { 'cache-control': 'no-store' },
     head: `<style>${CSS}</style>${headExtra}`,
     script,
-    cuerpo: `<div class="lg" style="--pm:${color}">
+    cuerpo: `<div class="lg" style="--pm0:${color}">
 <section class="lg-hero"><div class="marco">
   <nav class="t-volver" aria-label="Ruta"><a href="${RUTA}/">${esc(g.nombre)}</a> / Liga semanal</nav>
   <h1 class="lg-h1">Liga semanal del <span>${esc(g.examen)}</span></h1>
@@ -732,7 +732,8 @@ ${barraHtml}
   });
 }
 
-const CSS = `
+const CSS = `.lg{--pm:var(--pm0)}:root[data-tema="oscuro"] .lg{--pm:color-mix(in srgb,var(--pm0) 52%,#fff)}
+
 .lg-hero{padding:clamp(22px,4.5vw,56px) 0 6px}
 .lg-h1{font-family:Inter,system-ui,sans-serif;font-weight:300;letter-spacing:-.035em;line-height:1.05;font-size:clamp(30px,5.2vw,56px);max-width:880px;margin:0}
 .lg-h1 span{font-weight:800;color:var(--pm,var(--morado))}
