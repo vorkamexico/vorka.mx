@@ -27,7 +27,7 @@ describe('Cupo en la tienda', () => {
     expect(html).not.toContain('/tienda/cupo-pro-1000/');   // una sola tarjeta de Cupo
     // Una sola página con las invitaciones (/tienda/brindi/): plan gratis, los 4 niveles, los 3 paquetes y la misma compra
     const ficha = await (await pedir('/tienda/brindi/')).text();
-    for (const t of ['Gratis hasta 30 personas', 'Arma tu evento gratis', '$99 MXN', '$199 MXN', '$299 MXN', '$599 MXN', '$399 MXN', '$1,199 MXN', 'id="form-brindi"', 'value="cupo-pro-3000"'])
+    for (const t of ['<dd>Hasta 30 personas</dd>', 'Arma tu evento gratis', '$99 MXN', '$199 MXN', '$299 MXN', '$599 MXN', '$399 MXN', '$1,199 MXN', 'id="form-brindi"', 'value="cupo-pro-3000"'])
       expect(ficha, t).toContain(t);
     // Lo que el plan gratis sí trae (cover en la puerta, WhatsApp) y nada de "sin cover"
     for (const t of ['Cover en la puerta, si quieres cobrarlo', 'por WhatsApp', '¿Brindi cobra comisión por el cover de mi evento?']) expect(ficha, t).toContain(t);
@@ -70,7 +70,7 @@ describe('Brindi: invitación o evento con registro', () => {
   it('una sola página explica las dos (invitación o evento con registro) y vende ambas', async () => {
     env.DB.raw.exec("UPDATE products SET activo = 1 WHERE id LIKE 'prod_brindi_%'");
     const b = await (await pedir('/tienda/brindi/')).text();
-    expect(b).toContain('Dos formas de invitar, una sola Brindi');
+    expect(b).toContain('¿Cómo vas a invitar?');
     expect(b).toContain('data-modo-sel="reg"');   // la calculadora pregunta primero cómo vas a invitar
     expect(b).toContain('brindi/eventos?tema=posada');
     expect(b).toContain('id="precios-eventos"');   // ligas viejas siguen llegando a los precios

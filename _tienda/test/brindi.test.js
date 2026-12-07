@@ -132,7 +132,7 @@ describe('Brindi en la tienda', () => {
     expect(html).toContain('class="pm-hero"');
     expect(html).toContain('Invitaciones digitales para <em>cualquier evento.</em>');
     expect(html).toContain('class="pm-indice"');
-    for (const id of ['que-es', 'como-funciona', 'demos', 'planes', 'ayuda']) expect(html).toContain(`id="${id}"`);
+    for (const id of ['eventos-abiertos', 'como-funciona', 'demos', 'planes', 'ayuda']) expect(html).toContain(`id="${id}"`);
     expect(html).not.toContain('Sigue explorando');
     expect(html).not.toContain('Regla rápida');   // Brindi o Cupo queda en una línea
     // Lo primero es «¿Qué vas a celebrar?»: cada invitación abre la app con su tipo; posada y fiesta, el editor de eventos
@@ -176,7 +176,7 @@ describe('Brindi en la tienda', () => {
     expect(html).toContain('value="brindi-plantilla-premium" data-precio="14900" data-incluido-en="brindi-premium"');
     expect(html).toContain('value="brindi-album" data-precio="19900" data-incluido-en="brindi-premium"');
     expect(html).toContain('Álbum de fotos con QR por 6 meses');
-    for (const t of ['¿Para qué eventos sirve?', 'A la medida de tu evento', 'Empresas, escuelas y comunidades', 'código de 6 dígitos', '7 diseños']) expect(html, t).toContain(t);
+    for (const t of ['¿Para qué eventos sirve?', 'A la medida de tu evento', 'Evento de negocios', 'código de 6 dígitos', '7 diseños']) expect(html, t).toContain(t);
     expect(html).toContain('value="brindi-musica" data-precio="9900" data-incluido-en="brindi-premium"');
     expect(html).toContain('Escuchar ejemplo</a>');
     expect(html).toContain('¿Puedo ponerle música?');
@@ -243,7 +243,7 @@ describe('Brindi en la tienda', () => {
     expect(html).toContain('id="plan-gratis"');
     expect(html).toContain('Gratis hasta 50 invitados');
     expect(html).toContain('data-ver="gratis"');
-    expect(html).toContain('y hasta 50 con invitación');
+    expect(html).toContain('<dd>Hasta 50 invitados</dd>');
     expect(html.indexOf('id="plan-gratis"')).toBeLessThan(html.indexOf('id="plan-brindi-intimo"'));
     expect(html.split('¿De verdad es gratis?').length - 1).toBe(2);   // visible y en las preguntas para Google
     expect(html).toContain('Invitación hecha gratis con Brindi');
