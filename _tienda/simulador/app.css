@@ -965,7 +965,8 @@ body.con-hoja { overflow: hidden; }
 .sim-pf-reco h3 { font-size: 16.5px; font-weight: 750; letter-spacing: -.02em; line-height: 1.25; margin: 0 0 6px; }
 .sim-pf-reco p { font-size: 13.5px; color: var(--fg-2); margin: 0; line-height: 1.45; }
 .sim-pf-reco-a { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.sim-pf-reco-a .btn { max-width: 100%; white-space: normal; text-align: center; font-size: 14px; padding: 10px 16px; min-height: 0; line-height: 1.25; }
+.sim-pf-reco-a .btn { white-space: nowrap; font-size: 13.5px; padding: 0 16px; height: 38px; min-height: 0; line-height: 1; }
+@media (max-width: 380px) { .sim-pf-reco { grid-template-columns: 92px 1fr; } .sim-pf-reco-t { padding: 14px 14px 14px 14px; } .sim-pf-reco-a .btn { font-size: 12.5px; padding: 0 13px; height: 34px; } }
 .sim-pf-reco-a .btn.acento { background: var(--c); border-color: var(--c); color: #fff; }
 .sim-pf-reco .sim-pf-ok { color: var(--fg); font-size: 13.5px; width: 100%; }
 @media (min-width: 560px) { .sim-pf-reco { grid-template-columns: 150px 1fr; } }
