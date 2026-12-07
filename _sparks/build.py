@@ -498,6 +498,18 @@ class Sitio:
         return ('<aside class="sim" aria-label="Simuladores de Vorka"><div><b>%s</b><p>%s</p></div>'
                 '<a class="btn tinta" href="%s">Ver el simulador</a></aside>') % (esc(nombre), esc(texto), esc(url))
 
+    def recuadro_impulsa(self, n):
+        """Consultorías gratis (vorka.mx/impulsa) al final de las notas de Celaya y Cortazar (Brandon, 7 dic 2026)."""
+        municipio = self.cfg["ruta"].rstrip("/").split("/")[-1]
+        # Uno solo por nota: si ya va el de simuladores, este no sale
+        if municipio not in ("celaya", "cortazar") or n.get("pagado_por") or self.recuadro_simulador(n):
+            return ""
+        url = "%s/impulsa?%s" % (self.cfg["sitio"].rstrip("/"), urllib.parse.urlencode(
+            {"utm_source": "sparks", "utm_medium": "revista", "utm_campaign": "impulsa", "utm_content": n["slug"]}))
+        return ('<aside class="sim" aria-label="Consultorías gratis de Vorka"><div><b>¿Tienes una idea, un negocio o un proyecto?</b>'
+                '<p>Consultoría gratis de 40 minutos en línea para gente de Celaya y Cortazar. Sales con una ruta de acción.</p></div>'
+                '<a class="btn tinta" href="%s">Apartar la mía</a></aside>') % esc(url)
+
     def tarjeta(self, n):
         return ('<article class="card"><a class="card-link" href="%s">'
                 '<div class="card-img">%s</div>'
@@ -994,7 +1006,7 @@ class Sitio:
 <nav class="migas" aria-label="Ruta"><a href="{base}/">{nombre}</a><span aria-hidden="true">/</span><a href="{base}/seccion/{cs}/">{cat}</a></nav>
 <header class="art-head">{pagado}<h1 class="art-title">{titulo}</h1><p class="art-deck">{resumen}</p><div class="art-meta">{meta}</div>{arriba}</header>
 {portada}
-<div class="art-body">{texto}{anuncio}{video}{galeria}{fuentes}{simulador}{etiquetas}{compartir}{boletin}</div>
+<div class="art-body">{texto}{anuncio}{video}{galeria}{fuentes}{simulador}{impulsa}{etiquetas}{compartir}{boletin}</div>
 </article>
 {lateral}
 </div>
@@ -1004,7 +1016,7 @@ class Sitio:
                  cabecera=self.cabecera_diario(actual=n["categoria"], compacta=True), titulo=esc(n["titulo"]), resumen=esc(n["resumen"]),
                  meta='<span class="dot" aria-hidden="true">·</span>'.join(meta), arriba=barra(" arriba"), portada=portada,
                  texto="\n".join(bloques), anuncio=anuncio, video=video, galeria=galeria, fuentes=recuadro_fuentes, etiquetas=etiquetas,
-                 compartir=compartir, rel=rel, lateral=lateral, boletin=self.caja_boletin(), simulador=self.recuadro_simulador(n),
+                 compartir=compartir, rel=rel, lateral=lateral, boletin=self.caja_boletin(), simulador=self.recuadro_simulador(n), impulsa=self.recuadro_impulsa(n),
                  pagado='<p class="pagado">Contenido pagado por %s</p>' % esc(n["pagado_por"].rstrip(". ")) if n["pagado_por"] else "")
 
         autor = {"@type": "Person", "name": n["autor"]} if n["autor"] else {"@type": "Organization", "name": "Vorka México"}
