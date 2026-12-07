@@ -141,6 +141,7 @@
       // App instalable (service worker) y, con plan Completo, el plan de estudio. #hoy = vino de un recordatorio
       registrarSW();
       cargarVideos();
+      api('clara').then(function (d) { CLARA = d; var c = document.getElementById('clara-caja'); if (c) { c.outerHTML = claraHTML(); conectarClara(); } if (!document.querySelector('.sim-q-cab')) pintarBarra(); }, function () { });
       if (location.hash === '#hoy' || /[?&]app=1/.test(location.search)) try { history.replaceState(null, '', RUTA + '/'); } catch (e2) { }
     }).catch(function (e) {
       if (e.status === 401) { location.reload(); return; }
@@ -152,8 +153,8 @@
   function pintarBarra(tiempo) {
     if (tiempo) { barra.innerHTML = tiempo; return; }
     var ini = (SIM.nombre || (YO && YO.nombre) || '?').trim().charAt(0).toLocaleUpperCase('es-MX') || '?';
-    barra.innerHTML = '<button class="sim-invita-b" id="b-invita" type="button" aria-haspopup="dialog"><span aria-hidden="true">🎁</span>Invita y gana</button>' +
-      '<button class="sim-avatar" id="b-perfil" type="button" aria-label="Mi perfil">' + esc(ini) + '</button>';
+    barra.innerHTML = '<button class="sim-invita-b" id="b-invita" type="button" aria-haspopup="dialog">' + GIFT + 'Invita y gana</button>' +
+      '<button class="sim-avatar" id="b-perfil" type="button" aria-label="Mi perfil' + (CLARA && CLARA.estado === 'disponible' ? ', tienes un regalo' : '') + '">' + esc(ini) + (CLARA && CLARA.estado === 'disponible' ? '<i class="sim-avatar-p" aria-hidden="true"></i>' : '') + '</button>';
     document.getElementById('b-invita').onclick = function () { abrirInvita('barra'); };
     document.getElementById('b-perfil').onclick = function () { perfil(); };
   }
@@ -655,19 +656,19 @@
     var nombre = YO.nombre || SIM.nombre || '', d = diasPractica(), ra = L.racha(d, hoy()), lg = L.logros(YO.historial, d, meta()), ok = lg.filter(function (x) { return x.ok; }).length;
     var fila = function (o) {
       var a = o.href ? '<a class="sim-pf-fila" href="' + esc(o.href) + '"' + (o.ext ? ' target="_blank" rel="noopener"' : '') + '>' : '<button class="sim-pf-fila" type="button" id="' + o.id + '">';
-      return a + '<span class="sim-pf-i" aria-hidden="true">' + o.i + '</span><span class="sim-pf-t"><b>' + o.t + '</b>' + (o.s ? '<small>' + o.s + '</small>' : '') + '</span>' +
+      return a + o.i + '<span class="sim-pf-t"><b>' + o.t + '</b>' + (o.s ? '<small>' + o.s + '</small>' : '') + '</span>' +
         (o.v ? '<span class="sim-pf-v">' + o.v + '</span>' : '') + '<span class="sim-pf-f" aria-hidden="true">' + (o.ext ? '↗' : '›') + '</span>' + (o.href ? '</a>' : '</button>');
     };
+    // Productos de Vorka: la «V» de la marca en el color de cada uno (los mismos de sus portadas, marca-producto.js)
     var eco = [
-      { href: RUTA + '/liga/', i: '⚡', t: 'Liga semanal', s: 'Racha, misiones y ranking cada semana' },
-      { href: RUTA + '/liga/comunidad/', i: '👥', t: 'Comunidad', s: 'Quién estudia hoy, salas y retos 1 a 1' },
-      { href: 'https://clara.vorka.mx/', ext: 1, i: '💸', t: 'Clara', s: 'Tus finanzas en orden: gastos, ahorro y metas' },
-      { href: '/test-vocacional/', ext: 1, i: '🧭', t: 'Test vocacional', s: 'Qué carreras van contigo' },
-      { href: '/que-proyecto-social/', ext: 1, i: '🌱', t: '¿Qué proyecto social hago?', s: 'Encuentra el tuyo; suma en tu solicitud' },
-      { href: 'https://liderazgo.vorka.mx/', ext: 1, i: '🦁', t: 'Evaluación de liderazgo', s: 'Descubre tu estilo y cómo crecerlo' },
-      { href: '/tienda/ruta-de-impacto/', ext: 1, i: '🚀', t: 'Ruta de Impacto', s: 'Saca adelante tu proyecto con un tutor' },
-      { href: '/learn/', ext: 1, i: '📚', t: 'Vorka Learn', s: 'Guías y herramientas gratis' },
-      { href: '/sparks/', ext: 1, i: '✨', t: 'Revista Sparks', s: 'Historias de jóvenes que ya están construyendo' },
+      { href: RUTA + '/liga/', i: icono('rayo'), t: 'Liga semanal', s: 'Racha, misiones y ranking cada semana' },
+      { href: RUTA + '/liga/comunidad/', i: icono('grupo'), t: 'Comunidad', s: 'Quién estudia hoy, salas y retos 1 a 1' },
+      { href: '/test-vocacional/', ext: 1, i: vk('#5B1F7A'), t: 'Test vocacional', s: 'Qué carreras van contigo' },
+      { href: '/que-proyecto-social/', ext: 1, i: vk('#A8501F'), t: '¿Qué proyecto social hago?', s: 'Encuentra el tuyo; suma en tu solicitud' },
+      { href: 'https://liderazgo.vorka.mx/', ext: 1, i: vk('#5B2A63'), t: 'Evaluación de liderazgo', s: 'Descubre tu estilo y cómo crecerlo' },
+      { href: '/tienda/ruta-de-impacto/', ext: 1, i: vk('#4338CA'), t: 'Ruta de Impacto', s: 'Saca adelante tu proyecto con un tutor' },
+      { href: '/learn/', ext: 1, i: vk('#6B2A85'), t: 'Vorka Learn', s: 'Guías y herramientas gratis' },
+      { href: '/sparks/', ext: 1, i: vk('#141114'), t: 'Revista Sparks', s: 'Historias de jóvenes que ya están construyendo' },
     ];
     h('<section class="sim-pf">' +
       '<button type="button" class="sim-pf-volver" id="pf-volver"><span aria-hidden="true">‹</span> Inicio</button>' +
@@ -675,18 +676,19 @@
         '<span class="sim-pf-plan">' + (nombrePlan() !== 'Tu simulador' ? esc(nombrePlan()) + ' · ' : '') + (venceTxt() ? 'Acceso hasta el ' + esc(venceTxt()) : '') + '</span></div></div>' +
       '<div class="sim-pf-stats"><div><b class="num">' + ra + '</b><span>' + (ra === 1 ? 'día' : 'días') + ' de racha</span></div><div><b class="num">' + ok + '</b><span>de ' + lg.length + ' logros</span></div><div><b class="num">' + L.miles(L.preguntasDe(YO.historial)) + '</b><span>preguntas</span></div></div>' +
       '<h2 class="sim-pf-h">Tu cuenta</h2><div class="sim-pf-lista" id="pf-cuenta">' +
-        fila({ id: 'pf-nombre', i: '✏️', t: 'Tu nombre', s: 'Así te saluda el simulador y sales en la Liga', v: esc(nombre.split(' ')[0] || 'Agrégalo') }) +
-        fila({ id: 'pf-lobo', i: '🐺', t: 'Tu lobito', s: 'Pelaje, accesorio, playera y nombre', v: esc(nombreLobo()) }) +
-        fila({ id: 'pf-logros', i: '🏅', t: 'Tus logros', v: ok + ' de ' + lg.length }) +
-        fila({ href: '/tienda/cuenta/', ext: 1, i: '🛍️', t: 'Mis compras y puntos', s: 'Tu cuenta de la tienda Vorka' }) +
+        fila({ id: 'pf-nombre', i: icono('persona'), t: 'Tu nombre', s: 'Así te saluda el simulador y sales en la Liga', v: esc(nombre.split(' ')[0] || 'Agrégalo') }) +
+        fila({ id: 'pf-lobo', i: '<span class="sim-pf-i sim-pf-lob">' + lobo('feliz') + '</span>', t: 'Tu lobito', s: 'Pelaje, accesorio, playera y nombre', v: esc(nombreLobo()) }) +
+        fila({ id: 'pf-logros', i: icono('trofeo'), t: 'Tus logros', v: ok + ' de ' + lg.length }) +
+        fila({ href: '/tienda/cuenta/', ext: 1, i: vk('#6B2A85'), t: 'Mis compras y puntos', s: 'Tu cuenta de la tienda Vorka' }) +
       '</div>' +
+      '<h2 class="sim-pf-h">Recomendado para ti</h2><div class="sim-pf-recos">' + claraHTML() + brindiHTML() + '</div>' +
       '<h2 class="sim-pf-h">Invita y gana</h2><div id="reco-caja">' + recoHTML(PUNTOS) + '</div>' + regaloHTML() +
       '<h2 class="sim-pf-h">Más de Vorka para ti</h2><div class="sim-pf-lista">' + eco.map(fila).join('') + '</div>' +
       '<h2 class="sim-pf-h">Ayuda</h2><div class="sim-pf-lista">' +
-        fila({ href: WA_SOPORTE + '?text=' + encodeURIComponent('Hola Vorka, tengo una duda con mi ' + (CFG.examen ? 'Simulador ' + CFG.examen : 'simulador') + '.'), ext: 1, i: '💬', t: 'Escríbenos por WhatsApp', s: 'Dudas con tu cuenta, tu acceso o tus pagos' }) +
-        fila({ href: RUTA + '/resena', i: '⭐', t: 'Deja tu reseña', s: 'Y te regalamos 20 % en otro producto' }) +
-        fila({ href: '/legal/terminos/', ext: 1, i: '📄', t: 'Términos' }) +
-        fila({ href: '/privacidad/', ext: 1, i: '🔒', t: 'Aviso de privacidad' }) +
+        fila({ href: WA_SOPORTE + '?text=' + encodeURIComponent('Hola Vorka, tengo una duda con mi ' + (CFG.examen ? 'Simulador ' + CFG.examen : 'simulador') + '.'), ext: 1, i: icono('chat'), t: 'Escríbenos por WhatsApp', s: 'Dudas con tu cuenta, tu acceso o tus pagos' }) +
+        fila({ href: RUTA + '/resena', i: icono('estrella'), t: 'Deja tu reseña', s: 'Y te regalamos 20 % en otro producto' }) +
+        fila({ href: '/legal/terminos/', ext: 1, i: icono('hoja'), t: 'Términos' }) +
+        fila({ href: '/privacidad/', ext: 1, i: icono('candado'), t: 'Aviso de privacidad' }) +
       '</div>' +
       '<div class="sim-pf-salir"><p>Tu cuenta funciona en hasta 2 dispositivos a la vez. Para entrar en otro, escribe tu correo y te mandamos un código.</p><button class="btn blanco" type="button" id="pf-salir">Cerrar sesión en este dispositivo</button></div>' +
       '</section>');
@@ -696,9 +698,58 @@
     document.getElementById('pf-logros').onclick = pantallaLogros;
     document.getElementById('pf-nombre').onclick = editarNombre;
     conectarReco();
+    conectarClara();
   }
   // Del lobito o de los logros se regresa a donde estaba (el perfil o el inicio)
   function volverDeLobo() { if (location.hash === '#perfil') perfil(false); else inicio(); }
+  // Íconos del perfil: la «V» de Vorka en el color del producto, o un trazo fino en morado para lo de su cuenta
+  var GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zM12 8c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg>';
+  var V_SVG = '<svg viewBox="69 225 940 909" fill="currentColor" aria-hidden="true"><path d="M69 226H311L652 877L526 1133Z"/><path d="M605 225H1009C930 290 830 380 800 473C775 360 700 270 605 225Z"/></svg>';
+  function vk(color) { return '<span class="sim-pf-i vk" style="--c:' + color + '" aria-hidden="true">' + V_SVG + '</span>'; }
+  var TRAZOS = {
+    persona: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>',
+    trofeo: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a2.5 2.5 0 0 0 3 4M16 6h3a2.5 2.5 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
+    chat: '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>',
+    estrella: '<path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6L12 16.6 7 19.2l1-5.6-4-3.9 5.6-.8z"/>',
+    hoja: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    candado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    rayo: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+    grupo: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17 14.6c1.8.5 3 1.9 3.6 4.4"/>',
+  };
+  function icono(k) { return '<span class="sim-pf-i tr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + TRAZOS[k] + '</svg></span>'; }
+
+  // Clara de Vorka: 3 meses de Pro gratis por estudiar con Vorka (api/clara: GET cómo va, POST la activa)
+  var CLARA = null;
+  function fechaLarga(iso) { try { return new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
+  function claraHTML() {
+    var c = CLARA || {}, abrir = '<a class="btn blanco chico" href="https://clara.vorka.mx/entrar" target="_blank" rel="noopener">Abrir Clara</a>';
+    var pie = !CLARA ? '<span class="sim-nota">Revisando tu regalo…</span>'
+      : c.estado === 'disponible' ? '<button class="btn acento chico" type="button" id="b-clara">Activar 3 meses gratis</button>'
+      : c.estado === 'activo' ? '<p class="sim-pf-ok">Tienes Clara Pro hasta el <b>' + esc(fechaLarga(c.hasta)) + '</b>. Entra con <b>' + esc(YO.email) + '</b>.</p>' + abrir
+      : c.estado === 'pro' ? '<p class="sim-pf-ok">Ya tienes Clara Pro.</p>' + abrir
+      : abrir;
+    return '<article class="sim-pf-reco" style="--c:#1F5FD6" id="clara-caja"><div class="sim-pf-reco-img"><img src="/assets/tienda/v3/clara-objeto.webp" alt="" loading="lazy" width="672" height="1200"></div>' +
+      '<div class="sim-pf-reco-t"><p class="sim-pf-marca"><span>' + V_SVG + '</span><b>Clara</b><small>by Vorka México</small></p>' +
+      '<h3>' + (c.estado === 'disponible' || !CLARA ? '3 meses de Pro, gratis por invertir en tu conocimiento' : 'Tu dinero claro, como tu examen') + '</h3>' +
+      '<p>La app para controlar tus gastos, tu tarjeta y tus ahorros. Pensada para jóvenes, sin conectar tu banco.</p><div class="sim-pf-reco-a">' + pie + '</div></div></article>';
+  }
+  function conectarClara() {
+    var pinta = function () { var c = document.getElementById('clara-caja'); if (c) { c.outerHTML = claraHTML(); conectarClara(); } };
+    if (!CLARA) { api('clara').then(function (d) { CLARA = d; pinta(); }, function () { CLARA = { estado: 'no' }; pinta(); }); return; }
+    var b = document.getElementById('b-clara');
+    if (b) b.onclick = function () {
+      b.disabled = true; b.textContent = 'Activando…';
+      api('clara', { method: 'POST', body: '{}' }).then(function (d) { CLARA = d; pinta(); pintarBarra(); avisoNombre('Listo: ya tienes Clara Pro.'); },
+        function (er) { b.disabled = false; b.textContent = 'Activar 3 meses gratis'; alert(er.message || 'No pudimos activarlo. Intenta de nuevo.'); });
+    };
+  }
+  function brindiHTML() {
+    return '<article class="sim-pf-reco" style="--c:#8A2E4A"><div class="sim-pf-reco-img"><img src="/assets/tienda/v3/brindi-objeto.webp" alt="" loading="lazy" width="672" height="1200"></div>' +
+      '<div class="sim-pf-reco-t"><p class="sim-pf-marca"><span>' + V_SVG + '</span><b>Brindi</b><small>by Vorka México</small></p>' +
+      '<h3>La invitación de tu graduación o tus XV, lista en minutos</h3>' +
+      '<p>Invitaciones digitales con diseños premium, confirmaciones al momento y pase con QR.</p>' +
+      '<div class="sim-pf-reco-a"><a class="btn blanco chico" href="/tienda/brindi/" target="_blank" rel="noopener">Crear mi invitación</a></div></div></article>';
+  }
   window.addEventListener('popstate', function () { if (location.hash !== '#perfil' && document.querySelector('.sim-pf')) inicio(); else if (location.hash === '#perfil' && !document.querySelector('.sim-pf') && YO) perfil(false); });
   // Editar el nombre dentro de Mi perfil (la fila se vuelve formulario)
   function editarNombre() {
@@ -733,7 +784,7 @@
     var fondo = document.createElement('div'); fondo.className = 'sim-hoja-f';
     fondo.innerHTML = '<div class="sim-hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-t"><div class="sim-hoja-c"><span class="sim-hoja-asa" aria-hidden="true"></span>' +
       '<button type="button" class="sim-hoja-x" aria-label="Cerrar">×</button>' +
-      '<h2 class="sim-hoja-t" id="hoja-t"><span aria-hidden="true">🎁</span> Invita y gana</h2>' +
+      '<h2 class="sim-hoja-t" id="hoja-t">Invita y gana</h2>' +
       '<div id="reco-caja">' + recoHTML(PUNTOS) + '</div>' + regaloHTML() + '</div></div>';
     document.body.appendChild(fondo); document.body.classList.add('con-hoja');
     requestAnimationFrame(function () { fondo.classList.add('ver'); });
@@ -751,15 +802,15 @@
   }
   // Tarjeta del reporte: aparece al terminar, cuando ya vio lo que le sirvió
   function invitaReporteHTML() {
-    return '<button type="button" class="sim-invita-rep" id="b-invita-rep"><span class="sim-invita-rep-e" aria-hidden="true">🎁</span><span><b>¿A quién más le serviría?</b><small>Invita a tus amigos: ellos estudian con descuento y tú ganas puntos para la tienda.</small></span><span class="sim-op-f">' + FL + '</span></button>';
+    return '<button type="button" class="sim-invita-rep" id="b-invita-rep"><span class="sim-invita-rep-e" aria-hidden="true">' + GIFT + '</span><span><b>¿A quién más le serviría?</b><small>Invita a tus amigos: ellos estudian con descuento y tú ganas puntos para la tienda.</small></span><span class="sim-op-f">' + FL + '</span></button>';
   }
 
   // ---------- Más de Vorka para su camino (se pueden pagar con sus puntos) ----------
   function masVorkaHTML() {
     var items = [
-      ['/test-vocacional/', '🧭', 'Test vocacional', 'Descubre qué carreras van contigo. El test es gratis y el reporte completo, opcional.'],
-      ['/que-proyecto-social/', '🌱', '¿Qué proyecto social hago?', 'Encuentra el proyecto ideal para ti; suma mucho en tu solicitud a la universidad.'],
-      ['/tienda/ruta-de-impacto/', '🚀', 'Ruta de Impacto', 'Curso para sacar adelante tu proyecto social, con un tutor que te guía paso a paso.'],
+      ['/test-vocacional/', vk('#5B1F7A'), 'Test vocacional', 'Descubre qué carreras van contigo. El test es gratis y el reporte completo, opcional.'],
+      ['/que-proyecto-social/', vk('#A8501F'), '¿Qué proyecto social hago?', 'Encuentra el proyecto ideal para ti; suma mucho en tu solicitud a la universidad.'],
+      ['/tienda/ruta-de-impacto/', vk('#4338CA'), 'Ruta de Impacto', 'Curso para sacar adelante tu proyecto social, con un tutor que te guía paso a paso.'],
     ];
     return '<h2 class="sim-h2">Más para tu camino</h2><p class="sim-nota" style="margin-top:-4px">De Vorka, para lo que sigue después del examen. Puedes pagarlos con tus puntos.</p>' +
       '<div class="sim-mas">' + items.map(function (x) {
@@ -769,7 +820,7 @@
 
   // Regalar: abre la ficha de la tienda (con sesión, /simulador-paa/ muestra la app y no la página de venta)
   function regaloHTML() {
-    return '<a class="sim-regalo" href="' + esc(CFG.regalo || '/tienda/simulador-paa/?regalo=1#comprar') + '"><span class="sim-regalo-i" aria-hidden="true">🎁</span><span><b>¿Conoces a alguien que va a presentar?</b><small>Regálale el simulador: le llega una liga de un solo uso con tu mensaje.</small></span><span class="sim-op-f">' + FL + '</span></a>';
+    return '<a class="sim-regalo" href="' + esc(CFG.regalo || '/tienda/simulador-paa/?regalo=1#comprar') + '"><span class="sim-regalo-i" aria-hidden="true">' + GIFT + '</span><span><b>¿Conoces a alguien que va a presentar?</b><small>Regálale el simulador: le llega una liga de un solo uso con tu mensaje.</small></span><span class="sim-op-f">' + FL + '</span></a>';
   }
   // Niveles: 'calentamiento' · 'completo' = Medio · 'examen' = Oficial (examen completo). Los tres gastan intento.
   function esIntento(m) { return m === 'completo' || m === 'examen' || m === 'calentamiento'; }

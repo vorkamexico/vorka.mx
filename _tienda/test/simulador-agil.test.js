@@ -6,6 +6,7 @@ import worker from '../src/index.js';
 import { cookieAcceso } from '../src/simulador/index.js';
 import { crearOrden, aplicarPago } from '../src/modelo.js';
 import { APP_JS } from '../src/simulador/cliente.generado.js';
+import { suscripcionApp } from '../src/suscripciones.js';
 
 describe('simulador ágil', () => {
   let env, n = 0;
@@ -67,9 +68,31 @@ describe('simulador ágil', () => {
     // Mi perfil: avatar en la barra, nombre editable, ecosistema Vorka y cerrar sesión
     expect(APP_JS).toContain('id="b-perfil"');
     const pf = APP_JS.slice(APP_JS.indexOf('function perfil('), APP_JS.indexOf('function editarNombre('));
-    for (const x of ['pf-nombre', 'pf-lobo', 'pf-salir', 'recoHTML(PUNTOS)', 'clara.vorka.mx', '/test-vocacional/', 'liderazgo.vorka.mx']) expect(pf, x).toContain(x);
+    for (const x of ['pf-nombre', 'pf-lobo', 'pf-salir', 'recoHTML(PUNTOS)', 'claraHTML()', 'brindiHTML()', '/test-vocacional/', 'liderazgo.vorka.mx']) expect(pf, x).toContain(x);
     expect(pf).not.toContain('tel:');
     expect(inicio).not.toContain('b-nombre');
     expect(APP_JS).toContain('invitaReporteHTML() +');
+    expect(APP_JS).toContain('https://clara.vorka.mx/entrar');
+    expect(APP_JS).toContain('/tienda/brindi/');
+    // Sin emojis: íconos de trazo y la V de Vorka
+    expect(APP_JS).not.toMatch(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2728}\u{2764}]/u);   // la ✕ de cerrar sí se queda
+  });
+
+  it('regala 3 meses de Clara Pro una sola vez y Clara lo reconoce', async () => {
+    const yo = await comprar('Dani Paz', 'dani@mail.com');
+    expect((await pedir('/api/simulador-paa/clara')).status).toBe(401);
+    expect(await (await pedir('/api/simulador-paa/clara', null, yo)).json()).toMatchObject({ estado: 'disponible', meses: 3 });
+    expect(await suscripcionApp(env, 'dani@mail.com', 'clara')).toBeFalsy();
+    const r = await (await pedir('/api/simulador-paa/clara', {}, yo)).json();
+    expect(r).toMatchObject({ estado: 'activo', nuevo: true, url: 'https://clara.vorka.mx/entrar' });
+    const dias = (Date.parse(r.hasta) - Date.now()) / 864e5;
+    expect(dias).toBeGreaterThan(85);
+    expect(dias).toBeLessThan(95);
+    const sus = await suscripcionApp(env, 'dani@mail.com', 'clara');
+    expect(sus).toBeTruthy();
+    // Otra vez: no duplica
+    expect((await (await pedir('/api/simulador-paa/clara', {}, yo)).json()).estado).toBe('activo');
+    expect(env.DB.raw.prepare("SELECT COUNT(*) n FROM orders WHERE proveedor = 'cortesia' AND email = 'dani@mail.com'").get().n).toBe(1);
+    expect(env.DB.raw.prepare("SELECT monto_centavos m FROM orders WHERE proveedor = 'cortesia'").get().m).toBe(0);
   });
 });

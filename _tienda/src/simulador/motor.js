@@ -39,6 +39,7 @@ import { crearEstudio, tieneEstudio } from './estudio.js';
 import { VIDEOS } from './videos.generado.js';
 import { loboValido, loboSVG } from './lobo.js';
 import { nombreGrosero, nombreLiga } from './liga-reglas.js';
+import { suscripcionApp, finCortesia } from '../suscripciones.js';
 import { codigoDe, saldoDe, nivelActual } from '../puntos.js';
 import { NIVELES } from '../puntos-reglas.js';
 import { PCT_REFERIDO } from '../descuentos.js';
@@ -90,6 +91,9 @@ const estatico = (cuerpo, tipo) => new Response(cuerpo, {
 //   banco: { SECCIONES, SECCIONES_CALENTAMIENTO, SECCIONES_EXAMEN?, TEMAS, TEXTOS, REACTIVOS, AREAS? }
 //   armar: { corto, examen, calentamiento } (azar, vistos, area) → [[ids por sección]]; minutos?(tipo, seccion, n) para los que
 //          derivan sus secciones de los reactivos (UNAM: el examen depende del área)
+// Regalo de Clara Pro para quien estudia con un simulador (motor.js › claraDe)
+export const CLARA_REGALO = { meses: 3, metodo: 'cortesía: simulador Vorka (3 meses Clara Pro)' };
+
 export function crearSimulador(c) {
   const { app: APP, ruta: RUTA, cookie: COOKIE, banco: BANCO } = c;
   const API = `/api/${APP}`;
@@ -328,6 +332,7 @@ export function crearSimulador(c) {
       if (p === `${API}/dia` && M === 'POST') return marcarDia(req, env, a);
       if (p === `${API}/lobo` && M === 'POST') return guardarLobo(req, env, a);
       if (p === `${API}/nombre` && M === 'POST') return cambiarNombre(req, env, a);
+      if (p === `${API}/clara` && (M === 'GET' || M === 'POST')) return json(await claraDe(env, a, M === 'POST'));
       if (p === `${API}/puntos` && (M === 'GET' || M === 'POST')) return json(await puntosDe(env, a.orden, M === 'POST'));
       if (p === `${API}/resultados` && M === 'POST') return guardarResultado(req, env, a);
       if (p === `${API}/iniciar` && M === 'POST') {
@@ -463,6 +468,27 @@ export function crearSimulador(c) {
   // «¿No es tu nombre?»: el alumno corrige cómo le habla el simulador (p. ej. un regalo a nombre de quien pagó).
   // Se guarda por correo en simulador_nombres (vale en todos los simuladores) y también renombra su jugador de la Liga.
   // La compra no se toca. Vacío = volver al nombre de la compra.
+  // Clara de Vorka: 3 meses de Pro gratis por estudiar con Vorka (una vez por correo). Es una cortesía de $0 del plan mensual
+  // × 3 a su correo (proveedor 'cortesia', como las del panel), así Clara la reconoce sola por suscripcionApp. Sin correo:
+  // entra a clara.vorka.mx con el mismo correo y ya es Pro. GET solo dice cómo va; POST la activa.
+  async function claraDe(env, a, activar) {
+    const email = String(a.orden.email).toLowerCase(), url = 'https://clara.vorka.mx/entrar';
+    const [ya, sus, prod] = await Promise.all([
+      one(env, `SELECT o.id FROM orders o JOIN order_items i ON i.order_id = o.id WHERE lower(o.email) = ? AND o.proveedor = 'cortesia' AND o.metodo_pago = ? LIMIT 1`, email, CLARA_REGALO.metodo),
+      suscripcionApp(env, email, 'clara').catch(() => null),
+      one(env, "SELECT id, nombre FROM products WHERE slug = 'clara-mensual'")]);
+    if (sus?.vigente) return { estado: ya ? 'activo' : 'pro', hasta: sus.periodo_fin, url };
+    if (ya) return { estado: 'usado', url };
+    if (!prod) return { estado: 'no', url };
+    if (!activar) return { estado: 'disponible', meses: CLARA_REGALO.meses, url };
+    const id = crypto.randomUUID(), ahora = new Date().toISOString();
+    await env.DB.batch([
+      env.DB.prepare(`INSERT INTO orders (id, email, nombre, monto_centavos, moneda, estado, proveedor, regalo, paid_at, metodo_pago)
+        VALUES (?, ?, ?, 0, 'MXN', 'paid', 'cortesia', 0, ?, ?)`).bind(id, email, a.orden.nombreCompra || a.orden.nombre || 'Estudiante Vorka', ahora, CLARA_REGALO.metodo),
+      env.DB.prepare("INSERT INTO order_items (order_id, product_id, nombre, precio_centavos, cantidad, intervalo) VALUES (?,?,?,0,?,'month')").bind(id, prod.id, prod.nombre, CLARA_REGALO.meses),
+    ]);
+    return { estado: 'activo', hasta: finCortesia(ahora, 'month', CLARA_REGALO.meses), url, nuevo: true };
+  }
   async function cambiarNombre(req, env, a) {
     const b = await req.json().catch(() => ({}));
     const email = String(a.orden.email).toLowerCase();
