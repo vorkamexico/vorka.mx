@@ -19,7 +19,7 @@ beforeEach(() => {
 describe('Cupo en la tienda', () => {
   it('Cupo Pro y el paquete están a la venta, en su propia línea del catálogo', async () => {
     const ps = await A.productosApp('cupo');
-    expect(ps.map(p => p.slug).sort()).toEqual(['cupo-paquete-5', 'cupo-paquete-5-100', 'cupo-paquete-5-1000', 'cupo-pro', 'cupo-pro-100', 'cupo-pro-1000', 'cupo-pro-3000']);
+    expect(ps.map(p => p.slug).sort()).toEqual(['cupo-album', 'cupo-paquete-5', 'cupo-paquete-5-100', 'cupo-paquete-5-1000', 'cupo-pro', 'cupo-pro-100', 'cupo-pro-1000', 'cupo-pro-3000']);
     const html = await (await pedir('/tienda/')).text();
     expect(html).toContain('data-linea="eventos"');   // su línea en el catálogo
     expect(html).toContain('Brindi · Invitaciones y eventos');   // una sola tarjeta para invitaciones y eventos
@@ -27,7 +27,7 @@ describe('Cupo en la tienda', () => {
     expect(html).not.toContain('/tienda/cupo-pro-1000/');   // una sola tarjeta de Cupo
     // Página única de Cupo: plan gratis, los 4 niveles, los 3 paquetes y el formulario
     const ficha = await (await pedir('/tienda/cupo/')).text();
-    for (const t of ['Gratis hasta 30 personas', 'Crear mi evento gratis', '$99 MXN', '$149 MXN', '$299 MXN', '$599 MXN', '$399 MXN', '$1,199 MXN', 'id="form-cupo"', '¿Cómo funcionan las ligas de RP?'])
+    for (const t of ['Gratis hasta 30 personas', 'Crear mi evento gratis', '$99 MXN', '$199 MXN', '$299 MXN', '$599 MXN', '$399 MXN', '$1,199 MXN', 'id="form-cupo"', '¿Cómo funcionan las ligas de RP?'])
       expect(ficha, t).toContain(t);
     // Lo que el plan gratis sí trae (cover en la puerta, acompañantes, WhatsApp) y nada de "sin cover"
     for (const t of ['Cover en la puerta, si quieres cobrarlo', '¿Mis invitados pueden llevar a alguien?', 'por WhatsApp', '¿Y si no hay señal en la puerta?']) expect(ficha, t).toContain(t);
@@ -50,6 +50,20 @@ describe('Cupo en la tienda', () => {
     const mil = await A.productosApp('cupo');
     expect(mil.find(p => p.slug === 'cupo-pro-3000')).toMatchObject({ precio_centavos: 59900 });
   });
+
+  it('el álbum de fotos se vende a $199 en la ficha de eventos y llega a Vorka OS como tipo álbum', async () => {
+    const ficha = await (await pedir('/tienda/cupo/?plan=cupo-album')).text();
+    expect(ficha).toContain('Álbum de fotos con QR');
+    expect(ficha).toContain('value="cupo-album" selected');
+    expect(ficha).toContain('Dura 6 meses');
+    const o = await comprar('cupo-album');
+    const compras = await A.comprasApp('org@mail.com', 'cupo');
+    const it = compras.find(c => c.order_id === o.id).items[0];
+    expect(it.acceso).toMatchObject({ app: 'cupo', tipo: 'album' });
+    expect((await A.productosApp('cupo')).find(p => p.slug === 'cupo-album')).toMatchObject({ precio_centavos: 19900 });
+    const b = await (await pedir('/tienda/brindi/')).text();
+    expect(b).toContain('value="brindi-album" data-precio="19900"');
+  });
 });
 
 describe('Brindi: invitación o evento con registro', () => {
@@ -60,7 +74,7 @@ describe('Brindi: invitación o evento con registro', () => {
     expect(cupo).toContain('¿Qué vas a organizar?');
     expect(cupo).toContain('Brindi hace las dos cosas');
     expect(await (await pedir('/tienda/brindi/')).text()).toContain('brindi/eventos?tema=posada');
-    expect(await (await pedir('/tienda/cupo/')).text()).toContain('$149 MXN');
+    expect(await (await pedir('/tienda/cupo/')).text()).toContain('$199 MXN');
   });
 });
 
