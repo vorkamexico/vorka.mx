@@ -492,7 +492,13 @@ body.sim:has(.sim-tpie) .sim-tabs, body.sim:has(.sim-q) .sim-tabs, body.sim:has(
 .sim-est-link:hover { border-color: var(--line-2); background: var(--card); }
 .sim-est-link svg { width: 18px; height: 18px; flex: none; color: var(--morado); }
 .sim-est-link b { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 2px; border-radius: 999px; background: var(--morado-suave); color: var(--morado); font-size: 12px; text-align: center; }
-@media (max-width: 380px) { .sim-est-links { grid-template-columns: 1fr; } }
+/* Una sola fila, cuadros del mismo ancho (2 o 3 según el plan). En celular, ícono arriba y texto abajo para que quepan. */
+.sim-est-links { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.sim-est-link { justify-content: center; min-height: 48px; }
+@media (max-width: 599px) {
+  .sim-est-link { flex-direction: column; gap: 6px; padding: 12px 8px; font-size: 13px; line-height: 1.2; text-align: center; }
+  .sim-est-link svg { width: 20px; height: 20px; }
+}
 
 /* Formulario del plan */
 .sim-pe { display: grid; gap: 18px; margin-top: 22px; }
@@ -1043,3 +1049,84 @@ body.con-hoja { overflow: hidden; }
 /* Tarjetas grandes de nivel y examen: morado profundo en vez de tinta */
 :root[data-sim][data-tema="oscuro"] .sim-op-grande, :root[data-sim][data-tema="oscuro"] .sim-op-grande:hover { background: #2C1F36; border-color: rgba(192, 138, 219, .32); }
 :root[data-sim][data-tema="oscuro"] .sim-opc.sel { border-color: var(--morado); box-shadow: 0 0 0 3px rgba(192, 138, 219, .18); } :root[data-sim][data-tema="oscuro"] .sim-opc.sel .sim-letra { background: var(--morado); color: #141216; }
+
+/* ---------- Mi perfil en compu (dic 2026) ----------
+   Celular y tableta: una columna de 640 px. Desde 1000 px: dos columnas; la izquierda (quién eres, tu cuenta,
+   apariencia y cerrar sesión) se queda fija al bajar si cabe en la pantalla; la derecha lleva recomendaciones y ecosistema. */
+.sim-pf-salir-compu { display: none; }
+.sim-pf-h1 { margin-top: 26px; }
+@media (min-width: 720px) and (max-width: 999px) {
+  .sim-pf { max-width: 680px; }
+  .sim-pf-lista.dos { display: grid; grid-template-columns: 1fr 1fr; }
+  .sim-pf-lista.dos > .sim-pf-fila:nth-child(2) { border-top: 0; }
+  .sim-pf-lista.dos > .sim-pf-fila:nth-child(even) { border-left: 1px solid var(--line); }
+}
+@media (min-width: 1000px) {
+  .sim-pf { max-width: 1160px; }
+  .sim-pf-grid { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .sim-pf-salir-compu { display: block; margin: 22px 0 0; text-align: left; }
+  .sim-pf-salir-compu p { margin: 0 0 10px; max-width: none; font-size: 13px; }
+  .sim-pf-salir-compu .btn { width: 100%; }
+  .sim-pf-salir-cel { display: none; }
+  .sim-pf-h1 { margin-top: 0; }
+  .sim-pf-cont > .sim-pf-h:first-child { margin-top: 2px; }
+  /* Tarjeta de quién eres: vertical y centrada */
+  .sim-pf-hero { flex-direction: column; text-align: center; padding: 28px 22px 24px; gap: 14px; }
+  .sim-pf-lobo { width: 108px; height: 108px; }
+  .sim-pf-lobo img, .sim-pf-lobo svg { width: 98px; height: 98px; }
+  .sim-pf-quien h1 { font-size: 28px; }
+  .sim-pf-quien p { margin: 6px 0 12px; }
+  .sim-pf-stats div { padding: 12px 6px; }
+  .sim-pf-stats b { font-size: 21px; }
+  .sim-pf-lado .sim-pf-h { margin-top: 22px; }
+  /* Recomendados lado a lado, con la imagen arriba */
+  .sim-pf-recos { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sim-pf-reco { grid-template-columns: 1fr; grid-template-rows: 190px 1fr; }
+  .sim-pf-reco-img img { transform: scale(1.06); object-position: 50% 30%; }
+  .sim-pf-reco-t { display: flex; flex-direction: column; padding: 18px 20px 20px; }
+  .sim-pf-reco h3 { font-size: 18px; }
+  .sim-pf-reco p { font-size: 14px; }
+  .sim-pf-reco-a { margin-top: auto; padding-top: 14px; }
+  /* Invita y gana: la liga y regalar, uno junto al otro */
+  .sim-pf-cont #reco-caja + .sim-regalo { margin-top: 12px; }
+  /* Más de Vorka y Ayuda a dos columnas */
+  .sim-pf-lista.dos { display: grid; grid-template-columns: 1fr 1fr; }
+  .sim-pf-lista.dos > .sim-pf-fila:nth-child(2) { border-top: 0; }
+  .sim-pf-lista.dos > .sim-pf-fila:nth-child(even) { border-left: 1px solid var(--line); }
+  .sim-pf-fila { min-height: 66px; padding: 14px 18px; }
+}
+/* Solo se queda fija si cabe completa (con la barra de abajo) */
+@media (min-width: 1000px) and (min-height: 1120px) { .sim-pf-lado { position: sticky; top: 84px; } }
+@media (min-width: 1280px) {
+  .sim-pf-grid { grid-template-columns: 380px minmax(0, 1fr); gap: 48px; }
+  .sim-pf-reco { grid-template-rows: 210px 1fr; }
+}
+:root[data-sim][data-tema="oscuro"] .sim-pf-i.vk { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+
+/* ---------- Recorrido guiado ---------- */
+.sim-tour { position: fixed; inset: 0; z-index: 1200; }
+.sim-tour.centro { background: rgba(10, 8, 12, .62); display: grid; place-items: center; padding: 20px; }
+.sim-tour-luz { position: fixed; border-radius: 20px; box-shadow: 0 0 0 9999px rgba(10, 8, 12, .62), 0 0 0 2px rgba(255, 255, 255, .9) inset; transition: all .35s var(--ease); pointer-events: none; }
+.sim-tour.centro .sim-tour-luz { display: none; }
+.sim-tour.moviendo .sim-tour-c { opacity: 0; transform: translateY(6px); }
+.sim-tour-c { position: fixed; max-width: calc(100vw - 32px); padding: 20px 20px 16px; border-radius: 22px; background: var(--card); color: var(--fg); border: 1px solid var(--line); box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .45); transition: opacity .2s, transform .2s; outline: none; }
+.sim-tour.centro .sim-tour-c { position: relative; width: min(400px, 100%); text-align: center; padding: 26px 24px 20px; }
+.sim-tour-lobo { width: 92px; height: 92px; margin: -2px auto 10px; border-radius: 50%; background: var(--morado-suave); display: grid; place-items: center; overflow: hidden; }
+.sim-tour-lobo img, .sim-tour-lobo svg { width: 84px; height: 84px; object-fit: contain; }
+.sim-tour-c h2 { font-size: 19px; font-weight: 750; letter-spacing: -.025em; margin: 0 0 6px; }
+.sim-tour-c p { font-size: 15px; line-height: 1.5; color: var(--fg-2); margin: 0; }
+.sim-tour-pie { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.sim-tour.centro .sim-tour-pie { justify-content: center; flex-wrap: wrap; }
+.sim-tour-pts { display: flex; gap: 5px; margin-right: auto; }
+.sim-tour.centro .sim-tour-pts { width: 100%; justify-content: center; margin: 0 0 6px; }
+.sim-tour-pts i { width: 6px; height: 6px; border-radius: 50%; background: var(--line-2); transition: width .2s, background .2s; }
+.sim-tour-pts i.si { width: 18px; border-radius: 3px; background: var(--morado); }
+.sim-tour-pie .btn { min-height: 0; height: 38px; padding: 0 16px; font-size: 14px; }
+.sim-tour-pie .sim-link { font-size: 14px; padding: 6px 4px; }
+@media (prefers-reduced-motion: reduce) { .sim-tour-luz, .sim-tour-c { transition: none; } }
+.sim-tour-pie { flex-wrap: wrap; justify-content: flex-end; }
+.sim-tour-pts { width: 100%; margin: 0 0 6px; }
+.sim-tour-pie .sim-link { margin-right: auto; }
+.sim-tour.centro .sim-tour-pie .sim-link { margin-right: 0; }
+.sim-tour-luz { box-shadow: 0 0 0 9999px rgba(10, 8, 12, .7), 0 0 0 2px rgba(255, 255, 255, .9) inset; }
+.sim-tour.centro { background: rgba(10, 8, 12, .7); }
