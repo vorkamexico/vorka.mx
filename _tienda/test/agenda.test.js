@@ -211,15 +211,13 @@ describe('webhooks y RPC para Vorka OS', () => {
     expect(fila('SELECT estado FROM orders').estado).toBe('paid');
     expect(fila('SELECT * FROM suscripciones')).toMatchObject({ id: 'sub_ag', app: 'agenda', order_id: order, estado: 'active', profesionales: 2, sucursales: 0, monto_centavos: 9900 * 3 });
     expect(correos).toHaveLength(1);
-    expect(correos[0].texto).toMatch(/https:\/\/agenda\.vorka\.mx\/entrar\/[a-f0-9]{64}/);
+    expect(correos[0].texto).toMatch(/https:\/\/agenda\.vorka\.mx\/\n[\s\S]*código de 6 dígitos/);
     expect(correos[0].texto).toMatch(/Agenda › Cuenta/);
     expect(correos[0].texto).not.toMatch(/\/descargas\/[a-f0-9]{64}/);
     const A = new Admin({}, env);
     expect(await A.suscripcionApp('ana@consultorio.mx', 'agenda')).toMatchObject({ estado: 'active', vigente: true, profesionales: 2, paquete: null, intervalo: 'month' });
-    // el token del correo abre Agenda (validarAcceso de Vorka OS), no Vuelve
-    const token = correos[0].texto.match(/entrar\/([a-f0-9]{64})/)[1];
-    expect(await A.validarAcceso(token, 'agenda')).toMatchObject({ email: 'ana@consultorio.mx' });
-    expect(await A.validarAcceso(token, 'vuelve')).toBeNull();
+    // dic-2026: el correo ya no lleva enlace de entrada; se entra con el correo y un código (la suscripción se liga por correo)
+    expect(correos[0].texto).not.toMatch(/entrar\/[a-f0-9]{64}/);
   });
   it('cambia de profesionales, falla un cobro y cancela: Vorka OS lo ve al instante', async () => {
     await pagar({ profesionales: 3 }, sub);
@@ -262,12 +260,11 @@ describe('webhooks y RPC para Vorka OS', () => {
     expect(await A.suscripcionApp('ana@consultorio.mx', 'agenda')).toMatchObject({ vigente: true, profesionales: 1, paquete: 'agenda-vuelve' });
     expect(await A.suscripcionApp('ana@consultorio.mx', 'vuelve')).toMatchObject({ vigente: true, sucursales: 1, paquete: 'agenda-vuelve' });
     const t = correos[0].texto;
-    expect(t).toMatch(/Entrar a Agenda:\nhttps:\/\/agenda\.vorka\.mx\/entrar\/[a-f0-9]{64}/);
-    expect(t).toMatch(/Entrar a Vuelve:\nhttps:\/\/os\.vorka\.mx\/vuelve\/entrar\/[a-f0-9]{64}/);
+    expect(t).toMatch(/Entrar a Agenda:\nhttps:\/\/agenda\.vorka\.mx\/\n/);
+    expect(t).toMatch(/Entrar a Vuelve:\nhttps:\/\/os\.vorka\.mx\/vuelve\/\n/);
     expect(correos[0].html).toContain('Entrar a Vuelve');
-    const token = t.match(/agenda\.vorka\.mx\/entrar\/([a-f0-9]{64})/)[1];
-    expect(await A.validarAcceso(token, 'agenda')).not.toBeNull();
-    expect(await A.validarAcceso(token, 'vuelve')).not.toBeNull();
+    // se entra con el mismo correo y un código: las dos apps ven la suscripción por correo
+    for (const app of ['agenda', 'vuelve']) expect((await A.suscripcionApp('ana@consultorio.mx', app))?.vigente, app).toBe(true);
     // cada app cambia su propio complemento
     await A.lugaresApp('ana@consultorio.mx', 'vuelve', 3);   // precio por volumen: 2 a $249 y la 4ª sucursal a $199 (renglón nuevo)
     expect(llamada('/subscription_items/si_suc').at(-1).params.get('quantity')).toBe('2');
