@@ -197,6 +197,8 @@ describe('Brindi en la tienda', () => {
     expect(xv).toContain('De hoy a la fiesta, así te acompaña');
     expect(xv).toContain('class="br-cuando">Después</span>');
     expect(xv).toContain('data-demo="https://os.vorka.mx/i/demo-pradera"');
+    expect(xv).toContain('/assets/tienda/v3/brindi-diseno-pradera.webp');   // el inicio enseña diseños reales
+    expect(xv).not.toContain('brindi-objeto.webp');
     expect(xv).not.toMatch(/<span aria-hidden="true">(💌|🎉|📸)<\/span>/);
     const org = await (await pedir('/tienda/brindi/organizadores/')).text();
     expect(org).toContain('<option value="brindi-paquete-organizador" data-precio="189900" selected');
