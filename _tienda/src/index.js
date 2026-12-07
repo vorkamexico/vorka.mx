@@ -32,7 +32,6 @@ import { rutasLearnExtra } from './learn/extra.js';
 import { rutasHerramientas } from './learn/herramientas.js';
 import { adsTxt } from './anuncios.js';
 import { paginaBrindi, validarAcceso, comprasApp, resumenApp, productosApp, VARIANTES } from './brindi.js';
-import { paginaCupo } from './cupo.js';
 import { paginaVuelve, paginaVuelveEmpezar } from './vuelve.js';
 import { paginaAgenda } from './agenda.js';
 import { paginaBrillo } from './brillo.js';
@@ -536,7 +535,8 @@ async function atender(request, env, ctx, url) {
     if (request.method === 'GET' || request.method === 'HEAD') {
       if (url.pathname === '/tienda' || url.pathname === '/tienda/') return await paginaCatalogo(env, request, url);
       if (url.pathname === '/tienda/sitemap.xml') return await sitemapTienda(env);
-      if (url.pathname === '/tienda/cupo' || url.pathname === '/tienda/cupo/') return url.pathname.endsWith('/') ? await paginaCupo(env, request, url) : Response.redirect(`${url.origin}/tienda/cupo/${url.search}`, 301);
+      // Brindi eventos ya no tiene página propia: se vende en /tienda/brindi/ (con ?plan= va directo a la compra)
+      if (url.pathname === '/tienda/cupo' || url.pathname === '/tienda/cupo/') return new Response(null, { status: 301, headers: { location: `/tienda/brindi/${url.search}${url.searchParams.get('plan') ? '#comprar' : '#eventos-abiertos'}`, 'cache-control': 'public, max-age=3600' } });
       if (url.pathname === '/tienda/cuentas' || url.pathname === '/tienda/cuentas/') return url.pathname.endsWith('/') ? await paginaCuentas(env, request, url) : Response.redirect(`${url.origin}/tienda/cuentas/${url.search}`, 301);
       if (url.pathname === '/tienda/mira-tu-negocio' || url.pathname === '/tienda/mira-tu-negocio/') return url.pathname.endsWith('/') ? await paginaMiraTuNegocio(env, request, url) : Response.redirect(`${url.origin}/tienda/mira-tu-negocio/${url.search}`, 301);
       if (url.pathname === '/tienda/negocio-completo' || url.pathname === '/tienda/negocio-completo/') return url.pathname.endsWith('/') ? await paginaNegocioCompleto(env, request, url) : Response.redirect(`${url.origin}/tienda/negocio-completo/${url.search}`, 301);

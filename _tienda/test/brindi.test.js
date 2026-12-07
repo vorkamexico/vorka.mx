@@ -25,11 +25,11 @@ describe('Brindi en la tienda', () => {
     expect(ps.filter(p => !['brindi-album', 'brindi-intimo', 'brindi-mejora-esencial', 'brindi-musica'].includes(p.slug)).every(p => !p.activo)).toBe(true);   // los de 0034–0036 se pusieron a la venta ya aprobados
     expect(ps.find(p => p.slug === 'brindi-album').activo).toBe(true);
     await expect(crearOrden(env, { items: [{ slug: 'brindi-celebracion' }], email: 'a@b.mx', nombre: 'Ana' })).rejects.toThrow('producto');
-    // Sin ningún plan a la venta, la página no ofrece pagar (pero sí crear gratis)
+    // Sin ningún plan a la venta, la página no ofrece pagar invitaciones (pero sí crear gratis; los eventos con registro sí se venden)
     env.DB.raw.exec("UPDATE products SET activo = 0 WHERE id = 'prod_brindi_intimo'");
     const html = await (await pedir('/tienda/brindi/')).text();
     expect(html).toContain('Muy pronto');
-    expect(html).not.toContain('id="form-brindi"');
+    expect(html).not.toMatch(/<option value="brindi-(intimo|esencial|celebracion|premium)"/);
     expect(html).toContain('https://os.vorka.mx/brindi/');   // se puede crear gratis
   });
 
@@ -148,9 +148,13 @@ describe('Brindi en la tienda', () => {
     expect(html).toContain('value="brindi-100-invitados" data-precio="14900"');
     expect(html).toContain('<option value="brindi-celebracion" data-precio="55900" selected');
     expect(html).not.toMatch(/name="extra" value="brindi-mejora/);   // las mejoras no se suman a un plan nuevo
-    const cupo = await (await pedir('/tienda/cupo/')).text();
-    expect(cupo).toContain('Sigue explorando');
-    expect(cupo).toContain('class="pm-hero"');
+    // Una sola página: los precios de eventos con registro se ven y se compran aquí; /tienda/cupo/ redirige
+    expect(html).toContain('id="precios-eventos"');
+    expect(html).toMatch(/<optgroup label="Eventos con registro \(un evento\)"><option value="cupo-pro-100"/);
+    const vieja = await pedir('/tienda/cupo/?plan=cupo-pro');
+    expect(vieja.status).toBe(301);
+    expect(vieja.headers.get('location')).toBe('/tienda/brindi/?plan=cupo-pro#comprar');
+    expect((await pedir('/tienda/cupo/')).headers.get('location')).toBe('/tienda/brindi/#eventos-abiertos');
   });
 
   it('el camino principal es crearla gratis: botón fijo en celular, planes que llevan a la app y el pago para quien ya la creó', async () => {

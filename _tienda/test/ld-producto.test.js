@@ -12,7 +12,7 @@ const productos = html => [...html.matchAll(/<script type="application\/ld\+json
   .flatMap(m => [JSON.parse(m[1])].flat()).filter(x => x['@type'] === 'Product');
 
 const RUTAS = ['/tienda/evaluacion-liderazgo/', '/test-vocacional/', '/test-vocacional/escuelas/', '/que-proyecto-social/',
-  '/tienda/cuentas/', '/tienda/vende/', '/tienda/vuelve/', '/tienda/agenda/', '/tienda/cupo/', '/tienda/clara/'];
+  '/tienda/cuentas/', '/tienda/vende/', '/tienda/vuelve/', '/tienda/agenda/', '/tienda/clara/'];
 
 describe('datos estructurados de producto', () => {
   for (const ruta of RUTAS)

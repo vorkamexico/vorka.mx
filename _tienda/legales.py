@@ -270,7 +270,7 @@ BRINDI_INVITADOS = [
 
 # Brindi eventos (eventos con registro, cover y QR). Redactado con base en la LFPDPPP (DOF 20-03-2025) y la LFPC (art. 76 Bis).
 # Debe revisarlo un abogado con cédula (ver vorka-os/PLAN-CUPO.md).
-MIGAS_CUPO = '<a href="/tienda/">Tienda</a><span>/</span><a href="/tienda/brindi/">Brindi</a><span>/</span><a href="/tienda/cupo/">Eventos</a>'
+MIGAS_CUPO = '<a href="/tienda/">Tienda</a><span>/</span><a href="/tienda/brindi/">Brindi</a><span>/</span><a href="/tienda/brindi/#eventos-abiertos">Eventos</a>'
 CUPO = [
     ('quien', 'Quién presta el servicio', f'<p>Brindi eventos (antes llamado Cupo) es la parte de Brindi para crear la página de un evento, recibir registros, administrar asistentes y hacer check-in con código QR, desarrollada y prestada por {RESPONSABLE} (en adelante, “Vorka”), con domicilio en {DOMICILIO}. Contacto: <a href="mailto:hola@vorka.mx">hola@vorka.mx</a>.</p><p>Estas condiciones son el contrato entre Vorka y la persona que usa Brindi eventos para organizar un evento (“tú” u “organizador”). Al crear tu cuenta o comprar Brindi Pro las aceptas, junto con los <a href="/legal/terminos/">términos de la tienda</a> y el <a href="/legal/cupo/privacidad/">aviso de privacidad de Brindi eventos</a>.</p>'),
     ('planes', 'Planes y precio', li(
