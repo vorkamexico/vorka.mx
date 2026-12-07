@@ -130,7 +130,7 @@ describe('Brindi en la tienda', () => {
     const html = await (await pedir('/tienda/brindi/')).text();
     // Encabezado con la marca (sin las pestañas de la tienda) e índice fijo a las partes de la página
     expect(html).toContain('class="pm-hero"');
-    expect(html).toContain('Tu invitación o tu evento, <em>listo en minutos.</em>');
+    expect(html).toContain('Invitaciones digitales para <em>cualquier evento.</em>');
     expect(html).toContain('class="pm-indice"');
     for (const id of ['que-es', 'como-funciona', 'demos', 'planes', 'ayuda']) expect(html).toContain(`id="${id}"`);
     expect(html).not.toContain('Sigue explorando');
@@ -165,7 +165,8 @@ describe('Brindi en la tienda', () => {
     // Gala no se ofrece junto con Premium (ya lo incluye)
     expect(html).toContain('value="brindi-plantilla-premium" data-precio="14900" data-incluido-en="brindi-premium"');
     expect(html).toContain('value="brindi-album" data-precio="19900" data-incluido-en="brindi-premium"');
-    expect(html).toContain('Álbum de fotos de tus invitados');
+    expect(html).toContain('Álbum de fotos con QR por 6 meses');
+    for (const t of ['¿Para qué eventos sirve?', 'A la medida de tu evento', 'Empresas, escuelas y comunidades', 'código de 6 dígitos', '7 diseños']) expect(html, t).toContain(t);
     expect(html).toContain('value="brindi-musica" data-precio="9900" data-incluido-en="brindi-premium"');
     expect(html).toContain('Escuchar ejemplo</a>');
     expect(html).toContain('¿Puedo ponerle música?');
