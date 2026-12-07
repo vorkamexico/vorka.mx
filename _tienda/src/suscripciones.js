@@ -321,8 +321,14 @@ export async function reintentarPagoApp(env, email, app) {
     const r = await llamar(env, 'POST', `/invoices/${f.id}/pay`, {});
     return r.status === 'paid' ? { pagada: true, monto_centavos: r.amount_paid } : { pagada: false, mensaje: 'El banco no confirmó el cobro. Intenta en unos minutos o actualiza tu tarjeta.' };
   } catch (e) {
+    // Queda en los registros del Worker para saber qué contestó Stripe (sin datos de la tarjeta)
+    console.error('reintentarPagoApp', app, f.id, e.status, e.code, e.message);
     const rechazo = e.code === 'card_declined' || /declin|insufficient|rechaz/i.test(e.message);
-    return { pagada: false, mensaje: rechazo ? 'Tu banco rechazó el cobro otra vez. Revisa que la tarjeta tenga saldo o usa otra en «Actualizar tarjeta».' : 'No se pudo hacer el cobro ahora. Intenta en unos minutos o actualiza tu tarjeta.', liga: f.hosted_invoice_url || null };
+    const confirmar = ['authentication_required', 'invoice_payment_intent_requires_action'].includes(e.code) || /authenticat|requires.*action/i.test(e.message);
+    const mensaje = confirmar ? 'Tu banco pide confirmar el pago: ábrelo en la página segura y apruébalo.'
+      : rechazo ? 'Tu banco rechazó el cobro otra vez. Revisa que la tarjeta tenga saldo o usa otra en «Actualizar tarjeta».'
+      : 'No se pudo hacer el cobro con la tarjeta guardada.';
+    return { pagada: false, codigo: e.code || null, mensaje, liga: f.hosted_invoice_url || null };
   }
 }
 
