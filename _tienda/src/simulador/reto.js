@@ -52,6 +52,20 @@ export async function tablaReto(env, id) {
 }
 const vigente = r => Date.parse(r.hasta) > Date.now();
 
+// Llave de quien creó el reto: HMAC del id con DOWNLOAD_TOKEN_SECRET (sin columna nueva). Se guarda en su navegador y
+// le deja volver a ver su tabla y su avance al premio, y dejar su correo después de crear el reto.
+export async function llaveReto(env, id) {
+  const enc = new TextEncoder();
+  const k = await crypto.subtle.importKey('raw', enc.encode(env.DOWNLOAD_TOKEN_SECRET || 'vorka-dev'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return [...new Uint8Array(await crypto.subtle.sign('HMAC', k, enc.encode(`reto:${id}`)))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function esDueno(env, id, llave) {
+  if (typeof llave !== 'string' || llave.length !== 24) return false;
+  const buena = await llaveReto(env, id);
+  let dif = 0; for (let i = 0; i < 24; i++) dif |= buena.charCodeAt(i) ^ llave.charCodeAt(i);
+  return dif === 0;
+}
+
 // POST /api/reto { app, semilla, nombre, email?, acepto?, aciertos, a2, segundos } → { id, liga, codigo, pct, premio, hasta }
 export async function crearReto(request, env, sims, dentroDelLimite) {
   let d; try { d = await request.json(); } catch { d = {}; }
@@ -78,7 +92,7 @@ export async function crearReto(request, env, sims, dentroDelLimite) {
         env.DB.prepare('INSERT INTO retos (id, app, semilla, nombre, email, codigo, hasta) VALUES (?,?,?,?,?,?,?)').bind(id, sim.APP, semilla, nombre, email || null, codigo, hasta),
         env.DB.prepare('INSERT INTO reto_jugadas (reto_id, nombre, aciertos, a2, segundos, creador) VALUES (?,?,?,?,?,1)').bind(id, nombre, aciertos, a2, segundos),
       ]);
-      return Response.json({ id, liga: `${env.SITE_URL}/reto/${id}/`, codigo, pct: RETO.pct, premio: RETO.premioCompras, hasta });
+      return Response.json({ id, liga: `${env.SITE_URL}/reto/${id}/`, llave: await llaveReto(env, id), codigo, pct: RETO.pct, premio: RETO.premioCompras, hasta });
     } catch (e) { if (!/UNIQUE|PRIMARY/i.test(e?.message || '')) throw e; }
   }
   return Response.json({ error: 'No pudimos crear tu reto. Intenta de nuevo.' }, { status: 500 });
@@ -106,6 +120,32 @@ export async function jugarReto(request, env, id, dentroDelLimite) {
     tabla: tabla.slice(0, 10).map(x => ({ n: x.nombre, a: x.aciertos, a2: x.a2, yo: x.id === nuevo, creador: !!x.creador })),
     ...(vigente(reto) ? { codigo: reto.codigo, pct: RETO.pct, hasta: reto.hasta } : {}),
   });
+}
+
+// GET /api/reto/<id>/mio?llave= → lo que ve quien creó el reto: tabla, compras con su código y si ya dejó correo
+export async function miReto(env, id, llave) {
+  const reto = ID_RETO.test(id) ? await one(env, 'SELECT r.*, c.usos FROM retos r LEFT JOIN codigos_descuento c ON c.codigo = r.codigo WHERE r.id = ?', id) : null;
+  if (!reto || !(await esDueno(env, id, llave))) return Response.json({ error: 'Ese reto no es tuyo.' }, { status: 404 });
+  const tabla = await tablaReto(env, id);
+  return Response.json({
+    nombre: reto.nombre, total: tabla.length, compras: Math.min(reto.usos || 0, RETO.premioCompras), premio: RETO.premioCompras,
+    conCorreo: !!reto.email, premioListo: !!reto.premio_at, codigo: reto.codigo, pct: RETO.pct, hasta: reto.hasta, vigente: vigente(reto),
+    tabla: tabla.slice(0, 10).map(x => ({ n: x.nombre, a: x.aciertos, creador: !!x.creador })),
+  }, { headers: { 'cache-control': 'no-store' } });
+}
+
+// POST /api/reto/<id>/correo { llave, email, acepto } → el correo para mandarle su premio, después de crear el reto
+export async function correoReto(request, env, id, dentroDelLimite) {
+  let d; try { d = await request.json(); } catch { d = {}; }
+  if (!ID_RETO.test(id) || !(await esDueno(env, id, d.llave))) return Response.json({ error: 'Ese reto no es tuyo.' }, { status: 404 });
+  const email = String(d.email || '').trim().toLowerCase();
+  if (!correoValido(email)) return Response.json({ error: 'Escribe un correo válido.' }, { status: 400 });
+  if (d.acepto !== true) return Response.json({ error: 'Acepta el aviso de privacidad para mandarte tu premio.' }, { status: 400 });
+  const ip = request.headers.get('cf-connecting-ip') || 'sin-ip';
+  if (dentroDelLimite && !(await dentroDelLimite(env, `reto-correo:${ip}`, 20, 86400))) return Response.json({ error: 'Intenta más tarde.' }, { status: 429 });
+  const r = await run(env, 'UPDATE retos SET email = ? WHERE id = ? AND premio_at IS NULL', email, id);
+  if (!r.meta.changes) return Response.json({ error: 'Tu premio ya se mandó.' }, { status: 409 });
+  return Response.json({ ok: true });
 }
 
 // ---------- premio: a la RETO.premioCompras compra con el código, una liga de regalo del simulador completo ----------
@@ -169,18 +209,19 @@ export async function paginaReto(env, id, sims) {
     descripcion: `Contesta las mismas ${N_GRATIS} preguntas tipo ${g.examen} y ve en qué lugar quedas. Gratis, sin cuenta y sin tarjeta.`,
     imagen: `${SITIO}/assets/tienda/v3/${sim.APP}-og.jpg`,
     head: `<style>${CSS_MANADA}${MOTOR.CSS}${CSS_GRATIS}${CSS}</style>${CSS_COMPRA}`,
-    script: `window.SD=${JSON.stringify(datos).replace(/</g, '\\u003c')};${MOTOR.JS}`,
+    script: `window.SD=${JSON.stringify(datos).replace(/</g, '\\u003c')};${MOTOR.JS};${JS_MIO}`,
     cuerpo: `<div class="sg rt" style="--pm:${color};--pm-s:color-mix(in srgb,${color} 11%,#fff)">
-<section class="sg-hero"><div class="marco">
+<section class="sg-zona rt-mio" id="rt-mio" hidden data-id="${id}" data-n="${N_GRATIS}" data-examen="${esc(g.examen)}"></section>
+<section class="sg-hero rt-jugar"><div class="marco">
   <nav class="t-volver" aria-label="Ruta"><a href="/reto/">Reto Vorka</a> / ${esc(g.examen)}</nav>
   <h1 class="t-h1">${esc(reto.nombre)} sacó <span class="rt-m">${creador.aciertos} de ${N_GRATIS}</span> en el simulacro ${esc(g.examen)}. ¿Le ganas?</h1>
-  <p class="t-lead">Son las mismas ${N_GRATIS} preguntas que contestó. Gratis, sin cuenta y sin tarjeta; al final ves en qué lugar quedaste.</p>
+  <p class="t-lead">Mismas ${N_GRATIS} preguntas, unos 15 minutos. Gratis y sin cuenta.</p>
 </div></section>
-<section class="sg-zona"><div class="marco sg-g">
+<section class="sg-zona rt-jugar"><div class="marco sg-g">
   <div class="sg-quiz"><div class="sd-caja">${MOTOR.HTML}</div></div>
   <div class="sg-lado">
     <div class="rt-tabla"><h2>Tabla del reto</h2><ol>${tabla.slice(0, 10).map(fila).join('')}</ol>${tabla.length > 10 ? `<p class="rt-mas">y ${tabla.length - 10} más</p>` : ''}</div>
-    ${vigente(reto) ? `<div class="rt-grupo"><b>Compren juntos y paguen menos</b><p>Con el código <span class="rt-cod">${esc(reto.codigo)}</span> cada quien paga ${RETO.pct} % menos el ${esc(g.nombre)}. Vence el ${new Date(reto.hasta).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', timeZone: 'America/Mexico_City' })}.</p>
+    ${vigente(reto) ? `<div class="rt-grupo"><b>${RETO.pct} % menos para quien juegue este reto</b><p>Con el código <span class="rt-cod">${esc(reto.codigo)}</span> pagas menos el ${esc(g.nombre)}. Vence el ${new Date(reto.hasta).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', timeZone: 'America/Mexico_City' })}.</p>
       <a class="btn acento" href="${RUTA}/?plan=paquete&cupon=${encodeURIComponent(reto.codigo)}#comprar">Usar el código ${FLECHA}</a></div>` : ''}
     ${tarjeta}
   </div>
@@ -190,6 +231,34 @@ ${barra}
 </div>`,
   });
 }
+
+// Panel de quien creó el reto: corre en la página del reto y en /reto/ (lista «Tus retos»). Lee vorka-retos del navegador.
+const JS_MIO = `(()=>{let l=[];try{l=JSON.parse(localStorage.getItem('vorka-retos')||'[]')}catch(_){}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const lista=document.getElementById('ri-mios');
+if(lista&&l.length){lista.hidden=false;lista.querySelector('ul').innerHTML=l.slice(0,6).map(r=>'<li><a href="/reto/'+esc(r.id)+'/"><b>'+esc(r.examen||'Reto')+'</b><span>Sacaste '+esc(r.aciertos)+' · ver tu tabla</span></a></li>').join('')}
+const caja=document.getElementById('rt-mio');if(!caja)return;
+const id=caja.dataset.id,yo=l.find(r=>r.id===id);if(!yo)return;
+fetch('/api/reto/'+id+'/mio?llave='+encodeURIComponent(yo.llave)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
+const N=+caja.dataset.n,liga=location.origin+'/reto/'+id+'/',ex=caja.dataset.examen;
+const txt='Saqué '+(yo.aciertos)+' de '+N+' en el simulacro '+ex+'. ¿Me ganas? Son mis mismas '+N+' preguntas, gratis y sin cuenta:';
+const pct=Math.round(100*j.compras/j.premio);
+const premio=j.premioListo?'<p class="rt-ok">Ya te mandamos tu simulador de regalo a tu correo.</p>'
+ :'<div class="rt-avance"><div class="rt-avance-t"><b>Tu premio</b><span>'+j.compras+' de '+j.premio+' compras con tu código</span></div><i><i style="width:'+Math.max(4,pct)+'%"></i></i>'
+ +(j.conCorreo?'<small>Cuando lleguen a '+j.premio+' te mandamos el simulador completo a tu correo.</small>'
+ :'<form class="rt-correo" novalidate><small>Deja tu correo para mandarte el simulador cuando lleguen a '+j.premio+'.</small><input name="email" type="email" inputmode="email" placeholder="Tu correo" autocomplete="email" maxlength="254"><label><input type="checkbox" name="acepto"> Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a>.</label><button class="btn" type="submit">Guardar mi correo</button><p class="rt-msg" role="status"></p></form>')+'</div>';
+caja.innerHTML='<div class="marco"><p class="t-volver">Tu reto</p><h1 class="t-h1">'+(j.total<2?'Todavía nadie juega tu reto':(j.total-1)+(j.total===2?' persona ya jugó':' personas ya jugaron')+' tu reto')+'</h1>'
+ +'<p class="t-lead">Mándalo a más amigos: cada quien que lo conteste aparece aquí'+(j.vigente?' y con tu código paga '+j.pct+' % menos el simulador':'')+'.</p>'
+ +'<div class="rt-mio-g"><div class="rt-mio-c"><div class="rt-bt"><a class="btn acento" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt+' '+liga)+'">Mandar por WhatsApp</a><button class="btn" type="button" data-copiar>Copiar liga</button></div>'+premio+'</div>'
+ +'<div class="rt-tabla"><h2>Tu tabla</h2><ol>'+j.tabla.map((x,k)=>'<li'+(x.creador?' class="rt-c"':'')+'><span class="rt-l num">'+(k+1)+'</span><b>'+esc(x.n)+(x.creador?' (tú)':'')+'</b><span class="rt-a num">'+x.a+'<small> de '+N+'</small></span></li>').join('')+'</ol>'+(j.total>10?'<p class="rt-mas">y '+(j.total-10)+' más</p>':'')+'</div></div></div>';
+caja.hidden=false;document.querySelectorAll('.rt-jugar').forEach(e=>e.hidden=true);
+caja.querySelector('[data-copiar]').onclick=e=>{(navigator.clipboard?navigator.clipboard.writeText(txt+' '+liga):Promise.reject()).then(()=>{e.target.textContent='¡Copiada!'}).catch(()=>{})};
+const f=caja.querySelector('.rt-correo');if(f)f.onsubmit=e=>{e.preventDefault();const m=f.querySelector('.rt-msg'),b=f.querySelector('button');
+ if(!f.email.value.trim()||!f.email.checkValidity()){m.textContent='Escribe un correo válido.';return}
+ if(!f.acepto.checked){m.textContent='Acepta el aviso de privacidad para mandarte tu premio.';return}
+ b.disabled=true;fetch('/api/reto/'+id+'/correo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({llave:yo.llave,email:f.email.value.trim(),acepto:true})}).then(r=>r.json().then(x=>({ok:r.ok,x}))).then(r=>{
+  if(!r.ok){m.textContent=(r.x&&r.x.error)||'No se pudo.';b.disabled=false;return}f.outerHTML='<small>Listo. Te lo mandamos a '+esc(f.email.value.trim())+' cuando lleguen a '+j.premio+'.</small>'}).catch(()=>{m.textContent='Sin conexión.';b.disabled=false})};
+}).catch(()=>{})})();`;
 
 // ---------- página pública: vorka.mx/reto/ ----------
 const FAQ = () => [
@@ -214,20 +283,34 @@ export async function paginaRetoInicio(env, sims) {
     descripcion: `Haz el simulacro gratis de tu examen, reta a tus amigos con las mismas ${N_GRATIS} preguntas y, si compran juntos el simulador, cada quien paga ${RETO.pct} % menos.`,
     imagen: `${SITIO}/assets/tienda/v3/simuladores-og.jpg`,
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
+    script: JS_MIO,
     cuerpo: `<div class="ri">
 <section class="ri-hero"><div class="marco">
-  <h1 class="ri-h1"><span>Retas a tus amigos,</span> estudian juntos y <em>pagan menos</em></h1>
-  <p class="t-lead">Haz el simulacro gratis de tu examen y manda la liga a tus amigos: contestan las mismas ${N_GRATIS} preguntas y ven quién sacó más. Si compran el simulador con el código del reto, <b>cada quien paga ${RETO.pct} % menos</b>, y a quien armó el reto le regalamos un simulador completo cuando se juntan ${RETO.premioCompras} compras.</p>
+  <h1 class="ri-h1"><span>Reta a tus amigos</span> y estudien juntos</h1>
+  <p class="t-lead">Haces el simulacro gratis de tu examen y mandas la liga. Tus amigos contestan tus mismas ${N_GRATIS} preguntas y ven quién sacó más.</p>
   <p class="ri-bt"><a class="btn acento" href="#examen">Elegir mi examen ${FLECHA}</a></p>
 </div></section>
 
-<section class="t-sec"><div class="marco ri-como">
-  <div><h2>Haces el simulacro</h2><p>${N_GRATIS} preguntas de tu examen, con el reloj y las pistas de Vorka Wolf. Te toma unos 15 minutos.</p></div>
-  <div><h2>Mandas tu reto</h2><p>Al terminar escribes tu nombre y te damos una liga para WhatsApp o tu historia. Tus amigos contestan lo mismo y aparecen en la tabla.</p></div>
-  <div><h2>Compran juntos</h2><p>El reto trae un código de grupo: ${RETO.pct} % menos para cada quien durante ${RETO.dias} días. A la ${RETO.premioCompras}.ª compra, tu simulador va de regalo.</p></div>
+<section class="t-sec" id="ri-mios" hidden><div class="marco"><h2 class="h2">Tus retos</h2><ul class="ri-mios"></ul></div></section>
+
+<section class="t-sec"><div class="marco">
+  <h2 class="h2">Todos ganan</h2>
+  <div class="ri-gana">
+    <div><h3>Tus amigos</h3><p>Con el código de tu reto pagan <b>${RETO.pct} % menos</b> el simulador completo durante ${RETO.dias} días.</p></div>
+    <div><h3>Tú</h3><p>Cuando <b>${RETO.premioCompras} compran</b> con tu código, te regalamos el simulador completo. Si ya lo tienes, se lo regalas a quien quieras.</p></div>
+  </div>
 </div></section>
 
-<section class="t-sec suave" id="examen"><div class="marco">
+<section class="t-sec suave"><div class="marco">
+  <h2 class="h2">Así funciona</h2>
+  <div class="ri-como">
+    <div><h3>Haces el simulacro</h3><p>${N_GRATIS} preguntas de tu examen con reloj y las pistas de Vorka Wolf. Unos 15 minutos.</p></div>
+    <div><h3>Mandas tu liga</h3><p>Escribes tu nombre y la mandas por WhatsApp. Quien la conteste aparece en tu tabla.</p></div>
+    <div><h3>Ves tu tabla</h3><p>Abre tu liga cuando quieras para ver quién va ganando y cuánto te falta para tu premio.</p></div>
+  </div>
+</div></section>
+
+<section class="t-sec" id="examen"><div class="marco">
   <h2 class="h2">¿Para qué examen te preparas?</h2>
   <div class="ri-ex">${lista.map(({ s, p }) => `<a class="ri-e" href="${s.RUTA}/gratis/" style="--pm:${colorDe(s.RUTA.slice(1))}"><b>${esc(GRATIS[s.APP].examen)}</b><span>Simulacro gratis y reto</span><small>Simulador completo: $${Math.round(p.precio_centavos / 100).toLocaleString('es-MX')} MXN</small></a>`).join('')}</div>
 </div></section>
@@ -255,9 +338,27 @@ const CSS = `
 .ri-h1{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.04;font-size:clamp(34px,6vw,64px);max-width:900px;margin:0}
 .ri-h1 span{font-weight:300}.ri-h1 em{font-style:normal;color:var(--morado)}
 .ri-hero .t-lead{margin-top:16px;max-width:720px}.ri-bt{margin-top:22px}
-.ri-como{display:grid;gap:18px}@media(min-width:860px){.ri-como{grid-template-columns:repeat(3,1fr)}}
-.ri-como div{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
-.ri-como h2{margin:0 0 6px;font-size:19px;letter-spacing:-.015em}.ri-como p{margin:0;color:var(--fg-2);font-size:15.5px}
+.ri-como,.ri-gana{display:grid;gap:14px;margin-top:20px}@media(min-width:860px){.ri-como{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px){.ri-gana{grid-template-columns:1fr 1fr}}
+.ri-como div,.ri-gana div{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.ri-gana div{border-top:3px solid var(--morado)}
+.ri-como h3,.ri-gana h3{margin:0 0 6px;font-size:19px;letter-spacing:-.015em}.ri-como p,.ri-gana p{margin:0;color:var(--fg-2);font-size:15.5px}.ri-gana b{color:var(--fg)}
+.ri-mios{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.ri-mios a{display:grid;gap:2px;padding:14px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);color:var(--fg);text-decoration:none}
+.ri-mios a:hover{border-color:var(--morado)}.ri-mios span{color:var(--fg-2);font-size:14.5px}
+.rt-mio{padding-top:clamp(16px,4vw,48px)}
+.rt-mio .t-h1{margin-top:6px}.rt-mio .t-lead{margin-top:10px;max-width:640px}
+.rt-mio-g{display:grid;gap:18px;margin-top:22px;align-items:start}@media(min-width:900px){.rt-mio-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rt-mio-c{display:grid;gap:16px}
+.rt-bt{display:grid;gap:10px}@media(min-width:440px){.rt-bt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.rt-bt .btn{justify-content:center;text-align:center;white-space:normal;min-width:0;padding-left:12px;padding-right:12px}.rt-mio-g>*{min-width:0}
+.rt-avance{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:10px}
+.rt-avance-t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.rt-avance-t span{color:var(--fg-2);font-size:15px}
+.rt-avance>i{display:block;height:10px;border-radius:99px;background:color-mix(in srgb,var(--fg) 9%,transparent);overflow:hidden}
+.rt-avance>i>i{display:block;height:100%;border-radius:99px;background:var(--pm)}
+.rt-avance small{color:var(--fg-2);font-size:14px}
+.rt-correo{display:grid;gap:8px}.rt-correo input[type=email]{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--fg)}
+.rt-correo label{font-size:14px;color:var(--fg-2)}.rt-correo label a{color:var(--morado)}.rt-msg{margin:0;color:#b42318;font-size:14px}
+.rt-ok{margin:0;padding:14px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
 .ri-ex{margin-top:20px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .ri-e{display:grid;gap:3px;padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--pm);color:var(--fg);text-decoration:none}
 .ri-e b{font-size:19px;letter-spacing:-.01em}.ri-e span{color:var(--fg-2);font-size:15px}.ri-e small{color:var(--fg-2);font-size:13.5px;margin-top:4px}
