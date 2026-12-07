@@ -276,6 +276,8 @@ export async function paginaBrindi(env, req, url, clave = '') {
     cuerpo: `<div class="br">
 ${heroMarca('brindi', {
   titular: V.h1, apoyo: V.lead,
+  // En vez del objeto genérico: tres de los diseños reales, como se ven en el celular (capturas de las demostraciones)
+  objeto: `<a class="br-abanico" href="#demos" aria-label="Ver los 7 diseños y probarlos">${[['atelier', 'Atelier'], ['pradera', 'Pradera'], ['gala', 'Gala']].map(([k, n]) => `<figure class="br-ab-${k}"><img src="/assets/tienda/v3/brindi-diseno-${k}.webp" alt="Invitación con el diseño ${n}" width="520" height="1000"${k === 'pradera' ? ' fetchpriority="high"' : ''} decoding="async"></figure>`).join('')}<span class="br-ab-pie">Atelier, Pradera y Gala · y 4 diseños más</span></a>`,
   botones: clave ? `<a class="pm-btn" id="br-cta" href="${IR}" rel="noopener">Créala gratis ${FLECHA}</a>${aLaVenta ? '<a class="pm-btn sec" href="#planes">Ver precios</a>' : ''}` : ELIGE,
   despues: `<p class="pm-precio">${gratis ? `<b>Gratis hasta ${gratis.max_invitados} invitados</b>${aLaVenta ? ` · para más, planes desde ${precio({ precio_centavos: desde })} en un solo pago` : ''}` : aLaVenta ? `<b>Desde ${precio({ precio_centavos: desde })}</b> un pago por evento · pagas solo cuando la quieras publicar, sin mensualidades` : 'Muy pronto a la venta. Ya puedes crear tu invitación gratis y verla en vista previa.'}</p><p class="t-ya">¿Ya tienes cuenta? <a href="${OS}/brindi/">Entra aquí</a></p>`,
 })}
@@ -404,6 +406,16 @@ const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('br')}
 .br-incluir,.br-tiempos{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:14px}
 .br-incluir li,.br-tiempos li{border-left:3px solid var(--br-vino);padding:2px 0 2px 14px}.br-incluir p,.br-tiempos p{margin:4px 0 0;color:var(--fg-2)}
 .br-guia-g .h3{margin:0}.br-guia-g .t-faq{margin-top:12px}.br-guia-g .t-nota{margin:10px 0 24px}
+/* inicio: tres diseños reales en abanico */
+.br-abanico{position:relative;display:block;justify-self:center;width:100%;max-width:520px;aspect-ratio:1/1.02;border-radius:28px;background:color-mix(in srgb,var(--br-vino) 7%,var(--bg-2));overflow:hidden;text-decoration:none;color:inherit}
+.br-abanico figure{position:absolute;margin:0;top:9%;width:40%;border:6px solid #1f1a1d;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -28px rgba(31,26,29,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.br-abanico img{display:block;width:100%;height:auto;aspect-ratio:520/1000;object-fit:cover;object-position:top}
+.br-ab-atelier{left:7%;transform:rotate(-8deg) translateY(16px)}.br-ab-gala{right:7%;transform:rotate(8deg) translateY(16px)}
+.br-ab-pradera{left:50%;width:44%!important;top:6%!important;z-index:2;transform:translateX(-50%)}
+.br-abanico:hover .br-ab-atelier{transform:rotate(-11deg) translate(-8px,10px)}.br-abanico:hover .br-ab-gala{transform:rotate(11deg) translate(8px,10px)}
+.br-ab-pie{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:14px;font-weight:700;color:var(--br-vino-t)}
+@media(max-width:959px){.br-abanico{max-width:400px}}
+@media(prefers-reduced-motion:reduce){.br-abanico figure{transition:none}}
 /* el celular con la demostración, junto a los ejemplos */
 .br-comp{margin-top:20px}
 .br-vivo{display:grid;gap:32px;align-items:start}.br-vivo>*{min-width:0}

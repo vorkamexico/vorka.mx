@@ -43,7 +43,7 @@ export const lineaMarca = (k, { h = 'p' } = {}) => `<${h} class="pm-marca"><span
  * heroMarca(k, { apoyo, botones, antes, despues, nav, titular, datos, h1 }) → <section> de arriba de la página
  * apoyo: texto (se escapa) · botones / antes / despues / nav: HTML que trae la página (sus ligas, avisos y pestañas)
  */
-export function heroMarca(k, { apoyo = '', botones = '', antes = '', despues = '', nav = '', titular, datos, h1 = true } = {}) {
+export function heroMarca(k, { apoyo = '', botones = '', antes = '', despues = '', nav = '', titular, datos, h1 = true, objeto = '' } = {}) {
   const [color, , tit, ds] = MARCAS[k] || ['#141114', '', '', []];
   return `<section class="pm-hero" style="--pm:${color}"><div class="marco pm-g">
   <div class="pm-txt">${lineaMarca(k)}${antes}
@@ -52,7 +52,7 @@ export function heroMarca(k, { apoyo = '', botones = '', antes = '', despues = '
     ${botones ? `<div class="pm-ctas">${botones}</div>` : ''}${despues}
     <ul class="pm-datos">${(datos || ds).map(d => `<li>${negritas(d)}</li>`).join('')}</ul>
   </div>
-  <div class="pm-obj"><img src="/assets/tienda/v3/${esc(k)}-objeto.webp" alt="" width="672" height="1200" fetchpriority="high" decoding="async"></div>
+  ${objeto || `<div class="pm-obj"><img src="/assets/tienda/v3/${esc(k)}-objeto.webp" alt="" width="672" height="1200" fetchpriority="high" decoding="async"></div>`}
 </div>${nav}</section>`;
 }
 
