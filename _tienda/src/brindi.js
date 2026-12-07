@@ -229,7 +229,7 @@ export async function paginaBrindi(env, req, url, clave = '') {
   const ruta = clave ? `/tienda/brindi/${clave}/` : '/tienda/brindi/';
   const { code, cookie } = await refDeVisita(env, req, url);
   // Quien llega desde el pie de una invitación: la cuenta nueva queda marcada con ese origen (se mide en Diversificación)
-  const APP = `${OS}/brindi/${url.searchParams.get('desde') === 'invitacion' ? '?origen=invitacion' : ''}`;
+  const APP = `${OS}/brindi/${url.searchParams.get('desde') === 'invitacion' ? '?origen=invitacion' : ''}#/nuevo`;   // arma su invitación sin cuenta; el correo se pide al final
   const planes = await Promise.all(PLANES.map(async p => ({ ...p, prod: await productoPorSlug(env, p.slug) })));
   const gratis = await gratisBrindi(env);
   const faqs = gratis ? [FAQ_GRATIS(gratis.max_invitados), ...FAQ] : FAQ;
@@ -238,6 +238,8 @@ export async function paginaBrindi(env, req, url, clave = '') {
   // Se pueden sumar a un plan en la misma compra (las mejoras no: son para quien ya tiene un plan)
   const conPlan = extras.filter(x => !/mejora/.test(x.slug));
   const org = await productoPorSlug(env, ORGANIZADOR);
+  // Brindi eventos (posadas, fiestas y eventos abiertos): se explica aquí mismo, con su precio, sus ejemplos y para empezar sin cuenta
+  const [cuPro, cuAlbum] = await Promise.all([productoPorSlug(env, 'cupo-pro-100'), productoPorSlug(env, 'cupo-album')]);
   const gala = extras.find(x => x.slug === 'brindi-plantilla-premium');
   const aLaVenta = planes.some(p => p.prod);
   const rec = planes.find(p => p.recomendado);
@@ -262,8 +264,8 @@ export async function paginaBrindi(env, req, url, clave = '') {
   const incluido = slug => ['brindi-plantilla-premium', 'brindi-album', 'brindi-musica'].includes(slug) ? ' data-incluido-en="brindi-premium"' : '';
   // Página general: lo primero es «¿Qué vas a celebrar?». Las invitaciones abren la app con el tipo ya elegido; posada y fiesta, el editor de eventos.
   const conTipo = t => { const u = new URL(APP); u.searchParams.set('tipo', t); return u.href; };
-  const ELIGE = `<div class="br-elige"><p class="br-elige-t">¿Qué vas a celebrar?</p><div class="br-elige-l">${[['xv', 'XV años'], ['boda', 'Boda'], ['bautizo', 'Bautizo'], ['cumpleanos', 'Cumpleaños'], ['graduacion', 'Graduación'], ['aniversario', 'Aniversario']].map(([t, n]) => `<a href="${conTipo(t)}" rel="noopener">${n}</a>`).join('')}<a href="${OS}/brindi/eventos?tema=posada" rel="noopener">Posada</a><a href="${OS}/brindi/eventos?tema=fiesta" rel="noopener">Fiesta o evento abierto</a><a href="${conTipo('otro')}" rel="noopener">Otro</a></div>${aLaVenta ? '<a class="br-elige-p" href="#planes">Ver precios</a>' : ''}</div>`;
-  const IR = V.eventos ? `${OS}/brindi/eventos?tema=${V.eventos}` : V.tipo ? conTipo(V.tipo) : APP;   // a dónde lleva «Créala gratis» en esta página
+  const ELIGE = `<div class="br-elige"><p class="br-elige-t">¿Qué vas a celebrar?</p><div class="br-elige-l">${[['xv', 'XV años'], ['boda', 'Boda'], ['bautizo', 'Bautizo'], ['cumpleanos', 'Cumpleaños'], ['graduacion', 'Graduación'], ['aniversario', 'Aniversario']].map(([t, n]) => `<a href="${conTipo(t)}" rel="noopener">${n}</a>`).join('')}<a href="${OS}/brindi/eventos?tema=posada#/nuevo" rel="noopener">Posada</a><a href="${OS}/brindi/eventos?tema=fiesta#/nuevo" rel="noopener">Fiesta o evento abierto</a><a href="${conTipo('otro')}" rel="noopener">Otro</a></div>${aLaVenta ? '<a class="br-elige-p" href="#planes">Ver precios</a>' : ''}</div>`;
+  const IR = V.eventos ? `${OS}/brindi/eventos?tema=${V.eventos}#/nuevo` : V.tipo ? conTipo(V.tipo) : APP;   // a dónde lleva «Créala gratis» en esta página
   // En el orden en que más se buscan (autocompletado de Google México, dic-2026)
   const ORDEN_V = ['xv-anos', 'bodas', 'cumpleanos', 'baby-shower', 'bautizo', 'primera-comunion', 'graduacion', 'posadas', 'organizadores'];
   const otras = Object.entries(VARIANTES).filter(([k]) => k && k !== clave).sort(([a], [b]) => (ORDEN_V.indexOf(a) + 1 || 99) - (ORDEN_V.indexOf(b) + 1 || 99));
@@ -281,7 +283,7 @@ ${heroMarca('brindi', {
   botones: clave ? `<a class="pm-btn" id="br-cta" href="${IR}" rel="noopener">Créala gratis ${FLECHA}</a>${aLaVenta ? '<a class="pm-btn sec" href="#planes">Ver precios</a>' : ''}` : ELIGE,
   despues: `<p class="pm-precio">${gratis ? `<b>Gratis hasta ${gratis.max_invitados} invitados</b>${aLaVenta ? ` · para más, planes desde ${precio({ precio_centavos: desde })} en un solo pago` : ''}` : aLaVenta ? `<b>Desde ${precio({ precio_centavos: desde })}</b> un pago por evento · pagas solo cuando la quieras publicar, sin mensualidades` : 'Muy pronto a la venta. Ya puedes crear tu invitación gratis y verla en vista previa.'}</p><p class="t-ya">¿Ya tienes cuenta? <a href="${OS}/brindi/">Entra aquí</a></p>`,
 })}
-${indiceProducto('brindi', [['demos', 'Pruébala'], ['que-es', 'Qué es'], ['como-funciona', 'Cómo funciona'], ...(GUIAS[clave] ? [['guia', V.corta]] : []), ...(clave === 'organizadores' ? [['organizadores', 'Para organizadores']] : []), ['planes', 'Precios'], ['ayuda', 'Preguntas']],
+${indiceProducto('brindi', [['demos', 'Pruébala'], ['que-es', 'Qué es'], ['como-funciona', 'Cómo funciona'], ...(clave === 'organizadores' ? [] : [['eventos-abiertos', 'Posadas y fiestas']]), ...(GUIAS[clave] ? [['guia', V.corta]] : []), ...(clave === 'organizadores' ? [['organizadores', 'Para organizadores']] : []), ['planes', 'Precios'], ['ayuda', 'Preguntas']],
   `<a class="pm-btn" href="${APP}" rel="noopener">Créala gratis</a>`)}
 <section class="t-sec" id="demos"><div class="marco">
   <div class="cab rv"><span class="etiqueta">Pruébala aquí</span><h2 class="h2">Ábrela como si fueras invitado</h2><p class="lead">Toca un diseño para verlo en el celular. Son de demostración: puedes tocar todo y las respuestas no se guardan.</p></div>
@@ -306,6 +308,17 @@ ${seccionQueEs('brindi', { titulo: 'Una invitación digital hecha a la medida de
     <p class="br-tuto-fin"><a class="btn tinta" href="${APP}" rel="noopener">Empezar mi invitación gratis ${FLECHA}</a></p>
   </details>`}
 </div></section>
+${clave === 'organizadores' ? '' : `
+<section class="t-sec suave" id="eventos-abiertos"><div class="marco">
+  <div class="cab rv"><span class="etiqueta">Posadas, fiestas y eventos abiertos</span><h2 class="h2">¿Tu evento no tiene lista de invitados?</h2>
+    <p class="lead">Con <b>Brindi eventos</b> armas la página de tu posada, fiesta, taller o evento con cover. Compartes una liga, cada quien aparta su lugar (con sus acompañantes) y en la puerta escaneas su QR. Si cobras, el dinero te llega directo a ti, sin comisión.</p></div>
+  <ul class="br-ben">${[['Gratis hasta 30 personas', 'Registro, entrada con QR y lista de quién viene, sin tarjeta.'],
+    ['Para más gente, un pago por evento', `${cuPro ? `Brindi eventos Pro desde ${precio(cuPro)}` : 'Brindi eventos Pro'}: más lugares, entradas y recordatorios por correo. Si se te llena, subes de nivel desde tu evento.`],
+    ['Álbum de fotos con QR', `Tus invitados suben sus fotos con un QR durante 6 meses${cuAlbum ? ` · ${precio(cuAlbum)} por evento` : ''}.`]]
+    .map(([t, d], k) => `<li class="rv" style="--d:${k * .05}s"><b>${t}</b><p>${d}</p></li>`).join('')}</ul>
+  <p class="br-ev-demos">Míralos como invitado: ${[['demo-posada', 'Posada'], ['demo-fiesta', 'Fiesta'], ['demo-muertos', 'Día de Muertos'], ['demo-networking', 'Evento de negocios']].map(([s, n]) => `<a href="${OS}/e/${s}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>
+  <div class="pm-ctas"><a class="btn tinta" href="${OS}/brindi/eventos?tema=${V.eventos || 'posada'}#/nuevo" rel="noopener">Arma tu evento gratis ${FLECHA}</a><a class="btn" href="/tienda/cupo/">Ver precios de Brindi eventos</a></div>
+</div></section>`}
 ${GUIAS[clave] ? `
 <section class="t-sec" id="guia"><div class="marco">
   <div class="cab rv"><span class="etiqueta">${esc(V.corta)}</span><h2 class="h2">${esc(GUIAS[clave].titulo)}</h2><p class="lead">${esc(GUIAS[clave].intro)}</p></div>
@@ -424,6 +437,7 @@ const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('br')}
 .br-tel iframe{width:100%;height:100%;border:0;display:block}
 .br-tel-cinta{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(31,26,29,.85);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none}
 .br-ben{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.br-ev-demos{margin:26px 0 0;color:var(--fg-2)}.br-ev-demos a{color:var(--br-vino-t);font-weight:700}
 .br-ben{gap:28px 36px}.br-ben li{border-top:2px solid var(--br-vino);padding:18px 0 0}.br-ben b{display:block;font-size:19px;letter-spacing:-.02em;margin:0 0 6px}.br-ben p{margin:0;color:var(--fg-2);line-height:1.55}
 /* el camino por momentos: línea de tiempo en celular, 3 columnas en compu */
 .br-momentos{list-style:none;margin:0;padding:0;display:grid;gap:0}
