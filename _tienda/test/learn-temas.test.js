@@ -42,10 +42,10 @@ const TEMAS = [
     // Fuentes oficiales: INEGI, leyes en diputados.gob.mx y PROFECO en gob.mx
     oficiales: /^https:\/\/(www\.inegi\.org\.mx|www\.diputados\.gob\.mx|www\.gob\.mx\/profeco)\//,
     llamado: { 'como-hacer-que-tus-clientes-regresen': '/tienda/vuelve/', 'como-dejar-de-perder-citas': '/tienda/agenda/',
-      'como-vender-por-catalogo': '/tienda/vende/', 'como-organizar-un-evento-y-cobrar-entradas': '/tienda/cupo/' },
+      'como-vender-por-catalogo': '/tienda/vende/', 'como-organizar-un-evento-y-cobrar-entradas': '/tienda/brindi/#eventos-abiertos' },
     // Lo que cada llamado debe decir (y no prometer), leído de la ficha de cada app
     dice: { '/tienda/vuelve/': [/Apple Wallet/, /No manda WhatsApp/], '/tienda/agenda/': [/todavía no manda WhatsApp automáticos/, /lo mandas tú/],
-      '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/cupo/': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i] },
+      '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
   { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 19,
     oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|cms\/uploads\/attachment\/file\/1047249|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.gob\.mx\/cms\/uploads\/attachment\/file\/1041076)\//,

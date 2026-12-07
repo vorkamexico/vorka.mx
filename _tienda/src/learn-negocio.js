@@ -68,7 +68,7 @@ const LLAMADO = {
     texto: 'Brindi te arma la página de tu evento con registro sin cuentas y entrada con QR.',
     puntos: ['Check-in desde tu celular, también sin señal.', 'Es gratis hasta 30 personas.', 'Para más lugares, correos o cobro anticipado está Brindi Pro, que se paga por evento.'],
     nota: 'Brindi no cobra comisión por tus entradas: la gente te paga directo a ti.',
-    href: '/tienda/cupo/', boton: 'Conoce Brindi eventos' }),
+    href: '/tienda/brindi/#eventos-abiertos', boton: 'Conoce Brindi eventos' }),
 };
 // Después del llamado a la app: el puente a servicios («¿Lo hacemos por ti?»), con el formulario corto (origen 'learn')
 const PUENTE = puenteServicios({ marcar: ['web', 'redes'],

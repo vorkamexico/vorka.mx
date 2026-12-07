@@ -150,7 +150,7 @@ SERVICIOS = [
         ],
         # Trabajo propio que se puede ver hoy (la ficha de cada uno en la tienda)
         'propios': [('/tienda/agenda/', 'Agenda', 'citas en línea'), ('/tienda/vuelve/', 'Vuelve', 'tarjetas de lealtad'), ('/tienda/vende/', 'Vende', 'pedidos y cobros por catálogo'),
-                    ('/tienda/cupo/', 'Cupo', 'eventos con registro y QR'), ('/tienda/brindi/', 'Brindi', 'invitaciones digitales'), ('/tienda/clara/', 'Clara', 'recordatorios de tarjeta y gastos'),
+                    ('/tienda/brindi/', 'Brindi', 'invitaciones y eventos con registro'), ('/tienda/clara/', 'Clara', 'recordatorios de tarjeta y gastos'),
                     ('/tienda/cuentas/', 'Cuentas', 'préstamos entre conocidos'), ('/tienda/portales/', 'Portal', 'sitios para inmobiliarias'),
                     ('/simulador-paa/', 'Simuladores', 'exámenes de admisión'), ('/learn/', 'Vorka Learn', 'guías con fuentes oficiales')],
         'datos': [],

@@ -16,7 +16,7 @@ export const MARCAS = {
   'simulador-excoba': ['#0B7285', 'Simulador EXCOBA', 'Para la UAQ y la UG, [con las asignaturas de tu carrera.]', ['Preguntas **distintas** en cada intento', '**9** asignaturas', '**180** preguntas por examen']],
   'simulador-piense-ii': ['#B7791F', 'Simulador PIENSE II', 'Prepárate para el PIENSE II [de PrepaTec.]', ['Preguntas **distintas** en cada intento', '**4** pruebas', '**154** ejercicios en 2 h 35 min']],
   'simulador-prepa-ug': ['#2B8A3E', 'Simulador prepa UG', 'Prepárate para el EXANI-I [de la prepa de la UG.]', ['Preguntas **distintas** en cada intento', '**5** áreas', '**160** reactivos en 4.5 h']],
-  brindi: ['#8A2E4A', 'Brindi', 'Tu invitación digital, [lista en minutos.]', ['**6** diseños premium', 'Confirmaciones **al momento**', 'Pase con **QR**']],
+  brindi: ['#8A2E4A', 'Brindi', 'Tu invitación digital, [lista en minutos.]', ['**7** diseños de autor', 'Para **todo** tipo de evento', 'Álbum de fotos con **QR**']],
   cupo: ['#8A2E4A', 'Brindi eventos', 'Tu evento o posada, con registro [y entrada con QR.]', ['**Gratis** hasta 30 personas', 'Cover **sin comisión**', 'Check-in con **QR**']],
   brillo: ['#A3245E', 'Brillo', 'Tu salón en orden, [aunque no estés.]', ['Registro en **segundos**', 'Corte de caja **diario**', 'Prueba **7 días** gratis']],
   agenda: ['#05785A', 'Agenda', 'Tus clientes reservan solos, [a cualquier hora.]', ['Confirmación **al instante**', 'Recordatorios **automáticos**', 'Prueba **7 días** gratis']],
@@ -43,7 +43,7 @@ export const lineaMarca = (k, { h = 'p' } = {}) => `<${h} class="pm-marca"><span
  * heroMarca(k, { apoyo, botones, antes, despues, nav, titular, datos, h1 }) → <section> de arriba de la página
  * apoyo: texto (se escapa) · botones / antes / despues / nav: HTML que trae la página (sus ligas, avisos y pestañas)
  */
-export function heroMarca(k, { apoyo = '', botones = '', antes = '', despues = '', nav = '', titular, datos, h1 = true } = {}) {
+export function heroMarca(k, { apoyo = '', botones = '', antes = '', despues = '', nav = '', titular, datos, h1 = true, objeto = '' } = {}) {
   const [color, , tit, ds] = MARCAS[k] || ['#141114', '', '', []];
   return `<section class="pm-hero" style="--pm:${color}"><div class="marco pm-g">
   <div class="pm-txt">${lineaMarca(k)}${antes}
@@ -52,7 +52,7 @@ export function heroMarca(k, { apoyo = '', botones = '', antes = '', despues = '
     ${botones ? `<div class="pm-ctas">${botones}</div>` : ''}${despues}
     <ul class="pm-datos">${(datos || ds).map(d => `<li>${negritas(d)}</li>`).join('')}</ul>
   </div>
-  <div class="pm-obj"><img src="/assets/tienda/v3/${esc(k)}-objeto.webp" alt="" width="672" height="1200" fetchpriority="high" decoding="async"></div>
+  ${objeto || `<div class="pm-obj"><img src="/assets/tienda/v3/${esc(k)}-objeto.webp" alt="" width="672" height="1200" fetchpriority="high" decoding="async"></div>`}
 </div>${nav}</section>`;
 }
 

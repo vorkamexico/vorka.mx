@@ -163,13 +163,11 @@ describe('Brillo: webhooks y RPC para Vorka OS', () => {
   it('al pagar: suscripción con sus sucursales y correo a brillo.vorka.mx/entrar/', async () => {
     await pagar({ sucursales: 2 }, subBrillo);
     expect(fila('SELECT app, sucursales FROM suscripciones')).toEqual({ app: 'brillo', sucursales: 2 });
-    expect(correos[0].texto).toMatch(/https:\/\/brillo\.vorka\.mx\/entrar\/[a-f0-9]{64}/);
+    expect(correos[0].texto).toMatch(/https:\/\/brillo\.vorka\.mx\/\n/);
     expect(correos[0].texto).toMatch(/Brillo › Cuenta/);
     const A = new Admin({}, env);
     expect(await A.suscripcionApp('ana@consultorio.mx', 'brillo')).toMatchObject({ vigente: true, sucursales: 2, paquete: null, product_id: 'prod_brillo_profesional_mensual' });
-    const token = correos[0].texto.match(/entrar\/([a-f0-9]{64})/)[1];
-    expect(await A.validarAcceso(token, 'brillo')).toMatchObject({ email: 'ana@consultorio.mx' });
-    expect(await A.validarAcceso(token, 'vuelve')).toBeNull();
+    expect(correos[0].texto).not.toMatch(/entrar\/[a-f0-9]{64}/);   // dic-2026: se entra con correo y código
     await A.lugaresApp('ana@consultorio.mx', 'brillo', 3);
     expect(llamada('/subscription_items/si_suc').at(-1).params.get('quantity')).toBe('3');
   });
@@ -178,11 +176,10 @@ describe('Brillo: webhooks y RPC para Vorka OS', () => {
     const A = new Admin({}, env);
     for (const app of ['brillo', 'vuelve', 'agenda']) expect(await A.suscripcionApp('ana@consultorio.mx', app)).toMatchObject({ vigente: true, paquete: 'brillo-paquete' });
     const t = correos[0].texto;
-    expect(t).toMatch(/https:\/\/brillo\.vorka\.mx\/entrar\/[a-f0-9]{64}/);
-    expect(t).toMatch(/Entrar a Vuelve:\nhttps:\/\/os\.vorka\.mx\/vuelve\/entrar\/[a-f0-9]{64}/);
-    expect(t).toMatch(/Entrar a Agenda:\nhttps:\/\/agenda\.vorka\.mx\/entrar\/[a-f0-9]{64}/);
-    const token = t.match(/brillo\.vorka\.mx\/entrar\/([a-f0-9]{64})/)[1];
-    for (const app of ['brillo', 'vuelve', 'agenda']) expect(await A.validarAcceso(token, app)).not.toBeNull();
+    expect(t).toMatch(/https:\/\/brillo\.vorka\.mx\/\n/);
+    expect(t).toMatch(/Entrar a Vuelve:\nhttps:\/\/os\.vorka\.mx\/vuelve\/\n/);
+    expect(t).toMatch(/Entrar a Agenda:\nhttps:\/\/agenda\.vorka\.mx\/\n/);
+    for (const app of ['brillo', 'vuelve', 'agenda']) expect((await A.suscripcionApp('ana@consultorio.mx', app))?.vigente, app).toBe(true);
     stripe.sub = subPaqBrillo({ status: 'canceled' });
     await evento('customer.subscription.deleted', 'sub_bp');
     expect((await A.suscripcionApp('ana@consultorio.mx', 'agenda')).vigente).toBe(false);

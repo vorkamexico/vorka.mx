@@ -179,6 +179,12 @@ ${boton(wa, 'Escribir por WhatsApp')}
 }
 
 // Todo de la misma app (p. ej. un plan de Brindi con complementos): el botón entra directo; si son apps distintas, a la página con un botón por cada una
+// Apps de Vorka OS que se entran con correo + código de 6 dígitos (dic-2026): el correo de compra ya no lleva un enlace de
+// entrada sino la dirección de la app; la compra se liga sola al entrar con el mismo correo (comprasApp / suscripcionApp).
+// Fuera quedan Ruta y Liderazgo (su enlace es la cuenta) y los regalos o cortesías (la compra puede ser de otro correo).
+const CON_CODIGO = new Set(['brindi', 'cupo', 'agenda', 'agenda-vuelve', 'brillo', 'brillo-paquete', 'vuelve', 'mostrador', 'mostrador-vuelve', 'academias-vuelve', 'academias-chica']);
+const sinToken = u => String(u || '').replace(/entrar\/?$/, '');
+
 function correoAcceso(env, orden, items, token, acceso, mismaApp = items.length === 1, extra = {}) {
   if (acceso.app === 'pagina-web') return correoPaginaWeb(env, orden, items);
   if (acceso.app === 'app-medida') return correoAppMedida(env, orden);
@@ -187,10 +193,13 @@ function correoAcceso(env, orden, items, token, acceso, mismaApp = items.length 
   // Ruta de Impacto y Evaluación de liderazgo: el botón lleva el enlace que dio Vorka OS (ruta.vorka.mx: un solo uso, 7 días;
   // liderazgo.vorka.mx: la liga personal con sus 2 aplicaciones)
   const ruta = (acceso.app === 'ruta' || acceso.app === 'liderazgo') && extra.ruta?.enlace ? extra.ruta : null;
-  const url = ruta ? ruta.enlace : items.length === 1 || mismaApp ? urlEntrar(env, acceso, token) : `${env.SITE_URL}/descargas/${token}`;
+  const origen0 = origenDe(orden);
+  const codigo = CON_CODIGO.has(acceso.app) && (items.length === 1 || mismaApp) && origen0 !== 'cortesia' && origen0 !== 'regalo' && !extra.cortesiaHasta && /^https:\/\/[a-z0-9.-]+\.vorka\.mx\/.*entrar\/?$/.test(acceso.url || '');
+  const url = ruta ? ruta.enlace : codigo ? sinToken(acceso.url) : items.length === 1 || mismaApp ? urlEntrar(env, acceso, token) : `${env.SITE_URL}/descargas/${token}`;
   const boton_ = acceso.boton || 'Entrar';
+  const comoEntrar = codigo ? `Al abrir, escribe este mismo correo (${orden.email}): te mandamos un código de 6 dígitos y entras. Tu compra ya está ligada a este correo.` : '';
   // Paquete: un botón más por cada app que también abre (el mismo token sirve para las dos; ver validarAcceso)
-  const tambien = (items.length === 1 || mismaApp ? acceso.tambien || [] : []).filter(t => /^https:\/\/[a-z0-9.-]+\.vorka\.mx\//.test(t.url || '')).map(t => ({ url: `${t.url}${token}`, boton: t.boton || 'Entrar' }));
+  const tambien = (items.length === 1 || mismaApp ? acceso.tambien || [] : []).filter(t => /^https:\/\/[a-z0-9.-]+\.vorka\.mx\//.test(t.url || '')).map(t => ({ url: codigo ? sinToken(t.url) : `${t.url}${token}`, boton: t.boton || 'Entrar' }));
   const nombre = orden.nombre.split(' ')[0];
   const origen = origenDe(orden);
   const intento = acceso.tipo === 'intento', liga = acceso.tipo === 'liga', regalo = origen === 'cortesia' || origen === 'regalo';
@@ -235,9 +244,9 @@ function correoAcceso(env, orden, items, token, acceso, mismaApp = items.length 
 <p style="${P}">${linea1}</p>
 ${lista(items.map(i => esc(i.nombre) + (i.cantidad > 1 ? ` × ${i.cantidad}` : '')))}
 ${boton(url, boton_)}
-<p style="${P}">${extra.cortesiaHasta ? esc(linea2Final) : linea2}</p>${tambien.map(t => `\n${boton(t.url, t.boton)}`).join('')}
+${comoEntrar ? `<p style="${P}">${esc(comoEntrar)}</p>\n` : ''}<p style="${P}">${extra.cortesiaHasta ? esc(linea2Final) : linea2}</p>${tambien.map(t => `\n${boton(t.url, t.boton)}`).join('')}
 ${sig.html}
-<p style="${P}">${/^simulador-/.test(acceso.app) ? `Si cambias de celular o computadora, entra en <a href="${env.SITE_URL}/${acceso.app}/entrar/" style="color:#6b2a85;text-decoration:underline">vorka.mx/${acceso.app}/entrar</a> con este mismo correo: te mandamos un código de 6 dígitos.` : `Si el botón deja de funcionar o cambias de dispositivo, pide un enlace nuevo en <a href="${env.SITE_URL}/descargas/reenviar" style="color:#6b2a85;text-decoration:underline">vorka.mx/descargas/reenviar</a> con este mismo correo.`}</p>
+<p style="${P}">${/^simulador-/.test(acceso.app) ? `Si cambias de celular o computadora, entra en <a href="${env.SITE_URL}/${acceso.app}/entrar/" style="color:#6b2a85;text-decoration:underline">vorka.mx/${acceso.app}/entrar</a> con este mismo correo: te mandamos un código de 6 dígitos.` : codigo ? 'Desde cualquier celular o computadora entras igual: tu correo y un código nuevo cada vez, o tu contraseña si la creas.' : `Si el botón deja de funcionar o cambias de dispositivo, pide un enlace nuevo en <a href="${env.SITE_URL}/descargas/reenviar" style="color:#6b2a85;text-decoration:underline">vorka.mx/descargas/reenviar</a> con este mismo correo.`}</p>
 <p style="${P}">¿Algún problema? Escríbenos a <a href="mailto:${SOPORTE.correo}" style="color:#6b2a85;text-decoration:underline">${SOPORTE.correo}</a> o por <a href="${SOPORTE.whatsapp}" style="color:#6b2a85;text-decoration:underline">WhatsApp</a> y lo resolvemos.</p>
 <p style="${P};color:#8b8790;font-size:13px">Orden ${esc(orden.id)}</p>`);
   const texto = `Hola, ${nombre}:
@@ -248,9 +257,9 @@ ${items.map(i => `- ${i.nombre}${i.cantidad > 1 ? ` × ${i.cantidad}` : ''}`).jo
 
 ${boton_}:
 ${url}
-
+${comoEntrar ? `\n${comoEntrar}\n` : ''}
 ${linea2Final}${tambien.map(t => `\n\n${t.boton}:\n${t.url}`).join('')}${sig.texto ? `\n\n${sig.texto}\n` : ''}
-${/^simulador-/.test(acceso.app) ? `Si cambias de celular o computadora, entra en ${env.SITE_URL}/${acceso.app}/entrar/ con este mismo correo: te mandamos un código de 6 dígitos.` : `Si deja de funcionar, pide uno nuevo en ${env.SITE_URL}/descargas/reenviar con este mismo correo.`}
+${/^simulador-/.test(acceso.app) ? `Si cambias de celular o computadora, entra en ${env.SITE_URL}/${acceso.app}/entrar/ con este mismo correo: te mandamos un código de 6 dígitos.` : codigo ? 'Desde cualquier celular o computadora entras igual: tu correo y un código nuevo cada vez, o tu contraseña si la creas.' : `Si deja de funcionar, pide uno nuevo en ${env.SITE_URL}/descargas/reenviar con este mismo correo.`}
 
 ¿Algún problema? Escríbenos a ${SOPORTE.correo} o por WhatsApp: ${SOPORTE.whatsapp}
 
