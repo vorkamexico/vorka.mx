@@ -499,7 +499,17 @@ export async function responderLiga(req, env, sims, ahora = Date.now()) {
   const c = await deLaCompra(req, env, sims, d.app);
   if (c.error) return c.error;
   const { sim, jugador } = c;
-  const r = await rondaDe(env, d, jugador, sim);
+  const hoy = diaMX(ahora), semana = semanaDe(ahora);
+  // Todo lo que no depende de la ronda va junto (cada vuelta a D1 son ~70 ms y aquí espera el alumno tras picar):
+  // la ronda, sus respuestas previas, la XP del día y su lugar en la semana. La semana pudo cambiar a media ronda
+  // (domingo en la noche): la XP cuenta en la semana en que se contesta.
+  const suya = typeof d.ronda === 'string' && d.ronda.startsWith(jugador.id);
+  const [r, previas, dia] = await Promise.all([
+    rondaDe(env, d, jugador, sim),
+    suya ? all(env, 'SELECT i, correcta, ms FROM liga_respuestas WHERE ronda_id = ? ORDER BY i DESC', d.ronda) : [],
+    one(env, 'SELECT xp FROM liga_dias WHERE jugador_id = ? AND dia = ?', jugador.id, hoy),
+    asegurarSemana(env, jugador, sim.APP, ahora),
+  ]);
   if (!r) return fail('Esa ronda ya no existe. Empieza otra.', 404);
   if (r.terminada_at) return fail('Esa ronda ya terminó. Empieza otra.', 409);
   if (ahora - Date.parse(r.creado) > 6 * 36e5) return fail('Esa ronda ya venció. Empieza otra.', 409);
@@ -508,11 +518,6 @@ export async function responderLiga(req, env, sims, ahora = Date.now()) {
   if (!Number.isInteger(i) || !q) return fail('Pregunta inválida.');
   const opcion = Number(d.opcion);
   if (!Number.isInteger(opcion) || opcion < 0 || opcion >= q.orden.length) return fail('Opción inválida.');
-  const hoy = diaMX(ahora), semana = semanaDe(ahora);
-  const [previas, dia] = await Promise.all([
-    all(env, 'SELECT i, correcta, ms FROM liga_respuestas WHERE ronda_id = ? ORDER BY i DESC', r.id),
-    one(env, 'SELECT xp FROM liga_dias WHERE jugador_id = ? AND dia = ?', jugador.id, hoy),
-  ]);
   const correcta = opcion === q.k;
   // Aciertos seguidos: los de antes de esta pregunta (sin huecos) más este
   let seguidas = 0;
@@ -520,8 +525,6 @@ export async function responderLiga(req, env, sims, ahora = Date.now()) {
   const desde = previas.length ? Math.max(...previas.map(x => x.ms)) : Date.parse(r.creado);
   const x = xpRespuesta({ correcta, dif: q.dif, peso: pesosExamen(sim.BANCO)[q.sec] ?? 1, seguidas, segundos: (ahora - desde) / 1000, xpHoy: dia?.xp || 0,
     factor: horaLobo(ahora) ? JUEGO.horaLobo.factor : 1, minSeg: r.modo === 'relampago' ? JUEGO.relampago.segundosMin : LIGA.segundosMin });
-  // La semana pudo cambiar a media ronda (domingo en la noche): la XP cuenta en la semana en que se contesta
-  await asegurarSemana(env, jugador, r.app, ahora);
   const bien = correcta ? 1 : 0;
   try {
     await env.DB.batch([
@@ -872,6 +875,11 @@ const CSS = `
 .lg-ops button.lg-ok{border-color:#2f7d5b;background:color-mix(in srgb,#2f7d5b 14%,var(--bg));animation:lgPop .3s ease}
 .lg-ops button.lg-mal{border-color:#b02a30;background:color-mix(in srgb,#b02a30 10%,var(--bg));animation:lgNo .35s ease}
 .lg-ops button:disabled{cursor:default}
+.lg-ops button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lg-ops button.lg-elegida{border-color:var(--morado,#6b2a85);background:color-mix(in srgb,#6b2a85 8%,var(--bg))}
+.lg-ops button.lg-elegida::after{content:"";position:absolute;right:14px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:2px solid color-mix(in srgb,#6b2a85 25%,transparent);border-top-color:#6b2a85;animation:lgGira .7s linear infinite}
+.lg-ops button.lg-ok::after,.lg-ops button.lg-mal::after{display:none}
+@keyframes lgGira{to{transform:rotate(360deg)}}
 .lg-flota{position:absolute;right:14px;top:8px;font-weight:800;color:#2F7D5B;animation:lgSube .9s ease forwards;pointer-events:none}
 .lg-fb{margin-top:12px;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px}
 .lg-fb.si{background:color-mix(in srgb,#2f7d5b 12%,transparent)}.lg-fb.no{background:color-mix(in srgb,#b02a30 8%,transparent)}
@@ -1086,7 +1094,7 @@ const una=()=>{const q=r.preguntas[i],z=el('div','lg-q');z.append(el('p','lg-sec
  const ops=el('div','lg-ops');q.o.forEach((o,k)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','ABCDE'[k]+'. '+o);b.append(el('b','','ABCDE'[k]),el('span','',o));b.onclick=()=>contestar(k,ops,z);ops.append(b)});z.append(ops);
  zona.textContent='';zona.append(z);if(!rel)pb.firstChild.style.width=(i/N*100)+'%';if(!quieto){z.classList.add('entra')}};
 const teclas=e=>{if(e.target.tagName==='INPUT')return;const k='1234'.indexOf(e.key)>=0?'1234'.indexOf(e.key):'abcd'.indexOf(e.key.toLowerCase());const ops=zona.querySelector('.lg-ops');if(k>=0&&ops&&ops.children[k]&&!ops.children[k].disabled){ops.children[k].click()}else if(e.key==='Enter'){const s=zona.querySelector('.lg-sig');if(s)s.click()}};document.addEventListener('keydown',teclas);
-const contestar=(k,ops,z)=>{if(acabo)return;[...ops.children].forEach(b=>b.disabled=true);api('responder',{ronda:r.ronda,i,opcion:k}).then(x=>{if(acabo&&rel)return;
+const contestar=(k,ops,z)=>{if(acabo)return;[...ops.children].forEach(b=>b.disabled=true);ops.children[k].classList.add('lg-elegida');vibra(8);api('responder',{ronda:r.ronda,i,opcion:k}).then(x=>{ops.children[k].classList.remove('lg-elegida');if(acabo&&rel)return;
  if(x.correcta){bien++;seguidas=x.seguidas;mejor=Math.max(mejor,seguidas);x.seguidas>=D.combo?S.combo(x.seguidas):S.bien();vibra(18)}else{seguidas=0;S.mal();vibra([40,50,40])}
  ponCombo();if(x.xp)ponXp(x.xp);
  const bk=ops.children[x.k];bk.classList.add('lg-ok');if(!x.correcta){ops.children[k].classList.add('lg-mal')}
@@ -1097,7 +1105,7 @@ const contestar=(k,ops,z)=>{if(acabo)return;[...ops.children].forEach(b=>b.disab
  if(rel){i++;setTimeout(()=>{if(acabo)return;if(i<N)una();else{acabo=true;clearInterval(timer);terminar()}},x.correcta?260:650);return}
  const fb=el('div','lg-fb '+(x.correcta?'si':'no'));fb.append(img(x.correcta?(x.seguidas>=D.combo?'festejo':'feliz'):'uy'));const p=el('p');
  if(x.correcta){p.append(el('b','',x.seguidas>=D.combo?x.seguidas+' seguidas. ':BIEN[Math.floor(Math.random()*BIEN.length)]+' '));if(x.xp)p.append(el('span','lg-xp','+'+x.xp+' XP'+(x.doble?' (doble)':'')));else p.append(el('span','',x.motivo==='rapido'?'Muy rápido: esta no suma.':'Ya llegaste al tope de hoy.'))}else p.append(el('b','','La correcta era la '+'ABCDE'[x.k]+'.'));
- fb.append(p);z.append(fb);const sig=el('button','btn acento lg-bt lg-sig',i+1<N?'Siguiente':'Ver cómo me fue');sig.onclick=()=>{i++;if(i<N)una();else terminar()};z.append(sig);sig.focus({preventScroll:true})})
+ fb.append(p);z.append(fb);const sig=el('button','btn acento lg-bt lg-sig',i+1<N?'Siguiente':'Ver cómo me fue');sig.onclick=()=>{i++;if(i<N)una();else terminar()};z.append(sig);sig.focus({preventScroll:true})}).catch(e=>{ops.children[k].classList.remove('lg-elegida');if(acabo)return;if(e&&e.status===409){[...ops.children].forEach(b=>b.disabled=true);aviso('reloj',e.message||'Esa pregunta ya no cuenta.','')}else{[...ops.children].forEach(b=>b.disabled=false);aviso('reloj','No se pudo mandar tu respuesta','Revisa tu conexión y vuelve a picar.')}})
  .catch(x=>{if(rel&&x.status===409){if(!acabo){acabo=true;clearInterval(timer);terminar()}return}z.append(el('p','lg-err',x.message));[...ops.children].forEach(b=>b.disabled=false)})};
 const terminar=()=>{document.removeEventListener('keydown',teclas);clearInterval(timer);zona.textContent='';zona.append(el('p','lg-cargando','Contando tu XP…'));
  const cerrar=()=>api('terminar',{ronda:r.ronda});cerrar().catch(x=>x.status===409?new Promise(ok=>setTimeout(ok,3500)).then(cerrar):Promise.reject(x)).then(t=>resumen(t)).catch(()=>resumen({modo:r.modo,preguntas:N,contestadas:i,aciertos:bien,xp:suma,perfecta:false,bono:0,premios:null}))};

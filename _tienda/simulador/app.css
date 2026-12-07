@@ -831,3 +831,71 @@ html, body { overscroll-behavior-y: contain; }
 .sim-ptr-aviso { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 60; transform: translateX(-50%); max-width: calc(100% - 32px);
   padding: 11px 18px; border-radius: 12px; background: var(--fg); color: var(--card); font-size: 14.5px; font-weight: 600; box-shadow: 0 1px 2px rgba(20, 17, 20, .06), 0 6px 20px rgba(20, 17, 20, .10); }
 @media (prefers-reduced-motion: reduce) { .actualizando .sim-barra .sim-marca svg, .actualizando .sim-ptr span { animation-duration: 2.4s; } }
+
+/* ---------- dic 2026: más ágil al picar, niveles claros, nombre y «Invita y gana» ---------- */
+/* Sin la espera del doble toque y con respuesta visual inmediata */
+button, a, .sim-opc, .sim-op, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sim-op, .sim-opc { transition-duration: .1s; }
+.sim-op:active, .sim-opc:active:not(:disabled) { transform: scale(.985); transition-duration: .05s; }
+@media (hover: none) { .sim-op:hover { transform: none; box-shadow: var(--sombra); } .sim-op-grande:hover { background: var(--fg); border-color: var(--fg); } }
+.sim-op.cargando { pointer-events: none; }
+.sim-op.cargando .sim-op-f { position: relative; color: transparent !important; }
+.sim-op.cargando .sim-op-f::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 2.5px solid rgba(255, 255, 255, .3); border-top-color: #fff; animation: sim-giro .7s linear infinite; }
+
+/* Niveles: una tarjeta por nivel, con cuántos le quedan adentro */
+.sim-nivel { margin-top: 12px; }
+.sim-nivel .sim-op-grande { margin: 0; }
+.sim-nivel.con-pie .sim-op-grande { border-radius: 18px 18px 0 0; }
+.sim-nivel-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sim-nivel-cab .sim-op-tag { margin: 0; }
+.sim-op-tag.n3 { background: #f3ecf6; color: #6b2a85; }
+.sim-nivel-q { font-size: 12.5px; font-weight: 650; color: rgba(255, 255, 255, .78); white-space: nowrap; }
+.sim-nivel-q.sin { color: #9fe0b8; }
+.sim-nivel-q.cero { color: #f3c98b; }
+.sim-op-grande .sim-op-t small.sim-nivel-que { color: rgba(255, 255, 255, .86); font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
+.sim-op-grande .sim-op-t small.sim-nivel-d { color: rgba(255, 255, 255, .55); font-size: 13px; margin-top: 6px; }
+.sim-op-examen.sim-op-grande { box-shadow: var(--sombra); }
+.sim-nivel-pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px 10px 22px; border-radius: 0 0 18px 18px; background: #2a252b; color: rgba(255, 255, 255, .72); font-size: 13.5px; }
+.sim-nivel-pie.agotado { background: #3a2f22; color: #f3d9b0; }
+
+/* «¿No es tu nombre?» */
+.sim-nombre-b { margin: -2px 0 12px; padding: 4px 0; border: 0; background: none; color: var(--fg-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+.sim-nombre-b:hover { color: var(--morado, #6b2a85); }
+.sim-nombre-f { margin: 2px 0 14px; padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--sombra); max-width: 520px; }
+.sim-nombre-f label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.sim-nombre-fila { display: flex; gap: 8px; }
+.sim-nombre-fila input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--bg); font: inherit; font-size: 16px; color: var(--fg); }
+.sim-nombre-fila input:focus { outline: none; border-color: var(--morado, #6b2a85); box-shadow: 0 0 0 4px rgba(107, 42, 133, .14); }
+.sim-nombre-f .sim-nota { margin: 10px 0 4px; }
+.sim-nombre-f .sim-nota.mal { color: #b42318; font-weight: 600; }
+.sim-hola .sim-nombre-f p { font-size: 13.5px; }
+.sim-toast { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 300; transform: translateX(-50%); padding: 12px 18px; border-radius: 999px; background: var(--fg); color: #fff; font-weight: 650; font-size: 14.5px; box-shadow: 0 12px 30px rgba(20, 17, 20, .25); animation: sim-entra .25s var(--ease); transition: opacity .3s, transform .3s; }
+.sim-toast.fuera { opacity: 0; transform: translate(-50%, 8px); }
+
+/* «Invita y gana»: botón de la barra, hoja y tarjeta del reporte */
+.sim-invita-b { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #e8dcef; background: #f6f0f9; color: #6b2a85; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.sim-invita-b:hover { background: #efe4f4; }
+.sim-invita-b span { font-size: 15px; }
+@media (max-width: 380px) { .sim-invita-b { padding: 0 10px; font-size: 13px; } }
+body.con-hoja { overflow: hidden; }
+.sim-hoja-f { position: fixed; inset: 0; z-index: 250; display: flex; align-items: flex-end; justify-content: center; background: rgba(20, 17, 20, 0); transition: background .25s; }
+.sim-hoja-f.ver { background: rgba(20, 17, 20, .45); }
+.sim-hoja { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; border-radius: 26px 26px 0 0; background: var(--bg); box-shadow: 0 -12px 40px rgba(20, 17, 20, .2); transform: translateY(100%); transition: transform .28s var(--ease); overscroll-behavior: contain; }
+.sim-hoja-f.ver .sim-hoja { transform: none; }
+@media (min-width: 700px) { .sim-hoja-f { align-items: center; } .sim-hoja { border-radius: 26px; transform: translateY(24px); opacity: 0; transition: transform .25s var(--ease), opacity .2s; } .sim-hoja-f.ver .sim-hoja { opacity: 1; } }
+.sim-hoja-c { position: relative; padding: 12px 18px max(22px, env(safe-area-inset-bottom)); }
+.sim-hoja-asa { display: block; width: 40px; height: 5px; margin: 0 auto 10px; border-radius: 3px; background: var(--line-2); }
+.sim-hoja-x { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--bg-2); color: var(--fg); font-size: 24px; line-height: 1; cursor: pointer; }
+.sim-hoja-t { font-size: 22px; font-weight: 750; letter-spacing: -.03em; margin: 6px 48px 14px 2px; }
+.sim-hoja .sim-reco { margin: 0; box-shadow: none; }
+.sim-hoja .sim-regalo { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .sim-hoja, .sim-hoja-f { transition: none; } }
+.sim-invita-rep { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 24px; padding: 18px; border-radius: 20px; border: 1px solid #e8dcef; background: linear-gradient(135deg, #f8f2fb, #fbfaf8); text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.sim-invita-rep b { display: block; font-size: 16.5px; letter-spacing: -.015em; }
+.sim-invita-rep small { display: block; margin-top: 2px; font-size: 14px; color: var(--fg-2); }
+.sim-invita-rep-e { font-size: 28px; }
+.sim-invita-rep .sim-op-f { margin-left: auto; color: #6b2a85; }
+.sim-op-t .sim-op-tag { align-self: flex-start; }
+.sim-hoja-f { z-index: 1000; }
+.sim-hoja .sim-reco > .etiqueta { display: none; }
+.sim-hoja .sim-reco h3 { margin-top: 0; }

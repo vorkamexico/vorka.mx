@@ -57,7 +57,9 @@
   function uniId() { var x = leer(K_UNI); return x === 'otra' || unis().some(function (u) { return u.id === x; }) ? x : null; }
   function uniInfo() { var id = uniId(); for (var i = 0; i < unis().length; i++) if (unis()[i].id === id) return unis()[i]; return null; }
   function seccion(id) { for (var i = 0; i < B.secciones.length; i++) if (B.secciones[i].id === id) return B.secciones[i]; return { id: id, nombre: 'Práctica', minutos: 0, reactivos: 0 }; }
-  function h(html) { app.innerHTML = html; app.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  // MANTENER: al contestar se vuelve a pintar la misma pregunta; no se brinca hasta arriba
+  var MANTENER = false;
+  function h(html) { var y = window.scrollY; app.innerHTML = html; app.focus({ preventScroll: true }); window.scrollTo(0, MANTENER ? y : 0); }
   function api(ruta, op) {
     return fetch('/api/' + APP + '/' + ruta, Object.assign({ credentials: 'same-origin', headers: { 'content-type': 'application/json' } }, op || {}))
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw Object.assign(new Error(d.error || 'Algo falló'), { status: r.status, datos: d }); return d; }); });
@@ -149,9 +151,10 @@
 
   function pintarBarra(tiempo) {
     if (tiempo) { barra.innerHTML = tiempo; return; }
-    barra.innerHTML = '<button class="sim-link" id="b-salir" type="button">Cerrar sesión</button>';
+    barra.innerHTML = '<button class="sim-invita-b" id="b-invita" type="button" aria-haspopup="dialog"><span aria-hidden="true">🎁</span>Invita y gana</button><button class="sim-link" id="b-salir" type="button">Salir</button>';
+    document.getElementById('b-invita').onclick = function () { abrirInvita('barra'); };
     document.getElementById('b-salir').onclick = function () {
-      if (!confirm('¿Cerrar sesión en este dispositivo? Para volver a entrar necesitarás el enlace de tu correo de compra.')) return;
+      if (!confirm('¿Cerrar sesión en este dispositivo? Para volver a entrar escribes tu correo y te mandamos un código.')) return;
       api('salir', { method: 'POST' }).finally(function () { location.reload(); });
     };
   }
@@ -220,6 +223,8 @@
       if (it.disponibles <= 0) return comprar(modo);
       if (!confirm('Este ' + nombre + ' usa 1 de tus ' + cuantos + '. Aunque no lo termines, el intento cuenta.' + (ex && it.tutorSiguiente ? ' Este primero va con tutor: si fallas, te da una pista y el reloj se pausa mientras la lees.' : '') + (ex ? ' Son ' + exTotales().reactivos + ' reactivos y ' + horas(exTotales().minutos) + ', como el examen real' + (infoArea() ? ' (' + infoArea().nombre + ')' : '') + '; puedes pausar y seguir después.' : '') + ' ¿Empezar?')) return;
     }
+    var bt = app.querySelector('[data-modo="' + modo + '"]'); if (bt) { bt.classList.add('cargando'); bt.setAttribute('aria-busy', 'true'); }
+    var listo = function () { if (bt) { bt.classList.remove('cargando'); bt.removeAttribute('aria-busy'); } };
     api('iniciar', { method: 'POST', body: JSON.stringify({ tipo: ex ? 'examen' : ca ? 'calentamiento' : 'corto', area: areaActual() }) }).then(function (d) {
       if (ex) YO.examenes = d.intentos; else if (ca) YO.calentamientos = d.intentos; else YO.intentos = d.intentos;
       // Las secciones vienen del servidor cuando dependen del área (UNAM); si no, son las fijas del banco (PAA)
@@ -227,6 +232,7 @@
       var secs = base.map(function (s, i) { return { id: s.id, items: d.items[i], idx: 0, limite: s.minutos * 60, usado: 0, cerrada: false }; });
       run = nuevoRun(modo, secs); run.intento = d.id; run.area = areaActual(); if (ex && d.tutor) run.conTutor = true; else if (ex) run.sinTutor = true; guardar(K_RUN, run); introSeccion();
     }).catch(function (e) {
+      listo();
       if (e.status === 402) { var c = (e.datos || {}).intentos; if (c) { if (ex) YO.examenes = c; else if (ca) YO.calentamientos = c; else YO.intentos = c; } comprar(modo); }
       else alert(e.message || 'No pudimos abrir el simulacro. Revisa tu conexión.');
     });
@@ -364,15 +370,17 @@
     if (run && esIntento(run.modo) && (!cuentaDe(run.modo).abierto || cuentaDe(run.modo).abierto.id !== run.intento)) { run = null; guardar(K_RUN, null); retomar = ''; }
     var abiertoSrv = !run && (ie.abierto ? 'examen' : it.abierto ? 'completo' : ic.abierto ? 'calentamiento' : null);
     if (abiertoSrv) retomar = '<div class="sim-aviso"><div><b>Tienes ' + (abiertoSrv === 'examen' ? 'un examen completo' : abiertoSrv === 'calentamiento' ? 'un calentamiento' : 'un simulacro de nivel Medio') + ' abierto.</b><span>Lo empezaste en otro dispositivo o no lo terminaste. Puedes retomarlo sin gastar otro intento (las respuestas empiezan de cero).</span></div><div class="botones"><button class="btn tinta chico" id="b-ret-srv">Retomar</button></div></div>';
-    var cajaIntentos = function (c, txt, extra, id) {
-      if (c.ilimitado) return '<div class="sim-intentos ilimitado"><div><b class="num" aria-hidden="true">∞</b><span>' + esc(txt.replace(/ disponibles?$/, '')) + ' ilimitados con tu Práctica</span></div></div>';
-      return '<div class="sim-intentos' + (c.disponibles ? '' : ' agotados') + '"><div><b class="num">' + c.disponibles + '</b><span>de ' + c.incluidos + ' ' + txt + '</span></div>' +
-        (extra ? '<button class="btn ' + (c.disponibles ? 'blanco' : 'tinta') + ' chico" id="' + id + '">Comprar más · ' + precio(extra.precio_centavos) + ' c/u</button>' : '') + '</div>';
-    };
-    var intentos = cajaIntentos(it, 'simulacros Medios disponibles', YO.intentoExtra, 'b-comprar');
-    var intentosEx = cajaIntentos(ie, ie.incluidos === 1 ? 'examen completo disponible' : 'exámenes completos disponibles', YO.examenExtra, 'b-comprar-ex');
-    var intentosCa = cajaIntentos(ic, 'calentamientos disponibles', null, '');
     var caR = calTotales().reactivos, caM = calTotales().minutos, exR = exTotales().reactivos, exM = exTotales().minutos;
+    // Una tarjeta por nivel: arriba el nivel y cuántos le quedan; abajo qué es y cuánto dura. Si se le acaban y se
+    // pueden comprar más, la compra va pegada a la misma tarjeta.
+    var nivel = function (o) {
+      var c = o.cuenta, quedan = c.ilimitado ? 'Sin límite' : c.disponibles ? 'Te ' + (c.disponibles === 1 ? 'queda 1' : 'quedan ' + c.disponibles) + ' de ' + c.incluidos : 'Ya los usaste';
+      var pie = o.extra && !c.ilimitado && !c.disponibles ? '<div class="sim-nivel-pie' + (c.disponibles ? '' : ' agotado') + '"><span>' + (c.disponibles ? '¿Quieres más?' : 'Puedes comprar otro') + '</span><button class="btn ' + (c.disponibles ? 'blanco' : 'acento') + ' chico" type="button" id="' + o.id + '">Comprar 1 · ' + precio(o.extra.precio_centavos) + '</button></div>' : '';
+      return '<div class="sim-nivel' + (pie ? ' con-pie' : '') + '"><button class="sim-op sim-op-grande sim-op-nivel ' + o.clase + '" data-modo="' + o.modo + '"><span class="sim-op-t">' +
+        '<span class="sim-nivel-cab"><span class="sim-op-tag ' + o.tag + '">' + o.n + '</span><span class="sim-nivel-q' + (c.ilimitado ? ' sin' : c.disponibles ? '' : ' cero') + '">' + quedan + '</span></span>' +
+        '<b>' + o.titulo + '</b><small class="sim-nivel-que">' + o.que + '</small><small class="sim-nivel-d">' + o.datos + '</small></span><span class="sim-op-f">' + FL + '</span></button>' + pie + '</div>';
+    };
+    var tutorEx = ie.tutorSiguiente || (ie.abierto && ie.abierto.tutor);
     var hayCal = !!(B.calentamiento || infoArea()), hayExamen = !!(B.examen || infoArea());
     // UNAM: el examen se arma con la distribución del área (cambia el peso de cada materia)
     var AT = CFG.areaTexto || {}, selArea = areas() ? '<div class="sim-card sim-area"><span class="etiqueta">' + esc(AT.titulo || 'Tu área') + '</span><p class="sim-nota">' + esc(AT.nota || 'El examen y los simulacros se arman con las materias y el peso de tu área.') + '</p><div class="sim-area-ops" role="radiogroup" aria-label="' + esc(AT.titulo || 'Elige tu área') + '">' +
@@ -380,7 +388,7 @@
     // Computadora: dos columnas (practicar a la izquierda; tu estado, meta y banco a la derecha).
     // Celular: una sola columna; el orden lo dan las clases o-* (las columnas se vuelven display: contents).
     h(
-      '<section class="sim-hola"><div><span class="etiqueta">Simulador ' + esc(CFG.examen) + '</span><h1>Hola' + (SIM.nombre ? ', ' + esc(SIM.nombre) : '') + '</h1><p>Practica con tiempo real. Si fallas, Vorka Wolf te da una pista para intentarlo de nuevo.</p></div>' + manadaHTML() + '</section>' +
+      '<section class="sim-hola"><div><span class="etiqueta">Simulador ' + esc(CFG.examen) + '</span><h1>Hola' + (SIM.nombre ? ', ' + esc(SIM.nombre) : '') + '</h1><div id="nombre-caja"><button type="button" class="sim-nombre-b" id="b-nombre">' + (SIM.nombre ? '¿No es tu nombre? Cámbialo' : '¿Cómo te llamas?') + '</button></div><p>Practica con tiempo real. Si fallas, Vorka Wolf te da una pista para intentarlo de nuevo.</p></div>' + manadaHTML() + '</section>' +
       retomar +
       '<div class="sim-home">' +
         '<div class="sim-col sim-col-main">' +
@@ -388,10 +396,12 @@
           '<div class="o-0 sim-est-caja" id="est-card">' + tarjetaEstudio() + '</div>' +
           '<section class="o-4">' + selArea + '<a class="sim-op sim-op-grande sim-op-liga" href="' + RUTA + '/liga/"><span class="sim-op-t"><span class="sim-op-tag">Modo juego</span><b>Liga semanal</b><small>Racha diaria, misiones, logros y un ranking que se reinicia cada lunes. Preguntas cortas, sin tutor.</small></span><span class="sim-op-f">' + FL + '</span></a>' + '<h2 class="sim-h2 sim-h2-top">Sube de nivel</h2><p class="sim-nota" style="margin-top:-4px">Empieza en Calentamiento, entrena en Medio y cierra con el examen completo, que tiene la dificultad y el tiempo del examen real.</p>' +
           (!puedePracticar() ? tarjetaPlan('practica', 'Llega al examen con práctica de sobra') : '') +
-          (puedePracticar() && hayCal ? '<button class="sim-op sim-op-grande sim-op-nivel" data-modo="calentamiento"><span class="sim-op-t"><span class="sim-op-tag n1">Nivel 1 · para entrar en ritmo</span><b>Calentamiento</b><small>' + caR + ' reactivos · ' + caM + ' minutos · preguntas de dificultad básica e intermedia · con tutor</small></span><span class="sim-op-f">' + FL + '</span></button>' + intentosCa : '') +
-          (puedePracticar() ? '<button class="sim-op sim-op-grande sim-op-nivel" data-modo="completo"><span class="sim-op-t"><span class="sim-op-tag n2">Nivel 2 · para ya estar bien</span><b>Medio</b><small>' + totalR + ' reactivos · ' + totalM + ' minutos · la mayoría de dificultad alta, como el examen real · con tutor</small></span><span class="sim-op-f">' + FL + '</span></button>' + intentos : '') +
+          (puedePracticar() && hayCal ? nivel({ modo: 'calentamiento', clase: '', tag: 'n1', n: 'Nivel 1', cuenta: ic, titulo: 'Calentamiento', que: 'Para agarrar ritmo con preguntas básicas e intermedias.', datos: caR + ' preguntas · ' + caM + ' min · con tutor' }) : '') +
+          (puedePracticar() ? nivel({ modo: 'completo', clase: '', tag: 'n2', n: 'Nivel 2', cuenta: it, extra: YO.intentoExtra, id: 'b-comprar', titulo: 'Medio', que: 'Más corto que el examen, con casi todas las preguntas difíciles.', datos: totalR + ' preguntas · ' + totalM + ' min · con tutor' }) : '') +
           (hayExamen && !tieneExamen() ? tarjetaPlan('completo', 'Cuando estés listo, mídete con el examen real') : '') +
-          (hayExamen && tieneExamen() ? '<button class="sim-op sim-op-grande sim-op-examen" data-modo="examen"><span class="sim-op-t"><span class="sim-op-tag">Nivel 3 · como el examen real</span><b>Examen ' + esc(CFG.examen) + ' completo</b><small>' + exR + ' reactivos · ' + horas(exM) + ' · ' + (infoArea() ? 'las materias de tu área con su peso' : 'las ' + B.examen.length + (esPAA() ? ' secciones' : ' materias') + ' cronometradas y con la dificultad del examen') + (ie.tutorSiguiente || (ie.abierto && ie.abierto.tutor) ? ' · <strong class="sim-op-dest">el primero, con tutor</strong>: si fallas te da una pista, para que veas cómo es el examen sin presión. El segundo, sin pistas como el día del examen' : ' · sin pistas, la revisión va al final') + '</small></span><span class="sim-op-f">' + FL + '</span></button>' + intentosEx : '') +
+          (hayExamen && tieneExamen() ? nivel({ modo: 'examen', clase: 'sim-op-examen', tag: 'n3', n: 'Nivel 3', cuenta: ie, extra: YO.examenExtra, id: 'b-comprar-ex', titulo: 'Examen ' + esc(CFG.examen) + ' completo',
+            que: (infoArea() ? 'Igual que el examen: las materias de tu área con su peso y su tiempo.' : 'Igual que el examen: las ' + B.examen.length + (esPAA() ? ' secciones' : ' materias') + ' con su tiempo y su dificultad.') + (tutorEx ? ' El primero trae pistas del tutor; el segundo va sin pistas, como el día del examen.' : ' Sin pistas: la revisión va al final.'),
+            datos: exR + ' preguntas · ' + horas(exM) }) : '') +
           (puedePracticar() ? '<p class="sim-nota sim-libre">Práctica libre, sin gastar intentos:</p>' +
           (conTemas ? '<button class="sim-op sim-op-temas" id="b-temas"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Elige qué temas practicar</b><small>' + (esPAA() ? 'Sección' : 'Materia') + ' y temas que tú quieras · ' + Object.keys(B.temas).length + ' temas en el banco · sin cronómetro y con tutor</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
           '<div class="sim-secs">' + B.secciones.map(function (s) {
@@ -403,7 +413,6 @@
           (puedePracticar() && debiles.length ? '<button class="sim-op sim-op-practica" data-modo="practica" data-temas="' + debiles.map(function (t) { return t.id; }).join(',') + '"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Practicar mis temas débiles</b><small>' + esc(debiles.map(function (t) { return t.nombre; }).join(' · ')) + '</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
           '</section>' +
           '<section class="o-5">' + historial() + '</section>' +
-          '<section class="o-8">' + masVorkaHTML() + '</section>' +
         '</div>' +
         '<aside class="sim-col sim-col-lado">' +
           '<div class="o-1">' + resumen + '</div>' +
@@ -413,10 +422,7 @@
           : '<div class="o-2 sim-card sim-meta"><span class="etiqueta">Tu meta de aciertos</span><div class="sim-meta-v"><b class="num" id="meta-v">' + m + '</b><small>de ' + CFG.examenReactivos + '</small></div>' +
             '<input type="range" id="meta" min="' + CFG.meta.min + '" max="' + CFG.meta.max + '" step="' + CFG.meta.paso + '" value="' + m + '" aria-label="Meta de aciertos (de ' + CFG.examenReactivos + ')">' +
             '<p class="sim-nota">' + esc(CFG.metaNota || 'Se entra por número de aciertos hasta llenar el cupo de cada carrera. Revisa los aciertos de concursos anteriores de la tuya y ponlos aquí.') + '</p></div>') +
-          '<div class="o-r" id="reco-caja">' + recoHTML(PUNTOS) + '</div>' +
           '<div class="o-3">' + bancoHTML() + '</div>' +
-          '<div class="o-6">' + regaloHTML() + '</div>' +
-          '<div class="o-7">' + sparks('inicio') + '</div>' +
         '</aside>' +
       '</div>'
     );
@@ -450,10 +456,9 @@
     var bce = document.getElementById('b-comprar-ex'); if (bce) bce.onclick = function () { comprar('examen'); };
     app.querySelectorAll('[data-plan]').forEach(function (b) { b.onclick = function () { comprarPlan(b.dataset.plan); }; });
     app.querySelectorAll('[data-hist]').forEach(function (b) { b.onclick = function () { reporte(YO.historial[Number(b.dataset.hist)], true); }; });
-    conectarSparks();
     conectarEstudio();
     conectarTuyo();
-    conectarReco();
+    conectarNombre();
     conectarManada();
     precargarManada();
   }
@@ -637,6 +642,61 @@
     };
     var bs = document.getElementById('reco-compartir');
     if (bs) bs.onclick = function () { navigator.share({ title: 'Simulador ' + (CFG.examen || ''), text: mensajeReco(PUNTOS.liga) }).catch(function () { }); };
+  }
+
+  // ---------- «¿No es tu nombre?»: así lo saluda el simulador y así sale en la Liga ----------
+  function conectarNombre() {
+    var b = document.getElementById('b-nombre'); if (!b) return;
+    b.onclick = function () {
+      var caja = document.getElementById('nombre-caja');
+      caja.innerHTML = '<form class="sim-nombre-f" id="f-nombre" novalidate><label for="in-nombre">¿Cómo te llamas?</label><div class="sim-nombre-fila">' +
+        '<input id="in-nombre" name="nombre" autocomplete="name" autocapitalize="words" maxlength="40" required value="' + esc(YO.nombre || SIM.nombre || '') + '" placeholder="Nombre y apellido">' +
+        '<button class="btn tinta chico" type="submit">Guardar</button></div><p class="sim-nota" id="nombre-nota">Así te saluda el simulador y así sales en la Liga, con tu nombre y la inicial de tu apellido.</p>' +
+        '<button type="button" class="sim-link" id="nombre-x">Cancelar</button></form>';
+      var f = document.getElementById('f-nombre'), inp = document.getElementById('in-nombre'), nota = document.getElementById('nombre-nota');
+      inp.focus(); inp.select();
+      document.getElementById('nombre-x').onclick = function () { repintar(); };
+      f.onsubmit = function (e) {
+        e.preventDefault();
+        var v = inp.value.trim(); if (v.length < 2) { nota.textContent = 'Escribe tu nombre, de 2 letras o más.'; nota.classList.add('mal'); inp.focus(); return; }
+        var bt = f.querySelector('[type=submit]'); bt.disabled = true; bt.textContent = 'Guardando…';
+        api('nombre', { method: 'POST', body: JSON.stringify({ nombre: v }) }).then(function (d) {
+          YO.nombre = d.nombre; SIM.nombre = d.corto; repintar(); avisoNombre('Listo, ' + d.corto + '.');
+        }, function (er) { bt.disabled = false; bt.textContent = 'Guardar'; nota.textContent = er.message || 'No pudimos guardarlo. Intenta de nuevo.'; nota.classList.add('mal'); inp.focus(); });
+      };
+    };
+  }
+  function avisoNombre(t) {
+    var a = document.createElement('div'); a.className = 'sim-toast'; a.setAttribute('role', 'status'); a.textContent = t; document.body.appendChild(a);
+    setTimeout(function () { a.classList.add('fuera'); setTimeout(function () { a.remove(); }, 400); }, 2200);
+  }
+
+  // ---------- «Invita y gana»: hoja que sale desde la barra y del reporte, no del inicio ----------
+  // Junta lo que antes vivía en el inicio: su liga de Puntos Vorka (Recomienda y gana) y regalar el simulador.
+  function abrirInvita(desde) {
+    var previo = document.activeElement;
+    var fondo = document.createElement('div'); fondo.className = 'sim-hoja-f';
+    fondo.innerHTML = '<div class="sim-hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-t"><div class="sim-hoja-c"><span class="sim-hoja-asa" aria-hidden="true"></span>' +
+      '<button type="button" class="sim-hoja-x" aria-label="Cerrar">×</button>' +
+      '<h2 class="sim-hoja-t" id="hoja-t"><span aria-hidden="true">🎁</span> Invita y gana</h2>' +
+      '<div id="reco-caja">' + recoHTML(PUNTOS) + '</div>' + regaloHTML() + '</div></div>';
+    document.body.appendChild(fondo); document.body.classList.add('con-hoja');
+    requestAnimationFrame(function () { fondo.classList.add('ver'); });
+    var cerrar = function () {
+      fondo.classList.remove('ver'); document.body.classList.remove('con-hoja'); document.removeEventListener('keydown', tecla);
+      setTimeout(function () { fondo.remove(); }, 260); if (previo && previo.focus) previo.focus({ preventScroll: true });
+    };
+    var tecla = function (e) { if (e.key === 'Escape') cerrar(); };
+    document.addEventListener('keydown', tecla);
+    fondo.onclick = function (e) { if (e.target === fondo) cerrar(); };
+    fondo.querySelector('.sim-hoja-x').onclick = cerrar;
+    fondo.querySelector('.sim-hoja-x').focus({ preventScroll: true });
+    conectarReco();
+    void desde;
+  }
+  // Tarjeta del reporte: aparece al terminar, cuando ya vio lo que le sirvió
+  function invitaReporteHTML() {
+    return '<button type="button" class="sim-invita-rep" id="b-invita-rep"><span class="sim-invita-rep-e" aria-hidden="true">🎁</span><span><b>¿A quién más le serviría?</b><small>Invita a tus amigos: ellos estudian con descuento y tú ganas puntos para la tienda.</small></span><span class="sim-op-f">' + FL + '</span></button>';
   }
 
   // ---------- Más de Vorka para su camino (se pueden pagar con sus puntos) ----------
@@ -937,9 +997,10 @@
     } else if (st.fase === 'r2') {
       st.sel2 = v; st.ok2 = esCorrecta(r, v); st.fase = 'fin';
     }
-    guardar(K_RUN, run);
-    pregunta();
+    MANTENER = true; pregunta(); MANTENER = false;
     var t = document.getElementById('tutor'); if (t && t.firstChild) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // Guardar en el celular después de pintar: la respuesta se ve al instante
+    setTimeout(function () { guardar(K_RUN, run); }, 0);
     void s;
   }
   function conectarPregunta(r, st, orden) {
@@ -1326,8 +1387,9 @@
       (htmlFuertes ? '<div class="sim-grid2">' + htmlTemas + htmlFuertes + '</div>' : '<div class="sim-grid2 uno">' + htmlTemas + '</div>') +
       revision +
       '<p class="sim-nota sim-disc">' + (esPAA() ? 'El puntaje es una estimación de Vorka México basada en tus aciertos ponderados por dificultad; no es una calificación oficial del College Board.' : 'Los aciertos estimados se calculan sobre un examen de ' + CFG.examenReactivos + ' reactivos con reactivos originales de Vorka México; no es un resultado oficial de ' + esc(CFG.oficial) + '.') + ' Úsalo para orientar tu estudio y medir tu avance.</p>' +
-      regaloHTML() +
+      invitaReporteHTML() +
       sparks('reporte') +
+      masVorkaHTML() +
       '<div class="botones sim-fin"><button class="btn tinta" id="b-inicio">Volver al inicio</button>' + (res.modo === 'practica' && L.hayTemas(B) ? '<button class="btn blanco" id="b-otros-temas">Elegir otros temas</button>' : '') + (esIntento(res.modo) ? '' : '<button class="btn blanco" data-modo-otra="completo">Hacer un simulacro corto</button>') + '</div>' +
       '</section>');
     document.getElementById('b-inicio').onclick = inicio;
@@ -1335,6 +1397,7 @@
     app.querySelectorAll('[data-practica]').forEach(function (b) { b.onclick = function () { empezar('practica', b.dataset.practica.split(',')); }; });
     app.querySelectorAll('[data-modo-otra]').forEach(function (o) { o.onclick = function () { empezar(o.dataset.modoOtra); }; });
     app.querySelectorAll('[data-plan]').forEach(function (b) { b.onclick = function () { comprarPlan(b.dataset.plan); }; });
+    var bir = document.getElementById('b-invita-rep'); if (bir) bir.onclick = function () { abrirInvita('reporte'); };
     conectarSparks();
   }
 

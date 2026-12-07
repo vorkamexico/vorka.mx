@@ -38,6 +38,7 @@ import { manifiesto, serviceWorker, iconoDe, colorDe } from './instalable.js';
 import { crearEstudio, tieneEstudio } from './estudio.js';
 import { VIDEOS } from './videos.generado.js';
 import { loboValido, loboSVG } from './lobo.js';
+import { nombreGrosero, nombreLiga } from './liga-reglas.js';
 import { codigoDe, saldoDe, nivelActual } from '../puntos.js';
 import { NIVELES } from '../puntos-reglas.js';
 import { PCT_REFERIDO } from '../descuentos.js';
@@ -155,12 +156,12 @@ export function crearSimulador(c) {
   // Un paquete de simuladores (acceso.apps) cuenta en cada simulador que incluye como su plan Completo
   const accesoDeItem = x => { try { const a = JSON.parse(x || '{}').acceso; return a?.app === APP ? a : Array.isArray(a?.apps) && a.apps.includes(APP) ? { ...a, app: APP, paqueteDe: a.app } : null; } catch { return null; } };
   // Compras pagadas de este correo con productos de este simulador: [{ orden_id, paid_at, cantidad, acceso }]
-  async function comprasDe(env, email) {
+  async function comprasDe(env, email, porOrden = null) {
     const filas = await all(env, `SELECT o.id orden_id, o.paid_at, o.created_at, COALESCE((SELECT g.paid_at FROM orders g WHERE g.id = o.regalo_de), o.paid_at, o.created_at) compra_at, i.cantidad, p.contenido FROM orders o
       JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id
-      WHERE o.email = ? AND o.estado = 'paid' AND o.regalo = 0
+      WHERE o.email = ${porOrden ? '(SELECT lower(email) FROM orders WHERE id = ?)' : '?'} AND o.estado = 'paid' AND o.regalo = 0
         AND (o.regalo_de IS NULL OR EXISTS (SELECT 1 FROM orders g WHERE g.id = o.regalo_de AND g.estado = 'paid'))
-      ORDER BY o.paid_at DESC`, String(email).toLowerCase());
+      ORDER BY o.paid_at DESC`, porOrden || String(email).toLowerCase());
     return filas.map(f => ({ ...f, acceso: accesoDeItem(f.contenido) })).filter(f => f.acceso);
   }
   // Compra base = el simulador; 'intento' suma simulacros Medios y 'examen' suma exámenes completos
@@ -170,24 +171,33 @@ export function crearSimulador(c) {
 
   // La cookie puede ser de la compra del simulador o de un adicional: el acceso siempre lo da la compra base más reciente
   // del mismo correo (pagada y vigente). Devuelve { orden (base), vence } o null.
+  // Orden de la cookie, compras de su correo y el nombre que el alumno eligió, en una sola vuelta a D1 (cada consulta
+  // cuesta ~70 ms en producción y esto corre en cada petición de la app)
+  async function ordenYCompras(env, orderId) {
+    const [orden, compras, nom] = await Promise.all([
+      one(env, "SELECT * FROM orders WHERE id = ? AND estado = 'paid'", orderId),
+      comprasDe(env, null, orderId),
+      one(env, 'SELECT nombre FROM simulador_nombres WHERE email = (SELECT lower(email) FROM orders WHERE id = ?)', orderId).catch(() => null)]);
+    return { orden, compras, nombre: nom?.nombre || null };
+  }
+  const conNombre = (o, nombre) => nombre ? { ...o, nombre, nombreCompra: o.nombre } : o;
   async function ordenConAcceso(env, orderId, ahora = Date.now()) {
-    const orden = await one(env, "SELECT * FROM orders WHERE id = ? AND estado = 'paid'", orderId);
+    const { orden, compras, nombre } = await ordenYCompras(env, orderId);
     if (!orden) return null;
-    const base = (await comprasDe(env, orden.email)).find(esBase);
+    const base = compras.find(esBase);
     if (!base) return null;
     const vence = venceDe(base.paid_at || base.created_at, base.compra_at);
     if (vence < ahora) return null;
     const ordenBase = base.orden_id === orden.id ? orden : await one(env, 'SELECT * FROM orders WHERE id = ?', base.orden_id);
-    return { orden: ordenBase, vence };
+    return { orden: conNombre(ordenBase, nombre), vence, compras };
   }
 
   // Acceso a la Liga semanal: el del simulador o, si ya venció, el de la Liga sola. Cada compra de la Liga suma
   // VIGENCIA_MESES desde que termina lo anterior (el simulador o la Liga ya pagada), así que renovar antes no pierde días.
   // Devuelve { orden, vence } (con el simulador vigente), { orden, vence, soloLiga: true } o null.
   async function ligaConAcceso(env, orderId, ahora = Date.now()) {
-    const orden = await one(env, "SELECT * FROM orders WHERE id = ? AND estado = 'paid'", orderId);
+    const { orden, compras, nombre } = await ordenYCompras(env, orderId);
     if (!orden) return null;
-    const compras = await comprasDe(env, orden.email);
     const base = compras.find(esBase);
     const venceBase = base ? venceDe(base.paid_at || base.created_at, base.compra_at) : 0;
     let fin = venceBase, ultima = null;
@@ -196,11 +206,11 @@ export function crearSimulador(c) {
     }
     if (base && venceBase >= ahora) {
       const ordenBase = base.orden_id === orden.id ? orden : await one(env, 'SELECT * FROM orders WHERE id = ?', base.orden_id);
-      return { orden: ordenBase, vence: Math.max(venceBase, fin) };
+      return { orden: conNombre(ordenBase, nombre), vence: Math.max(venceBase, fin), compras };
     }
     if (!ultima || fin < ahora) return null;
     const ordenLiga = ultima.orden_id === orden.id ? orden : await one(env, 'SELECT * FROM orders WHERE id = ?', ultima.orden_id);
-    return { orden: ordenLiga, vence: fin, soloLiga: true };
+    return { orden: conNombre(ordenLiga, nombre), vence: fin, soloLiga: true, compras };
   }
 
   // Intentos por tipo: 'calentamiento', 'corto' (Medio) o 'examen' (Oficial). Un intento abandonado también cuenta:
@@ -212,15 +222,19 @@ export function crearSimulador(c) {
     if (tipo === 'examen') return a.examenes != null ? Number(a.examenes) || 0 : esBase(x) ? c.incluidos.examen : a.tipo === 'examen' ? 1 : 0;
     return a.intentos != null ? Number(a.intentos) || 0 : esBase(x) ? c.incluidos.corto : a.tipo === 'intento' ? 1 : 0;
   };
-  async function cuentaIntentos(env, email, tipo = 'corto') {
-    const compras = await comprasDe(env, email);
-    const incluidos = compras.reduce((s, x) => s + cuantos(x, tipo) * (x.cantidad || 1), 0);
-    const usados = (await one(env, 'SELECT COUNT(*) n FROM simulador_intentos WHERE email = ? AND app = ? AND tipo = ?', email, APP, tipo)).n;
-    const abierto = await one(env, "SELECT id, items FROM simulador_intentos WHERE email = ? AND app = ? AND tipo = ? AND estado = 'abierto' ORDER BY id DESC LIMIT 1", email, APP, tipo);
+  // compras: las de accesoDe (a.compras) para no volver a pedirlas; las consultas van en paralelo
+  async function cuentaIntentos(env, email, tipo = 'corto', compras = null) {
+    const [cs, u, abierto, min] = await Promise.all([
+      compras || comprasDe(env, email),
+      one(env, 'SELECT COUNT(*) n FROM simulador_intentos WHERE email = ? AND app = ? AND tipo = ?', email, APP, tipo),
+      one(env, "SELECT id, items FROM simulador_intentos WHERE email = ? AND app = ? AND tipo = ? AND estado = 'abierto' ORDER BY id DESC LIMIT 1", email, APP, tipo),
+      tipo === 'examen' ? one(env, "SELECT MIN(id) n FROM simulador_intentos WHERE email = ? AND app = ? AND tipo = 'examen'", email, APP) : null]);
+    const incluidos = cs.reduce((s, x) => s + cuantos(x, tipo) * (x.cantidad || 1), 0);
+    const usados = u.n;
     const ilimitado = incluidos >= ILIMITADO;
     // Examen de entrenamiento: con 2 o más exámenes, el primero que abre la cuenta va con tutor; los demás (y los
     // adicionales) van en condiciones reales, sin pistas
-    const primero = tipo === 'examen' && incluidos >= 2 ? (await one(env, "SELECT MIN(id) n FROM simulador_intentos WHERE email = ? AND app = ? AND tipo = 'examen'", email, APP)).n : null;
+    const primero = tipo === 'examen' && incluidos >= 2 ? min?.n ?? null : null;
     return { incluidos: ilimitado ? null : incluidos, usados, disponibles: ilimitado ? ILIMITADO : Math.max(0, incluidos - usados), ilimitado,
       ...(tipo === 'examen' ? { tutorSiguiente: incluidos >= 2 && !usados } : {}),
       abierto: abierto ? { id: abierto.id, items: JSON.parse(abierto.items), secciones: seccionesDe(JSON.parse(abierto.items), tipo), ...(tipo === 'examen' ? { tutor: abierto.id === primero } : {}) } : null };
@@ -313,6 +327,7 @@ export function crearSimulador(c) {
       if (p === `${API}/yo` && M === 'GET') return yo(env, a);
       if (p === `${API}/dia` && M === 'POST') return marcarDia(req, env, a);
       if (p === `${API}/lobo` && M === 'POST') return guardarLobo(req, env, a);
+      if (p === `${API}/nombre` && M === 'POST') return cambiarNombre(req, env, a);
       if (p === `${API}/puntos` && (M === 'GET' || M === 'POST')) return json(await puntosDe(env, a.orden, M === 'POST'));
       if (p === `${API}/resultados` && M === 'POST') return guardarResultado(req, env, a);
       if (p === `${API}/iniciar` && M === 'POST') {
@@ -324,11 +339,11 @@ export function crearSimulador(c) {
       if (p === `${API}/videos` && M === 'GET') {
         // Los borradores (sin voz o sin aprobar) solo salen en pruebas locales con VIDEOS_BORRADOR=1 y ?borradores=1
         const vs = (VIDEOS[APP] || []).filter(v => !v.borrador || (env.VIDEOS_BORRADOR === '1' && url.searchParams.get('borradores') === '1'));
-        const conEstudio = tieneEstudio((await planDe(env, a.orden.email, { sinOfertas: true })).plan);
+        const conEstudio = tieneEstudio((await planDe(env, a.orden.email, { sinOfertas: true, compras: a.compras })).plan);
         return json(conEstudio ? { videos: vs } : { bloqueado: true, videos: vs.map(v => ({ id: v.id, tema: v.tema, titulo: v.titulo, duracion: v.duracion })) },
           200, { 'cache-control': 'private, max-age=300' });
       }
-      const e = await estudio.rutas(req, env, p, a, tieneEstudio((await planDe(env, a.orden.email, { sinOfertas: true })).plan));
+      const e = await estudio.rutas(req, env, p, a, tieneEstudio((await planDe(env, a.orden.email, { sinOfertas: true, compras: a.compras })).plan));
       if (e) return e;
       return fail('No encontrado', 404);
     }
@@ -445,6 +460,30 @@ export function crearSimulador(c) {
     await run(env, 'INSERT OR IGNORE INTO simulador_dias (email, app, dia) VALUES (?, ?, ?)', String(a.orden.email).toLowerCase(), APP, dia);
     return json({ ok: true });
   }
+  // «¿No es tu nombre?»: el alumno corrige cómo le habla el simulador (p. ej. un regalo a nombre de quien pagó).
+  // Se guarda por correo en simulador_nombres (vale en todos los simuladores) y también renombra su jugador de la Liga.
+  // La compra no se toca. Vacío = volver al nombre de la compra.
+  async function cambiarNombre(req, env, a) {
+    const b = await req.json().catch(() => ({}));
+    const email = String(a.orden.email).toLowerCase();
+    const txt = String(b.nombre ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
+    if (!txt) {
+      await run(env, 'DELETE FROM simulador_nombres WHERE email = ?', email);
+      const n = String(a.orden.nombreCompra || a.orden.nombre || '').trim();
+      return json({ ok: true, nombre: n, corto: n.split(' ')[0] || '' });
+    }
+    if (txt.length < 2 || txt.length > 40 || !/^[\p{L}\p{M}' .-]+$/u.test(txt)) return fail('Escribe tu nombre solo con letras, de 2 a 40.');
+    const palabras = txt.split(' ');
+    if (palabras.some(nombreGrosero)) return fail('Ese nombre no se puede usar. Escribe tu nombre real.');
+    // NOMBRE EN MAYÚSCULAS o en minúsculas → Nombre
+    const nombre = palabras.map(w => (w === w.toLocaleUpperCase('es-MX') || w === w.toLocaleLowerCase('es-MX') ? w.toLocaleLowerCase('es-MX') : w)
+      .replace(/^\p{L}/u, l => l.toLocaleUpperCase('es-MX'))).join(' ');
+    const ahora = new Date().toISOString();
+    await run(env, 'INSERT INTO simulador_nombres (email, nombre, actualizado) VALUES (?,?,?) ON CONFLICT (email) DO UPDATE SET nombre = excluded.nombre, actualizado = excluded.actualizado', email, nombre, ahora);
+    const l = nombreLiga(palabras[0], palabras[1] || '');
+    if (l) await run(env, 'UPDATE liga_jugadores SET nombre = ?, inicial = ? WHERE email = ?', l.nombre, l.inicial, email).catch(() => {});
+    return json({ ok: true, nombre, corto: nombre.split(' ')[0] });
+  }
   async function guardarLobo(req, env, a) {
     const lobo = loboValido(await req.json().catch(() => null));
     if (!lobo) return fail('Lobito inválido', 400);
@@ -460,17 +499,21 @@ export function crearSimulador(c) {
     let l = null; try { l = lobo ? loboValido(JSON.parse(lobo.datos)) : null; } catch { l = null; }
     return { dias: dias.map(x => x.dia).reverse(), lobo: l };
   }
+  // Todo en paralelo: es lo primero que pide la app al abrir
   async function yo(env, a) {
-    const filas = await all(env, `SELECT id, modo, resultado, created_at FROM simulador_resultados
-      WHERE order_id IN (SELECT id FROM orders WHERE email = ?) AND app = ? ORDER BY created_at DESC LIMIT ?`, a.orden.email, APP, MAX_HISTORIAL);
+    const email = a.orden.email, compras = a.compras || null;
+    const [filas, intentos, examenes, calentamientos, extra, extraEx, plan, vistos, manada] = await Promise.all([
+      all(env, `SELECT id, modo, resultado, created_at FROM simulador_resultados
+        WHERE order_id IN (SELECT id FROM orders WHERE email = ?) AND app = ? ORDER BY created_at DESC LIMIT ?`, email, APP, MAX_HISTORIAL),
+      cuentaIntentos(env, email, 'corto', compras), cuentaIntentos(env, email, 'examen', compras), cuentaIntentos(env, email, 'calentamiento', compras),
+      c.slugIntento ? one(env, 'SELECT precio_centavos FROM products WHERE slug = ? AND activo = 1', c.slugIntento) : null,
+      c.slugExamen ? one(env, 'SELECT precio_centavos FROM products WHERE slug = ? AND activo = 1', c.slugExamen) : null,
+      planDe(env, email, { compras }), vistosDe(env, email), manadaDe(env, email)]);
     const historial = filas.map(f => { try { return { id: f.id, modo: f.modo, fecha: f.created_at, ...JSON.parse(f.resultado) }; } catch { return null; } }).filter(Boolean);
-    const intentos = await cuentaIntentos(env, a.orden.email), examenes = await cuentaIntentos(env, a.orden.email, 'examen'), calentamientos = await cuentaIntentos(env, a.orden.email, 'calentamiento');
-    const extra = c.slugIntento && await one(env, 'SELECT precio_centavos FROM products WHERE slug = ? AND activo = 1', c.slugIntento);
-    const extraEx = c.slugExamen && await one(env, 'SELECT precio_centavos FROM products WHERE slug = ? AND activo = 1', c.slugExamen);
-    return json({ nombre: a.orden.nombre, email: a.orden.email, vence: new Date(a.vence).toISOString(), historial,
+    return json({ nombre: a.orden.nombre, email, vence: new Date(a.vence).toISOString(), historial,
       videos: (VIDEOS[APP] || []).filter(v => !v.borrador).length,
-      ...(await planDe(env, a.orden.email)),
-      intentos, examenes, calentamientos, vistos: [...await vistosDe(env, a.orden.email)], ...(await manadaDe(env, a.orden.email)),
+      ...plan,
+      intentos, examenes, calentamientos, vistos: [...vistos], ...manada,
       intentoExtra: extra ? { slug: c.slugIntento, precio_centavos: extra.precio_centavos } : null,
       examenExtra: extraEx ? { slug: c.slugExamen, precio_centavos: extraEx.precio_centavos } : null });
   }
@@ -499,14 +542,16 @@ export function crearSimulador(c) {
   // Qué tiene esta persona (practica: sin límite · completo: exámenes completos · legado: la compra de antes) y los planes a la
   // venta (para invitarla a llevarse el que le falta)
   // estudio: plan de estudio, recordatorios y apuntes (plan Completo = paquete, o Práctica + Examen, o la compra de antes)
-  async function planDe(env, email, { sinOfertas = false } = {}) {
-    const compras = await comprasDe(env, email);
+  async function planDe(env, email, { sinOfertas = false, compras: ya = null } = {}) {
+    const compras = ya || await comprasDe(env, email);
     const plan = { practica: compras.some(x => x.acceso.ilimitado), completo: compras.some(x => x.acceso.tipo === 'completo' || x.acceso.tipo === 'paquete'), legado: compras.some(x => esBase(x) && !x.acceso.tipo),
       paquete: compras.some(x => x.acceso.tipo === 'paquete'), examen: compras.some(x => x.acceso.tipo === 'completo') };
     plan.estudio = tieneEstudio(plan);
     if (sinOfertas) return { plan };
     const ofertas = {};
-    for (const [k, slug] of Object.entries(c.planes)) { const p = await one(env, 'SELECT precio_centavos FROM products WHERE slug = ? AND activo = 1', slug); if (p) ofertas[k] = { slug, precio_centavos: p.precio_centavos }; }
+    const slugs = Object.values(c.planes);
+    const precios = slugs.length ? new Map((await all(env, `SELECT slug, precio_centavos FROM products WHERE activo = 1 AND slug IN (${slugs.map(() => '?').join(',')})`, ...slugs)).map(p => [p.slug, p.precio_centavos])) : new Map();
+    for (const [k, slug] of Object.entries(c.planes)) if (precios.has(slug)) ofertas[k] = { slug, precio_centavos: precios.get(slug) };
     return { plan, ofertas };
   }
 
@@ -679,20 +724,20 @@ const e=document.querySelector('[data-espera]');if(e){let s=+e.dataset.espera;co
   // Abre un simulacro: retoma el abierto o gasta un intento y arma los reactivos en el servidor
   async function iniciar(env, a, tipo = 'corto', area = null) {
     const email = a.orden.email;
-    const k = await cuentaIntentos(env, email, tipo);
+    const [k, vistos] = await Promise.all([cuentaIntentos(env, email, tipo, a.compras), vistosDe(env, email)]);
     if (k.abierto) return json({ id: k.abierto.id, items: k.abierto.items, secciones: k.abierto.secciones, retomado: true, tipo, tutor: tipo !== 'examen' || !!k.abierto.tutor, intentos: k });
     if (k.disponibles <= 0) return json({ error: !k.usados && !k.incluidos ? (tipo === 'examen' ? 'El examen completo viene en los planes Examen y Completo.' : 'Los simulacros de práctica vienen en los planes Práctica y Completo.') : tipo === 'examen' ? 'Ya usaste tus exámenes completos. Compra uno adicional para seguir.' : tipo === 'calentamiento' ? 'Ya usaste tus calentamientos. Sigue con el nivel Medio.' : 'Ya usaste tus simulacros de nivel Medio. Compra uno adicional para seguir.', sinIntentos: true, tipo, intentos: k }, 402);
-    const vistos = await vistosDe(env, email);
     const items = c.armar[tipo === 'corto' ? 'corto' : tipo](Math.random, vistos, area);
     const r = await run(env, 'INSERT INTO simulador_intentos (email, app, items, tipo) VALUES (?,?,?,?)', email, APP, JSON.stringify(items), tipo);
     const id = r.meta.last_row_id ?? (await one(env, 'SELECT id FROM simulador_intentos WHERE email = ? ORDER BY id DESC LIMIT 1', email)).id;
-    return json({ id, items, secciones: seccionesDe(items, tipo), retomado: false, tipo, tutor: tipo !== 'examen' || !!k.tutorSiguiente, intentos: await cuentaIntentos(env, email, tipo) });
+    return json({ id, items, secciones: seccionesDe(items, tipo), retomado: false, tipo, tutor: tipo !== 'examen' || !!k.tutorSiguiente, intentos: await cuentaIntentos(env, email, tipo, a.compras) });
   }
 
   async function abandonar(req, env, a) {
     const b = await req.json().catch(() => ({}));
     await run(env, "UPDATE simulador_intentos SET estado = 'abandonado', terminado_at = ? WHERE id = ? AND email = ? AND estado = 'abierto'", new Date().toISOString(), Number(b.id) || 0, a.orden.email);
-    return json({ ok: true, intentos: await cuentaIntentos(env, a.orden.email), examenes: await cuentaIntentos(env, a.orden.email, 'examen'), calentamientos: await cuentaIntentos(env, a.orden.email, 'calentamiento') });
+    const [intentos, examenes, calentamientos] = await Promise.all(['corto', 'examen', 'calentamiento'].map(t => cuentaIntentos(env, a.orden.email, t, a.compras)));
+    return json({ ok: true, intentos, examenes, calentamientos });
   }
 
   // Rangos de los puntajes según la escala del examen
