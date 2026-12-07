@@ -26,7 +26,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('Apariencia en las páginas de la tienda', () => {
   it('cada página del Worker decide el tema en <head> con el nonce de su CSP (sin selector en el pie: automático o lo ya guardado)', async () => {
-    for (const ruta of ['/tienda/', '/tienda/vuelve/', '/tienda/cupo/', '/tienda/brindi/', '/tienda/puntos/']) {
+    for (const ruta of ['/tienda/', '/tienda/vuelve/', '/tienda/brindi/', '/tienda/puntos/']) {
       const r = await pedir(ruta);
       expect(r.status, ruta).toBe(200);
       const h = await r.text(), n = nonceDe(r);

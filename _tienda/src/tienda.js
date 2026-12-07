@@ -716,7 +716,7 @@ export async function paginaProducto(env, req, url, slug) {
   }
   if (p?.contenido?.acceso?.app === 'cupo') {
     const q = new URLSearchParams(url.search); q.set('plan', p.slug);
-    return new Response(null, { status: 301, headers: { location: `/tienda/cupo/?${q}#comprar`, 'cache-control': 'public, max-age=3600' } });
+    return new Response(null, { status: 301, headers: { location: `/tienda/brindi/?${q}#comprar`, 'cache-control': 'public, max-age=3600' } });
   }
   // Productos ocultos (simulacros adicionales) se compran desde su app, no tienen página propia
   if (p?.contenido?.oculto) return new Response(null, { status: 302, headers: { location: p.contenido.acceso?.ruta || '/tienda/' } });

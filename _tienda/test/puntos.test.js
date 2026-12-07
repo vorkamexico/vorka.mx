@@ -98,7 +98,7 @@ describe('Programa de puntos', () => {
     expect(programa).toContain('id="pv-p-codigo"');           // éxito con código, sin pantalla congelada
     const tienda = await (await pedir('/tienda/')).text();
     expect(tienda).toContain('/tienda/puntos/');
-    expect(await (await pedir('/tienda/cupo/')).text()).toContain("fetch('/api/puntos/saldo'");
+    expect(await (await pedir('/tienda/brindi/')).text()).toContain("fetch('/api/puntos/saldo'");
     await entrar('ana@mail.com');
     env.DB.raw.exec("INSERT INTO affiliates (code, nombre, comision_pct) VALUES ('PROFE', 'Profe', 15)");
     const { Admin } = await import('../src/index.js');

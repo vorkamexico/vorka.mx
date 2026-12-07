@@ -63,7 +63,7 @@ describe('temas de temporada', () => {
     expect(html).toContain('class="v-chip temporada"');
     expect(html).toContain('Invitaciones para tus posadas');
     // las demás páginas toman el color, sin la decoración de la portada
-    const ficha = await (await pedir('/tienda/cupo/')).text();
+    const ficha = await (await pedir('/tienda/vuelve/')).text();
     expect(ficha).toContain('--acento:#2FA36B');
     await guardarTemporada(env, { modo: 'apagado' });
     const sin = await (await pedir('/tienda/')).text();

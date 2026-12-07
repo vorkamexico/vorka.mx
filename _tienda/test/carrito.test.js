@@ -146,7 +146,7 @@ describe('suscripciones en el carrito', () => {
     const h = await (await get('/tienda/agenda/')).text();
     expect(h).toMatch(/data-carrito-planes='\{"agenda-mensual":"agenda","agenda-anual":"agenda"/);
     expect(h).toContain('"agenda-vuelve-mensual":"Agenda + Vuelve"');
-    for (const r of ['/tienda/vende/', '/tienda/clara/', '/tienda/brindi/', '/tienda/cupo/', '/tienda/pagina-web/?pagar=1', '/tienda/negocio-completo/?pagar=1'])
+    for (const r of ['/tienda/vende/', '/tienda/clara/', '/tienda/brindi/', '/tienda/pagina-web/?pagar=1', '/tienda/negocio-completo/?pagar=1'])
       expect(await (await get(r)).text(), r).toContain("data-carrito-planes='");
   });
 

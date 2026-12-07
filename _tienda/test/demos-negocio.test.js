@@ -12,7 +12,7 @@ beforeEach(() => {
 const ver = (ruta) => worker.fetch(new Request(`https://vorka.mx${ruta}`, { headers: { 'user-agent': 'Mozilla/5.0' } }), env);
 
 describe('demos de eventos y negocio', () => {
-  for (const [k, ficha] of [['cupo', '/tienda/cupo/'], ['portales', '/tienda/portales/']]) {
+  for (const [k, ficha] of [['portales', '/tienda/portales/']]) {   // la de eventos se quedó sin ficha propia (se vende en /tienda/brindi/); su demo sigue abajo
     it(`${k}: la demo responde con su título y la ficha trae la sección`, async () => {
       const d = demoDe(k);
       expect(d && d.html && d.js && d.prueba.length).toBeTruthy();

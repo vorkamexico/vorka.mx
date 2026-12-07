@@ -247,15 +247,15 @@ describe('página del producto y JSON-LD', () => {
     expect(producto(h).review[0].reviewBody).toContain('<img src=x onerror=alert(1)>');
   });
 
-  it('las páginas de app juntan las reseñas de todos sus planes (Cupo)', async () => {
+  it('las páginas de app juntan las reseñas de todos sus planes (eventos con registro, en la página de Brindi)', async () => {
     const { fila } = await escrita({ estrellas: '4', nombre: 'Rodrigo, Querétaro' }, { slugs: ['cupo-pro'], dias: DIAS_ACCESO + 1 });
     await A.decidirResena(fila.id, { estado: 'aprobada', por: 'ana@vorka.mx' });
-    const h = await (await pedir('/tienda/cupo/')).text();
+    const h = await (await pedir('/tienda/brindi/')).text();
     expect(h).toContain('Rodrigo, Querétaro');
     expect(producto(h).aggregateRating).toMatchObject({ ratingValue: 4, reviewCount: 1 });
-    expect(producto(h).offers).toMatchObject({ '@type': 'AggregateOffer', url: 'https://vorka.mx/tienda/cupo/', lowPrice: '0.00', availability: 'https://schema.org/InStock',
+    expect(producto(h).offers).toMatchObject({ '@type': 'AggregateOffer', url: 'https://vorka.mx/tienda/brindi/', availability: 'https://schema.org/InStock',
       seller: { '@type': 'Organization', name: 'Vorka México', url: 'https://vorka.mx' } });
-    expect(ld(h).find(x => x['@type'] === 'BreadcrumbList').itemListElement.map(x => x.name)).toEqual(['Inicio', 'Tienda', 'Brindi', 'Posadas y eventos']);
+    expect(ld(h).find(x => x['@type'] === 'BreadcrumbList').itemListElement.map(x => x.name)).toEqual(['Inicio', 'Tienda', 'Brindi']);
   });
 });
 
