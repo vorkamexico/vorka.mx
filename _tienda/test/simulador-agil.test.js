@@ -118,4 +118,24 @@ describe('simulador ágil', () => {
     expect(APP_CSS).toContain('@media (min-width: 1000px)');
     expect(APP_CSS).toMatch(/\.sim-pf-grid \{ display: grid; grid-template-columns: 360px/);
   });
+  it('logo y pestaña activa regresan al inicio del simulador', () => {
+    expect(APP_JS).toContain('function irAlInicio()');
+    expect(APP_JS).toContain('if (irAlInicio()) return;');
+    expect(APP_JS).toContain(".sim-tabs a[aria-current=\"page\"]");
+  });
+
+  it('recorrido guiado: una vez por cuenta y se puede volver a ver', () => {
+    expect(APP_JS).toContain('function recorrido(');
+    expect(APP_JS).toContain("'_recorrido'");
+    expect(APP_JS).toContain('guardar(K_TOUR, 1)');
+    expect(APP_JS).toContain("id: 'pf-tour'");
+    for (const x of ['.sim-manada', '.sim-meta', '#b-temas', '#b-perfil', 'Empezar a practicar']) expect(APP_JS, x).toContain(x);
+    expect(APP_CSS).toContain('.sim-tour-luz');
+  });
+
+  it('herramientas en una sola fila pareja y meta con menos texto', () => {
+    expect(APP_CSS).toMatch(/\.sim-est-links \{[^}]*grid-auto-flow: column/);
+    expect(APP_JS).toContain('Fuente oficial');
+    expect(APP_JS).toContain('para postularte');
+  });
 });

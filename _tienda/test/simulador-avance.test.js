@@ -225,7 +225,7 @@ describe('tabla de conversión PAA y meta de beca', () => {
     expect(BECAS_PAA.map(b => [b.nombre, b.paa, b.promedio])).toEqual([['Líderes del Mañana', 1360, 90], ['Fundación Zaber', 1360, 90], ['Fundación Gallagher', 1400, 95]]);
     for (const b of BECAS_PAA) expect(b.paa % 2).toBe(0);   // se guarda como meta por sección (la mitad)
     expect(APP_JS).toContain('para postularte');
-    expect(APP_JS).toContain('Llegar a él no te da la beca');
+    expect(APP_JS).toContain('también piden promedio, ensayo y entrevista');
     expect(APP_JS).not.toContain('Alcanzas tu beca');
     expect(APP_JS).toContain('Tabla de conversión de aciertos a puntaje PAA');
   });

@@ -15,13 +15,13 @@
   var PESO = { 1: 1, 2: 1.25, 3: 1.5 };
   var LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
   // Llaves de localStorage por cuenta (se completan al saber quién entró): dos personas en el mismo dispositivo no se mezclan
-  var K_LOBO, K_DIAS, K_LOGROS, K_RUN, K_META, K_PEND, K_VISTOS, K_SPARKS, K_AREA, K_UNI, K_INST, K_VISTOS_V, K_GUIA;
+  var K_LOBO, K_DIAS, K_LOGROS, K_RUN, K_META, K_PEND, K_VISTOS, K_SPARKS, K_AREA, K_UNI, K_INST, K_VISTOS_V, K_GUIA, K_TOUR;
   var L = window.SIM_LOGICA;   // funciones puras (simulador/logica.js): gráfica, temas y puntaje por universidad
   function llaves(email) {
     var h = 0; String(email || '').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) >>> 0; });
     var x = ':' + h.toString(36);
     var p = APP === 'simulador-paa' ? 'vk_paa' : 'vk_' + APP.replace('simulador-', '');
-    K_RUN = p + '_run' + x; K_META = p + '_meta' + x; K_PEND = p + '_pendiente' + x; K_VISTOS = p + '_vistos' + x; K_SPARKS = p + '_sparks' + x; K_AREA = p + '_area' + x; K_UNI = p + '_universidad' + x; K_INST = p + '_instalar_no' + x; K_VISTOS_V = p + '_videos_vistos' + x; K_GUIA = p + '_guia_vista' + x;
+    K_RUN = p + '_run' + x; K_META = p + '_meta' + x; K_PEND = p + '_pendiente' + x; K_VISTOS = p + '_vistos' + x; K_SPARKS = p + '_sparks' + x; K_AREA = p + '_area' + x; K_UNI = p + '_universidad' + x; K_INST = p + '_instalar_no' + x; K_VISTOS_V = p + '_videos_vistos' + x; K_GUIA = p + '_guia_vista' + x; K_TOUR = p + '_recorrido' + x;
     // La manada: el lobito es uno por cuenta en todos los simuladores; los días y logros vistos, por simulador
     K_LOBO = 'vk_lobo' + x; K_DIAS = p + '_dias' + x; K_LOGROS = p + '_logros' + x;
   }
@@ -362,6 +362,84 @@
 
   // ---------- inicio ----------
   function ultimoCompleto() { for (var i = 0; i < YO.historial.length; i++) if (esIntento(YO.historial[i].modo)) return YO.historial[i]; return null; }
+  // ---------- Recorrido guiado (primera vez que entra; se repite desde Mi perfil) ----------
+  // Oscurece la pantalla, ilumina cada parte del inicio y explica en una tarjeta con Vorka Wolf. Solo muestra los pasos
+  // cuya pieza existe (el plan Práctica no trae lo mismo que el Completo). Esc cierra; flechas o Enter avanzan.
+  var tourVisto = false;
+  function pasosTour() {
+    var n = (YO && YO.nombre || SIM.nombre || '').split(' ')[0];
+    return [
+      { t: 'Hola' + (n ? ', ' + esc(n) : ''), p: 'Te enseño en un minuto cómo sacarle todo el jugo a tu simulador.', lobo: 1 },
+      { sel: '.sim-manada', t: 'Tu lobito y tu racha', p: 'Cada día que practicas suma a tu racha. Tócalo para cambiarle pelaje, accesorio y nombre.' },
+      { sel: '.sim-meta', t: 'Tu universidad y tu meta', p: 'Elige a qué universidad vas y el puntaje que quieres. Tus resultados se calculan como lo hace esa universidad.' },
+      { sel: '.sim-nivel', t: 'Sube de nivel', p: 'Empieza por Calentamiento. Si fallas, Vorka Wolf te da una pista y otra oportunidad. Cierra con el examen completo, como el día real.' },
+      { sel: '#b-temas', t: 'Practica sin gastar intentos', p: 'Escoge los temas que te cuestan y practícalos sin cronómetro, las veces que quieras.' },
+      { sel: '.sim-tabs a[href$="/liga/"]', t: 'Jugar', p: 'Rondas cortas, misiones y un ranking que se reinicia cada lunes. Ideal para cuando tienes cinco minutos.' },
+      { sel: '#b-perfil', t: 'Tu perfil', p: 'Tu nombre, modo oscuro, regalos y el resto de Vorka. Desde ahí puedes ver este recorrido otra vez.' },
+      { t: 'Todo listo', p: 'Arranca con un Calentamiento: tiene tutor y te dice en qué temas enfocarte.', lobo: 1, fin: 1 }
+    ].filter(function (x) { return !x.sel || document.querySelector(x.sel); });
+  }
+  function recorrido() {
+    var viejo = document.getElementById('sim-tour'); if (viejo) viejo.remove();
+    var pasos = pasosTour(), i = 0, antes = document.activeElement;
+    var root = document.createElement('div');
+    root.id = 'sim-tour'; root.className = 'sim-tour'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-labelledby', 'tour-t');
+    root.innerHTML = '<div class="sim-tour-luz" aria-hidden="true"></div><div class="sim-tour-c" tabindex="-1"></div>';
+    document.body.appendChild(root);
+    var luz = root.firstChild, card = root.lastChild;
+    function cerrar() {
+      guardar(K_TOUR, 1); root.remove();
+      window.removeEventListener('resize', ubicar); window.removeEventListener('scroll', ubicar); document.removeEventListener('keydown', tecla, true);
+      if (antes && antes.focus) try { antes.focus({ preventScroll: true }); } catch (e) { }
+    }
+    function ubicar() {
+      var x = pasos[i], el = x.sel && document.querySelector(x.sel);
+      var vh = window.innerHeight, vw = window.innerWidth, chico = vw < 600;
+      if (!el) { root.classList.add('centro'); luz.style.cssText = ''; card.style.cssText = ''; return; }
+      root.classList.remove('centro');
+      var r = el.getBoundingClientRect(), pad = 8;
+      var top = Math.max(8, r.top - pad), bot = Math.min(vh - 8, r.bottom + pad);
+      if (bot - top > vh * 0.5) bot = top + vh * 0.5;   // piezas muy altas: solo su parte de arriba
+      luz.style.cssText = 'top:' + top + 'px;left:' + Math.max(8, r.left - pad) + 'px;width:' + (Math.min(vw - 8, r.right + pad) - Math.max(8, r.left - pad)) + 'px;height:' + (bot - top) + 'px';
+      var ancho = Math.min(380, vw - 32), izq = chico ? (vw - ancho) / 2 : Math.min(Math.max(16, r.left), vw - ancho - 16);
+      var abajo = (top + bot) / 2 < vh / 2;
+      card.style.cssText = 'width:' + ancho + 'px;left:' + izq + 'px;' + (abajo ? 'top:' + Math.min(bot + 14, vh - 200) + 'px' : 'bottom:' + Math.max(vh - top + 14, 16) + 'px');
+    }
+    function pintar() {
+      var x = pasos[i], ult = i === pasos.length - 1;
+      card.innerHTML = (x.lobo ? '<div class="sim-tour-lobo">' + lobo('feliz') + '</div>' : '') +
+        '<h2 id="tour-t">' + x.t + '</h2><p>' + x.p + '</p>' +
+        '<div class="sim-tour-pie"><span class="sim-tour-pts" aria-hidden="true">' + pasos.map(function (_, k) { return '<i' + (k === i ? ' class="si"' : '') + '></i>'; }).join('') + '</span>' +
+        (ult ? '' : '<button type="button" class="sim-link" data-t="saltar">Saltar</button>') +
+        (i > 0 && !ult ? '<button type="button" class="btn blanco chico" data-t="atras">Atrás</button>' : '') +
+        '<button type="button" class="btn tinta chico" data-t="sig">' + (ult ? 'Empezar a practicar' : i === 0 ? 'Empezar' : 'Siguiente') + '</button></div>';
+      var el = x.sel && document.querySelector(x.sel);
+      if (el && !/sim-tabs|b-perfil/.test(x.sel)) {
+        var alto = el.getBoundingClientRect().height > window.innerHeight * 0.5;
+        // Salto directo (sin animación): así la luz y la tarjeta caen exactas en cualquier celular
+        var r0 = el.getBoundingClientRect(), barra = 72;
+        window.scrollTo(0, Math.max(0, window.scrollY + r0.top - (alto ? barra + 12 : (window.innerHeight - r0.height) / 2)));
+        root.classList.add('moviendo'); requestAnimationFrame(function () { ubicar(); setTimeout(function () { root.classList.remove('moviendo'); }, 160); });
+      } else ubicar();
+      var b = card.querySelector('[data-t="sig"]'); if (b) b.focus({ preventScroll: true });
+    }
+    function ir(d) {
+      if (i + d >= pasos.length) { cerrar(); var n = document.querySelector('.sim-nivel'); if (n) n.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      i = Math.max(0, i + d); pintar();
+    }
+    function tecla(e) {
+      if (e.key === 'Escape') { e.preventDefault(); cerrar(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); ir(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(-1); }
+    }
+    card.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-t]'); if (!b) return;
+      var t = b.getAttribute('data-t');
+      if (t === 'saltar') cerrar(); else ir(t === 'atras' ? -1 : 1);
+    });
+    window.addEventListener('resize', ubicar); window.addEventListener('scroll', ubicar, { passive: true }); document.addEventListener('keydown', tecla, true);
+    pintar();
+  }
   function inicio() {
     detenerReloj(); pintarBarra();
     var u = ultimoCompleto(), m = meta();
@@ -464,6 +542,7 @@
     conectarTuyo();
     conectarManada();
     precargarManada();
+    if (!tourVisto && !leer(K_TOUR)) { tourVisto = true; setTimeout(function () { if (document.querySelector('.sim-hola')) recorrido(); }, 700); }
   }
   // Vuelve a pintar el inicio sin perder el lugar en la página (al cambiar meta o universidad) y deja el foco donde estaba
   function repintar(foco) {
@@ -477,8 +556,9 @@
     var ops = unis().map(function (x) { return { id: x.id, nombre: x.nombre }; }).concat([{ id: 'otra', nombre: 'Otra o aún no sé' }]);
     var det = '';
     if (u) det = '<div class="sim-uni-det"><p><b>Cómo usa la PAA:</b> ' + esc(u.explica) + '</p>' +
-      (u.sinMinimo ? '<p class="sim-uni-aviso">Esta universidad no publica un puntaje mínimo; revisa su convocatoria.</p>' : '') +
-      '<p class="sim-nota">Fuente: <a href="' + esc(u.fuente.url) + '" target="_blank" rel="noopener">' + esc(u.fuente.nombre) + '</a> (' + esc(u.cita) + '), revisada el ' + esc(u.verificado) + '. <a href="' + esc(u.pagina) + '" target="_blank" rel="noopener">Más sobre la PAA y ' + esc(u.art + ' ' + u.nombre) + '</a>.</p>' +
+      (u.sinMinimo && !/no publica/.test(u.explica) ? '<p class="sim-uni-aviso">No publica un puntaje mínimo; revisa su convocatoria.</p>' : '') +
+      // La fuente completa vive en el título del enlace (al pasar el mouse) para no llenar la tarjeta de texto
+      '<p class="sim-nota sim-fuente"><a href="' + esc(u.fuente.url) + '" target="_blank" rel="noopener" title="' + esc(u.fuente.nombre + ' (' + u.cita + '), revisada el ' + u.verificado) + '">Fuente oficial</a> · <a href="' + esc(u.pagina) + '" target="_blank" rel="noopener">Más sobre ' + esc(u.art + ' ' + u.nombre) + '</a></p>' +
       (u.metaSeccion && meta() !== u.metaSeccion ? '<button class="btn blanco chico" id="uni-meta" type="button">Usar ' + u.metaSeccion + ' como mi meta por sección</button>' : '') + '</div>';
     else if (id === 'otra') det = '<div class="sim-uni-det"><p>Verás tu puntaje en la escala del College Board: cada parte de la PAA va de 200 a 800. Cada universidad lo usa distinto; revisa su convocatoria.</p></div>';
     return '<div class="sim-uni"><span class="etiqueta" id="uni-t">Tu universidad</span><h3>¿A qué universidad quieres entrar?</h3>' +
@@ -498,7 +578,7 @@
     var bs = CFG.becas || []; if (!bs.length) return '';
     var mt = metaTotal();
     return '<div class="sim-becas"><span class="etiqueta">¿Vas por una beca del 100 %?</span>' +
-      '<p class="sim-nota">Estas becas piden un puntaje mínimo de PAA <b>para postularte</b>. Llegar a él no te da la beca: además piden promedio, admisión, ensayos y entrevistas. Elige tu meta:</p>' +
+      '<p class="sim-nota">El puntaje es el mínimo <b>para postularte</b>; también piden promedio, ensayo y entrevista.</p>' +
       '<ul class="sim-becas-l">' + bs.map(function (b) {
         var sel = b.paa === mt;
         return '<li><span><b>' + esc(b.nombre) + '</b><small>' + esc(b.donde) + ' · PAA ' + esc(b.paaTexto || L.miles(b.paa)) + ' · promedio ' + b.promedio + '+ · <a href="' + esc(b.pagina) + '" target="_blank" rel="noopener">requisitos</a></small></span>' +
@@ -539,8 +619,8 @@
   }
   function metaNota(m) {
     var u = uniInfo();
-    if (u && u.escala === 'total') return 'Cada sección va de 200 a 800. Para ' + esc(laUni(u)) + ' cuenta el total (Lectura y Redacción + Matemáticas): con ' + m + ' por sección llegarías a <b>' + L.miles(L.metaEnEscala(m, u)) + '</b> de 1,600' + (u.minimos ? '; el mínimo es ' + L.miles(u.minimos.total) + '.' : '.');
-    return 'La PAA califica cada sección de 200 a 800. ' + (u ? '' : 'Pregunta en tu universidad el puntaje que piden y ajústalo aquí.');
+    if (u && u.escala === 'total') return 'Total para ' + esc(laUni(u)) + ': <b>' + L.miles(L.metaEnEscala(m, u)) + '</b> de 1,600' + (u.minimos ? ' (mínimo ' + L.miles(u.minimos.total) + ')' : '') + '.';
+    return 'Cada sección va de 200 a 800.' + (u ? '' : ' Ajústalo al puntaje que pide tu universidad.');
   }
   // Puntaje de un resultado como lo ve su universidad: { html corto, detalle } (o null si no aplica)
   function laUni(u) { return u.art + ' ' + u.nombre; }
@@ -702,6 +782,7 @@
       '<h2 class="sim-pf-h">Invita y gana</h2><div id="reco-caja">' + recoHTML(PUNTOS) + '</div>' + regaloHTML() +
       '<h2 class="sim-pf-h">Más de Vorka para ti</h2><div class="sim-pf-lista dos">' + eco.map(fila).join('') + '</div>' +
       '<h2 class="sim-pf-h">Ayuda</h2><div class="sim-pf-lista dos">' +
+        fila({ id: 'pf-tour', i: icono('brujula'), t: 'Ver el recorrido', s: 'Cómo funciona el simulador, en un minuto' }) +
         fila({ href: WA_SOPORTE + '?text=' + encodeURIComponent('Hola Vorka, tengo una duda con mi ' + (CFG.examen ? 'Simulador ' + CFG.examen : 'simulador') + '.'), ext: 1, i: icono('chat'), t: 'Escríbenos por WhatsApp', s: 'Dudas con tu cuenta, tu acceso o tus pagos' }) +
         fila({ href: RUTA + '/resena', i: icono('estrella'), t: 'Deja tu reseña', s: 'Y te regalamos 20 % en otro producto' }) +
         fila({ href: '/legal/terminos/', ext: 1, i: icono('hoja'), t: 'Términos' }) +
@@ -714,6 +795,7 @@
     document.getElementById('pf-lobo').onclick = function () { pantallaLobo(false); };
     document.getElementById('pf-logros').onclick = pantallaLogros;
     document.getElementById('pf-nombre').onclick = editarNombre;
+    document.getElementById('pf-tour').onclick = function () { try { history.replaceState(null, '', RUTA + '/'); } catch (e) { } tourVisto = true; inicio(); window.scrollTo(0, 0); setTimeout(recorrido, 300); };
     conectarReco();
     conectarClara();
   }
@@ -734,6 +816,7 @@
     hoja: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
     candado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     rayo: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+    brujula: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
     grupo: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17 14.6c1.8.5 3 1.9 3.6 4.4"/>',
   };
   function icono(k) { return '<span class="sim-pf-i tr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + TRAZOS[k] + '</svg></span>'; }
@@ -2221,6 +2304,14 @@
     document.body.insertAdjacentHTML('beforeend', '<div class="sim-ptr" id="ptr" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></span></div>');
     return document.getElementById('ptr');
   }
+  // Logo o «Estudiar» desde otra pantalla (perfil, lobito, logros, resultados…): regresa al inicio del simulador.
+  // Si ya está en el inicio, devuelve false y el logo actualiza los datos.
+  function irAlInicio() {
+    if (!B || document.querySelector('.sim-hola')) return false;
+    if (location.hash) try { history.replaceState(null, '', RUTA + '/'); } catch (e) { }
+    inicio(); window.scrollTo(0, 0);
+    return true;
+  }
   function refrescar() {
     if (actualizando || !B || enExamen()) return Promise.resolve();
     actualizando = true;
@@ -2241,7 +2332,15 @@
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // abrir en otra pestaña sigue funcionando
       e.preventDefault();
       if (enExamen()) { var p = document.getElementById('b-pausa'); if (p) p.click(); return; }
+      if (irAlInicio()) return;
       refrescar();
+    });
+    // «Estudiar» de la barra de abajo: también regresa al inicio sin recargar
+    var est = document.querySelector('.sim-tabs a[aria-current="page"]');
+    if (est && !/liga/.test(est.getAttribute('href') || '')) est.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || enExamen()) return;
+      e.preventDefault();
+      if (!irAlInicio()) window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     var UMBRAL = 64, MAX = 96, y0 = null, x0 = 0, tirando = false;
     function soltar() { var p = document.getElementById('ptr'); if (p) { p.style.removeProperty('--y'); p.style.removeProperty('--giro'); p.classList.remove('ver', 'listo'); } }
