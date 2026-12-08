@@ -30,15 +30,16 @@ const RUTAS = ARTICULOS_FINANZAS.map(rutaArticuloFinanzas);
 const TODAS = [RUTA_FINANZAS, ...RUTAS];
 const DOMINIOS_GOOGLE = /googlesyndication|doubleclick|adtrafficquality|adservice\.google|googletagservices|fundingchoices/;
 const AD_ENV = { ADSENSE_CLIENT: 'ca-pub-1234567890123456', ADSENSE_SLOTS: 'intro:1111111111,mitad:2222222222,final:3333333333,indice:4444444444' };
-// Fuentes oficiales permitidas en esta sección (tema de dinero: solo autoridades y leyes)
-const OFICIALES = /^https:\/\/(comparador\.banxico\.org\.mx|www\.banxico\.org\.mx|www\.diputados\.gob\.mx|revista\.condusef\.gob\.mx|www\.gob\.mx\/(condusef|profedet|profeco|cms)|dof\.gob\.mx|www\.inegi\.org\.mx|gaceta\.diputados\.gob\.mx)\//;
+// Fuentes oficiales permitidas en esta sección (tema de dinero: solo autoridades y leyes; en la guía de fraude por WhatsApp,
+// también las páginas de ayuda de la propia plataforma, que son la fuente reconocida para recuperar una cuenta)
+const OFICIALES = /^https:\/\/(comparador\.banxico\.org\.mx|www\.banxico\.org\.mx|www\.diputados\.gob\.mx|revista\.condusef\.gob\.mx|www\.condusef\.gob\.mx\/documentos|www\.gob\.mx\/(condusef|profedet|profeco|cms)|dof\.gob\.mx|sidof\.segob\.gob\.mx|www\.inegi\.org\.mx|gaceta\.diputados\.gob\.mx|faq\.whatsapp\.com|about\.fb\.com\/ltam\/news)\//;
 
 describe('Vorka Learn › Finanzas personales', () => {
-  it('ocho artículos con URL única en /learn/finanzas/', () => {
-    expect(ARTICULOS_FINANZAS).toHaveLength(8);
-    expect(new Set(RUTAS).size).toBe(8);
+  it('nueve artículos con URL única en /learn/finanzas/', () => {
+    expect(ARTICULOS_FINANZAS).toHaveLength(9);
+    expect(new Set(RUTAS).size).toBe(9);
     for (const r of RUTAS) expect(r).toMatch(/^\/learn\/finanzas\/[a-z0-9-]+\/$/);
-    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(8);
+    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(9);
   });
 
   it('cada artículo responde 200 con title ≤ 60, description ≤ 155, canonical, OG de artículo y un solo H1', async () => {
@@ -100,7 +101,8 @@ describe('Vorka Learn › Finanzas personales', () => {
     const esperado = { 'como-funciona-una-tarjeta-de-credito': '/learn/finanzas/como-salir-de-deudas/', 'como-prestar-dinero-a-un-familiar-o-amigo': '/tienda/cuentas/',
       'como-organizar-una-tanda': '/learn/finanzas/como-prestar-dinero-a-un-familiar-o-amigo/', 'como-salir-de-deudas': '/tienda/cuentas/',
       'como-ahorrar-si-eres-joven': '/tienda/clara/', 'aguinaldo-cuanto-te-toca': '/tienda/clara/',
-      'buen-fin-como-comprar-sin-endeudarte': '/tienda/clara/', 'como-hacer-un-presupuesto-personal': '/tienda/clara/' };
+      'buen-fin-como-comprar-sin-endeudarte': '/tienda/clara/', 'como-hacer-un-presupuesto-personal': '/tienda/clara/',
+      'fraude-por-whatsapp': '/learn/finanzas/como-funciona-una-tarjeta-de-credito/' };
     for (const x of ARTICULOS_FINANZAS) {
       const main = principal(await (await pedir(rutaArticuloFinanzas(x))).text());
       const finales = main.match(/<aside class="lr-final"[\s\S]*?<\/aside>/g) || [];
@@ -178,6 +180,9 @@ describe('Vorka Learn › Finanzas personales', () => {
     expect(360 / 2).toBe(180); expect(960 / 9600).toBe(0.1); expect(12 * 960).toBe(11520);
     expect(9600 * 0.5).toBe(4800); expect(3000 + 2400 + 1200 + 300 + 180).toBe(7080); expect(7080 - 4800).toBe(2280);
     for (const txt of ['2 × $4,800 = <b>$9,600</b>', '$260 = <b>$9,600</b>', '$9,600 − $9,600 = <b>$0</b>', '12 × $960 = <b>$11,520</b>', '50 % de $9,600 = <b>$4,800</b>', '$180 = <b>$7,080</b>', '$7,080 − $4,800 = <b>$2,280</b>']) expect(t).toContain(txt);
+    // Fraude por WhatsApp: anticipo del 10 % de $20,000 = $2,000; más un «seguro» de $1,500 = $3,500
+    expect(20000 * 0.10).toBe(2000); expect(2000 + 1500).toBe(3500);
+    for (const txt of ['10 % de $20,000 = <b>$2,000</b>', '$2,000 + $1,500 = <b>$3,500</b>']) expect(t).toContain(txt);
     for (const txt of ['= <b>$400</b>', '= <b>$2,400</b>', '= <b>$600</b>', '= <b>$9,000</b>', '= <b>$18,000</b>']) expect(t).toContain(txt);
   });
 

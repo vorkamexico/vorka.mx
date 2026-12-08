@@ -83,6 +83,17 @@ const F = {
   condusefRumbo: { nombre: 'CONDUSEF, revista Proteja su Dinero: Bolsillo con rumbo, cómo administrar tu dinero a distancia (agosto de 2026)', url: 'https://revista.condusef.gob.mx/presupuesto/2026/08/bolsillo-con-rumbo/' },
   condusefApriete: { nombre: 'CONDUSEF, revista Proteja su Dinero: Antes de que la deuda apriete (noviembre de 2026)', url: 'https://revista.condusef.gob.mx/presupuesto/2026/11/antes-de-que-la-deuda-apriete/' },
   condusefOrganiza: { nombre: 'CONDUSEF, revista Proteja su Dinero: Organiza y ahorra (marzo de 2026)', url: 'https://revista.condusef.gob.mx/presupuesto/presupuestos/2026/03/organiza-y-ahorra/' },
+  // Fraude por WhatsApp (revisadas el 8 de diciembre de 2026). Además de CONDUSEF, se citan las páginas de ayuda de la
+  // propia plataforma (WhatsApp y Meta), que son la fuente reconocida para recuperar una cuenta, y el DOF (089).
+  condusefAlerta138: { nombre: 'CONDUSEF: Alerta, actualización sobre el modus operandi de los suplantadores de instituciones financieras (noviembre de 2026)', url: 'https://www.condusef.gob.mx/documentos/prensa/ALERTA%20Modus%20operandi%20138.pdf' },
+  condusefCom90: { nombre: 'CONDUSEF: Comunicado 090, CONDUSEF y SEPROBAN unen esfuerzos para fortalecer el combate al fraude financiero (18 de junio de 2026)', url: 'https://www.condusef.gob.mx/documentos/prensa/Comunicado%2090.pdf' },
+  condusefPortal: { nombre: 'CONDUSEF: Portal de Fraudes Financieros (gob.mx)', url: 'https://www.gob.mx/condusef/acciones-y-programas/portal-de-fraudes-financieros' },
+  waSospechosos: { nombre: 'Servicio de ayuda de WhatsApp: Información acerca de mensajes sospechosos y fraudes', url: 'https://faq.whatsapp.com/2286952358121083/?locale=es_LA' },
+  waRecuperar: { nombre: 'Servicio de ayuda de WhatsApp: Cómo recuperar una cuenta comprometida', url: 'https://faq.whatsapp.com/1131652977717250/?locale=es_LA' },
+  waDosPasos: { nombre: 'Servicio de ayuda de WhatsApp: Cómo administrar los ajustes de la verificación en dos pasos', url: 'https://faq.whatsapp.com/1920866721452534/?locale=es_LA' },
+  metaEstafas: { nombre: 'Meta: Nuevas herramientas de WhatsApp y consejos para evitar estafas por mensajes (5 de agosto de 2025)', url: 'https://about.fb.com/ltam/news/2025/08/nuevas-herramientas-de-whatsapp-y-consejos-para-evitar-estafas-por-mensajes/' },
+  dofExtorsion: { nombre: 'Diario Oficial de la Federación: Acuerdo por el que se establecen la organización, integración y el funcionamiento del Centro de Atención a Denuncias por el Delito de Extorsión (2026; número 089)', url: 'https://sidof.segob.gob.mx/notas/docFuente/5802180' },
+  sspcCiberguia: { nombre: 'Secretaría de Seguridad y Protección Ciudadana: Ciberguía 2.0 (reportes al 088)', url: 'https://www.gob.mx/cms/uploads/attachment/file/805352/ciberguia-2-12-22_.pdf' },
 };
 
 // ---------- piezas ----------
@@ -90,7 +101,7 @@ const F = {
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
 <p class="gu-ej-p">${titulo}</p>${html}</div>`;
 const r = slug => `${RUTA_FINANZAS}${slug}/`;
-const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal' };
+const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal', fraude: 'fraude-por-whatsapp' };
 
 // Llamados finales (uno por artículo). Cuentas se describe con lo que de verdad hace (src/cuentas.js y /legal/cuentas/).
 const final = (etiqueta, t, d, href, boton) => `<aside class="lr-final" aria-label="${esc(etiqueta)}"><p><b class="lr-final-t">${t}</b>${d}</p>
@@ -142,6 +153,10 @@ const LLAMADO = {
   deudas: llamadoGuia({ titulo: '¿Ya traes un saldo que no alcanzas a liquidar?',
     texto: 'Si tu tarjeta ya se volvió una deuda, te explicamos cómo ordenarla, negociar con tu banco y cuidar tu historial, paso a paso.',
     href: r(S.deudas), boton: 'Lee: cómo salir de deudas' }),
+  // Ningún producto de Vorka protege contra fraudes: el siguiente paso útil es revisar el estado de cuenta (cargos no reconocidos)
+  tarjeta: llamadoGuia({ titulo: '¿Tienes tarjeta de crédito?',
+    texto: 'Revisar tu estado de cuenta cada mes es la forma más rápida de detectar un cargo que no hiciste. Te explicamos qué dice cada dato y cómo reclamar a tiempo.',
+    href: r(S.tarjeta), boton: 'Lee: cómo funciona una tarjeta de crédito' }),
   // Cuentas no organiza tandas: el siguiente paso útil es la guía de préstamos entre conocidos
   prestar: llamadoGuia({ titulo: '¿También te piden prestado?',
     texto: 'Una tanda y un préstamo entre conocidos tienen el mismo reto: acuerdos claros y por escrito. Te explicamos cómo prestar sin perder la relación.',
@@ -150,6 +165,119 @@ const LLAMADO = {
 
 // ---------- los artículos ----------
 export const ARTICULOS_FINANZAS = [
+  // =============== 9. Fraude por WhatsApp (guía; sin producto) ===============
+  // Revisada el 8 de diciembre de 2026: alerta de CONDUSEF sobre el modus operandi de los suplantadores (noviembre de 2026),
+  // comunicado 090 de CONDUSEF (junio de 2026, herramienta «Consulta y Reporta» y alza de reclamaciones entre jóvenes de
+  // 18 a 29 años), Portal de Fraudes Financieros, páginas de ayuda de WhatsApp (mensajes sospechosos, cuenta comprometida,
+  // verificación en dos pasos), consejos de Meta (agosto de 2025), regla 3.4 de Banxico (cargos no reconocidos en tarjeta
+  // de crédito), Ciberguía de la SSPC (088) y el acuerdo del DOF del Centro de Atención a Denuncias por Extorsión (089).
+  // La palabra clave familiar, los guiones para copiar y el orden de los pasos son consejo nuestro y se dice así.
+  {
+    slug: S.fraude, llamado: 'tarjeta', actualizado: '2026-12-08', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Fraude por WhatsApp: cómo saber si es estafa y qué hacer',
+    descripcion: 'Aprende a detectar un fraude por WhatsApp en segundos, recupera tu cuenta si te la robaron y sabe a quién llamar si ya pagaste.',
+    h1: 'Fraude por WhatsApp: cómo saber si es una estafa y qué hacer si ya caíste',
+    lead: 'Casi todas las estafas por WhatsApp te piden una de tres cosas: dinero, un código o tus datos, y siempre con prisa. Si un mensaje junta prisa con cualquiera de esas tres, detente y verifica por otro canal antes de contestar. Aquí tienes las señales, las estafas más comunes en México, mensajes listos para copiar y qué hacer paso a paso si ya te robaron la cuenta o ya transferiste.',
+    secciones: [
+      { h2: '¿Cómo saber si es una estafa por WhatsApp?', html: caja('Lo esencial', ul([
+          'Nunca compartas el código de 6 dígitos que te llega por SMS: con él se roban tu cuenta.',
+          'Si alguien conocido te pide dinero desde un número nuevo, llámale al número de siempre antes de pagar.',
+          'Ningún crédito legítimo te pide un depósito antes de prestarte.',
+          'Si ya transferiste o diste datos, llama a tu banco ya, al número de tu tarjeta o de su app.',
+        ]))
+        + p('CONDUSEF lo resume así: <b>nada es tan urgente que debas resolverlo en menos de dos segundos</b>. La prisa es la herramienta principal del estafador, porque no te deja pensar ni verificar.')
+        + p('Y no es cosa solo de adultos mayores. Entre enero y mayo de 2026, las reclamaciones por posible fraude ante CONDUSEF crecieron cerca de <b>20 % entre jóvenes de 18 a 29 años</b>.')
+        + tabla(['Señal', 'Cómo se ve en el chat'], [
+          ['Te apuran', '«Es urgente», «en 5 minutos se bloquea tu cuenta», «solo hoy».'],
+          ['Te piden un código, NIP o contraseña', '«Te llegó un código por error, ¿me lo pasas?».'],
+          ['Te piden dinero por adelantado', 'Para liberar un préstamo, un premio, un envío o un pago de trabajo.'],
+          ['Número desconocido que dice ser alguien que conoces', '«Hola, soy yo, cambié de número».'],
+          ['Te mandan una liga o una app', '«Entra aquí para aclarar el cargo» o «descarga esta app para cobrar».'],
+          ['La oferta es demasiado buena', 'Mucho dinero por pocas horas de trabajo, premios de concursos en los que no participaste.'],
+        ], 'Señales tomadas de CONDUSEF y del Servicio de ayuda de WhatsApp. Basta una para detenerte y verificar.') },
+
+      { h2: '¿Cuáles son las estafas por WhatsApp más comunes?', html: tabla(['Estafa', 'Cómo funciona', 'Qué hacer'], [
+          ['«Cambié de número»', 'Alguien se hace pasar por tu mamá, un amigo o tu jefe y te pide dinero por una emergencia.', 'Llama o haz videollamada al número que ya tenías guardado.'],
+          ['El código de verificación', 'Te dicen que te mandaron un código por error y te lo piden. Con él abren tu WhatsApp en otro celular.', 'No lo compartas con nadie, ni con «soporte».'],
+          ['Falso banco', 'Te avisan de un cargo que no reconoces y te piden datos o que entres a una liga para «cancelarlo».', 'Cuelga o no contestes; llama tú al número de tu tarjeta.'],
+          ['Préstamo con anticipo', 'Usan el nombre y un logo parecido al de una financiera real y piden un depósito para «liberar» el crédito.', 'No deposites. Revisa la institución en el SIPRES de CONDUSEF.'],
+          ['Trabajo fácil', 'Te pagan por dar likes o reseñas y luego piden un depósito para seguir o para cobrar.', 'Si para cobrar tienes que pagar, es estafa.'],
+          ['Premio o depósito sorpresa', 'Ganaste algo o te depositaron por error y tienes que entrar a una liga o devolver dinero.', 'Si no participaste, no ganaste. No abras la liga.'],
+          ['Grupo desconocido', 'Te agregan a un grupo de inversiones o de «ganancias» con gente que no conoces.', 'Sal del grupo y repórtalo.'],
+        ])
+        + ejemplo('Diego tiene 22 años y necesita $20,000 para arreglar su moto. Por WhatsApp le ofrecen un préstamo «aprobado sin buró» con el logo de una financiera conocida, pero antes le piden un depósito de apertura. ¿Cuánto pierde si paga?', ul([
+            'Lo que le piden: 10 % de $20,000 = <b>$2,000</b>, a una cuenta a nombre de una persona.',
+            'Lo que recibe: <b>$0</b>. CONDUSEF explica que en esta estafa suelen pedir alrededor del 10 % del crédito y luego desaparecen.',
+            'Si después le inventan un «seguro» de $1,500 para liberar el dinero, la pérdida sube a $2,000 + $1,500 = <b>$3,500</b>.',
+          ]))
+        + p('CONDUSEF lo dice sin rodeos: <b>ninguna institución financiera te pide dinero para otorgarte un crédito</b>. Las comisiones de apertura se incluyen en los pagos y no se cobran antes de que recibas el préstamo.') },
+
+      { h2: '¿Qué hago si un familiar me pide dinero desde un número nuevo?', html: p('Meta, la empresa dueña de WhatsApp, recomienda tres pasos: pausa, duda y verifica. Antes de transferir, llama o haz videollamada al número que esa persona usa de siempre. Si no contesta, pregúntale a alguien que esté con ella.')
+        + p('Mientras tanto, puedes contestar algo así (guion nuestro, cópialo):')
+        + caja('Para copiar', p('«Claro que te ayudo. Antes márcame tantito desde tu número de siempre o mándame una videollamada, que andan muchas estafas.»'))
+        + p('Una persona real entiende y te marca. Un estafador pone pretextos: que no tiene saldo, que no puede hablar, que no hay tiempo. Consejo nuestro: acuerden en familia una palabra clave que solo ustedes sepan y pídanla siempre que alguien pida dinero por chat.') },
+
+      { h2: '¿Por qué nunca debes compartir el código de verificación de WhatsApp?', html: p('El código de 6 dígitos que llega por SMS o llamada sirve para abrir tu cuenta en un celular nuevo. Quien lo tenga puede entrar a tu WhatsApp, escribirle a tus contactos como si fueras tú y pedirles dinero. CONDUSEF recomienda no compartir códigos de seguridad, contraseñas, NIP ni claves temporales, <b>aunque la solicitud parezca venir de personal autorizado</b>.')
+        + p('Para que un código robado no baste, activa la verificación en dos pasos. Te toma dos minutos. Esta es la ruta que da la ayuda de WhatsApp para Android; en iPhone, Ajustes está en la barra de abajo:')
+        + ol([
+          ['Abre Ajustes', 'En los tres puntos de arriba, entra a Ajustes, luego a Cuenta y después a Verificación en dos pasos.'],
+          ['Actívala', 'Toca la opción para activarla.'],
+          ['Crea tu contraseña o PIN', 'Usa uno que no sea tu fecha de nacimiento ni el mismo de tu banco.'],
+          ['Agrega un correo', 'Registra un correo al que sí tengas acceso, para recuperar la verificación si la olvidas.'],
+        ]) },
+
+      { h2: 'Me hackearon WhatsApp y piden dinero: ¿qué hago?', html: p('Estos son los pasos del Servicio de ayuda de WhatsApp para recuperar una cuenta comprometida, en el orden en que conviene hacerlos:')
+        + ol([
+          ['Vuelve a iniciar sesión con tu número', 'Abre WhatsApp en tu celular, ingresa tu número y escribe el código de 6 dígitos que te llegue. En cuanto lo haces, se cierra la sesión de la otra persona.'],
+          ['Si te pide un PIN que no conoces', 'Significa que quien te robó la cuenta activó la verificación en dos pasos. WhatsApp indica que esperes 7 días y vuelvas a intentarlo.'],
+          ['Si ya no tienes tu chip', 'Pide a tu compañía telefónica un chip de reposición con el mismo número.'],
+          ['Avisa a tus contactos', 'WhatsApp recomienda avisar a familia y amigos, porque esa persona puede hacerse pasar por ti en chats y grupos. Hazlo por otra red, por SMS o desde el celular de alguien más.'],
+          ['Activa la verificación en dos pasos', 'En cuanto recuperes la cuenta, para que no vuelva a pasar.'],
+        ])
+        + nota('WhatsApp advierte que reportar tu cuenta comprometida antes de intentar recuperarla puede hacer que la bloqueen. Primero intenta recuperarla.')
+        + caja('Mensaje para tus contactos, para copiar', p('«Me robaron mi WhatsApp. Si les llega un mensaje mío pidiendo dinero o un código, no soy yo: no depositen ni contesten. Ya estoy recuperando la cuenta y les aviso cuando quede.»')) },
+
+      { h2: 'Ya transferí o di mis datos: ¿cómo recuperar mi dinero de una estafa?', html: p('Actúa en minutos, no en días. Consejo nuestro sobre el orden:')
+        + ol([
+          ['Llama a tu banco', 'Al número de tu tarjeta, de su app o de su sitio oficial, nunca al que te dieron en el chat. Pide bloquear la tarjeta o la cuenta y reporta la operación.'],
+          ['Pide un folio', 'Anota el folio, la fecha, la hora y el nombre de quien te atendió.'],
+          ['Cambia tus claves', 'La de tu banca en línea y la de tu correo, sobre todo si las escribiste en una liga.'],
+          ['Guarda la evidencia', 'Capturas del chat, número que te escribió, liga, comprobante de la transferencia con su clave de rastreo y cuenta destino.'],
+          ['Si el banco no resuelve', 'Presenta tu queja ante CONDUSEF con el folio del banco y tu evidencia.'],
+          ['Denuncia', 'Ante la fiscalía de tu estado. Para orientación sobre delitos en internet, la SSPC indica reportar al 088.'],
+        ])
+        + p('Hay una diferencia importante. Si ves un <b>cargo que no hiciste</b> en tu tarjeta de crédito, la regla 3.4 de Banxico dice que, si lo reportas dentro de los <b>90 días naturales</b>, el banco debe abonarte el monto a más tardar el segundo día hábil, salvo que compruebe que la operación fue correcta.')
+        + p('Si <b>tú hiciste la transferencia</b> porque te engañaron, recuperarla es más difícil, porque la operación la autorizaste tú. Aun así, repórtala de inmediato: entre más rápido avises, más opciones tiene tu banco de actuar. Desconfía de quien te ofrezca «recuperar tu dinero» a cambio de un pago; es la misma estafa por segunda vez.') },
+
+      { h2: '¿Dónde reportar un fraude por WhatsApp?', html: tabla(['Qué pasó', 'Dónde reportarlo'], [
+          ['Te llegó un mensaje sospechoso', 'En el chat: reporta, bloquea y borra, como indica WhatsApp.'],
+          ['Te escribieron o llamaron de un número que se hizo pasar por un banco', 'En la herramienta «Consulta y Reporta» del portal de CONDUSEF. También sirve para revisar si un número ya tiene reportes.'],
+          ['Una liga, página o perfil falso', `En el ${ext('https://phpapps.condusef.gob.mx/fraudes_financieros/index.php', 'Portal de Fraudes Financieros')} de CONDUSEF.`],
+          ['Te ofrecieron un crédito', `Revisa si la institución existe en el ${ext('https://webapps.condusef.gob.mx/SIPRES/jsp/pub/index.jsp', 'SIPRES')} de CONDUSEF antes de dar datos.`],
+          ['Perdiste dinero', 'Primero tu banco; si no resuelve, CONDUSEF; y denuncia ante la fiscalía de tu estado.'],
+          ['Te amenazan o te piden dinero a cambio de no hacerte daño', 'Al 089, la línea nacional para denunciar extorsión. Si hay riesgo inmediato, al 911.'],
+        ], 'Que un número no tenga reportes en la herramienta de CONDUSEF no prueba que sea seguro: solo aparecen los números que alguien ya reportó.') },
+
+      { h2: 'Lista para blindar tu WhatsApp hoy', html: ul([
+          'Verificación en dos pasos activada, con un correo de recuperación.',
+          'Una palabra clave acordada con tu familia para pedir o mandar dinero.',
+          'El número de tu banco guardado en tus contactos, sacado de tu tarjeta o de su app.',
+          'Notificaciones de movimientos activadas en la app de tu banco.',
+          'Ningún código, NIP ni contraseña compartido por chat, con nadie.',
+          'Tus padres o abuelos ya leyeron esta lista: mándasela.',
+        ]) },
+    ],
+    faq: [
+      { p: '¿Cómo saber si es una estafa por WhatsApp?', r: 'Sospecha si te apuran, si te piden un código, NIP, contraseña o dinero por adelantado, si un conocido te escribe desde un número nuevo o si te mandan una liga para cobrar o aclarar algo. Verifica siempre por otro canal antes de contestar o pagar.' },
+      { p: 'Me hackearon WhatsApp y piden dinero, ¿qué hago?', r: 'Vuelve a iniciar sesión con tu número y el código de 6 dígitos para cerrar la sesión del intruso. Si te pide un PIN que no conoces, WhatsApp indica esperar 7 días. Mientras, avisa a tus contactos por otro medio que no depositen.' },
+      { p: '¿Para qué sirve el código de verificación de WhatsApp?', r: 'Para abrir tu cuenta en un celular nuevo. Por eso nadie debe pedírtelo: quien lo tenga puede tomar tu WhatsApp. Activa la verificación en dos pasos para que el código solo no baste.' },
+      { p: '¿Cómo recuperar mi dinero de una estafa?', r: 'Llama a tu banco de inmediato al número oficial, pide bloquear y reportar la operación, guarda el folio y la evidencia, y si no resuelve presenta tu queja ante CONDUSEF. No hay garantía de recuperarlo, sobre todo si tú autorizaste la transferencia, pero avisar rápido aumenta las opciones.' },
+      { p: '¿Dónde denunciar un fraude por WhatsApp?', r: 'Reporta el número en la herramienta de CONDUSEF y denuncia ante la fiscalía de tu estado. La SSPC orienta sobre delitos en internet en el 088, y las amenazas o extorsiones se denuncian en el 089.' },
+    ],
+    fuentes: [F.condusefAlerta138, F.condusefCom90, F.condusefPortal, F.waSospechosos, F.waRecuperar, F.waDosPasos, F.metaEstafas, F.banxicoReglas, F.sspcCiberguia, F.dofExtorsion],
+    relacionadas: [S.tarjeta, S.deudas, S.prestar],
+  },
+
   // =============== 1. Tarjeta de crédito ===============
   {
     slug: S.tarjeta, llamado: 'deudas',
