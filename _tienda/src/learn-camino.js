@@ -50,6 +50,8 @@
 //    compra «Proceso para rentar casa o departamento» y Revista del Consumidor 428; CONDUSEF sobre fraudes en rentas, y
 //    Guardia Nacional CERT-MX) se revisó el 6 de diciembre de 2026. La renta entre particulares la regula el código civil
 //    de cada estado y la guía lo dice.
+//    La de la entrevista de trabajo sin experiencia (Ley Federal del Trabajo, artículos 3o., 24, 39-A, 90 y 133; tabla de
+//    salarios mínimos 2026 de la CONASAMI; Portal del Empleo; Guardia Nacional CERT-MX) se revisó el 9 de diciembre de 2026.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -174,10 +176,13 @@ const F = {
   profecoRevista428: { nombre: 'PROFECO, Revista del Consumidor 428: vender, comprar o rentar un inmueble (octubre de 2012)', url: 'https://bibliotecadelconsumidor.profeco.gob.mx/media/revistas/RC-428%20Octubre%202012.pdf' },
   condusefRentar: { nombre: 'CONDUSEF: ¿Buscas rentar?, ¡cuídate de un fraude! (17 de julio de 2020)', url: 'https://www.gob.mx/condusef/articulos/97865' },
   gnVictima: { nombre: 'Guardia Nacional, CERT-MX: Recomendaciones en caso de ser víctima de un ciberdelito (2 de julio de 2024)', url: 'https://www.gob.mx/gncertmx/articulos/recomendaciones-en-caso-de-ser-victima-de-un-ciberdelito' },
+  // Entrevista de trabajo sin experiencia (revisadas el 9 de diciembre de 2026)
+  lftEntrevista: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 3o., 24, 39-A, 90 y 133, fracciones I, III y XIV), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+  conasamiMin: { nombre: 'CONASAMI: Tabla de salarios mínimos generales y profesionales 2026 (vigentes desde el 1 de enero de 2026)', url: 'https://www.gob.mx/cms/uploads/attachment/file/1041076/Tabla_de_Salarios_M_nimos_2026.pdf' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -303,6 +308,13 @@ const LLAMADO = {
     puntos: ['El resumen de tu mes, para ver cuánto te queda después de la renta y los servicios.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago.', 'Con Clara Pro: metas de ahorro con fecha, por ejemplo para juntar tu depósito, y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
     nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
+  // Tú en Vorka para quien prepara su primera entrevista: historias reales que contar (mismos datos que «tuEnVorka»)
+  tuEnVorkaEntrevista: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
+    titulo: '¿Te faltan historias para contar en tu entrevista?',
+    texto: 'Para jóvenes de 16 a 29 años que quieren aprender construyendo proyectos sociales reales, con mentoría.',
+    puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
+    nota: 'Tú en Vorka es un programa de voluntariado de Vorka México: no es una bolsa de trabajo ni da apoyo económico.',
+    href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
     href: r(S.carrera), boton: 'Lee: cómo elegir carrera' }),
@@ -1641,9 +1653,133 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.ccfRenta, F.profecoRenta, F.profecoRevista428, F.condusefRentar, F.gnVictima, F.lfpcInmuebles],
     relacionadas: [S.papeles, S.seguro, S.afore],
   },
+  // =============== 19. Entrevista de trabajo sin experiencia (Tú en Vorka) ===============
+  // Revisada el 9 de diciembre de 2026: Ley Federal del Trabajo (texto vigente, reforma DOF 14-05-2026: artículos 3o., 24,
+  // 39-A, 90 y 133, fracciones I, III y XIV), tabla de salarios mínimos 2026 de la CONASAMI (315.04 pesos diarios en la
+  // zona general y 440.87 en la Zona Libre de la Frontera Norte), Portal del Empleo y Guardia Nacional CERT-MX (088 y
+  // evidencia). El aumento de 2027 se anunció el 7 de diciembre de 2026 pero no estaba publicado en el DOF al revisar:
+  // la guía no da el monto nuevo y lo dice. Las fórmulas de respuesta, la lista de qué llevar, los mensajes y las
+  // preguntas para el final son consejo nuestro y se dicen así. El ejemplo de sueldos es inventado y está marcado.
+  {
+    slug: S.entrevista, llamado: 'tuEnVorkaEntrevista', actualizado: '2026-12-09', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Entrevista de trabajo sin experiencia: qué responder',
+    descripcion: 'Prepara tu primera entrevista en una tarde: qué responder a «háblame de ti», cuánto pedir de sueldo, qué llevar y qué mensaje mandar después.',
+    h1: 'Entrevista de trabajo sin experiencia: cómo prepararte y qué responder',
+    lead: 'Si nunca has trabajado, en la entrevista te toca demostrar tres cosas: <b>que eres responsable, que aprendes rápido y que de verdad quieres el puesto</b>. Lo logras con ejemplos de la escuela, de tu casa o de lo que haces por tu cuenta. Con esta guía te preparas en una tarde: respuestas para las preguntas que siempre hacen, cuánto pedir de sueldo y qué no te pueden pedir a ti.',
+    secciones: [
+      { h2: '¿Cómo prepararse para una entrevista de trabajo sin experiencia?', html: caja('Lo esencial', ul([
+          'Lleva <b>tres historias tuyas</b> listas para contar: un problema que resolviste, algo que terminaste y algo que aprendiste rápido.',
+          'Contesta «háblame de ti» en <b>menos de un minuto</b>: quién eres hoy, una prueba y por qué este puesto.',
+          'Antes de ir, busca cuánto pagan <b>cinco vacantes parecidas</b> en tu ciudad para saber qué pedir.',
+          'Nadie puede cobrarte por contratarte: la Ley Federal del Trabajo lo prohíbe (artículo 133, fracción III).',
+        ]))
+        + p('Este plan es consejo nuestro y te toma unas tres horas. Hazlo el día anterior, no la mañana de la entrevista.')
+        + ol([
+          ['Lee la vacante con pluma en mano', 'Subraya las tres cosas que más repiten: puntualidad, trato con clientes, manejo de Excel, trabajo en equipo. Tus respuestas van a girar alrededor de esas tres.'],
+          ['Investiga la empresa 15 minutos', 'Qué vende, dónde está, cómo habla en sus redes y qué dicen sus reseñas. Con eso contestas «¿por qué quieres trabajar aquí?» sin sonar a copia.'],
+          ['Junta tus tres historias', 'Cuéntalas así: qué pasaba, qué hiciste tú y qué salió. Sirven proyectos de la escuela, el negocio de tu familia, cuidar a tus hermanos, un torneo, un voluntariado o vender algo por tu cuenta.'],
+          ['Escribe tus respuestas y dilas en voz alta', 'Usa las preguntas de abajo. Grábate con el celular dos veces: la segunda ya suena más natural. No te las aprendas palabra por palabra.'],
+          ['Deja listo todo lo de mañana', 'Ropa, documentos, ruta y hora de salida. Si es en línea, prueba la videollamada con alguien.'],
+        ]) },
+
+      { h2: '¿Qué responder en «háblame de ti» si no tengo experiencia?', html: p('Es casi siempre la primera pregunta y marca el tono de lo demás. Quieren ver si te sabes presentar en orden, no tu biografía. Esta fórmula de tres partes es consejo nuestro:')
+        + caja('Plantilla para llenar', p('«Soy <b>[nombre]</b>, tengo <b>[edad]</b> años y <b>[estudio / terminé]</b> <b>[escuela o nivel]</b>. <b>[Una prueba: algo que hiciste y qué salió]</b>. Me interesa este puesto porque <b>[algo concreto de la vacante o de la empresa]</b> y quiero <b>[lo que quieres aprender o aportar]</b>.»'))
+        + p('Así suena ya llena, para un puesto de atención en una tienda:')
+        + caja('Ejemplo inventado', p('«Soy Diego, tengo 19 años y estudio la prepa abierta en las tardes. Los fines de semana ayudo en la papelería de mi tía: atiendo, cobro y hago el corte de caja, y en temporada de regreso a clases sacamos los pedidos de listas escolares sin errores. Me interesa este puesto porque es de atención a clientes, que es lo que más me gusta, y quiero aprender a manejar un punto de venta más grande.»'))
+        + p('Dura unos 40 segundos. Si te quedas en blanco, regresa a la estructura: <b>hoy, prueba, por qué aquí</b>.') },
+
+      { h2: '¿Qué preguntas hacen en una entrevista de trabajo por primera vez?', html: p('Estas son las que más aparecen cuando la gente busca cómo prepararse. Las respuestas de ejemplo son consejo nuestro: cámbialas por lo que tú de verdad hiciste, porque te pueden pedir detalles.')
+        + tabla(['Pregunta', 'Qué quieren saber', 'Cómo responder sin experiencia'], [
+          ['¿Por qué quieres trabajar aquí?', 'Si investigaste o mandaste CV a todos lados.', 'Menciona algo real de la empresa y júntalo con lo tuyo: «Vi que abren a las 7 y me queda cerca de la escuela; puedo cubrir el turno de la mañana sin faltar a clases».'],
+          ['¿Cuáles son tus fortalezas?', 'Si te conoces y puedes probarlo.', 'Elige dos que pida la vacante y da un ejemplo de cada una. «Soy puntual» no dice nada; «en dos años de prepa no tuve un retardo» sí.'],
+          ['¿Cuál es tu mayor debilidad?', 'Si eres honesto y haces algo al respecto.', 'Una debilidad real que no sea la base del puesto, más lo que ya haces para mejorarla: «Me cuesta hablar frente a mucha gente; por eso me apunto a exponer primero en clase».'],
+          ['¿Por qué deberíamos contratarte?', 'Si entiendes qué necesita el puesto.', 'Repite las tres cosas que subrayaste de la vacante y una prueba tuya para cada una. Cierra con tu disponibilidad.'],
+          ['¿Cómo te ves en cinco años?', 'Si te vas a ir en dos meses.', 'Algo que conecte con el puesto: «Terminando la carrera y con experiencia en ventas; me gustaría crecer aquí si hay oportunidad».'],
+          ['Cuéntame de un problema que resolviste', 'Cómo reaccionas bajo presión.', 'Usa una de tus tres historias: qué pasaba, qué hiciste tú y qué salió. Habla en primera persona.'],
+          ['¿Qué horario tienes disponible?', 'Si encajas en los turnos.', 'Di la verdad con días y horas. Si estudias, llévalo escrito para no comprometerte a algo que no puedes cumplir.'],
+        ])
+        + p('Si no sabes algo, dilo y muestra cómo lo aprenderías: «No he usado ese sistema, pero aprendí Canva solo con videos en una semana». Eso suma más que inventar.') },
+
+      { h2: '¿Qué contestar en pretensiones salariales sin experiencia?', html: p('«Lo que ustedes me den» suele terminar en el sueldo más bajo. Llega con un <b>rango</b> que puedas explicar. Este método es consejo nuestro:')
+        + ol([
+          ['Busca cinco vacantes iguales en tu ciudad', `En el ${ext('https://www.empleo.gob.mx/', 'Portal del Empleo')} del gobierno y en bolsas de trabajo muchas vacantes traen el sueldo. Anota cinco del mismo puesto.`],
+          ['Saca el promedio', 'Suma los cinco sueldos y divide entre cinco.'],
+          ['Pide un rango alrededor del promedio', 'Ni el más alto ni el más bajo. Si te ofrecen menos, pregunta qué prestaciones tiene el puesto antes de decir que sí o que no.'],
+          ['Pregunta si la cifra es bruta o neta', 'La bruta es antes de impuestos y descuentos; la neta es lo que te llega. Pregúntalo siempre para no comparar peras con manzanas.'],
+        ])
+        + ejemplo('Diego busca trabajo de auxiliar de almacén en su ciudad. Encuentra cinco vacantes que pagan al mes $11,500, $12,000, $12,000, $12,500 y $13,000. ¿Qué pide?', ul([
+            'Suma: $11,500 + $12,000 + $12,000 + $12,500 + $13,000 = <b>$61,000</b>.',
+            'Promedio: $61,000 ÷ 5 = <b>$12,200</b> al mes.',
+            'Su rango: <b>de $12,000 a $12,500</b> al mes.',
+          ])
+          + p('Su respuesta: «Por lo que vi en vacantes parecidas, busco entre $12,000 y $12,500 al mes. ¿Ese monto es bruto o neto, y qué prestaciones tiene el puesto?»'))
+        + p('Hay un piso que ningún sueldo puede romper: el <b>salario mínimo</b> es la cantidad menor que debe recibir en efectivo quien trabaja una jornada (Ley Federal del Trabajo, artículo 90). En 2026 es de <b>$315.04 diarios</b> en la zona general y <b>$440.87</b> en la Zona Libre de la Frontera Norte (CONASAMI). Para 2027 se anunció un aumento desde el 1 de enero; al revisar esta guía todavía no estaba publicado en el Diario Oficial, así que confirma ahí el monto nuevo.') },
+
+      { h2: '¿Qué llevar a una entrevista de trabajo?', html: p('Esta lista es consejo nuestro. Revísala la noche anterior:')
+        + ul([
+          '<b>Dos copias impresas de tu CV</b>, aunque ya lo hayas mandado. Si todavía no lo tienes, ' + a(r(S.cv), 'hazlo con esta guía') + '.',
+          '<b>Tu identificación</b> y los papeles que te hayan pedido. Los que te van a pedir al contratarte están en ' + a(r(S.papeles), 'papeles para tu primer empleo') + '.',
+          '<b>Pluma y una hoja</b> con tus tres historias y tus preguntas para el final.',
+          '<b>Celular cargado</b> y en silencio.',
+          '<b>Ropa limpia, un poco más formal</b> de lo que usan quienes ya trabajan ahí. Si no sabes, pregunta al agendar: «¿Hay algún código de vestimenta?».',
+          '<b>Llegar 10 minutos antes</b>. Calcula la ruta con tiempo de sobra.',
+        ])
+        + caja('Si la entrevista es por videollamada', ul([
+          'Prueba la plataforma un día antes con alguien de tu casa.',
+          'Luz de frente, no detrás de ti; cámara a la altura de los ojos.',
+          'Revisa que tu nombre de usuario y tu foto de perfil sean presentables.',
+          'Ten tu CV abierto en otra ventana y audífonos a la mano.',
+        ])) },
+
+      { h2: '¿Qué preguntar al final de una entrevista de trabajo?', html: p('Casi siempre cierran con «¿tienes alguna pregunta?». Decir «no» te hace ver con poco interés. Copia dos o tres de estas, que son consejo nuestro:')
+        + ul([
+          '«¿Cómo es un día normal en este puesto?»',
+          '«¿Qué esperan que logre en el primer mes?»',
+          '«¿Cuál es el horario, y cuáles son los días de descanso?»',
+          '«¿Qué prestaciones tiene el puesto y cómo sería el contrato?»',
+          '«¿Cuándo me darían una respuesta?»',
+        ])
+        + p('La última es la más útil: te dice cuándo mandar tu mensaje de seguimiento.') },
+
+      { h2: '¿Qué no te pueden pedir en una entrevista de trabajo?', html: p('La Ley Federal del Trabajo te protege desde antes de que te contraten. Esto dice el texto vigente:')
+        + tabla(['Lo que la ley dice', 'Qué significa en tu entrevista'], [
+          ['Prohibido exigir o aceptar dinero para admitirte en el trabajo (artículo 133, fracción III).', 'Si te piden pagar un curso, un registro, un uniforme o un examen para quedarte, desconfía: es una señal de fraude.'],
+          ['Prohibido negarse a contratarte por origen étnico, género, edad, discapacidad, condición social, salud, religión, opiniones, preferencias sexuales o estado civil (artículos 3o. y 133, fracción I).', 'Puedes no contestar preguntas sobre esos temas cuando no tienen que ver con el puesto.'],
+          ['Prohibido exigir certificados médicos de no embarazo para entrar, quedarte o ascender (artículo 133, fracción XIV).', 'Una prueba de embarazo como requisito de contratación es ilegal.'],
+          ['El periodo de prueba es de máximo 30 días en la mayoría de los puestos, y durante él recibes salario y seguridad social (artículo 39-A).', '«Ven una semana a prueba sin pago» no es un periodo de prueba de la ley.'],
+          ['Las condiciones de trabajo deben constar por escrito, en dos ejemplares, uno para cada parte, cuando no hay contrato colectivo (artículo 24).', 'Pide tu copia firmada del contrato.'],
+        ], 'Ley Federal del Trabajo, texto vigente con reforma del DOF del 14 de mayo de 2026.')
+        + p('Otras señales de vacante falsa, como consejo nuestro: todo es por WhatsApp y con prisa, el sueldo es altísimo para un puesto sin requisitos, te piden datos de tu tarjeta o códigos que te llegan por mensaje, o la entrevista es en un lugar que no es oficina ni negocio. Si ya pagaste o diste datos, guarda capturas y comprobantes y llama al <b>088</b> de la Guardia Nacional, que te orienta para denunciar.')
+        + nota('Si tienes 15, 16 o 17 años, hay reglas extra para tu jornada y tu trabajo: están en ' + a(r(S.cv), 'la guía del CV sin experiencia') + '.') },
+
+      { h2: '¿Cómo mandar un mensaje después de una entrevista de trabajo?', html: p('Un mensaje corto el mismo día deja tu nombre fresco en quien va a decidir. Estos dos mensajes son consejo nuestro; cópialos y cambia lo que está entre corchetes.')
+        + caja('El mismo día, por correo o WhatsApp', p('«Hola, [nombre de quien te entrevistó]. Gracias por su tiempo hoy en la entrevista para [puesto]. Me quedé con más ganas de trabajar con ustedes después de conocer [algo concreto que te contaron]. Quedo al pendiente. Saludos, [tu nombre y teléfono].»'))
+        + caja('Si pasó la fecha y no te contestaron', p('«Hola, [nombre]. Le escribo para dar seguimiento a mi entrevista del [día] para [puesto]. Sigo con mucho interés en la vacante. ¿Me podría decir si ya hay una decisión o cuándo la tendrán? Gracias.»'))
+        + p('Si te dicen que no, pide algo a cambio: «Gracias por avisarme. ¿Me podría decir qué me faltó para la siguiente entrevista?». No siempre contestan, pero cuando lo hacen, es oro.') },
+
+      { h2: 'Errores que cuestan el trabajo en la primera entrevista', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Decir «no tengo experiencia» y quedarte callado.', 'Dilo y sigue con una de tus historias: «No he trabajado formal, pero…».'],
+          ['Inventar habilidades.', 'Di lo que sabes y cómo aprenderías lo que falta. Te pueden poner a prueba ahí mismo.'],
+          ['Hablar mal de tu escuela, un maestro o un jefe.', 'Habla de lo que aprendiste, no de quién tuvo la culpa.'],
+          ['Llegar sin saber qué hace la empresa.', 'Quince minutos de investigación cambian tu respuesta a «¿por qué aquí?».'],
+          ['Contestar el sueldo con «lo que me den».', 'Lleva tu rango con su explicación.'],
+          ['No preguntar nada al final.', 'Lleva escritas dos preguntas.'],
+        ], 'Consejo nuestro.') },
+    ],
+    faq: [
+      { p: '¿Cómo prepararse para una entrevista de trabajo sin experiencia?', r: 'Lee la vacante y subraya lo que piden, investiga la empresa, prepara tres historias tuyas de la escuela, tu casa o un voluntariado, practica en voz alta las preguntas comunes y deja lista la ropa, los documentos y la ruta desde el día anterior.' },
+      { p: '¿Qué responder en «háblame de ti» si no tengo experiencia?', r: 'En menos de un minuto: quién eres hoy (edad y estudios), una prueba concreta de algo que hiciste y qué salió, y por qué te interesa ese puesto en específico.' },
+      { p: '¿Qué decir en debilidades en una entrevista de trabajo?', r: 'Una debilidad real que no sea la base del puesto, junto con lo que ya haces para mejorarla. Por ejemplo, que te cuesta hablar en público y por eso te apuntas a exponer en clase.' },
+      { p: '¿Qué contestar en pretensiones salariales sin experiencia?', r: 'Un rango basado en lo que pagan cinco vacantes parecidas en tu ciudad, alrededor del promedio. Pregunta si la cifra es bruta o neta y qué prestaciones tiene el puesto. Ningún sueldo puede ser menor al salario mínimo.' },
+      { p: '¿Qué preguntar al final de una entrevista de trabajo?', r: 'Cómo es un día normal en el puesto, qué esperan que logres en el primer mes, el horario y los días de descanso, las prestaciones y cuándo te darán una respuesta.' },
+      { p: '¿Es normal que te cobren por una entrevista de trabajo?', r: 'No. La Ley Federal del Trabajo prohíbe a quien contrata exigir o aceptar dinero para admitirte en el trabajo (artículo 133, fracción III). Si te piden pagar un curso, registro o examen para quedarte, desconfía.' },
+    ],
+    fuentes: [F.lftEntrevista, F.conasamiMin, F.empleo, F.gnVictima],
+    relacionadas: [S.cv, S.papeles, S.jcf],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
