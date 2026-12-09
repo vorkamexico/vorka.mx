@@ -56,6 +56,38 @@ describe('GET /api/carrito', () => {
   });
 });
 
+describe('cupón de regalo en el carrito (liga ?cupon= de IMPACTO, 8 dic 2026)', () => {
+  const cupon = (codigo, extra = {}) => env.DB.raw.prepare(`INSERT INTO cupones_regalo (codigo, lote, tipo, pct, alcance, linea, max_usos, hasta)
+    VALUES (?, 'l1', 'pct', ?, 'linea', ?, 10, '2099-12-31')`).run(codigo, extra.pct ?? 30, extra.linea ?? 'examenes');
+  it('con 1 simulador el 30 % baja el total; con el 25 % del carrito gana el mayor; un código que no existe avisa', async () => {
+    cupon('REGALO-AAAA-BBBB');
+    const uno = await (await get('/api/carrito?s=simulador-paa-paquete&c=regalo-aaaa-bbbb')).json();
+    expect(uno.cupon).toMatchObject({ codigo: 'REGALO-AAAA-BBBB', valido: true, gana: true });
+    expect(uno.total).toBe(uno.subtotal - Math.round(uno.subtotal * 0.3));
+    expect([uno.pct, uno.siguiente]).toEqual([0, null]);
+    const mal = await (await get('/api/carrito?s=simulador-paa-paquete&c=NO-EXISTE-123')).json();
+    expect(mal.cupon.valido).toBe(false);
+    expect(mal.total).toBe(mal.subtotal);
+    // 10 % de cupón contra 25 % del carrito: se queda el del carrito y lo dice
+    cupon('REGALO-CCCC-DDDD', { pct: 10 });
+    const tres = await (await get('/api/carrito?s=simulador-paa-paquete,simulador-unam-paquete,simulador-ipn-paquete&c=REGALO-CCCC-DDDD')).json();
+    expect([tres.pct, tres.cupon.gana]).toEqual([25, false]);
+    expect(tres.cupon.aviso).toMatch(/no se suma/);
+  });
+  it('lo que muestra el carrito es lo que cobra el checkout', async () => {
+    cupon('REGALO-EEEE-FFFF');
+    const d = await (await get('/api/carrito?s=simulador-paa-paquete&c=REGALO-EEEE-FFFF')).json();
+    const r = await comprar({ ...base, items: [{ slug: 'simulador-paa-paquete', cantidad: 1 }], codigo: 'REGALO-EEEE-FFFF' });
+    expect(r.status).toBe(200);
+    expect(ordenes()[0]).toMatchObject({ descuento_codigo: 'REGALO-EEEE-FFFF', monto_centavos: d.total });
+  });
+  it('la página del carrito y el panel leen el cupón guardado', async () => {
+    const html = await (await get('/tienda/carrito/')).text();
+    expect(html).toContain("localStorage.getItem('vorka_cupon')");
+    expect(html).toContain('car-cod-msj');
+  });
+});
+
 describe('compra del carrito', () => {
   it('3 productos: una sola orden con 25 % de descuento y el cupón en Stripe', async () => {
     const r = await comprar({ ...base, items: [{ slug: 'simulador-paa-paquete' }, { slug: 'test-vocacional' }, { slug: 'evaluacion-liderazgo' }] });
