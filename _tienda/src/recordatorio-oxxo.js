@@ -53,7 +53,10 @@ export async function recordatoriosOxxo(env, ahora = Date.now()) {
   if (h < OXXO.horario[0] || h > OXXO.horario[1]) return r;
   const l = await all(env, `SELECT o.* FROM orders o WHERE o.estado = 'pending' AND o.metodo_pago = 'oxxo' AND o.provider_payment_id IS NOT NULL
       AND COALESCE(o.seguimientos, 0) = 0 AND o.recordatorio_at IS NULL AND o.created_at <= ? AND o.created_at >= ?
-      AND NOT EXISTS (SELECT 1 FROM orders o2 WHERE o2.email = o.email AND o2.estado = 'paid' AND o2.created_at > o.created_at)
+      -- Ya pagó: otra compra posterior, o la MISMA compra pagada en otra ficha aunque se haya creado antes (dic 2026: generó 2 fichas,
+      -- pagó la primera y a la hora le llegó «tu ficha sigue sin pagar» por la segunda)
+      AND NOT EXISTS (SELECT 1 FROM orders o2 WHERE lower(o2.email) = lower(o.email) AND o2.estado = 'paid' AND o2.id != o.id AND (o2.created_at > o.created_at
+        OR EXISTS (SELECT 1 FROM order_items i2 WHERE i2.order_id = o2.id AND i2.product_id IN (SELECT product_id FROM order_items WHERE order_id = o.id))))
     ORDER BY o.created_at LIMIT ?`, new Date(ahora - OXXO.espera).toISOString(), new Date(ahora - OXXO.hasta).toISOString(), OXXO.lote);
   r.revisadas = l.length;
   for (const o of l) {

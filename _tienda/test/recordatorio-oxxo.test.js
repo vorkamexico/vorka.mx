@@ -70,6 +70,19 @@ describe('recordatorio de ficha OXXO', () => {
     expect(OXXO.horario).toEqual([9, 20]);
   });
 
+  it('no avisa de la 2.ª ficha si ya pagó la 1.ª del mismo producto, aunque la pagada se haya creado antes', async () => {
+    await oxxo(23, 'grecia@mail.com', { estado: 'paid' });   // 1.ª ficha: pagada
+    await oxxo(22, 'Grecia@mail.com');                         // 2.ª ficha media hora después: sin pagar
+    expect((await recordatoriosOxxo(env, MEDIODIA)).enviados).toBe(0);
+    expect(correos).toHaveLength(0);
+    // Pero si lo que pagó antes era otro producto, la ficha nueva sí se recuerda
+    const o = await crearOrden(env, { items: [{ slug: 'de-idea-a-proyecto' }], email: 'carla@mail.com', nombre: 'Carla' });
+    env.DB.raw.prepare("UPDATE orders SET estado = 'paid', created_at = ? WHERE id = ?").run(new Date(MEDIODIA - 30 * HORA).toISOString(), o.id);
+    env.DB.raw.prepare('DELETE FROM order_items WHERE order_id = ?').run(o.id);
+    await oxxo(22, 'carla@mail.com');
+    expect((await recordatoriosOxxo(env, MEDIODIA)).enviados).toBe(1);
+  });
+
   it('si el correo falla, la orden queda como estaba para reintentar', async () => {
     const o = await oxxo(22);
     vi.stubGlobal('fetch', vi.fn(async url => String(url).includes('/payment_intents/') ? new Response(JSON.stringify(pi)) : new Response('mal', { status: 500 })));
