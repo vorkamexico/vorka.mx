@@ -13,6 +13,7 @@ import { motivoNoRecordar, MAX_SEGUIMIENTOS } from './recordatorio.js';
 import { avisar } from './puntos-push.js';
 import { diaMx } from './puntos-reglas.js';
 import { netoDelMes } from './finanzas.js';
+import { sincronizarSiHaceFalta } from './cobros-suscripcion.js';
 import { TEMPORADAS, temporadaDe, temporadaVigente, olvidarTemporada } from './temporadas.js';
 
 const TZ = 'America/Mexico_City';
@@ -60,6 +61,17 @@ export async function tablero(env, { mes } = {}) {
   const fin30 = enCurso ? inicioDia(new Date(Date.parse(hoy) + 864e5).toISOString().slice(0, 10)) : hasta;
   const ini30 = new Date(Date.parse(fin30) - 30 * 864e5).toISOString();
   const ini6 = inicioDia(`${mesMas(mes, -5)}-01`);
+  // Renovaciones de suscripciones: se traen de Stripe si hace falta y cuentan como ventas (cobros_suscripcion)
+  await sincronizarSiHaceFalta(env);
+  const REN = (cols, extra = '') => `SELECT ${cols} FROM cobros_suscripcion c WHERE c.pagada_at >= ? AND c.pagada_at < ? ${extra}`;
+  const DIA_C = "substr(datetime(c.pagada_at, '-6 hours'), 1, 10)";
+  const [ra, rp, rd, rm, rpr] = await Promise.all([
+    one(env, REN('COUNT(*) n, COALESCE(SUM(c.monto_centavos), 0) monto'), desde, hasta),
+    one(env, REN('COUNT(*) n, COALESCE(SUM(c.monto_centavos), 0) monto'), inicioDia(`${ant}-01`), hastaAnt),
+    all(env, REN(`${DIA_C} d, COUNT(*) n, SUM(c.monto_centavos) monto`, 'GROUP BY d'), ini30, fin30),
+    all(env, REN(`substr(${DIA_C}, 1, 7) m, COUNT(*) n, SUM(c.monto_centavos) monto`, 'GROUP BY m'), ini6, hasta),
+    all(env, REN('c.product_id id, COUNT(*) ventas, SUM(c.monto_centavos) monto', 'AND c.product_id IS NOT NULL GROUP BY c.product_id'), desde, hasta),
+  ]);
   const [act, prev, dias, meses, prods, ev, reemb, pend, neto] = await Promise.all([
     one(env, `SELECT COUNT(*) n, COALESCE(SUM(o.monto_centavos), 0) monto FROM orders o WHERE ${PAGADA} AND o.paid_at >= ? AND o.paid_at < ?`, desde, hasta),
     one(env, `SELECT COUNT(*) n, COALESCE(SUM(o.monto_centavos), 0) monto FROM orders o WHERE ${PAGADA} AND o.paid_at >= ? AND o.paid_at < ?`, inicioDia(`${ant}-01`), hastaAnt),
@@ -73,6 +85,10 @@ export async function tablero(env, { mes } = {}) {
     netoDelMes(env, { desde, hasta, mes }),
   ]);
   const ticket = await ticketDelMes(env, desde, hasta);
+  // Sumar las renovaciones a lo de las órdenes (mismo día, mismo mes, mismo producto)
+  const juntar = (xs, ys, k) => { const m = new Map(xs.map(x => [x[k], { ...x }])); for (const y of ys) { const x = m.get(y[k]); if (x) { x.n = (x.n || 0) + y.n; x.monto = (x.monto || 0) + (y.monto || 0); if ('ventas' in y) x.ventas = (x.ventas || 0) + y.ventas; } else m.set(y[k], { ...y }); } return [...m.values()]; };
+  dias.splice(0, dias.length, ...juntar(dias, rd, 'd')); meses.splice(0, meses.length, ...juntar(meses, rm, 'm'));
+  prods.splice(0, prods.length, ...juntar(prods.map(x => ({ ...x, n: 0 })), rpr.map(x => ({ ...x, n: 0 })), 'id'));
   // series completas (los días o meses sin ventas en cero)
   const porDia = Object.fromEntries(dias.map(x => [x.d, x])), porMes = Object.fromEntries(meses.map(x => [x.m, x]));
   const serieDias = Array.from({ length: 30 }, (_, i) => { const d = new Date(Date.parse(fin30) - (30 - i) * 864e5).toISOString().slice(0, 10); return { d, ventas: porDia[d]?.n || 0, monto_centavos: porDia[d]?.monto || 0 }; });
@@ -84,7 +100,8 @@ export async function tablero(env, { mes } = {}) {
     return { id, nombre: nombres[id].nombre, slug: nombres[id].slug, activo: !!nombres[id].activo, imagen: nombres[id].imagen, ventas: v?.ventas || 0, monto_centavos: v?.monto || 0, vistas: e.vistas || 0, checkouts: e.checkouts || 0 };
   }).sort((a, b) => b.monto_centavos - a.monto_centavos || b.vistas - a.vistas);
   return { mes, anterior: ant, en_curso: enCurso, dia: enCurso ? dia : null,
-    actual: { ventas: act.n, monto_centavos: act.monto }, previo: { ventas: prev.n, monto_centavos: prev.monto },
+    actual: { ventas: act.n + ra.n, monto_centavos: act.monto + ra.monto, compras: act.n, renovaciones: ra.n, renovaciones_centavos: ra.monto },
+    previo: { ventas: prev.n + rp.n, monto_centavos: prev.monto + rp.monto },
     visitas: ev.reduce((s, x) => s + (x.vistas || 0), 0), checkouts: ev.reduce((s, x) => s + (x.checkouts || 0), 0),
     reembolsos: { ventas: reemb.n, monto_centavos: reemb.monto }, pendientes_efectivo: { ventas: pend.n, monto_centavos: pend.monto },
     neto, ticket, dias: serieDias, meses: serieMeses, productos };

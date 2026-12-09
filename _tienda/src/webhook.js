@@ -1,6 +1,7 @@
 // POST /api/webhooks/<proveedor> · confirma pagos y dispara la entrega.
 // 401 si la firma no es válida (no se guarda ni cambia nada) · 200 si se procesó o no nos importa ·
 // 500 si algo falló: el evento queda con su error y la pasarela reintenta.
+import { registrarRenovacion } from './cobros-suscripcion.js';
 import { json, fail, run } from './util.js';
 import { proveedor } from './pagos/index.js';
 import { aplicarPago, registrarEvento, marcarEvento, registrarAnalitica, itemsDeOrden } from './modelo.js';
@@ -32,6 +33,9 @@ export async function webhook(req, env, nombre) {
     if (pasarela.suscripcionDe) {
       const sub = await pasarela.suscripcionDe(evento, env, pago);
       const fila = sub ? await guardarSuscripcion(env, sub) : null;
+      // Renovación pagada (no la primera factura, que ya es la orden): cuenta en el panel de la tienda (cobros_suscripcion)
+      if (fila && evento.tipo === 'invoice.paid' && pasarela.facturaDe)
+        await registrarRenovacion(env, evento.factura || await pasarela.facturaDe(evento, env), fila).catch(e => console.error('renovaciones: webhook', evento.id, e?.message));
       // SaaS de un creador: cada factura pagada programa su transferencia (Vorka ≥ 20 %) y el creador recibe sus avisos.
       // No dan puntos (los productos de creadores no dan puntos).
       if (fila?.creador_id) await eventoSuscripcionCreador(env, { evento, sub, fila, factura: evento.tipo.startsWith('invoice.') && pasarela.facturaDe ? evento.factura || await pasarela.facturaDe(evento, env) : null });

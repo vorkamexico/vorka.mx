@@ -174,7 +174,7 @@ describe('órdenes', () => {
     env.DB.raw.exec("INSERT INTO events (tipo, product_id) SELECT 'view_product', id FROM products WHERE slug = 'de-idea-a-proyecto'");
     env.DB.raw.exec("INSERT INTO events (tipo, product_id) SELECT 'view_product', id FROM products WHERE slug = 'de-idea-a-proyecto'");
     const t = await A.tablero({});
-    expect(t.actual).toEqual({ ventas: 1, monto_centavos: 27900 });
+    expect(t.actual).toMatchObject({ ventas: 1, monto_centavos: 27900, compras: 1, renovaciones: 0 });
     expect(t.previo).toEqual({ ventas: 0, monto_centavos: 0 });
     expect(t.dias).toHaveLength(30);
     expect(t.dias.at(-1).d).toBe(new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10));

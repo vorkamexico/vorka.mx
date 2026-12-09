@@ -9,6 +9,7 @@ import { configMeta, eventoNavegador } from './meta.js';
 import { webhook } from './webhook.js';
 import { conciliarPendientes } from './conciliar.js';
 import { ultimasPagadas, dineroStripe, completarComisionesStripe } from './finanzas.js';
+import { sincronizarRenovaciones } from './cobros-suscripcion.js';
 import { paginaDescargas, bajarArchivo } from './descargas.js';
 import { paginaGracias, apiOrden } from './gracias.js';
 import { paginaReenviar, postReenviar } from './reenviar.js';
@@ -383,6 +384,8 @@ export default {
     ctx.waitUntil(conciliarPendientes(env).then(c => console.log('conciliar', JSON.stringify(c))).catch(e => console.error('conciliar', e?.message)));
     // Comisión real de Stripe en las órdenes que aún no la tienen (para el neto del panel)
     ctx.waitUntil(completarComisionesStripe(env).then(c => { if (c.guardadas) console.log('comisiones stripe', JSON.stringify(c)); }).catch(e => console.error('comisiones stripe', e?.message)));
+    // Renovaciones de suscripciones que falten en el panel (webhook perdido o anteriores a la tabla) y su comisión de Stripe
+    ctx.waitUntil(sincronizarRenovaciones(env).then(r => { if (r.nuevas || r.comisiones) console.log('renovaciones', JSON.stringify(r)); }).catch(e => console.error('renovaciones', e?.message)));
     // Suscripciones por transferencia: las que vencieron sin pago pasan a "vencida" (con su gracia) y luego se pausan
     // Después: avisos de cobro a Vorka OS (transferencias vencidas, red de seguridad de tarjetas rechazadas, tarjetas por vencer
     // una vez al día y avisos que no se pudieron mandar; src/cobros-alerta.js)
