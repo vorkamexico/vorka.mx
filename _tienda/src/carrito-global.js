@@ -89,6 +89,7 @@ function carga(){var c=document.getElementById('t-cp-c'),p=document.getElementBy
   if(d.items.length){h+='<div class="t-cp-sec">'+(S?'<h3>Pago único</h3>':'')+'<ul class="t-cp-l">'+d.items.map(function(x){return fila(x,pz(x.precio));}).join('')+'</ul>';
    if(d.cupon&&d.cupon.gana)h+='<div class="t-cp-res"><div class="t-cp-fila t-cp-verde"><span>Cupón '+ex(d.cupon.codigo)+'</span><span>−'+pz(d.descuento)+'</span></div></div>';
    if(d.pct)h+='<div class="t-cp-res"><div class="t-cp-fila t-cp-verde"><span>'+d.pct+' % menos por llevar '+d.items.length+'</span><span>−'+pz(d.descuento)+'</span></div></div>';
+   if(d.ingles)h+=rec('Te recomendamos',ex(d.ingles.nombre)+' · '+pz(d.ingles.precio),ex(d.ingles.porque),[{s:d.ingles.slug,a:d.ingles.app}],d.ingles.imagen);
    if(d.siguiente)h+='<p class="t-cp-tip">Suma '+(d.siguiente.faltan===1?'1 producto más':d.siguiente.faltan+' productos')+' y te descontamos '+d.siguiente.pct+' %.</p>';h+='</div>';}
   if(S){h+='<div class="t-cp-sec"><h3>Suscripciones</h3><ul class="t-cp-l">'+S.items.map(function(x){return fila(x,pz(x.precio)+' '+x.cada,x.instalacion?'+ '+pz(x.instalacion)+' una sola vez':'');}).join('')+'</ul>';
    var k=S.cobros.length===1&&S.cobros[0].ahorro?S.cobros[0]:null;

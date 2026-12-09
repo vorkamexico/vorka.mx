@@ -2,7 +2,7 @@
 // Decisión de Brandon: SIN vidas. Nada se gasta ni se compra para practicar; la XP solo tiene tope diario.
 
 export const LIGA = {
-  grupo: 30,                 // personas por grupo semanal
+  grupo: 10,                 // personas por grupo semanal (de la misma división: juegas contra quienes van a tu nivel)
   minPorExamen: 20,          // jugadores de un examen la semana pasada para que tenga su propia liga (si no: liga general)
   divisiones: ['Cachorro', 'Huella', 'Rastro', 'Aullido', 'Alfa'],
   preguntas: 10,             // preguntas por ronda del modo juego

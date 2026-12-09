@@ -132,6 +132,16 @@ export const nombreCorto = p => corto(p);
 const corto = p => String(p.nombre).replace(/ · Completo \(práctica \+ examen\)$/, ' · Completo').replace(/ · Reporte completo$/, '');
 const item = p => ({ slug: p.slug, app: grupoCarrito(p), nombre: corto(p), precio: p.precio_centavos, imagen: p.imagen || null, ruta: p.contenido?.acceso?.ruta || `/tienda/${p.slug}/` });
 
+// Simuladores cuyo examen no trae Inglés: en el carrito se les sugiere el Simulador de Inglés (si está a la venta)
+const SIN_INGLES = ['simulador-unam', 'simulador-ecoems', 'simulador-excoba'];
+async function sugerirIngles(env, apps, n) {
+  if (apps.has('simulador-ingles') || !SIN_INGLES.some(a => apps.has(a))) return null;
+  const p = await productoPorSlug(env, 'simulador-ingles-paquete');
+  if (!p || !enCarrito(p)) return null;
+  const pct = pctCarrito(n + 1);
+  return { ...item(p), porque: `Tu examen no trae inglés. Practícalo con tutor${pct ? ` y llévate ${pct} % menos en todo` : ''}.` };
+}
+
 // Sugerencias: un producto por app (de los simuladores, su plan Completo), los que no están ya en el carrito
 async function sugerencias(env, apps) {
   const ps = (await listarProductos(env)).filter(p => enCarrito(p) && CATEGORIAS.includes(p.categoria));
@@ -179,11 +189,11 @@ export async function apiCarrito(env, url) {
       if (gana) descuento = cent;
     } else cupon = { codigo: cod, valido: false, aviso: r.avisos[0] || `No encontramos el código ${cod}. Revisa que esté bien escrito.` };
   }
-  const susc = await resolverSuscripciones(env, subs);
+  const [susc, sug, ingles] = await Promise.all([resolverSuscripciones(env, subs), items.length ? sugerencias(env, apps) : [], items.length ? sugerirIngles(env, apps, items.length) : null]);
   const legales = [...new Map([...items.map(x => x.app), ...subs.flatMap(x => x.cubre)].filter(a => LEGAL[a]).map(a => [LEGAL[a][1], { nombre: LEGAL[a][0], url: LEGAL[a][1] }])).values()];
   return json({ items, fuera, quitados, subtotal, pct: cupon?.gana ? 0 : pct, descuento, total: subtotal - descuento, cupon,
     siguiente: !items.length || items.length >= 3 || cupon?.gana ? null : { faltan: items.length >= 2 ? 1 : 2 - items.length, pct: items.length >= 2 ? CARRITO.tres : CARRITO.dos },
-    sugerencias: items.length ? await sugerencias(env, apps) : [], suscripciones: susc, legales },
+    sugerencias: ingles ? sug.filter(x => x.app !== 'simulador-ingles') : sug, ingles, suscripciones: susc, legales },
     200, { 'cache-control': 'no-store' });
 }
 
@@ -217,6 +227,7 @@ function pinta(){var v=lee();if(!v.length){raiz.className='car vacio';f.hidden=t
    if(d.pct)r+='<div class="car-fila"><span>Subtotal</span><span class="num">'+pesos(d.subtotal)+'</span></div><div class="car-fila car-ok"><span>'+d.pct+' % menos por llevar '+d.items.length+'</span><span class="num">−'+pesos(d.descuento)+'</span></div>';
    r+='<div class="car-fila car-total"><span>Total</span><b class="num">'+pesos(d.total)+' <small>MXN</small></b></div>';
    if(d.siguiente)r+='<p class="car-tip">Suma '+(d.siguiente.faltan===1?'1 producto más':d.siguiente.faltan+' productos')+' y te descontamos '+d.siguiente.pct+' %.</p>';}
+  if(d.ingles){var g=d.ingles;r+='<div class="car-paq car-ing"><p><b>Suma '+e(g.nombre)+'</b> · '+pesos(g.precio)+'<br>'+e(g.porque)+'</p><button type="button" class="btn blanco chico" data-agrega="'+e(g.slug)+'" data-app="'+e(g.app)+'">Agregar</button></div>';}
   $('car-res').innerHTML=r;
   $('car-sus').hidden=!S;var m='';
   if(S){$('car-sus-lista').innerHTML=S.items.map(function(x){return fila(x,pesos(x.precio)+' '+x.cada,x.instalacion?'+ '+pesos(x.instalacion)+' una sola vez':'');}).join('');
@@ -272,6 +283,7 @@ const CSS_PAGINA = `<style>
 .car-ok{color:var(--ok,#1F7A4A);font-weight:650}.car-total{font-size:16px;padding-top:8px}.car-total b{font-size:22px;letter-spacing:-.01em}.car-total small{font-size:13px;font-weight:600;color:var(--fg-2)}
 .car-tip{margin:8px 0 0;font-size:14px;color:var(--fg-2)}
 .car-paq{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:10px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg-2,rgba(0,0,0,.04));font-size:14.5px;line-height:1.45}.car-paq p{margin:0}
+.car-paq.car-ing{border-left:4px solid #C92A2A}
 .car-paq.car-verde{display:block;background:color-mix(in srgb,var(--ok,#1F7A4A) 10%,transparent);color:var(--fg)}
 .car-vacio{display:none;text-align:center;padding:28px 8px}.car.vacio .car-vacio{display:block}.car.vacio .car-cols{display:none}
 .car-sug{margin-top:34px}.car-sug ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
