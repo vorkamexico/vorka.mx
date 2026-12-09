@@ -32,6 +32,10 @@ const PREPA = [
   ['simulador-piense-ii', 'Simulador PIENSE II', 'La prueba del College Board para entrar a PrepaTec y otras prepas.', '154 ejercicios en 2 h 35 min · 4 pruebas'],
   ['simulador-prepa-ug', 'Simulador prepa UG', 'EXANI-I para el bachillerato de la Universidad de Guanajuato.', '160 reactivos en 4 horas y media · 5 áreas'],
 ];
+// Para practicar, sin examen de admisión: sale solo cuando su producto está a la venta (migración 0119)
+const PRACTICA = [
+  ['simulador-ingles', 'Simulador de Inglés', 'Puro inglés con tutor, para subir tu nivel de A2 a B2.', '5 secciones · modo juego con racha'],
+];
 export const PAQUETES = ['simuladores-universidad', 'simuladores-unam-ipn', 'simuladores-paa-unam', 'simuladores-paa-ipn'];
 
 const FAQ = [
@@ -52,7 +56,7 @@ const tarjetaSim = (p, [app, nombre, para, datos], completo, attrs = '') => `<di
 
 // Las tarjetas de todos los simuladores a la venta (las usa también la portada de la tienda)
 export async function tarjetasSimuladores(env, attrsDe = () => '') {
-  const todos = [...UNIVERSIDAD, ...PREPA];
+  const todos = [...UNIVERSIDAD, ...PREPA, ...PRACTICA];
   const desde = async app => { const s = simuladorDe(app); if (!s) return null;
     const ps = (await Promise.all(Object.values(s.planes).map(slug => productoPorSlug(env, slug)))).filter(Boolean);
     return ps.sort((a, b) => a.precio_centavos - b.precio_centavos)[0] || null; };
@@ -69,7 +73,7 @@ export async function paginaSimuladores(env, req, url) {
     const ps = (await Promise.all(Object.values(s.planes).map(slug => productoPorSlug(env, slug)))).filter(Boolean);
     return ps.sort((a, b) => a.precio_centavos - b.precio_centavos)[0] || null;
   };
-  const sims = Object.fromEntries(await Promise.all([...UNIVERSIDAD, ...PREPA].map(async x => [x[0], await desde(x[0])])));
+  const sims = Object.fromEntries(await Promise.all([...UNIVERSIDAD, ...PREPA, ...PRACTICA].map(async x => [x[0], await desde(x[0])])));
   // Paquetes a la venta y cuánto costaría el plan Completo de cada simulador por separado
   const completoDe = async app => { const s = simuladorDe(app); return s ? productoPorSlug(env, s.planes.paquete) : null; };
   const paquetes = (await Promise.all(PAQUETES.map(async slug => {
@@ -81,7 +85,7 @@ export async function paginaSimuladores(env, req, url) {
   }))).filter(Boolean);
   // Solo con una liga vieja (?paquete=): el resto arma su paquete en el carrito
   const elegido = paquetes.find(x => x.p.slug === url.searchParams.get('paquete')) || null;
-  const completos = Object.fromEntries(await Promise.all([...UNIVERSIDAD, ...PREPA].map(async x => [x[0], await completoDe(x[0])])));
+  const completos = Object.fromEntries(await Promise.all([...UNIVERSIDAD, ...PREPA, ...PRACTICA].map(async x => [x[0], await completoDe(x[0])])));
   if (elegido && req.method === 'GET' && !BOT.test(req.headers.get('user-agent') || '')) await registrarAnalitica(env, 'view_product', { product_id: elegido.p.id, ref_code: code }, req);
   const regalo = url.searchParams.get('regalo') === '1';
 
@@ -115,6 +119,8 @@ export async function paginaSimuladores(env, req, url) {
   ${sims['simulador-exani-ii'] ? `<p class="ts-cual">¿No sabes qué examen pide tu universidad? <a href="${RUTA_UNIVERSIDADES}">Búscala aquí y te decimos qué simulador te sirve ${FLECHA}</a></p>` : ''}
   <h3 class="ts-grupo">Para entrar a la prepa</h3>
   <div class="ts-sims">${PREPA.map(x => tarjetaSim(sims[x[0]], x, completos[x[0]])).join('')}</div>
+  ${PRACTICA.some(x => sims[x[0]]) ? `<h3 class="ts-grupo">Para practicar inglés</h3>
+  <div class="ts-sims">${PRACTICA.filter(x => sims[x[0]]).map(x => tarjetaSim(sims[x[0]], x, completos[x[0]])).join('')}</div>` : ''}
   <p class="ts-cual">Llévate varios y paga menos: 2 simuladores o tests, 15 % menos en todo; 3 o más, 25 %. <a href="/tienda/carrito/">Ver mi carrito ${FLECHA}</a></p>
 </div></section>
 ${elegido ? `<section class="t-sec suave" id="paquetes"><div class="marco">

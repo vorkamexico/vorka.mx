@@ -216,6 +216,10 @@ SIMS = {
     enun='Libro es a biblioteca como cuadro es a…', ops=['pintor', 'museo', 'marco', 'color'], mal=0,
     pista='No buscas quién lo hace: piensa en el lugar donde muchos de ellos se guardan y se exhiben.',
     rep=('Casi listo · 112/154', [('Hab. cognoscitiva', 31, 42), ('Español', 27, 37), ('Matemáticas', 24, 35), ('Inglés', 30, 40)], 'ac')),
+  'ingles': dict(nombre='de Inglés', ui='#C92A2A', reloj='58:40', seccion='Vocabulario', n='8 de 20', tema='Falsos amigos',
+    enun='I was so ______ when I fell in front of everyone.', ops=['pregnant', 'embarrassed', 'excited', 'bored'], mal=0,
+    pista='Ojo con los falsos amigos: piensa en cómo te sientes cuando te caes frente a todos, no en la palabra que se parece al español.',
+    rep=('Casi listo · 74/100', [('Gramática', 19, 25), ('Vocabulario', 15, 20), ('Conversación', 12, 15), ('Lectura', 17, 25), ('Redacción', 11, 15)], 'ac')),
 }
 OSCURO = dict(texto='#fff', suave='rgba(255,255,255,.82)', chipf='rgba(255,255,255,.14)', tagf='rgba(0,0,0,.22)')
 CLARO = dict(texto='#1A1405', suave='rgba(26,20,5,.78)', chipf='rgba(26,20,5,.10)', tagf='rgba(26,20,5,.12)')
@@ -240,6 +244,9 @@ P = {
   'simulador-excoba': dict(**OSCURO, fondo='linear-gradient(140deg,#053B45 0%,#0B7285 55%,#1A9BB0 100%)', acento='#C9F2F7', pre='Simulador', nombre='EXCOBA', px=200,
     tag='Licenciatura · UAQ y UG', beneficio='Las 3 asignaturas de tu carrera y preguntas de clasificar, elegir varias y escribir.', datos=['750 preguntas', '9 asignaturas', '180 preguntas por examen'], sim='excoba'),
   # Ámbar tostado con acento crema: distinto del amarillo UNAM, el naranja ECOEMS y el petróleo EXCOBA
+  # Rojo intenso: distinto del guinda IPN y del naranja ECOEMS
+  'simulador-ingles': dict(**OSCURO, fondo='linear-gradient(140deg,#5C0F12 0%,#A61E22 55%,#E03131 100%)', acento='#FFD8D8', pre='Simulador de', nombre='Inglés', px=200,
+    tag='Puro inglés · de A2 a B2', beneficio='Practica con un tutor que te explica en español.', datos=['745 ejercicios', '5 secciones', 'Modo juego con racha'], sim='ingles'),
   'simulador-piense-ii': dict(**OSCURO, fondo='linear-gradient(140deg,#3D2300 0%,#7A4B00 55%,#B7791F 100%)', acento='#FFE7B0', pre='Simulador', nombre='PIENSE II', px=176,
     tag='Prueba de admisión a PrepaTec', beneficio='Las 4 pruebas, con un tutor que te guía cuando fallas.', datos=['405 ejercicios', '4 pruebas', '154 ejercicios en 2 h 35 min'], sim='piense-ii'),
   'brindi': dict(**OSCURO, fondo='linear-gradient(140deg,#2A0A16 0%,#5A1A2E 55%,#8A2E4A 100%)', acento='#F3D9A4', pre='', nombre='Brindi',

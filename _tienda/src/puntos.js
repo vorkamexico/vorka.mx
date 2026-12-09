@@ -522,7 +522,7 @@ function destinoDe(p) {
   // Brindi es un solo producto: invitaciones y eventos con registro comparten tarjeta y liga
   if (app === 'brindi' || app === 'cupo') return { ruta: '/tienda/brindi/', titulo: 'Brindi · Invitaciones y eventos', tipo: 'brindi', texto: 'Invitaciones para XV años, bodas y toda celebración, y posadas y eventos con registro. Confirmaciones y entrada con QR.' };
   if (app === 'simuladores') return { ruta: '/tienda/simuladores/', titulo: 'Paquetes de simuladores', tipo: 'simulador', texto: 'El plan Completo de 2 o 3 simuladores de universidad (PAA, UNAM e IPN) por menos.' };
-  if (app === 'simulador-paa' || app === 'simulador-unam' || app === 'simulador-ecoems' || app === 'simulador-prepa-ug' || app === 'simulador-ipn' || app === 'simulador-exani-ii' || app === 'simulador-excoba' || app === 'simulador-piense-ii') return { ruta: `/${app}/`, titulo: p.nombre, tipo: 'simulador', texto: p.descripcion_corta };
+  if (app === 'simulador-paa' || app === 'simulador-unam' || app === 'simulador-ecoems' || app === 'simulador-prepa-ug' || app === 'simulador-ipn' || app === 'simulador-exani-ii' || app === 'simulador-excoba' || app === 'simulador-piense-ii' || app === 'simulador-ingles') return { ruta: `/${app}/`, titulo: p.nombre, tipo: 'simulador', texto: p.descripcion_corta };
   return { ruta: p.contenido?.acceso?.ruta || `/tienda/${p.slug}/`, titulo: p.nombre, tipo: 'producto', texto: p.descripcion_corta };
 }
 // Las tarjetas salen de los productos visibles en el catálogo (se respeta contenido.oculto); los planes ocultos que se

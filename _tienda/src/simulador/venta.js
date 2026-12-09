@@ -266,6 +266,7 @@ const TITULAR = {
   'simulador-exani-ii': 'Llega al EXANI-II listo para [quedarte en tu carrera.]',
   'simulador-excoba': 'Llega al EXCOBA listo para [quedarte en la UAQ o la UG.]',
   'simulador-piense-ii': 'Llega al PIENSE II listo para [entrar a PrepaTec.]',
+  'simulador-ingles': 'Mejora tu inglés [con un tutor que te explica en español.]',
   'simulador-prepa-ug': 'Llega al EXANI-I listo para [quedarte en la prepa de la UG.]',
 };
 // Simuladores de universidad que se venden también en paquete (/tienda/simuladores/, migración 0077)

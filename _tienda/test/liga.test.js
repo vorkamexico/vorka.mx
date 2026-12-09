@@ -347,6 +347,7 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     expect(e0.misiones.every(m => m.va === 0 && !m.hecha)).toBe(true);
     await jugar(cookie, { terminar: true });
     await jugar(cookie, { terminar: true });
+    await jugar(cookie, { modo: 'escalera', bien: i => i > 0, terminar: true });   // sin ronda perfecta
     const e = await estado(cookie);
     const hechas = e.misiones.filter(m => m.hecha);
     expect(hechas.length).toBeGreaterThan(0);
@@ -375,6 +376,49 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     expect(fin).toMatchObject({ modo: 'relampago', aciertos: 13, contestadas: 13, perfecta: false });
     expect(env.DB.raw.prepare('SELECT mejor_relampago FROM liga_jugadores').get().mejor_relampago).toBe(13);
     expect(fin.premios.logros.map(l => l.id)).toContain('relampago');
+  });
+
+  it('Escalera: 12 preguntas que suben de nivel y cuentan para su misión', async () => {
+    const cookie = await comprar();
+    const r = await (await pedir('/api/liga/ronda', { app: 'simulador-paa', modo: 'escalera' }, cookie)).json();
+    expect(r.modo).toBe('escalera');
+    expect(r.preguntas).toHaveLength(3 * JUEGO.escalera.porNivel);
+    expect(r.preguntas.map(q => q.n)).toEqual([1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3]);
+    const c = clave(r.ronda);
+    expect(c.map(q => q.dif)).toEqual([1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3]);
+    expect(new Set(c.map(q => q.id)).size).toBe(12);
+    expect(r.preguntas.every(q => !('k' in q))).toBe(true);
+    for (let i = 0; i < 12; i++) { avanzar(5); await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r.ronda, i, opcion: i === 5 ? (c[i].k + 1) % c[i].orden.length : c[i].k }, cookie); }
+    const fin = await (await pedir('/api/liga/terminar', { app: 'simulador-paa', ronda: r.ronda }, cookie)).json();
+    expect(fin).toMatchObject({ modo: 'escalera', aciertos: 11, perfecta: false });
+    expect(env.DB.raw.prepare('SELECT escaleras FROM liga_dias').get().escaleras).toBe(1);
+  });
+
+  it('Hasta fallar: sigue hasta el primer error, ya no acepta más y guarda el récord', async () => {
+    const cookie = await comprar();
+    const r = await (await pedir('/api/liga/ronda', { app: 'simulador-paa', modo: 'aguante' }, cookie)).json();
+    expect(r).toMatchObject({ modo: 'aguante', record: 0 });
+    expect(r.preguntas).toHaveLength(JUEGO.aguante.max);
+    const c = clave(r.ronda);
+    for (let i = 0; i < 7; i++) { avanzar(5); expect((await (await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r.ronda, i, opcion: c[i].k }, cookie)).json()).correcta).toBe(true); }
+    expect((await pedir('/api/liga/terminar', { app: 'simulador-paa', ronda: r.ronda }, cookie)).status).toBe(409);   // todavía no falla
+    avanzar(5);
+    expect((await (await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r.ronda, i: 7, opcion: (c[7].k + 1) % c[7].orden.length }, cookie)).json()).correcta).toBe(false);
+    avanzar(5);
+    expect((await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r.ronda, i: 8, opcion: c[8].k }, cookie)).status).toBe(409);
+    const fin = await (await pedir('/api/liga/terminar', { app: 'simulador-paa', ronda: r.ronda }, cookie)).json();
+    expect(fin).toMatchObject({ modo: 'aguante', aciertos: 7, contestadas: 8, perfecta: false, record: { antes: 0 }, mejor: 7 });
+    expect(fin.premios.logros.map(l => l.id)).toContain('aguante');
+    expect(env.DB.raw.prepare('SELECT mejor_aguante FROM liga_jugadores').get().mejor_aguante).toBe(7);
+    // La siguiente ronda trae el récord; si no lo supera, el récord se queda
+    const r2 = await (await pedir('/api/liga/ronda', { app: 'simulador-paa', modo: 'aguante' }, cookie)).json();
+    expect(r2.record).toBe(7);
+    const c2 = clave(r2.ronda);
+    avanzar(5);
+    await pedir('/api/liga/responder', { app: 'simulador-paa', ronda: r2.ronda, i: 0, opcion: (c2[0].k + 1) % c2[0].orden.length }, cookie);
+    const fin2 = await (await pedir('/api/liga/terminar', { app: 'simulador-paa', ronda: r2.ronda }, cookie)).json();
+    expect(fin2).toMatchObject({ aciertos: 0, record: null, mejor: 7 });
+    expect((await estado(cookie)).jugador.mejorAguante).toBe(7);
   });
 
   it('Entrena una materia: solo esa materia y suma huellas', async () => {

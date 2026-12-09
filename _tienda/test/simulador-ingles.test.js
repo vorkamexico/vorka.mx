@@ -1,0 +1,93 @@
+// Simulador de Inglés: puro inglés con tutor, 5 secciones, examen de 100 en 1 h 45 min y Liga con las preguntas cortas.
+import { describe, it, expect, beforeEach } from 'vitest';
+import { d1 } from './d1.js';
+import worker from '../src/index.js';
+import { crearOrden, aplicarPago } from '../src/modelo.js';
+import { crearToken } from '../src/entrega.js';
+import { sitemapTienda } from '../src/tienda.js';
+import { simuladorDe } from '../src/simulador/index.js';
+import { materiasLiga, armarEscalera } from '../src/simulador/liga.js';
+import { salaDe } from '../src/simulador/liga-reglas.js';
+
+let env;
+const pedir = (ruta, { metodo = 'GET', cookie, body } = {}) => worker.fetch(new Request(`https://vorka.mx${ruta}`, {
+  method: metodo, headers: { ...(cookie ? { cookie } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, body, redirect: 'manual',
+}), env);
+async function entrar(slug, email) {
+  const o = await crearOrden(env, { items: [{ slug }], email, nombre: 'Ana López' });
+  await aplicarPago(env, o.id, { resultado: 'aprobado', monto_centavos: o.monto_centavos, moneda: 'MXN', metodo_pago: 'card' });
+  const { token } = await crearToken(env, o.id);
+  const r = await pedir(`/simulador-ingles/entrar/${token}`);
+  expect(r.status).toBe(303);
+  return r.headers.get('set-cookie').split(';')[0];
+}
+const EXAMEN = { en_gramatica: 25, en_vocabulario: 20, en_conversacion: 15, en_lectura: 25, en_redaccion: 15 };
+
+beforeEach(() => {
+  env = { DB: d1(), SITE_URL: 'https://vorka.mx', DOWNLOAD_TOKEN_SECRET: 's'.repeat(64), PRODUCTOS: { head: async () => ({ size: 1 }) } };
+  env.DB.raw.exec('UPDATE products SET activo = 1');
+});
+
+describe('simulador de inglés', () => {
+  it('entra inactivo: sin activarlo, la página dice "muy pronto", no vende y no sale en el sitemap ni en la tienda', async () => {
+    env = { ...env, DB: d1() };
+    const html = await (await pedir('/simulador-ingles/')).text();
+    expect(html).toContain('Muy pronto');
+    expect(html).not.toContain('name="slug" value="simulador-ingles-');
+    expect(await (await sitemapTienda(env)).text()).not.toContain('/simulador-ingles/');
+    expect(await (await pedir('/tienda/simuladores/')).text()).not.toContain('Para practicar inglés');
+  });
+
+  it('página pública con $149, $199 y $299, tutor en español y aviso de que no es certificación', async () => {
+    const r = await pedir('/simulador-ingles/');
+    expect(r.status).toBe(200);
+    const html = await r.text();
+    expect(html).toContain('<title>Simulador de Inglés en línea con tutor');
+    expect(html).toContain('rel="canonical" href="https://vorka.mx/simulador-ingles/"');
+    for (const p of ['$149', '$199', '$299']) expect(html).toContain(p);
+    expect(html).toContain('name="slug" value="simulador-ingles-paquete"');
+    expect(html).toContain('"@type":"FAQPage"');
+    expect(html).toContain('No es un examen de certificación');
+    for (const d of ['Gramática', 'Vocabulario', 'Conversación', 'Lectura', 'Redacción', '1 hora y 45 minutos']) expect(html).toContain(d);
+    expect(await (await pedir('/tienda/simuladores/')).text()).toContain('Para practicar inglés');
+  });
+
+  it('el banco junta lo nuevo y el inglés de los otros simuladores, sin repetir, en 5 secciones', async () => {
+    const cookie = await entrar('simulador-ingles-paquete', 'i@mail.com');
+    const b = await (await pedir('/api/simulador-ingles/banco', { cookie })).json();
+    expect(b.config).toMatchObject({ examen: 'inglés', escala: 'aciertos', examenReactivos: 100 });
+    expect(Object.fromEntries(b.examen.map(s => [s.id, s.reactivos]))).toEqual(EXAMEN);
+    expect(b.examen.reduce((t, s) => t + s.minutos, 0)).toBe(105);
+    expect(b.reactivos.length).toBeGreaterThanOrEqual(700);
+    expect(new Set(b.reactivos.map(x => x.id)).size).toBe(b.reactivos.length);
+    for (const x of b.reactivos) {
+      expect(Object.keys(EXAMEN), x.id).toContain(x.seccion);
+      expect(x.opciones.length, x.id).toBeGreaterThanOrEqual(3);
+      expect(b.temas?.[x.tema] ?? true, x.id).toBeTruthy();
+    }
+    for (const [s, n] of Object.entries(EXAMEN)) expect(b.reactivos.filter(x => x.seccion === s).length, s).toBeGreaterThanOrEqual(2 * n);
+    // Todo lo ligado a una lectura va en Lectura
+    expect(b.reactivos.filter(x => x.texto).every(x => x.seccion === 'en_lectura')).toBe(true);
+    // la cookie del Simulador de Inglés no abre otros simuladores
+    expect((await pedir('/api/simulador-paa/banco', { cookie })).status).toBe(401);
+  });
+
+  it('modo juego: 4 materias con preguntas cortas, todas en la sala Inglés, y la Escalera sube de nivel', () => {
+    const sim = simuladorDe('simulador-ingles');
+    const m = materiasLiga(sim);
+    expect(m.map(x => x.id)).toEqual(['en_gramatica', 'en_vocabulario', 'en_conversacion', 'en_redaccion']);
+    expect(m.reduce((t, x) => t + x.preguntas, 0)).toBeGreaterThanOrEqual(500);
+    for (const s of Object.keys(EXAMEN)) expect(salaDe(s)).toBe('ingles');
+    expect(armarEscalera(sim).clave.map(q => q.dif)).toEqual([1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3]);
+  });
+
+  it('arma un examen completo de 100 sin repetir', async () => {
+    const cookie = await entrar('simulador-ingles-completo', 'c@mail.com');
+    const r = await pedir('/api/simulador-ingles/iniciar', { metodo: 'POST', cookie, body: JSON.stringify({ tipo: 'examen' }) });
+    expect(r.status).toBe(200);
+    const s = await r.json();
+    const ids = s.items.flat();
+    expect(s.items.map(x => x.length)).toEqual(Object.values(EXAMEN));
+    expect(new Set(ids).size).toBe(100);
+  });
+});

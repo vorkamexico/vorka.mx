@@ -94,7 +94,9 @@ export const nombreVisible = j => j.inicial ? `${j.nombre} ${j.inicial}.` : j.no
 // ---------- juego de largo plazo (dic 2026): racha, escudos, nivel, misiones, logros, dominio ----------
 // Pensado para que se siga jugando meses después del examen. Nada se compra: todo se gana jugando.
 export const JUEGO = {
-  modos: ['clasica', 'relampago', 'materia'],
+  modos: ['clasica', 'relampago', 'materia', 'escalera', 'aguante'],
+  escalera: { porNivel: 4 },                   // 4 básicas, 4 intermedias y 4 avanzadas, en ese orden
+  aguante: { max: 40 },                        // Hasta fallar: preguntas sin parar hasta el primer error (tope 40)
   relampago: { segundos: 60, gracia: 5, preguntas: 30, segundosMin: 1.5 },
   perfecta: { bono: 10, maxDia: 3 },          // ronda sin fallas (clásica o materia): +10, hasta 3 al día
   horaLobo: { desde: 20, hasta: 21, factor: 2 }, // doble XP de 8 a 9 de la noche (centro de México)
@@ -146,6 +148,9 @@ export const MISIONES = {
   combo: { t: 'Logra 5 aciertos seguidos', meta: 5, premio: 15, nivel: 2, campo: 'mejor_seguidas' },
   relampago: { t: 'Acierta 8 en un Relámpago', meta: 8, premio: 15, nivel: 2, campo: 'mejor_relampago' },
   materia: { t: 'Termina una ronda de Entrena una materia', meta: 1, premio: 15, nivel: 2, campo: 'materias' },
+  escalera: { t: 'Termina una Escalera', meta: 1, premio: 10, nivel: 1, campo: 'escaleras' },
+  aguante: { t: 'Aguanta 6 seguidas en Hasta fallar', meta: 6, premio: 15, nivel: 2, campo: 'mejor_aguante' },
+  aguante12: { t: 'Aguanta 12 seguidas en Hasta fallar', meta: 12, premio: 20, nivel: 3, campo: 'mejor_aguante' },
   perfecta: { t: 'Haz una ronda perfecta', meta: 1, premio: 20, nivel: 3, campo: 'perfectas' },
   combo8: { t: 'Logra 8 aciertos seguidos', meta: 8, premio: 20, nivel: 3, campo: 'mejor_seguidas' },
 };
@@ -162,6 +167,7 @@ export const LOGROS = [
   { id: 'perfectas', n: 'Sin fallar', campo: 'perfectas', niveles: [1, 5, 25, 100], d: v => v === 1 ? 'Una ronda perfecta' : `${v} rondas perfectas` },
   { id: 'combo', n: 'Imparable', campo: 'mejor_combo', niveles: [5, 10, 15, 20], d: v => `${v} aciertos seguidos` },
   { id: 'relampago', n: 'Relámpago', campo: 'mejor_relampago', niveles: [8, 12, 16, 20], d: v => `${v} aciertos en un Relámpago` },
+  { id: 'aguante', n: 'Aguante', campo: 'mejor_aguante', niveles: [5, 10, 20, 30, 40], d: v => `${v} seguidas en Hasta fallar` },
   { id: 'nivel', n: 'Experiencia', campo: 'nivel', niveles: [5, 10, 25, 50, 75, 100], d: v => `Nivel ${v}` },
   { id: 'dominio', n: 'Maestría', campo: 'maestrias', niveles: [1, 3, 6], d: v => v === 1 ? 'Una materia dominada' : `${v} materias dominadas` },
   { id: 'division', n: 'La manada', campo: 'division_max', niveles: [2, 3, 4, 5], d: v => `Llegar a ${LIGA.divisiones[v - 1]}` },
@@ -198,7 +204,7 @@ export function textoTitulo(titulo) {
 export const SALAS = [
   { id: 'matematicas', nombre: 'Matemáticas', secs: ['matematicas', 'habilidad_matematica', 'pensamiento_matematico', 'aritmetica', 'probabilidad_estadistica', 'pri_matematicas', 'sec_matematicas', 'mat_estadistica', 'mat_calculo'] },
   { id: 'espanol', nombre: 'Español y redacción', secs: ['espanol', 'redaccion', 'redaccion_indirecta', 'escrita', 'lectora', 'habilidad_verbal', 'lenguaje', 'pri_espanol', 'sec_espanol'] },
-  { id: 'ingles', nombre: 'Inglés', secs: ['ingles'] },
+  { id: 'ingles', nombre: 'Inglés', secs: ['ingles', 'en_gramatica', 'en_vocabulario', 'en_conversacion', 'en_lectura', 'en_redaccion'] },
   { id: 'biologia', nombre: 'Biología y salud', secs: ['biologia', 'ciencias_salud'] },
   { id: 'quimica', nombre: 'Química', secs: ['quimica'] },
   { id: 'fisica', nombre: 'Física', secs: ['fisica'] },
