@@ -278,7 +278,7 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     for (let k = 0; k < LIGA.minPorExamen; k++) cookies.push(await comprar(`Jugador${'abcdefghijklmnopqrstuvwxyz'[k]} X`));
     for (const [k, c] of cookies.entries()) await jugar(c, { bien: k === 0 ? true : i => i % 2 === 0 });
     ahora = Date.parse('2026-12-14T06:30:00Z'); vi.setSystemTime(ahora);   // lunes siguiente, 0:30 en CDMX
-    expect((await cerrarLigas(env, ahora)).cerrados).toBe(1);
+    expect((await cerrarLigas(env, ahora)).cerrados).toBe(Math.ceil(LIGA.minPorExamen / LIGA.grupo));   // grupos de 10
     expect((await cerrarLigas(env, ahora)).cerrados).toBe(0);   // una sola vez
     const filas = env.DB.raw.prepare("SELECT resultado, siguiente, lugar FROM liga_semanas WHERE semana = '2026-12-07' ORDER BY lugar").all();
     expect(filas[0]).toMatchObject({ lugar: 1, resultado: 'sube', siguiente: 2 });
@@ -287,6 +287,17 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     expect(e).toMatchObject({ division: 2, xp: 0, grupo: [] });   // semana nueva, desde cero
     await jugar(cookies[0]);
     expect(await estado(cookies[0])).toMatchObject({ division: 2, divisionNombre: LIGA.divisiones[1], ambito: 'simulador-paa' });
+  });
+
+  it('grupos de 10 y «Cerca de ti»: 10 filas alrededor de la tuya, sin decir cuántos son', async () => {
+    const cookies = [];
+    for (let k = 0; k < 14; k++) cookies.push(await comprar(`Jugador${'abcdefghijklmnopqrstuvwxyz'[k]} X`));
+    for (const [k, c] of cookies.entries()) await jugar(c, { cuantas: 1 + (k % 7), seg: 8 });
+    const e = await estado(cookies[13]);
+    expect(e.grupo.length).toBeLessThanOrEqual(LIGA.grupo);
+    expect(e.todos).toHaveLength(10);
+    expect(e.todos.some(x => x.yo)).toBe(true);
+    expect(new Set(e.todos.map(x => x.k)).size).toBe(10);
   });
 
   it('cambiar el nombre, no aparecer en las tablas y moderar desde Vorka OS', async () => {
