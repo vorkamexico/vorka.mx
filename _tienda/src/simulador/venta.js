@@ -317,7 +317,7 @@ export async function paginaVentaSimulador(sim, v, env, req, url) {
   const conIngles = await pIngles;
   const bandaIngles = nIngles ? `<section class="t-sec" id="ingles" aria-labelledby="sv-ingles-t"><div class="marco"><div class="sv-ingles">
   <div><h2 class="h2" id="sv-ingles-t">También practicas inglés</h2>
-  <p>El ${esc(sim.titulo)} trae su sección de Inglés con <b>${nIngles} ejercicios</b> y el mismo tutor que te explica en español.${conIngles ? ' Si quieres reforzarlo a fondo, el Simulador de Inglés tiene 745 más, de A2 a B2.' : ''}</p></div>
+  <p>El ${esc(sim.titulo)} trae su sección de Inglés, como la del examen, con el mismo tutor que te explica en español.${conIngles ? ' Si quieres reforzarlo a fondo, el Simulador de Inglés es puro inglés, de A2 a B2.' : ''}</p></div>
   ${conIngles ? `<a class="btn blanco" href="/simulador-ingles/">Ver Simulador de Inglés ${FLECHA}</a>` : ''}
 </div></div></section>` : '';
   const elegido = planes.find(x => x.k === url.searchParams.get('plan')) || planes.find(x => x.k === v.planInicial) || planes.find(x => x.k === 'paquete') || planes[0];

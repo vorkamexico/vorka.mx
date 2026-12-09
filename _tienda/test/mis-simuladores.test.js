@@ -51,10 +51,10 @@ describe('tus simuladores', () => {
   });
 
   it('las páginas de los simuladores con Inglés lo dicen y llevan al Simulador de Inglés', async () => {
-    for (const [ruta, n] of [['simulador-paa', 155], ['simulador-prepa-ug', 75], ['simulador-piense-ii', 100]]) {
+    for (const ruta of ['simulador-paa', 'simulador-prepa-ug', 'simulador-piense-ii']) {
       const html = await (await pedir(`/${ruta}/`)).text();
       expect(html).toContain('También practicas inglés');
-      expect(html).toContain(`${n} ejercicios`);
+      expect(html).not.toMatch(/sv-ingles[\s\S]{0,600}\d+ ejercicios/);
       expect(html).toContain('href="/simulador-ingles/"');
     }
     expect(await (await pedir('/simulador-unam/')).text()).not.toContain('También practicas inglés');

@@ -395,7 +395,7 @@ export async function retarLiga(req, env, sims, dentroDelLimite, ahora = Date.no
     env.DB.prepare('INSERT INTO liga_rondas (id, jugador_id, app, preguntas, modo, sec, creado) VALUES (?,?,?,?,?,?,?)').bind(ronda, jugador.id, sim.APP, JSON.stringify(clave), 'materia', mia.secs[0].id, new Date(ahora).toISOString()),
     env.DB.prepare('INSERT INTO liga_retos (id, sala, de_id, de_app, de_ronda, para_id, para_app, creado) VALUES (?,?,?,?,?,?,?,?)').bind(id, sala.id, jugador.id, sim.APP, ronda, para, rival.app, new Date(ahora).toISOString()),
   ]);
-  return json({ ronda, modo: 'materia', reto: id, preguntas: cliente });
+  return json({ ronda, modo: 'materia', reto: id, preguntas: conClave(cliente, clave) });
 }
 
 // POST /api/liga/reto { app, reto, accion: 'jugar' | 'rechazar' } → quien recibe el reto lo acepta (su ronda) o lo deja pasar
@@ -424,7 +424,7 @@ export async function retoLiga(req, env, sims, dentroDelLimite, ahora = Date.now
   const u = await run(env, "UPDATE liga_retos SET estado = 'jugando', para_ronda = ? WHERE id = ? AND estado = 'pendiente'", ronda, x.id);
   if (!u.meta.changes) return fail('Ese reto ya no está abierto.', 409);
   await run(env, 'INSERT INTO liga_rondas (id, jugador_id, app, preguntas, modo, sec, creado) VALUES (?,?,?,?,?,?,?)', ronda, jugador.id, sim.APP, JSON.stringify(clave), 'materia', mia.secs[0].id, new Date(ahora).toISOString());
-  return json({ ronda, modo: 'materia', reto: x.id, preguntas: cliente, rival: { aciertos: x.de_aciertos, de: RETOS.preguntas } });
+  return json({ ronda, modo: 'materia', reto: x.id, preguntas: conClave(cliente, clave), rival: { aciertos: x.de_aciertos, de: RETOS.preguntas } });
 }
 
 // POST /api/liga/nombre { app, nombre, apellido } → cambia cómo se ve en las tablas
@@ -474,9 +474,13 @@ export async function rondaLiga(req, env, sims, dentroDelLimite, ahora = Date.no
   const { cliente, clave } = modo === 'escalera' ? armarEscalera(sim) : armarRonda(sim, { n, sec });
   const id = `${jugador.id}${azarTexto(10)}`;
   await run(env, 'INSERT INTO liga_rondas (id, jugador_id, app, preguntas, modo, sec, creado) VALUES (?,?,?,?,?,?,?)', id, jugador.id, sim.APP, JSON.stringify(clave), modo, sec, new Date(ahora).toISOString());
-  return json({ ronda: id, modo, preguntas: cliente, ...(modo === 'relampago' ? { segundos: JUEGO.relampago.segundos } : {}),
+  return json({ ronda: id, modo, preguntas: conClave(cliente, clave), ...(modo === 'relampago' ? { segundos: JUEGO.relampago.segundos } : {}),
     ...(modo === 'aguante' ? { record: jugador.mejor_aguante || 0 } : {}) });
 }
+
+// Respuesta al instante, como en Duolingo: cada pregunta lleva su clave revuelta (v) para que la app marque bien o mal sin
+// esperar al servidor. La XP, las seguidas, la racha y el ranking los sigue calculando el servidor con lo que le llega.
+export const conClave = (cliente, clave) => cliente.map((q, j) => ({ ...q, v: (clave[j].k + 3 * j + 1) % clave[j].orden.length }));
 
 async function rondaDe(env, d, jugador, sim) {
   return typeof d.ronda === 'string' && d.ronda.startsWith(jugador.id) ? one(env, 'SELECT * FROM liga_rondas WHERE id = ? AND jugador_id = ? AND app = ?', d.ronda, jugador.id, sim.APP) : null;
@@ -556,14 +560,15 @@ export async function responderLiga(req, env, sims, ahora = Date.now()) {
   const x = xpRespuesta({ correcta, dif: q.dif, peso: pesosExamen(sim.BANCO)[q.sec] ?? 1, seguidas, segundos: (ahora - desde) / 1000, xpHoy: dia?.xp || 0,
     factor: horaLobo(ahora) ? JUEGO.horaLobo.factor : 1, minSeg: r.modo === 'relampago' ? JUEGO.relampago.segundosMin : LIGA.segundosMin });
   const bien = correcta ? 1 : 0;
+  let lote;
   try {
-    await env.DB.batch([
+    lote = await env.DB.batch([
       env.DB.prepare('INSERT INTO liga_respuestas (ronda_id, i, opcion, correcta, sec, xp, motivo, ms) VALUES (?,?,?,?,?,?,?,?)').bind(r.id, i, opcion, bien, q.sec, x.xp, x.motivo || null, ahora),
       env.DB.prepare(`INSERT INTO liga_dias (jugador_id, dia, xp, aciertos, mejor_seguidas) VALUES (?,?,?,?,?) ON CONFLICT (jugador_id, dia) DO UPDATE SET xp = xp + excluded.xp,
         aciertos = aciertos + excluded.aciertos, mejor_seguidas = MAX(mejor_seguidas, excluded.mejor_seguidas)`).bind(jugador.id, hoy, x.xp, bien, seguidas),
       env.DB.prepare('UPDATE liga_semanas SET xp = xp + ?, actualizado = ? WHERE semana = ? AND jugador_id = ? AND app = ?').bind(x.xp, new Date(ahora).toISOString(), semana, jugador.id, r.app),
       env.DB.prepare(`INSERT INTO liga_dominio (jugador_id, app, sec, aciertos, intentos) VALUES (?,?,?,?,1) ON CONFLICT (jugador_id, app, sec) DO UPDATE SET
-        aciertos = aciertos + excluded.aciertos, intentos = intentos + 1`).bind(jugador.id, r.app, q.sec, bien),
+        aciertos = aciertos + excluded.aciertos, intentos = intentos + 1 RETURNING aciertos`).bind(jugador.id, r.app, q.sec, bien),
       env.DB.prepare('UPDATE liga_jugadores SET xp_total = xp_total + ?, mejor_combo = MAX(mejor_combo, ?) WHERE id = ?').bind(x.xp, seguidas, jugador.id),
       // Comunidad: la XP de esta materia cuenta en su sala (junta a todos los simuladores)
       ...(salaDe(q.sec) ? [env.DB.prepare(`INSERT INTO liga_salas (semana, sala, jugador_id, app, xp, aciertos, actualizado) VALUES (?,?,?,?,?,?,?)
@@ -577,7 +582,7 @@ export async function responderLiga(req, env, sims, ahora = Date.now()) {
   // Huellas de la materia: si con este acierto llegó a la 5.ª, cuenta como materia dominada
   let huella = null;
   if (correcta) {
-    const dm = await one(env, 'SELECT aciertos FROM liga_dominio WHERE jugador_id = ? AND app = ? AND sec = ?', jugador.id, r.app, q.sec);
+    const dm = lote?.[3]?.results?.[0] || await one(env, 'SELECT aciertos FROM liga_dominio WHERE jugador_id = ? AND app = ? AND sec = ?', jugador.id, r.app, q.sec);
     const h = dominioDe(dm?.aciertos || 0);
     if (h > dominioDe((dm?.aciertos || 1) - 1)) {
       huella = { sec: q.sec, nombre: (sim.BANCO.SECCIONES.find(s => s.id === q.sec) || {}).nombre || q.sec, huellas: h };
@@ -925,6 +930,10 @@ const CSS = `.lg{--pm:var(--pm0)}:root[data-tema="oscuro"] .lg{--pm:color-mix(in
 .lg-ops button.lg-elegida{border-color:var(--morado,#6b2a85);background:color-mix(in srgb,#6b2a85 8%,var(--bg))}
 .lg-ops button.lg-elegida::after{content:"";position:absolute;right:14px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:2px solid color-mix(in srgb,#6b2a85 25%,transparent);border-top-color:#6b2a85;animation:lgGira .7s linear infinite}
 .lg-ops button.lg-ok::after,.lg-ops button.lg-mal::after{display:none}
+.lg-ops button.lg-tiembla{animation:lgTiembla .34s ease}.lg-ops button.lg-brinca{animation:lgBrinca .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes lgTiembla{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes lgBrinca{0%{transform:scale(1)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+.lg-fb{animation:lgFbEntra .22s ease-out}@keyframes lgFbEntra{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
 @keyframes lgGira{to{transform:rotate(360deg)}}
 .lg-flota{position:absolute;right:14px;top:8px;font-weight:800;color:#2F7D5B;animation:lgSube .9s ease forwards;pointer-events:none}
 .lg-fb{margin-top:12px;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px}
@@ -1145,23 +1154,29 @@ const una=()=>{const q=r.preguntas[i],z=el('div','lg-q');const sc=el('p','lg-sec
  const ops=el('div','lg-ops');q.o.forEach((o,k)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','ABCDE'[k]+'. '+o);b.append(el('b','','ABCDE'[k]),el('span','',o));b.onclick=()=>contestar(k,ops,z);ops.append(b)});z.append(ops);
  zona.textContent='';zona.append(z);if(!rel&&!agu)pb.firstChild.style.width=(i/N*100)+'%';if(!quieto){z.classList.add('entra')}};
 const teclas=e=>{if(e.target.tagName==='INPUT')return;const k='1234'.indexOf(e.key)>=0?'1234'.indexOf(e.key):'abcd'.indexOf(e.key.toLowerCase());const ops=zona.querySelector('.lg-ops');if(k>=0&&ops&&ops.children[k]&&!ops.children[k].disabled){ops.children[k].click()}else if(e.key==='Enter'){const s=zona.querySelector('.lg-sig');if(s)s.click()}};document.addEventListener('keydown',teclas);
-const contestar=(k,ops,z)=>{if(acabo)return;[...ops.children].forEach(b=>b.disabled=true);ops.children[k].classList.add('lg-elegida');vibra(8);api('responder',{ronda:r.ronda,i,opcion:k}).then(x=>{ops.children[k].classList.remove('lg-elegida');if(acabo&&rel)return;
- if(x.correcta){bien++;seguidas=x.seguidas;mejor=Math.max(mejor,seguidas);x.seguidas>=D.combo?S.combo(x.seguidas):S.bien();vibra(18)}else{seguidas=0;S.mal();vibra([40,50,40])}
- ponCombo();if(x.xp)ponXp(x.xp);
- if(esc&&pasos.children[i]){pasos.children[i].classList.remove('va');pasos.children[i].classList.add(x.correcta?'si':'no')}
- if(agu){if(x.correcta){const v=i+1;if(v>record&&record>0&&!nuevo){nuevo=true;aviso('llama','¡Nuevo récord!','Ya pasaste tus '+record+' seguidas.','fuego');S.premio()}cuenta.textContent=v+(v===1?' seguida':' seguidas');cuenta.classList.toggle('record',v>record)}}
- const bk=ops.children[x.k];bk.classList.add('lg-ok');if(!x.correcta){ops.children[k].classList.add('lg-mal')}
- if(x.xp&&!quieto){const f=el('span','lg-flota','+'+x.xp);bk.append(f);setTimeout(()=>f.remove(),900)}
+let cola=Promise.resolve();
+// Al picar: bien o mal al instante (con la clave revuelta de la pregunta) y la respuesta se manda por detrás, en orden.
+// La XP llega cuando contesta el servidor; si falla la conexión se reintenta una vez.
+const contestar=(k,ops,z)=>{if(acabo)return;const q=r.preguntas[i],n=q.o.length,kk=((q.v-3*i-1)%n+n)%n,ok=k===kk,yo=i;[...ops.children].forEach(b=>b.disabled=true);vibra(8);
+ if(ok){bien++;seguidas++;mejor=Math.max(mejor,seguidas);seguidas>=D.combo?S.combo(seguidas):S.bien();vibra(18)}else{seguidas=0;S.mal();vibra([40,50,40])}
+ ponCombo();
+ if(esc&&pasos.children[i]){pasos.children[i].classList.remove('va');pasos.children[i].classList.add(ok?'si':'no')}
+ if(agu){if(ok){const v=i+1;if(v>record&&record>0&&!nuevo){nuevo=true;aviso('llama','¡Nuevo récord!','Ya pasaste tus '+record+' seguidas.','fuego');S.premio()}cuenta.textContent=v+(v===1?' seguida':' seguidas');cuenta.classList.toggle('record',v>record)}}
+ const bk=ops.children[kk];bk.classList.add('lg-ok');if(!ok){ops.children[k].classList.add('lg-mal');if(!quieto){ops.children[k].classList.add('lg-tiembla')}}else if(!quieto){bk.classList.add('lg-brinca')}
  if(!rel&&!agu)pb.firstChild.style.width=((i+1)/N*100)+'%';
- if(x.huella){aviso('huella','Nueva huella en '+x.huella.nombre,x.huella.huellas+' de 5','fuego');S.premio()}
- premios.push(x.premios);avisarPremios(x.premios);
- if(rel){i++;setTimeout(()=>{if(acabo)return;if(i<N)una();else{acabo=true;clearInterval(timer);terminar()}},x.correcta?260:650);return}
- const fb=el('div','lg-fb '+(x.correcta?'si':'no'));fb.append(img(x.correcta?(x.seguidas>=D.combo?'festejo':'feliz'):'uy'));const p=el('p');
- if(x.correcta){p.append(el('b','',x.seguidas>=D.combo?x.seguidas+' seguidas. ':BIEN[Math.floor(Math.random()*BIEN.length)]+' '));if(x.xp)p.append(el('span','lg-xp','+'+x.xp+' XP'+(x.doble?' (doble)':'')));else p.append(el('span','',x.motivo==='rapido'?'Muy rápido: esta no suma.':'Ya llegaste al tope de hoy.'))}else p.append(el('b','','La correcta era la '+'ABCDE'[x.k]+'.'));
- fb.append(p);z.append(fb);const acaba=i+1>=N||(agu&&!x.correcta);const sig=el('button','btn acento lg-bt lg-sig',acaba?'Ver cómo me fue':'Siguiente');sig.onclick=()=>{i++;if(!acaba)una();else terminar()};z.append(sig);sig.focus({preventScroll:true})}).catch(e=>{ops.children[k].classList.remove('lg-elegida');if(acabo)return;if(e&&e.status===409){[...ops.children].forEach(b=>b.disabled=true);aviso('reloj',e.message||'Esa pregunta ya no cuenta.','')}else{[...ops.children].forEach(b=>b.disabled=false);aviso('reloj','No se pudo mandar tu respuesta','Revisa tu conexión y vuelve a picar.')}})
- .catch(x=>{if(rel&&x.status===409){if(!acabo){acabo=true;clearInterval(timer);terminar()}return}z.append(el('p','lg-err',x.message));[...ops.children].forEach(b=>b.disabled=false)})};
+ const xpTxt=el('span','lg-xp');
+ const manda=()=>api('responder',{ronda:r.ronda,i:yo,opcion:k});
+ cola=cola.then(()=>manda().catch(e=>e&&e.status?Promise.reject(e):new Promise(t=>setTimeout(t,700)).then(manda))).then(x=>{
+  if(x.xp){ponXp(x.xp);xpTxt.textContent='+'+x.xp+' XP'+(x.doble?' (doble)':'');if(!quieto&&bk.isConnected){const f=el('span','lg-flota','+'+x.xp);bk.append(f);setTimeout(()=>f.remove(),900)}}
+  else if(x.correcta)xpTxt.textContent=x.motivo==='rapido'?'Muy rápido: esta no suma.':'Ya llegaste al tope de hoy.';
+  if(x.huella){aviso('huella','Nueva huella en '+x.huella.nombre,x.huella.huellas+' de 5','fuego');S.premio()}
+  premios.push(x.premios);avisarPremios(x.premios)}).catch(e=>{if(acabo&&rel)return;if(!(e&&e.status===409))aviso('reloj','Una respuesta no se guardó','Revisa tu conexión: las que siguen sí cuentan.')});
+ if(rel){i++;setTimeout(()=>{if(acabo)return;if(i<N)una();else{acabo=true;clearInterval(timer);terminar()}},ok?220:600);return}
+ const fb=el('div','lg-fb '+(ok?'si':'no'));fb.append(img(ok?(seguidas>=D.combo?'festejo':'feliz'):'uy'));const p=el('p');
+ if(ok){p.append(el('b','',seguidas>=D.combo?seguidas+' seguidas. ':BIEN[Math.floor(Math.random()*BIEN.length)]+' '),xpTxt)}else p.append(el('b','','La correcta era la '+'ABCDE'[kk]+'.'));
+ fb.append(p);z.append(fb);const acaba=i+1>=N||(agu&&!ok);const sig=el('button','btn acento lg-bt lg-sig',acaba?'Ver cómo me fue':'Siguiente');sig.onclick=()=>{i++;if(!acaba)una();else terminar()};z.append(sig);sig.focus({preventScroll:true})};
 const terminar=()=>{document.removeEventListener('keydown',teclas);clearInterval(timer);zona.textContent='';zona.append(el('p','lg-cargando','Contando tu XP…'));
- const cerrar=()=>api('terminar',{ronda:r.ronda});cerrar().catch(x=>x.status===409?new Promise(ok=>setTimeout(ok,3500)).then(cerrar):Promise.reject(x)).then(t=>resumen(t)).catch(()=>resumen({modo:r.modo,preguntas:N,contestadas:i,aciertos:bien,xp:suma,perfecta:false,bono:0,premios:null}))};
+ const cerrar=()=>api('terminar',{ronda:r.ronda});cola.catch(()=>{}).then(cerrar).catch(x=>x.status===409?new Promise(ok=>setTimeout(ok,3500)).then(cerrar):Promise.reject(x)).then(t=>resumen(t)).catch(()=>resumen({modo:r.modo,preguntas:N,contestadas:i,aciertos:bien,xp:suma,perfecta:false,bono:0,premios:null}))};
 const resumen=t=>{pila.textContent='';const todo=premios.concat([t.premios]).filter(Boolean);const mis=[].concat(...todo.map(p=>p.misiones||[])),log=Object.values([].concat(...todo.map(p=>p.logros||[])).reduce((o,l)=>(o[l.id]=l,o),{})),niv=todo.map(p=>p.nivel).filter(Boolean).pop(),rac=todo.map(p=>p.racha).filter(Boolean).pop();
  const z=el('div','lg-fin');const grande=t.perfecta||niv||log.length||rac;
  z.append(img(t.perfecta||(agu&&t.record&&t.aciertos>=3)||(!agu&&t.aciertos>=t.preguntas*0.7)||(rel&&t.aciertos>=8)?'festejo':(agu&&t.aciertos>=5)||t.aciertos>=t.preguntas*0.4||rel?'feliz':'tranquilo'));
