@@ -81,7 +81,7 @@ export async function ultimasPagadas(env, { n = 8 } = {}) {
       ORDER BY c.pagada_at DESC LIMIT ?`, lim).catch(() => [])]);
   const ren = rens.map(c => ({ id: c.order_id || null, factura_id: c.factura_id, nombre: c.nombre || c.email || 'Suscripción', email: c.email, monto_centavos: c.monto_centavos,
     moneda: 'MXN', metodo_pago: null, created_at: c.pagada_at, paid_at: c.pagada_at, stripe_fee_centavos: c.stripe_fee_centavos, ref_code: null, puntos_usados: 0,
-    productos: `${c.producto} · ${c.motivo === 'subscription_update' ? 'cambio de plan' : 'renovación'}`, suscripcion: 1, renovacion: 1 }));
+    productos: `${c.producto} · ${c.motivo === 'subscription_update' ? 'cambio de plan' : c.motivo === 'transferencia' ? 'pago por transferencia' : 'renovación'}`, suscripcion: 1, renovacion: 1 }));
   return [...ords, ...ren].sort((a, b) => String(b.paid_at).localeCompare(String(a.paid_at))).slice(0, lim);
 }
 

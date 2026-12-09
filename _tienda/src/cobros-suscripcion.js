@@ -4,6 +4,7 @@
 // - sincronizarRenovaciones: trae de Stripe las facturas pagadas de los últimos días que falten (por si un webhook se perdió
 //   o eran de antes de esta tabla) y completa la comisión de Stripe de las que aún no la tienen. Cron de cada hora y,
 //   si lleva más de una hora sin correr, al abrir el panel.
+// - registrarPagoTransferencia: los pagos de las suscripciones por transferencia (sin Stripe) que se registran en Vorka OS.
 // - renovacionesEntre: totales de un rango para el tablero y la ganancia neta.
 import { all, one, run, ahoraISO } from './util.js';
 import { llamar } from './pagos/stripe.js';
@@ -68,3 +69,14 @@ export async function sincronizarSiHaceFalta(env, { ahora = Date.now() } = {}) {
 export const renovacionesEntre = (env, desde, hasta) => one(env, `SELECT COUNT(*) n, COALESCE(SUM(monto_centavos), 0) bruto,
     COALESCE(SUM(stripe_fee_centavos), 0) fee, COALESCE(SUM(stripe_fee_centavos IS NULL), 0) sin_fee
   FROM cobros_suscripcion WHERE pagada_at >= ? AND pagada_at < ?`, desde, hasta);
+
+// Pago de una suscripción por transferencia (sin Stripe; src/transferencias.js): al darla de alta ya pagada o al registrar un
+// pago en Vorka OS. Una fila por pago (id 'tra:<suscripción>:<fecha>'), sin comisión de Stripe. Idempotente.
+export async function registrarPagoTransferencia(env, s, { pagado, periodos = 1 } = {}) {
+  const monto = (Number(s?.monto_centavos) || 0) * Math.max(1, Math.trunc(Number(periodos) || 1));
+  if (!s?.id || !s.cobrar || monto <= 0 || !pagado) return false;
+  const r = await run(env, `INSERT OR IGNORE INTO cobros_suscripcion (factura_id, suscripcion_id, order_id, app, product_id, email, nombre, monto_centavos,
+      stripe_fee_centavos, pago_id, motivo, creador_id, pagada_at) VALUES (?,?,NULL,?,?,?,?,?,0,NULL,'transferencia',NULL,?)`,
+    `tra:${s.id}:${pagado}`, s.id, s.app || null, s.product_id || null, s.email || null, s.nombre || null, monto, pagado);
+  return !!r.meta.changes;
+}

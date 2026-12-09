@@ -5,6 +5,7 @@ import { d1 } from './d1.js';
 import { registrarRenovacion, sincronizarRenovaciones, esRenovacion } from '../src/cobros-suscripcion.js';
 import { tablero } from '../src/admin.js';
 import { netoDelMes, ultimasPagadas } from '../src/finanzas.js';
+import { crearTransferencia, pagoTransferencia } from '../src/transferencias.js';
 
 let env;
 const ahora = Date.now();
@@ -64,5 +65,16 @@ describe('renovaciones de suscripciones', () => {
     expect(env.DB.raw.prepare('SELECT factura_id, stripe_fee_centavos FROM cobros_suscripcion').all()).toEqual([{ factura_id: 'in_9', stripe_fee_centavos: 1600 }]);
     expect(env.DB.raw.prepare("SELECT at FROM sync_marcas WHERE clave = 'renovaciones'").get()?.at).toBeTruthy();
     expect((await sincronizarRenovaciones(env, { ahora })).nuevas).toBe(0);
+  });
+
+  it('los pagos de suscripciones por transferencia también cuentan (alta ya pagada y cada pago registrado)', async () => {
+    const plan = env.DB.raw.prepare("SELECT id, precio_centavos FROM products WHERE json_extract(contenido, '$.suscripcion') IS NOT NULL AND COALESCE(json_extract(contenido, '$.complemento'), 0) = 0 AND creador_id IS NULL LIMIT 1").get();
+    const t = await crearTransferencia(env, { email: 'tienda@mail.com', product_id: plan.id, monto_centavos: 39900, nombre: 'Tienda Uno' });
+    await pagoTransferencia(env, t.id, { fecha: new Date(ahora - 600e3).toISOString(), clave: 'pago-1' });
+    await pagoTransferencia(env, t.id, { fecha: new Date(ahora - 600e3).toISOString(), clave: 'pago-1' });   // repetido: no cuenta dos veces
+    const f = env.DB.raw.prepare("SELECT motivo, monto_centavos, stripe_fee_centavos FROM cobros_suscripcion WHERE suscripcion_id = ?").all(t.id);
+    expect(f).toEqual([{ motivo: 'transferencia', monto_centavos: 39900, stripe_fee_centavos: 0 }, { motivo: 'transferencia', monto_centavos: 39900, stripe_fee_centavos: 0 }]);
+    const u = await ultimasPagadas(env, { n: 5 });
+    expect(u.find(x => x.nombre === 'Tienda Uno').productos).toMatch(/transferencia/);
   });
 });

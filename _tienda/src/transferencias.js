@@ -8,6 +8,7 @@
 // deja de dar acceso). Apagada a mano: 'canceled'. Sin cobro no vence (periodo_fin lejano).
 import { one, all, run, ahoraISO } from './util.js';
 import { finCortesia, VIGENTES, cortesiasVigentes } from './suscripciones.js';
+import { registrarPagoTransferencia } from './cobros-suscripcion.js';
 
 export const SIN_VENCER = '2099-12-31T23:59:59.000Z';
 const correoOk = e => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e);
@@ -72,6 +73,8 @@ export async function crearTransferencia(env, d = {}) {
     id, email, plan.app, plan.id, plan.intervalo, fin, Math.max(0, Math.min(50, Math.trunc(Number(d.sucursales) || 0))), monto, cobrar ? 1 : 0,
     String(d.nombre || '').trim().slice(0, 120) || null, String(d.nota || '').trim().slice(0, 500) || null, Math.max(0, Math.min(60, Math.trunc(Number(d.gracia_dias ?? 10)))),
     cobrar && d.pagado !== false ? inicio : null, ahora, ahora);
+  // Dada de alta ya pagada: ese primer pago cuenta como cobro en el panel de la tienda
+  if (cobrar && d.pagado !== false) await registrarPagoTransferencia(env, await one(env, 'SELECT * FROM suscripciones WHERE id = ?', id), { pagado: inicio });
   return fila(env, id);
 }
 
@@ -115,6 +118,7 @@ export async function pagoTransferencia(env, id, { fecha = null, periodos = 1, c
   const estado = s.estado === 'canceled' ? 'canceled' : 'active';
   const pagado = Date.parse(fecha || '') ? new Date(fecha).toISOString() : ahoraISO();
   await run(env, 'UPDATE suscripciones SET periodo_fin = ?, estado = ?, ultimo_pago = ?, updated_at = ? WHERE id = ?', nuevo, estado, pagado, ahoraISO(), s.id);
+  await registrarPagoTransferencia(env, s, { pagado, periodos: n });   // cuenta como cobro en el panel de la tienda
   return fila(env, s.id);
 }
 
