@@ -78,9 +78,9 @@ export async function motivoNoRecordar(env, o, ahora = Date.now()) {
   if (enviados >= MAX_SEGUIMIENTOS) return `A esta orden ya se le mandaron los ${MAX_SEGUIMIENTOS} correos de seguimiento.`;
   if (ahora - Date.parse(o.created_at) < ESPERA_MIN_MS) return 'Es muy reciente: espera al menos una hora, puede estar pagando.';
   if (o.recordatorio_at && ahora - Date.parse(o.recordatorio_at) < ENTRE_SEGUIMIENTOS_MS) return 'Ya se le mandó un correo hace menos de 48 horas: dale tiempo de verlo.';
-  // Si después compró lo mismo con ese correo, no se le molesta
+  // Si compró lo mismo con ese correo en otra orden (antes o después: a veces genera 2 fichas y paga la primera), no se le molesta
   const yaCompro = await one(env, `SELECT 1 FROM orders o2 JOIN order_items i2 ON i2.order_id = o2.id
-    WHERE o2.email = ? AND o2.estado = 'paid' AND o2.created_at >= ? AND i2.product_id IN (SELECT product_id FROM order_items WHERE order_id = ?) LIMIT 1`, o.email, o.created_at, o.id);
+    WHERE lower(o2.email) = lower(?) AND o2.estado = 'paid' AND o2.id != ? AND i2.product_id IN (SELECT product_id FROM order_items WHERE order_id = ?) LIMIT 1`, o.email, o.id, o.id);
   if (yaCompro) return 'Esta persona ya lo compró en otra orden.';
   const otro = await one(env, 'SELECT id FROM orders WHERE email = ? AND recordatorio_at >= ? AND id != ?', o.email, new Date(ahora - ENTRE_SEGUIMIENTOS_MS).toISOString(), o.id);
   if (otro) return 'A este correo ya le mandamos un seguimiento por otra orden en las últimas 48 horas.';
