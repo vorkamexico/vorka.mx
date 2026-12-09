@@ -82,10 +82,12 @@ function rec(eti,tit,porque,items,img){return '<div class="t-cp-rec"><span class
 function carga(){var c=document.getElementById('t-cp-c'),p=document.getElementById('t-cp-p'),ok=document.getElementById('t-cp-ok'),v=lee();
  ok.innerHTML=ultimo?'<p class="t-cp-ok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+ex(ultimo)+' está en tu carrito</p>':'';
  if(!v.length){c.innerHTML='<p class="t-cp-vacio">Tu carrito está vacío.</p>';p.innerHTML='<a class="t-cp-pagar" href="/tienda/#productos">Ver la tienda</a>';return;}
- fetch('/api/carrito?s='+encodeURIComponent(v.map(function(x){return x.s;}).join(','))).then(function(r){return r.json();}).then(function(d){
+ var cu='';try{var g=JSON.parse(localStorage.getItem('vorka_cupon')||'null');if(g&&g.c&&Date.now()-g.t<30*864e5)cu=g.c;}catch(e){}
+ fetch('/api/carrito?s='+encodeURIComponent(v.map(function(x){return x.s;}).join(','))+(cu?'&c='+encodeURIComponent(cu):'')).then(function(r){return r.json();}).then(function(d){
   var fuera=(d.fuera||[]).concat(d.quitados||[]);if(fuera.length)guarda(lee().filter(function(x){return fuera.indexOf(x.s)<0;}));
   var S=d.suscripciones,h='';
   if(d.items.length){h+='<div class="t-cp-sec">'+(S?'<h3>Pago único</h3>':'')+'<ul class="t-cp-l">'+d.items.map(function(x){return fila(x,pz(x.precio));}).join('')+'</ul>';
+   if(d.cupon&&d.cupon.gana)h+='<div class="t-cp-res"><div class="t-cp-fila t-cp-verde"><span>Cupón '+ex(d.cupon.codigo)+'</span><span>−'+pz(d.descuento)+'</span></div></div>';
    if(d.pct)h+='<div class="t-cp-res"><div class="t-cp-fila t-cp-verde"><span>'+d.pct+' % menos por llevar '+d.items.length+'</span><span>−'+pz(d.descuento)+'</span></div></div>';
    if(d.siguiente)h+='<p class="t-cp-tip">Suma '+(d.siguiente.faltan===1?'1 producto más':d.siguiente.faltan+' productos')+' y te descontamos '+d.siguiente.pct+' %.</p>';h+='</div>';}
   if(S){h+='<div class="t-cp-sec"><h3>Suscripciones</h3><ul class="t-cp-l">'+S.items.map(function(x){return fila(x,pz(x.precio)+' '+x.cada,x.instalacion?'+ '+pz(x.instalacion)+' una sola vez':'');}).join('')+'</ul>';

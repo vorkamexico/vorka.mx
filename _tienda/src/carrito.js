@@ -14,6 +14,7 @@ import { json, all, one } from './util.js';
 import { pagina } from './paginas.js';
 import { listarProductos, productoPorSlug, VENDIBLE } from './modelo.js';
 import { FLECHA } from './marco.generado.js';
+import { resolverDescuento, centavosDe, lineaCompra } from './descuentos.js';
 
 export const CARRITO = { codigo: 'CARRITO', dos: 15, tres: 25, max: 12 };
 // Las sugerencias de «Completa tu preparación» salen de aquí
@@ -146,7 +147,7 @@ async function sugerencias(env, apps) {
 
 export async function apiCarrito(env, url) {
   const slugs = String(url.searchParams.get('s') || '').split(',').map(s => s.trim().toLowerCase()).filter(s => /^[a-z0-9-]{1,80}$/.test(s)).slice(0, CARRITO.max);
-  const items = [], fuera = [], quitados = [], apps = new Set(), subs = [];
+  const items = [], fuera = [], quitados = [], apps = new Set(), subs = [], prods = new Map();
   for (const s of slugs) {
     const p = await productoPorSlug(env, s);
     if (enSuscripcion(p)) {
@@ -158,14 +159,30 @@ export async function apiCarrito(env, url) {
     if (!enCarrito(p)) { fuera.push(s); continue; }
     const a = grupoCarrito(p);
     if (apps.has(a)) { const i = items.findIndex(x => x.app === a); quitados.push(items.splice(i, 1)[0].slug); }
-    apps.add(a); items.push(item(p));
+    apps.add(a); items.push(item(p)); prods.set(p.slug, p);
   }
   const subtotal = items.reduce((t, x) => t + x.precio, 0), pct = pctCarrito(items.length);
-  const descuento = Math.round(subtotal * pct / 100);
+  let descuento = Math.round(subtotal * pct / 100);
+  // Código o cupón de regalo (?c=): la misma cuenta que el checkout (no se suma con el % del carrito: gana el mayor en
+  // pesos y en empate el del carrito). Llega del campo «código» o del cupón guardado al abrir una liga ?cupon=.
+  let cupon = null;
+  const cod = String(url.searchParams.get('c') || '').trim().toUpperCase();
+  if (cod && items.length && /^[A-Z0-9_-]{1,40}$/.test(cod)) {
+    const lineas = items.map(x => lineaCompra(prods.get(x.slug), 1));
+    const r = await resolverDescuento(env, { escrito: cod, lineas });
+    const d = r.descuento;
+    if (d) {
+      const cent = centavosDe(d, lineas), car = pct ? centavosDe(descuentoCarrito(items.map(x => prods.get(x.slug))), lineas) : 0;
+      const gana = cent > car;
+      cupon = { codigo: cod, valido: true, texto: d.texto, centavos: cent, gana,
+        aviso: gana ? null : `${d.regalo ? 'El cupón' : 'El código'} no se suma con el ${pct} % del carrito: se aplica el que te da más descuento.` };
+      if (gana) descuento = cent;
+    } else cupon = { codigo: cod, valido: false, aviso: r.avisos[0] || `No encontramos el código ${cod}. Revisa que esté bien escrito.` };
+  }
   const susc = await resolverSuscripciones(env, subs);
   const legales = [...new Map([...items.map(x => x.app), ...subs.flatMap(x => x.cubre)].filter(a => LEGAL[a]).map(a => [LEGAL[a][1], { nombre: LEGAL[a][0], url: LEGAL[a][1] }])).values()];
-  return json({ items, fuera, quitados, subtotal, pct, descuento, total: subtotal - descuento,
-    siguiente: !items.length || items.length >= 3 ? null : { faltan: items.length >= 2 ? 1 : 2 - items.length, pct: items.length >= 2 ? CARRITO.tres : CARRITO.dos },
+  return json({ items, fuera, quitados, subtotal, pct: cupon?.gana ? 0 : pct, descuento, total: subtotal - descuento, cupon,
+    siguiente: !items.length || items.length >= 3 || cupon?.gana ? null : { faltan: items.length >= 2 ? 1 : 2 - items.length, pct: items.length >= 2 ? CARRITO.tres : CARRITO.dos },
     sugerencias: items.length ? await sugerencias(env, apps) : [], suscripciones: susc, legales },
     200, { 'cache-control': 'no-store' });
 }
@@ -183,13 +200,21 @@ function $(i){return document.getElementById(i);}
 var FL='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function fila(x,precio,nota){return '<li class="car-it"><a class="car-img" href="'+e(x.ruta)+'">'+(x.imagen?'<img src="'+e(x.imagen)+'" alt="" loading="lazy">':'<span>'+e(x.nombre.charAt(0))+'</span>')+'</a><div class="car-tx"><a href="'+e(x.ruta)+'"><b>'+e(x.nombre)+'</b></a><span class="num">'+precio+'</span>'+(nota?'<small>'+nota+'</small>':'')+'</div><button type="button" class="car-quita" data-s="'+e(x.slug)+'" aria-label="Quitar '+e(x.nombre)+'"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>';}
 try{var dd=JSON.parse(localStorage.getItem(D)||'null');if(dd){f.nombre.value=dd.n||'';f.email.value=dd.e||'';}}catch(x){}
+// el cupón de la liga ?cupon= (guardado 30 días al abrirla en cualquier página de la tienda) ya viene puesto
+var guardado=false;try{var gu=JSON.parse(localStorage.getItem('vorka_cupon')||'null');if(gu&&gu.c&&Date.now()-gu.t<30*864e5){f.codigo.value=gu.c;guardado=true;}}catch(x){}
+var tc;f.codigo.addEventListener('input',function(){guardado=false;clearTimeout(tc);tc=setTimeout(pinta,450);});
 var datos=null;
 function pinta(){var v=lee();if(!v.length){raiz.className='car vacio';f.hidden=true;sug([]);return;}
- fetch('/api/carrito?s='+encodeURIComponent(v.map(function(x){return x.s;}).join(','))).then(function(r){return r.json();}).then(function(d){datos=d;
+ var cv=f.codigo.value.trim();
+ fetch('/api/carrito?s='+encodeURIComponent(v.map(function(x){return x.s;}).join(','))+(cv?'&c='+encodeURIComponent(cv):'')).then(function(r){return r.json();}).then(function(d){
+  var K2=d.cupon;if(K2&&!K2.valido&&guardado){try{localStorage.removeItem('vorka_cupon');}catch(x){}guardado=false;f.codigo.value='';return pinta();}
+  datos=d;var cm=$('car-cod-msj');cm.textContent='';cm.className='t-desc';
+  if(K2){if(K2.valido){var bb=document.createElement('b');bb.textContent=(K2.gana?'Descuento aplicado: ':'')+K2.texto+(K2.gana?' ✓':'');cm.appendChild(bb);if(K2.gana)cm.classList.add('t-desc-ok');}if(K2.aviso){cm.appendChild(document.createTextNode((K2.valido?' ':'')+K2.aviso));if(!K2.valido)cm.classList.add('t-desc-aviso');}}
   var fuera=(d.fuera||[]).concat(d.quitados||[]);if(fuera.length)guarda(v.filter(function(x){return fuera.indexOf(x.s)<0;}));
   var S=d.suscripciones,hay=d.items.length||S;raiz.className='car'+(hay?'':' vacio');f.hidden=!hay;
   $('car-unico').hidden=!d.items.length;$('car-lista').innerHTML=d.items.map(function(x){return fila(x,pesos(x.precio));}).join('');
-  var r='';if(d.items.length){if(d.pct)r+='<div class="car-fila"><span>Subtotal</span><span class="num">'+pesos(d.subtotal)+'</span></div><div class="car-fila car-ok"><span>'+d.pct+' % menos por llevar '+d.items.length+'</span><span class="num">−'+pesos(d.descuento)+'</span></div>';
+  var r='';if(d.items.length){if(K2&&K2.gana)r+='<div class="car-fila"><span>Subtotal</span><span class="num">'+pesos(d.subtotal)+'</span></div><div class="car-fila car-ok"><span>Cupón '+e(K2.codigo)+'</span><span class="num">−'+pesos(d.descuento)+'</span></div>';
+   if(d.pct)r+='<div class="car-fila"><span>Subtotal</span><span class="num">'+pesos(d.subtotal)+'</span></div><div class="car-fila car-ok"><span>'+d.pct+' % menos por llevar '+d.items.length+'</span><span class="num">−'+pesos(d.descuento)+'</span></div>';
    r+='<div class="car-fila car-total"><span>Total</span><b class="num">'+pesos(d.total)+' <small>MXN</small></b></div>';
    if(d.siguiente)r+='<p class="car-tip">Suma '+(d.siguiente.faltan===1?'1 producto más':d.siguiente.faltan+' productos')+' y te descontamos '+d.siguiente.pct+' %.</p>';}
   $('car-res').innerHTML=r;
@@ -278,7 +303,7 @@ export async function paginaCarrito(env) {
         <form class="t-form" id="car-form" novalidate hidden>
           <div class="t-campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></div>
           <div class="t-campo"><label for="email">Correo</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"><small class="t-ayuda">Aquí te llega todo. Si ya probaste una app, usa ese correo.</small></div>
-          <div class="t-campo" id="car-cod"><label for="codigo">Código de descuento <small>(opcional)</small></label><input id="codigo" name="codigo" type="text" maxlength="40" autocapitalize="characters"></div>
+          <div class="t-campo" id="car-cod"><label for="codigo">Código de descuento <small>(opcional)</small></label><input id="codigo" name="codigo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="t-desc" id="car-cod-msj" role="status" aria-live="polite"></p></div>
           <label class="t-casilla"><input type="checkbox" name="terminos" value="on" required><span>Acepto los <a href="/legal/terminos/" target="_blank">términos</a><span id="car-leg"></span> y el <a href="/privacidad/" target="_blank">aviso de privacidad</a>.</span></label>
           <p class="t-error" id="car-error" role="alert" hidden></p>
           <div id="car-btns"></div>
