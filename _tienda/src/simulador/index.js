@@ -7,6 +7,7 @@
 //   vorka.mx/simulador-exani-ii → exani-ii.js (licenciatura en las universidades que usan EXANI-II; 2 módulos a elegir, 3 opciones)
 //   vorka.mx/simulador-excoba → excoba.js (licenciatura en la UAQ y la UG; 3 asignaturas a elegir, respuesta semiconstruida)
 //   vorka.mx/simulador-piense-ii → piense-ii.js (PrepaTec y otras prepas; 4 pruebas del College Board, 4 o 5 opciones)
+//   vorka.mx/simulador-ingles → ingles.js (puro inglés con tutor, de A2 a B2; no prepara un examen oficial)
 // Para sumar uno nuevo: su configuración, su banco y sus productos en D1 (con contenido.acceso.app = su ruta sin "/").
 import { PAA } from './paa.js';
 import { UNAM } from './unam.js';
@@ -24,11 +25,12 @@ import { paginaExaniUniversidad, paginaSelector } from './exani-universidades.js
 import { paginaExcobaUniversidad } from './excoba-universidades.js';
 import { PIENSE_II } from './piense-ii.js';
 import { paginaPienseEscuela } from './piense-escuelas.js';
+import { INGLES } from './ingles.js';
 import { paginaGratis } from './gratis.js';
 import { paginaLiga } from './liga.js';
 
 // Se arma al usarse (no al cargar el módulo): los simuladores importan la tienda, que a su vez importa este archivo
-export const simuladores = () => [PAA, UNAM, ECOEMS, PREPA_UG, IPN, EXANI_II, EXCOBA, PIENSE_II];
+export const simuladores = () => [PAA, UNAM, ECOEMS, PREPA_UG, IPN, EXANI_II, EXCOBA, PIENSE_II, INGLES];
 export const simuladorDe = app => simuladores().find(s => s.APP === app) || null;
 // Simulador al que da acceso un producto (por su contenido en D1), o null
 export const simuladorDeContenido = contenido => {

@@ -71,6 +71,33 @@ export function armarRonda(sim, { azar = Math.random, n = LIGA.preguntas, sec = 
   }
   return empaquetar(B, elegidos, azar);
 }
+// Escalera: preguntas cortas que suben de nivel (porNivel de dificultad 1, luego 2, luego 3), de materias al azar con el peso
+// del examen. Si un nivel no alcanza, se completa con el nivel más cercano para que la ronda siempre tenga 12.
+export function armarEscalera(sim, { azar = Math.random, porNivel = JUEGO.escalera.porNivel } = {}) {
+  const B = sim.BANCO, pesos = pesosExamen(B), peso = s => pesos[s] ?? 1;
+  const cortas = B.REACTIVOS.filter(corta), usados = new Set(), elegidos = [];
+  const una = lista => {
+    const libres = lista.filter(x => !usados.has(x.id));
+    if (!libres.length) return null;
+    const total = libres.reduce((t, x) => t + peso(x.seccion), 0);
+    let r = azar() * total;
+    for (const x of libres) { r -= peso(x.seccion); if (r <= 0) return x; }
+    return libres[libres.length - 1];
+  };
+  for (const dif of [1, 2, 3]) {
+    const orden = [dif, ...[1, 2, 3].filter(d => d !== dif).sort((a, b) => Math.abs(a - dif) - Math.abs(b - dif))];
+    for (let k = 0; k < porNivel; k++) {
+      let x = null;
+      for (const d of orden) { x = una(cortas.filter(y => (y.dificultad || 2) === d)); if (x) break; }
+      if (!x) break;
+      elegidos.push(x); usados.add(x.id);
+    }
+  }
+  if (!elegidos.length) throw new Error(`Liga ${sim.APP}: no hay preguntas cortas`);
+  const r = empaquetar(B, elegidos, azar);
+  r.cliente.forEach((q, k) => { q.n = Math.min(3, Math.floor(k / porNivel) + 1); });
+  return r;
+}
 function empaquetar(B, elegidos, azar) {
   const cliente = [], clave = [];
   for (const x of elegidos) {
@@ -141,7 +168,7 @@ async function loboDe(env, email) {
   return { img: m ? m[1].replace(/tranquilo\.webp$/, '') : '', nombre: x?.nombre || '' };
 }
 const estadisticas = j => ({ xp_total: j.xp_total, racha_max: j.racha_max, rondas: j.rondas, perfectas: j.perfectas, mejor_combo: j.mejor_combo,
-  mejor_relampago: j.mejor_relampago, maestrias: j.maestrias, division_max: j.division_max, primeros: j.primeros });
+  mejor_relampago: j.mejor_relampago, mejor_aguante: j.mejor_aguante || 0, maestrias: j.maestrias, division_max: j.division_max, primeros: j.primeros });
 function misionesHoy(jugadorId, dia, d) {
   const hechas = String(d?.misiones || '').split(',').filter(Boolean);
   return misionesDe(jugadorId, dia).map(id => ({ id, t: MISIONES[id].t, meta: MISIONES[id].meta, premio: MISIONES[id].premio, va: progresoMision(id, d || {}), hecha: hechas.includes(id) }));
@@ -171,7 +198,7 @@ export async function estadoLiga(req, env, sims, ahora = Date.now()) {
   const lv = nivelDe(jugador.xp_total), hl = horarioLobo(ahora);
   return json({
     semana, cierre: cierreDe(semana), tope: LIGA.tope, meta: LIGA.meta, preguntas: LIGA.preguntas, divisiones: LIGA.divisiones,
-    jugador: { nombre: nombreVisible(jugador), nombrePila: jugador.nombre, inicial: jugador.inicial, oculto: !!jugador.oculto, titulo: jugador.titulo || '' },
+    jugador: { nombre: nombreVisible(jugador), nombrePila: jugador.nombre, inicial: jugador.inicial, oculto: !!jugador.oculto, titulo: jugador.titulo || '', mejorAguante: jugador.mejor_aguante || 0 },
     lobo,
     division, divisionNombre: nombreDivision(division), ambito: g?.ambito || null,
     xp: s?.xp || 0, lugar: grupo.findIndex(x => x.yo) + 1 || null, grupo, todos, xpHoy: dia?.xp || 0,
@@ -443,10 +470,12 @@ export async function rondaLiga(req, env, sims, dentroDelLimite, ahora = Date.no
   if (dentroDelLimite && !(await dentroDelLimite(env, `liga-ronda:${jugador.id}`, LIGA.rondasDia, 86400)))
     return fail('Ya jugaste muchas rondas hoy. Descansa y regresa mañana.', 429);
   await asegurarSemana(env, jugador, sim.APP, ahora);
-  const { cliente, clave } = armarRonda(sim, { n: modo === 'relampago' ? JUEGO.relampago.preguntas : LIGA.preguntas, sec });
+  const n = modo === 'relampago' ? JUEGO.relampago.preguntas : modo === 'aguante' ? JUEGO.aguante.max : LIGA.preguntas;
+  const { cliente, clave } = modo === 'escalera' ? armarEscalera(sim) : armarRonda(sim, { n, sec });
   const id = `${jugador.id}${azarTexto(10)}`;
   await run(env, 'INSERT INTO liga_rondas (id, jugador_id, app, preguntas, modo, sec, creado) VALUES (?,?,?,?,?,?,?)', id, jugador.id, sim.APP, JSON.stringify(clave), modo, sec, new Date(ahora).toISOString());
-  return json({ ronda: id, modo, preguntas: cliente, ...(modo === 'relampago' ? { segundos: JUEGO.relampago.segundos } : {}) });
+  return json({ ronda: id, modo, preguntas: cliente, ...(modo === 'relampago' ? { segundos: JUEGO.relampago.segundos } : {}),
+    ...(modo === 'aguante' ? { record: jugador.mejor_aguante || 0 } : {}) });
 }
 
 async function rondaDe(env, d, jugador, sim) {
@@ -514,6 +543,7 @@ export async function responderLiga(req, env, sims, ahora = Date.now()) {
   if (r.terminada_at) return fail('Esa ronda ya terminó. Empieza otra.', 409);
   if (ahora - Date.parse(r.creado) > 6 * 36e5) return fail('Esa ronda ya venció. Empieza otra.', 409);
   if (r.modo === 'relampago' && !enRelampago(r, ahora)) return fail('Se acabó el tiempo.', 409);
+  if (r.modo === 'aguante' && previas.some(x => !x.correcta)) return fail('Ya fallaste una: la ronda terminó.', 409);
   const clave = JSON.parse(r.preguntas), i = Number(d.i), q = clave[i];
   if (!Number.isInteger(i) || !q) return fail('Pregunta inválida.');
   const opcion = Number(d.opcion);
@@ -571,27 +601,33 @@ export async function terminarRonda(req, env, sims, ahora = Date.now()) {
   // Clásica y materia: hay que contestarlas todas. Relámpago: cuando se acaba el tiempo (o contestó todas)
   // (el reloj del navegador puede ir unos segundos adelantado: desde los 57 s ya se puede cerrar)
   const corriendo = ahora - Date.parse(r.creado) < (JUEGO.relampago.segundos - 3) * 1000;
-  if (r.modo === 'relampago' ? corriendo && resp.length < n : resp.length < n) return fail('Todavía te faltan preguntas.', 409);
+  const fallo = resp.some(x => !x.correcta);
+  if (r.modo === 'relampago' ? corriendo && resp.length < n : r.modo === 'aguante' ? !fallo && resp.length < n : resp.length < n) return fail('Todavía te faltan preguntas.', 409);
   const u = await run(env, 'UPDATE liga_rondas SET terminada_at = ? WHERE id = ? AND terminada_at IS NULL', new Date(ahora).toISOString(), r.id);
   if (!u.meta.changes) return fail('Esa ronda ya terminó.', 409);
   const hoy = diaMX(ahora), semana = semanaDe(ahora);
   const aciertos = resp.filter(x => x.correcta).length, xpRonda = resp.reduce((t, x) => t + x.xp, 0);
   const dia = await one(env, 'SELECT perfectas FROM liga_dias WHERE jugador_id = ? AND dia = ?', jugador.id, hoy);
-  const perfecta = r.modo !== 'relampago' && aciertos === n;
+  const perfecta = r.modo !== 'relampago' && r.modo !== 'aguante' && aciertos === n;
   const bono = perfecta && (dia?.perfectas || 0) < JUEGO.perfecta.maxDia ? JUEGO.perfecta.bono : 0;
   const relampago = r.modo === 'relampago' ? aciertos : 0;
+  // Hasta fallar: cuenta los aciertos antes del primer error (ahí se cierra la ronda)
+  const aguante = r.modo === 'aguante' ? aciertos : 0;
+  const record = r.modo === 'aguante' && aguante > (jugador.mejor_aguante || 0) ? { antes: jugador.mejor_aguante || 0 } : null;
   await env.DB.batch([
-    env.DB.prepare(`INSERT INTO liga_dias (jugador_id, dia, rondas, perfectas, materias, mejor_relampago, bono) VALUES (?,?,1,?,?,?,?) ON CONFLICT (jugador_id, dia) DO UPDATE SET
-      rondas = rondas + 1, perfectas = perfectas + excluded.perfectas, materias = materias + excluded.materias, mejor_relampago = MAX(mejor_relampago, excluded.mejor_relampago), bono = bono + excluded.bono`)
-      .bind(jugador.id, hoy, perfecta ? 1 : 0, r.modo === 'materia' ? 1 : 0, relampago, bono),
-    env.DB.prepare('UPDATE liga_jugadores SET rondas = rondas + 1, perfectas = perfectas + ?, mejor_relampago = MAX(mejor_relampago, ?), xp_total = xp_total + ? WHERE id = ?')
-      .bind(perfecta ? 1 : 0, relampago, bono, jugador.id),
+    env.DB.prepare(`INSERT INTO liga_dias (jugador_id, dia, rondas, perfectas, materias, mejor_relampago, mejor_aguante, escaleras, bono) VALUES (?,?,1,?,?,?,?,?,?) ON CONFLICT (jugador_id, dia) DO UPDATE SET
+      rondas = rondas + 1, perfectas = perfectas + excluded.perfectas, materias = materias + excluded.materias, mejor_relampago = MAX(mejor_relampago, excluded.mejor_relampago),
+      mejor_aguante = MAX(mejor_aguante, excluded.mejor_aguante), escaleras = escaleras + excluded.escaleras, bono = bono + excluded.bono`)
+      .bind(jugador.id, hoy, perfecta ? 1 : 0, r.modo === 'materia' ? 1 : 0, relampago, aguante, r.modo === 'escalera' ? 1 : 0, bono),
+    env.DB.prepare('UPDATE liga_jugadores SET rondas = rondas + 1, perfectas = perfectas + ?, mejor_relampago = MAX(mejor_relampago, ?), mejor_aguante = MAX(mejor_aguante, ?), xp_total = xp_total + ? WHERE id = ?')
+      .bind(perfecta ? 1 : 0, relampago, aguante, bono, jugador.id),
     ...(bono ? [env.DB.prepare('UPDATE liga_semanas SET xp = xp + ?, actualizado = ? WHERE semana = ? AND jugador_id = ? AND app = ?').bind(bono, new Date(ahora).toISOString(), semana, jugador.id, r.app)] : []),
   ]);
   // «antes» = el jugador antes de cerrar la ronda (las respuestas ya se premiaron una por una)
   const premios = await premiar(env, jugador, r.app, ahora);
   const reto = await cerrarRondaReto(env, r, ahora);
-  return json({ modo: r.modo, preguntas: n, contestadas: resp.length, aciertos, xp: xpRonda, perfecta, bono, premios, ...(reto ? { reto } : {}) });
+  return json({ modo: r.modo, preguntas: n, contestadas: resp.length, aciertos, xp: xpRonda, perfecta, bono, premios, ...(reto ? { reto } : {}),
+    ...(r.modo === 'aguante' ? { record, mejor: Math.max(aguante, jugador.mejor_aguante || 0) } : {}) });
 }
 
 // ---------- cierre semanal (cron de cada hora; no hace nada si no hay semanas por cerrar) ----------
@@ -679,7 +715,7 @@ export async function paginaLiga(env, sim, req, vista = 'jugar') {
   const compra = req ? await compraDe(env, req, sim) : null;
   const oferta = await ofertaLiga(env, sim);
   const reglas = `<div class="lg-caja lg-reglas"><h2>Cómo funciona</h2><ul>
-      <li>Tres modos: ronda clásica de ${LIGA.preguntas} preguntas cortas, Relámpago de ${JUEGO.relampago.segundos} segundos y Entrena una materia. Sin tutor: contestas, ves si fue correcta y sigues.</li>
+      <li>Cinco modos: ronda clásica de ${LIGA.preguntas} preguntas cortas, Relámpago de ${JUEGO.relampago.segundos} segundos, Escalera (de fácil a difícil), Hasta fallar (tu récord de seguidas) y Entrena una materia. Sin tutor: contestas, ves si fue correcta y sigues.</li>
       <li>Cada acierto da 10, 15 o 20 XP según su dificultad y lo que pesa esa materia en el ${esc(g.examen)}. Desde el ${LIGA.combo.desde}.er acierto seguido, ${LIGA.combo.bono} XP más. De 8 a 9 de la noche, doble XP.</li>
       <li>Junta ${LIGA.meta} XP al día para seguir tu racha. Cada ${JUEGO.escudos.cada} días ganas un escudo que la cuida si un día no puedes jugar.</li>
       <li>Misiones nuevas cada día, logros, tu nivel y huellas por materia: tu progreso no se reinicia.</li>
@@ -788,6 +824,15 @@ const CSS = `.lg{--pm:var(--pm0)}:root[data-tema="oscuro"] .lg{--pm:color-mix(in
 .lg-modo .lg-i{width:34px;height:34px;padding:8px;border-radius:12px;background:rgba(255,255,255,.16)}
 .lg-modo b{display:block;font-size:17px}.lg-modo small{display:block;font-size:13.5px;opacity:.82;margin-top:2px}
 .lg-modo.clasica{background:#6B2A85}.lg-modo.relampago{background:#1B1530}.lg-modo.relampago .lg-i{color:#E8C76A}.lg-modo.materia{background:#2F7D5B}
+.lg-modo.escalera{background:#1F5E8C}.lg-modo.aguante{background:#B5452B}
+.lg-esc{display:flex;gap:4px;align-items:flex-end;height:34px;flex:1}
+.lg-esc i{flex:1;border-radius:4px 4px 2px 2px;background:rgba(27,21,48,.1);transition:background .25s,transform .25s}
+.lg-esc i.si{background:#2F7D5B}.lg-esc i.no{background:rgba(181,69,43,.35)}.lg-esc i.va{background:rgba(31,94,140,.35)}
+.lg-nivel{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.lg-nivel.n1{background:#E3F1EA;color:#2F7D5B}.lg-nivel.n2{background:#E3EDF6;color:#1F5E8C}.lg-nivel.n3{background:#F6E5E0;color:#B5452B}
+.lg-cuenta{font-size:15px;font-weight:700;color:#B5452B;min-width:92px;text-align:right}
+.lg-cuenta.record{color:#9A6B00}
+.lg-esc-fin{height:56px;width:min(320px,100%);margin:6px auto 14px}
 .lg-modo:disabled{opacity:.6}
 .lg-tope{text-align:center}
 .lg-liga .lg-cab .grande{width:44px;height:44px;padding:10px;border-radius:14px;box-sizing:border-box;background:color-mix(in srgb,var(--pm,var(--morado)) 12%,transparent);color:var(--pm,var(--morado))}
@@ -922,7 +967,7 @@ const JS = `(()=>{
 const D=window.LG,$=s=>document.querySelector(s);
 const api=(r,b)=>fetch('/api/liga/'+r,{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify(Object.assign({app:D.app},b||{}))}).then(async x=>{const j=await x.json().catch(()=>({}));if(!x.ok){const e=new Error(j.error||'Algo falló. Intenta de nuevo.');e.status=x.status;throw e}return j});
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
-const P={huella:'<ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10.4" r="2.3"/><circle cx="9.6" cy="6.4" r="2.3"/><circle cx="14.4" cy="6.4" r="2.3"/><circle cx="18.4" cy="10.4" r="2.3"/>',
+const P={escalera:'<path d="M3 21v-4.5h4.5V12H12V7.5h4.5V3H21v18z"/>',llama:'<path d="M12 2c.9 3.6 6 5.7 6 12a6 6 0 0 1-12 0c0-2.9 1.6-4.9 3-6 0 1.9.8 3.1 2 3.4C10.6 8.6 10.3 5 12 2z"/>',huella:'<ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10.4" r="2.3"/><circle cx="9.6" cy="6.4" r="2.3"/><circle cx="14.4" cy="6.4" r="2.3"/><circle cx="18.4" cy="10.4" r="2.3"/>',
 escudo:'<path d="M12 2.2l8 3v6.1c0 5-3.4 9.3-8 10.9-4.6-1.6-8-5.9-8-10.9V5.2z"/>',
 rayo:'<path d="M13.5 2L4.5 13.5h6.2L9.8 22l9.4-12h-6.4z"/>',
 diana:'<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="1.9"/>',
@@ -935,7 +980,7 @@ mudo:'<path d="M4 9h4l5-4.5v15L8 15H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" s
 x:'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
 ok:'<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'};
 const ico=(n,c)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('class','lg-i '+(c||''));s.innerHTML=P[n];return s};
-const ICO_LOGRO={racha:'huella',rondas:'play',perfectas:'estrella',combo:'rayo',relampago:'reloj',nivel:'flecha',dominio:'libro',division:'luna',primero:'corona'};
+const ICO_LOGRO={racha:'huella',rondas:'play',perfectas:'estrella',combo:'rayo',relampago:'reloj',aguante:'llama',nivel:'flecha',dominio:'libro',division:'luna',primero:'corona'};
 const img=(animo,mentor)=>{const i=el('img','lobo');i.src=(mentor||!E||!E.lobo.img?D.wolf:E.lobo.img)+animo+'.webp';i.width=256;i.height=256;i.alt=mentor?'Vorka Wolf':'Tu lobito';i.onerror=()=>{if(!mentor){i.onerror=null;i.src=D.wolf+animo+'.webp'}};return i};
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ---------- sonido (se arma con el navegador, sin archivos) ----------
@@ -1038,6 +1083,8 @@ const mo=el('div','lg-modos');
 const modo=(clase,icono,titulo,texto,fn)=>{const b=el('button','lg-modo '+clase);b.type='button';b.append(ico(icono));const tt=el('span');tt.append(el('b','',titulo),el('small','',texto));b.append(tt);b.onclick=()=>fn(b);mo.append(b)};
 modo('clasica','play','Ronda clásica',E.preguntas+' preguntas cortas, sin tutor',b=>jugar('clasica',null,b));
 modo('relampago','rayo','Relámpago','60 segundos: todas las que puedas',b=>jugar('relampago',null,b));
+modo('escalera','escalera','Escalera','12 preguntas de fácil a difícil',b=>jugar('escalera',null,b));
+modo('aguante','llama','Hasta fallar',(E.jugador.mejorAguante?'Tu récord: '+E.jugador.mejorAguante+' seguidas':'¿Cuántas seguidas aguantas?'),b=>jugar('aguante',null,b));
 modo('materia','libro','Entrena una materia','Gana huellas en lo que te cuesta',()=>materias());
 c.append(mo);
 c.append(el('p','lg-chico lg-tope',E.xpHoy>=E.tope?'Llegaste al tope de hoy ('+E.tope+' XP). Puedes seguir jugando; las misiones todavía suman.':(E.horaLobo.activa?'Ahora cada acierto vale doble. ':'')+'Hoy llevas '+E.xpHoy+' de '+E.tope+' XP posibles.'));
@@ -1082,41 +1129,48 @@ f.onsubmit=e=>{e.preventDefault();const er=f.querySelector('.lg-err');er.hidden=
 // ---------- rondas ----------
 function jugar(modo,sec,bt){if(bt)bt.disabled=true;api('ronda',{modo,sec}).then(r=>ronda(r,sec)).catch(x=>{if(bt)bt.disabled=false;aviso('x','No se pudo empezar',x.message,'mal')})}
 const BIEN=['¡Bien!','¡Eso!','Correcto.','¡Muy bien!','¡Así se hace!'];
-function ronda(r,sec,rt){const volver=()=>D.vista==='comunidad'?comunidad():cargar();let i=0,suma=0,bien=0,mejor=0,seguidas=0,acabo=false,timer=null;const N=r.preguntas.length,rel=r.modo==='relampago',premios=[];
+function ronda(r,sec,rt){const volver=()=>D.vista==='comunidad'?comunidad():cargar();let i=0,suma=0,bien=0,mejor=0,seguidas=0,acabo=false,timer=null;const N=r.preguntas.length,rel=r.modo==='relampago',esc=r.modo==='escalera',agu=r.modo==='aguante',premios=[];let record=r.record||0,nuevo=false;const NIV=['','Básica','Intermedia','Avanzada'];
 const c=el('div','lg-ronda'+(rel?' rel':''));const cab=el('div','lg-rcab');const salir=el('button','lg-cerrar');salir.type='button';salir.setAttribute('aria-label','Salir de la ronda');salir.append(ico('x'));
 salir.onclick=()=>{if(confirm(r.reto?'¿Salir del reto? Cuenta lo que ya contestaste.':'¿Salir de la ronda? La XP que ya ganaste se queda.')){clearInterval(timer);acabo=true;if(r.reto)api('terminar',{ronda:r.ronda}).catch(()=>{}).then(volver);else volver()}};
-const pb=barra(0,1,rel?'tiempo':'');const combo=el('span','lg-combo');const xpb=el('b','lg-xpr');const xpn=el('span','','0');xpb.append('+',xpn,' XP');cab.append(salir,pb,combo,xpb);
+const pb=barra(0,1,rel?'tiempo':'');const combo=el('span','lg-combo');const xpb=el('b','lg-xpr');const xpn=el('span','','0');xpb.append('+',xpn,' XP');
+const pasos=el('div','lg-esc');if(esc)for(let k=0;k<N;k++){const e=el('i');e.style.height=(30+k/(N-1||1)*70)+'%';pasos.append(e)}
+const cuenta=el('b','lg-cuenta',record?'Récord: '+record:'0 seguidas');
+cab.append(salir,esc?pasos:agu?cuenta:pb,combo,xpb);
 const zona=el('div','lg-rzona');c.append(cab);if(r.reto&&rt)c.append(el('p','lg-retoinfo','Reto '+(rt.suyo!=null?'de ':'a ')+rt.rival+' · '+rt.sala+(rt.suyo!=null?' · sacó '+rt.suyo+' de 10':'')));c.append(zona);pinta(c);subir();
 const ponCombo=()=>{combo.textContent=seguidas>=2?seguidas+' seguidas':'';combo.classList.toggle('on',seguidas>=D.combo);if(seguidas>=D.combo&&!quieto){combo.classList.remove('pop');void combo.offsetWidth;combo.classList.add('pop')}};
 const ponXp=x=>{const de=suma;suma+=x;contar(xpn,de,suma,400)};
 let fin=0;if(rel){fin=Date.now()+r.segundos*1000;const reloj=el('b','lg-reloj',String(r.segundos));cab.insertBefore(reloj,combo);let ult=r.segundos;
  timer=setInterval(()=>{const ms=fin-Date.now(),s=Math.max(0,Math.ceil(ms/1000));pb.firstChild.style.width=Math.max(0,ms/(r.segundos*1000)*100)+'%';reloj.textContent=s;if(s<=10&&s!==ult){S.tic();reloj.classList.add('poco')}ult=s;if(ms<=0){clearInterval(timer);if(!acabo){acabo=true;terminar()}}},100)}
-const una=()=>{const q=r.preguntas[i],z=el('div','lg-q');z.append(el('p','lg-sec',q.s+(rel?'':' · '+(i+1)+' de '+N)),el('p','lg-enun',q.e));
+const una=()=>{const q=r.preguntas[i],z=el('div','lg-q');const sc=el('p','lg-sec',q.s+(rel?'':agu?' · pregunta '+(i+1):' · '+(i+1)+' de '+N));if(esc&&q.n)sc.append(el('span','lg-nivel n'+q.n,NIV[q.n]));z.append(sc,el('p','lg-enun',q.e));if(esc&&pasos.children[i])pasos.children[i].classList.add('va');
  const ops=el('div','lg-ops');q.o.forEach((o,k)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','ABCDE'[k]+'. '+o);b.append(el('b','','ABCDE'[k]),el('span','',o));b.onclick=()=>contestar(k,ops,z);ops.append(b)});z.append(ops);
- zona.textContent='';zona.append(z);if(!rel)pb.firstChild.style.width=(i/N*100)+'%';if(!quieto){z.classList.add('entra')}};
+ zona.textContent='';zona.append(z);if(!rel&&!agu)pb.firstChild.style.width=(i/N*100)+'%';if(!quieto){z.classList.add('entra')}};
 const teclas=e=>{if(e.target.tagName==='INPUT')return;const k='1234'.indexOf(e.key)>=0?'1234'.indexOf(e.key):'abcd'.indexOf(e.key.toLowerCase());const ops=zona.querySelector('.lg-ops');if(k>=0&&ops&&ops.children[k]&&!ops.children[k].disabled){ops.children[k].click()}else if(e.key==='Enter'){const s=zona.querySelector('.lg-sig');if(s)s.click()}};document.addEventListener('keydown',teclas);
 const contestar=(k,ops,z)=>{if(acabo)return;[...ops.children].forEach(b=>b.disabled=true);ops.children[k].classList.add('lg-elegida');vibra(8);api('responder',{ronda:r.ronda,i,opcion:k}).then(x=>{ops.children[k].classList.remove('lg-elegida');if(acabo&&rel)return;
  if(x.correcta){bien++;seguidas=x.seguidas;mejor=Math.max(mejor,seguidas);x.seguidas>=D.combo?S.combo(x.seguidas):S.bien();vibra(18)}else{seguidas=0;S.mal();vibra([40,50,40])}
  ponCombo();if(x.xp)ponXp(x.xp);
+ if(esc&&pasos.children[i]){pasos.children[i].classList.remove('va');pasos.children[i].classList.add(x.correcta?'si':'no')}
+ if(agu){if(x.correcta){const v=i+1;if(v>record&&record>0&&!nuevo){nuevo=true;aviso('llama','¡Nuevo récord!','Ya pasaste tus '+record+' seguidas.','fuego');S.premio()}cuenta.textContent=v+(v===1?' seguida':' seguidas');cuenta.classList.toggle('record',v>record)}}
  const bk=ops.children[x.k];bk.classList.add('lg-ok');if(!x.correcta){ops.children[k].classList.add('lg-mal')}
  if(x.xp&&!quieto){const f=el('span','lg-flota','+'+x.xp);bk.append(f);setTimeout(()=>f.remove(),900)}
- if(!rel)pb.firstChild.style.width=((i+1)/N*100)+'%';
+ if(!rel&&!agu)pb.firstChild.style.width=((i+1)/N*100)+'%';
  if(x.huella){aviso('huella','Nueva huella en '+x.huella.nombre,x.huella.huellas+' de 5','fuego');S.premio()}
  premios.push(x.premios);avisarPremios(x.premios);
  if(rel){i++;setTimeout(()=>{if(acabo)return;if(i<N)una();else{acabo=true;clearInterval(timer);terminar()}},x.correcta?260:650);return}
  const fb=el('div','lg-fb '+(x.correcta?'si':'no'));fb.append(img(x.correcta?(x.seguidas>=D.combo?'festejo':'feliz'):'uy'));const p=el('p');
  if(x.correcta){p.append(el('b','',x.seguidas>=D.combo?x.seguidas+' seguidas. ':BIEN[Math.floor(Math.random()*BIEN.length)]+' '));if(x.xp)p.append(el('span','lg-xp','+'+x.xp+' XP'+(x.doble?' (doble)':'')));else p.append(el('span','',x.motivo==='rapido'?'Muy rápido: esta no suma.':'Ya llegaste al tope de hoy.'))}else p.append(el('b','','La correcta era la '+'ABCDE'[x.k]+'.'));
- fb.append(p);z.append(fb);const sig=el('button','btn acento lg-bt lg-sig',i+1<N?'Siguiente':'Ver cómo me fue');sig.onclick=()=>{i++;if(i<N)una();else terminar()};z.append(sig);sig.focus({preventScroll:true})}).catch(e=>{ops.children[k].classList.remove('lg-elegida');if(acabo)return;if(e&&e.status===409){[...ops.children].forEach(b=>b.disabled=true);aviso('reloj',e.message||'Esa pregunta ya no cuenta.','')}else{[...ops.children].forEach(b=>b.disabled=false);aviso('reloj','No se pudo mandar tu respuesta','Revisa tu conexión y vuelve a picar.')}})
+ fb.append(p);z.append(fb);const acaba=i+1>=N||(agu&&!x.correcta);const sig=el('button','btn acento lg-bt lg-sig',acaba?'Ver cómo me fue':'Siguiente');sig.onclick=()=>{i++;if(!acaba)una();else terminar()};z.append(sig);sig.focus({preventScroll:true})}).catch(e=>{ops.children[k].classList.remove('lg-elegida');if(acabo)return;if(e&&e.status===409){[...ops.children].forEach(b=>b.disabled=true);aviso('reloj',e.message||'Esa pregunta ya no cuenta.','')}else{[...ops.children].forEach(b=>b.disabled=false);aviso('reloj','No se pudo mandar tu respuesta','Revisa tu conexión y vuelve a picar.')}})
  .catch(x=>{if(rel&&x.status===409){if(!acabo){acabo=true;clearInterval(timer);terminar()}return}z.append(el('p','lg-err',x.message));[...ops.children].forEach(b=>b.disabled=false)})};
 const terminar=()=>{document.removeEventListener('keydown',teclas);clearInterval(timer);zona.textContent='';zona.append(el('p','lg-cargando','Contando tu XP…'));
  const cerrar=()=>api('terminar',{ronda:r.ronda});cerrar().catch(x=>x.status===409?new Promise(ok=>setTimeout(ok,3500)).then(cerrar):Promise.reject(x)).then(t=>resumen(t)).catch(()=>resumen({modo:r.modo,preguntas:N,contestadas:i,aciertos:bien,xp:suma,perfecta:false,bono:0,premios:null}))};
 const resumen=t=>{pila.textContent='';const todo=premios.concat([t.premios]).filter(Boolean);const mis=[].concat(...todo.map(p=>p.misiones||[])),log=Object.values([].concat(...todo.map(p=>p.logros||[])).reduce((o,l)=>(o[l.id]=l,o),{})),niv=todo.map(p=>p.nivel).filter(Boolean).pop(),rac=todo.map(p=>p.racha).filter(Boolean).pop();
  const z=el('div','lg-fin');const grande=t.perfecta||niv||log.length||rac;
- z.append(img(t.perfecta||t.aciertos>=t.preguntas*0.7||(rel&&t.aciertos>=8)?'festejo':t.aciertos>=t.preguntas*0.4||rel?'feliz':'tranquilo'));
- z.append(el('h2','',t.perfecta?'¡Ronda perfecta!':rel?t.aciertos+' aciertos en 60 segundos':t.aciertos+' de '+t.preguntas+' bien'));
+ z.append(img(t.perfecta||(agu&&t.record&&t.aciertos>=3)||(!agu&&t.aciertos>=t.preguntas*0.7)||(rel&&t.aciertos>=8)?'festejo':(agu&&t.aciertos>=5)||t.aciertos>=t.preguntas*0.4||rel?'feliz':'tranquilo'));
+ z.append(el('h2','',agu?(t.aciertos===1?'Aguantaste 1 seguida':'Aguantaste '+t.aciertos+' seguidas'):t.perfecta?(esc?'¡Llegaste a la cima sin fallar!':'¡Ronda perfecta!'):rel?t.aciertos+' aciertos en 60 segundos':t.aciertos+' de '+t.preguntas+' bien'));
+ if(agu)z.append(el('p','lg-chico',t.record?(t.record.antes?'Nuevo récord: antes eran '+t.record.antes+'.':'Tu primer récord.'):'Tu récord sigue en '+(t.mejor!=null?t.mejor:record)+'.'));
+ if(esc){const pz=el('div','lg-esc lg-esc-fin');[...pasos.children].forEach(p=>pz.append(p.cloneNode()));z.append(pz)}
  const tot=el('p','lg-total');const n=el('span','','0');const premioMis=mis.reduce((s,m)=>s+m.premio,0);tot.append('+',n,' XP');z.append(tot);contar(n,0,t.xp+t.bono+premioMis,900);
  const ls=el('ul','lg-desglose');const fila=(a,b)=>{const li=el('li');li.append(el('span','',a),el('b','',b));ls.append(li)};
- fila(rel?'Respuestas ('+t.contestadas+')':'Respuestas','+'+t.xp+' XP');if(t.bono)fila('Ronda perfecta','+'+t.bono+' XP');mis.forEach(m=>fila('Misión: '+m.t,'+'+m.premio+' XP'));if(mejor>=D.combo)fila('Mejor racha de aciertos',mejor+' seguidas');z.append(ls);
+ fila(rel||agu?'Respuestas ('+t.contestadas+')':'Respuestas','+'+t.xp+' XP');if(t.bono)fila('Ronda perfecta','+'+t.bono+' XP');mis.forEach(m=>fila('Misión: '+m.t,'+'+m.premio+' XP'));if(mejor>=D.combo)fila('Mejor racha de aciertos',mejor+' seguidas');z.append(ls);
  if(rac){const b=el('div','lg-premio fuego');b.append(ico('huella'));b.append(el('span','',(rac.racha===1?'Empezaste tu racha: 1 día':'Racha de '+rac.racha+' días')+(rac.gano?'. Ganaste un escudo.':rac.usados?'. Un escudo la cuidó.':'')));z.append(b)}
  if(niv){const b=el('div','lg-premio morado');b.append(ico('flecha'),el('span','','Subiste a nivel '+niv.ahora));z.append(b)}
  log.forEach(l=>{const b=el('div','lg-premio oro');b.append(ico(ICO_LOGRO[l.id]||'estrella'),el('span','','Logro: '+l.n+' · '+l.texto));z.append(b)});
@@ -1125,7 +1179,7 @@ const resumen=t=>{pila.textContent='';const todo=premios.concat([t.premios]).fil
   :x.resultado==='ganaste'?'Le ganaste a '+x.rival+': '+x.mio+' a '+x.suyo+(x.mio===x.suyo?', por terminar más rápido.':'.')
   :x.resultado==='perdiste'?'Te ganó '+x.rival+': '+x.suyo+' a '+x.mio+(x.mio===x.suyo?', por terminar más rápido.':'. Puedes volver a retar desde la sala.'):'Empate con '+x.rival+': '+x.mio+' a '+x.suyo+'.'));z.append(b)}
 const v=el('button','btn '+(t.reto?'acento':'blanco')+' lg-bt',D.vista==='comunidad'?'Volver a la comunidad':'Volver a mi liga');v.onclick=volver;
-if(t.reto)z.append(v);else{const otra=el('button','btn acento lg-bt','Otra '+(rel?'ronda Relámpago':'ronda'));otra.onclick=()=>jugar(r.modo,sec,otra);z.append(otra,v)}
+if(t.reto)z.append(v);else{const otra=el('button','btn acento lg-bt',agu?'Intentar otra vez':esc?'Otra Escalera':'Otra '+(rel?'ronda Relámpago':'ronda'));otra.onclick=()=>jugar(r.modo,sec,otra);z.append(otra,v)}
  pinta(z);subir();S.fin();if(grande)setTimeout(confeti,250)};
 una()}
 if(D.vista==='comunidad')comunidad();else cargar()})();`;

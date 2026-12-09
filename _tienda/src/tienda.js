@@ -128,6 +128,7 @@ const SIM_TIENDA = {
   'simulador-excoba': { nombre: 'Simulador EXCOBA en línea', texto: 'Para el EXCOBA de la UAQ y la UG (licenciatura): eliges las 3 asignaturas de tu carrera, preguntas de clasificar, elegir varias y escribir con crédito parcial, práctica ilimitada con tutor y exámenes de 180 preguntas.' },
   'simulador-ipn': { nombre: 'Simulador IPN en línea', texto: 'Para licenciatura del IPN, en sus 3 áreas: práctica ilimitada con tutor y exámenes de 140 reactivos en 3 horas, como el real.' },
   'simulador-piense-ii': { nombre: 'Simulador PIENSE II en línea', texto: 'Para PrepaTec y otras prepas: las 4 pruebas del PIENSE II (Habilidad cognoscitiva, Español, Matemáticas e Inglés), práctica ilimitada con tutor y exámenes de 154 ejercicios en 2 horas y 35 minutos.' },
+  'simulador-ingles': { nombre: 'Simulador de Inglés en línea', texto: 'Puro inglés con tutor, de nivel A2 a B2: gramática, vocabulario, conversación, lectura y redacción, práctica ilimitada, exámenes completos y modo juego con racha y ranking.' },
   'simulador-prepa-ug': { nombre: 'Simulador prepa UG (EXANI-I) en línea', texto: 'Para la prepa de la Universidad de Guanajuato: práctica ilimitada con tutor y exámenes EXANI-I de 160 reactivos en 4 horas y media.' },
 };
 const APPS_TIENDA = {

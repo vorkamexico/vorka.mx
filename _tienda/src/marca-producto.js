@@ -15,6 +15,7 @@ export const MARCAS = {
   'simulador-exani-ii': ['#3F38B5', 'Simulador EXANI-II', 'Un solo simulador [para tu universidad.]', ['Preguntas **distintas** en cada intento', '**10** módulos', '**168** reactivos en 4.5 h']],
   'simulador-excoba': ['#0B7285', 'Simulador EXCOBA', 'Para la UAQ y la UG, [con las asignaturas de tu carrera.]', ['Preguntas **distintas** en cada intento', '**9** asignaturas', '**180** preguntas por examen']],
   'simulador-piense-ii': ['#B7791F', 'Simulador PIENSE II', 'Prepárate para el PIENSE II [de PrepaTec.]', ['Preguntas **distintas** en cada intento', '**4** pruebas', '**154** ejercicios en 2 h 35 min']],
+  'simulador-ingles': ['#C92A2A', 'Simulador de Inglés', 'Puro inglés [con un tutor que te explica.]', ['**745** ejercicios con tutor', '**5** secciones', 'De **A2** a **B2**']],
   'simulador-prepa-ug': ['#2B8A3E', 'Simulador prepa UG', 'Prepárate para el EXANI-I [de la prepa de la UG.]', ['Preguntas **distintas** en cada intento', '**5** áreas', '**160** reactivos en 4.5 h']],
   brindi: ['#8A2E4A', 'Brindi', 'Tu invitación digital, [lista en minutos.]', ['**7** diseños de autor', 'Para **todo** tipo de evento', 'Álbum de fotos con **QR**']],
   cupo: ['#8A2E4A', 'Brindi eventos', 'Tu evento o posada, con registro [y entrada con QR.]', ['**Gratis** hasta 30 personas', 'Cover **sin comisión**', 'Check-in con **QR**']],

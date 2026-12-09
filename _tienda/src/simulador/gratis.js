@@ -86,6 +86,14 @@ export const GRATIS = {
     puntaje: 'Los aciertos de las 4 pruebas completas (154 ejercicios) los da el simulador completo.',
     ligas: [['/simulador-piense-ii/prepatec/', 'PIENSE II PrepaTec'], ['/simulador-piense-ii/cetys/', 'PIENSE II CETYS'], ['/simulador-piense-ii/udeg/', 'PIENSE II prepa UdeG']],
   },
+  'simulador-ingles': {
+    examen: 'inglés', nombre: 'Simulador de Inglés', frase: 'Examen de inglés gratis', org: 'a Cambridge, a ETS ni a ninguna institución certificadora',
+    plan: [['en_lectura', 2, true], ['en_gramatica', 3], ['en_vocabulario', 2], ['en_conversacion', 2], ['en_redaccion', 1]],
+    secciones: 'Gramática, Vocabulario, Conversación, Lectura y Redacción',
+    lead: 'Contesta 10 preguntas de inglés de nivel A2 a B2 y ve al instante cómo te fue en gramática, vocabulario, conversación, lectura y redacción. Sin cuenta y sin tarjeta.',
+    puntaje: 'Tus aciertos en el examen completo de 100 ejercicios, por sección y por tema, los da el simulador completo.',
+    ligas: [],
+  },
 };
 
 // Sirve para el simulacro: opción única, sin figura ni tabla y con todo el tutor (pista, pasos y regla)
