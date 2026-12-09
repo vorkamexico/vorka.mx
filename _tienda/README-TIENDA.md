@@ -492,3 +492,14 @@ Encender:
 2. Mismo conjunto → Configuración → API de conversiones → Generar token de acceso → `npx wrangler secret put META_CAPI_TOKEN`.
 3. Opcional para probar: `META_TEST_CODE` con el código de «Probar eventos» (quitarlo después).
 4. `npx wrangler d1 migrations apply vorka-tienda --remote` (0078, solo agrega columnas) y publicar el Worker.
+
+## Avisos de cobro (dic 2026)
+
+`src/cobros-alerta.js` (migración 0115, tabla `cobros_alerta`): ningún cobro fallido de una suscripción de cliente pasa desapercibido. Vale para todas las apps de Vorka (los SaaS de creadores avisan a su creador aparte).
+
+- **Tarjeta rechazada** (`invoice.payment_failed`): aviso en el primer fallo de cada factura (no en cada reintento), otro en el último intento y otro si la suscripción se pausa (`unpaid`) o se cancela por falta de pago. Al pagarse (`invoice.paid`) avisa que ya pagó y se cierra.
+- **Transferencia vencida** (`metodo = 'transferencia'`): al pasar a `past_due` y al pausarse.
+- **Tarjeta por vencer**: una vez al día (9:17 del centro de México), las renovaciones con tarjeta de los próximos 3 días cuya tarjeta vence antes del cobro o que no tienen tarjeta.
+- El aviso va por `CORREO.avisarCobro` (campana y celular en Vorka OS de quien ve las ventas y de Ejecutivo) y lo abierto sale en «Te toca» por `Admin.cobrosPorAtender` con la liga de pago de Stripe (`hosted_invoice_url`) y el mensaje de WhatsApp listo. «Quitar» lo cierra (`Admin.cerrarCobroAlerta`).
+- Red de seguridad en el cron de cada hora: suscripciones atrasadas sin aviso (webhook perdido) y avisos que Vorka OS no recibió.
+- En el entorno de pruebas el título empieza con «Prueba ·» (la tienda de pruebas también avisa al Vorka OS real).

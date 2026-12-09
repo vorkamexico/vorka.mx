@@ -65,10 +65,14 @@ import { rutasTests, metricasTests, mandarRecordatorios, borrarDatosTests, limpi
 import { panelTests, gruposTests, ligaPanelTests, reenviarPanelTests, buscarDatosTestsCorreo, borrarDatosTestsCorreo, bitacoraTests } from './tests/panel.js';
 import { paginaDemo } from './demos/marco.js';
 import { demoDe } from './demos/index.js';
+import { revisarCobros, cobrosPorAtender, cerrarCobroAlerta } from './cobros-alerta.js';
 import { paginaRegalo, canjearRegalo, cortesias, crearCortesias, revocarCortesias, apagarLiga, prenderLiga, ligasDe, borrarCortesia, revocarRegalos } from './regalos.js';
 
 // Panel de la tienda en Vorka OS (service binding RPC). No tiene ruta pública: solo Workers con el binding pueden llamarlo.
 export class Admin extends WorkerEntrypoint {
+  // Cobros de suscripciones por atender (tarjeta rechazada, transferencia vencida, tarjeta por vencer) para «Te toca»
+  cobrosPorAtender() { return cobrosPorAtender(this.env); }
+  cerrarCobroAlerta(id) { return cerrarCobroAlerta(this.env, id); }
   resumen(f) { return admin.resumen(this.env, f); }
   tablero(f) { return admin.tablero(this.env, f); }
   // Dinero real: compras por fecha de pago, lo que Stripe ya depositó y lo que tiene, y completar comisiones de Stripe
@@ -380,7 +384,10 @@ export default {
     // Comisión real de Stripe en las órdenes que aún no la tienen (para el neto del panel)
     ctx.waitUntil(completarComisionesStripe(env).then(c => { if (c.guardadas) console.log('comisiones stripe', JSON.stringify(c)); }).catch(e => console.error('comisiones stripe', e?.message)));
     // Suscripciones por transferencia: las que vencieron sin pago pasan a "vencida" (con su gracia) y luego se pausan
-    ctx.waitUntil(revisarTransferencias(env).then(c => { if (c.length) console.log('transferencias', JSON.stringify(c)); }).catch(e => console.error('transferencias', e?.message)));
+    // Después: avisos de cobro a Vorka OS (transferencias vencidas, red de seguridad de tarjetas rechazadas, tarjetas por vencer
+    // una vez al día y avisos que no se pudieron mandar; src/cobros-alerta.js)
+    ctx.waitUntil(revisarTransferencias(env).then(c => { if (c.length) console.log('transferencias', JSON.stringify(c)); }).catch(e => console.error('transferencias', e?.message))
+      .then(() => revisarCobros(env, event?.scheduledTime ?? Date.now())).then(r => { if (Object.values(r).some(Boolean)) console.log('cobros', JSON.stringify(r)); }).catch(e => console.error('cobros', e?.message)));
     // Una vez al día (la corrida de las 09:17 UTC, 03:17 en el centro de México): anonimiza los datos de quien recibió un
     // cupón de regalo 12 meses después de que venció, se terminó de usar o se revocó (aviso de privacidad). Va en el mismo
     // cron de cada hora para no gastar otro (el plan gratis de Cloudflare permite 5 en toda la cuenta).
