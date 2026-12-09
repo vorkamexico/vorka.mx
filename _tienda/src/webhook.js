@@ -12,6 +12,7 @@ import { guardarSuscripcion } from './suscripciones.js';
 import { revocarRuta } from './ruta-entrega.js';
 import { redAlReembolsoParcial } from './embajadores.js';
 import { compraMeta } from './meta.js';
+import { eventoCobro } from './cobros-alerta.js';
 import { anularPremiosDeOrden } from './resenas.js';
 
 export async function webhook(req, env, nombre) {
@@ -38,6 +39,13 @@ export async function webhook(req, env, nombre) {
         const factura = await pasarela.facturaDe(evento, env);
         // Renovación pagada de una suscripción que entró con una liga de puntos
         await puntosFactura(env, factura, sub);
+      }
+      // Cobro fallido, pagado o suscripción pausada de cualquier app de Vorka: aviso a Vorka OS (campana, celular y Te toca).
+      // Un fallo del aviso no tumba el webhook: el cron de cada hora lo reintenta (src/cobros-alerta.js)
+      if (fila && !fila.creador_id) {
+        const factura = ['invoice.payment_failed', 'invoice.paid'].includes(evento.tipo)
+          ? evento.factura || (pasarela.facturaDe ? await pasarela.facturaDe(evento, env) : null) : null;
+        await eventoCobro(env, { tipo: evento.tipo, sub, fila, factura }).catch(e => console.error('cobros: webhook', evento.id, e?.message));
       }
     }
     // Reembolso o disputa del cobro de una factura de suscripción de creador: se cancela o revierte su transferencia.
