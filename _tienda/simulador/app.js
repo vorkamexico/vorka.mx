@@ -471,7 +471,7 @@
     // Celular: una sola columna; el orden lo dan las clases o-* (las columnas se vuelven display: contents).
     h(
       '<section class="sim-hola"><div><span class="etiqueta">Simulador ' + esc(CFG.examen) + '</span><h1>Hola' + (SIM.nombre ? ', ' + esc(SIM.nombre) : '') + '</h1><p>Practica con tiempo real. Si fallas, Vorka Wolf te da una pista para intentarlo de nuevo.</p></div>' + manadaHTML() + '</section>' +
-      retomar +
+      '<div id="mis-sims"></div>' + retomar +
       '<div class="sim-home">' +
         '<div class="sim-col sim-col-main">' +
           '<div class="o-0" id="tuyo-card">' + tarjetaTuyo() + '</div>' +
@@ -542,6 +542,7 @@
     conectarTuyo();
     conectarManada();
     precargarManada();
+    pintarMisSims();
     if (!tourVisto && !leer(K_TOUR)) { tourVisto = true; setTimeout(function () { if (document.querySelector('.sim-hola')) recorrido(); }, 700); }
   }
   // Vuelve a pintar el inicio sin perder el lugar en la página (al cambiar meta o universidad) y deja el foco donde estaba
@@ -775,6 +776,7 @@
         fila({ id: 'pf-logros', i: icono('trofeo'), t: 'Tus logros', v: ok + ' de ' + lg.length }) +
         fila({ href: '/tienda/cuenta/', ext: 1, i: vk('#6B2A85'), t: 'Mis compras y puntos', s: 'Tu cuenta de la tienda Vorka' }) +
       '</div>' +
+      '<h2 class="sim-pf-h">Tus simuladores</h2><div class="sim-pf-lista" id="pf-sims"></div>' +
       '<h2 class="sim-pf-h">Apariencia</h2>' + temaHTML() +
       salirHTML('sim-pf-salir-compu') +
       '</aside><div class="sim-pf-cont">' +
@@ -798,6 +800,35 @@
     document.getElementById('pf-tour').onclick = function () { try { history.replaceState(null, '', RUTA + '/'); } catch (e) { } tourVisto = true; inicio(); window.scrollTo(0, 0); setTimeout(recorrido, 300); };
     conectarReco();
     conectarClara();
+    misSims(function (l) {
+      var caja = document.getElementById('pf-sims'); if (!caja) return;
+      caja.innerHTML = l.map(function (x) {
+        var aqui = x.ruta === RUTA + '/';
+        return fila({ href: aqui ? RUTA + '/' : x.ruta + 'abrir/', i: vk(x.color), t: esc(x.nombre), s: aqui ? 'Estás aquí' : (x.soloLiga ? 'Solo la Liga' : 'Entra sin código') + ' · hasta el ' + fechaCorta(x.vence) });
+      }).join('') + fila({ href: '/tienda/simuladores/', ext: 1, i: vk('#6B2A85'), t: 'Suma otro simulador', s: 'Con tu mismo correo, tu lobito y tus puntos' });
+    });
+  }
+  // Tus simuladores: los que tiene vigentes el mismo correo (cada uno con su propia sesión; /<simulador>/abrir/ entra sin código)
+  var MIS = null;
+  function misSims(cb) {
+    if (MIS) return cb(MIS);
+    fetch('/api/mis-simuladores', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : { simuladores: [] }; })
+      .then(function (d) { MIS = (d.simuladores || []).sort(function (a, b) { return (b.ruta === RUTA + '/') - (a.ruta === RUTA + '/'); }); cb(MIS); }).catch(function () { });
+  }
+  function fechaCorta(iso) {
+    var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return '';
+    return Number(m[3]) + ' ' + ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][Number(m[2]) - 1];
+  }
+  // Inicio: solo si tiene más de uno, una franja para brincar entre ellos
+  function pintarMisSims() {
+    misSims(function (l) {
+      var caja = document.getElementById('mis-sims'); if (!caja || l.length < 2) return;
+      caja.innerHTML = '<nav class="sim-mis" aria-label="Tus simuladores"><div class="sim-mis-cab"><b>Tus simuladores</b><a href="/tienda/simuladores/">Sumar otro</a></div><div class="sim-mis-l">' +
+        l.map(function (x) {
+          var aqui = x.ruta === RUTA + '/';
+          return '<a class="sim-mis-c' + (aqui ? ' aqui' : '') + '" href="' + esc(aqui ? RUTA + '/' : x.ruta + 'abrir/') + '"' + (aqui ? ' aria-current="page"' : '') + ' style="--c:' + esc(x.color) + '"><i aria-hidden="true"></i><span><b>' + esc(x.nombre.replace(/^Simulador (de )?/, '')) + '</b><small>' + (aqui ? 'Estás aquí' : 'Abrir') + '</small></span></a>';
+        }).join('') + '</div></nav>';
+    });
   }
   function salirHTML(cl) {
     return '<div class="sim-pf-salir ' + cl + '"><p>Tu cuenta funciona en hasta 2 dispositivos a la vez. Para entrar en otro, escribe tu correo y te mandamos un código.</p><button class="btn blanco pf-salir" type="button">Cerrar sesión en este dispositivo</button></div>';
