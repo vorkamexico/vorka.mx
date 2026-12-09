@@ -35,6 +35,8 @@ export const CSS_MANADA = `
 .sv-paso-lobos figure .lobo{width:31%;height:auto;object-fit:contain}.sv-paso-lobos .sv-mn-sem{width:100%;margin:4px 0 0}
 .sv-precio-o{color:var(--fg-2)}.sv-estrellas{margin:8px 0 0;font-size:14.5px;color:var(--fg-2)}.sv-estrellas a{color:inherit}.sv-estrellas b{color:#B7791F;letter-spacing:1px}
 .rs-sec + .t-sec{padding-top:0}
+.sv-ingles{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);border-left:4px solid #C92A2A}
+.sv-ingles p{color:var(--fg-2);margin:8px 0 0;max-width:62ch}.sv-ingles b{color:var(--fg)}
 .sv-h2 .del{font-weight:300}.sv-h2 em{font-style:normal;color:#6B2A85}
 `;
 // Lo mismo para otras páginas (p. ej. PIENSE II por escuela): la sección «por dentro» con la manada y sus estilos
@@ -307,8 +309,17 @@ export function seccionTemario(sim, extra = '') {
 
 export async function paginaVentaSimulador(sim, v, env, req, url) {
   const RUTA = sim.RUTA;
+  // Los que traen sección de Inglés lo dicen, y llevan al Simulador de Inglés (solo si ya está a la venta)
+  const nIngles = sim.APP === 'simulador-ingles' ? 0 : sim.BANCO.REACTIVOS.filter(r => r.seccion === 'ingles').length;
+  const pIngles = nIngles ? productoPorSlug(env, 'simulador-ingles-paquete').catch(() => null) : null;
   // Planes a la venta; si todavía no están, la compra de siempre (PAA) o "muy pronto"
   const planes = (await Promise.all(v.planesVenta.map(async x => ({ ...x, prod: await productoPorSlug(env, sim.planes[x.k]) })))).filter(x => x.prod);
+  const conIngles = await pIngles;
+  const bandaIngles = nIngles ? `<section class="t-sec" id="ingles" aria-labelledby="sv-ingles-t"><div class="marco"><div class="sv-ingles">
+  <div><h2 class="h2" id="sv-ingles-t">También practicas inglés</h2>
+  <p>El ${esc(sim.titulo)} trae su sección de Inglés, como la del examen, con el mismo tutor que te explica en español.${conIngles ? ' Si quieres reforzarlo a fondo, el Simulador de Inglés es puro inglés, de A2 a B2.' : ''}</p></div>
+  ${conIngles ? `<a class="btn blanco" href="/simulador-ingles/">Ver Simulador de Inglés ${FLECHA}</a>` : ''}
+</div></div></section>` : '';
   const elegido = planes.find(x => x.k === url.searchParams.get('plan')) || planes.find(x => x.k === v.planInicial) || planes.find(x => x.k === 'paquete') || planes[0];
   const prod = elegido?.prod || (v.slugLegado ? await productoPorSlug(env, v.slugLegado) : null);
   const pk = k => planes.find(x => x.k === k);
@@ -404,6 +415,7 @@ ${seccionResenas(rs)}
 ${seccionTestimonios(sim.APP, { titulo: rs?.total ? 'Más de quienes lo usan' : 'Lo que nos cuentan quienes lo usan' })}
 ${v.antesRegalo || ''}
 ${diferencias}
+${bandaIngles}
 ${seccionTemario(sim, v.estructura ? `<details><summary>Cuántas preguntas trae cada formato<small>${esc(v.estructura.titulo)}</small></summary><p class="sv-tem-d" style="margin:0 0 8px;color:var(--fg-2);font-size:14.5px">${v.estructura.lead}</p><div class="sv-tabla-w">${v.estructura.tabla}</div></details>` : '')}
 ${prod ? `<section class="t-sec suave sv-papas" aria-labelledby="sv-papas-t"><div class="marco"><div class="sv-papas-g">
   <div><h2 class="h2" id="sv-papas-t">¿Eres mamá o papá?</h2><p class="sv-papas-p">Muchas veces el simulador lo compra la familia. Esto es lo que te conviene saber.</p></div>

@@ -21,16 +21,16 @@ const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headl
 const UNIVERSIDAD = [
   ['simulador-paa', 'Simulador PAA', 'Prueba de Aptitud Académica: Tec, UDEM, ITAM, ITESO, UdeG y más.', 'Lectura, Redacción, Matemáticas e Inglés · puntaje 200–800'],
   ['simulador-unam', 'Simulador UNAM', 'Examen de licenciatura de la UNAM, en sus 4 áreas.', '120 reactivos en 3 horas · el peso de tu área'],
-  ['simulador-ipn', 'Simulador IPN', 'Examen de licenciatura del IPN, en sus 3 áreas.', '140 reactivos en 3 horas · 8 materias'],
+  ['simulador-ipn', 'Simulador IPN', 'Examen de licenciatura del IPN, en sus 3 áreas.', '140 reactivos en 3 horas · 8 materias, con Inglés'],
   // Sale solo cuando su producto ya está a la venta (entró inactivo: migración 0085)
-  ['simulador-exani-ii', 'Simulador EXANI-II', 'Un solo simulador para la BUAP, la UANL, la UADY y las demás que usan EXANI-II.', '168 reactivos en 4 horas y media · tus 2 módulos', true],
+  ['simulador-exani-ii', 'Simulador EXANI-II', 'Un solo simulador para la BUAP, la UANL, la UADY y las demás que usan EXANI-II.', '168 reactivos en 4 horas y media · tus 2 módulos e Inglés', true],
   // Igual: sale cuando su producto está a la venta (migración 0086)
   ['simulador-excoba', 'Simulador EXCOBA', 'Examen de licenciatura de la UAQ y la UG, con las 3 asignaturas de tu carrera.', '180 preguntas · clasificar, elegir varias y escribir', true],
 ];
 const PREPA = [
   ['simulador-ecoems', 'Simulador ECOEMS', 'Para la prepa de la UNAM y las vocacionales del IPN (CECyT y CET).', '128 reactivos en 3 horas · 10 materias'],
-  ['simulador-piense-ii', 'Simulador PIENSE II', 'La prueba del College Board para entrar a PrepaTec y otras prepas.', '154 ejercicios en 2 h 35 min · 4 pruebas'],
-  ['simulador-prepa-ug', 'Simulador prepa UG', 'EXANI-I para el bachillerato de la Universidad de Guanajuato.', '160 reactivos en 4 horas y media · 5 áreas'],
+  ['simulador-piense-ii', 'Simulador PIENSE II', 'La prueba del College Board para entrar a PrepaTec y otras prepas.', '154 ejercicios en 2 h 35 min · 4 pruebas, con Inglés'],
+  ['simulador-prepa-ug', 'Simulador prepa UG', 'EXANI-I para el bachillerato de la Universidad de Guanajuato.', '160 reactivos en 4 horas y media · 5 áreas, con Inglés'],
 ];
 // Para practicar, sin examen de admisión: sale solo cuando su producto está a la venta (migración 0119)
 const PRACTICA = [
@@ -40,7 +40,8 @@ export const PAQUETES = ['simuladores-universidad', 'simuladores-unam-ipn', 'sim
 
 const FAQ = [
   ['¿Qué incluye cada simulador del paquete?', 'El plan Completo de cada uno, igual que si lo compraras por separado: práctica sin límite con tutor, los 2 exámenes completos, plan de estudio con recordatorios, apuntes y la app en tu celular.'],
-  ['¿Cómo entro a cada simulador?', 'Te llega un correo con el botón para ver tus simuladores; desde ahí entras a cada uno. Después, en la página de cada simulador entras con este mismo correo.'],
+  ['¿Cómo entro a cada simulador?', 'Te llega un correo con el botón para ver tus simuladores; desde ahí entras a cada uno. Ya adentro, en «Tus simuladores» ves todos los que tienes con tu correo y brincas de uno a otro sin pedir código. Tu lobito es el mismo en todos.'],
+  ['Si compro uno y después otro, ¿se juntan?', 'Sí. Todo lo que compras con el mismo correo aparece en «Tus simuladores», en el inicio de cada uno y en tu perfil. Cada simulador lleva su propio avance y su propia Liga, y cada uno dura seis meses desde que lo compraste.'],
   ['¿Cuánto dura el acceso?', 'Seis meses desde tu compra, en todos los simuladores del paquete. Tu historial se guarda en tu cuenta.'],
   ['¿Lo puedo regalar?', 'Sí, desde la página de cada simulador: al comprar elige Para regalar y te llega una liga por cada regalo. El carrito es para comprar para ti.'],
   ['¿Cómo armo mi paquete?', 'Agrega al carrito los simuladores que necesites (y, si quieres, el test vocacional o la evaluación de liderazgo). Con 2 productos te descontamos 15 % de todo y con 3 o más, 25 %. Se aplica solo al pagar.'],

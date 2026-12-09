@@ -182,6 +182,19 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
   });
   afterEach(() => vi.useRealTimers());
 
+  it('respuesta al instante: la clave revuelta de cada pregunta (v) da la correcta en todos los modos', async () => {
+    const cookie = await comprar();
+    for (const modo of ['clasica', 'relampago', 'escalera', 'aguante']) {
+      const r = await (await pedir('/api/liga/ronda', { app: 'simulador-paa', modo }, cookie)).json();
+      const c = clave(r.ronda);
+      r.preguntas.forEach((q, i) => {
+        const n = q.o.length;
+        expect(((q.v - 3 * i - 1) % n + n) % n, `${modo} ${i}`).toBe(c[i].k);
+      });
+      expect(JSON.stringify(r.preguntas)).not.toMatch(/"k":/);
+    }
+  });
+
   it('sin el simulador no hay liga: la página vende y la API no deja jugar; no hay liga pública ni en el sitemap', async () => {
     for (const app of Object.keys(GRATIS)) {
       const r = await pedir(`/${app}/liga/`);

@@ -1130,3 +1130,14 @@ body.con-hoja { overflow: hidden; }
 .sim-tour.centro .sim-tour-pie .sim-link { margin-right: 0; }
 .sim-tour-luz { box-shadow: 0 0 0 9999px rgba(10, 8, 12, .7), 0 0 0 2px rgba(255, 255, 255, .9) inset; }
 .sim-tour.centro { background: rgba(10, 8, 12, .7); }
+
+/* Tus simuladores: franja del inicio para brincar entre los que tiene el mismo correo */
+.sim-mis{margin:0 0 18px;padding:14px 16px;background:var(--card,#fff);border:1px solid var(--line,#E8E4E9);border-radius:18px}
+.sim-mis-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.sim-mis-cab b{font-size:15px;letter-spacing:-.01em}.sim-mis-cab a{font-size:14px;color:#6B2A85;font-weight:600;text-decoration:none}
+.sim-mis-l{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:2px 4px}.sim-mis-l::-webkit-scrollbar{display:none}
+.sim-mis-c{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 10px;border-radius:14px;border:1px solid var(--line,#E8E4E9);color:inherit;text-decoration:none;min-width:128px}
+.sim-mis-c i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.sim-mis-c b{display:block;font-size:14.5px;letter-spacing:-.01em}.sim-mis-c small{display:block;font-size:12.5px;color:var(--fg-2,#6E6870)}
+.sim-mis-c.aqui{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.sim-mis-c:not(.aqui):hover{border-color:var(--c)}

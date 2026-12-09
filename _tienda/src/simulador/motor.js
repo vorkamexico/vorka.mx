@@ -592,6 +592,11 @@ export function crearSimulador(c) {
   // «Entrar con mi correo»: para la app instalada (en iPhone la de la pantalla de inicio no siempre comparte la sesión de
   // Safari) o si perdió el correo. Manda un código de 6 dígitos al correo de la compra; la respuesta es la misma tenga o no
   // acceso ese correo (no revela quién compró). Entra como un dispositivo más (máximo MAX_DISPOSITIVOS).
+  // Acceso vigente de este correo a este simulador (o solo a su Liga): { orden, vence, soloLiga } o null
+  async function accesoPorCorreo(env, email) {
+    const b = (await comprasDe(env, String(email).toLowerCase())).find(x => esBase(x) || esLiga(x));
+    return b ? ligaConAcceso(env, b.orden_id) : null;
+  }
   async function entrarConCorreo(env, req) {
     const ua = req.headers.get('user-agent') || '';
     // ?app=1: viene de la app instalada (su start_url); el formulario no tiene action, así que la dirección se conserva
@@ -605,7 +610,7 @@ export function crearSimulador(c) {
     const email = String(f?.get('email') || '').trim().toLowerCase().slice(0, 200);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return paginaCorreo({ error: 'Escribe el correo con el que compraste.' });
     const ip = await sha256(req.headers.get('cf-connecting-ip') || 'local');
-    const base = async () => { const b = (await comprasDe(env, email)).find(x => esBase(x) || esLiga(x)); return b ? ligaConAcceso(env, b.orden_id) : null; };
+    const base = () => accesoPorCorreo(env, email);
     if (f.get('accion') === 'codigo') {
       if (!(await dentroDelLimite(env, `sim-cod-ip:${ip}`, 30, 600))) return paginaCorreo({ email, codigo: true, error: 'Demasiados intentos. Espera unos minutos.' });
       const cod = String(f.get('codigo') || '').replace(/\D/g, '');
@@ -928,5 +933,5 @@ ${navApp('estudiar')}
   }
 
   return { APP, RUTA, COOKIE, BANCO, nombre: c.nombre, titulo: c.titulo, planes: c.planes, slugIntento: c.slugIntento, slugExamen: c.slugExamen,
-    slugLiga: `${APP}-liga`, paginaApp, rutas, accesoDe, accesoLigaDe, cookieAcceso, ordenConAcceso, ligaConAcceso, cuentaIntentos, vistosDe, puedeComprarIntento, planDe, estudioVigente };
+    slugLiga: `${APP}-liga`, paginaApp, rutas, accesoDe, accesoLigaDe, accesoPorCorreo, irAlSimulador, cookieAcceso, ordenConAcceso, ligaConAcceso, cuentaIntentos, vistosDe, puedeComprarIntento, planDe, estudioVigente };
 }

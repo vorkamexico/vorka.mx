@@ -28,6 +28,7 @@ import { paginaPienseEscuela } from './piense-escuelas.js';
 import { INGLES } from './ingles.js';
 import { paginaGratis } from './gratis.js';
 import { paginaLiga } from './liga.js';
+import { MARCAS } from '../marca-producto.js';
 
 // Se arma al usarse (no al cargar el módulo): los simuladores importan la tienda, que a su vez importa este archivo
 export const simuladores = () => [PAA, UNAM, ECOEMS, PREPA_UG, IPN, EXANI_II, EXCOBA, PIENSE_II, INGLES];
@@ -37,7 +38,44 @@ export const simuladorDeContenido = contenido => {
   try { const c = typeof contenido === 'string' ? JSON.parse(contenido || '{}') : contenido || {}; return simuladorDe(c.acceso?.app); } catch { return null; }
 };
 
+// Varios simuladores con el mismo correo: cada uno guarda su propia sesión (cookie vk_<simulador>, Path=/), así que desde
+// uno se sabe quién eres y se abre el otro sin pedir código. «Tus simuladores» los junta en la app.
+async function correoDeSesion(env, req) {
+  for (const s of simuladores()) {
+    const a = await s.accesoLigaDe(env, req).catch(() => null);
+    if (a && !a.cerrada) return String(a.orden.email).toLowerCase();
+  }
+  return null;
+}
+export async function misSimuladores(env, email) {
+  const lista = await Promise.all(simuladores().map(async s => {
+    const a = await s.accesoPorCorreo(env, email).catch(() => null);
+    const m = MARCAS[s.APP] || [];
+    return a && { app: s.APP, ruta: `${s.RUTA}/`, nombre: m[1] || s.titulo, color: m[0] || '#141114', vence: new Date(a.vence).toISOString().slice(0, 10), soloLiga: !!a.soloLiga };
+  }));
+  return lista.filter(Boolean);
+}
+const sinCache = { 'cache-control': 'no-store' };
+
 export async function rutasSimulador(req, env, url) {
+  // GET /api/mis-simuladores → los simuladores vigentes del correo de esta sesión (para «Tus simuladores» en la app)
+  if (url.pathname === '/api/mis-simuladores' && req.method === 'GET') {
+    const email = await correoDeSesion(env, req);
+    return Response.json({ simuladores: email ? await misSimuladores(env, email) : [] }, { headers: sinCache });
+  }
+  // GET /<simulador>/abrir/ → entra a ese simulador con la sesión de otro (mismo correo). Si no lo tiene, a su página de venta.
+  const ab = url.pathname.match(/^\/(simulador-[a-z0-9-]+)\/abrir\/?$/);
+  if (ab && req.method === 'GET') {
+    const sim = simuladorDe(ab[1]);
+    if (sim) {
+      const ya = await sim.accesoLigaDe(env, req);
+      if (ya && !ya.cerrada) return sim.irAlSimulador(null, ya.soloLiga);
+      const email = await correoDeSesion(env, req);
+      const a = email && await sim.accesoPorCorreo(env, email);
+      if (!a) return new Response(null, { status: 303, headers: { location: email ? `${sim.RUTA}/` : `${sim.RUTA}/entrar/`, ...sinCache } });
+      return sim.irAlSimulador(await sim.cookieAcceso(env, a.orden.id, a.vence, { ua: req.headers.get('user-agent') || '' }), a.soloLiga);
+    }
+  }
   // Las guías viven en Vorka Learn (/learn/…); /<simulador>/guias/… redirige (rutasLearn, en src/index.js)
   // Simulacro gratis de 10 preguntas: /<simulador>/gratis/ (gratis.js). Va primero: «gratis» no es una universidad.
   const g = url.pathname.match(/^\/(simulador-[a-z0-9-]+)\/gratis(\/?)$/);
