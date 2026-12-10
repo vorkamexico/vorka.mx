@@ -72,7 +72,9 @@ export async function tablero(env, { mes } = {}) {
     all(env, REN(`substr(${DIA_C}, 1, 7) m, COUNT(*) n, SUM(c.monto_centavos) monto`, 'GROUP BY m'), ini6, hasta),
     all(env, REN('c.product_id id, COUNT(*) ventas, SUM(c.monto_centavos) monto', 'AND c.product_id IS NOT NULL GROUP BY c.product_id'), desde, hasta),
   ]);
-  const [act, prev, dias, meses, prods, ev, reemb, pend, neto] = await Promise.all([
+  // Lo ganado en los últimos 30 y 60 días (siempre contados hacia atrás desde hoy, sin importar el mes que se vea)
+  const finHoy = inicioDia(new Date(Date.parse(hoy) + 864e5).toISOString().slice(0, 10)), atras = k => new Date(Date.parse(finHoy) - k * 864e5).toISOString();
+  const [act, prev, dias, meses, prods, ev, reemb, pend, neto, n30, n60] = await Promise.all([
     one(env, `SELECT COUNT(*) n, COALESCE(SUM(o.monto_centavos), 0) monto FROM orders o WHERE ${PAGADA} AND o.paid_at >= ? AND o.paid_at < ?`, desde, hasta),
     one(env, `SELECT COUNT(*) n, COALESCE(SUM(o.monto_centavos), 0) monto FROM orders o WHERE ${PAGADA} AND o.paid_at >= ? AND o.paid_at < ?`, inicioDia(`${ant}-01`), hastaAnt),
     all(env, `SELECT ${DIA_MX} d, COUNT(*) n, SUM(o.monto_centavos) monto FROM orders o WHERE ${PAGADA} AND o.paid_at >= ? AND o.paid_at < ? GROUP BY d`, ini30, fin30),
@@ -80,9 +82,12 @@ export async function tablero(env, { mes } = {}) {
     all(env, `SELECT i.product_id id, COUNT(DISTINCT o.id) ventas, SUM(i.precio_centavos * i.cantidad) monto FROM order_items i JOIN orders o ON o.id = i.order_id
       WHERE ${PAGADA} AND o.paid_at >= ? AND o.paid_at < ? GROUP BY i.product_id`, desde, hasta),
     all(env, `SELECT product_id id, SUM(tipo = 'view_product') vistas, SUM(tipo = 'begin_checkout') checkouts FROM events WHERE created_at >= ? AND created_at < ? AND product_id IS NOT NULL GROUP BY product_id`, desde, hasta),
-    one(env, `SELECT COUNT(*) n, COALESCE(SUM(o.monto_centavos), 0) monto FROM orders o WHERE o.estado = 'refunded' AND o.paid_at >= ? AND o.paid_at < ?`, desde, hasta),
+    // Solo reembolsos de dinero: quitar una cortesía o un regalo ($0) no es un reembolso
+    one(env, `SELECT COUNT(*) n, COALESCE(SUM(o.monto_centavos), 0) monto FROM orders o WHERE o.estado = 'refunded' AND o.proveedor NOT IN ('regalo', 'cortesia') AND o.paid_at >= ? AND o.paid_at < ?`, desde, hasta),
     one(env, "SELECT COUNT(*) n, COALESCE(SUM(monto_centavos), 0) monto FROM orders WHERE estado = 'pending' AND metodo_pago IN ('oxxo', 'customer_balance')"),
     netoDelMes(env, { desde, hasta, mes }),
+    netoDelMes(env, { desde: atras(30), hasta: finHoy, mes: esteMes }),
+    netoDelMes(env, { desde: atras(60), hasta: finHoy, mes: esteMes }),
   ]);
   const ticket = await ticketDelMes(env, desde, hasta);
   // Sumar las renovaciones a lo de las órdenes (mismo día, mismo mes, mismo producto)
@@ -104,7 +109,7 @@ export async function tablero(env, { mes } = {}) {
     previo: { ventas: prev.n + rp.n, monto_centavos: prev.monto + rp.monto },
     visitas: ev.reduce((s, x) => s + (x.vistas || 0), 0), checkouts: ev.reduce((s, x) => s + (x.checkouts || 0), 0),
     reembolsos: { ventas: reemb.n, monto_centavos: reemb.monto }, pendientes_efectivo: { ventas: pend.n, monto_centavos: pend.monto },
-    neto, ticket, dias: serieDias, meses: serieMeses, productos };
+    neto, periodos: { d30: n30, d60: n60 }, ticket, dias: serieDias, meses: serieMeses, productos };
 }
 
 // Ticket y conversión del pago (línea base 2026-11-24: ticket $288, 1 de 17 con más de un producto, 17 de 59 pagadas).

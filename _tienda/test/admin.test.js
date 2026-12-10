@@ -183,6 +183,15 @@ describe('órdenes', () => {
     expect(t.meses.at(-1)).toMatchObject({ mes: t.mes, ventas: 1, monto_centavos: 27900 });
     expect(t.productos[0]).toMatchObject({ slug: 'de-idea-a-proyecto', ventas: 1, monto_centavos: 27900, vistas: 2 });
     expect(t.visitas).toBe(2);
+    // lo ganado en los últimos 30 y 60 días (hacia atrás desde hoy, también al ver un mes pasado)
+    expect(t.periodos.d30).toMatchObject({ bruto_centavos: 27900, compras: 1 });
+    expect(t.periodos.d60).toMatchObject({ bruto_centavos: 27900, compras: 1 });
+    expect((await A.tablero({ mes: '2020-03' })).periodos.d30.bruto_centavos).toBe(27900);
+    // quitar una cortesía ($0) no cuenta como reembolso; uno de dinero sí
+    env.DB.raw.exec(`INSERT INTO orders (id, email, nombre, monto_centavos, estado, proveedor, paid_at) VALUES ('cort-x', 'a@b.mx', 'Prueba', 0, 'refunded', 'cortesia', '${new Date().toISOString()}')`);
+    expect((await A.tablero({})).reembolsos).toEqual({ ventas: 0, monto_centavos: 0 });
+    env.DB.raw.exec(`UPDATE orders SET estado = 'refunded' WHERE id = '${o.id}'`);
+    expect((await A.tablero({})).reembolsos).toEqual({ ventas: 1, monto_centavos: 27900 });
     // un mes pasado se compara completo y no deja pedir meses futuros
     expect((await A.tablero({ mes: '2020-03' }))).toMatchObject({ mes: '2020-03', anterior: '2020-02', en_curso: false, actual: { ventas: 0 } });
     expect((await A.tablero({ mes: '2999-01' })).mes).toBe(t.mes);
