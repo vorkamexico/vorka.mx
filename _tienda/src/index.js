@@ -27,7 +27,7 @@ import { apiCarrito, paginaCarrito } from './carrito.js';
 import { rutasSimulador, simuladores } from './simulador/index.js';
 import { crearReto, jugarReto, miReto, correoReto, paginaReto, paginaRetoInicio, premiosRetos } from './simulador/reto.js';
 import { recordatoriosEstudio } from './simulador/estudio.js';
-import { estadoLiga, rondaLiga, responderLiga, nombreJugadorLiga, salirLiga, terminarRonda, tituloLiga, comunidadLiga, salaLiga, reaccionLiga, retarLiga, retoLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga } from './simulador/liga.js';
+import { estadoLiga, lugarLiga, rondaLiga, responderLiga, nombreJugadorLiga, salirLiga, terminarRonda, tituloLiga, comunidadLiga, salaLiga, reaccionLiga, retarLiga, retoLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga } from './simulador/liga.js';
 import { rutasLearn } from './simulador/guias.js';
 import { rutasLearnExtra } from './learn/extra.js';
 import { rutasHerramientas } from './learn/herramientas.js';
@@ -496,6 +496,7 @@ async function atender(request, env, ctx, url) {
     if (request.method === 'POST' && url.pathname.startsWith('/api/liga/')) {
       const a = url.pathname.slice('/api/liga/'.length);
       if (a === 'estado') return await estadoLiga(request, env, simuladores());
+      if (a === 'lugar') return await lugarLiga(request, env, simuladores());
       if (a === 'ronda') return await rondaLiga(request, env, simuladores(), dentroDelLimite);
       if (a === 'responder') return await responderLiga(request, env, simuladores());
       if (a === 'nombre') return await nombreJugadorLiga(request, env, simuladores());

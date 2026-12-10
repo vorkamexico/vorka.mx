@@ -188,7 +188,7 @@ export async function estadoLiga(req, env, sims, ahora = Date.now()) {
   const [grupo, g, todos, dias, dominio, lobo, pasada] = await Promise.all([
     s ? tablaGrupo(env, s.grupo_id, jugador.id) : [],
     s ? one(env, 'SELECT ambito FROM liga_grupos WHERE id = ?', s.grupo_id) : null,
-    rankingExamen(env, sim.APP, semana, jugador.id),
+    manadaSemana(env, semana, jugador.id),
     all(env, 'SELECT * FROM liga_dias WHERE jugador_id = ? AND dia >= ? ORDER BY dia', jugador.id, sumarDias(hoy, -6)),
     all(env, 'SELECT sec, aciertos, intentos FROM liga_dominio WHERE jugador_id = ? AND app = ?', jugador.id, sim.APP),
     loboDe(env, jugador.email),
@@ -202,7 +202,7 @@ export async function estadoLiga(req, env, sims, ahora = Date.now()) {
     jugador: { nombre: nombreVisible(jugador), nombrePila: jugador.nombre, inicial: jugador.inicial, oculto: !!jugador.oculto, titulo: jugador.titulo || '', mejorAguante: jugador.mejor_aguante || 0 },
     lobo,
     division, divisionNombre: nombreDivision(division), ambito: g?.ambito || null,
-    xp: s?.xp || 0, lugar: grupo.findIndex(x => x.yo) + 1 || null, grupo, todos, xpHoy: dia?.xp || 0,
+    xp: s?.xp || 0, lugar: grupo.findIndex(x => x.yo) + 1 || null, grupo, todos: todos.cerca, manada: todos.tu, xpHoy: dia?.xp || 0,
     nivel: { ...lv, xp: jugador.xp_total }, racha: { ...rachaHoy(jugador, hoy), max: jugador.racha_max, escudos: jugador.escudos },
     semana7: Array.from({ length: 7 }, (_, k) => { const dd = sumarDias(hoy, k - 6), x = dias.find(y => y.dia === dd); return { dia: dd, hecho: (x?.xp || 0) >= LIGA.meta }; }),
     misiones: misionesHoy(jugador.id, hoy, dia),
@@ -228,13 +228,28 @@ async function tablaGrupo(env, grupoId, yo) {
 // «Cerca de ti»: ranking de la semana de toda la manada (todos los simuladores; la XP de quien tiene varios se suma).
 // Solo las 10 filas alrededor de la tuya (o las 10 primeras si aún no sumas), con su lugar real: no se ve cuántos son.
 const CERCA = 10;
-async function rankingExamen(env, app, semana, yo) {
+async function manadaSemana(env, semana, yo) {
   const filas = await all(env, `SELECT s.jugador_id, SUM(s.xp) xp, MAX(s.division) division, MIN(s.actualizado) act, j.nombre, j.inicial, j.oculto, j.titulo, j.xp_total
     FROM liga_semanas s JOIN liga_jugadores j ON j.id = s.jugador_id WHERE s.semana = ? AND s.xp > 0 GROUP BY s.jugador_id ORDER BY xp DESC, act ASC`, semana);
   const visibles = filas.filter(f => !f.oculto || f.jugador_id === yo).map((f, k) => ({ k: k + 1, n: nombreVisible(f), xp: f.xp, div: nombreDivision(f.division), yo: f.jugador_id === yo, t: textoTitulo(f.titulo), lv: nivelDe(f.xp_total).nivel }));
   const i = visibles.findIndex(f => f.yo);
   const desde = i < 0 ? 0 : Math.max(0, Math.min(i - Math.floor(CERCA / 2), visibles.length - CERCA));
-  return visibles.slice(desde, desde + CERCA);
+  return { cerca: visibles.slice(desde, desde + CERCA), tu: tuLugar(visibles, i) };
+}
+// Tu lugar en la manada y a quién alcanzas (sin decir cuántos son en total)
+function tuLugar(visibles, i) {
+  if (i < 0) return { lugar: null, xp: 0, rival: null };
+  const yo = visibles[i], arriba = visibles[i - 1];
+  return { lugar: yo.k, xp: yo.xp, rival: arriba ? { n: arriba.n, faltan: arriba.xp - yo.xp + 1 } : null };
+}
+
+// POST /api/liga/lugar { app } → tu lugar de la semana en la manada (para la tarjeta del inicio del simulador)
+export async function lugarLiga(req, env, sims, ahora = Date.now()) {
+  const d = await cuerpo(req);
+  const c = await deLaCompra(req, env, sims, d.app);
+  if (c.error) return c.error;
+  const m = await manadaSemana(env, semanaDe(ahora), c.jugador.id);
+  return json({ ...m.tu, cierre: cierreDe(semanaDe(ahora)) });
 }
 
 // ---------- Comunidad (sin chat): quién estudia hoy, salas por materia y reacciones fijas ----------
@@ -635,8 +650,8 @@ export async function terminarRonda(req, env, sims, ahora = Date.now()) {
   ]);
   // «antes» = el jugador antes de cerrar la ronda (las respuestas ya se premiaron una por una)
   const premios = await premiar(env, jugador, r.app, ahora);
-  const reto = await cerrarRondaReto(env, r, ahora);
-  return json({ modo: r.modo, preguntas: n, contestadas: resp.length, aciertos, xp: xpRonda, perfecta, bono, premios, ...(reto ? { reto } : {}),
+  const [reto, manada] = await Promise.all([cerrarRondaReto(env, r, ahora), manadaSemana(env, semana, jugador.id)]);
+  return json({ modo: r.modo, preguntas: n, contestadas: resp.length, aciertos, xp: xpRonda, perfecta, bono, premios, manada: manada.tu, ...(reto ? { reto } : {}),
     ...(r.modo === 'aguante' ? { record, mejor: Math.max(aguante, jugador.mejor_aguante || 0) } : {}) });
 }
 
@@ -818,6 +833,15 @@ const CSS = `.lg{--pm:var(--pm0)}:root[data-tema="oscuro"] .lg{--pm:color-mix(in
 .lg-cab .lobo{width:76px;height:76px;flex:none}
 .lg-grande{font-size:20px;letter-spacing:-.015em;display:block}
 .lg-racha{display:grid;gap:12px}
+.lg-lugar{display:grid;gap:12px;align-items:center;color:#fff;background:linear-gradient(135deg,#3d1650,#6b2a85);border:0}
+.lg-lugar .lg-ver{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-width:0}
+.lg-presume{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;color:#3d1650;background:#fbf6ee;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.lg-presume svg{width:16px;height:16px}.lg-lugar .lg-presume{justify-self:start}.lg-presume:hover{background:#fff}
+.lg-fin .lg-presume{margin:12px auto 0;background:#6b2a85;color:#fff;font-size:15px;padding:11px 18px}
+.lg-tarjeta{display:block;width:100%;max-width:300px;margin:6px auto 14px;border-radius:18px;box-shadow:0 10px 30px rgba(61,22,80,.25)}
+.lg-lugar .lg-pos{font-size:34px;line-height:1;letter-spacing:-.03em;min-width:58px;text-align:center}
+.lg-lugar small{display:block;font-size:12px;opacity:.78}.lg-lugar span{display:block;font-size:15px;font-weight:600;margin-top:2px}
+.lg-lugar svg{width:20px;height:20px;opacity:.8}.lg-lugar .lg-ver:hover{filter:brightness(1.1)}.lg-lugar.sube .lg-pos{animation:lgPop .5s ease}
 .lg-sem{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .lg-dia{display:grid;justify-items:center;gap:3px}
 .lg-dia i,.lg-dia .lg-i{width:30px;height:30px;border-radius:50%;display:block}
@@ -987,7 +1011,7 @@ rayo:'<path d="M13.5 2L4.5 13.5h6.2L9.8 22l9.4-12h-6.4z"/>',
 diana:'<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="1.9"/>',
 play:'<path d="M7 4.5v15l12.5-7.5z"/>',estrella:'<path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/>',
 reloj:'<circle cx="12" cy="13" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 8h2v5.4l3.4 2-1 1.7-4.4-2.6zM9 1.5h6v2H9z"/>',
-flecha:'<path d="M12 3l8 8h-5v10H9V11H4z"/>',libro:'<path d="M3 5.5C5.8 4.2 8.9 4.2 11 5.7v14c-2.1-1.5-5.2-1.5-8-.2zM21 5.5c-2.8-1.3-5.9-1.3-8 .2v14c2.1-1.5 5.2-1.5 8-.2z"/>',
+flecha:'<path d="M12 3l8 8h-5v10H9V11H4z"/>',compartir:'<path d="M12 3l5 5h-3.5v7h-3V8H7zM4 13h3v5h10v-5h3v8H4z"/>',libro:'<path d="M3 5.5C5.8 4.2 8.9 4.2 11 5.7v14c-2.1-1.5-5.2-1.5-8-.2zM21 5.5c-2.8-1.3-5.9-1.3-8 .2v14c2.1-1.5 5.2-1.5 8-.2z"/>',
 luna:'<path d="M15.5 3.2A9 9 0 1020.8 15 7.2 7.2 0 0115.5 3.2z"/>',corona:'<path d="M3 7.5l4.5 4 4.5-7 4.5 7 4.5-4-2 11H5zM5 20h14v2H5z"/>',
 sonido:'<path d="M4 9h4l5-4.5v15L8 15H4z"/><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
 mudo:'<path d="M4 9h4l5-4.5v15L8 15H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
@@ -1083,6 +1107,12 @@ else if(ahora<E.horaLobo.empieza){const b=el('div','lg-banner');b.append(ico('lu
 const kp='lg-pasada-'+D.app+'-'+E.semana;if(E.pasada&&!localStorage.getItem(kp)){const p=E.pasada,b=el('div','lg-semana '+p.resultado);b.append(img(p.resultado==='sube'?'festejo':p.resultado==='baja'?'uy':'tranquilo'));const t=el('div');t.append(el('b','','La semana pasada quedaste '+p.lugar+'.º'),el('p','',p.resultado==='sube'?'Subiste a '+p.siguiente+'.':p.resultado==='baja'?'Bajaste a '+p.siguiente+'. Esta semana la recuperas.':'Sigues en '+p.siguiente+'.'));b.append(t);const ok=el('button','lg-cerrar');ok.type='button';ok.append(ico('x'));ok.setAttribute('aria-label','Cerrar');ok.onclick=()=>{localStorage.setItem(kp,'1');b.remove()};b.append(ok);c.append(b);if(p.resultado==='sube'){setTimeout(confeti,300);S.premio()}}
 // Renovación
 if(E.vence&&E.vence-ahora<14*864e5){const dd=Math.max(0,Math.ceil((E.vence-ahora)/864e5)),b=el('div','lg-banner renueva');b.append(ico('escudo'));const s=el('span','',(D.soloLiga?'Tu Liga vence ':'Tu acceso vence ')+(dd?'en '+dd+(dd===1?' día':' días'):'hoy')+'. Renueva y tu racha, nivel y logros siguen contigo. ');const a=el('a','','Renovar');a.href='#renovar';a.onclick=e=>{e.preventDefault();renovar()};s.append(a);b.append(s);c.append(b)}
+// Tu lugar en la manada, arriba de todo
+const M=E.manada||{},lu=el('div','lg-caja lg-lugar'),lv=el('button','lg-ver');lv.type='button';
+const lt=el('div');lt.append(el('small','','Tu lugar de la semana'),el('span','',M.lugar?(M.rival?'Te faltan '+M.rival.faltan+' XP para pasar a '+M.rival.n+'.':'Vas en primer lugar. Que nadie te alcance.'):'Juega una ronda y entra al ranking.'));
+lv.append(el('b','lg-pos',M.lugar?M.lugar+'.º':'—'),lt);lv.setAttribute('aria-label','Ver el ranking');lu.append(lv);
+const pr=el('button','lg-presume');pr.type='button';pr.append(ico('compartir'),'Presumir');pr.onclick=()=>presumir({});lu.append(pr);
+lv.onclick=()=>{const b=document.querySelector('.lg-tabs [data-v=todos]');if(b)b.click();const l=document.querySelector('.lg-liga');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})};c.append(lu);
 // Racha
 const rc=el('div','lg-caja lg-racha');const cab=el('div','lg-cab');cab.append(img(R.hecha?'festejo':R.racha?'feliz':'tranquilo'));const t=el('div');
 const falta=Math.max(0,E.meta-E.xpHoy);
@@ -1129,6 +1159,45 @@ function renovar(){const R=D.renovar,c=el('div','lg-renov');c.append(el('h2','',
 if(R.liga){const t=el('label','lg-term'),k=el('input');k.type='checkbox';const l=el('a','','términos');l.href='/legal/terminos/';l.target='_blank';l.rel='noopener';t.append(k,document.createTextNode(' Acepto los '),l);const er=el('p','lg-err');er.setAttribute('role','alert');er.hidden=true;const b=el('button','btn acento lg-bt','Renovar la Liga · '+R.liga.precio);b.type='button';
 b.onclick=()=>{if(!k.checked){er.textContent='Acepta los términos para continuar.';er.hidden=false;return}er.hidden=true;b.disabled=true;b.textContent='Abriendo el pago…';fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{slug:R.liga.slug,cantidad:1}],nombre:R.nombre||'Estudiante',email:R.email,terminos:true})}).then(r=>r.json().then(d=>{if(!r.ok||!d.url)throw new Error(d.error||'No pudimos abrir el pago.');location.href=d.url})).catch(x=>{er.textContent=x.message;er.hidden=false;b.disabled=false;b.textContent='Renovar la Liga · '+R.liga.precio})};c.append(t,er,b)}
 const a=el('a','btn blanco lg-bt',R.liga?'O vuelve a comprar el simulador completo':'Volver a comprar el simulador');a.href=R.completo;c.append(a);hoja(c)}
+// ---------- Presumir: imagen vertical (historia de Instagram/WhatsApp/TikTok) con tu lobito, tu logro, racha, lugar y nivel ----------
+function frasePresume(o){const t=o.ronda,ingles=/ingl/i.test(D.examen||'');
+ if(t){if(t.modo==='aguante')return['Aguanté '+t.aciertos+' seguidas','sin fallar una sola'];
+  if(t.perfecta)return[t.modo==='escalera'?'Subí la Escalera':'Ronda perfecta',ingles?'Mi inglés va en serio':'Mi examen ya no me asusta'];
+  if(t.modo==='relampago')return[t.aciertos+' en 60 segundos','¿Cuántas sacas tú?'];
+  if(o.niv)return['Subí a nivel '+o.niv.ahora,ingles?'Hoy aprendí algo nuevo en inglés':'Hoy aprendí algo nuevo'];
+  if(o.log&&o.log.length)return['Logro: '+o.log[0].n,o.log[0].texto];
+  return[t.aciertos+' de '+t.preguntas+' bien',ingles?'Practicando mi inglés':'Practicando para mi examen']}
+ const R=E.racha,M=E.manada||{};
+ if(M.lugar&&M.lugar<=3)return['Voy '+M.lugar+'.º de la semana','¿Me alcanzas?'];
+ if(R.racha>=2)return['Racha de '+R.racha+' días','Practico todos los días'];
+ return[M.lugar?'Voy '+M.lugar+'.º esta semana':'Ya entré a la Liga',ingles?'Aprendiendo inglés jugando':'Me preparo jugando'];}
+const cargarImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+async function dibujarPresume(o){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ try{await document.fonts.ready}catch(e){}const F='Inter, system-ui, -apple-system, Segoe UI, sans-serif';
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2a0f38');g.addColorStop(.55,'#5a2270');g.addColorStop(1,'#8a3aa8');x.fillStyle=g;x.fillRect(0,0,W,H);
+ // destellos suaves
+ x.fillStyle='rgba(255,255,255,.06)';[[160,330,230],[930,520,170],[880,1500,260],[120,1650,140]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});
+ x.textAlign='center';x.fillStyle='#fbf6ee';x.font='600 44px '+F;const ex=String(D.examen||'');x.fillText('Simulador '+ex.charAt(0).toUpperCase()+ex.slice(1)+' · Liga',W/2,170);
+ const t=o.ronda,anim=t?(t.perfecta||t.aciertos>=t.preguntas*0.7||(t.modo==='aguante'&&t.aciertos>=5)?'festejo':'feliz'):(E.racha.hecha?'festejo':'feliz');
+ const im=await cargarImg((E&&E.lobo&&E.lobo.img?E.lobo.img:D.wolf)+anim+'.webp')||await cargarImg(D.wolf+anim+'.webp');
+ x.fillStyle='rgba(251,246,238,.12)';x.beginPath();x.arc(W/2,640,330,0,7);x.fill();if(im)x.drawImage(im,W/2-300,340,600,600);
+ const [titulo,sub]=frasePresume(o);x.fillStyle='#fff';let tam=112;x.font='800 '+tam+'px '+F;while(x.measureText(titulo).width>W-120&&tam>60){tam-=6;x.font='800 '+tam+'px '+F}x.fillText(titulo,W/2,1110);
+ x.fillStyle='rgba(251,246,238,.85)';x.font='500 50px '+F;x.fillText(sub.length>40?sub.slice(0,39)+'…':sub,W/2,1190);
+ // tres datos: racha, lugar, nivel
+ const M=E.manada||{},R=E.racha,rr=(o.rac&&o.rac.racha)||R.racha||0,datos=[rr?[String(rr),rr===1?'día de racha':'días de racha']:[String(E.xp||0),'XP esta semana'],[M.lugar?M.lugar+'.º':'—','lugar'],[String(o.niv?o.niv.ahora:E.nivel.nivel),'nivel']];
+ const y=1300,w=300,gap=30,x0=(W-(w*3+gap*2))/2;datos.forEach(([v,et],k)=>{const px=x0+k*(w+gap);x.fillStyle='#fbf6ee';x.beginPath();x.roundRect?x.roundRect(px,y,w,230,36):x.rect(px,y,w,230);x.fill();
+  x.fillStyle='#3d1650';x.font='800 92px '+F;x.fillText(v,px+w/2,y+118);x.fillStyle='#6b5a73';x.font='500 34px '+F;x.fillText(et,px+w/2,y+180)});
+ x.fillStyle='#fff';x.font='700 54px '+F;x.fillText('Juega conmigo',W/2,1680);x.fillStyle='rgba(251,246,238,.8)';x.font='500 40px '+F;x.fillText('vorka.mx'+D.ruta,W/2,1750);
+ return new Promise(ok=>c.toBlob(b=>ok(b&&{blob:b,url:c.toDataURL('image/png')}),'image/png'))}
+async function presumir(o){const c=el('div','lg-detalle');c.append(el('h2','','Presume tu avance'),el('p','lg-cargando','Armando tu imagen…'));const cerrar=hoja(c);
+ let im=null;try{im=await dibujarPresume(o)}catch(e){}c.querySelector('.lg-cargando').remove();
+ if(!im){c.append(el('p','lg-err','No pudimos armar la imagen. Intenta de nuevo.'));return}
+ const blob=im.blob,url=im.url,pv=el('img','lg-tarjeta');pv.src=url;pv.alt='Tu tarjeta para compartir';c.append(pv);
+ const texto=(frasePresume(o)[0])+' en la Liga del Simulador '+D.examen+' de Vorka. ¿Me alcanzas? '+location.origin+D.ruta+'/',f=new File([blob],'mi-liga-vorka.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){const b=el('button','btn acento lg-bt','Compartir');b.type='button';b.onclick=()=>navigator.share({files:[f],text:texto}).catch(()=>{});c.append(b)}
+ const a=el('a','btn blanco lg-bt','Guardar imagen');a.href=url;a.download='mi-liga-vorka.png';c.append(a);
+ const w=el('a','btn blanco lg-bt','Mandar por WhatsApp');w.href='https://wa.me/?text='+encodeURIComponent(texto);w.target='_blank';w.rel='noopener';c.append(w);
+ c.append(el('p','lg-chico','En Instagram o TikTok: guarda la imagen y súbela a tu historia.'))}
 function hoja(contenido){const f=el('div','lg-fondo');const h=el('div','lg-hoja');h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');const x=el('button','lg-cerrar');x.type='button';x.setAttribute('aria-label','Cerrar');x.append(ico('x'));const cerrar=()=>{f.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')cerrar()};x.onclick=cerrar;f.onclick=e=>{if(e.target===f)cerrar()};document.addEventListener('keydown',esc);h.append(x,contenido);f.append(h);document.body.append(f);x.focus();return cerrar}
 function logro(l){const c=el('div','lg-detalle');const m=el('span','med'+(l.nivel?' si':''));m.append(ico(ICO_LOGRO[l.id]||'estrella'));c.append(m,el('h2','',l.n));
 c.append(el('p','',l.nivel?'Ganado: '+l.texto+'.':'Para ganarlo: '+l.texto+'.'));const pts=el('div','lg-puntos');for(let k=0;k<l.de;k++)pts.append(el('i',k<l.nivel?'si':''));c.append(pts);
@@ -1192,12 +1261,15 @@ const resumen=t=>{pila.textContent='';const todo=premios.concat([t.premios]).fil
  const ls=el('ul','lg-desglose');const fila=(a,b)=>{const li=el('li');li.append(el('span','',a),el('b','',b));ls.append(li)};
  fila(rel||agu?'Respuestas ('+t.contestadas+')':'Respuestas','+'+t.xp+' XP');if(t.bono)fila('Ronda perfecta','+'+t.bono+' XP');mis.forEach(m=>fila('Misión: '+m.t,'+'+m.premio+' XP'));if(mejor>=D.combo)fila('Mejor racha de aciertos',mejor+' seguidas');z.append(ls);
  if(rac){const b=el('div','lg-premio fuego');b.append(ico('huella'));b.append(el('span','',(rac.racha===1?'Empezaste tu racha: 1 día':'Racha de '+rac.racha+' días')+(rac.gano?'. Ganaste un escudo.':rac.usados?'. Un escudo la cuidó.':'')));z.append(b)}
+ if(t.manada&&t.manada.lugar){const m=t.manada,antes=E&&E.manada&&E.manada.lugar,sub=antes&&antes>m.lugar?antes-m.lugar:0,b=el('div','lg-premio morado');b.append(ico('corona'));
+  b.append(el('span','','Vas '+m.lugar+'.º en la manada'+(sub?': subiste '+sub+(sub===1?' lugar':' lugares'):'')+'.'+(m.rival?' Te faltan '+m.rival.faltan+' XP para pasar a '+m.rival.n+'.':' Nadie va arriba de ti.')));z.append(b);if(E)E.manada=m}
  if(niv){const b=el('div','lg-premio morado');b.append(ico('flecha'),el('span','','Subiste a nivel '+niv.ahora));z.append(b)}
  log.forEach(l=>{const b=el('div','lg-premio oro');b.append(ico(ICO_LOGRO[l.id]||'estrella'),el('span','','Logro: '+l.n+' · '+l.texto));z.append(b)});
  if(t.reto){const x=t.reto,b=el('div','lg-premio '+(x.resultado==='ganaste'?'oro':x.resultado==='perdiste'?'':'morado'));b.append(ico(x.resultado==='ganaste'?'corona':'rayo'));
  b.append(el('span','',x.estado==='pendiente'?'Reto enviado a '+x.rival+': tiene 48 horas para superar tus '+x.mio+' aciertos.'
   :x.resultado==='ganaste'?'Le ganaste a '+x.rival+': '+x.mio+' a '+x.suyo+(x.mio===x.suyo?', por terminar más rápido.':'.')
   :x.resultado==='perdiste'?'Te ganó '+x.rival+': '+x.suyo+' a '+x.mio+(x.mio===x.suyo?', por terminar más rápido.':'. Puedes volver a retar desde la sala.'):'Empate con '+x.rival+': '+x.mio+' a '+x.suyo+'.'));z.append(b)}
+const pz2=el('button','lg-presume');pz2.type='button';pz2.append(ico('compartir'),'Presumir mi ronda');pz2.onclick=()=>presumir({ronda:t,modo:r.modo,mejor,niv,log,rac});if(t.perfecta||niv||log.length||rac||(agu&&t.aciertos>=3)||(rel&&t.aciertos>=5)||(!agu&&!rel&&t.aciertos>=t.preguntas*0.6))z.append(pz2);
 const v=el('button','btn '+(t.reto?'acento':'blanco')+' lg-bt',D.vista==='comunidad'?'Volver a la comunidad':'Volver a mi liga');v.onclick=volver;
 if(t.reto)z.append(v);else{const otra=el('button','btn acento lg-bt',agu?'Intentar otra vez':esc?'Otra Escalera':'Otra '+(rel?'ronda Relámpago':'ronda'));otra.onclick=()=>jugar(r.modo,sec,otra);z.append(otra,v)}
  pinta(z);subir();S.fin();if(grande)setTimeout(confeti,250)};
