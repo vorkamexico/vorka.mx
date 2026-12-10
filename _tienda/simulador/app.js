@@ -419,10 +419,10 @@
     var n = (YO && YO.nombre || SIM.nombre || '').split(' ')[0];
     return [
       { t: 'Hola' + (n ? ', ' + esc(n) : ''), p: 'Te enseño en un minuto cómo sacarle todo el jugo a tu simulador.', lobo: 1 },
-      { sel: '.sim-manada', t: 'Tu lobito y tu racha', p: 'Cada día que practicas suma a tu racha. Tócalo para cambiarle pelaje, accesorio y nombre.' },
-      { sel: '.sim-meta', t: 'Tu universidad y tu meta', p: 'Elige a qué universidad vas y el puntaje que quieres. Tus resultados se calculan como lo hace esa universidad.' },
+      { sel: '.sim-stats', t: 'Tu lobito, tu racha y tu lugar', p: 'Cada día que practicas suma a tu racha. Toca tu lobito para cambiarle pelaje, accesorio y nombre; el trofeo te lleva a tus logros y la gráfica a la Liga.' },
+      { sel: '.sim-ruta-hero', t: 'Tu lección de hoy', p: 'Lecciones de 5 preguntas, un tema a la vez y con tutor. No gastan intentos. Junta 5 huellas en cada tema.' },
+      { sel: '#acc-meta summary', t: 'Tu universidad y tu meta', p: 'Elige a qué universidad vas y el puntaje que quieres. Tus resultados se calculan como lo hace esa universidad.' },
       { sel: '.sim-nivel', t: 'Sube de nivel', p: 'Empieza por Calentamiento. Si fallas, Vorka Wolf te da una pista y otra oportunidad. Cierra con el examen completo, como el día real.' },
-      { sel: '#b-temas', t: 'Tu ruta de práctica', p: 'Lecciones de 5 preguntas, un tema a la vez y con tutor. No gastan intentos.' },
       { sel: '.sim-tabs a[href$="/liga/"]', t: 'Jugar', p: 'Rondas cortas, misiones y un ranking que se reinicia cada lunes. Ideal para cuando tienes cinco minutos.' },
       { sel: '#b-perfil', t: 'Tu perfil', p: 'Tu nombre, modo oscuro, regalos y el resto de Vorka. Desde ahí puedes ver este recorrido otra vez.' },
       { t: 'Todo listo', p: 'Arranca con un Calentamiento: tiene tutor y te dice en qué temas enfocarte.', lobo: 1, fin: 1 }
@@ -489,6 +489,44 @@
     window.addEventListener('resize', ubicar); window.addEventListener('scroll', ubicar, { passive: true }); document.addEventListener('keydown', tecla, true);
     pintar();
   }
+  var HOY_ABIERTO = {};
+  var IC_HOY = {
+    racha: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2.2c.5 3-1.2 4.6-2.7 6.1C8.4 9.8 7 11.3 7 14a5 5 0 0 0 10 0c0-1.6-.6-2.9-1.4-3.9-.2 1.3-.9 2.2-1.9 2.6.6-3.2-.2-7.2-1.1-10.5z"/></svg>',
+    logro: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10v2h3v2.5A4.5 4.5 0 0 1 16.3 12 5 5 0 0 1 13 14.9V17h3v2.5H8V17h3v-2.1A5 5 0 0 1 7.7 12 4.5 4.5 0 0 1 4 7.5V5h3V3zm10 4v3.3A2.5 2.5 0 0 0 18 8V7h-1zM6 7v1a2.5 2.5 0 0 0 1 2.3V7H6z"/></svg>',
+    liga: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 20h4v-7H4v7zm6 0h4V5h-4v15zm6 0h4v-10h-4v10z"/></svg>'
+  };
+  // Tira de arriba: tu lobito, racha, logros y lugar en la Liga. Cada uno lleva a su pantalla.
+  function statsHTML() {
+    var d = diasPractica(), h0 = hoy(), ra = L.racha(d, h0), lg = L.logros(YO.historial, d, meta()), ok = lg.filter(function (x) { return x.ok; }).length;
+    var hizo = d.indexOf(h0) >= 0, n = esc(nombreLobo());
+    return '<div class="sim-stats">' +
+      '<button type="button" class="sim-st-lobo" id="b-lobo" aria-label="Tu lobito ' + n + ': cambiar pelaje y nombre">' + lobo(L.animoInicio(d, h0)) + '</button>' +
+      '<button type="button" class="sim-st r' + (hizo ? ' hoy' : '') + '" id="b-logros-r" aria-label="' + ra + (ra === 1 ? ' día' : ' días') + ' de racha' + (hizo ? ', ya practicaste hoy' : ', hoy te toca') + '">' + IC_HOY.racha + '<b class="num">' + ra + '</b></button>' +
+      '<button type="button" class="sim-st l" id="b-logros" aria-label="' + ok + ' de ' + lg.length + ' logros">' + IC_HOY.logro + '<b class="num">' + ok + '</b><small>/' + lg.length + '</small></button>' +
+      '<a class="sim-st g" href="' + RUTA + '/liga/" aria-label="Tu lugar en la Liga de la semana">' + IC_HOY.liga + '<b class="num" id="liga-lugar">–</b></a>' +
+      '</div>';
+  }
+  // Lo primero que ves: tu siguiente lección de la ruta, con un solo botón grande
+  function rutaHeroHTML() {
+    var grupos = L.temasPorSeccion(B, vistos()), agg = L.desempenoTemas(YO.historial);
+    if (!grupos.length) return '';
+    var dom = 0, tot = 0, elegido = null;
+    grupos.forEach(function (g) {
+      var c = L.caminoSeccion(g, agg, 4); dom += c.dominados; tot += c.total;
+      if (!elegido && c.siguiente) elegido = { g: g, c: c };
+      if (CAM.sec === g.id && c.siguiente) elegido = { g: g, c: c };
+    });
+    var nom = (SIM.nombre || '').split(' ')[0];
+    if (!elegido) return '<section class="sim-ruta-hero listo"><div class="sim-ruta-lobo">' + mentor('festejo') + '</div><div class="sim-ruta-t"><small>Tu ruta</small><b>Dominaste los ' + tot + ' temas</b><p>Ahora mídete con un simulacro completo.</p></div><button type="button" class="sim-ruta-btn" id="b-temas" data-sec="">Ver mi ruta</button></section>';
+    var t = B.temas[elegido.c.siguiente], hechas = 0;
+    elegido.c.partes.forEach(function (p) { p.temas.forEach(function (x) { if (x.id === elegido.c.siguiente) hechas = x.huellas; }); });
+    return '<section class="sim-ruta-hero">' +
+      '<div class="sim-ruta-cab"><div class="sim-ruta-lobo">' + mentor(dom ? 'feliz' : 'tranquilo') + '</div><div class="sim-ruta-t"><small>' + (nom ? 'Hola, ' + esc(nom) + ' · ' : '') + 'Hoy te toca</small><b>' + esc(t ? t.nombre : '') + '</b><span>' + esc(elegido.g.nombre) + ' · 5 preguntas con tutor</span></div></div>' +
+      '<div class="sim-ruta-h" aria-label="' + hechas + ' de 5 huellas en este tema">' + [0, 1, 2, 3, 4].map(function (i) { return '<i class="' + (i < hechas ? 'si' : '') + '">' + HUELLA + '</i>'; }).join('') + '<em>' + dom + ' de ' + tot + ' temas dominados</em></div>' +
+      '<button type="button" class="sim-ruta-btn" id="b-hoy-leccion" data-leccion="' + elegido.c.siguiente + '">Empezar lección</button>' +
+      '<button type="button" class="sim-link sim-ruta-ver" id="b-temas" data-sec="' + elegido.g.id + '">Ver toda la ruta ' + FL + '</button>' +
+      '</section>';
+  }
   function inicio() {
     detenerReloj(); pintarBarra();
     var u = ultimoCompleto(), m = meta();
@@ -500,7 +538,7 @@
     // Si el intento de este dispositivo ya se cerró en otro, se descarta aquí
     if (run && esIntento(run.modo) && (!cuentaDe(run.modo).abierto || cuentaDe(run.modo).abierto.id !== run.intento)) { run = null; guardar(K_RUN, null); retomar = ''; }
     var abiertoSrv = !run && (ie.abierto ? 'examen' : it.abierto ? 'completo' : ic.abierto ? 'calentamiento' : null);
-    if (abiertoSrv) retomar = '<div class="sim-aviso"><div><b>Tienes ' + (abiertoSrv === 'examen' ? 'un examen completo' : abiertoSrv === 'calentamiento' ? 'un calentamiento' : 'un simulacro de nivel Medio') + ' abierto.</b><span>Lo empezaste en otro dispositivo o no lo terminaste. Puedes retomarlo sin gastar otro intento (las respuestas empiezan de cero).</span></div><div class="botones"><button class="btn tinta chico" id="b-ret-srv">Retomar</button></div></div>';
+    if (abiertoSrv) retomar = '<div class="sim-aviso"><div><b>Tienes ' + (abiertoSrv === 'examen' ? 'un examen completo' : abiertoSrv === 'calentamiento' ? 'un calentamiento' : 'un simulacro de nivel Medio') + ' abierto.</b><span>Retómalo sin gastar otro intento; las respuestas empiezan de cero.</span></div><div class="botones"><button class="btn tinta chico" id="b-ret-srv">Retomar</button></div></div>';
     var caR = calTotales().reactivos, caM = calTotales().minutos, exR = exTotales().reactivos, exM = exTotales().minutos;
     // Una tarjeta por nivel: arriba el nivel y cuántos le quedan; abajo qué es y cuánto dura. Si se le acaban y se
     // pueden comprar más, la compra va pegada a la misma tarjeta.
@@ -518,46 +556,49 @@
       areas().map(function (a) { return '<button type="button" class="sim-chip-area' + (a.id === areaActual() ? ' sel' : '') + '" role="radio" aria-checked="' + (a.id === areaActual()) + '" data-area="' + a.id + '">' + (/^\d+$/.test(a.id) ? '<b>Área ' + a.id + '</b><small>' + esc(a.corto) + '</small>' : '<b>' + esc(a.corto) + '</b>') + '</button>'; }).join('') + '</div></div>' : '';
     // Computadora: dos columnas (practicar a la izquierda; tu estado, meta y banco a la derecha).
     // Celular: una sola columna; el orden lo dan las clases o-* (las columnas se vuelven display: contents).
+    // Inicio calmado (dic 2026): una tira de datos, tu siguiente lección en grande, los simulacros y lo demás plegado.
+    var acc = function (id, t, sub, cuerpo, abierto) {
+      var ab = HOY_ABIERTO[id] != null ? HOY_ABIERTO[id] : abierto;
+      return '<details class="sim-acc-i" id="' + id + '"' + (ab ? ' open' : '') + '><summary><span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><i aria-hidden="true">' + FL + '</i></summary><div class="sim-acc-c">' + cuerpo + '</div></details>';
+    };
     h(
-      '<section class="sim-hola"><div><span class="etiqueta">Simulador ' + esc(CFG.examen) + '</span><h1>Hola' + (SIM.nombre ? ', ' + esc(SIM.nombre) : '') + '</h1><p>Practica con tiempo real. Si fallas, Vorka Wolf te da una pista para intentarlo de nuevo.</p></div>' + manadaHTML() + '</section>' +
-      '<div id="mis-sims"></div>' + retomar +
-      '<div class="sim-home">' +
-        '<div class="sim-col sim-col-main">' +
-          '<div class="o-0" id="tuyo-card">' + tarjetaTuyo() + '</div>' +
-          '<div class="o-0 sim-est-caja" id="est-card">' + tarjetaEstudio() + '</div>' +
-          '<section class="o-4">' + selArea + '<a class="sim-op sim-op-grande sim-op-liga" href="' + RUTA + '/liga/"><span class="sim-op-t"><span class="sim-op-tag">Modo juego</span><b>Liga semanal</b><small id="liga-lugar">Racha diaria, misiones, logros y un ranking que se reinicia cada lunes. Preguntas cortas, sin tutor.</small></span><span class="sim-op-f">' + FL + '</span></a>' + '<h2 class="sim-h2 sim-h2-top">Sube de nivel</h2><p class="sim-nota" style="margin-top:-4px">Empieza en Calentamiento, entrena en Medio y cierra con el examen completo, que tiene la dificultad y el tiempo del examen real.</p>' +
-          (!puedePracticar() ? tarjetaPlan('practica', 'Llega al examen con práctica de sobra') : '') +
-          (puedePracticar() && hayCal ? nivel({ modo: 'calentamiento', clase: '', tag: 'n1', n: 'Nivel 1', cuenta: ic, titulo: 'Calentamiento', que: 'Para agarrar ritmo con preguntas básicas e intermedias.', datos: caR + ' preguntas · ' + caM + ' min · con tutor' }) : '') +
-          (puedePracticar() ? nivel({ modo: 'completo', clase: '', tag: 'n2', n: 'Nivel 2', cuenta: it, extra: YO.intentoExtra, id: 'b-comprar', titulo: 'Medio', que: 'Más corto que el examen, con casi todas las preguntas difíciles.', datos: totalR + ' preguntas · ' + totalM + ' min · con tutor' }) : '') +
-          (hayExamen && !tieneExamen() ? tarjetaPlan('completo', 'Cuando estés listo, mídete con el examen real') : '') +
-          (hayExamen && tieneExamen() ? nivel({ modo: 'examen', clase: 'sim-op-examen', tag: 'n3', n: 'Nivel 3', cuenta: ie, extra: YO.examenExtra, id: 'b-comprar-ex', titulo: 'Examen ' + esc(CFG.examen) + ' completo',
-            que: (infoArea() ? 'Igual que el examen: las materias de tu área con su peso y su tiempo.' : 'Igual que el examen: las ' + B.examen.length + (esPAA() ? ' secciones' : ' materias') + ' con su tiempo y su dificultad.') + (tutorEx ? ' El primero trae pistas del tutor; el segundo va sin pistas, como el día del examen.' : ' Sin pistas: la revisión va al final.'),
-            datos: exR + ' preguntas · ' + horas(exM) }) : '') +
-          (puedePracticar() ? '<p class="sim-nota sim-libre">Práctica libre, sin gastar intentos:</p>' +
-          (conTemas ? '<button class="sim-op sim-op-temas" id="b-temas"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Tu ruta de práctica</b><small>Lecciones de 5 preguntas, un tema a la vez · ' + Object.keys(B.temas).length + ' temas · con tutor y sin cronómetro</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
-          '<div class="sim-secs">' + B.secciones.map(function (s) {
-            // Avance de la sección: temas que ya domina de los que tiene (solo si el banco tiene temas por sección)
-            var av = conTemas ? avance[s.id] : null;
-            var barra = av && av.total ? '<span class="sim-av" role="img" aria-label="' + av.dominados + ' de ' + av.total + ' temas dominados"><span class="sim-av-b"><i style="width:' + av.pct + '%"></i></span><em>' + av.dominados + '/' + av.total + ' temas dominados' + (av.practicados > av.dominados ? ' · ' + av.practicados + ' practicados' : '') + '</em></span>' : '';
-            return '<button class="sim-op" data-modo="seccion" data-sec="' + s.id + '"><span class="sim-punto s-' + s.color + '"></span><span class="sim-op-t"><b>' + esc(s.nombre) + '</b><small>' + (conTemas ? 'Todos los temas · ' : '') + s.reactivos + ' reactivos · ' + s.minutos + ' min</small>' + barra + '</span><span class="sim-op-f">' + FL + '</span></button>';
-          }).join('') + '</div>' : '') +
-          (puedePracticar() && debiles.length ? '<button class="sim-op sim-op-practica" data-modo="practica" data-temas="' + debiles.map(function (t) { return t.id; }).join(',') + '"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Practicar mis temas débiles</b><small>' + esc(debiles.map(function (t) { return t.nombre; }).join(' · ')) + '</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
-          '</section>' +
-          '<section class="o-5">' + historial() + '</section>' +
-        '</div>' +
-        '<aside class="sim-col sim-col-lado">' +
-          '<div class="o-1">' + resumen + '</div>' +
-          (esPAA() ? '<div class="o-2 sim-card sim-meta' + (unis().length && !uniId() ? ' sim-meta-pend' : '') + '">' + uniHTML() + '<span class="etiqueta">Tu meta por sección</span><div class="sim-meta-v"><b class="num" id="meta-v">' + m + '</b><small>de 800 por sección</small></div>' +
+      '<div class="sim-hoy">' + statsHTML() + retomar +
+      (puedePracticar() && conTemas ? rutaHeroHTML() : '') +
+      '<section class="sim-bloque"><h2>Simulacros</h2>' + selArea +
+        (!puedePracticar() ? tarjetaPlan('practica', 'Llega al examen con práctica de sobra') : '') +
+        (puedePracticar() && hayCal ? nivel({ modo: 'calentamiento', clase: '', tag: 'n1', n: 'Nivel 1', cuenta: ic, titulo: 'Calentamiento', que: 'Para agarrar ritmo con preguntas básicas e intermedias.', datos: caR + ' preguntas · ' + caM + ' min · con tutor' }) : '') +
+        (puedePracticar() ? nivel({ modo: 'completo', clase: '', tag: 'n2', n: 'Nivel 2', cuenta: it, extra: YO.intentoExtra, id: 'b-comprar', titulo: 'Medio', que: 'Más corto que el examen, con casi todas las preguntas difíciles.', datos: totalR + ' preguntas · ' + totalM + ' min · con tutor' }) : '') +
+        (hayExamen && !tieneExamen() ? tarjetaPlan('completo', 'Cuando estés listo, mídete con el examen real') : '') +
+        (hayExamen && tieneExamen() ? nivel({ modo: 'examen', clase: 'sim-op-examen', tag: 'n3', n: 'Nivel 3', cuenta: ie, extra: YO.examenExtra, id: 'b-comprar-ex', titulo: 'Examen ' + esc(CFG.examen) + ' completo',
+          que: (infoArea() ? 'Igual que el examen: las materias de tu área con su peso y su tiempo.' : 'Igual que el examen: las ' + B.examen.length + (esPAA() ? ' secciones' : ' materias') + ' con su tiempo y su dificultad.') + (tutorEx ? ' El primero trae pistas del tutor; el segundo va sin pistas, como el día del examen.' : ' Sin pistas: la revisión va al final.'),
+          datos: exR + ' preguntas · ' + horas(exM) }) : '') +
+      (puedePracticar() && !conTemas ? '<div class="sim-secs">' + B.secciones.map(function (s) {
+        return '<button class="sim-op" data-modo="seccion" data-sec="' + s.id + '"><span class="sim-punto s-' + s.color + '"></span><span class="sim-op-t"><b>' + esc(s.nombre) + '</b><small>' + s.reactivos + ' reactivos · ' + s.minutos + ' min</small></span><span class="sim-op-f">' + FL + '</span></button>';
+      }).join('') + '</div>' : '') +
+        (puedePracticar() && debiles.length ? '<button class="sim-op sim-op-practica" data-modo="practica" data-temas="' + debiles.map(function (t) { return t.id; }).join(',') + '"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Practicar mis temas débiles</b><small>' + esc(debiles.map(function (t) { return t.nombre; }).join(' · ')) + '</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
+      '</section>' +
+      '<section class="sim-bloque sim-bloque-mas"><h2>Lo demás</h2>' +
+        acc('acc-meta', esPAA() ? 'Tu universidad y tu meta' : 'Tu meta de aciertos', esPAA() ? (uniInfo() ? esc(uniInfo().nombre) + ' · ' + m + ' por sección' : 'Elige tu universidad') : m + ' de ' + CFG.examenReactivos,
+          (esPAA() ? '<div class="sim-meta' + (unis().length && !uniId() ? ' sim-meta-pend' : '') + '">' + uniHTML() + '<span class="etiqueta">Tu meta por sección</span><div class="sim-meta-v"><b class="num" id="meta-v">' + m + '</b><small>de 800 por sección</small></div>' +
             '<input type="range" id="meta" min="400" max="800" step="10" value="' + m + '" aria-label="Meta de puntaje por sección (200 a 800)">' +
             '<p class="sim-nota" id="meta-nota">' + metaNota(m) + '</p>' + becasHTML() + combinacionesHTML(m * 2) + tablaConversionHTML() + '</div>'
-          : '<div class="o-2 sim-card sim-meta"><span class="etiqueta">Tu meta de aciertos</span><div class="sim-meta-v"><b class="num" id="meta-v">' + m + '</b><small>de ' + CFG.examenReactivos + '</small></div>' +
+          : '<div class="sim-meta"><span class="etiqueta">Tu meta de aciertos</span><div class="sim-meta-v"><b class="num" id="meta-v">' + m + '</b><small>de ' + CFG.examenReactivos + '</small></div>' +
             '<input type="range" id="meta" min="' + CFG.meta.min + '" max="' + CFG.meta.max + '" step="' + CFG.meta.paso + '" value="' + m + '" aria-label="Meta de aciertos (de ' + CFG.examenReactivos + ')">' +
-            '<p class="sim-nota">' + esc(CFG.metaNota || 'Se entra por número de aciertos hasta llenar el cupo de cada carrera. Revisa los aciertos de concursos anteriores de la tuya y ponlos aquí.') + '</p></div>') +
-          '<div class="o-3">' + bancoHTML() + '</div>' +
-        '</aside>' +
-      '</div>'
+            '<p class="sim-nota">' + esc(CFG.metaNota || 'Se entra por número de aciertos hasta llenar el cupo de cada carrera. Revisa los aciertos de concursos anteriores de la tuya y ponlos aquí.') + '</p></div>'), false) +
+        acc('acc-res', u ? 'Tu último resultado' : 'Tu punto de partida', u ? '' : 'Haz tu primer simulacro', resumen + historial()) +
+        acc('acc-est', 'Tu plan de estudio', tieneEstudio() ? 'Recordatorios y apuntes' : 'Con el plan Completo', '<div id="est-card" class="sim-est-caja">' + tarjetaEstudio() + '</div>') +
+        acc('acc-tuyo', 'Tu simulador', 'Lo que incluye tu plan', '<div id="tuyo-card">' + tarjetaTuyo() + '</div>') +
+        '<div id="mis-sims"></div>' +
+        acc('acc-banco', 'Banco de reactivos', '', bancoHTML()) +
+        '<div id="hoy-resena"></div>' +
+      '</section></div>'
     );
     app.querySelectorAll('[data-area]').forEach(function (b) { b.onclick = function () { guardar(K_AREA, b.dataset.area); inicio(); }; });
+    app.querySelectorAll('.sim-acc-i').forEach(function (d) { d.addEventListener('toggle', function () { HOY_ABIERTO[d.id] = d.open; }); });
+    var hl = document.getElementById('b-hoy-leccion'); if (hl) hl.onclick = function () { practicarTemas([hl.dataset.leccion], 5); };
+    // La invitación a reseñar baja al final del inicio (arriba solo estorbaba)
+    var rs = document.querySelector('body > .sim-resena, .sim-resena:not(#hoy-resena .sim-resena)'), hrs = document.getElementById('hoy-resena');
+    if (rs && hrs) hrs.appendChild(rs.cloneNode(true));
     var r = document.getElementById('meta');
     r.oninput = function () { document.getElementById('meta-v').textContent = r.value; var n = document.getElementById('meta-nota'); if (n && esPAA()) n.innerHTML = metaNota(Number(r.value)); };
     r.onchange = function () { guardar(K_META, Number(r.value)); repintar('meta'); };
@@ -565,7 +606,7 @@
     var um = document.getElementById('uni-meta'); if (um) um.onclick = function () { guardar(K_META, uniInfo().metaSeccion); repintar('meta'); };
     // «Usar 1,360»: la meta del total se guarda como meta por sección (la mitad)
     app.querySelectorAll('[data-meta-total]').forEach(function (b) { b.onclick = function () { guardar(K_META, Number(b.dataset.metaTotal) / 2); repintar('meta'); }; });
-    var bt = document.getElementById('b-temas'); if (bt) bt.onclick = function () { camino(); };
+    var bt = document.getElementById('b-temas'); if (bt) bt.onclick = function () { if (bt.dataset.sec) CAM.sec = bt.dataset.sec; camino(); };
     conectarGrafica();
     app.querySelectorAll('[data-modo]').forEach(function (b) {
       b.onclick = function () {
@@ -593,7 +634,7 @@
     precargarManada();
     pintarMisSims();
     pintarLugar();
-    if (!tourVisto && !leer(K_TOUR)) { tourVisto = true; setTimeout(function () { if (document.querySelector('.sim-hola')) recorrido(); }, 700); }
+    if (!tourVisto && !leer(K_TOUR)) { tourVisto = true; setTimeout(function () { if (document.querySelector('.sim-hoy')) recorrido(); }, 700); }
   }
   // Vuelve a pintar el inicio sin perder el lugar en la página (al cambiar meta o universidad) y deja el foco donde estaba
   function repintar(foco) {
@@ -872,12 +913,8 @@
   // Inicio: solo si tiene más de uno, una franja para brincar entre ellos
   // Tu lugar de la semana en la manada, en la tarjeta «Liga semanal» (si falla, se queda el texto de siempre)
   var LUGAR = null;
-  function textoLugar(m) {
-    if (!m || !m.lugar) return 'Juega una ronda y entra al ranking de la semana. Racha diaria, misiones y logros.';
-    return 'Vas <b class="sim-lugar">' + m.lugar + '.º</b> de la semana en la manada. ' + (m.rival ? 'Te faltan ' + m.rival.faltan + ' XP para pasar a ' + esc(m.rival.n) + '.' : 'Nadie va arriba de ti.');
-  }
   function pintarLugar() {
-    var poner = function () { var e = document.getElementById('liga-lugar'); if (e && LUGAR) e.innerHTML = textoLugar(LUGAR); };
+    var poner = function () { var e = document.getElementById('liga-lugar'); if (e && LUGAR) e.textContent = LUGAR.lugar ? LUGAR.lugar + '.º' : 'Jugar'; };
     if (LUGAR) return poner();
     fetch('/api/liga/lugar', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ app: APP }) })
       .then(function (r) { return r.ok ? r.json() : null; }).then(function (m) { if (m) { LUGAR = m; poner(); } }).catch(function () { });
@@ -1558,29 +1595,11 @@
     return '<p class="sim-global">' + esc(CFG.ponderacionNombre || 'Con los pesos del examen') + ' <b class="num">' + Math.round(v) + '</b><small> / 100</small></p>';
   }
   // ---------- la manada en pantalla ----------
-  function semanaHTML(d, h) {
-    var s = {}; d.forEach(function (x) { s[x] = 1; });
-    var lunes = L.masDias(h, -((L.semanaDe(h) + 6) % 7));
-    return '<ol class="sim-semana" aria-label="Días que practicaste esta semana">' + ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(function (n, i) {
-      var f = L.masDias(lunes, i);
-      return '<li class="' + (s[f] ? 'si' : '') + (f === h ? ' hoy' : '') + (f > h ? ' luego' : '') + '"><span aria-hidden="true">' + n + '</span><span class="sr">' + f + (s[f] ? ': practicaste' : '') + '</span></li>';
-    }).join('') + '</ol>';
-  }
-  function manadaHTML() {
-    var d = diasPractica(), h = hoy(), ra = L.racha(d, h), sem = L.diasSemana(d, h), lg = L.logros(YO.historial, d, meta()), ok = lg.filter(function (x) { return x.ok; }).length;
-    var an = L.animoInicio(d, h), hizoHoy = d.indexOf(h) >= 0, n = esc(nombreLobo());
-    var frase = !d.length ? 'Contesta tu primera pregunta y empieza tu racha.'
-      : an === 'cansado' ? n + ' te extraña. Con una práctica corta hoy retomas tu racha.'
-      : hizoHoy ? (ra >= 2 ? 'Llevas ' + ra + ' días seguidos. Así es como sube el puntaje.' : 'Hoy ya practicaste. Mañana sigue tu racha.')
-      : 'Hoy te toca: con una práctica corta sigues tu racha.';
-    return '<div class="sim-manada"><button type="button" class="sim-manada-l" id="b-lobo" aria-label="Cambiar a ' + n + '">' + lobo(an) + '<span>Cambiar</span></button>' +
-      '<div class="sim-manada-t"><b>' + n + '</b><p>' + frase + '</p>' + semanaHTML(d, h) +
-      '<div class="sim-manada-d"><span><b class="num">' + ra + '</b> ' + (ra === 1 ? 'día' : 'días') + ' de racha</span><span><b class="num">' + Math.min(sem, META_SEMANA) + ' de ' + META_SEMANA + '</b> días esta semana</span>' +
-      '<button type="button" class="sim-link" id="b-logros"><b class="num">' + ok + ' de ' + lg.length + '</b> logros</button></div></div></div>';
-  }
+
   function conectarManada() {
     var b = document.getElementById('b-lobo'); if (b) b.onclick = function () { pantallaLobo(false); };
     var l = document.getElementById('b-logros'); if (l) l.onclick = pantallaLogros;
+    var lr = document.getElementById('b-logros-r'); if (lr) lr.onclick = pantallaLogros;
   }
   function fraseReporte(c) {
     var n = nombreLobo();
@@ -2411,7 +2430,7 @@
   // Logo o «Estudiar» desde otra pantalla (perfil, lobito, logros, resultados…): regresa al inicio del simulador.
   // Si ya está en el inicio, devuelve false y el logo actualiza los datos.
   function irAlInicio() {
-    if (!B || document.querySelector('.sim-hola')) return false;
+    if (!B || document.querySelector('.sim-hoy')) return false;
     if (location.hash) try { history.replaceState(null, '', RUTA + '/'); } catch (e) { }
     inicio(); window.scrollTo(0, 0);
     return true;
