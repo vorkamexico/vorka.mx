@@ -52,6 +52,8 @@
 //    de cada estado y la guía lo dice.
 //    La de la entrevista de trabajo sin experiencia (Ley Federal del Trabajo, artículos 3o., 24, 39-A, 90 y 133; tabla de
 //    salarios mínimos 2026 de la CONASAMI; Portal del Empleo; Guardia Nacional CERT-MX) se revisó el 9 de diciembre de 2026.
+//    La del correo formal (RAE, Diccionario panhispánico de dudas: «dos puntos»; Ley Federal del Trabajo, artículos 42, 47,
+//    76, 78 y 81; Norma de Incapacidad Temporal para el Trabajo del IMSS) se revisó el 10 de diciembre de 2026.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -179,10 +181,14 @@ const F = {
   // Entrevista de trabajo sin experiencia (revisadas el 9 de diciembre de 2026)
   lftEntrevista: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 3o., 24, 39-A, 90 y 133, fracciones I, III y XIV), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
   conasamiMin: { nombre: 'CONASAMI: Tabla de salarios mínimos generales y profesionales 2026 (vigentes desde el 1 de enero de 2026)', url: 'https://www.gob.mx/cms/uploads/attachment/file/1041076/Tabla_de_Salarios_M_nimos_2026.pdf' },
+  // Correo formal (revisadas el 10 de diciembre de 2026)
+  raeDosPuntos: { nombre: 'Real Academia Española, Diccionario panhispánico de dudas: «dos puntos» (uso tras el saludo de cartas y documentos)', url: 'https://www.rae.es/dpd/dos%20puntos' },
+  lftCorreo: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 42, fracción II; 47, fracción X; 76, 78 y 81), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+  imssCitt: { nombre: 'IMSS: Norma de Incapacidad Temporal para el Trabajo (clave 2000-B09-001), definición del Certificado de Incapacidad Temporal para el Trabajo', url: 'https://www.imss.gob.mx/sites/all/statics/pdf/manualesynormas/3000-B01-001.pdf' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -315,10 +321,20 @@ const LLAMADO = {
     puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
     nota: 'Tú en Vorka es un programa de voluntariado de Vorka México: no es una bolsa de trabajo ni da apoyo económico.',
     href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
+  // Tú en Vorka para quien aprende a escribir correos formales: el área de redacción (mismos datos que «tuEnVorka»)
+  tuEnVorkaCorreo: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
+    titulo: '¿Quieres practicar tu redacción en un proyecto real?',
+    texto: 'Para jóvenes de 16 a 29 años que quieren aprender construyendo proyectos sociales reales, con mentoría.',
+    puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
+    nota: 'Tú en Vorka es un programa de voluntariado de Vorka México: no es una bolsa de trabajo ni da apoyo económico.',
+    href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
     href: r(S.carrera), boton: 'Lee: cómo elegir carrera' }),
 };
+
+// Plantilla de correo para copiar: asunto en negritas y cada renglón en su párrafo (guía del correo formal)
+const correo = (titulo, asunto, renglones) => caja(titulo, p(`<b>Asunto:</b> ${asunto}`) + renglones.map(p).join(''));
 
 // ---------- los artículos ----------
 export const ARTICULOS_CAMINO = [
@@ -1777,9 +1793,156 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.lftEntrevista, F.conasamiMin, F.empleo, F.gnVictima],
     relacionadas: [S.cv, S.papeles, S.jcf],
   },
+  // =============== 20. Cómo escribir un correo formal (Tú en Vorka) ===============
+  // Revisada el 10 de diciembre de 2026: RAE, Diccionario panhispánico de dudas («dos puntos»: tras la fórmula de saludo de
+  // cartas y documentos van dos puntos y lo que sigue, en renglón aparte, con mayúscula); Ley Federal del Trabajo (texto
+  // vigente, reforma DOF 14-05-2026: artículos 42, fracción II; 47, fracción X; 76, 78 y 81) y Norma de Incapacidad
+  // Temporal para el Trabajo del IMSS (definición del CITT). La estructura, los asuntos, las plantillas, los plazos para dar
+  // seguimiento y la lista de errores son consejo nuestro y se dicen así. Los nombres de los ejemplos son inventados.
+  {
+    slug: S.correo, llamado: 'tuEnVorkaCorreo', actualizado: '2026-12-10', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo escribir un correo formal: ejemplos para copiar',
+    descripcion: 'Escribe hoy un correo formal que sí te contesten: asunto, saludo, despedida y plantillas para tu profesor, tu CV, pedir permiso y dar seguimiento.',
+    h1: 'Cómo escribir un correo formal: estructura y ejemplos para copiar',
+    lead: 'Un correo formal tiene cinco partes: <b>un asunto que diga de qué se trata, un saludo con el nombre de la persona, una primera frase con quién eres y qué necesitas, los detalles y una firma con tus datos</b>. Con esas cinco, te entienden a la primera y es más fácil que te contesten. Abajo tienes plantillas listas para escribirle a un profesor, mandar tu CV, pedir permiso en el trabajo, avisar de una falta y dar seguimiento cuando no te responden.',
+    secciones: [
+      { h2: '¿Cómo se escribe un correo formal paso a paso?', html: caja('Lo esencial', ul([
+          'En el asunto pon <b>qué es y de quién</b>: «Solicitud de prórroga – Ana López, grupo 302».',
+          'Saluda con el nombre y cierra el saludo con <b>dos puntos</b>, no con coma: «Estimada maestra Ruiz:».',
+          'En la primera frase di <b>quién eres y qué necesitas</b>. Los detalles van después.',
+          'Termina pidiendo algo concreto y firma con tu <b>nombre completo y teléfono</b>.',
+        ]))
+        + p('Este orden es consejo nuestro y sirve para casi cualquier correo formal:')
+        + ol([
+          ['Asunto', 'De 4 a 10 palabras: el tema y, si aplica, tu nombre, tu grupo o el nombre de la vacante. Es lo único que la persona ve antes de abrirlo.'],
+          ['Saludo', '«Estimado» o «Estimada», el título y el apellido, y dos puntos. El texto empieza en el renglón de abajo, con mayúscula.'],
+          ['Quién eres y qué quieres', 'Una o dos frases: «Soy Ana López, del grupo 302 de Química. Le escribo para pedirle una prórroga para el proyecto final».'],
+          ['Los detalles', 'Fechas, motivo y lo que adjuntas. Si son varias cosas, ponlas en una lista corta.'],
+          ['Cierre y firma', 'Una frase que diga qué esperas («¿Me podría confirmar si es posible?»), una despedida corta y tu firma.'],
+        ])
+        + p('Escribe desde una dirección con tu nombre y apellido. Si la tuya es «elchidoxd2008», abre otra gratis solo para escuela, trámites y trabajo. Si tu escuela te dio correo institucional, úsalo con tus profesores.') },
+
+      { h2: '¿Qué poner en el asunto de un correo formal?', html: p('El asunto decide si abren tu correo hoy o la próxima semana. Compara:')
+        + tabla(['Para qué escribes', 'Asunto que se pierde', 'Asunto que se entiende'], [
+          ['Mandar tu CV', '«CV»', '«Postulación: Auxiliar de almacén – Diego Martínez»'],
+          ['Escribirle a un profesor', '«Duda»', '«Duda sobre el proyecto final – Ana López, grupo 302»'],
+          ['Pedir permiso en el trabajo', '«Permiso»', '«Solicitud de permiso para el 15 de enero – Diego Martínez»'],
+          ['Pedir información', '«Hola»', '«Solicitud de información sobre inscripciones»'],
+          ['Dar seguimiento', '«???»', '«Seguimiento: postulación a Auxiliar de almacén»'],
+        ], 'Consejo nuestro. Nunca mandes un correo con el asunto vacío.') },
+
+      { h2: '¿Cómo saludar en un correo formal?', html: p('En español, el saludo de una carta o un correo <b>se cierra con dos puntos</b> y el texto sigue en otro renglón, con mayúscula. Así lo indica la Real Academia Española en su Diccionario panhispánico de dudas; la coma después del saludo es costumbre del inglés.')
+        + tabla(['A quién le escribes', 'Saludo'], [
+          ['Un profesor o una profesora', '«Estimado profesor Hernández:» o «Estimada maestra Ruiz:»'],
+          ['Alguien con título', '«Estimada licenciada Torres:» o «Estimado ingeniero Pérez:»'],
+          ['Una empresa, sin saber el nombre', '«Estimado equipo de Recursos Humanos:»'],
+          ['Varias personas', '«Estimados integrantes del comité:» o «Buenos días a todos:»'],
+          ['Alguien que ya te escribe con confianza', '«Hola, Marta:» (la coma antes del nombre va porque le hablas a ella)'],
+        ], 'Consejo nuestro, con la puntuación de la RAE.')
+        + p('Si no sabes si es licenciada, maestra o doctora, busca su nombre en la página de la escuela o de la empresa. Si no aparece, «Estimada Mariana Torres:» con nombre y apellido es correcto. Háblale de usted hasta que la otra persona te tutee.') },
+
+      { h2: '¿Cómo terminar un correo formal?', html: p('El cierre tiene dos partes: una frase que diga qué esperas y la despedida con tu firma. «Quedo al pendiente» sola no le dice a la otra persona qué hacer; mejor pídelo directo.')
+        + tabla(['Si quieres…', 'Escribe'], [
+          ['Que te respondan', '«¿Me podría confirmar antes del viernes 12?»'],
+          ['Agradecer', '«Gracias de antemano por su tiempo.»'],
+          ['Dejar la puerta abierta', '«Si necesita algún documento más, se lo envío el mismo día.»'],
+          ['Despedirte', '«Saludos cordiales», «Atentamente» o «Un saludo»'],
+        ], 'Consejo nuestro.')
+        + caja('Firma para copiar', p('[Nombre y apellidos]<br>[Estudiante de… / puesto], [escuela o empresa]<br>Tel. [tu celular]')) },
+
+      { h2: 'Ejemplo de correo formal para solicitar algo', html: p('Esta plantilla sirve para pedir información, un documento, una cita o una constancia. Cambia lo que está entre corchetes.')
+        + correo('Plantilla para copiar', 'Solicitud de [qué pides] – [tu nombre]', [
+          'Estimado [título y apellido]:',
+          'Mi nombre es [nombre completo] y soy [estudiante de…, cliente con número…, aspirante a…]. Le escribo para solicitarle [qué necesitas, en una frase].',
+          '[Para qué lo necesitas y para cuándo, en una o dos frases. Si adjuntas algo, dilo: «Adjunto mi comprobante en PDF».]',
+          '¿Me podría indicar si es posible y qué necesito hacer? Gracias de antemano por su tiempo.',
+          'Saludos cordiales,<br>[Nombre completo]<br>Tel. [tu celular]',
+        ]) },
+
+      { h2: '¿Cómo escribir un correo formal a un profesor?', html: p('Al cierre del semestre tus profesores reciben decenas de correos. Ayúdale a ubicarte: <b>materia, grupo y qué necesitas, todo en las dos primeras líneas</b>. Este ejemplo es para pedir que revise una calificación:')
+        + correo('Plantilla para copiar', 'Revisión de calificación final – [materia], grupo [número]', [
+          'Estimado profesor [apellido]:',
+          'Soy [nombre completo], de su grupo [número] de [materia], con número de cuenta [matrícula]. Le escribo porque en la calificación final aparece [calificación] y creo que falta registrar [qué: por ejemplo, el proyecto que entregué el 20 de noviembre].',
+          'Adjunto [la captura de la entrega o el archivo]. ¿Me podría decir si es posible revisarlo y si debo hacer algún trámite?',
+          'Gracias por su tiempo.',
+          'Saludos cordiales,<br>[Nombre completo]',
+        ])
+        + p('Tres reglas, como consejo nuestro: revisa el reglamento de tu escuela por si la revisión tiene un plazo, explica con datos y sin reclamar, y no mandes tres correos el mismo día. Si en tres días hábiles no contesta, usa el correo de seguimiento de más abajo.') },
+
+      { h2: '¿Cómo redactar un correo para enviar tu CV?', html: p('Muchos reclutadores leen primero el correo y, si les convence, abren el archivo. Un adjunto sin texto se pierde.')
+        + correo('Plantilla para copiar', 'Postulación: [nombre de la vacante] – [tu nombre]', [
+          'Estimado equipo de [Recursos Humanos o nombre de la empresa]:',
+          'Me llamo [nombre completo] y me interesa la vacante de [puesto] que vi en [dónde la viste]. [Tu mejor prueba en una frase: «Llevo dos años atendiendo y cobrando en el negocio de mi familia».]',
+          'Adjunto mi CV en PDF. Tengo disponibilidad [días y horario] y puedo presentarme a entrevista cuando ustedes indiquen.',
+          'Gracias por su tiempo.',
+          'Saludos cordiales,<br>[Nombre completo]<br>Tel. [tu celular] · [tu ciudad]',
+        ])
+        + ul([
+          'Manda el CV en <b>PDF</b> y nómbralo con tu nombre: «CV-Diego-Martinez.pdf». Un «cv final final2.docx» se ve descuidado.',
+          'Si la vacante pide un asunto o un folio, cópialo tal cual.',
+          'Un correo por empresa. Si escribes a varias direcciones a la vez, todas se ven entre sí y se nota el envío masivo.',
+          'Si todavía no tienes CV, ' + a(r(S.cv), 'hazlo con esta guía') + '; si ya te llamaron, prepárate con ' + a(r(S.entrevista), 'la guía de la entrevista') + '.',
+        ]) },
+
+      { h2: 'Correo para pedir permiso en el trabajo o justificar una falta', html: p('Aquí el correo te protege, porque deja constancia con fecha. La Ley Federal del Trabajo permite al patrón terminar la relación de trabajo, sin responsabilidad para él, si tienes <b>más de tres faltas en 30 días sin permiso o sin causa justificada</b> (artículo 47, fracción X). Un permiso por escrito o el aviso de por qué faltaste es tu respaldo.')
+        + correo('Para pedir permiso', 'Solicitud de permiso para el [fecha] – [tu nombre]', [
+          'Estimada [nombre de tu jefa o jefe]:',
+          'Le escribo para solicitarle permiso de ausentarme el [día y fecha], de [hora] a [hora], porque tengo [una cita médica, un trámite, un examen].',
+          '[Cómo queda cubierto tu trabajo: «Dejo listo el inventario un día antes y Luis puede cubrir la caja de 9 a 11».]',
+          '¿Me podría confirmar si es posible? Si hace falta, le entrego el comprobante al regresar.',
+          'Saludos cordiales,<br>[Nombre completo]<br>[Puesto]',
+        ])
+        + correo('Para avisar de una falta', 'Aviso de falta del [fecha] – [tu nombre]', [
+          'Estimado [nombre de tu jefa o jefe]:',
+          'Le aviso que hoy, [fecha], no podré presentarme a trabajar porque [motivo, sin más detalles médicos de los necesarios]. [Si fuiste al IMSS: «Me dieron incapacidad del [fecha] al [fecha]; adjunto el certificado».]',
+          'Regreso el [fecha]. Para lo urgente de mis pendientes, [quién lo cubre o cómo se resuelve].',
+          'Saludos cordiales,<br>[Nombre completo]',
+        ])
+        + p('Si estás dado de alta en el IMSS y faltas por enfermedad, el documento que cuenta es el <b>Certificado de Incapacidad Temporal para el Trabajo</b>, el documento oficial que expide tu médico del IMSS. La ley considera la incapacidad por una enfermedad que no es riesgo de trabajo una causa de suspensión temporal, sin responsabilidad para ti (artículo 42, fracción II). Consejo nuestro: si te atiende un médico particular, pregunta en tu trabajo si aceptan esa constancia antes de darla por buena.')
+        + p('Para pedir vacaciones usa la plantilla del permiso con las fechas completas. Después de un año de trabajo te tocan <b>al menos 12 días</b> (artículo 76); de ellos, al menos 12 seguidos, aunque tú puedes decidir repartirlos (artículo 78), y te los deben dar dentro de los <b>seis meses</b> siguientes a cumplir el año (artículo 81). Cuántos días te tocan según tu antigüedad está en ' + a(r(S.vacaciones), 'la guía de vacaciones') + '.') },
+
+      { h2: '¿Qué hacer si no te contestan un correo formal?', html: p('Espera <b>tres días hábiles</b>, o a que pase la fecha que te dieron (consejo nuestro). Luego responde sobre el mismo correo, para que la persona vea el original abajo, con dos líneas:')
+        + correo('Plantilla de seguimiento', 'El mismo, con «Seguimiento:» al inicio', [
+          'Estimada [título y apellido]:',
+          'Le escribo para dar seguimiento a mi correo del [fecha] sobre [tema]. ¿Me podría indicar si lo recibió o si necesita algo más de mi parte?',
+          'Gracias.',
+          'Saludos cordiales,<br>[Nombre completo]',
+        ])
+        + p('Si tampoco contestan, cambia de canal: llama, pregunta en la coordinación o en recepción, o busca a la persona en su horario de atención. Un tercer correo igual casi nunca funciona.') },
+
+      { h2: 'Errores comunes al escribir un correo formal', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Mandar solo el adjunto, sin asunto ni texto.', 'Asunto claro y tres líneas que expliquen qué mandas.'],
+          ['Escribir «Buenas, una pregunta» y esperar respuesta para preguntar.', 'Haz la pregunta completa en el primer correo.'],
+          ['Escribir en mayúsculas o con «!!!».', 'Mayúsculas solo donde van; un signo basta.'],
+          ['Usar abreviaturas de chat: «xq», «q», «tmb».', 'Escribe las palabras completas.'],
+          ['Olvidar el adjunto.', 'Adjunta el archivo antes de escribir el texto.'],
+          ['Contestar enojado.', 'Guárdalo como borrador y reléelo una hora después.'],
+          ['Pedir algo «para hoy».', 'Escribe con días de anticipación y di la fecha límite real.'],
+        ], 'Consejo nuestro.')
+        + caja('Revisa antes de enviar', ul([
+          '¿El asunto dice qué es y de quién?',
+          '¿El nombre y el título de la persona están bien escritos?',
+          '¿La primera frase dice quién eres y qué necesitas?',
+          '¿Está el adjunto, en PDF y con un nombre claro?',
+          '¿Tu firma tiene nombre completo y teléfono?',
+          '¿Lo leíste una vez en voz alta?',
+        ])) },
+    ],
+    faq: [
+      { p: '¿Cómo se escribe un correo formal?', r: 'Con cinco partes: un asunto claro, un saludo con el nombre seguido de dos puntos, un primer párrafo con quién eres y qué necesitas, los detalles, y un cierre con lo que esperas y tu firma con nombre completo y teléfono.' },
+      { p: '¿Cómo iniciar un correo formal?', r: 'Con «Estimado» o «Estimada», el título y el apellido de la persona y dos puntos, por ejemplo «Estimada maestra Ruiz:». En el siguiente renglón di quién eres y para qué escribes.' },
+      { p: '¿El saludo de un correo formal va con coma o con dos puntos?', r: 'Con dos puntos. La Real Academia Española indica que tras el saludo de cartas y documentos van dos puntos y el texto sigue en otro renglón con mayúscula; la coma es costumbre del inglés.' },
+      { p: '¿Cómo saludar en un correo formal a varias personas?', r: 'Con «Estimados integrantes del comité:» o «Buenos días a todos:». Si es el equipo de una empresa y no sabes el nombre, «Estimado equipo de Recursos Humanos:».' },
+      { p: '¿Cómo terminar un correo formal?', r: 'Con una frase que diga qué esperas, como «¿Me podría confirmar antes del viernes?», una despedida corta como «Saludos cordiales» o «Atentamente», y tu nombre completo con tu teléfono.' },
+      { p: '¿Cómo escribir un correo formal a un profesor?', r: 'Desde tu correo institucional si tienes uno, con un asunto que diga el tema, la materia y el grupo, un saludo con su título y apellido, y en las dos primeras líneas quién eres, de qué grupo y qué necesitas.' },
+      { p: '¿Cómo redactar un correo para enviar un CV?', r: 'Asunto con «Postulación», el nombre de la vacante y tu nombre; tres líneas con quién eres, qué puesto te interesa y tu mejor prueba; tu disponibilidad, y el CV adjunto en PDF con tu nombre en el archivo.' },
+    ],
+    fuentes: [F.raeDosPuntos, F.lftCorreo, F.imssCitt],
+    relacionadas: [S.cv, S.entrevista, S.vacaciones],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, a la Real Academia Española ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
