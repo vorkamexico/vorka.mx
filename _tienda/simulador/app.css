@@ -1288,3 +1288,19 @@ body.sim:has(.sim-leccion) .sim-tabs { display: none; }
 #q-reloj { flex: none; }
 #q-reloj .sim-reloj { padding: 6px 11px; gap: 5px; }
 #q-reloj .sim-reloj small { font-size: 11px; }
+/* Tarjeta del tutor en la pregunta: lobo chico junto al título y el resto a todo el ancho (antes el lobo comía una columna entera) */
+.sim-q .sim-tutor { display: grid; grid-template-columns: 46px 1fr; column-gap: 12px; row-gap: 0; align-items: center; padding: 16px 18px 18px 16px; }
+.sim-q .sim-tutor > div:last-child { display: contents; }
+.sim-q .sim-tutor > div:last-child > * { grid-column: 1 / -1; }
+.sim-q .sim-tutor > div:last-child > b:first-child { grid-column: 2; grid-row: 1; margin: 0; font-size: 17px; line-height: 1.25; }
+.sim-q .sim-tutor-i.sim-lobo-i { grid-column: 1; grid-row: 1; width: 46px; height: 46px; border-radius: 14px; }
+.sim-q .sim-tutor > div:last-child > :nth-child(2) { margin-top: 12px; }
+.sim-q .sim-tutor p { font-size: 16px; line-height: 1.5; }
+.sim-q .sim-tutor small { margin-top: 10px; line-height: 1.45; }
+.sim-q .sim-tutor.pista > div:last-child > b:first-child { color: #8a5a00; }
+:root[data-sim][data-tema="oscuro"] .sim-q .sim-tutor.pista > div:last-child > b:first-child { color: #F2C14E; }
+.sim-q .sim-tutor .sim-vcaja { margin-top: 14px; }
+.sim-q .sim-tutor .sim-vbtn { padding: 10px 12px; box-shadow: none; }
+.sim-q .sim-tutor .sim-vbtn-i { width: 34px; height: 34px; }
+.sim-q .sim-tutor .sim-vbtn-t b { font-size: 14.5px; }
+.sim-q .sim-tutor .sim-vbtn-t small { margin-top: 2px; }

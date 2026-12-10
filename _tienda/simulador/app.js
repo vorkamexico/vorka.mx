@@ -1214,7 +1214,7 @@
   function letras(txt, orden) { return rico(txt).replace(/\{([A-F])\}/g, function (_, L) { var i = orden.indexOf(LETRAS.indexOf(L)); return i < 0 ? L : LETRAS[i]; }); }
   function tutor(r, st, orden) {
     if (st.fase === 'r1') return '';
-    if (st.fase === 'r2') return '<div class="sim-tutor pista" role="status"><div class="sim-tutor-i sim-lobo-i">' + mentor('pensando') + '</div><div><b>Todavía no. Pista de Vorka Wolf</b><p>' + letras(r.pista, orden) + '</p><small>Tienes un intento más. Esta vez te mostraremos la solución completa.</small>' + cajaVideos(r.tema, true) + '</div></div>';
+    if (st.fase === 'r2') return '<div class="sim-tutor pista" role="status"><div class="sim-tutor-i sim-lobo-i">' + mentor('pensando') + '</div><div><b>Todavía no. Aquí va una pista</b><p>' + letras(r.pista, orden) + '</p><small>Tienes un intento más. Esta vez te mostraremos la solución completa.</small>' + cajaVideos(r.tema, true) + '</div></div>';
     var ok1 = st.ok1, ok2 = st.ok2;
     var parcial = !ok1 && st.p1 > 0 && st.p1 < 1 ? ' Tu primer intento valió ' + n2(st.p1) + ' de 1 punto.' : '';
     var titulo = ok1 ? '¡Correcto a la primera!' : ok2 ? 'Bien, lo lograste en el segundo intento' : st.sinTiempo ? 'Se acabó el tiempo en este reactivo' : 'Esta era la respuesta correcta';
@@ -2088,7 +2088,7 @@
       var visto = videosVistos()[v.id];
       return '<button type="button" class="sim-vbtn' + (chico ? ' chico' : '') + (VID.bloqueado ? ' bloq' : '') + '" data-video="' + esc(v.id) + '">' +
         '<span class="sim-vbtn-i" aria-hidden="true">' + (VID.bloqueado ? ICONO.candado : ICONO.play) + '</span>' +
-        '<span class="sim-vbtn-t"><b>' + (VID.bloqueado ? 'Video del tema · plan Completo' : 'Video: ' + esc(v.titulo)) + '</b><small>' + (VID.bloqueado ? esc(v.titulo) + ' · ' : '') + minSeg(v.duracion) + ' min' + (visto ? ' · ya lo viste' : '') + '</small></span></button>';
+        '<span class="sim-vbtn-t"><b>' + (VID.bloqueado ? 'Video del tema' : 'Video: ' + esc(v.titulo)) + '</b><small>' + (VID.bloqueado ? 'Con el plan Completo · ' : '') + minSeg(v.duracion) + ' min' + (visto ? ' · ya lo viste' : '') + '</small></span></button>';
     }
   }
   function conectarBotonesVideo(raiz) {
