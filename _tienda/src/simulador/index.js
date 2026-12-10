@@ -27,7 +27,7 @@ import { PIENSE_II } from './piense-ii.js';
 import { paginaPienseEscuela } from './piense-escuelas.js';
 import { INGLES } from './ingles.js';
 import { paginaGratis } from './gratis.js';
-import { paginaLiga } from './liga.js';
+import { paginaLiga, archivoLiga } from './liga.js';
 import { MARCAS } from '../marca-producto.js';
 
 // Se arma al usarse (no al cargar el módulo): los simuladores importan la tienda, que a su vez importa este archivo
@@ -86,6 +86,8 @@ export async function rutasSimulador(req, env, url) {
   }
   // Liga semanal de cada examen (solo con el simulador comprado): /<simulador>/liga/ (liga.js). Antes de las universidades.
   // Dentro de la app: /<simulador>/liga/ es la pestaña Jugar y /<simulador>/liga/comunidad/ la pestaña Comunidad
+  const la = url.pathname.match(/^\/(simulador-[a-z0-9-]+)\/liga\.(js|css)$/);
+  if (la && (req.method === 'GET' || req.method === 'HEAD') && simuladorDe(la[1])) return archivoLiga(la[2]);
   const lg = url.pathname.match(/^\/(simulador-[a-z0-9-]+)\/liga(\/comunidad)?(\/?)$/);
   if (lg && (req.method === 'GET' || req.method === 'HEAD')) {
     const sim = simuladorDe(lg[1]);

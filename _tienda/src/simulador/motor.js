@@ -280,6 +280,17 @@ export function crearSimulador(c) {
   const SW_JS = serviceWorker({ ruta: RUTA, app: APP, titulo: c.titulo });
 
   // ---------- rutas ----------
+  // Banco serializado una sola vez por instancia (antes se volvía a armar ~670 KB de JSON en cada visita)
+  let BANCO_RES = null;
+  function bancoRes() {
+    if (!BANCO_RES) {
+      const cuerpo = JSON.stringify({ config: c.cliente, secciones: BANCO.SECCIONES, examen: BANCO.SECCIONES_EXAMEN || null, calentamiento: BANCO.SECCIONES_CALENTAMIENTO, areas: AREAS,
+        temas: BANCO.TEMAS, textos: BANCO.TEXTOS, reactivos: BANCO.REACTIVOS });
+      let h = 7; for (let i = 0; i < cuerpo.length; i++) h = (h * 31 + cuerpo.charCodeAt(i)) >>> 0;
+      BANCO_RES = { cuerpo, v: h.toString(36) + cuerpo.length.toString(36) };
+    }
+    return BANCO_RES;
+  }
   async function rutas(req, env, url) {
     const p = url.pathname;
     if (!p.startsWith(RUTA) && !p.startsWith(API)) return null;
@@ -326,9 +337,12 @@ export function crearSimulador(c) {
       const a = await accesoDe(env, req);
       if (a?.cerrada) return fail(a.motivo === 'app' ? 'Ahora usas la app del simulador en este celular: ábrela desde tu pantalla de inicio.' : `Tu sesión se cerró porque tu cuenta se abrió en otro dispositivo (máximo ${MAX_DISPOSITIVOS}). Entra de nuevo con el enlace de tu correo.`, 401);
       if (!a) return fail('Tu acceso no está activo. Entra con el enlace de tu correo de compra.', 401);
-      if (p === `${API}/banco` && M === 'GET')
-        return json({ config: c.cliente, secciones: BANCO.SECCIONES, examen: BANCO.SECCIONES_EXAMEN || null, calentamiento: BANCO.SECCIONES_CALENTAMIENTO, areas: AREAS,
-          temas: BANCO.TEMAS, textos: BANCO.TEXTOS, reactivos: BANCO.REACTIVOS }, 200, { 'cache-control': 'private, max-age=300' });
+      // El banco es igual para todos y solo cambia al desplegar: con ?v=<versión> el navegador lo guarda y no lo vuelve a bajar
+      if (p === `${API}/banco` && M === 'GET') {
+        const b = bancoRes(), fijo = url.searchParams.get('v') === b.v;
+        return new Response(b.cuerpo, { headers: { 'content-type': 'application/json; charset=utf-8', 'x-content-type-options': 'nosniff',
+          'cache-control': fijo ? 'private, max-age=31536000, immutable' : 'private, max-age=300' } });
+      }
       if (p === `${API}/yo` && M === 'GET') return yo(env, a);
       if (p === `${API}/dia` && M === 'POST') return marcarDia(req, env, a);
       if (p === `${API}/lobo` && M === 'POST') return guardarLobo(req, env, a);
@@ -849,7 +863,7 @@ const e=document.querySelector('[data-espera]');if(e){let s=+e.dataset.espera;co
     return `<nav class="sim-tabs" aria-label="Secciones de tu simulador">${it('estudiar', soloLiga ? `${RUTA}/?plan=paquete#comprar` : `${RUTA}/`, 'Estudiar', soloLiga ? ' title="Los simulacros vienen con el simulador completo"' : '')}${it('jugar', `${RUTA}/liga/`, 'Jugar')}${it('comunidad', `${RUTA}/liga/comunidad/`, 'Comunidad')}</nav>`;
   }
   // Pantallas de la app que no son los simulacros (Jugar y Comunidad): mismo encabezado, misma barra de abajo, instalable
-  function paginaApp({ titulo, cuerpo, head = '', script = '', tab, soloLiga = false }) {
+  function paginaApp({ titulo, cuerpo, head = '', script = '', scriptSrc = '', tab, soloLiga = false }) {
     const n = nonce(), cab = seguridad(n);
     const html = `<!doctype html>
 <html lang="es-MX" data-sim>
@@ -881,6 +895,7 @@ ${head}
 <footer class="sim-pie"><a href="https://vorka.mx/" target="_blank" rel="noopener">Powered by <b>vorka.mx</b></a></footer>
 ${navApp(tab, soloLiga)}
 ${script ? `<script nonce="${n}">${script}</script>` : ''}
+${scriptSrc ? `<script src="${scriptSrc}" defer></script>` : ''}
 </body>
 </html>`;
     return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...cab } });
@@ -925,7 +940,7 @@ ${resena ? `<a class="sim-resena" href="${RUTA}/resena"><span>¿Te está sirvien
 </main>
 <footer class="sim-pie"><a href="https://vorka.mx/" target="_blank" rel="noopener">Powered by <b>vorka.mx</b></a></footer>
 ${navApp('estudiar')}
-<script nonce="${n}">window.SIM = ${JSON.stringify({ nombre: a.orden.nombre.split(' ')[0], app: APP, ruta: RUTA, os: OS, logo: LOGO, check: CHECK, flecha: FLECHA, icono: iconoDe(APP, 'icono-192'), color: colorDe(APP) }).replace(/</g, '\\u003c')};</script>
+<script nonce="${n}">window.SIM = ${JSON.stringify({ nombre: a.orden.nombre.split(' ')[0], app: APP, ruta: RUTA, os: OS, bv: bancoRes().v, logo: LOGO, check: CHECK, flecha: FLECHA, icono: iconoDe(APP, 'icono-192'), color: colorDe(APP) }).replace(/</g, '\\u003c')};</script>
 <script src="${RUTA}/app.js?v=${V_JS}" defer></script>
 </body>
 </html>`;

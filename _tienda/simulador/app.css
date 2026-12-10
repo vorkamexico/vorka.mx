@@ -1400,3 +1400,104 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
   .sim-hoy .sim-nivel-que { display: block; }
   .sim-bloque-mas .sim-acc-i[open] .sim-acc-c { max-height: 60vh; overflow: auto; }
 }
+
+/* ============ Cambio de pestañas fluido (dic 2026) ============
+   Transición entre páginas (Safari 18.2+, Chrome 126+): la barra de arriba y la de abajo se quedan quietas
+   y solo el contenido cruza suave. Donde no hay soporte, se ignora. */
+@view-transition { navigation: auto; }
+.sim-barra { view-transition-name: sim-barra; }
+.sim-tabs { view-transition-name: sim-tabs; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; animation-timing-function: ease-out; }
+::view-transition-group(sim-barra), ::view-transition-group(sim-tabs) { animation: none; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+/* La pestaña responde en cuanto la tocas */
+.sim-tabs a { -webkit-tap-highlight-color: transparent; transition: background .12s, color .12s, transform .12s; }
+.sim-tabs a:active { transform: scale(.96); background: var(--j-morado-t, rgba(139, 69, 232, .14)); color: var(--j-morado, #8B45E8); }
+/* Última pantalla mientras llegan los datos: se ve igual, solo sin poder tocarla */
+.sim-previa, .lg-previa { pointer-events: none; }
+.sim-previa .sim-ruta-btn, .lg-previa button { opacity: .85; }
+/* Esqueleto en lugar de «Preparando…» la primera vez */
+.sim-cargando { display: grid; gap: 14px; max-width: 620px; margin: 8px auto 0; padding: 0; align-items: stretch; color: transparent; font-size: 0; }
+.sim-cargando::before, .sim-cargando::after { content: ""; display: block; border-radius: 22px; background: linear-gradient(90deg, var(--bg-2) 0, var(--bg-3) 50%, var(--bg-2) 100%); background-size: 200% 100%; animation: simBrillo 1.2s linear infinite; }
+.sim-cargando::before { height: 52px; border-radius: 16px; }
+.sim-cargando::after { height: 230px; }
+.sim-cargando .sim-giro { display: none; }
+@keyframes simBrillo { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .sim-cargando::before, .sim-cargando::after { animation: none; } }
+
+/* ============ Jugar y Comunidad calmados (dic 2026) ============ */
+.lg-en-app { max-width: 620px; margin: 0 auto; }
+.lg-en-app > .lg-titulo { display: none; }
+.lg-en-app .lg-panel { display: flex; flex-direction: column; gap: 16px; }
+.lg-en-app .lg-panel > * { margin: 0 !important; }
+/* tira de arriba como la de Estudiar */
+.lg-en-app .lg-top { display: flex; gap: 8px; align-items: center; }
+.lg-en-app .lg-top .lg-chip, .lg-en-app .lg-top .lg-nivel, .lg-en-app .lg-top .lg-son { height: 44px; border: 0; border-radius: 14px; background: var(--bg-2); box-shadow: none; }
+.lg-en-app .lg-top .lg-chip { flex: 1; justify-content: center; }
+.lg-en-app .lg-top .lg-nivel { flex: 1.6; padding: 6px 12px; }
+/* Hoy: racha + botón grande */
+.lg-en-app .lg-hoyj { border: 0; border-radius: 24px; padding: 20px; color: #fff; background: var(--j-grad, linear-gradient(135deg, #9B57F2, #6B2A85)); box-shadow: 0 18px 36px -22px rgba(107, 42, 133, .8); }
+.lg-en-app .lg-hoyj .lg-grande { color: #fff; }
+.lg-en-app .lg-hoyj .lg-chico, .lg-en-app .lg-hoyj .lg-tope { color: rgba(255, 255, 255, .85); }
+.lg-en-app .lg-hoyj .lg-dia small { color: rgba(255, 255, 255, .8); }
+.lg-en-app .lg-hoyj .lg-dia i { background: rgba(255, 255, 255, .16); border-color: transparent; }
+.lg-en-app .lg-hoyj .lg-dia.si { color: #FFD465; }
+.lg-en-app .lg-hoyj .lg-cab img, .lg-en-app .lg-hoyj .lg-cab svg { background: rgba(255, 255, 255, .95); border-radius: 18px; }
+.lg-en-app .lg-hoyj .lg-barra, .lg-en-app .lg-hoyj [class*="lg-barra"] { background: rgba(255, 255, 255, .18); }
+.lg-jugar { display: block; width: 100%; min-height: 54px; margin-top: 16px; border: 0; border-radius: 999px; background: #fff; color: #5B1F7A; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .5); transition: transform .12s; }
+.lg-jugar:active { transform: scale(.98); }
+.lg-en-app .lg-hoyj .lg-tope { display: block; text-align: center; margin: 10px 0 0; font-size: 13px; }
+/* tu lugar: una fila */
+.lg-en-app .lg-lugar { padding: 12px 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); color: var(--fg); box-shadow: none; }
+.lg-en-app .lg-lugar .lg-pos { color: var(--j-morado, #8B45E8); }
+.lg-en-app .lg-lugar small, .lg-en-app .lg-lugar span { color: var(--fg-2); }
+/* otros modos en mosaico */
+.lg-sub { font-size: 15px; font-weight: 750; color: var(--fg-2); margin: 6px 2px -6px !important; }
+.lg-en-app .lg-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lg-en-app .lg-modo { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 108px; padding: 14px; border-radius: 18px; background: var(--card) !important; color: var(--fg) !important; border: 1px solid var(--line); box-shadow: none; text-align: left; }
+.lg-en-app .lg-modo b { color: var(--fg); font-size: 15px; }
+.lg-en-app .lg-modo small { color: var(--fg-2); font-size: 12.5px; line-height: 1.35; }
+.lg-en-app .lg-modo > svg, .lg-en-app .lg-modo > .ico { color: var(--j-morado, #8B45E8); background: var(--j-morado-t); border-radius: 10px; padding: 6px; width: 32px; height: 32px; }
+/* misiones compactas */
+.lg-en-app .lg-mis { border-radius: 18px; box-shadow: none; }
+/* plegables */
+.lg-plg { border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.lg-plg > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 15px 18px; cursor: pointer; }
+.lg-plg > summary::-webkit-details-marker { display: none; }
+.lg-plg > summary span { flex: 1; display: grid; gap: 1px; min-width: 0; }
+.lg-plg > summary b { font-size: 15.5px; }
+.lg-plg > summary small { font-size: 13px; color: var(--fg-2); }
+.lg-plg-f { font-style: normal; font-size: 22px; color: var(--fg-3); transition: transform .2s; }
+.lg-plg[open] .lg-plg-f { transform: rotate(90deg); }
+.lg-plg > .lg-caja { border: 0 !important; box-shadow: none !important; background: none !important; padding-top: 0 !important; margin: 0 !important; }
+.lg-plg .lg-h { display: none; }
+.lg-en-app .lg-pie { justify-content: center; }
+.lg-en-app > .lg-plegable { margin-top: 16px; border-radius: 18px; }
+@media (min-width: 960px) { .lg-en-app { max-width: 720px; } .lg-en-app .lg-modos { grid-template-columns: repeat(4, 1fr); } }
+.lg-en-app .lg-hoyj .lg-barra { background: rgba(255, 255, 255, .2); }
+.lg-en-app .lg-hoyj .lg-barra > i { background: #FFD465; }
+.lg-en-app .lg-lugar { grid-template-columns: 1fr auto; display: grid; gap: 10px; }
+.lg-en-app .lg-lugar .lg-pos { font-size: 28px; min-width: 46px; }
+.lg-en-app .lg-lugar .lg-ver span { font-size: 14px; line-height: 1.35; }
+.lg-en-app .lg-lugar .lg-presume { justify-self: end; }
+.lg-en-app .lg-com > .lg-caja { border-radius: 18px; box-shadow: none; }
+/* Pantalla del lobito: recuadro suave en lugar de caja blanca y botón morado */
+.sim-lobo-ver { background: radial-gradient(120% 90% at 50% 25%, var(--j-morado-t, rgba(139, 69, 232, .12)), transparent 70%), var(--bg-2); border: 0; }
+:root[data-sim][data-tema="oscuro"] .sim-lobo-ver { background: radial-gradient(120% 90% at 50% 25%, rgba(155, 87, 242, .28), transparent 70%), #1d1626; }
+.sim-lobo .botones #b-lobo-ok { background: var(--j-morado, #8B45E8); color: #fff; border-color: transparent; }
+.sim-lobo .botones #b-lobo-ok svg { color: #fff; }
+:root[data-sim][data-tema="oscuro"] .sim-lobo .botones .btn.blanco { background: transparent; color: var(--fg); border: 1.5px solid var(--line); }
+:root[data-sim][data-tema="oscuro"] .sim-lobo-op.sel { border-color: #B98AF7; box-shadow: inset 0 0 0 1px #B98AF7; }
+/* Jugar: en celular las columnas desaparecen y el orden es hoy → tu lugar → modos → misiones → lo demás */
+.lg-cols, .lg-col { display: contents; }
+.lg-col.a > .lg-hoyj { order: 1; } .lg-col.b > .lg-lugar { order: 2; } .lg-col.a > .lg-sub { order: 3; } .lg-col.a > .lg-modos { order: 4; } .lg-col.b > * { order: 5; } .lg-col.b > .lg-lugar { order: 2; }
+.lg-en-app .lg-panel > .lg-top { order: 0; } .lg-en-app .lg-panel > .lg-banner, .lg-en-app .lg-panel > .lg-semana { order: 0; }
+@media (min-width: 960px) {
+  .lg-en-app { max-width: 1120px; }
+  .lg-cols { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: start; }
+  .lg-col { display: flex; flex-direction: column; gap: 16px; }
+  .lg-col > * { margin: 0 !important; }
+  .lg-col.a > .lg-sub { margin: 6px 2px -6px !important; }
+  .lg-en-app .lg-modos { grid-template-columns: repeat(2, 1fr); }
+  .lg-en-app .lg-com { max-width: 760px; margin: 0 auto; }
+}

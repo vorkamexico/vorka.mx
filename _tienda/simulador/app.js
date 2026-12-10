@@ -68,7 +68,7 @@
   function seccion(id) { for (var i = 0; i < B.secciones.length; i++) if (B.secciones[i].id === id) return B.secciones[i]; return { id: id, nombre: 'Práctica', minutos: 0, reactivos: 0 }; }
   // MANTENER: al contestar se vuelve a pintar la misma pregunta; no se brinca hasta arriba
   var MANTENER = false;
-  function h(html) { var y = window.scrollY; app.innerHTML = html; app.focus({ preventScroll: true }); window.scrollTo(0, MANTENER ? y : 0); }
+  function h(html) { var y = window.scrollY; if (app.inert) { app.inert = false; app.classList.remove('sim-previa'); } app.innerHTML = html; app.focus({ preventScroll: true }); window.scrollTo(0, MANTENER ? y : 0); }
   function api(ruta, op) {
     return fetch('/api/' + APP + '/' + ruta, Object.assign({ credentials: 'same-origin', headers: { 'content-type': 'application/json' } }, op || {}))
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw Object.assign(new Error(d.error || 'Algo falló'), { status: r.status, datos: d }); return d; }); });
@@ -130,7 +130,7 @@
   // ---------- arranque ----------
   // Pide el banco y la cuenta y pinta el inicio (al abrir y al actualizar con el logo o deslizando hacia abajo)
   function cargarDatos() {
-    return Promise.all([api('banco'), api('yo')]).then(function (res) {
+    return Promise.all([api('banco' + (SIM.bv ? '?v=' + SIM.bv : '')), api('yo')]).then(function (res) {
       B = res[0]; YO = res[1]; if (B.config) CFG = B.config;
       llaves(YO.email);
       // Resultado que no se pudo guardar por falta de conexión: se manda ahora
@@ -335,8 +335,8 @@
       '<div class="sim-tpie"><p id="t-n" aria-live="polite"></p><label class="sim-tcant">Preguntas <select id="t-cant"><option value="10"' + (TS.n === 10 ? ' selected' : '') + '>10</option><option value="20"' + (TS.n === 20 ? ' selected' : '') + '>20</option></select></label>' +
       '<div class="botones"><button class="btn tinta" id="t-go" type="button">Practicar ' + FL + '</button><button class="btn blanco" id="b-inicio" type="button">Volver al inicio</button></div></div></section>');
     function cuenta() {
-      var ids = Object.keys(TS.elegidos), total = B.reactivos.filter(function (r) { return TS.elegidos[r.tema]; }).length;
-      document.getElementById('t-n').innerHTML = ids.length ? '<b>' + ids.length + (ids.length === 1 ? ' tema elegido' : ' temas elegidos') + '</b> · ' + total + ' preguntas en el banco' : 'Marca al menos un tema.';
+      var ids = Object.keys(TS.elegidos);
+      document.getElementById('t-n').innerHTML = ids.length ? '<b>' + ids.length + (ids.length === 1 ? ' tema elegido' : ' temas elegidos') + '</b>' : 'Marca al menos un tema.';
       document.getElementById('t-go').disabled = !ids.length;
       grupos.forEach(function (g) { var n = g.temas.filter(function (t) { return TS.elegidos[t.id]; }).length; var c = app.querySelector('[data-tcuenta="' + g.id + '"]'); if (c) c.textContent = n ? ' · ' + n : ''; });
     }
@@ -345,7 +345,7 @@
       var pn = document.getElementById('t-panel'); pn.setAttribute('aria-labelledby', 'tab-' + g.id);
       pn.innerHTML = '<fieldset><legend class="sim-h3">Temas de ' + esc(g.nombre) + '</legend><ul class="sim-tlista">' + g.temas.map(function (t) {
         var a = agg[t.id];
-        return '<li><label class="sim-top"><input type="checkbox" value="' + t.id + '"' + (TS.elegidos[t.id] ? ' checked' : '') + '><span><b>' + esc(t.nombre) + '</b><small>' + t.total + ' preguntas · has visto ' + t.vistos + (a && a.total ? ' · ' + a.ok + '/' + a.total + ' a la primera' : '') + '</small></span></label></li>';
+        return '<li><label class="sim-top"><input type="checkbox" value="' + t.id + '"' + (TS.elegidos[t.id] ? ' checked' : '') + '><span><b>' + esc(t.nombre) + '</b><small>' + (a && a.total ? a.ok + ' de ' + a.total + ' a la primera' : 'Sin practicar') + '</small></span></label></li>';
       }).join('') + '</ul></fieldset><button type="button" class="sim-link" id="t-todos">' + (todos ? 'Quitar todos' : 'Marcar todos') + ' los de ' + esc(g.nombre) + '</button>';
       pn.querySelectorAll('input').forEach(function (c) { c.onchange = function () { if (c.checked) TS.elegidos[c.value] = 1; else delete TS.elegidos[c.value]; cuenta(); var tb = document.getElementById('t-todos'); tb.textContent = (g.temas.every(function (t) { return TS.elegidos[t.id]; }) ? 'Quitar todos' : 'Marcar todos') + ' los de ' + g.nombre; }; });
       document.getElementById('t-todos').onclick = function () { var q = g.temas.every(function (t) { return TS.elegidos[t.id]; }); g.temas.forEach(function (t) { if (q) delete TS.elegidos[t.id]; else TS.elegidos[t.id] = 1; }); panel(); cuenta(); };
@@ -589,7 +589,6 @@
         acc('acc-est', 'Tu plan de estudio', tieneEstudio() ? 'Recordatorios y apuntes' : 'Con el plan Completo', '<div id="est-card" class="sim-est-caja">' + tarjetaEstudio() + '</div>') +
         acc('acc-tuyo', 'Tu simulador', 'Lo que incluye tu plan', '<div id="tuyo-card">' + tarjetaTuyo() + '</div>') +
         '<div id="mis-sims"></div>' +
-        acc('acc-banco', 'Banco de reactivos', '', bancoHTML()) +
         '<div id="hoy-resena"></div>' +
       '</section></div>'
     );
@@ -634,6 +633,7 @@
     precargarManada();
     pintarMisSims();
     pintarLugar();
+    try { sessionStorage.setItem('vk_foto_' + APP, app.innerHTML); } catch (e) { }
     if (!tourVisto && !leer(K_TOUR)) { tourVisto = true; setTimeout(function () { if (document.querySelector('.sim-hoy')) recorrido(); }, 700); }
   }
   // Vuelve a pintar el inicio sin perder el lugar en la página (al cambiar meta o universidad) y deja el foco donde estaba
@@ -727,13 +727,7 @@
     }
     return { corto: 'Escala del College Board (200 a 800)', detalle: 'Escala del College Board (200 a 800). Esta universidad no publica un puntaje mínimo; revisa su convocatoria.' };
   }
-  // Tamaño del banco y cuánto ha visto el estudiante (los simulacros completos priorizan lo no visto)
-  function bancoHTML() {
-    var total = B.reactivos.length, v = vistos(), n = B.reactivos.filter(function (r) { return v[r.id]; }).length;
-    return '<div class="sim-banco"><div class="sim-banco-t"><b class="num">' + total + '</b><span>reactivos en el banco · cada simulacro completo te trae preguntas que no has visto</span></div>' +
-      '<div class="sim-banco-p" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + n + '" aria-label="Reactivos vistos"><span style="width:' + pct(n, total) + '%"></span></div>' +
-      '<small>' + (n ? 'Has visto ' + n + ' de ' + total + ' (' + pct(n, total) + ' %)' : 'Aún no has visto ninguno: todo es nuevo para ti') + '</small></div>';
-  }
+
   // ---------- «Tu simulador»: qué compró, hasta cuándo, qué incluye y cómo sacarle provecho ----------
   function nombrePlan() {
     var p = plan();
@@ -2497,5 +2491,10 @@
     document.addEventListener('touchcancel', function () { y0 = null; tirando = false; soltar(); }, { passive: true });
   })();
 
+  // Al volver de Jugar o Comunidad se ve al instante el último inicio (sin tocar) mientras llegan los datos frescos
+  if (!location.hash && !/[?&](plan|pago|compra)=/.test(location.search)) try {
+    var foto = sessionStorage.getItem('vk_foto_' + APP);
+    if (foto) { app.innerHTML = foto; app.inert = true; app.classList.add('sim-previa'); }
+  } catch (e) { }
   iniciar();
 })();
