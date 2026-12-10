@@ -875,7 +875,7 @@ ${head}
 <body class="sim">
 <a class="saltar" href="#app">Saltar al contenido</a>
 <header class="sim-barra">
-  <a class="sim-marca" href="${soloLiga ? `${RUTA}/liga/` : `${RUTA}/`}" aria-label="${c.titulo}, inicio">${LOGO}<span>Simulador <b>${c.nombre}</b></span></a>
+  <a class="sim-marca" href="${soloLiga ? `${RUTA}/liga/` : `${RUTA}/`}" aria-label="${c.titulo}, inicio">${LOGO}<span class="sim-marca-t">Vorka <b>Learn</b></span><span class="sim-marca-ex">${c.nombre}</span></a>
 </header>
 <main id="app" class="sim-main" tabindex="-1">${cuerpo}</main>
 <footer class="sim-pie"><a href="https://vorka.mx/" target="_blank" rel="noopener">Powered by <b>vorka.mx</b></a></footer>
@@ -916,7 +916,7 @@ ${script ? `<script nonce="${n}">${script}</script>` : ''}
 <body class="sim">
 <a class="saltar" href="#app">Saltar al contenido</a>
 <header class="sim-barra">
-  <a class="sim-marca" href="${RUTA}/" aria-label="${c.titulo}, inicio">${LOGO}<span>Simulador <b>${c.nombre}</b></span></a>
+  <a class="sim-marca" href="${RUTA}/" aria-label="${c.titulo}, inicio">${LOGO}<span class="sim-marca-t">Vorka <b>Learn</b></span><span class="sim-marca-ex">${c.nombre}</span></a>
   <div class="sim-barra-der" id="barra-der"></div>
 </header>
 ${resena ? `<a class="sim-resena" href="${RUTA}/resena"><span>¿Te está sirviendo? <b>Deja tu reseña</b> y te regalamos 20 % en otro producto.</span>${FLECHA}</a>` : siguiente ? `<a class="sim-resena" href="${esc(siguiente.href)}"${/^https:/.test(siguiente.href) ? ' target="_blank" rel="noopener"' : ''}><span>${esc(siguiente.titulo)} <b>${esc(siguiente.boton)}</b></span>${FLECHA}</a>` : ''}

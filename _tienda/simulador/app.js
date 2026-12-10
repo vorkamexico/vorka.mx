@@ -14,6 +14,14 @@
   var reloj = null;
   var PESO = { 1: 1, 2: 1.25, 3: 1.5 };
   var LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
+  var HUELLA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10.4" r="2.3"/><circle cx="9.6" cy="6.4" r="2.3"/><circle cx="14.4" cy="6.4" r="2.3"/><circle cx="18.4" cy="10.4" r="2.3"/></svg>';
+  // Avance de una lección corta: una huella por pregunta (morado = a la primera, ámbar = al segundo intento, coral = no salió)
+  function huellasAvance(s, actual) {
+    return '<div class="sim-huellas" role="progressbar" aria-valuemin="0" aria-valuemax="' + s.items.length + '" aria-valuenow="' + actual + '" aria-label="Pregunta ' + Math.min(actual + 1, s.items.length) + ' de ' + s.items.length + '">' + s.items.map(function (id, k) {
+      var st = run.resp[id], e = st && st.fase === 'fin' ? (st.ok1 ? 'a' : st.ok2 ? 'b' : 'c') : k === actual ? 'ahora' : '';
+      return '<span class="sim-hp' + (e ? ' e-' + e : '') + '">' + HUELLA + '</span>';
+    }).join('') + '</div>';
+  }
   var X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   // Llaves de localStorage por cuenta (se completan al saber quién entró): dos personas en el mismo dispositivo no se mezclan
   var K_LOBO, K_DIAS, K_LOGROS, K_RUN, K_META, K_PEND, K_VISTOS, K_SPARKS, K_AREA, K_UNI, K_INST, K_VISTOS_V, K_GUIA, K_TOUR;
@@ -366,17 +374,17 @@
     }).join('') + '</div>' : '';
     var sig = c.siguiente && B.temas[c.siguiente] ? B.temas[c.siguiente].nombre : null;
     var partes = c.partes.map(function (p, pi) {
-      return '<section class="sim-parte p' + (pi % 4) + '"><div class="sim-parte-cab"><small>Parte ' + p.n + '</small><b>' + esc(p.temas[0].nombre) + (p.temas.length > 1 ? ' y más' : '') + '</b><span>' + p.dominados + ' de ' + p.temas.length + ' dominados</span></div><ol class="sim-nodos">' +
+      return '<section class="sim-parte p' + (pi % 4) + '"><div class="sim-parte-cab"><small>Tramo ' + p.n + '</small><b>' + esc(p.temas[0].nombre) + (p.temas.length > 1 ? ' y más' : '') + '</b><span>' + p.dominados + ' de ' + p.temas.length + ' dominados</span></div><ol class="sim-nodos">' +
         p.temas.map(function (t) {
           var x = ZIG[k++ % ZIG.length], es = t.id === c.siguiente;
-          var ico = t.estado === 'dominado' ? ICONO.ok : t.estado === 'practicado' ? ICONO.foco : ICONO.libro;
+          var ico = t.estado === 'dominado' ? ICONO.ok : HUELLA;
           return '<li class="sim-nodo e-' + t.estado + (es ? ' sig' : '') + '" style="--x:' + x + 'px">' + (es ? '<span class="sim-nodo-b">Empieza aquí</span>' : '') +
-            '<button type="button" data-leccion="' + t.id + '" aria-label="' + esc(t.nombre) + ': ' + (t.estado === 'dominado' ? 'dominado' : t.estado === 'practicado' ? 'practicado, ' + t.ok + ' de ' + t.hechas + ' a la primera' : 'sin practicar') + '"><span class="sim-nodo-c">' + ico + '</span></button>' +
-            '<span class="sim-nodo-n">' + esc(t.nombre) + '</span></li>';
+            '<button type="button" data-leccion="' + t.id + '" aria-label="' + esc(t.nombre) + ': ' + (t.estado === 'dominado' ? 'dominado, 5 de 5 huellas' : t.estado === 'practicado' ? t.huellas + ' de 5 huellas' : 'sin practicar') + '"><span class="sim-nodo-c">' + ico + '</span></button>' +
+            '<span class="sim-nodo-n">' + esc(t.nombre) + '</span><span class="sim-nodo-h" aria-hidden="true">' + [0, 1, 2, 3, 4].map(function (i) { return '<i class="' + (i < t.huellas ? 'si' : '') + '">' + HUELLA + '</i>'; }).join('') + '</span></li>';
         }).join('') + '</ol></section>';
     }).join('');
     h('<section class="sim-cam"><div class="sim-cam-hola"><div class="sim-cam-lobo">' + mentor(c.dominados ? 'feliz' : 'tranquilo') + '</div><p class="sim-globo">' +
-      (sig ? (c.dominados ? 'Llevas <b>' + c.dominados + ' de ' + c.total + '</b> temas dominados. Sigue con <b>' + esc(sig) + '</b>.' : 'Lecciones de <b>5 preguntas</b>, un tema a la vez y con tutor. Empieza con <b>' + esc(sig) + '</b>.') : '¡Dominas todos los temas de ' + esc(g.nombre) + '! Repasa el que quieras.') +
+      (sig ? (c.dominados ? 'Llevas <b>' + c.dominados + ' de ' + c.total + '</b> temas con sus 5 huellas. Sigue con <b>' + esc(sig) + '</b>.' : 'Esta es tu ruta: lecciones de <b>5 preguntas</b>, un tema a la vez. Junta 5 huellas en cada tema. Empieza con <b>' + esc(sig) + '</b>.') : '¡Dominas todos los temas de ' + esc(g.nombre) + '! Repasa el que quieras.') +
       '</p></div>' + tabs + '<div class="sim-camino">' + partes + '</div>' +
       '<div class="sim-cam-pie"><button type="button" class="sim-link" id="c-mano">Prefiero elegir varios temas a la vez</button><button type="button" class="sim-link" id="b-inicio">Volver al inicio</button></div></section>');
     app.querySelectorAll('[data-csec]').forEach(function (b) { b.onclick = function () { CAM.sec = b.dataset.csec; camino(); }; });
@@ -1136,8 +1144,8 @@
     run.fase = 'intro'; guardar(K_RUN, run);
     if (practica && s.temas.length === 1 && !s.idx) {
       var tm = B.temas[s.temas[0]].nombre;
-      h('<section class="sim-leccion"><div class="sim-q-top"><button type="button" class="sim-q-x" id="b-inicio" aria-label="Volver a las partes">' + X_SVG + '</button><div class="sim-prog"><span style="width:0"></span></div></div>' +
-        '<div class="sim-leccion-c"><p class="sim-globo">Lección de <b>' + esc(tm) + '</b>: ' + s.items.length + ' preguntas cortas. Si fallas, te doy una pista y lo intentas otra vez.</p><div class="sim-leccion-lobo">' + mentor('feliz') + '</div>' +
+      h('<section class="sim-leccion"><div class="sim-q-top"><button type="button" class="sim-q-x" id="b-inicio" aria-label="Volver a la ruta">' + X_SVG + '</button>' + huellasAvance(s, -1) + '</div>' +
+        '<div class="sim-leccion-c"><p class="sim-globo">Lección de <b>' + esc(tm) + '</b>: ' + s.items.length + ' preguntas, una huella por cada una. Si fallas, te doy una pista y lo intentas otra vez.</p><div class="sim-leccion-lobo">' + mentor('feliz') + '</div>' +
         '<div class="sim-vintro">' + cajaVideos(s.temas[0], false) + '</div></div>' +
         '<div class="sim-acc sim-acc-fija"><button class="btn tinta" id="b-go">Empezar</button></div></section>');
       document.getElementById('b-go').onclick = function () { run.fase = 'preguntas'; guardar(K_RUN, run); pregunta(); };
@@ -1167,7 +1175,7 @@
     var texto = r.texto ? B.textos[r.texto] : null;
     var orden = run.orden[id] || indices(r);
     var progreso = '<div class="sim-prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + s.items.length + '" aria-valuenow="' + (s.idx + 1) + '" aria-label="Reactivo ' + (s.idx + 1) + ' de ' + s.items.length + '"><span style="width:' + pct(s.idx, s.items.length) + '%"></span></div>';
-    var cab = '<div class="sim-q-top"><button type="button" class="sim-q-x" id="b-pausa" aria-label="Pausar y volver al inicio">' + X_SVG + '</button>' + progreso + '<span class="sim-q-n num" aria-hidden="true">' + (s.idx + 1) + '/' + s.items.length + '</span><span id="q-reloj"></span></div>' +
+    var cab = '<div class="sim-q-top"><button type="button" class="sim-q-x" id="b-pausa" aria-label="Pausar y volver al inicio">' + X_SVG + '</button>' + (s.items.length <= 12 ? huellasAvance(s, s.idx) : progreso) + '<span class="sim-q-n num" aria-hidden="true">' + (s.idx + 1) + '/' + s.items.length + '</span><span id="q-reloj"></span></div>' +
       '<div class="sim-q-cab"><span class="sim-tema">' + esc(B.temas[r.tema].nombre) + '</span>' + (s.id === 'practica' ? '' : '<span>' + esc(seccion(s.id).nombre) + '</span>') + '</div>';
     var lectura = texto ? '<details class="sim-texto"' + (window.innerWidth >= 960 || s.idx === 0 || !texto.visto ? ' open' : '') + '><summary>' + ICONO.libro + '<span><b>' + esc(texto.titulo) + '</b><small>' + esc(texto.genero) + '</small></span></summary><div class="sim-texto-c' + (texto.verso ? ' verso' : '') + '">' +
       texto.parrafos.map(function (p, i) { return '<p><span class="sim-np" aria-label="' + (texto.verso ? 'Estrofa ' : 'Párrafo ') + (i + 1) + '">' + (i + 1) + '</span>' + rico(p) + '</p>'; }).join('') + '</div></details>' : '';

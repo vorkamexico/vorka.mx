@@ -1142,153 +1142,140 @@ body.con-hoja { overflow: hidden; }
 .sim-mis-c.aqui{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
 .sim-mis-c:not(.aqui):hover{border-color:var(--c)}
 
-/* ---------- Ejercicios en pantalla completa (estilo lecciones) ---------- */
+/* ============ Vorka Learn · la ruta de la manada (dic 2026) ============
+   Identidad propia, no copia de Duolingo: ruta de huellas por tramos, medallones redondeados, avance con huellas,
+   botones con degradado morado y sombra suave, y retroalimentación en la tarjeta del tutor (no se pinta toda la barra).
+   Colores con significado fijo: morado = acción · verde = acierto · ámbar = pista (segunda oportunidad) · coral = no salió · oro = 5 huellas.
+   Texto blanco ≥ 3:1 en letra grande; el significado nunca va solo por color (íconos y texto). */
+:root[data-sim] {
+  --j-morado: #8B45E8; --j-morado-s: #6A2FC0; --j-morado-t: #F3ECFD; --j-grad: linear-gradient(135deg, #9B57F2, #6B2A85);
+  --j-azul: #0B7FC7; --j-azul-s: #075E94;
+  --j-verde: #14894A; --j-verde-s: #0D6635; --j-verde-v: #2FB35A; --j-verde-t: #E8F7EE; --j-grad-v: linear-gradient(135deg, #2FB35A, #11733F);
+  --j-naranja: #C85A08; --j-naranja-s: #93420A;
+  --j-rojo: #D93A3A; --j-rojo-t: #FDEEEE;
+  --j-oro: #F2B01E; --j-oro-s: #C48A0C; --j-oro-tx: #3A2500; --j-ambar-t: #FFF6E0;
+}
+:root[data-sim][data-tema="oscuro"] { --j-morado-t: rgba(139, 69, 232, .18); --j-verde-t: rgba(47, 179, 90, .13); --j-rojo-t: rgba(217, 58, 58, .15); --j-ambar-t: rgba(242, 176, 30, .12); }
+
+/* Marca única arriba: Vorka Learn + el examen */
+.sim-barra .sim-marca { width: auto; height: auto; margin: 0; }
+.sim-marca-t { font-weight: 650; }
+.sim-marca-ex { font-size: 12.5px; font-weight: 750; color: var(--j-morado); background: var(--j-morado-t); padding: 3px 9px; border-radius: 999px; letter-spacing: 0; }
+:root[data-sim][data-tema="oscuro"] .sim-marca-ex { color: #C9A2F5; }
+
+/* ---------- Ejercicios en pantalla completa ---------- */
 body.sim:has(.sim-q) .sim-barra, body.sim:has(.sim-leccion) .sim-barra,
 body.sim:has(.sim-q) .sim-resena, body.sim:has(.sim-leccion) .sim-resena,
 body.sim:has(.sim-q) .sim-pie, body.sim:has(.sim-leccion) .sim-pie,
 body.sim:has(.sim-leccion) .sim-tabs { display: none; }
 .sim-q, .sim-leccion { padding-bottom: 110px; }
-.sim-q-top { display: flex; align-items: center; gap: 14px; margin: 4px 0 20px; position: sticky; top: 0; z-index: 5; padding: 10px 0; background: var(--bg); }
+.sim-q-top { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; position: sticky; top: 0; z-index: 5; padding: 10px 0; background: var(--bg); }
+.sim-q:not(.con-texto) .sim-q-top, .sim-q:not(.con-texto) .sim-q-cab, .sim-leccion .sim-q-top { max-width: 720px; margin-left: auto; margin-right: auto; }
 .sim-q-x { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 12px; background: none; color: var(--fg-2); cursor: pointer; }
 .sim-q-x:hover { background: var(--bg-2); color: var(--fg); }
 .sim-q-x svg { width: 24px; height: 24px; }
-.sim-q-top .sim-prog { flex: 1; height: 16px; margin: 0; border-radius: 999px; background: var(--bg-3); }
-.sim-q-top .sim-prog span { border-radius: 999px; background: linear-gradient(180deg, #a056c0, var(--morado)); box-shadow: inset 0 -4px 0 rgba(0,0,0,.12), inset 0 3px 0 rgba(255,255,255,.25); min-width: 16px; }
+.sim-q-top .sim-prog { flex: 1; height: 10px; margin: 0; border-radius: 999px; background: var(--bg-3); }
+.sim-q-top .sim-prog span { border-radius: 999px; background: var(--j-grad); min-width: 10px; }
 .sim-q-n { flex: none; font-size: 14px; font-weight: 750; color: var(--fg-2); }
 #q-reloj:empty { display: none; }
 #q-reloj .sim-reloj { margin: 0; }
-.sim-q .sim-q-cab { justify-content: flex-start; align-items: center; margin-bottom: 14px; }
+/* Huellas de avance */
+.sim-huellas { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 4px; max-width: 420px; margin: 0 auto; }
+.sim-hp { display: grid; place-items: center; width: 30px; height: 30px; color: var(--line-2); transition: color .3s, transform .3s; }
+.sim-hp svg { width: 22px; height: 22px; }
+.sim-hp:nth-child(odd) svg { transform: rotate(-14deg) translateY(2px); }
+.sim-hp:nth-child(even) svg { transform: rotate(12deg) translateY(-2px); }
+.sim-hp.e-a { color: var(--j-morado); }
+.sim-hp.e-b { color: var(--j-oro); }
+.sim-hp.e-c { color: var(--j-rojo); opacity: .75; }
+.sim-hp.e-ahora { color: var(--j-morado); opacity: .35; animation: simHuella 1.4s ease-in-out infinite; }
+.sim-q-top .sim-huellas + .sim-q-n { display: none; }
+@keyframes simHuella { 50% { opacity: .75; transform: scale(1.12); } }
+.sim-q .sim-q-cab { display: flex; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 14px; }
+.sim-q-cab .sim-tema { display: inline-block; flex: none; width: auto; white-space: nowrap; padding: 4px 12px; border: 0; border-radius: 999px; background: var(--j-morado-t); color: var(--j-morado); font-size: 13px; font-weight: 700; }
+:root[data-sim][data-tema="oscuro"] .sim-q-cab .sim-tema { color: #C9A2F5; }
 .sim-q .sim-enun { font-size: clamp(21px, 2.4vw, 25px); font-weight: 750; margin-bottom: 22px; }
-.sim-q .sim-ops { gap: 12px; }
-.sim-q .sim-opc { border: 2px solid var(--line-2); border-bottom-width: 4px; border-radius: 18px; padding: 15px 16px; font-size: 17px; font-weight: 550; transition: transform .08s, border-color .15s, background .15s; }
-.sim-q .sim-opc:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
-.sim-q .sim-opc .sim-letra { border: 2px solid var(--line-2); background: none; border-radius: 10px; }
-.sim-q .sim-opc.sel { border-color: var(--morado); background: var(--morado-suave); box-shadow: none; }
-.sim-q .sim-opc.sel .sim-letra { background: var(--morado); border-color: var(--morado); color: #fff; }
-.sim-q .sim-opc.correcta { border-color: var(--verde); }
-.sim-q .sim-opc.correcta .sim-letra { border-color: var(--verde); }
-.sim-q .sim-opc.mal { border-color: #e9b4b0; }
-.sim-q .sim-acc, .sim-acc-fija { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0; padding: 14px max(16px, calc((100vw - 720px) / 2)) calc(14px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 2px solid var(--line); justify-content: center; }
+/* Opciones: tarjetas limpias que se levantan al pasar, no bloques con borde grueso */
+.sim-q .sim-ops { gap: 11px; }
+.sim-q .sim-opc { border: 1.5px solid var(--line-2); border-radius: 16px; padding: 15px 16px; font-size: 17px; font-weight: 550; box-shadow: 0 1px 2px rgba(20, 17, 20, .05); transition: transform .12s, box-shadow .15s, border-color .15s, background .15s; }
+.sim-q .sim-opc:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(107, 42, 133, .35); border-color: color-mix(in srgb, var(--j-morado) 45%, var(--line-2)); }
+.sim-q .sim-opc:active:not(:disabled) { transform: scale(.99); }
+.sim-q .sim-opc .sim-letra { background: var(--bg-2); border: 0; border-radius: 10px; }
+.sim-q .sim-opc.sel { border: 2px solid var(--j-morado); background: var(--j-morado-t); box-shadow: 0 8px 20px -12px rgba(139, 69, 232, .6); padding: 14.5px 15.5px; }
+.sim-q .sim-opc.sel .sim-letra { background: var(--j-grad); color: #fff; }
+.sim-q .sim-opc.correcta { border: 2px solid var(--j-verde-v); background: var(--j-verde-t); padding: 14.5px 15.5px; }
+.sim-q .sim-opc.correcta .sim-letra { background: var(--j-verde-v); color: #fff; }
+.sim-q .sim-opc.correcta .sim-marca { color: var(--j-verde-v); }
+.sim-q .sim-opc.mal, :root[data-sim][data-tema="oscuro"] .sim-q .sim-opc.mal { border-color: var(--j-rojo); background: var(--j-rojo-t); }
+/* Tutor: la retroalimentación vive aquí (barra de color a la izquierda, como «La regla») */
+.sim-q .sim-tutor.bien, .sim-q .sim-tutor.pista, .sim-q .sim-tutor.sol, :root[data-sim][data-tema="oscuro"] .sim-q .sim-tutor.sol { border: 1.5px solid var(--line-2); border-left: 5px solid var(--tc); background: var(--tt); }
+.sim-q .sim-tutor.bien { --tc: var(--j-verde-v); --tt: var(--j-verde-t); }
+.sim-q .sim-tutor.pista { --tc: var(--j-oro); --tt: var(--j-ambar-t); }
+.sim-q .sim-tutor.sol { --tc: var(--j-rojo); --tt: var(--j-rojo-t); }
+.sim-q .sim-tutor.bien b:first-child { color: var(--j-verde); }
+:root[data-sim][data-tema="oscuro"] .sim-q .sim-tutor.bien b:first-child { color: var(--j-verde-v); }
+.sim-q .sim-seguidas { background: var(--j-naranja); color: #fff; }
+/* Botón de abajo: barra translúcida, botón en píldora con degradado y sombra suave */
+.sim-q .sim-acc, .sim-acc-fija { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0; padding: 12px max(16px, calc((100vw - 720px) / 2)) calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); justify-content: center; }
 .sim-q.con-texto .sim-acc { padding-left: 16px; padding-right: 16px; }
-.sim-q .sim-acc .btn, .sim-acc-fija .btn { width: 100%; max-width: 720px; min-height: 54px; border-radius: 16px; font-size: 17px; font-weight: 800; letter-spacing: .01em; background: var(--morado); border: 0; color: #fff; box-shadow: 0 4px 0 #4a1a5e; }
-.sim-q .sim-acc .btn:active:not(:disabled), .sim-acc-fija .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #4a1a5e; }
-.sim-q .sim-acc .btn:disabled { background: var(--bg-3); color: var(--fg-3); box-shadow: 0 4px 0 var(--line-2); }
+.sim-q .sim-acc .btn, .sim-acc-fija .btn, .sim-q .sim-acc .btn.tinta, .sim-acc-fija .btn.tinta { width: 100%; max-width: 720px; min-height: 54px; border-radius: 999px; font-size: 17px; font-weight: 750; border: 0 !important; color: #fff !important; background: var(--j-grad) !important; box-shadow: 0 10px 24px -10px rgba(107, 42, 133, .7); transition: transform .12s, box-shadow .15s; }
+.sim-q .sim-acc .btn:active:not(:disabled), .sim-acc-fija .btn:active { transform: scale(.985); }
+.sim-q:has(.sim-tutor.bien) .sim-acc .btn { background: var(--j-grad-v) !important; box-shadow: 0 10px 24px -10px rgba(17, 115, 63, .7); }
+.sim-q .sim-acc .btn:disabled, .sim-q .sim-acc .btn.tinta:disabled { background: var(--bg-3) !important; color: var(--fg-3) !important; box-shadow: none !important; }
 .sim-q .sim-atajos { display: none; }
 @media (min-width: 960px) { .sim-q .sim-atajos { display: inline; position: absolute; left: 24px; } }
 
 /* Intro de una lección: Vorka Wolf con su globo */
 .sim-leccion-c { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; max-width: 520px; margin: 6vh auto 0; }
-.sim-leccion-lobo .lobo { width: 170px; height: 170px; }
-.sim-globo { position: relative; margin: 0; padding: 14px 18px; border: 2px solid var(--line-2); border-radius: 18px; background: var(--card); font-size: 17px; line-height: 1.45; text-align: left; }
-.sim-leccion-c .sim-globo::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 14px; height: 14px; background: var(--card); border-right: 2px solid var(--line-2); border-bottom: 2px solid var(--line-2); transform: translateX(-50%) rotate(45deg); }
+.sim-leccion-lobo, .sim-cam-lobo { flex: none; }
+.sim-leccion-lobo .lobo { width: 170px !important; height: 170px !important; object-fit: contain; max-width: none; }
+.sim-globo { position: relative; margin: 0; padding: 14px 18px; border: 1.5px solid var(--line-2); border-radius: 20px; background: var(--card); font-size: 16.5px; line-height: 1.45; text-align: left; box-shadow: 0 8px 24px -16px rgba(20, 17, 20, .4); }
+.sim-leccion-c .sim-globo::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 14px; height: 14px; background: var(--card); border-right: 1.5px solid var(--line-2); border-bottom: 1.5px solid var(--line-2); transform: translateX(-50%) rotate(45deg); }
 .sim-leccion .sim-vintro { width: 100%; text-align: left; }
 
-/* ---------- Práctica por partes ---------- */
+/* ---------- La ruta: tramos, medallones y huellas ---------- */
 .sim-cam { max-width: 560px; margin: 0 auto; padding-bottom: 40px; }
 .sim-cam-hola { display: flex; align-items: center; gap: 12px; margin: 8px 0 18px; }
-.sim-cam-lobo .lobo { width: 92px; height: 92px; }
-.sim-cam-hola .sim-globo::before { content: ""; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; background: var(--card); border-left: 2px solid var(--line-2); border-bottom: 2px solid var(--line-2); transform: translateY(-50%) rotate(45deg); }
+.sim-cam-lobo .lobo { width: 92px !important; height: 92px !important; object-fit: contain; max-width: none; }
+.sim-cam-hola .sim-globo::before { content: ""; position: absolute; left: -8px; top: 50%; width: 14px; height: 14px; background: var(--card); border-left: 1.5px solid var(--line-2); border-bottom: 1.5px solid var(--line-2); transform: translateY(-50%) rotate(45deg); }
 .sim-cam-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 8px; scrollbar-width: none; }
-.sim-cam-tabs button { flex: none; font: inherit; font-size: 14.5px; font-weight: 700; padding: 9px 16px; border-radius: 999px; border: 2px solid var(--line-2); border-bottom-width: 4px; background: var(--card); color: var(--fg-2); cursor: pointer; }
-.sim-cam-tabs button.sel { border-color: var(--morado); color: var(--morado); background: var(--morado-suave); }
-.sim-parte { margin-bottom: 26px; }
-.sim-parte-cab { display: grid; gap: 2px; padding: 16px 18px; border-radius: 18px; color: #fff; background: var(--pc); box-shadow: 0 4px 0 var(--pc2); }
-.sim-parte-cab small { font-size: 13px; font-weight: 700; opacity: .82; }
-.sim-parte-cab b { font-size: 19px; letter-spacing: -.01em; }
-.sim-parte-cab span { font-size: 13.5px; opacity: .85; }
-.sim-parte.p0 { --pc: #6b2a85; --pc2: #4a1a5e; } .sim-parte.p1 { --pc: #1f6f8b; --pc2: #154f64; } .sim-parte.p2 { --pc: #2f7d5b; --pc2: #205841; } .sim-parte.p3 { --pc: #b5552b; --pc2: #823b1d; }
-.sim-nodos { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.sim-nodo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; transform: translateX(var(--x)); width: 160px; }
-.sim-nodo button { width: 74px; height: 68px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: var(--bg-3); box-shadow: 0 7px 0 var(--line-2); color: var(--fg-3); transition: transform .08s, box-shadow .08s; }
-.sim-nodo button:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--line-2); }
-.sim-nodo-c svg { width: 30px; height: 30px; }
-.sim-nodo.e-practicado button { background: color-mix(in srgb, var(--pc) 55%, #fff); color: #fff; box-shadow: 0 7px 0 var(--pc2); }
-.sim-nodo.e-dominado button { background: #e0a526; color: #fff; box-shadow: 0 7px 0 #b07d12; }
-.sim-nodo.sig button { background: var(--pc); color: #fff; box-shadow: 0 7px 0 var(--pc2), 0 0 0 7px color-mix(in srgb, var(--pc) 22%, transparent); animation: simLate 1.8s ease-in-out infinite; }
-.sim-nodo.sig button:active { box-shadow: 0 2px 0 var(--pc2); }
-.sim-nodo-n { font-size: 13.5px; font-weight: 650; text-align: center; line-height: 1.25; color: var(--fg-2); }
-.sim-nodo.sig .sim-nodo-n { color: var(--fg); }
-.sim-nodo-b { position: absolute; top: -40px; white-space: nowrap; font-size: 13px; font-weight: 800; color: var(--pc); background: var(--card); border: 2px solid var(--line-2); border-radius: 12px; padding: 5px 10px; animation: simFlota 1.8s ease-in-out infinite; }
-.sim-nodo.sig { margin-top: 30px; }
-@keyframes simLate { 50% { box-shadow: 0 7px 0 var(--pc2), 0 0 0 12px color-mix(in srgb, var(--pc) 12%, transparent); } }
-@keyframes simFlota { 50% { transform: translateY(-4px); } }
-.sim-cam-pie { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px; }
-@media (prefers-reduced-motion: reduce) { .sim-nodo.sig button, .sim-nodo-b { animation: none; } }
-.sim-cam-lobo, .sim-leccion-lobo { flex: none; }
-.sim-cam-lobo .lobo, .sim-leccion-lobo .lobo { object-fit: contain; max-width: none; }
-.sim-cam-lobo .lobo { width: 92px !important; height: 92px !important; }
-.sim-leccion-lobo .lobo { width: 170px !important; height: 170px !important; }
-.sim-q .sim-q-cab { display: flex; flex-wrap: nowrap; gap: 10px; }
-.sim-q .sim-tema { flex: none; white-space: nowrap; }
-.sim-q .sim-acc .btn.tinta, .sim-q .sim-acc .btn, .sim-acc-fija .btn.tinta { background: var(--morado) !important; color: #fff !important; border: 0 !important; }
-.sim-q .sim-acc .btn:disabled { background: var(--bg-3) !important; color: var(--fg-3) !important; }
-.sim-nodo-b { color: var(--fg); border-color: var(--pc); }
-.sim-q-cab .sim-tema { display: inline-block; width: auto; padding: 4px 12px; border: 0; border-radius: 999px; background: var(--morado-suave); color: var(--morado); font-size: 13px; font-weight: 700; }
-.sim-q:not(.con-texto) .sim-q-top, .sim-q:not(.con-texto) .sim-q-cab, .sim-leccion .sim-q-top { max-width: 720px; margin-left: auto; margin-right: auto; }
-
-/* ---------- Paleta de juego (dic 2026): colores vivos y con significado fijo ----------
-   morado = acción y marca · verde = acierto y avance · coral = error · oro = dominado/logro · azul y naranja = partes.
-   Cada color trae su sombra (el borde de abajo que lo hace «botón»). Texto blanco ≥ 3:1 en letra grande (WCAG). */
-:root[data-sim] {
-  --j-morado: #8B45E8; --j-morado-s: #6A2FC0; --j-morado-t: #F3ECFD;
-  --j-azul: #0B7FC7; --j-azul-s: #075E94;
-  --j-verde: #14894A; --j-verde-s: #0D6635; --j-verde-v: #3DBE5A; --j-verde-t: #E6F7EC;
-  --j-naranja: #C85A08; --j-naranja-s: #93420A;
-  --j-rojo: #D93A3A; --j-rojo-s: #A82626; --j-rojo-t: #FDECEC;
-  --j-oro: #F2B01E; --j-oro-s: #C48A0C; --j-oro-tx: #3A2500;
-}
-:root[data-sim][data-tema="oscuro"] { --j-morado-t: rgba(139, 69, 232, .18); --j-verde-t: rgba(61, 190, 90, .14); --j-rojo-t: rgba(217, 58, 58, .16); }
-
-/* Partes del camino */
+.sim-cam-tabs button { flex: none; font: inherit; font-size: 14.5px; font-weight: 700; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--line-2); background: var(--card); color: var(--fg-2); cursor: pointer; }
+.sim-cam-tabs button.sel { border-color: transparent; color: #fff; background: var(--j-grad); box-shadow: 0 8px 18px -10px rgba(107, 42, 133, .7); }
+.sim-parte { margin-bottom: 30px; }
 .sim-parte.p0 { --pc: var(--j-morado); --pc2: var(--j-morado-s); }
 .sim-parte.p1 { --pc: var(--j-azul); --pc2: var(--j-azul-s); }
 .sim-parte.p2 { --pc: var(--j-verde); --pc2: var(--j-verde-s); }
 .sim-parte.p3 { --pc: var(--j-naranja); --pc2: var(--j-naranja-s); }
-.sim-parte-cab { background: var(--pc); box-shadow: 0 5px 0 var(--pc2); }
-.sim-parte-cab small, .sim-parte-cab span { opacity: 1; color: rgba(255, 255, 255, .92); }
-/* Nodos: todos llevan el color de su parte (nada gris: todas las lecciones están abiertas) */
-.sim-nodo button, .sim-nodo.e-practicado button { background: var(--pc); color: #fff; box-shadow: 0 7px 0 var(--pc2); }
-.sim-nodo.e-nuevo button { background: color-mix(in srgb, var(--pc) 78%, #fff); }
-:root[data-sim][data-tema="oscuro"] .sim-nodo.e-nuevo button { background: color-mix(in srgb, var(--pc) 70%, #141216); }
-.sim-nodo.e-practicado button { box-shadow: 0 7px 0 var(--pc2), inset 0 0 0 5px rgba(255, 255, 255, .35); }
-.sim-nodo.e-dominado button { background: var(--j-oro); color: var(--j-oro-tx); box-shadow: 0 7px 0 var(--j-oro-s); }
-.sim-nodo.sig button { width: 84px; height: 78px; background: var(--pc); }
-.sim-nodo button:active { box-shadow: 0 2px 0 var(--pc2); }
-.sim-nodo.e-dominado button:active { box-shadow: 0 2px 0 var(--j-oro-s); }
-.sim-nodo-b { color: #fff; background: var(--pc); border-color: var(--pc); box-shadow: 0 3px 0 var(--pc2); }
-.sim-nodo-n { color: var(--fg); }
-.sim-cam-tabs button.sel { border-color: var(--j-morado); color: #fff; background: var(--j-morado); box-shadow: none; border-bottom-color: var(--j-morado-s); }
-
-/* Pregunta: avance en verde, selección en morado, acierto verde, error coral */
-.sim-q-top .sim-prog span, .sim-leccion .sim-prog span { background: var(--j-verde-v); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .14), inset 0 3px 0 rgba(255, 255, 255, .35); }
-.sim-q .sim-opc.sel { border-color: var(--j-morado); background: var(--j-morado-t); }
-.sim-q .sim-opc.sel .sim-letra { background: var(--j-morado); border-color: var(--j-morado); }
-.sim-q .sim-opc.correcta { border-color: var(--j-verde-v); background: var(--j-verde-t); }
-.sim-q .sim-opc.correcta .sim-letra { background: var(--j-verde-v); border-color: var(--j-verde-v); color: #fff; }
-.sim-q .sim-opc.correcta .sim-marca { color: var(--j-verde-v); }
-.sim-q .sim-opc.mal, :root[data-sim][data-tema="oscuro"] .sim-q .sim-opc.mal { border-color: var(--j-rojo); background: var(--j-rojo-t); }
-.sim-q .sim-acc .btn, .sim-acc-fija .btn, .sim-q .sim-acc .btn.tinta, .sim-acc-fija .btn.tinta { background: var(--j-morado) !important; box-shadow: 0 4px 0 var(--j-morado-s); }
-/* Barra de abajo según cómo te fue (como en las apps de idiomas): verde si acertaste, coral si no */
-.sim-q:has(.sim-tutor.bien) .sim-acc { background: var(--j-verde-t); border-top-color: var(--j-verde-v); }
-.sim-q:has(.sim-tutor.bien) .sim-acc .btn { background: var(--j-verde) !important; box-shadow: 0 4px 0 var(--j-verde-s); }
-.sim-q:has(.sim-tutor.pista) .sim-acc, .sim-q:has(.sim-tutor.sol) .sim-acc { background: var(--j-rojo-t); border-top-color: var(--j-rojo); }
-.sim-q:has(.sim-tutor.pista) .sim-acc .btn:not(:disabled), .sim-q:has(.sim-tutor.sol) .sim-acc .btn { background: var(--j-rojo) !important; box-shadow: 0 4px 0 var(--j-rojo-s); }
-:root[data-sim][data-tema="oscuro"] .sim-q:has(.sim-tutor) .sim-acc { background-color: var(--bg); background-image: linear-gradient(var(--j-verde-t), var(--j-verde-t)); }
-:root[data-sim][data-tema="oscuro"] .sim-q:has(.sim-tutor.pista) .sim-acc, :root[data-sim][data-tema="oscuro"] .sim-q:has(.sim-tutor.sol) .sim-acc { background-image: linear-gradient(var(--j-rojo-t), var(--j-rojo-t)); }
-.sim-q .sim-tutor.bien { border: 2px solid var(--j-verde-v); background: var(--j-verde-t); }
-.sim-q .sim-tutor.pista, .sim-q .sim-tutor.sol { border: 2px solid var(--j-rojo); background: var(--j-rojo-t); }
-.sim-q .sim-tutor.bien b:first-child { color: var(--j-verde); }
-:root[data-sim][data-tema="oscuro"] .sim-q .sim-tutor.bien b:first-child { color: var(--j-verde-v); }
-.sim-q .sim-tema, .sim-q-cab .sim-tema { background: var(--j-morado-t); color: var(--j-morado); }
-:root[data-sim][data-tema="oscuro"] .sim-q-cab .sim-tema { color: #C9A2F5; }
-.sim-q .sim-seguidas { background: var(--j-naranja); color: #fff; }
-:root[data-sim][data-tema="oscuro"] .sim-nodo.e-nuevo button { background: color-mix(in srgb, var(--pc) 88%, #fff); }
-/* Primer error = pista: ámbar (segunda oportunidad, no castigo). Rojo solo si ya no se logró. */
-:root[data-sim] { --j-ambar-t: #FFF6E0; }
-:root[data-sim][data-tema="oscuro"] { --j-ambar-t: rgba(242, 176, 30, .13); }
-.sim-q .sim-tutor.pista, :root[data-sim][data-tema="oscuro"] .sim-q .sim-tutor.pista { border: 2px solid var(--j-oro); background: var(--j-ambar-t); }
-.sim-q:has(.sim-tutor.pista) .sim-acc { background: var(--j-ambar-t); border-top-color: var(--j-oro); }
-:root[data-sim][data-tema="oscuro"] .sim-q:has(.sim-tutor.pista) .sim-acc { background-image: linear-gradient(var(--j-ambar-t), var(--j-ambar-t)); }
-.sim-q:has(.sim-tutor.pista) .sim-acc .btn:not(:disabled) { background: var(--j-morado) !important; box-shadow: 0 4px 0 var(--j-morado-s); }
-:root[data-sim][data-tema="oscuro"] .sim-q .sim-tutor.sol { border-color: var(--j-rojo); background: var(--j-rojo-t); }
-.sim-q .sim-acc .btn:disabled, .sim-q .sim-acc .btn.tinta:disabled { background: var(--bg-3) !important; color: var(--fg-3) !important; box-shadow: 0 4px 0 var(--line-2) !important; }
+.sim-parte-cab { position: relative; overflow: hidden; display: grid; gap: 2px; padding: 16px 18px; border-radius: 22px; color: #fff; background: linear-gradient(135deg, var(--pc), var(--pc2)); box-shadow: 0 14px 28px -18px var(--pc); }
+.sim-parte-cab::after { content: ""; position: absolute; right: -10px; bottom: -18px; width: 110px; height: 110px; background: rgba(255, 255, 255, .13); -webkit-mask: var(--huella-m) center / contain no-repeat; mask: var(--huella-m) center / contain no-repeat; transform: rotate(-18deg); }
+.sim-parte-cab small { font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, .9); }
+.sim-parte-cab b { font-size: 19px; letter-spacing: -.01em; }
+.sim-parte-cab span { font-size: 13.5px; color: rgba(255, 255, 255, .92); }
+:root[data-sim] { --huella-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='16.2' rx='5.2' ry='4.3'/%3E%3Ccircle cx='5.6' cy='10.4' r='2.3'/%3E%3Ccircle cx='9.6' cy='6.4' r='2.3'/%3E%3Ccircle cx='14.4' cy='6.4' r='2.3'/%3E%3Ccircle cx='18.4' cy='10.4' r='2.3'/%3E%3C/svg%3E"); }
+.sim-nodos { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 38px; }
+.sim-nodo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; transform: translateX(var(--x)); width: 170px; }
+/* rastro de huellas entre un tema y el siguiente */
+.sim-nodo + .sim-nodo::before { content: ""; position: absolute; top: -36px; left: 50%; width: 16px; height: 30px; margin-left: -8px; background: color-mix(in srgb, var(--pc) 45%, transparent); -webkit-mask: var(--huella-m) top left / 10px 10px no-repeat, var(--huella-m) bottom right / 10px 10px no-repeat; mask: var(--huella-m) top left / 10px 10px no-repeat, var(--huella-m) bottom right / 10px 10px no-repeat; }
+.sim-nodo button { width: 72px; height: 72px; border-radius: 26px; border: 0; cursor: pointer; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--pc) 80%, #fff), var(--pc) 55%, var(--pc2)); box-shadow: 0 12px 22px -12px var(--pc), inset 0 2px 0 rgba(255, 255, 255, .25); transition: transform .12s; }
+.sim-nodo button:hover { transform: translateY(-2px) rotate(-3deg); }
+.sim-nodo button:active { transform: scale(.95); }
+.sim-nodo-c svg { width: 32px; height: 32px; }
+.sim-nodo.e-nuevo button { background: color-mix(in srgb, var(--pc) 16%, var(--card)); color: var(--pc); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pc) 45%, transparent); }
+:root[data-sim][data-tema="oscuro"] .sim-nodo.e-nuevo button { background: color-mix(in srgb, var(--pc) 26%, var(--card)); color: color-mix(in srgb, var(--pc) 55%, #fff); }
+.sim-nodo.e-dominado button { background: linear-gradient(145deg, #FFD465, var(--j-oro) 55%, var(--j-oro-s)); color: var(--j-oro-tx); box-shadow: 0 12px 22px -12px var(--j-oro-s), inset 0 2px 0 rgba(255, 255, 255, .4); }
+.sim-nodo.sig button { width: 84px; height: 84px; border-radius: 30px; color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--pc) 80%, #fff), var(--pc) 55%, var(--pc2)); box-shadow: 0 14px 26px -12px var(--pc); outline: 3px dashed color-mix(in srgb, var(--pc) 55%, transparent); outline-offset: 7px; animation: simGira 0s; }
+.sim-nodo-n { font-size: 13.5px; font-weight: 700; text-align: center; line-height: 1.25; color: var(--fg); }
+.sim-nodo-h { display: flex; gap: 2px; }
+.sim-nodo-h i { display: grid; width: 13px; height: 13px; color: var(--line-2); }
+.sim-nodo-h i.si { color: var(--j-oro); }
+.sim-nodo-h svg { width: 13px; height: 13px; }
+.sim-nodo-b { position: absolute; top: -40px; white-space: nowrap; font-size: 13px; font-weight: 800; color: #fff; background: var(--pc); border-radius: 999px; padding: 5px 12px; box-shadow: 0 8px 16px -10px var(--pc); animation: simFlota 1.8s ease-in-out infinite; }
+.sim-nodo.sig { margin-top: 26px; }
+.sim-nodo.sig::before { top: -62px !important; }
+@keyframes simFlota { 50% { transform: translateY(-4px); } }
+.sim-cam-pie { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .sim-nodo-b, .sim-hp.e-ahora { animation: none; } }
+:root[data-sim] .sim-nodo.sig button, :root[data-sim][data-tema="oscuro"] .sim-nodo.sig button { color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--pc) 75%, #fff), var(--pc) 55%, var(--pc2)); box-shadow: 0 14px 26px -12px var(--pc), inset 0 2px 0 rgba(255, 255, 255, .25); }
+:root[data-sim][data-tema="oscuro"] .sim-q .sim-opc.sel { border: 2px solid var(--j-morado); background: var(--j-morado-t); box-shadow: 0 8px 20px -12px rgba(139, 69, 232, .7); color: var(--fg); }
+:root[data-sim][data-tema="oscuro"] .sim-q .sim-opc .sim-letra { background: var(--bg-3); color: var(--fg); }
+:root[data-sim][data-tema="oscuro"] .sim-q .sim-opc.sel .sim-letra { background: var(--j-grad); color: #fff; }

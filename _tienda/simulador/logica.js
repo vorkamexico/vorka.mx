@@ -157,7 +157,8 @@ var SIM_LOGICA = (function () {
     tam = tam || 4; agg = agg || {};
     var temas = grupo.temas.map(function (t) {
       var a = agg[t.id] || { ok: 0, total: 0 }, dom = a.total >= 3 && a.ok / a.total >= 0.7;
-      return { id: t.id, nombre: t.nombre, total: t.total, ok: a.ok, hechas: a.total, estado: dom ? 'dominado' : a.total ? 'practicado' : 'nuevo' };
+      return { id: t.id, nombre: t.nombre, total: t.total, ok: a.ok, hechas: a.total, estado: dom ? 'dominado' : a.total ? 'practicado' : 'nuevo',
+        huellas: dom ? 5 : a.total ? Math.min(4, Math.max(1, Math.round(5 * a.ok / Math.max(a.total, 3)))) : 0 };
     });
     var sig = temas.filter(function (t) { return t.estado !== 'dominado'; })[0] || null, partes = [];
     for (var i = 0; i < temas.length; i += tam) {
