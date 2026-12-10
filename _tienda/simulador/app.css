@@ -1141,3 +1141,87 @@ body.con-hoja { overflow: hidden; }
 .sim-mis-c b{display:block;font-size:14.5px;letter-spacing:-.01em}.sim-mis-c small{display:block;font-size:12.5px;color:var(--fg-2,#6E6870)}
 .sim-mis-c.aqui{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
 .sim-mis-c:not(.aqui):hover{border-color:var(--c)}
+
+/* ---------- Ejercicios en pantalla completa (estilo lecciones) ---------- */
+body.sim:has(.sim-q) .sim-barra, body.sim:has(.sim-leccion) .sim-barra,
+body.sim:has(.sim-q) .sim-resena, body.sim:has(.sim-leccion) .sim-resena,
+body.sim:has(.sim-q) .sim-pie, body.sim:has(.sim-leccion) .sim-pie,
+body.sim:has(.sim-leccion) .sim-tabs { display: none; }
+.sim-q, .sim-leccion { padding-bottom: 110px; }
+.sim-q-top { display: flex; align-items: center; gap: 14px; margin: 4px 0 20px; position: sticky; top: 0; z-index: 5; padding: 10px 0; background: var(--bg); }
+.sim-q-x { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 12px; background: none; color: var(--fg-2); cursor: pointer; }
+.sim-q-x:hover { background: var(--bg-2); color: var(--fg); }
+.sim-q-x svg { width: 24px; height: 24px; }
+.sim-q-top .sim-prog { flex: 1; height: 16px; margin: 0; border-radius: 999px; background: var(--bg-3); }
+.sim-q-top .sim-prog span { border-radius: 999px; background: linear-gradient(180deg, #a056c0, var(--morado)); box-shadow: inset 0 -4px 0 rgba(0,0,0,.12), inset 0 3px 0 rgba(255,255,255,.25); min-width: 16px; }
+.sim-q-n { flex: none; font-size: 14px; font-weight: 750; color: var(--fg-2); }
+#q-reloj:empty { display: none; }
+#q-reloj .sim-reloj { margin: 0; }
+.sim-q .sim-q-cab { justify-content: flex-start; align-items: center; margin-bottom: 14px; }
+.sim-q .sim-enun { font-size: clamp(21px, 2.4vw, 25px); font-weight: 750; margin-bottom: 22px; }
+.sim-q .sim-ops { gap: 12px; }
+.sim-q .sim-opc { border: 2px solid var(--line-2); border-bottom-width: 4px; border-radius: 18px; padding: 15px 16px; font-size: 17px; font-weight: 550; transition: transform .08s, border-color .15s, background .15s; }
+.sim-q .sim-opc:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
+.sim-q .sim-opc .sim-letra { border: 2px solid var(--line-2); background: none; border-radius: 10px; }
+.sim-q .sim-opc.sel { border-color: var(--morado); background: var(--morado-suave); box-shadow: none; }
+.sim-q .sim-opc.sel .sim-letra { background: var(--morado); border-color: var(--morado); color: #fff; }
+.sim-q .sim-opc.correcta { border-color: var(--verde); }
+.sim-q .sim-opc.correcta .sim-letra { border-color: var(--verde); }
+.sim-q .sim-opc.mal { border-color: #e9b4b0; }
+.sim-q .sim-acc, .sim-acc-fija { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0; padding: 14px max(16px, calc((100vw - 720px) / 2)) calc(14px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 2px solid var(--line); justify-content: center; }
+.sim-q.con-texto .sim-acc { padding-left: 16px; padding-right: 16px; }
+.sim-q .sim-acc .btn, .sim-acc-fija .btn { width: 100%; max-width: 720px; min-height: 54px; border-radius: 16px; font-size: 17px; font-weight: 800; letter-spacing: .01em; background: var(--morado); border: 0; color: #fff; box-shadow: 0 4px 0 #4a1a5e; }
+.sim-q .sim-acc .btn:active:not(:disabled), .sim-acc-fija .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #4a1a5e; }
+.sim-q .sim-acc .btn:disabled { background: var(--bg-3); color: var(--fg-3); box-shadow: 0 4px 0 var(--line-2); }
+.sim-q .sim-atajos { display: none; }
+@media (min-width: 960px) { .sim-q .sim-atajos { display: inline; position: absolute; left: 24px; } }
+
+/* Intro de una lección: Vorka Wolf con su globo */
+.sim-leccion-c { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; max-width: 520px; margin: 6vh auto 0; }
+.sim-leccion-lobo .lobo { width: 170px; height: 170px; }
+.sim-globo { position: relative; margin: 0; padding: 14px 18px; border: 2px solid var(--line-2); border-radius: 18px; background: var(--card); font-size: 17px; line-height: 1.45; text-align: left; }
+.sim-leccion-c .sim-globo::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 14px; height: 14px; background: var(--card); border-right: 2px solid var(--line-2); border-bottom: 2px solid var(--line-2); transform: translateX(-50%) rotate(45deg); }
+.sim-leccion .sim-vintro { width: 100%; text-align: left; }
+
+/* ---------- Práctica por partes ---------- */
+.sim-cam { max-width: 560px; margin: 0 auto; padding-bottom: 40px; }
+.sim-cam-hola { display: flex; align-items: center; gap: 12px; margin: 8px 0 18px; }
+.sim-cam-lobo .lobo { width: 92px; height: 92px; }
+.sim-cam-hola .sim-globo::before { content: ""; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; background: var(--card); border-left: 2px solid var(--line-2); border-bottom: 2px solid var(--line-2); transform: translateY(-50%) rotate(45deg); }
+.sim-cam-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 8px; scrollbar-width: none; }
+.sim-cam-tabs button { flex: none; font: inherit; font-size: 14.5px; font-weight: 700; padding: 9px 16px; border-radius: 999px; border: 2px solid var(--line-2); border-bottom-width: 4px; background: var(--card); color: var(--fg-2); cursor: pointer; }
+.sim-cam-tabs button.sel { border-color: var(--morado); color: var(--morado); background: var(--morado-suave); }
+.sim-parte { margin-bottom: 26px; }
+.sim-parte-cab { display: grid; gap: 2px; padding: 16px 18px; border-radius: 18px; color: #fff; background: var(--pc); box-shadow: 0 4px 0 var(--pc2); }
+.sim-parte-cab small { font-size: 13px; font-weight: 700; opacity: .82; }
+.sim-parte-cab b { font-size: 19px; letter-spacing: -.01em; }
+.sim-parte-cab span { font-size: 13.5px; opacity: .85; }
+.sim-parte.p0 { --pc: #6b2a85; --pc2: #4a1a5e; } .sim-parte.p1 { --pc: #1f6f8b; --pc2: #154f64; } .sim-parte.p2 { --pc: #2f7d5b; --pc2: #205841; } .sim-parte.p3 { --pc: #b5552b; --pc2: #823b1d; }
+.sim-nodos { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.sim-nodo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; transform: translateX(var(--x)); width: 160px; }
+.sim-nodo button { width: 74px; height: 68px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: var(--bg-3); box-shadow: 0 7px 0 var(--line-2); color: var(--fg-3); transition: transform .08s, box-shadow .08s; }
+.sim-nodo button:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--line-2); }
+.sim-nodo-c svg { width: 30px; height: 30px; }
+.sim-nodo.e-practicado button { background: color-mix(in srgb, var(--pc) 55%, #fff); color: #fff; box-shadow: 0 7px 0 var(--pc2); }
+.sim-nodo.e-dominado button { background: #e0a526; color: #fff; box-shadow: 0 7px 0 #b07d12; }
+.sim-nodo.sig button { background: var(--pc); color: #fff; box-shadow: 0 7px 0 var(--pc2), 0 0 0 7px color-mix(in srgb, var(--pc) 22%, transparent); animation: simLate 1.8s ease-in-out infinite; }
+.sim-nodo.sig button:active { box-shadow: 0 2px 0 var(--pc2); }
+.sim-nodo-n { font-size: 13.5px; font-weight: 650; text-align: center; line-height: 1.25; color: var(--fg-2); }
+.sim-nodo.sig .sim-nodo-n { color: var(--fg); }
+.sim-nodo-b { position: absolute; top: -40px; white-space: nowrap; font-size: 13px; font-weight: 800; color: var(--pc); background: var(--card); border: 2px solid var(--line-2); border-radius: 12px; padding: 5px 10px; animation: simFlota 1.8s ease-in-out infinite; }
+.sim-nodo.sig { margin-top: 30px; }
+@keyframes simLate { 50% { box-shadow: 0 7px 0 var(--pc2), 0 0 0 12px color-mix(in srgb, var(--pc) 12%, transparent); } }
+@keyframes simFlota { 50% { transform: translateY(-4px); } }
+.sim-cam-pie { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .sim-nodo.sig button, .sim-nodo-b { animation: none; } }
+.sim-cam-lobo, .sim-leccion-lobo { flex: none; }
+.sim-cam-lobo .lobo, .sim-leccion-lobo .lobo { object-fit: contain; max-width: none; }
+.sim-cam-lobo .lobo { width: 92px !important; height: 92px !important; }
+.sim-leccion-lobo .lobo { width: 170px !important; height: 170px !important; }
+.sim-q .sim-q-cab { display: flex; flex-wrap: nowrap; gap: 10px; }
+.sim-q .sim-tema { flex: none; white-space: nowrap; }
+.sim-q .sim-acc .btn.tinta, .sim-q .sim-acc .btn, .sim-acc-fija .btn.tinta { background: var(--morado) !important; color: #fff !important; border: 0 !important; }
+.sim-q .sim-acc .btn:disabled { background: var(--bg-3) !important; color: var(--fg-3) !important; }
+.sim-nodo-b { color: var(--fg); border-color: var(--pc); }
+.sim-q-cab .sim-tema { display: inline-block; width: auto; padding: 4px 12px; border: 0; border-radius: 999px; background: var(--morado-suave); color: var(--morado); font-size: 13px; font-weight: 700; }
+.sim-q:not(.con-texto) .sim-q-top, .sim-q:not(.con-texto) .sim-q-cab, .sim-leccion .sim-q-top { max-width: 720px; margin-left: auto; margin-right: auto; }

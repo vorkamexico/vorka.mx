@@ -151,6 +151,21 @@ var SIM_LOGICA = (function () {
         .map(function (k) { return { id: k, nombre: B.temas[k].nombre, total: cuenta[k].total, vistos: cuenta[k].vistos }; }) };
     }).filter(function (s) { return s.temas.length; });
   }
+  // Camino por partes (estilo lecciones): los temas de una sección en partes de «tam», cada uno con su estado
+  // (dominado = 70 % o más a la primera con 3+ respuestas; practicado; nuevo) y cuál sigue (el primero sin dominar).
+  function caminoSeccion(grupo, agg, tam) {
+    tam = tam || 4; agg = agg || {};
+    var temas = grupo.temas.map(function (t) {
+      var a = agg[t.id] || { ok: 0, total: 0 }, dom = a.total >= 3 && a.ok / a.total >= 0.7;
+      return { id: t.id, nombre: t.nombre, total: t.total, ok: a.ok, hechas: a.total, estado: dom ? 'dominado' : a.total ? 'practicado' : 'nuevo' };
+    });
+    var sig = temas.filter(function (t) { return t.estado !== 'dominado'; })[0] || null, partes = [];
+    for (var i = 0; i < temas.length; i += tam) {
+      var ts = temas.slice(i, i + tam);
+      partes.push({ n: partes.length + 1, temas: ts, dominados: ts.filter(function (t) { return t.estado === 'dominado'; }).length });
+    }
+    return { partes: partes, siguiente: sig ? sig.id : null, dominados: temas.filter(function (t) { return t.estado === 'dominado'; }).length, total: temas.length };
+  }
   // El selector solo tiene sentido si al menos una sección tiene 2 o más temas etiquetados
   function hayTemas(B) { return temasPorSeccion(B).some(function (s) { return s.temas.length >= 2; }); }
   // Aciertos a la primera por tema en todo el historial (simulacros, secciones y prácticas)
@@ -414,6 +429,6 @@ var SIM_LOGICA = (function () {
     fechaCorta: fechaCorta, hora: hora, fechaLarga: fechaLarga, tipoDe: tipoDe, miles: miles, pasoRedondo: pasoRedondo, rangoEje: rangoEje, datosGrafica: datosGrafica,
     partesPAA: partesPAA, puntajeUni: puntajeUni, TABLA_LR: TABLA_LR, TABLA_M: TABLA_M, puntajeTabla: puntajeTabla, parteDeSeccion: parteDeSeccion,
     aciertosEquivalentes: aciertosEquivalentes, minimoLR: minimoLR, combinacionesMeta: combinacionesMeta, faltanParaMeta: faltanParaMeta, metaEnEscala: metaEnEscala, cumpleMinimos: cumpleMinimos,
-    temasPorSeccion: temasPorSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica,
+    temasPorSeccion: temasPorSeccion, caminoSeccion: caminoSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica,
     racha: racha, mejorRacha: mejorRacha, diasSemana: diasSemana, logros: logros, LOGROS: LOGROS, preguntasDe: preguntasDe, animoInicio: animoInicio, animoMedidor: animoMedidor };
 })();
