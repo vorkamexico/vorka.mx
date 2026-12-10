@@ -9,13 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vorka México">
 <meta property="og:title" content="Cotización — Hotel El Cóndor · Vorka México">
-<meta property="og:description" content="Cotización de redes sociales, Google y plataformas de reservas (Booking, Expedia, Airbnb) para el Hotel El Cóndor y el hospedaje de la calle Zaragoza, Cortazar. Vorka México.">
+<meta property="og:description" content="Cotización de redes sociales, Google y plataformas de reservas (Booking, Expedia) y sitio propio con reservas directas para el Hotel El Cóndor y el hospedaje de la calle Zaragoza, Cortazar. Vorka México.">
 <meta property="og:url" content="https://vorka.mx/cotizacion/hotelcondor/">
 <meta property="og:image" content="https://vorka.mx/img/og-vorka.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Cotización de redes sociales, Google y plataformas de reservas (Booking, Expedia, Airbnb) para el Hotel El Cóndor y el hospedaje de la calle Zaragoza, Cortazar. Vorka México." />
+<meta name="description" content="Cotización de redes sociales, Google y plataformas de reservas (Booking, Expedia) y sitio propio con reservas directas para el Hotel El Cóndor y el hospedaje de la calle Zaragoza, Cortazar. Vorka México." />
 <meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#15140F" media="(prefers-color-scheme: dark)" />
 
@@ -432,6 +432,23 @@
   .terms dd{margin:0;font-size:15px;color:var(--ink);line-height:1.5}
   @media (max-width:780px){.terms{grid-template-columns:1fr}}
 
+  .answer{margin-top:clamp(40px,5vh,64px);padding:clamp(24px,3vw,40px);border:1px solid var(--line);border-left:3px solid var(--accent-mc);background:var(--field)}
+  .answer-q{font-weight:800;font-size:clamp(20px,1.6vw,26px);letter-spacing:-0.01em;line-height:1.2;margin-bottom:14px}
+  .answer p{margin:0 0 14px;font-size:15.5px;color:var(--ink-2);line-height:1.6}
+  .answer p strong,.answer li strong{color:var(--ink)}
+  .answer ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-2);line-height:1.55}
+  .answer li{padding-left:18px;position:relative}
+  .answer li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--accent-mc)}
+  .calc{margin-top:clamp(40px,5vh,64px);padding:clamp(24px,3vw,40px);border:1px solid var(--line-strong);border-top:3px solid var(--accent-mc)}
+  .calc-head p{margin:12px 0 0;font-size:15px;color:var(--ink-2)}
+  .calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 28px}
+  .calc-grid label{display:flex;flex-direction:column;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:0.04em;color:var(--ink-2)}
+  .calc-grid input{font:inherit;font-size:18px;font-weight:800;color:var(--ink);background:var(--paper);border:1px solid var(--line-strong);padding:12px 14px;width:100%;font-variant-numeric:tabular-nums}
+  .calc-grid input:focus{outline:2px solid var(--accent-mc);outline-offset:1px}
+  .calc-out{margin:24px 0 0;font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:var(--ink)}
+  @media (max-width:900px){.calc-grid{grid-template-columns:1fr 1fr}}
+  @media print{#sitio{page-break-before:always;break-before:page}.calc-grid input{border:0;padding:0}}
+
   @media print{
     #diagnostico,#plataformas,#necesitamos,#condiciones{page-break-before:always;break-before:page}
     .finding,.need,.quote-table tr,.plat-table tr{page-break-inside:avoid;break-inside:avoid}
@@ -449,6 +466,7 @@
     <nav aria-label="Secciones de la cotización">
       <a href="#diagnostico">Lo que encontramos</a>
       <a href="#alcance">Qué incluye</a>
+      <a href="#sitio">Sitio propio</a>
       <a href="#necesitamos">Qué necesitamos</a>
       <a href="#inversion">Inversión</a>
       <a class="pill" href="#cierre">Empezar</a>
@@ -467,7 +485,7 @@
             Que a <span class="ital-mc">El Cóndor</span> lo encuentren, lo elijan y lo reserven.
           </h1>
           <p class="hero-sub">
-            Redes sociales, Google y plataformas de reservas (Booking, Expedia, Airbnb) para el Hotel El Cóndor y el hospedaje de la calle Zaragoza, operando bajo una sola estrategia.
+            Redes sociales, Google y plataformas de reservas (Booking y Expedia) para el Hotel El Cóndor y el hospedaje de la calle Zaragoza. Y, como opción, su propio sitio para reservar directo y pagar solo la comisión de la tarjeta.
           </p>
           <div class="hero-meta">
             <a class="btn-primary" href="#inversion">Ver inversión</a>
@@ -479,7 +497,7 @@
 
       <dl class="cover-meta">
         <div><dt>Para</dt><dd>Hotel El Cóndor <em>+ Hospedaje Zaragoza</em></dd></div>
-        <div><dt>Mensualidad</dt><dd>$3,480 <em>MXN · 50% familia</em></dd></div>
+        <div><dt>Mensualidad</dt><dd>$2,320 <em>MXN · 50% familia</em></dd></div>
         <div><dt>Fecha</dt><dd>10 dic 2026 <em>· vigente al 9 ene 2027</em></dd></div>
         <div><dt>Elaborada por</dt><dd>Vorka México</dd></div>
       </dl>
@@ -520,7 +538,7 @@
         <div class="finding">
           <div class="f-tag">Oportunidad</div>
           <div class="f-title">El hospedaje de Zaragoza no aparece.</div>
-          <p>No encontramos anuncio público del alojamiento de la calle Zaragoza. Arranca de cero: nombre, fotos y alta en Google, Booking y Airbnb (Airbnb es la mejor vitrina para este tipo de hospedaje).</p>
+          <p>No encontramos anuncio público del alojamiento de la calle Zaragoza. Arranca de cero: alta en Google, Booking y Expedia. Como ustedes prefieren el trato directo con el huésped (sin Airbnb), aquí es donde más rinde el sitio propio con reservas y registro.</p>
         </div>
         <div class="finding">
           <div class="f-tag">Oportunidad</div>
@@ -546,36 +564,31 @@
       <div class="deliver-grid">
         <div class="deliver">
           <div class="d-num">01 · Arranque</div>
-          <div class="d-title">Sesión de fotos y video</div>
-          <p class="d-desc">Habitaciones, baños, fachada, áreas comunes y alrededores del centro de Cortazar, en <strong>ambas propiedades</strong>. Las fotos son lo que más pesa en Booking, Expedia y Airbnb.</p>
+          <div class="d-title">Alta en plataformas de reservas</div>
+          <p class="d-desc">Recuperación y optimización de <strong>Expedia / Hoteles.com</strong> para El Cóndor y alta del hospedaje de Zaragoza; alta en <strong>Booking.com</strong> de las dos. Descripciones, tipos de habitación, políticas y fotos (con las que ustedes nos compartan).</p>
         </div>
         <div class="deliver">
           <div class="d-num">02 · Arranque</div>
-          <div class="d-title">Alta en plataformas de reservas</div>
-          <p class="d-desc">Recuperación y optimización de <strong>Expedia / Hoteles.com</strong> para El Cóndor; alta en <strong>Booking.com</strong> de las dos; alta en <strong>Airbnb</strong> del hospedaje de Zaragoza. Descripciones, tipos de habitación, políticas y fotos.</p>
-        </div>
-        <div class="deliver">
-          <div class="d-num">03 · Arranque</div>
           <div class="d-title">Google, redes y WhatsApp</div>
           <p class="d-desc"><strong>Perfil de Empresa de Google</strong> (Maps) para cada propiedad, Facebook, Instagram y WhatsApp Business con catálogo de habitaciones. Datos iguales en todos lados.</p>
         </div>
         <div class="deliver">
-          <div class="d-num">04 · Cada mes</div>
+          <div class="d-num">03 · Cada mes</div>
           <div class="d-title">Redes sociales</div>
-          <p class="d-desc"><strong>4 reels + 8 publicaciones</strong> al mes entre las dos propiedades, con caption, calendario editorial y publicación. Contenido de Cortazar y la región para atraer a quien viene por trabajo, eventos o de paso.</p>
+          <p class="d-desc"><strong>12 publicaciones al mes</strong> entre las dos propiedades: solo posts, sin reels. Diseño, caption, calendario y publicación con el material que nos mandan. <strong>No incluye levantamiento de contenido</strong> (sesiones de foto o video).</p>
+        </div>
+        <div class="deliver">
+          <div class="d-num">04 · Cada mes</div>
+          <div class="d-title">Gestión de plataformas</div>
+          <p class="d-desc">Revisión de tarifas frente a la competencia, temporadas y promociones, mantener anuncios al día y <strong>responder todas las reseñas</strong> en Google, Booking y Expedia.</p>
         </div>
         <div class="deliver">
           <div class="d-num">05 · Cada mes</div>
-          <div class="d-title">Gestión de plataformas</div>
-          <p class="d-desc">Revisión de tarifas frente a la competencia, temporadas y promociones, mantener anuncios al día y <strong>responder todas las reseñas</strong> en Google, Booking, Expedia y Airbnb.</p>
-        </div>
-        <div class="deliver">
-          <div class="d-num">06 · Cada mes</div>
           <div class="d-title">Reporte y junta</div>
           <p class="d-desc">Un reporte simple: reservas por plataforma, calificación, reseñas nuevas, llamadas y visitas desde Google y alcance en redes. Junta mensual de 30 minutos.</p>
         </div>
         <div class="deliver wide">
-          <div class="d-num">07</div>
+          <div class="d-num">06</div>
           <div>
             <div class="d-title">Ecosistema Vorka + Sparks</div>
             <p class="d-desc">Las dos propiedades entran a nuestra red de negocios y a <strong>Vorka Sparks</strong>, la revista donde publicamos personas, espacios y lugares del Bajío. Además, cuando organicemos eventos o recibamos visitantes en Cortazar, El Cóndor es nuestra primera recomendación.</p>
@@ -604,7 +617,8 @@
             <tr><td>Google (Perfil de Empresa / Maps)</td><td><span class="pill-s go">Alta</span></td><td><span class="pill-s go">Alta</span></td><td>Gratis. Es donde más busca la gente «hotel en Cortazar».</td></tr>
             <tr><td>Booking.com</td><td><span class="pill-s go">Alta</span></td><td><span class="pill-s go">Alta</span></td><td>Comisión por reserva concretada, normalmente alrededor del 15%. Sin cuota mensual.</td></tr>
             <tr><td>Expedia / Hoteles.com</td><td><span class="pill-s">Recuperar y optimizar</span></td><td><span class="pill-s go">Alta</span></td><td>Comisión por reserva, por lo general entre 15% y 20%. Se confirma en el contrato.</td></tr>
-            <tr><td>Airbnb</td><td>Opcional</td><td><span class="pill-s go">Alta</span></td><td>Comisión por reserva (al anfitrión, al huésped o a ambos, según la modalidad que se elija).</td></tr>
+            <tr><td>Sitio propio con reservas (opcional)</td><td><span class="pill-s go">Opcional</span></td><td><span class="pill-s go">Opcional</span></td><td>Sin comisión de plataforma. Solo el cobro con tarjeta de Stripe: 3.6% + $3 MXN, más IVA.</td></tr>
+            <tr><td>Airbnb</td><td>No</td><td>No · decisión del hotel</td><td>Prefieren trato directo con el huésped.</td></tr>
             <tr><td>Facebook, Instagram y WhatsApp Business</td><td><span class="pill-s go">Alta / recuperar</span></td><td>Dentro de las cuentas del hotel o propias (se decide en el arranque)</td><td>Gratis. Pauta opcional.</td></tr>
           </tbody>
         </table>
@@ -613,7 +627,91 @@
       <div class="money-note" style="margin-top:clamp(32px,4vh,48px)">
         <strong>Ojo con las sobreventas.</strong> Con dos o más plataformas vendiendo los mismos cuartos, el riesgo real es que dos personas reserven la misma habitación. Para 12 cuartos recomendamos un <strong>channel manager</strong> (un sistema que sincroniza la disponibilidad en todas las plataformas). Tiene costo mensual aparte, que paga el hotel directamente al proveedor; les presentamos 2 o 3 opciones con precio en el primer mes. Mientras tanto, se trabaja con calendario sincronizado y cierre manual.
       </div>
-      <p class="src-note">Las comisiones son referencias generales de mercado, no cotización de las plataformas: cada una las fija en su contrato y pueden variar por país, tipo de propiedad y programa de visibilidad.</p>
+      <p class="src-note">Las comisiones de Booking y Expedia son referencias generales de mercado, no cotización de las plataformas: cada una las fija en su contrato y pueden variar por país, tipo de propiedad y programa de visibilidad.</p>
+    </div>
+  </section>
+
+  <section id="sitio" aria-labelledby="sitio-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="head-rail"><div class="smallcaps-accent">Opcional · Sitio propio</div></div>
+        <div>
+          <h2 id="sitio-title">Su propio sitio para reservar directo, sin comisión de plataforma.</h2>
+          <p class="lead">Para el trato directo que quieren con el huésped: una página de cada lugar donde se reserva, se paga y se registra el huésped, con todas las instrucciones en un solo enlace. Solo pagan la comisión del cobro con tarjeta.</p>
+        </div>
+      </div>
+
+      <div class="deliver-grid">
+        <div class="deliver">
+          <div class="d-num">01</div>
+          <div class="d-title">Página de cada lugar</div>
+          <p class="d-desc">El Cóndor y el hospedaje de Zaragoza con fotos, habitaciones, tarifas, ubicación y cómo llegar. Con su propio dominio (por ejemplo, hotelelcondor.mx, sujeto a disponibilidad).</p>
+        </div>
+        <div class="deliver">
+          <div class="d-num">02</div>
+          <div class="d-title">Reserva y pago en línea</div>
+          <p class="d-desc">El huésped elige fechas y paga con <strong>tarjeta o en OXXO</strong> por Stripe, completo o con anticipo. El dinero llega directo a la cuenta del hotel.</p>
+        </div>
+        <div class="deliver">
+          <div class="d-num">03</div>
+          <div class="d-title">Registro del huésped</div>
+          <p class="d-desc">Antes de llegar, el huésped llena su registro en línea: nombre, identificación, hora de llegada, vehículo y si necesita factura. Se acaba la libreta en recepción.</p>
+        </div>
+        <div class="deliver">
+          <div class="d-num">04</div>
+          <div class="d-title">Instrucciones en un enlace</div>
+          <p class="d-desc">Horarios, reglas de la casa, wifi, estacionamiento, qué hay cerca. Se manda por WhatsApp con la confirmación y el huésped deja de preguntar lo mismo.</p>
+        </div>
+        <div class="deliver">
+          <div class="d-num">05</div>
+          <div class="d-title">Panel desde el celular</div>
+          <p class="d-desc">Ustedes ven reservas, pagos y registros, y abren o cierran fechas. Confirmación automática por correo y botón de WhatsApp para el huésped.</p>
+        </div>
+        <div class="deliver">
+          <div class="d-num">06</div>
+          <div class="d-title">Aviso de privacidad</div>
+          <p class="d-desc">Como el sitio guarda datos personales e identificaciones, incluye su aviso de privacidad y acceso restringido a los registros.</p>
+        </div>
+      </div>
+
+      <div class="answer">
+        <div class="answer-q">¿Pueden estar en Booking y que la gente reserve en su sitio?</div>
+        <p><strong>Sí, pero sin desviar reservas.</strong> Lo que se reserva dentro de Booking o Expedia paga comisión. Tampoco se vale contactar a ese huésped para que cancele y vuelva a reservar por fuera: las plataformas lo prohíben en su contrato y pueden sancionar o dar de baja el anuncio. Lo que sí funciona:</p>
+        <ul>
+          <li><strong>Booking y Expedia como aparador.</strong> Mucha gente ve el hotel ahí y luego lo busca por su nombre. Ese huésped debe encontrar primero su sitio.</li>
+          <li><strong>Google lleva a su sitio.</strong> El botón de sitio web y de reservar del Perfil de Google apunta a su página, no a Booking.</li>
+          <li><strong>El que regresa, reserva directo.</strong> Al huésped que ya se hospedó, a las empresas y a los que vienen por trabajo se les manda su enlace: la segunda estancia ya no paga comisión.</li>
+          <li><strong>Precio o beneficio.</strong> Hay que revisar si su contrato con Booking pide el mismo precio en todos lados (paridad). Si lo pide, en el sitio propio se da un beneficio, como desayuno o salida tarde, en vez de un precio más bajo.</li>
+        </ul>
+      </div>
+
+      <div class="calc" id="calc">
+        <div class="calc-head">
+          <div class="smallcaps-mc">Calculadora · cuánto se ahorra</div>
+          <p>Cambien los números por los suyos. Los de inicio son <strong>un ejemplo, no sus datos</strong>.</p>
+        </div>
+        <div class="calc-grid">
+          <label>Tarifa por noche (MXN)<input type="number" id="c-tarifa" value="800" min="0" step="50" inputmode="numeric"></label>
+          <label>Noches por reserva<input type="number" id="c-noches" value="2" min="1" step="1" inputmode="numeric"></label>
+          <label>Reservas al mes que se hacen directo<input type="number" id="c-reservas" value="10" min="0" step="1" inputmode="numeric"></label>
+          <label>Comisión de Booking (%)<input type="number" id="c-com" value="15" min="0" max="40" step="0.5" inputmode="decimal"></label>
+        </div>
+        <div class="table-wrap">
+          <table class="quote-table calc-table">
+            <thead><tr><th>Por cada reserva de <span data-o="monto">$1,600</span></th><th class="num">Booking</th><th class="num">Sitio propio (Stripe)</th></tr></thead>
+            <tbody>
+              <tr><td>Cómo se calcula</td><td class="num"><span data-o="pct">15</span>% de la reserva</td><td class="num">3.6% + $3, más IVA</td></tr>
+              <tr><td>Lo que se paga</td><td class="num" data-o="cb">$240.00</td><td class="num" data-o="cs">$70.30</td></tr>
+              <tr class="disc"><td>Ahorro por reserva</td><td class="num"></td><td class="num" data-o="ar">$169.70</td></tr>
+              <tr><td>Ahorro al mes (<span data-o="nres">10</span> reservas)</td><td class="num"></td><td class="num" data-o="am">$1,697.00</td></tr>
+              <tr><td>Menos mantenimiento del sitio (precio familia)</td><td class="num"></td><td class="num">−$580.00</td></tr>
+              <tr class="total"><td>Ahorro neto al mes</td><td class="num"></td><td class="num" data-o="an">$1,117.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="calc-out" data-o="payback">Con estos números, la creación del sitio ($8,700 precio familia) se paga en unos <strong>8 meses</strong>, y de ahí todo es ahorro.</p>
+        <p class="src-note">Stripe México cobra 3.6% + $3 MXN por pago con tarjeta nacional y 4% + $3 MXN en OXXO, más IVA (<a href="https://stripe.com/mx/pricing" target="_blank" rel="noopener">tarifas publicadas de Stripe</a>, consultadas el 10 de diciembre de 2026). La comisión de Booking cambia según el contrato; en hoteles suele estar alrededor de 15%. Para no exagerar el ahorro, a Booking no le sumamos IVA y a Stripe sí.</p>
+      </div>
     </div>
   </section>
 
@@ -658,7 +756,7 @@
             <li>Un <strong>correo exclusivo</strong> del hotel para las plataformas</li>
             <li>Un número de <strong>WhatsApp</strong> para huéspedes</li>
             <li><strong>Una persona responsable</strong> que confirme reservas y conteste mensajes todos los días</li>
-            <li>Un día y horario para la sesión de fotos (cuartos listos y limpios)</li>
+            <li><strong>Fotos y videos actuales</strong> de cuartos, fachada y áreas comunes (no incluimos sesión; si no hay material, se cotiza aparte)</li>
           </ul>
         </div>
       </div>
@@ -685,8 +783,8 @@
         <div class="step">
           <div class="s-num">02</div>
           <div class="s-week">Semanas 2 y 3</div>
-          <div class="s-name">Fotos y altas</div>
-          <div class="s-desc">Sesión de fotos y video. Alta en Google, Booking, Expedia y Airbnb, y creación o recuperación de redes.</div>
+          <div class="s-name">Altas y perfiles</div>
+          <div class="s-desc">Alta en Google, Booking y Expedia con el material que nos compartan, y creación o recuperación de redes. Si eligen el sitio propio, arranca su construcción (4 a 6 semanas).</div>
         </div>
         <div class="step">
           <div class="s-num">03</div>
@@ -713,17 +811,17 @@
           <div class="m-label">Mensualidad · desde el mes 1</div>
           <div>
             <div class="m-title">Redes + plataformas + reporte</div>
-            <div class="m-sub">Precio de lista <span class="strike">$6,960</span></div>
+            <div class="m-sub">Precio de lista <span class="strike">$4,640</span></div>
           </div>
           <div class="m-price">
-            $3,480<sup>MXN</sup>
+            $2,320<sup>MXN</sup>
             <small>al mes · IVA incluido · 50% familia</small>
           </div>
           <ul class="m-list">
-            <li><strong>4 reels + 8 publicaciones</strong> al mes entre las dos propiedades</li>
-            <li>Gestión de Google, Booking, Expedia y Airbnb</li>
-            <li>Respuesta a todas las reseñas</li>
-            <li>Revisión mensual de tarifas y promociones</li>
+            <li><strong>12 publicaciones</strong> al mes entre las dos propiedades (solo posts, sin reels)</li>
+            <li>Diseño, caption, calendario y publicación con el material que nos mandan</li>
+            <li>Gestión de Google, Booking y Expedia</li>
+            <li>Respuesta a todas las reseñas y revisión de tarifas</li>
             <li>Reporte y junta mensual</li>
           </ul>
         </div>
@@ -731,17 +829,17 @@
         <div class="money secondary">
           <div class="m-label">Arranque · pago único</div>
           <div>
-            <div class="m-title">Fotos + altas + perfiles</div>
-            <div class="m-sub">Precio de lista <span class="strike">$11,600</span></div>
+            <div class="m-title">Altas + perfiles</div>
+            <div class="m-sub">Precio de lista <span class="strike">$8,120</span></div>
           </div>
           <div class="m-price">
-            $5,800<sup>MXN</sup>
+            $4,060<sup>MXN</sup>
             <small>una sola vez · IVA incluido · 50% familia</small>
           </div>
           <ul class="m-list">
-            <li>Sesión de fotos y video de las dos propiedades</li>
-            <li>Altas y optimización en las plataformas</li>
-            <li>Google, Facebook, Instagram y WhatsApp Business</li>
+            <li>Expedia / Hoteles.com y Booking.com</li>
+            <li>Perfil de Empresa de Google de las dos propiedades</li>
+            <li>Facebook, Instagram y WhatsApp Business</li>
             <li>Se puede pagar en 2 partes (mes 1 y mes 2)</li>
           </ul>
         </div>
@@ -753,27 +851,44 @@
             <tr><th>Concepto</th><th class="num">Precio de lista</th><th class="num">Precio familia</th></tr>
           </thead>
           <tbody>
-            <tr class="group"><td colspan="3">Arranque · pago único</td></tr>
-            <tr><td>Sesión de fotos y video · ambas propiedades</td><td class="num">$2,320</td><td class="num">$1,160</td></tr>
+            <tr class="group"><td colspan="3">A · Arranque · pago único</td></tr>
             <tr><td>Expedia / Hoteles.com · recuperar y optimizar El Cóndor + alta Zaragoza</td><td class="num">$2,320</td><td class="num">$1,160</td></tr>
             <tr><td>Booking.com · alta de las dos propiedades</td><td class="num">$2,320</td><td class="num">$1,160</td></tr>
-            <tr><td>Airbnb · alta del hospedaje de Zaragoza</td><td class="num">$1,160</td><td class="num">$580</td></tr>
             <tr><td>Perfil de Empresa de Google · dos propiedades</td><td class="num">$1,856</td><td class="num">$928</td></tr>
             <tr><td>Facebook, Instagram y WhatsApp Business</td><td class="num">$1,624</td><td class="num">$812</td></tr>
-            <tr class="sub"><td>Subtotal arranque</td><td class="num">$11,600</td><td class="num">$5,800</td></tr>
-            <tr class="group"><td colspan="3">Mensualidad</td></tr>
-            <tr><td>Redes, plataformas, reseñas, tarifas y reporte</td><td class="num">$6,960</td><td class="num">$3,480</td></tr>
-            <tr class="group"><td colspan="3">Resumen</td></tr>
-            <tr><td>Mes 1 (arranque + mensualidad)</td><td class="num"><span class="strike">$18,560</span></td><td class="num">$9,280</td></tr>
-            <tr><td>Mes 2 en adelante</td><td class="num"><span class="strike">$6,960</span></td><td class="num">$3,480</td></tr>
-            <tr class="disc"><td>Ahorro en los 3 meses mínimos</td><td class="num"></td><td class="num">$16,240</td></tr>
-            <tr class="total"><td>Total 3 meses mínimos</td><td class="num"><span class="strike">$32,480</span></td><td class="num">$16,240</td></tr>
+            <tr class="sub"><td>Subtotal arranque</td><td class="num">$8,120</td><td class="num">$4,060</td></tr>
+            <tr class="group"><td colspan="3">B · Mensualidad</td></tr>
+            <tr><td>12 posts al mes, plataformas, reseñas, tarifas y reporte</td><td class="num">$4,640</td><td class="num">$2,320</td></tr>
+            <tr class="group"><td colspan="3">C · Opcional · Sitio propio con reservas</td></tr>
+            <tr><td>Creación: páginas, reservas y pago con Stripe, registro de huéspedes, instrucciones y panel · pago único</td><td class="num">$17,400</td><td class="num">$8,700</td></tr>
+            <tr><td>Mantenimiento, hospedaje web y soporte · mensual</td><td class="num">$1,160</td><td class="num">$580</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="money-note" style="margin-top:clamp(32px,4vh,48px)">
-        <strong>No incluye:</strong> comisiones de Booking, Expedia y Airbnb (las cobra cada plataforma sobre cada reserva), channel manager, presupuesto de pauta pagada (sugerimos desde $1,500 al mes si se quiere acelerar; la gestión de la pauta sí va incluida), atención directa a huéspedes y confirmación de reservas, ni viáticos fuera de Cortazar y Celaya.
+      <div class="money-grid" style="margin-top:clamp(40px,5vh,64px)">
+        <div class="money">
+          <div class="m-label">Paquete base · A + B</div>
+          <div><div class="m-title">Redes y plataformas</div><div class="m-sub">3 meses mínimos</div></div>
+          <ul class="m-list">
+            <li><strong>Mes 1:</strong> $6,380 <span class="strike">$12,760</span></li>
+            <li><strong>Mes 2 en adelante:</strong> $2,320 al mes <span class="strike">$4,640</span></li>
+            <li><strong>Total 3 meses:</strong> $11,020 <span class="strike">$22,040</span></li>
+          </ul>
+        </div>
+        <div class="money secondary">
+          <div class="m-label">Paquete completo · A + B + C</div>
+          <div><div class="m-title">Con sitio propio</div><div class="m-sub">3 meses mínimos</div></div>
+          <ul class="m-list">
+            <li><strong>Mes 1:</strong> $15,660 <span class="strike">$31,320</span></li>
+            <li><strong>Mes 2 en adelante:</strong> $2,900 al mes <span class="strike">$5,800</span></li>
+            <li><strong>Total 3 meses:</strong> $21,460 <span class="strike">$42,920</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="money-note">
+        <strong>No incluye:</strong> <strong>levantamiento de contenido</strong> (sesiones de foto o video: las publicaciones se hacen con el material que nos mandan; si se necesita una sesión, se cotiza aparte), comisiones de Booking y Expedia, comisiones de Stripe, dominio del sitio (se paga cada año a nombre del hotel), channel manager, presupuesto de pauta pagada (la gestión sí va incluida), atención a huéspedes y confirmación de reservas, ni viáticos fuera de Cortazar y Celaya.
       </div>
     </div>
   </section>
@@ -793,9 +908,9 @@
         <div><dt>Descuento familia</dt><dd>50% sobre precio de lista, vigente mientras dure la relación continua de servicio.</dd></div>
         <div><dt>Forma de pago</dt><dd>Transferencia a cuenta de Vorka México, contra factura CFDI 4.0. Mensualidad en los primeros 5 días hábiles del mes.</dd></div>
         <div><dt>Propiedad</dt><dd>Las cuentas, anuncios, fotos y contenido son del hotel. Vorka opera con acceso de administrador, nunca como dueño.</dd></div>
-        <div><dt>Meta a 3 meses · plataformas</dt><dd>Las dos propiedades activas y verificadas en Google, Booking, Expedia y (Zaragoza) Airbnb, con datos iguales en todas.</dd></div>
+        <div><dt>Meta a 3 meses · plataformas</dt><dd>Las dos propiedades activas y verificadas en Google, Booking y Expedia, con datos iguales en todas.</dd></div>
         <div><dt>Meta a 3 meses · reputación</dt><dd>100% de reseñas respondidas y pasar de 2 a por lo menos 15 reseñas en total, manteniendo calificación de 8.5 o más.</dd></div>
-        <div><dt>Meta a 3 meses · reservas</dt><dd>Medir reservas por canal desde el mes 1 para fijar, con datos reales, la meta de ocupación del siguiente periodo.</dd></div>
+        <div><dt>Meta a 3 meses · reservas</dt><dd>Medir reservas por canal (plataformas, WhatsApp y sitio propio) desde el mes 1 para fijar, con datos reales, la meta de ocupación y de reservas directas del siguiente periodo.</dd></div>
         <div><dt>Vigencia</dt><dd>Esta cotización es válida hasta el 9 de enero de 2027.</dd></div>
       </dl>
     </div>
@@ -839,6 +954,7 @@
           <li><a href="#diagnostico">Lo que encontramos</a></li>
           <li><a href="#alcance">Qué incluye</a></li>
           <li><a href="#plataformas">Plataformas</a></li>
+          <li><a href="#sitio">Sitio propio</a></li>
           <li><a href="#necesitamos">Qué necesitamos</a></li>
           <li><a href="#inversion">Inversión</a></li>
         </ul>
@@ -891,6 +1007,23 @@
   });
   var pdfBtn = document.getElementById('btn-pdf');
   if(pdfBtn){ pdfBtn.addEventListener('click', function(){ window.print(); }); }
+
+  var f=function(n){return (n<0?'−':'')+'$'+Math.abs(n).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});};
+  var f0=function(n){return '$'+Math.round(n).toLocaleString('es-MX');};
+  var v=function(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>=0?x:0;};
+  var setO=function(k,s){document.querySelectorAll('[data-o="'+k+'"]').forEach(function(e){e.innerHTML=s;});};
+  function calc(){
+    var monto=v('c-tarifa')*Math.max(1,v('c-noches')),pct=v('c-com'),n=v('c-reservas');
+    var cb=Math.round(monto*pct)/100, cs=monto>0?Math.round((monto*0.036+3)*116)/100:0, ar=cb-cs, am=ar*n, an=am-580;
+    setO('monto',f0(monto));setO('pct',pct.toLocaleString('es-MX'));setO('nres',n.toLocaleString('es-MX'));
+    setO('cb',f(cb));setO('cs',f(cs));setO('ar',f(ar));setO('am',f(am));setO('an',f(an));
+    var msg;
+    if(an<=0){msg='Con estos números, el ahorro todavía no cubre el mantenimiento del sitio: harían falta más reservas directas al mes.';}
+    else{var m=Math.ceil(8700/an);msg='Con estos números, la creación del sitio ($8,700 precio familia) se paga en unos <strong>'+m+(m===1?' mes':' meses')+'</strong>, y de ahí todo es ahorro.';}
+    setO('payback',msg);
+  }
+  ['c-tarifa','c-noches','c-reservas','c-com'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('input',calc);});
+  if(document.getElementById('calc'))calc();
 })();
 </script>
 </body>
