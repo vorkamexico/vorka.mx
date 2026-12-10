@@ -422,7 +422,7 @@
       { sel: '.sim-manada', t: 'Tu lobito y tu racha', p: 'Cada día que practicas suma a tu racha. Tócalo para cambiarle pelaje, accesorio y nombre.' },
       { sel: '.sim-meta', t: 'Tu universidad y tu meta', p: 'Elige a qué universidad vas y el puntaje que quieres. Tus resultados se calculan como lo hace esa universidad.' },
       { sel: '.sim-nivel', t: 'Sube de nivel', p: 'Empieza por Calentamiento. Si fallas, Vorka Wolf te da una pista y otra oportunidad. Cierra con el examen completo, como el día real.' },
-      { sel: '#b-temas', t: 'Practica por partes', p: 'Lecciones de 5 preguntas, un tema a la vez y con tutor. No gastan intentos.' },
+      { sel: '#b-temas', t: 'Tu ruta de práctica', p: 'Lecciones de 5 preguntas, un tema a la vez y con tutor. No gastan intentos.' },
       { sel: '.sim-tabs a[href$="/liga/"]', t: 'Jugar', p: 'Rondas cortas, misiones y un ranking que se reinicia cada lunes. Ideal para cuando tienes cinco minutos.' },
       { sel: '#b-perfil', t: 'Tu perfil', p: 'Tu nombre, modo oscuro, regalos y el resto de Vorka. Desde ahí puedes ver este recorrido otra vez.' },
       { t: 'Todo listo', p: 'Arranca con un Calentamiento: tiene tutor y te dice en qué temas enfocarte.', lobo: 1, fin: 1 }
@@ -534,7 +534,7 @@
             que: (infoArea() ? 'Igual que el examen: las materias de tu área con su peso y su tiempo.' : 'Igual que el examen: las ' + B.examen.length + (esPAA() ? ' secciones' : ' materias') + ' con su tiempo y su dificultad.') + (tutorEx ? ' El primero trae pistas del tutor; el segundo va sin pistas, como el día del examen.' : ' Sin pistas: la revisión va al final.'),
             datos: exR + ' preguntas · ' + horas(exM) }) : '') +
           (puedePracticar() ? '<p class="sim-nota sim-libre">Práctica libre, sin gastar intentos:</p>' +
-          (conTemas ? '<button class="sim-op sim-op-temas" id="b-temas"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Practica por partes</b><small>Lecciones de 5 preguntas, un tema a la vez · ' + Object.keys(B.temas).length + ' temas · con tutor y sin cronómetro</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
+          (conTemas ? '<button class="sim-op sim-op-temas" id="b-temas"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Tu ruta de práctica</b><small>Lecciones de 5 preguntas, un tema a la vez · ' + Object.keys(B.temas).length + ' temas · con tutor y sin cronómetro</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
           '<div class="sim-secs">' + B.secciones.map(function (s) {
             // Avance de la sección: temas que ya domina de los que tiene (solo si el banco tiene temas por sección)
             var av = conTemas ? avance[s.id] : null;
@@ -1690,7 +1690,7 @@
       invitaReporteHTML() +
       sparks('reporte') +
       masVorkaHTML() +
-      '<div class="botones sim-fin"><button class="btn tinta" id="b-inicio">Volver al inicio</button>' + (res.modo === 'practica' && L.hayTemas(B) ? '<button class="btn blanco" id="b-otros-temas">Volver a las partes</button>' : '') + (esIntento(res.modo) ? '' : '<button class="btn blanco" data-modo-otra="completo">Hacer un simulacro corto</button>') + '</div>' +
+      '<div class="botones sim-fin"><button class="btn tinta" id="b-inicio">Volver al inicio</button>' + (res.modo === 'practica' && L.hayTemas(B) ? '<button class="btn blanco" id="b-otros-temas">Volver a la ruta</button>' : '') + (esIntento(res.modo) ? '' : '<button class="btn blanco" data-modo-otra="completo">Hacer un simulacro corto</button>') + '</div>' +
       '</section>');
     document.getElementById('b-inicio').onclick = inicio;
     var bot = document.getElementById('b-otros-temas'); if (bot) bot.onclick = function () { camino(); };

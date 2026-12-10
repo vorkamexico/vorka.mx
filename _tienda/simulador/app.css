@@ -1279,3 +1279,12 @@ body.sim:has(.sim-leccion) .sim-tabs { display: none; }
 :root[data-sim][data-tema="oscuro"] .sim-q .sim-opc.sel { border: 2px solid var(--j-morado); background: var(--j-morado-t); box-shadow: 0 8px 20px -12px rgba(139, 69, 232, .7); color: var(--fg); }
 :root[data-sim][data-tema="oscuro"] .sim-q .sim-opc .sim-letra { background: var(--bg-3); color: var(--fg); }
 :root[data-sim][data-tema="oscuro"] .sim-q .sim-opc.sel .sim-letra { background: var(--j-grad); color: #fff; }
+/* Con «Vorka Learn» + examen, en celulares angostos el regalo queda solo como ícono (el botón conserva su aria-label) */
+.sim-invita-b svg { flex: none; }
+@media (max-width: 420px) { .sim-invita-tx { display: none; } .sim-invita-b { padding-left: 10px; padding-right: 10px; } }
+/* Reloj en la barra de arriba: compacto y siempre dentro de la pantalla */
+.sim-q-top .sim-huellas { min-width: 0; }
+.sim-q-top .sim-hp { flex: 0 1 30px; min-width: 18px; }
+#q-reloj { flex: none; }
+#q-reloj .sim-reloj { padding: 6px 11px; gap: 5px; }
+#q-reloj .sim-reloj small { font-size: 11px; }
