@@ -7,6 +7,8 @@
 # Documentos de clientes y material interno: se abren con la URL, pero Google no los indexa
 /propuesta/*
   X-Robots-Tag: noindex, nofollow
+/cotizacion/*
+  X-Robots-Tag: noindex, nofollow
 /diagnostico/*
   X-Robots-Tag: noindex, nofollow
 /consultor/*
