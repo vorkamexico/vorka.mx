@@ -32,6 +32,7 @@ import * as C_SN from '../simulador/excoba/sec_ciencias_naturales.js';
 import * as U_QUI from '../simulador/unam/quimica.js';
 
 import { LOBO_JS } from '../simulador/cliente.generado.js';
+import { RETO } from '../simulador/reto-reglas.js';
 import { VIDEOS } from '../simulador/videos.generado.js';
 
 // Junta los REACTIVOS_* y TEMAS_* de varios módulos del banco
@@ -182,7 +183,7 @@ function intro(){
    :'<p class="sd-et sd-i">Prueba gratis · '+esc(D.examen)+'</p><h2 class="sd-i">5 preguntas reales del simulador</h2>'+
    '<div class="sd-hola sd-intro"><div class="sd-lb">'+LB({mentor:true,animo:'feliz'})+'</div><p>'+esc(D.secciones)+'. El reloj corre al ritmo del examen y solo en tu primer intento. Si fallas, Vorka Wolf te da una pista y otra oportunidad.</p></div>'+
    '<button class="sd-btn pm" type="button" id="sd-ir">Empezar la prueba</button>';
-  document.getElementById('sd-ir').onclick=()=>{pregunta();top()};
+  document.getElementById('sd-ir').onclick=()=>{paso(D.reto?'reto_ini':G?'gratis_ini':'prueba_ini');pregunta();top()};
 }
 function relojHTML(pausa){const r=D.r[i],resta=r.seg-st[i].t;return '<span class="sd-reloj'+(resta<=15?' poco':'')+(pausa?' pausa':'')+'" role="timer" aria-label="Tiempo restante '+mmss(resta)+(pausa?', en pausa':'')+'">'+ICO.reloj+'<span>'+mmss(resta)+'</span>'+(pausa?'<small>pausa</small>':'')+'</span>'}
 function pintarReloj(p){const e=document.getElementById('sd-reloj');if(e)e.innerHTML=relojHTML(p)}
@@ -236,6 +237,8 @@ app.addEventListener('submit',function(e){var f=e.target.closest('#sd-lead');if(
 });
 // Cupón de la prueba: 15 % por 2 horas, uno por navegador mientras siga vigente (POST /api/simulador/prueba/codigo)
 const APP=String(D.ruta).split('/')[1],K_CUP='sd_cupon_'+APP;
+// Embudo (dic 2026): cuenta anónima por día, simulador y paso (src/simulador/embudo.js). Sin datos de la persona.
+function paso(p){try{const b=JSON.stringify({app:APP,paso:p});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/simulador/paso',new Blob([b],{type:'application/json'}))))fetch('/api/simulador/paso',{method:'POST',headers:{'content-type':'application/json'},body:b,keepalive:true}).catch(()=>{})}catch(e){}}
 function cupon(){
   const caja=document.getElementById('sd-cupon');if(!caja)return;
   let iv=null;
@@ -258,6 +261,9 @@ function reporte(){
    '<ul class="sd-res">'+D.r.map((r,k)=>{const s=st[k],c=s.s1===r.k?'si':s.s2===r.k?'dos':'no';return '<li><span class="m '+c+'" aria-label="'+(c==='si'?'A la primera':c==='dos'?'En el segundo intento':'Fallada')+'">'+(c==='si'?'✓':c==='dos'?'2':'✕')+'</span><span><b>'+esc(r.s)+'</b><small>'+esc(r.t)+'</small></span><time>'+mmss(s.t)+'</time></li>'}).join('')+'</ul>'+
    (fallas.length?'<h3 class="sd-h3">Qué reforzar</h3><div class="sd-ref">'+fallas.map(r=>'<div><b>'+esc(r.t)+'</b>'+esc(r.c)+'</div>').join('')+'</div>':'')+
    '<div class="sd-cupon" id="sd-cupon" role="status"></div>'+
+   (D.retoPct?'<div class="sd-rt"><b>Reta a tus amigos</b><span>Haz el simulacro gratis de 10 preguntas y mándales tu liga: contestan tus mismas preguntas y ven quién sacó más.</span>'+
+    '<ul class="sd-rt-gana"><li><b>Tus amigos</b> pagan '+D.retoPct+' % menos con tu código.</li><li><b>Tú</b> ganas el simulador completo cuando '+D.retoPremio+' compran.</li></ul>'+
+    '<a class="sd-btn" id="sd-a-reto" href="'+D.ruta+'gratis/" target="_top">Hacer mis 10 y retar</a></div>':'')+
    '<p class="sd-nota">'+esc(D.mas)+' Adentro armas tu propio lobito, que te acompaña con tu racha de días y tus logros.</p>'+
    '<form class="sd-lead" id="sd-lead" novalidate><b>¿Te mandamos tu resultado y un plan de 7 días?</b><span>Gratis, a tu correo, con un consejo para lo que más te conviene reforzar.</span>'+
    '<input name="nombre" placeholder="Tu nombre" autocomplete="name" maxlength="80"><input name="email" type="email" inputmode="email" placeholder="Tu correo" autocomplete="email" maxlength="254"><input name="whatsapp" type="tel" inputmode="tel" placeholder="WhatsApp (opcional)" maxlength="20">'+
@@ -265,7 +271,7 @@ function reporte(){
    '<label class="sd-acepto"><input type="checkbox" name="acepto"><span>Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a> y que me escriban por correo.</span></label>'+
    '<button class="sd-btn" type="submit">Mándamelo</button><p class="sd-msg" role="status"></p></form>'+
    '<a class="sd-btn sd-sec" href="'+D.ruta+'?plan=paquete'+REF+'#comprar" target="_top">Ver los planes</a><button class="sd-btn sd-sec" type="button" id="sd-otra">Volver a empezar</button>';
-  cupon();
+  cupon();paso('prueba_fin');const ar=document.getElementById('sd-a-reto');if(ar)ar.addEventListener('click',()=>paso('prueba_a_reto'));
 }
 // Simulacro gratis: aciertos por sección, qué reforzar y la invitación a comprar arriba de todo lo demás
 function reporteGratis(){
@@ -287,7 +293,7 @@ function reporteGratis(){
    '<label class="sd-acepto"><input type="checkbox" name="acepto"><span>Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a> y que me escriban por correo.</span></label>'+
    '<button class="sd-btn" type="submit">Mándamelo</button><p class="sd-msg" role="status"></p></form>'+
    (D.reto?'<a class="sd-btn sd-sec" href="'+D.ruta+'gratis/">Crear mi propio reto con preguntas nuevas</a>':'<button class="sd-btn sd-sec" type="button" id="sd-otra">Hacer otro simulacro con preguntas nuevas</button>');
-  if(D.reto){const cc=document.getElementById('sd-cupon');if(cc)cc.remove()}else cupon();retoBloque(a1,a2);
+  if(D.reto){const cc=document.getElementById('sd-cupon');if(cc)cc.remove()}else cupon();retoBloque(a1,a2);paso(D.reto?'reto_fin':'gratis_fin');
 }
 // Reto Vorka (src/simulador/reto.js): retar a los amigos con estas mismas preguntas, o ver tu lugar en el reto de alguien.
 // Quien crea el reto solo escribe su nombre; después comparte y, si quiere su premio, deja su correo (POST /api/reto/<id>/correo).
@@ -367,7 +373,7 @@ function demo({ examen, nombre, titulo, texto, data }) {
     prueba: ['El cronómetro al ritmo del examen real, que se pausa mientras lees la pista', 'Si fallas, el tutor te da una pista y otro intento; luego, la solución paso a paso', 'Al final, cómo te fue, qué tema reforzar y un 15 % de descuento por 2 horas'],
     cta: `Quiero el ${nombre}`,
     css: CSS, html: HTML,
-    js: `window.SD=${JSON.stringify({ examen, ...data }).replace(/</g, '\\u003c')};` + LOBO_JS + JS,
+    js: `window.SD=${JSON.stringify({ examen, ...data, retoPct: RETO.pct, retoPremio: RETO.premioCompras }).replace(/</g, '\\u003c')};` + LOBO_JS + JS,
   };
 }
 // Lo que trae el simulador completo (sin el tamaño del banco: decisión de Brandon, nov 2026)
