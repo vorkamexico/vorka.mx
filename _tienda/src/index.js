@@ -60,6 +60,7 @@ import { NIVELES, PCT_EXTRA, PCT_TOPE, FACTOR_EQUIPO } from './puntos-reglas.js'
 import * as retiros from './puntos-retiros.js';
 import { resumenEmbajadores, embajador, cambiarPatrocinador } from './embajadores.js';
 import { cuponesRegalo, crearCuponesRegalo, revocarCuponesRegalo, enviarCuponRegalo, anonimizarCuponesViejos, borrarDatosCupon, buscarDatosCuponCorreo, borrarDatosCuponCorreo } from './cupones-regalo.js';
+import { registrarPaso } from './simulador/embudo.js';
 import { seguimientoDiagnosticos, pedirPuntajes, bajaSeguimiento, paginaPuntajeRuta, puntajesPanel, registrarPrueba, codigoPrueba } from './simulador/seguimiento.js';
 import { pedirResenas, paginaResenaGet, paginaResenaPost, bajaResenas, resenasPanel, decidirResena, resenasPorAprobar, pedirResenaPublica } from './resenas.js';
 import { rutasTests, metricasTests, mandarRecordatorios, borrarDatosTests, limpiarTests } from './tests/index.js';
@@ -476,6 +477,7 @@ async function atender(request, env, ctx, url) {
     // Carrito (carrito.js): sus productos con el descuento automático, y su página
     if (url.pathname === '/api/carrito' && request.method === 'GET') return await apiCarrito(env, url);
     if (url.pathname === '/api/simulador/prueba' && request.method === 'POST') return await registrarPrueba(request, env, simuladores());
+    if (url.pathname === '/api/simulador/paso' && request.method === 'POST') return await registrarPaso(request, env, simuladores(), dentroDelLimite);
     if (url.pathname === '/api/simulador/prueba/codigo' && request.method === 'POST') return await codigoPrueba(request, env, simuladores(), dentroDelLimite);
     // Reto Vorka (simulador/reto.js): retar a los amigos con el simulacro gratis, tabla y código de grupo
     if (url.pathname === '/api/reto' && request.method === 'POST') return await crearReto(request, env, simuladores(), dentroDelLimite);
