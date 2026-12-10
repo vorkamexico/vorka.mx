@@ -476,7 +476,7 @@
         '<div class="sim-col sim-col-main">' +
           '<div class="o-0" id="tuyo-card">' + tarjetaTuyo() + '</div>' +
           '<div class="o-0 sim-est-caja" id="est-card">' + tarjetaEstudio() + '</div>' +
-          '<section class="o-4">' + selArea + '<a class="sim-op sim-op-grande sim-op-liga" href="' + RUTA + '/liga/"><span class="sim-op-t"><span class="sim-op-tag">Modo juego</span><b>Liga semanal</b><small>Racha diaria, misiones, logros y un ranking que se reinicia cada lunes. Preguntas cortas, sin tutor.</small></span><span class="sim-op-f">' + FL + '</span></a>' + '<h2 class="sim-h2 sim-h2-top">Sube de nivel</h2><p class="sim-nota" style="margin-top:-4px">Empieza en Calentamiento, entrena en Medio y cierra con el examen completo, que tiene la dificultad y el tiempo del examen real.</p>' +
+          '<section class="o-4">' + selArea + '<a class="sim-op sim-op-grande sim-op-liga" href="' + RUTA + '/liga/"><span class="sim-op-t"><span class="sim-op-tag">Modo juego</span><b>Liga semanal</b><small id="liga-lugar">Racha diaria, misiones, logros y un ranking que se reinicia cada lunes. Preguntas cortas, sin tutor.</small></span><span class="sim-op-f">' + FL + '</span></a>' + '<h2 class="sim-h2 sim-h2-top">Sube de nivel</h2><p class="sim-nota" style="margin-top:-4px">Empieza en Calentamiento, entrena en Medio y cierra con el examen completo, que tiene la dificultad y el tiempo del examen real.</p>' +
           (!puedePracticar() ? tarjetaPlan('practica', 'Llega al examen con práctica de sobra') : '') +
           (puedePracticar() && hayCal ? nivel({ modo: 'calentamiento', clase: '', tag: 'n1', n: 'Nivel 1', cuenta: ic, titulo: 'Calentamiento', que: 'Para agarrar ritmo con preguntas básicas e intermedias.', datos: caR + ' preguntas · ' + caM + ' min · con tutor' }) : '') +
           (puedePracticar() ? nivel({ modo: 'completo', clase: '', tag: 'n2', n: 'Nivel 2', cuenta: it, extra: YO.intentoExtra, id: 'b-comprar', titulo: 'Medio', que: 'Más corto que el examen, con casi todas las preguntas difíciles.', datos: totalR + ' preguntas · ' + totalM + ' min · con tutor' }) : '') +
@@ -543,6 +543,7 @@
     conectarManada();
     precargarManada();
     pintarMisSims();
+    pintarLugar();
     if (!tourVisto && !leer(K_TOUR)) { tourVisto = true; setTimeout(function () { if (document.querySelector('.sim-hola')) recorrido(); }, 700); }
   }
   // Vuelve a pintar el inicio sin perder el lugar en la página (al cambiar meta o universidad) y deja el foco donde estaba
@@ -820,6 +821,18 @@
     return Number(m[3]) + ' ' + ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][Number(m[2]) - 1];
   }
   // Inicio: solo si tiene más de uno, una franja para brincar entre ellos
+  // Tu lugar de la semana en la manada, en la tarjeta «Liga semanal» (si falla, se queda el texto de siempre)
+  var LUGAR = null;
+  function textoLugar(m) {
+    if (!m || !m.lugar) return 'Juega una ronda y entra al ranking de la semana. Racha diaria, misiones y logros.';
+    return 'Vas <b class="sim-lugar">' + m.lugar + '.º</b> de la semana en la manada. ' + (m.rival ? 'Te faltan ' + m.rival.faltan + ' XP para pasar a ' + esc(m.rival.n) + '.' : 'Nadie va arriba de ti.');
+  }
+  function pintarLugar() {
+    var poner = function () { var e = document.getElementById('liga-lugar'); if (e && LUGAR) e.innerHTML = textoLugar(LUGAR); };
+    if (LUGAR) return poner();
+    fetch('/api/liga/lugar', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ app: APP }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (m) { if (m) { LUGAR = m; poner(); } }).catch(function () { });
+  }
   function pintarMisSims() {
     misSims(function (l) {
       var caja = document.getElementById('mis-sims'); if (!caja || l.length < 2) return;
