@@ -47,8 +47,8 @@ const TEMAS = [
     dice: { '/tienda/vuelve/': [/Apple Wallet/, /No manda WhatsApp/], '/tienda/agenda/': [/todavía no manda WhatsApp automáticos/, /lo mandas tú/],
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 19,
-    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|cms\/uploads\/attachment\/file\/(1047249|1041076)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx)\//,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 20,
+    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|cms\/uploads\/attachment\/file\/(1047249|1041076)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/learn/camino/como-elegir-carrera/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
       'como-hacer-tu-cv-sin-experiencia': '/voluntariado/', 'como-hacer-una-carta-de-motivos-para-una-beca': 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta',
@@ -58,7 +58,8 @@ const TEMAS = [
       'llave-mx-como-crearla': '/learn/herramientas/reducir-peso/', 'cartilla-servicio-militar': '/voluntariado/',
       'curp-biometrica': '/learn/herramientas/reducir-peso/',
       'seguro-imss-para-estudiantes': '/learn/herramientas/foto-tramites/', 'renovar-ine-2026': '/voluntariado/',
-      'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/' },
+      'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
+      'como-escribir-un-correo-formal': '/voluntariado/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/learn/herramientas/reducir-peso/': [/no pide cuenta/, /no se sube a Vorka/, /no hace el registro por ti/],
@@ -289,5 +290,25 @@ describe('Vorka Learn › Elegir tu camino: la aritmética de la guía de entrev
     // El rango pedido rodea el promedio
     expect(12000).toBeLessThanOrEqual(12200); expect(12500).toBeGreaterThanOrEqual(12200);
     for (const txt of ['$11,500 + $12,000 + $12,000 + $12,500 + $13,000 = <b>$61,000</b>', '$61,000 ÷ 5 = <b>$12,200</b>', '<b>de $12,000 a $12,500</b>']) expect(t).toContain(txt);
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: las plantillas del correo formal', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'como-escribir-un-correo-formal');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('cada plantilla trae asunto, saludo con dos puntos (nunca coma) y firma', () => {
+    const cajas = t.split('<div class="gu-caja">').slice(1).filter(c => c.includes('<b>Asunto:</b>'));
+    expect(cajas.length).toBeGreaterThanOrEqual(6);
+    for (const c of cajas) {
+      const saludo = c.match(/<p>(Estimad[oa][^<]*)<\/p>/);
+      expect(saludo, c.slice(0, 80)).not.toBeNull();
+      expect(saludo[1].endsWith(':'), saludo[1]).toBe(true);
+      expect(c).toContain('[Nombre completo]');
+    }
+    expect(t).not.toMatch(/«Estimad[oa][^»]*,»/);
+  });
+  it('cita los artículos de la Ley Federal del Trabajo que usa', () => {
+    for (const art of ['artículo 47, fracción X', 'artículo 42, fracción II', 'artículo 76', 'artículo 78', 'artículo 81']) expect(t).toContain(art);
+    expect(x.fuentes.map(f => f.url)).toContain('https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf');
   });
 });
