@@ -157,7 +157,13 @@ describe('retos 1 a 1', () => {
   it('la pantalla de la comunidad trae los retos y su script es válido', async () => {
     const ana = await comprar('Ana López');
     const html = await (await pedir('/simulador-paa/liga/comunidad/', null, ana)).text();
-    const js = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('cajaRetos'));
+    // El código de la liga ya no va dentro de la página: se baja aparte con versión y se queda en caché
+    const src = html.match(/<script src="([^"]*\/liga\.js\?v=[^"]+)"/)[1];
+    expect(html).toMatch(/<link rel="stylesheet" href="[^"]*\/liga\.css\?v=/);
+    const r = await pedir(src, null, ana);
+    expect(r.headers.get('cache-control')).toContain('immutable');
+    const js = await r.text();
+    expect(js).toContain('cajaRetos');
     expect(js).toBeTruthy();
     expect(() => new Function(js)).not.toThrow();
     expect(js).toContain("api('retar'");

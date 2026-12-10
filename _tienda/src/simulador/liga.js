@@ -755,8 +755,8 @@ export async function paginaLiga(env, sim, req, vista = 'jugar') {
     const solo = compra.soloLiga ? `<p class="lg-chico lg-solo">Tienes la Liga sola: juegas con las preguntas de tu ${esc(g.examen)}, sin los simulacros ni el tutor. <a href="${RUTA}/?plan=paquete#comprar">Volver a comprar el simulador completo</a></p>` : '';
     // Dentro de la app del simulador: mismo encabezado y barra de abajo (Estudiar · Jugar · Comunidad)
     return sim.paginaApp({ titulo: com ? 'Comunidad' : 'Jugar', tab: com ? 'comunidad' : 'jugar', soloLiga: compra.soloLiga,
-      head: `<style>${CSS}</style>`,
-      script: `window.LG=${JSON.stringify(datos).replace(/</g, '\\u003c')};${JS}`,
+      head: `<link rel="stylesheet" href="${RUTA}/liga.css?v=${V_LIGA.css}">`,
+      script: `window.LG=${JSON.stringify(datos).replace(/</g, '\\u003c')};`, scriptSrc: `${RUTA}/liga.js?v=${V_LIGA.js}`,
       cuerpo: `<div class="lg lg-en-app" style="--pm0:${color}">
   <h1 class="lg-titulo">${com ? 'Comunidad' : 'Jugar'}<small>${com ? `Quienes estudian el ${esc(g.examen)} y salas por materia` : `Liga semanal del ${esc(g.examen)}`}</small></h1>
   ${solo}
@@ -1042,27 +1042,28 @@ if(p.nivel){aviso('flecha','Subiste a nivel '+p.nivel.ahora,'Sigue así.','morad
 const faltan=c=>{const ms=c-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return d>0?d+' d '+h+' h':Math.max(h,0)+' h'};
 const hora=ms=>new Date(ms).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit',timeZone:'America/Mexico_City'});
 const caja=$('#lg-app');let E=null,vista='grupo';
-const pinta=(...n)=>{caja.textContent='';n.forEach(x=>caja.append(x))};
+const KF='lg_foto_'+D.app+'_'+D.vista,foto=()=>{try{sessionStorage.setItem(KF,caja.innerHTML)}catch(e){}};
+const pinta=(...n)=>{caja.textContent='';caja.inert=false;caja.classList.remove('lg-previa');n.forEach(x=>caja.append(x))};
 const subir=()=>{const y=caja.getBoundingClientRect().top+scrollY-84;if(Math.abs(scrollY-y)>40)window.scrollTo({top:y,behavior:quieto?'auto':'smooth'})};
 const barra=(va,de,clase)=>{const b=el('div','lg-barra '+(clase||''));const i=el('i');i.style.width=Math.min(100,de?va/de*100:0)+'%';b.append(i);return b};
 const tabla=(filas,ex)=>{const ol=el('ol','lg-tabla');filas.forEach(f=>{const li=el('li',(f.yo?'yo ':'')+(f.zona||''));li.append(el('span','k',String(f.k)));const n=el('span','n');n.append(el('span','nm',f.n));const sub=[ex?f.ex:f.div,f.lv?'Nivel '+f.lv:'',f.t].filter(Boolean).join(' · ');if(sub)n.append(el('small','',sub));li.append(n,el('span','x',f.xp+' XP'));ol.append(li)});return ol};
-function comunidad(){api('comunidad').then(pintaCom).catch(x=>pinta(el('p','lg-err',x.message)))}
+function comunidad(){api('comunidad').then(C=>{pintaCom(C);foto()}).catch(x=>pinta(el('p','lg-err',x.message)))}
 function pintaCom(C){const c=el('div','lg-panel lg-com');
 const tot=Object.values(C.recibidas).reduce((a,b)=>a+b,0);
 if(tot){const b=el('div','lg-banner lg-recib');b.append(el('span','lg-emo',Object.entries(C.recibidas).map(([k,n])=>C.reacciones[k]+' '+n).join('   ')),el('span','','Hoy te mandaron ánimo '+(tot===1?'1 vez':tot+' veces')+'.'));c.append(b)}
-c.append(cajaRetos(C.retos));
+const rz=cajaRetos(C.retos),hayRetos=C.retos.paraMi.length>0;if(hayRetos)c.append(rz);
 const hz=el('div','lg-caja lg-hoy');const hh=el('div','lg-h');hh.append(el('h2','','Hoy en la manada'),el('small','',C.hoy.length>=10?C.hoy.length+' personas':''));hz.append(hh);
-hz.append(el('p','lg-chico','Quienes ya jugaron hoy en cualquier simulador de Vorka. Mándales ánimo: una reacción al día a cada quien.'));
+hz.append(el('p','lg-chico','Quienes ya jugaron hoy. Mándales ánimo con una reacción.'));
 if(!C.hoy.length){const b=el('a','btn acento lg-bt','Sé la primera persona de hoy');b.href=D.ruta+'/liga/';hz.append(b)}
 const ul=el('ul','lg-gente');C.hoy.forEach(f=>{const li=el('li',f.yo?'yo':'');const i=el('img','lobo');i.src=f.img;i.alt='';i.width=46;i.height=46;i.loading='lazy';const t=el('div','lg-quien');t.append(el('b','',f.n+(f.yo?' (tú)':'')),el('small','',['Nivel '+f.lv,f.racha?'racha de '+f.racha+(f.racha===1?' día':' días'):''].filter(Boolean).join(' · ')));li.append(i,t);
 if(!f.yo){const rs=el('div','lg-reac');Object.entries(C.reacciones).forEach(([k,e])=>{const b=el('button',f.reaccion===k?'si':'',e);b.type='button';b.setAttribute('aria-label','Mandar '+e+' a '+f.n);b.disabled=!!f.reaccion;b.onclick=()=>{[...rs.children].forEach(x=>x.disabled=true);api('reaccion',{para:f.id,tipo:k}).then(()=>{b.classList.add('si');f.reaccion=k;S.bien();vibra(20)}).catch(x=>{aviso('x','No se mandó',x.message);if(!/ya le mandaste/.test(x.message))[...rs.children].forEach(y=>y.disabled=false)})};rs.append(b)});li.append(rs)}
 ul.append(li)});hz.append(ul);c.append(hz);
 const sz=el('div','lg-caja lg-salas');const sh=el('div','lg-h');sh.append(el('h2','','Salas por materia'),el('small','','Se reinician el lunes'));sz.append(sh);
-sz.append(el('p','lg-chico','Cada sala junta a quienes estudian esa materia en todos los simuladores de Vorka. Tú juegas siempre con las preguntas de tu simulador '+C.examen+' y por eso solo ves las salas de sus materias. Tu XP de esa materia cuenta en la tabla de la sala.'));
+sz.append(el('p','lg-chico','Compite por materia con quienes estudian lo mismo, con las preguntas de tu '+C.examen+'.'));
 C.salas.forEach(s=>{const b=el('button','lg-sala'+(s.recomendada?' rec':''));b.type='button';const tt=el('div');if(s.recomendada)tt.append(el('span','lg-tag','Te recomendamos'));tt.append(el('b','',s.nombre));
 tt.append(el('small','',[s.jugadores>=10?s.jugadores+' personas esta semana':s.jugadores?'Activa esta semana':'Estrénala esta semana',s.hoy>=10?s.hoy+' hoy':'',s.xp?'tú: '+s.xp+' XP':''].filter(Boolean).join(' · ')));
 const hs=el('div','lg-huellas');for(let k=0;k<5;k++)hs.append(ico('huella',k<s.huellas?'si':''));b.append(tt,hs);b.onclick=()=>sala(s,b);sz.append(b)});
-c.append(sz);pinta(c)}
+c.append(sz);if(!hayRetos){c.append(rz);plegar(rz,'Retos 1 a 1',C.retos.ganados?(C.retos.ganados===1?'Has ganado 1':'Has ganado '+C.retos.ganados):'Reta a alguien desde una sala')}pinta(c)}
 function cajaRetos(R){const z=el('div','lg-caja lg-retos');const h=el('div','lg-h');h.append(el('h2','','Retos 1 a 1'),el('small','',R.ganados?(R.ganados===1?'Has ganado 1':'Has ganado '+R.ganados):'10 preguntas por reto'));z.append(h);
 R.paraMi.forEach(x=>{const t=el('div','lg-reto nuevo');t.append(el('b','',x.rival+' ('+x.rivalEx+') te retó en '+x.sala));
  t.append(el('p','lg-chico','Sacó '+x.suyo+' de '+x.de+'. '+(x.rivalEx===x.miEx?'Te tocan las mismas preguntas.':'Tú contestas preguntas de '+x.sala+' de tu simulador '+x.miEx+'.')+' Vence en '+faltan(x.vence)+'.'));
@@ -1090,7 +1091,7 @@ else c.append(el('p','lg-chico','Nadie ha jugado esta sala esta semana. Si entre
 if(j.tabla.some(f=>!f.yo))c.append(el('p','lg-chico','Toca «Retar» para un duelo de 10 preguntas de '+j.sala.nombre+'. Cada quien contesta con su simulador.'));
 c.append(el('p','lg-chico lg-tuyo','Entrenas con tu simulador '+D.examen+':'));
 j.secs.forEach(m=>{const b=el('a','btn acento lg-bt','Entrenar '+m.nombre);b.href=D.ruta+'/liga/?jugar=materia&sec='+encodeURIComponent(m.id);c.append(b)});hoja(c)}).catch(x=>{bt.disabled=false;aviso('x','No se pudo abrir la sala',x.message)})}
-function cargar(){api('estado').then(j=>{E=j;panel();const q=new URLSearchParams(location.search);if(q.get('jugar')==='materia'&&q.get('sec')){history.replaceState(null,'',location.pathname);jugar('materia',q.get('sec'))}}).catch(x=>pinta(el('p','lg-err',x.message)))}
+function cargar(){api('estado').then(j=>{E=j;panel();foto();const q=new URLSearchParams(location.search);if(q.get('jugar')==='materia'&&q.get('sec')){history.replaceState(null,'',location.pathname);jugar('materia',q.get('sec'))}}).catch(x=>pinta(el('p','lg-err',x.message)))}
 // ---------- panel ----------
 function chip(icono,valor,etiqueta,clase){const c=el('div','lg-chip '+(clase||''));c.title=etiqueta;c.append(ico(icono),el('b','',String(valor)));c.append(el('span','vh',etiqueta));return c}
 function panel(){const c=el('div','lg-panel'),R=E.racha;
@@ -1112,7 +1113,7 @@ const M=E.manada||{},lu=el('div','lg-caja lg-lugar'),lv=el('button','lg-ver');lv
 const lt=el('div');lt.append(el('small','','Tu lugar de la semana'),el('span','',M.lugar?(M.rival?'Te faltan '+M.rival.faltan+' XP para pasar a '+M.rival.n+'.':'Vas en primer lugar. Que nadie te alcance.'):'Juega una ronda y entra al ranking.'));
 lv.append(el('b','lg-pos',M.lugar?M.lugar+'.º':'—'),lt);lv.setAttribute('aria-label','Ver el ranking');lu.append(lv);
 const pr=el('button','lg-presume');pr.type='button';pr.append(ico('compartir'),'Presumir');pr.onclick=()=>presumir({});lu.append(pr);
-lv.onclick=()=>{const b=document.querySelector('.lg-tabs [data-v=todos]');if(b)b.click();const l=document.querySelector('.lg-liga');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})};c.append(lu);
+lv.onclick=()=>{const b=document.querySelector('.lg-tabs [data-v=todos]');if(b)b.click();const l=document.querySelector('.lg-liga');if(l){const d=l.closest('details');if(d)d.open=true;l.scrollIntoView({behavior:'smooth',block:'start'})}};c.append(lu);
 // Racha
 const rc=el('div','lg-caja lg-racha');const cab=el('div','lg-cab');cab.append(img(R.hecha?'festejo':R.racha?'feliz':'tranquilo'));const t=el('div');
 const falta=Math.max(0,E.meta-E.xpHoy);
@@ -1154,7 +1155,20 @@ if(E.jugador.titulo)lo.append(el('p','lg-chico','Tu título en el ranking: '+((E
 // Pie
 const cn=el('button','lg-salir','Cambiar mi nombre');cn.type='button';cn.onclick=()=>nombre(c,cn);
 const sal=el('button','lg-salir',E.jugador.oculto?'Volver a aparecer en las tablas':'No aparecer en las tablas');sal.type='button';sal.onclick=()=>{if(!E.jugador.oculto&&!confirm('Tu nombre dejará de verse en las tablas de los demás. Puedes seguir jugando.'))return;api('salir',{volver:!!E.jugador.oculto}).then(cargar)};
-const pie=el('div','lg-pie');pie.append(cn,sal);if(E.jugador.oculto)pie.append(el('p','lg-chico','Ahora no apareces en las tablas de los demás.'));c.append(pie);pinta(c)}
+const pie=el('div','lg-pie');pie.append(cn,sal);if(E.jugador.oculto)pie.append(el('p','lg-chico','Ahora no apareces en las tablas de los demás.'));c.append(pie);calmar(c,{rc,mo,mi,lg,dm,lo});pinta(c)}
+// Pantalla calmada (dic 2026): una acción principal («Jugar ronda» dentro de tu racha de hoy), modos en mosaico y lo demás plegado
+function plegar(nodo,titulo,sub,abierto){const d=el('details','lg-plg');if(abierto)d.open=true;const s=el('summary'),t=el('span');t.append(el('b','',titulo));if(sub)t.append(el('small','',sub));s.append(t,el('i','lg-plg-f','›'));d.append(s);nodo.replaceWith(d);d.append(nodo);return d}
+function calmar(c,x){const M=E.manada||{};
+ x.rc.classList.add('lg-hoyj');const bj=el('button','lg-jugar','Jugar ronda');bj.type='button';bj.onclick=()=>jugar('clasica',null,bj);x.rc.append(bj);
+ const tope=c.querySelector('.lg-tope');if(tope)x.rc.append(tope);
+ const cl=x.mo.querySelector('.lg-modo.clasica');if(cl)cl.remove();
+ const lu=c.querySelector('.lg-lugar');if(lu)c.insertBefore(x.rc,lu);
+ const mh=el('h2','lg-sub','Otros modos');c.insertBefore(mh,x.mo);
+ plegar(x.lg,'Tu grupo de la semana','División '+E.divisionNombre+(E.lugar?' · vas '+E.lugar+'.º':'')+' · se reinicia en '+faltan(E.cierre));
+ plegar(x.dm,'Tus materias',E.materias.filter(m=>!m.siguiente).length+' de '+E.materias.length+' dominadas');
+ const ganados=E.logros.reduce((s,l)=>s+l.nivel,0),total=E.logros.reduce((s,l)=>s+l.de,0);plegar(x.lo,'Logros',ganados+' de '+total);
+ // En compu, dos columnas: jugar a la izquierda; tu lugar, misiones y lo demás a la derecha (en celular las columnas no existen)
+ const cols=el('div','lg-cols'),a=el('div','lg-col a'),b=el('div','lg-col b');x.rc.before(cols);a.append(x.rc,mh,x.mo);[lu,x.mi,...c.querySelectorAll(':scope > .lg-plg'),c.querySelector(':scope > .lg-pie')].forEach(n=>n&&b.append(n));cols.append(a,b)}
 function renovar(){const R=D.renovar,c=el('div','lg-renov');c.append(el('h2','','Sigue en la manada'),el('p','lg-chico',R.liga?'Renueva solo la Liga por 6 meses más: modo juego, misiones, logros y ranking. Tu racha, tu nivel y tus logros siguen contigo. No incluye los simulacros ni el tutor.':'Vuelve a comprar el simulador con este mismo correo y tu racha, tu nivel y tus logros siguen contigo.'));
 if(R.liga){const t=el('label','lg-term'),k=el('input');k.type='checkbox';const l=el('a','','términos');l.href='/legal/terminos/';l.target='_blank';l.rel='noopener';t.append(k,document.createTextNode(' Acepto los '),l);const er=el('p','lg-err');er.setAttribute('role','alert');er.hidden=true;const b=el('button','btn acento lg-bt','Renovar la Liga · '+R.liga.precio);b.type='button';
 b.onclick=()=>{if(!k.checked){er.textContent='Acepta los términos para continuar.';er.hidden=false;return}er.hidden=true;b.disabled=true;b.textContent='Abriendo el pago…';fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{slug:R.liga.slug,cantidad:1}],nombre:R.nombre||'Estudiante',email:R.email,terminos:true})}).then(r=>r.json().then(d=>{if(!r.ok||!d.url)throw new Error(d.error||'No pudimos abrir el pago.');location.href=d.url})).catch(x=>{er.textContent=x.message;er.hidden=false;b.disabled=false;b.textContent='Renovar la Liga · '+R.liga.precio})};c.append(t,er,b)}
@@ -1274,4 +1288,14 @@ const v=el('button','btn '+(t.reto?'acento':'blanco')+' lg-bt',D.vista==='comuni
 if(t.reto)z.append(v);else{const otra=el('button','btn acento lg-bt',agu?'Intentar otra vez':esc?'Otra Escalera':'Otra '+(rel?'ronda Relámpago':'ronda'));otra.onclick=()=>jugar(r.modo,sec,otra);z.append(otra,v)}
  pinta(z);subir();S.fin();if(grande)setTimeout(confeti,250)};
 una()}
+try{const f=!location.search&&sessionStorage.getItem(KF);if(f){caja.innerHTML=f;caja.inert=true;caja.classList.add('lg-previa')}}catch(e){}
 if(D.vista==='comunidad')comunidad();else cargar()})();`;
+
+// Código y estilos de Jugar/Comunidad como archivos aparte con caché larga (antes iban dentro de cada página: ~70 KB por visita)
+const huella = t => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h.toString(36); };
+export const V_LIGA = { js: huella(JS), css: huella(CSS) };
+export function archivoLiga(tipo) {
+  const js = tipo === 'js';
+  return new Response(js ? JS : CSS, { headers: { 'content-type': js ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8',
+    'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
+}
