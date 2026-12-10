@@ -129,7 +129,7 @@ describe('simulador ágil', () => {
     expect(APP_JS).toContain("'_recorrido'");
     expect(APP_JS).toContain('guardar(K_TOUR, 1)');
     expect(APP_JS).toContain("id: 'pf-tour'");
-    for (const x of ['.sim-manada', '.sim-meta', '#b-temas', '#b-perfil', 'Empezar a practicar']) expect(APP_JS, x).toContain(x);
+    for (const x of ['.sim-stats', '.sim-ruta-hero', '#acc-meta summary', 'b-hoy-leccion', '#b-perfil', 'Empezar a practicar']) expect(APP_JS, x).toContain(x);
     expect(APP_CSS).toContain('.sim-tour-luz');
   });
 
