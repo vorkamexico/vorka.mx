@@ -1225,3 +1225,70 @@ body.sim:has(.sim-leccion) .sim-tabs { display: none; }
 .sim-nodo-b { color: var(--fg); border-color: var(--pc); }
 .sim-q-cab .sim-tema { display: inline-block; width: auto; padding: 4px 12px; border: 0; border-radius: 999px; background: var(--morado-suave); color: var(--morado); font-size: 13px; font-weight: 700; }
 .sim-q:not(.con-texto) .sim-q-top, .sim-q:not(.con-texto) .sim-q-cab, .sim-leccion .sim-q-top { max-width: 720px; margin-left: auto; margin-right: auto; }
+
+/* ---------- Paleta de juego (dic 2026): colores vivos y con significado fijo ----------
+   morado = acción y marca · verde = acierto y avance · coral = error · oro = dominado/logro · azul y naranja = partes.
+   Cada color trae su sombra (el borde de abajo que lo hace «botón»). Texto blanco ≥ 3:1 en letra grande (WCAG). */
+:root[data-sim] {
+  --j-morado: #8B45E8; --j-morado-s: #6A2FC0; --j-morado-t: #F3ECFD;
+  --j-azul: #0B7FC7; --j-azul-s: #075E94;
+  --j-verde: #14894A; --j-verde-s: #0D6635; --j-verde-v: #3DBE5A; --j-verde-t: #E6F7EC;
+  --j-naranja: #C85A08; --j-naranja-s: #93420A;
+  --j-rojo: #D93A3A; --j-rojo-s: #A82626; --j-rojo-t: #FDECEC;
+  --j-oro: #F2B01E; --j-oro-s: #C48A0C; --j-oro-tx: #3A2500;
+}
+:root[data-sim][data-tema="oscuro"] { --j-morado-t: rgba(139, 69, 232, .18); --j-verde-t: rgba(61, 190, 90, .14); --j-rojo-t: rgba(217, 58, 58, .16); }
+
+/* Partes del camino */
+.sim-parte.p0 { --pc: var(--j-morado); --pc2: var(--j-morado-s); }
+.sim-parte.p1 { --pc: var(--j-azul); --pc2: var(--j-azul-s); }
+.sim-parte.p2 { --pc: var(--j-verde); --pc2: var(--j-verde-s); }
+.sim-parte.p3 { --pc: var(--j-naranja); --pc2: var(--j-naranja-s); }
+.sim-parte-cab { background: var(--pc); box-shadow: 0 5px 0 var(--pc2); }
+.sim-parte-cab small, .sim-parte-cab span { opacity: 1; color: rgba(255, 255, 255, .92); }
+/* Nodos: todos llevan el color de su parte (nada gris: todas las lecciones están abiertas) */
+.sim-nodo button, .sim-nodo.e-practicado button { background: var(--pc); color: #fff; box-shadow: 0 7px 0 var(--pc2); }
+.sim-nodo.e-nuevo button { background: color-mix(in srgb, var(--pc) 78%, #fff); }
+:root[data-sim][data-tema="oscuro"] .sim-nodo.e-nuevo button { background: color-mix(in srgb, var(--pc) 70%, #141216); }
+.sim-nodo.e-practicado button { box-shadow: 0 7px 0 var(--pc2), inset 0 0 0 5px rgba(255, 255, 255, .35); }
+.sim-nodo.e-dominado button { background: var(--j-oro); color: var(--j-oro-tx); box-shadow: 0 7px 0 var(--j-oro-s); }
+.sim-nodo.sig button { width: 84px; height: 78px; background: var(--pc); }
+.sim-nodo button:active { box-shadow: 0 2px 0 var(--pc2); }
+.sim-nodo.e-dominado button:active { box-shadow: 0 2px 0 var(--j-oro-s); }
+.sim-nodo-b { color: #fff; background: var(--pc); border-color: var(--pc); box-shadow: 0 3px 0 var(--pc2); }
+.sim-nodo-n { color: var(--fg); }
+.sim-cam-tabs button.sel { border-color: var(--j-morado); color: #fff; background: var(--j-morado); box-shadow: none; border-bottom-color: var(--j-morado-s); }
+
+/* Pregunta: avance en verde, selección en morado, acierto verde, error coral */
+.sim-q-top .sim-prog span, .sim-leccion .sim-prog span { background: var(--j-verde-v); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .14), inset 0 3px 0 rgba(255, 255, 255, .35); }
+.sim-q .sim-opc.sel { border-color: var(--j-morado); background: var(--j-morado-t); }
+.sim-q .sim-opc.sel .sim-letra { background: var(--j-morado); border-color: var(--j-morado); }
+.sim-q .sim-opc.correcta { border-color: var(--j-verde-v); background: var(--j-verde-t); }
+.sim-q .sim-opc.correcta .sim-letra { background: var(--j-verde-v); border-color: var(--j-verde-v); color: #fff; }
+.sim-q .sim-opc.correcta .sim-marca { color: var(--j-verde-v); }
+.sim-q .sim-opc.mal, :root[data-sim][data-tema="oscuro"] .sim-q .sim-opc.mal { border-color: var(--j-rojo); background: var(--j-rojo-t); }
+.sim-q .sim-acc .btn, .sim-acc-fija .btn, .sim-q .sim-acc .btn.tinta, .sim-acc-fija .btn.tinta { background: var(--j-morado) !important; box-shadow: 0 4px 0 var(--j-morado-s); }
+/* Barra de abajo según cómo te fue (como en las apps de idiomas): verde si acertaste, coral si no */
+.sim-q:has(.sim-tutor.bien) .sim-acc { background: var(--j-verde-t); border-top-color: var(--j-verde-v); }
+.sim-q:has(.sim-tutor.bien) .sim-acc .btn { background: var(--j-verde) !important; box-shadow: 0 4px 0 var(--j-verde-s); }
+.sim-q:has(.sim-tutor.pista) .sim-acc, .sim-q:has(.sim-tutor.sol) .sim-acc { background: var(--j-rojo-t); border-top-color: var(--j-rojo); }
+.sim-q:has(.sim-tutor.pista) .sim-acc .btn:not(:disabled), .sim-q:has(.sim-tutor.sol) .sim-acc .btn { background: var(--j-rojo) !important; box-shadow: 0 4px 0 var(--j-rojo-s); }
+:root[data-sim][data-tema="oscuro"] .sim-q:has(.sim-tutor) .sim-acc { background-color: var(--bg); background-image: linear-gradient(var(--j-verde-t), var(--j-verde-t)); }
+:root[data-sim][data-tema="oscuro"] .sim-q:has(.sim-tutor.pista) .sim-acc, :root[data-sim][data-tema="oscuro"] .sim-q:has(.sim-tutor.sol) .sim-acc { background-image: linear-gradient(var(--j-rojo-t), var(--j-rojo-t)); }
+.sim-q .sim-tutor.bien { border: 2px solid var(--j-verde-v); background: var(--j-verde-t); }
+.sim-q .sim-tutor.pista, .sim-q .sim-tutor.sol { border: 2px solid var(--j-rojo); background: var(--j-rojo-t); }
+.sim-q .sim-tutor.bien b:first-child { color: var(--j-verde); }
+:root[data-sim][data-tema="oscuro"] .sim-q .sim-tutor.bien b:first-child { color: var(--j-verde-v); }
+.sim-q .sim-tema, .sim-q-cab .sim-tema { background: var(--j-morado-t); color: var(--j-morado); }
+:root[data-sim][data-tema="oscuro"] .sim-q-cab .sim-tema { color: #C9A2F5; }
+.sim-q .sim-seguidas { background: var(--j-naranja); color: #fff; }
+:root[data-sim][data-tema="oscuro"] .sim-nodo.e-nuevo button { background: color-mix(in srgb, var(--pc) 88%, #fff); }
+/* Primer error = pista: ámbar (segunda oportunidad, no castigo). Rojo solo si ya no se logró. */
+:root[data-sim] { --j-ambar-t: #FFF6E0; }
+:root[data-sim][data-tema="oscuro"] { --j-ambar-t: rgba(242, 176, 30, .13); }
+.sim-q .sim-tutor.pista, :root[data-sim][data-tema="oscuro"] .sim-q .sim-tutor.pista { border: 2px solid var(--j-oro); background: var(--j-ambar-t); }
+.sim-q:has(.sim-tutor.pista) .sim-acc { background: var(--j-ambar-t); border-top-color: var(--j-oro); }
+:root[data-sim][data-tema="oscuro"] .sim-q:has(.sim-tutor.pista) .sim-acc { background-image: linear-gradient(var(--j-ambar-t), var(--j-ambar-t)); }
+.sim-q:has(.sim-tutor.pista) .sim-acc .btn:not(:disabled) { background: var(--j-morado) !important; box-shadow: 0 4px 0 var(--j-morado-s); }
+:root[data-sim][data-tema="oscuro"] .sim-q .sim-tutor.sol { border-color: var(--j-rojo); background: var(--j-rojo-t); }
+.sim-q .sim-acc .btn:disabled, .sim-q .sim-acc .btn.tinta:disabled { background: var(--bg-3) !important; color: var(--fg-3) !important; box-shadow: 0 4px 0 var(--line-2) !important; }
