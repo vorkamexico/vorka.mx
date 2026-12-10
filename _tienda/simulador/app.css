@@ -351,6 +351,7 @@
 .sim-op-liga{text-decoration:none;color:#fff;background:#6b2a85;border-color:#6b2a85;margin-bottom:18px}
 .sim-op-liga:hover{background:#5a2270;border-color:#5a2270}
 .sim-op-liga small,.sim-op-liga .sim-op-f{color:rgba(255,255,255,.78)}
+.sim-op-liga .sim-lugar{color:#fff;font-size:1.25em;letter-spacing:-.02em}
 .sim-op-examen{border-color:var(--tinta,#141114);box-shadow:0 0 0 1px var(--tinta,#141114) inset}
 .sim-op-tag{display:inline-block;margin-bottom:6px;padding:3px 9px;border-radius:999px;background:#f3ecf6;color:#6b2a85;font-size:12px;font-weight:700;letter-spacing:.02em}
 .sim-fig{margin:4px 0 18px;padding:14px;border:1px solid #e7e5e7;border-radius:14px;background:#fff;color:#141114;display:flex;justify-content:center}

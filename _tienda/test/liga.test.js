@@ -298,6 +298,21 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     expect(e.todos).toHaveLength(10);
     expect(e.todos.some(x => x.yo)).toBe(true);
     expect(new Set(e.todos.map(x => x.k)).size).toBe(10);
+    // Tu lugar arriba: el mismo que en la tabla, y a quién alcanzas
+    const yo = e.todos.find(x => x.yo);
+    expect(e.manada.lugar).toBe(yo.k);
+    const arriba = e.todos.find(x => x.k === yo.k - 1);
+    if (arriba) expect(e.manada.rival).toEqual({ n: arriba.n, faltan: arriba.xp - yo.xp + 1 });
+    // Tarjeta del inicio del simulador
+    const l = await (await pedir('/api/liga/lugar', { app: 'simulador-paa' }, cookies[13])).json();
+    expect(l).toMatchObject({ lugar: yo.k, xp: yo.xp });
+    expect(JSON.stringify(l)).not.toMatch(/total|de \d+/);
+    // Al terminar una ronda te dice tu lugar nuevo
+    const { fin } = await jugar(cookies[0], { cuantas: 10, seg: 8, terminar: true });
+    expect(fin.manada.lugar).toBeGreaterThanOrEqual(1);
+    // Quien aún no juega: sin lugar
+    const nuevo = await comprar('Nuevo Z');
+    expect(await (await pedir('/api/liga/lugar', { app: 'simulador-paa' }, nuevo)).json()).toMatchObject({ lugar: null, rival: null });
   });
 
   it('cambiar el nombre, no aparecer en las tablas y moderar desde Vorka OS', async () => {
