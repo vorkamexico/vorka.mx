@@ -289,3 +289,19 @@ describe('temario en la página de venta y avance por sección en la app', () =>
     expect(APP_JS).toContain('temas dominados');
   });
 });
+
+describe('práctica por partes (camino)', () => {
+  const grupo = { id: 'mate', temas: ['a', 'b', 'c', 'd', 'e', 'f'].map(id => ({ id, nombre: 'Tema ' + id, total: 20 })) };
+  it('parte los temas de 4 en 4 y marca dominado, practicado, nuevo y cuál sigue', () => {
+    const c = L.caminoSeccion(grupo, { a: { ok: 3, total: 4 }, b: { ok: 1, total: 4 }, c: { ok: 2, total: 2 } }, 4);
+    expect(c.partes.map(p => p.temas.length)).toEqual([4, 2]);
+    expect(c.partes[0].temas.map(t => t.estado)).toEqual(['dominado', 'practicado', 'practicado', 'nuevo']);
+    expect(c.partes[0].dominados).toBe(1);
+    expect(c.siguiente).toBe('b');
+    expect(c).toMatchObject({ dominados: 1, total: 6 });
+  });
+  it('si domina todo, no hay siguiente', () => {
+    const agg = Object.fromEntries(grupo.temas.map(t => [t.id, { ok: 5, total: 5 }]));
+    expect(L.caminoSeccion(grupo, agg).siguiente).toBe(null);
+  });
+});
