@@ -1177,7 +1177,7 @@ async function dibujarPresume(o){const W=1080,H=1920,c=document.createElement('c
  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2a0f38');g.addColorStop(.55,'#5a2270');g.addColorStop(1,'#8a3aa8');x.fillStyle=g;x.fillRect(0,0,W,H);
  // destellos suaves
  x.fillStyle='rgba(255,255,255,.06)';[[160,330,230],[930,520,170],[880,1500,260],[120,1650,140]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});
- x.textAlign='center';x.fillStyle='#fbf6ee';x.font='600 44px '+F;const ex=String(D.examen||'');x.fillText('Simulador '+ex.charAt(0).toUpperCase()+ex.slice(1)+' · Liga',W/2,170);
+ x.textAlign='center';x.fillStyle='#fbf6ee';x.font='600 44px '+F;const ex=String(D.examen||'');x.fillText('Vorka Learn · Liga de '+ex.charAt(0).toUpperCase()+ex.slice(1),W/2,170);
  const t=o.ronda,anim=t?(t.perfecta||t.aciertos>=t.preguntas*0.7||(t.modo==='aguante'&&t.aciertos>=5)?'festejo':'feliz'):(E.racha.hecha?'festejo':'feliz');
  const im=await cargarImg((E&&E.lobo&&E.lobo.img?E.lobo.img:D.wolf)+anim+'.webp')||await cargarImg(D.wolf+anim+'.webp');
  x.fillStyle='rgba(251,246,238,.12)';x.beginPath();x.arc(W/2,640,330,0,7);x.fill();if(im)x.drawImage(im,W/2-300,340,600,600);
@@ -1193,7 +1193,7 @@ async function presumir(o){const c=el('div','lg-detalle');c.append(el('h2','','P
  let im=null;try{im=await dibujarPresume(o)}catch(e){}c.querySelector('.lg-cargando').remove();
  if(!im){c.append(el('p','lg-err','No pudimos armar la imagen. Intenta de nuevo.'));return}
  const blob=im.blob,url=im.url,pv=el('img','lg-tarjeta');pv.src=url;pv.alt='Tu tarjeta para compartir';c.append(pv);
- const texto=(frasePresume(o)[0])+' en la Liga del Simulador '+D.examen+' de Vorka. ¿Me alcanzas? '+location.origin+D.ruta+'/',f=new File([blob],'mi-liga-vorka.png',{type:'image/png'});
+ const texto=(frasePresume(o)[0])+' en la Liga de '+D.examen+' de Vorka Learn. ¿Me alcanzas? '+location.origin+D.ruta+'/',f=new File([blob],'mi-liga-vorka.png',{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){const b=el('button','btn acento lg-bt','Compartir');b.type='button';b.onclick=()=>navigator.share({files:[f],text:texto}).catch(()=>{});c.append(b)}
  const a=el('a','btn blanco lg-bt','Guardar imagen');a.href=url;a.download='mi-liga-vorka.png';c.append(a);
  const w=el('a','btn blanco lg-bt','Mandar por WhatsApp');w.href='https://wa.me/?text='+encodeURIComponent(texto);w.target='_blank';w.rel='noopener';c.append(w);
