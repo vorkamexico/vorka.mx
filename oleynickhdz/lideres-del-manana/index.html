@@ -943,6 +943,36 @@
   blockquote cite, .cta-wa-eyebrow, .cta-wa .k, .k { letter-spacing: 0 !important; text-transform: none !important; }
   .cta-wa-eyebrow::before { display: none !important; }
   .imp-txt .imp-nota { margin: 28px 0 0 !important; padding: 10px 12px; border-radius: 10px; background: #EFEDE6; color: #55524B; font-size: 11.5px !important; line-height: 1.5 !important; max-width: 525px !important; width: 100%; box-sizing: border-box; text-align: justify; }
+  /* Simulador PAA (11 dic 2026) */
+  .sm { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .sm-txt > p { margin: 20px 0 0; font-size: 1.05rem; line-height: 1.6; color: var(--ink-soft); max-width: 56ch; }
+  .sm-lista { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; }
+  .sm-lista li { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; border-top: 1px solid var(--rule); }
+  .sm-lista b { font-size: 16px; letter-spacing: -.015em; }
+  .sm-lista span { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  .sm-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 28px; }
+  .sm-b1 { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 750; font-size: 15.5px; }
+  .sm-b1 svg { width: 15px; height: 15px; }
+  .sm-ctas span { font-size: 14px; color: var(--muted); }
+  .sm-mas { margin: 18px 0 0; font-size: 14.5px; color: var(--muted); }
+  .sm-mas a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .sm-planes { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 26px; background: var(--paper-2); border: 1px solid var(--rule); }
+  .sm-planes h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.02em; }
+  .sm-plan { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 16px 18px; border-radius: 16px; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); transition: border-color .2s, transform .2s; }
+  .sm-plan:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .sm-plan.r { border-color: var(--accent); }
+  .sm-plan .et { grid-column: 1 / -1; justify-self: start; margin-bottom: 4px; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: #141414; font-size: 12px; font-weight: 700; }
+  .sm-plan b { font-size: 16px; }
+  .sm-plan .pr { font-size: 16px; font-weight: 800; }
+  .sm-plan .ds { grid-column: 1 / -1; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .sm-nota { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .mt-ses .para { color: #fff; font-weight: 600; }
+  .mt-ses ul { margin: 6px 0 0; padding: 0 0 0 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.5; color: rgba(245,245,240,.72); }
+  .mt-ses .ir { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; font-size: 15px; font-weight: 750; color: var(--accent); }
+  .mt-ses .ir svg { width: 14px; height: 14px; }
+  .mt-ses .nota { font-size: 12.5px; line-height: 1.45; color: rgba(245,245,240,.55); }
+  @media (max-width: 900px) { .sm { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .sm-lista { grid-template-columns: 1fr; } }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:wght@400;500;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -1002,8 +1032,8 @@
     <h1 id="ldm-t">Líderes<br><span>del Mañana.</span></h1>
     <p>Todo lo que necesitas para postularte a la beca del 100% del Tec de Monterrey: qué es, requisitos, fechas, pasos, simulador de la PAA y cómo preparar tu proyecto social conmigo.</p>
     <div class="pr-ctas">
-      <a class="pr-btn" href="#mentoria">Agenda tu asesoría</a>
-      <a class="pr-btn2" href="#proyecto">Guía para tu proyecto social →</a>
+      <a class="pr-btn" href="#mentoria">Elige tu sesión</a>
+      <a class="pr-btn2" href="#simulador">Simulacro PAA gratis →</a>
       <a class="pr-btn2" href="#grupo">Únete al grupo de aspirantes →</a>
     </div>
   </div>
@@ -1085,7 +1115,7 @@
     </div>
     <ol class="ldm-pasos">
       <li><h3>Registro en línea</h3><p>Crea tu cuenta, captura tus datos y completa las pruebas de preselección.</p><a href="https://preseleccionldm.tec.mx/formulario-pre-registro" target="_blank" rel="noopener">Ir al registro oficial →</a></li>
-      <li><h3>Admisión al Tec</h3><p>Presenta la PAA y obtén <strong>al menos 1,360 puntos</strong>. Entrega tu constancia con promedio de 90 o más y sé admitido en tu carrera.</p><a href="#recursos">Practica la PAA →</a></li>
+      <li><h3>Admisión al Tec</h3><p>Presenta la PAA y obtén <strong>al menos 1,360 puntos</strong>. Entrega tu constancia con promedio de 90 o más y sé admitido en tu carrera.</p><a href="#simulador">Practica la PAA →</a></li>
       <li><h3>Solicitud de beca</h3><p>Completa la solicitud de apoyos educativos y presenta el estudio socioeconómico del Tec, con el que se acredita que requieres el 100%.</p></li>
       <li><h3>Liderazgo social</h3><p>Entrega evidencias de tu participación en proyectos de impacto comunitario: fotos, reportes, testimonios o cifras comprobables.</p><a href="#proyecto">Cómo hacer tu proyecto social →</a></li>
     </ol>
@@ -1159,6 +1189,34 @@
     </div>
   </section>
 
+  <section class="section" id="simulador" aria-labelledby="h-sim">
+    <div class="sm">
+      <div class="sm-txt">
+        <div class="section-eyebrow">Simulador PAA</div>
+        <h2 class="section-title" id="h-sim">Tu meta: <em>1,360 puntos.</em></h2>
+        <p>La PAA es el paso que más gente deja fuera. Por eso hicimos en Vorka un simulador con preguntas tipo PAA de Lectura, Redacción, Matemáticas e Inglés, con cronómetro y un tutor que te enseña cuando te equivocas.</p>
+        <ul class="sm-lista">
+          <li><b>Exámenes como el real</b><span>2 exámenes completos de 175 reactivos con cronómetro, y simulacros con preguntas distintas en cada intento.</span></li>
+          <li><b>Un tutor que te enseña</b><span>Si fallas, Vorka Wolf te da una pista y otra oportunidad; si vuelves a fallar, la solución paso a paso.</span></li>
+          <li><b>Sabes cuánto te falta</b><span>Medidor de preparación de 0 a 100, tu resultado por sección y los temas que más te restan, con un botón para practicarlos.</span></li>
+          <li><b>Practicas diario</b><span>Armas tu lobito, llevas tu racha de días y vas ganando logros hasta el día del examen.</span></li>
+        </ul>
+        <div class="sm-ctas">
+          <a class="sm-b1" href="https://vorka.mx/simulador-paa/gratis/">Haz el simulacro gratis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <span>10 preguntas, sin cuenta y con resultado al instante.</span>
+        </div>
+        <p class="sm-mas"><a href="https://vorka.mx/simulador-paa/calculadora/">Calculadora de puntaje PAA</a> · <a href="https://vorka.mx/simulador-paa/tec-de-monterrey/">La PAA en el Tec de Monterrey</a></p>
+      </div>
+      <div class="sm-planes">
+        <h3>Elige tu plan</h3>
+        <a class="sm-plan r" href="https://vorka.mx/simulador-paa/#comprar"><span class="et">Recomendado</span><b>Completo</b><span class="pr">$379</span><span class="ds">Práctica sin límite con tutor y los 2 exámenes completos. 6 meses de acceso.</span></a>
+        <a class="sm-plan" href="https://vorka.mx/simulador-paa/#comprar"><b>Práctica</b><span class="pr">$199</span><span class="ds">Entrenas sin límite por sección y por tema, con tutor.</span></a>
+        <a class="sm-plan" href="https://vorka.mx/simulador-paa/#comprar"><b>Examen</b><span class="pr">$249</span><span class="ds">Solo medirte: 2 exámenes completos de 175 reactivos.</span></a>
+        <p class="sm-nota">Al terminar el simulacro gratis te damos 15 % de descuento por 2 horas. Pago único con tarjeta u OXXO.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="mentoria" aria-labelledby="h-ment">
     <div class="ldm-mentor mt-v2">
       <div class="mt-top">
@@ -1176,24 +1234,42 @@
       </div>
 
       <div class="mt-bloque">
-        <div class="mt-cab"><h3>Elige tu sesión</h3><span>Todas son en línea por Google Meet.</span></div>
+        <div class="mt-cab"><h3>¿Qué sesión es para ti?</h3><span>Todas son en línea por Google Meet. Si no sabes cuál, empieza por la Express.</span></div>
         <div class="mt-ses">
-          <div class="s r"><span class="et">Recomendada</span><b>Mentoría mensual</b><span class="pr">$900 al mes · 45 min</span><p>Te acompaño toda la convocatoria: proyecto, evidencias, PAA y fechas.</p></div>
-          <div class="s"><b>Asesoría Express</b><span class="pr">$300 · 20 min</span><p>Para una duda puntual o una revisión rápida de tu proyecto.</p></div>
-          <div class="s"><b>Consultoría</b><span class="pr">$1,400 · 60 min</span><p>Una sesión larga para revisar a fondo tu proyecto y tu postulación.</p></div>
+          <div class="s">
+            <b>Asesoría Express</b><span class="pr">$300 · 20 min</span>
+            <p class="para">Es para ti si tienes una duda concreta o quieres saber si vas bien.</p>
+            <ul><li>Resuelvo tu duda directo: si te conviene la beca, cómo va tu proyecto o qué hacer primero.</li><li>Al terminar te mando las notas con lo que acordamos.</li></ul>
+            <a class="ir" href="https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=ldm" target="_blank" rel="noopener">Agendar Express <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+          <div class="s r">
+            <span class="et">La más completa para aspirantes</span>
+            <b>Mentoría mensual</b><span class="pr">$900 al mes · 45 min</span>
+            <p class="para">Es para ti si vas a postularte en esta convocatoria y quieres que te acompañe hasta el cierre.</p>
+            <ul><li>Diagnóstico y plan para tu postulación.</li><li>Una sesión al mes, y WhatsApp directo conmigo entre sesiones.</li><li>Revisamos tu proyecto social, tus evidencias y tu plan para la PAA.</li><li>Tu portal para ver tus avances y tus sesiones.</li></ul>
+            <a class="ir" href="https://os.vorka.mx/agendar/oleynickhdz?s=mentoria&amp;o=ldm" target="_blank" rel="noopener">Agendar mentoría <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <span class="nota">Sin contrato largo: después del primer mes puedes pagar $450 cada quincena.</span>
+          </div>
+          <div class="s">
+            <b>Consultoría</b><span class="pr">$1,400 · 60 min</span>
+            <p class="para">Es para ti si ya tienes todo armado y quieres una revisión a fondo en una sola sesión.</p>
+            <ul><li>Revisamos completos tu proyecto, tus evidencias y tu postulación.</li><li>Te llevas un documento con los siguientes pasos.</li></ul>
+            <a class="ir" href="https://os.vorka.mx/agendar/oleynickhdz?s=consultoria&amp;o=ldm" target="_blank" rel="noopener">Agendar consultoría <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <span class="nota">¿Ya eres becario o egresado de Líderes del Mañana? Tu consultoría cuesta $600: elige esa opción en la agenda.</span>
+          </div>
         </div>
       </div>
 
       <div class="mt-bloque">
         <div class="mt-cab"><h3>Cómo agendar</h3></div>
         <ol class="mt-pasos">
-          <li><b>Entra a mi agenda</b><span>Con el botón de abajo, elige tu sesión.</span></li>
+          <li><b>Entra a mi agenda</b><span>Con el botón de la sesión que elegiste.</span></li>
           <li><b>Elige día y hora</b><span>De lunes a viernes, con al menos 48 horas de anticipación.</span></li>
           <li><b>Paga y sube tu comprobante</b><span>Te apartamos el horario 12 horas mientras haces tu transferencia.</span></li>
           <li><b>Contesta el cuestionario</b><span>Al validar tu pago te llega la confirmación con tu enlace de Google Meet.</span></li>
         </ol>
         <div class="mt-cta">
-          <a class="ldm-btn" href="https://os.vorka.mx/agendar/oleynickhdz" target="_blank" rel="noopener">Agendar mi asesoría <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a class="ldm-btn" href="https://os.vorka.mx/agendar/oleynickhdz" target="_blank" rel="noopener">Ver todos los horarios <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
           <span>os.vorka.mx/agendar/oleynickhdz</span>
         </div>
       </div>
@@ -1231,16 +1307,12 @@
         </div>
       </div>
       <div class="ldm-recursos">
-        <div class="ldm-rec sim">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-          <span class="chip">Meta: 1,360 puntos</span>
-          <h3>Simulador de la PAA</h3>
-          <p>Practica con reactivos tipo PAA y conoce tu puntaje estimado. Empieza con el diagnóstico gratis.</p>
-          <div class="ldm-sim-links">
-            <a class="ir" href="https://vorka.mx/simulador-paa/#probar">Prueba 3 preguntas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-            <a class="ir" href="https://vorka.mx/simulador-paa/tec-de-monterrey/">PAA para el Tec <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-          </div>
-        </div>
+        <a class="ldm-rec sim" href="https://www.tiktok.com/@oleynickhdz" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4c.5 2.5 2.5 4 5 4"/></svg></span>
+          <h3>Serie «Rumbo a Líderes del Mañana»</h3>
+          <p>En TikTok explico paso a paso la convocatoria: requisitos, PAA, solicitud de beca y tu proyecto social.</p>
+          <span class="ir">Ver la serie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
         <a class="ldm-rec canal" href="https://whatsapp.com/channel/0029VbD5YC8It5rygL3EpD46" target="_blank" rel="noopener">
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></span>
           <h3>Canal informativo</h3>
