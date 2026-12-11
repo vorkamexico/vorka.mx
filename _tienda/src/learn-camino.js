@@ -54,6 +54,9 @@
 //    salarios mínimos 2026 de la CONASAMI; Portal del Empleo; Guardia Nacional CERT-MX) se revisó el 9 de diciembre de 2026.
 //    La del correo formal (RAE, Diccionario panhispánico de dudas: «dos puntos»; Ley Federal del Trabajo, artículos 42, 47,
 //    76, 78 y 81; Norma de Incapacidad Temporal para el Trabajo del IMSS) se revisó el 10 de diciembre de 2026.
+//    La de cómo estudiar para un examen (Dunlosky y colegas, 2013, en Psychological Science in the Public Interest, y su
+//    resumen en American Educator; infografía de higiene del sueño del IMSS; NINDS sobre sueño y memoria; Línea de la Vida
+//    de la CONASAMA) se revisó el 11 de diciembre de 2026. Los planes por días son consejo nuestro y la guía lo dice.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -185,10 +188,16 @@ const F = {
   raeDosPuntos: { nombre: 'Real Academia Española, Diccionario panhispánico de dudas: «dos puntos» (uso tras el saludo de cartas y documentos)', url: 'https://www.rae.es/dpd/dos%20puntos' },
   lftCorreo: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 42, fracción II; 47, fracción X; 76, 78 y 81), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
   imssCitt: { nombre: 'IMSS: Norma de Incapacidad Temporal para el Trabajo (clave 2000-B09-001), definición del Certificado de Incapacidad Temporal para el Trabajo', url: 'https://www.imss.gob.mx/sites/all/statics/pdf/manualesynormas/3000-B01-001.pdf' },
+  // Cómo estudiar para un examen (revisadas el 11 de diciembre de 2026)
+  dunlosky: { nombre: 'Dunlosky, Rawson, Marsh, Nathan y Willingham (2013): Improving Students\' Learning With Effective Learning Techniques, Psychological Science in the Public Interest, 14(1), 4-58', url: 'https://journals.sagepub.com/doi/10.1177/1529100612453266' },
+  dunloskyAft: { nombre: 'Dunlosky (2013): Strengthening the Student Toolbox, American Educator, otoño de 2013 (American Federation of Teachers)', url: 'https://www.aft.org/ae/fall2013/dunlosky' },
+  imssSueno: { nombre: 'IMSS: infografía Higiene del sueño (horas de sueño recomendadas por edad)', url: 'https://www.imss.gob.mx/sites/all/statics/salud/infografiasl/Higiene-sueno.pdf' },
+  nindsSueno: { nombre: 'NINDS, Institutos Nacionales de Salud de Estados Unidos: Brain Basics: Understanding Sleep', url: 'https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-understanding-sleep' },
+  lineaVida: { nombre: 'CONASAMA (Secretaría de Salud): Línea de la Vida 800 911 2000 (23 de octubre de 2025)', url: 'https://www.gob.mx/conasama/articulos/linea-de-la-vida-800-911-2000' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -328,6 +337,14 @@ const LLAMADO = {
     puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
     nota: 'Tú en Vorka es un programa de voluntariado de Vorka México: no es una bolsa de trabajo ni da apoyo económico.',
     href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
+  // Simuladores de examen (/tienda/simuladores/) para quien estudia para un examen: practicar con exámenes es la técnica
+  // con más evidencia. Sin precio y sin prometer resultados (la ficha de la tienda lista los simuladores a la venta).
+  simuladores: llamadoProducto({ etiqueta: 'Simuladores de examen', producto: 'Simuladores de examen', de: 'Simuladores de práctica · Vorka México', icono: 'palomita',
+    titulo: '¿Tu examen es de admisión?',
+    texto: 'Ponte a prueba con exámenes de práctica con el formato del examen al que vas, que es justo la técnica que más funciona.',
+    puntos: ['Para entrar a la prepa o a la universidad: ECOEMS, PAA, UNAM, IPN y más.', 'Práctica con tutor y exámenes completos con reloj.', 'Un plan de estudio con recordatorios.'],
+    nota: 'Son simuladores de práctica: no son el examen oficial y no aseguran tu lugar.',
+    href: '/tienda/simuladores/', boton: 'Ver los simuladores' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
     href: r(S.carrera), boton: 'Lee: cómo elegir carrera' }),
@@ -1940,9 +1957,137 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.raeDosPuntos, F.lftCorreo, F.imssCitt],
     relacionadas: [S.cv, S.entrevista, S.vacaciones],
   },
+  // =============== 21. Cómo estudiar para un examen (Simuladores) ===============
+  // Revisada el 11 de diciembre de 2026: Dunlosky, Rawson, Marsh, Nathan y Willingham (2013), «Improving Students' Learning
+  // With Effective Learning Techniques», Psychological Science in the Public Interest 14(1): 4-58 (las diez técnicas y su
+  // utilidad: alta para práctica de evaluación y práctica distribuida; moderada para intercalada, interrogación elaborativa
+  // y autoexplicación; baja para resumen, subrayado, palabra clave, imágenes y relectura); Dunlosky (2013), «Strengthening
+  // the Student Toolbox», American Educator (AFT): tarjetas, criterio de «recordar cada concepto al menos una vez y volver
+  // otro día», «dos bloques cortos por semana» como punto de partida, el estudio de volúmenes (intercalada, tres veces mejor
+  // una semana después) y el de autoexplicación (cerca de 90 % contra menos de 30 %); IMSS, infografía de higiene del sueño
+  // (adultos de 7 a 9 horas; escolares y adolescentes, 10 horas); NINDS (NIH), «Brain Basics: Understanding Sleep», y
+  // CONASAMA, Línea de la Vida (800 911 2000, gratis, 24 horas, los 365 días). Los planes por días, el sistema de cajas, el
+  // semáforo de temas y la lista del día del examen son consejo nuestro y se dicen así. Valeria y sus cifras son inventadas.
+  {
+    slug: S.estudiar, llamado: 'simuladores', actualizado: '2026-12-11', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo estudiar para un examen: técnicas que sí funcionan',
+    descripcion: 'Arma hoy tu plan para estudiar para un examen: las dos técnicas con más evidencia, qué hacer si es mañana o en una semana y cómo hacer tarjetas.',
+    h1: 'Cómo estudiar para un examen: lo que sí funciona y un plan según los días que te quedan',
+    lead: 'Lo que más funciona para estudiar para un examen es <b>ponerte a prueba (sacar las respuestas de tu memoria, sin ver tus apuntes) y repartir el estudio en varios días</b>. Releer y subrayar, que es lo que casi todos hacemos, rinde poco. Abajo tienes cómo aplicarlo, un plan según los días que te quedan y qué hacer si el examen es mañana.',
+    secciones: [
+      { h2: '¿Cómo estudiar para un examen y que se te quede?', html: caja('Lo esencial', ul([
+          'Cierra el cuaderno y <b>escribe o di en voz alta lo que recuerdas</b>. Luego compara y marca lo que fallaste.',
+          'Estudia el mismo tema en <b>dos o más días distintos</b>, aunque sean bloques cortos. Una sola sesión larga se olvida rápido.',
+          'Lo que fallaste es tu lista de estudio para mañana. Lo que ya sale solo, déjalo para el repaso final.',
+          'Duerme: estudiar de madrugada te quita justo lo que necesitas para recordar.',
+        ]))
+        + p('En 2013, cinco investigadores de psicología revisaron cientos de estudios sobre diez técnicas de estudio. Solo dos salieron con <b>utilidad alta</b>: la práctica de evaluación (ponerte a prueba) y la práctica distribuida (repartir el estudio en el tiempo). Funcionaron en estudiantes de distintas edades y con materias muy diferentes.')
+        + p('Así se ve una sesión con las dos técnicas juntas:')
+        + ol([
+          ['Lee el tema una vez, con atención', 'Una sola lectura. Si no entiendes algo, resuélvelo ahora: pregunta, busca un video o un ejemplo.'],
+          ['Cierra todo y sácalo de memoria', 'Escribe en una hoja lo que recuerdas, resuelve un ejercicio sin ver el ejemplo o explícalo en voz alta como si le dieras clase a alguien.'],
+          ['Compara con tus apuntes', 'Marca en rojo lo que faltó o estaba mal. Esa es tu lista.'],
+          ['Vuelve otro día', 'Al día siguiente o dos días después, ponte a prueba otra vez empezando por lo rojo.'],
+        ])
+        + p('Se siente más difícil que releer, y por eso funciona. La revisión advierte que releer da una sensación de «ya me lo sé» que engaña: lo reconoces cuando lo ves, pero no lo puedes sacar solo en el examen.') },
+
+      { h2: '¿Qué técnicas de estudio funcionan de verdad?', html: p('Esta es la calificación que dio la revisión de 2013 a las diez técnicas, con lo que significa para ti:')
+        + tabla(['Técnica', 'Qué es', 'Utilidad', 'Cómo usarla'], [
+          ['Práctica de evaluación', 'Ponerte a prueba: tarjetas, exámenes de práctica, preguntas sin ver la respuesta.', '<b>Alta</b>', 'La base de todo tu estudio.'],
+          ['Práctica distribuida', 'Repartir el estudio de un tema en varios días.', '<b>Alta</b>', 'Junta las dos: ponte a prueba en días distintos.'],
+          ['Práctica intercalada', 'Mezclar tipos de problemas o temas en la misma sesión.', 'Moderada', 'Muy útil en matemáticas y física.'],
+          ['Preguntarte «¿por qué?»', 'Explicarte por qué un dato es cierto.', 'Moderada', 'Funciona mejor cuando ya sabes algo del tema.'],
+          ['Autoexplicación', 'Explicar con tus palabras cada paso de lo que resuelves.', 'Moderada', 'Úsala al revisar ejercicios.'],
+          ['Hacer resúmenes', 'Escribir lo principal de un texto.', 'Baja', 'Sirve si después te pones a prueba con él.'],
+          ['Subrayar', 'Marcar el texto con color.', 'Baja', 'Como primer paso, nunca como todo el estudio.'],
+          ['Releer', 'Leer otra vez el mismo material.', 'Baja', 'Cámbiala por cerrar el cuaderno y recordar.'],
+          ['Palabra clave e imágenes mentales', 'Asociar un dato con una palabra o una imagen.', 'Baja', 'Para listas cortas de datos sueltos; dura poco.'],
+        ], 'Utilidad según Dunlosky y colegas (2013). La columna «Cómo usarla» es consejo nuestro.')
+        + p('Las dos mejores solo piden una hoja, una pluma y un calendario.') },
+
+      { h2: '¿Cómo hacer tarjetas de estudio para memorizar?', html: p('Las tarjetas (flashcards) son la forma más fácil de ponerte a prueba. Sirven para definiciones, fechas, fórmulas, vocabulario de inglés y reglas.')
+        + ol([
+          ['Una pregunta por tarjeta', 'De un lado la pregunta, del otro la respuesta corta. «¿Qué hace la mitocondria?» funciona mejor que «Mitocondria».'],
+          ['Contesta antes de voltearla', 'Escribe o di la respuesta completa. Si solo piensas «ah, sí, esa», no cuenta.'],
+          ['Separa las que fallas', 'Las que aciertas salen del montón; las que fallas van al final y vuelven a salir.'],
+          ['Sigue hasta acertar todas una vez', 'Ese es el criterio que propone la revisión: recordar cada concepto correctamente al menos una vez.'],
+          ['Repite otro día', 'Acertar una vez no basta. Vuelve a pasar el montón completo en otra sesión, en un día distinto.'],
+        ])
+        + caja('Sistema de tres cajas (consejo nuestro)', ul([
+          '<b>Caja 1:</b> las nuevas y las que fallaste. Las repasas todos los días.',
+          '<b>Caja 2:</b> las que acertaste una vez. Cada dos días.',
+          '<b>Caja 3:</b> las que acertaste dos veces seguidas. Una vez antes del examen.',
+          'Si fallas una de la caja 2 o 3, regresa a la caja 1.',
+        ]))
+        + p('Papel o app, da igual. Haz tú las tarjetas: decidir qué preguntar ya es estudiar.') },
+
+      { h2: '¿Cómo estudiar para un examen en una semana?', html: p('Una semana alcanza para repasar con las dos técnicas. Ajusta el plan a los días que te quedan:')
+        + tabla(['Si te quedan…', 'Qué hacer'], [
+          ['Dos semanas o más', 'Divide el temario en bloques y ve un bloque nuevo cada día. Desde el segundo día, empieza cada sesión con 10 minutos de preguntas de lo anterior. Haz un examen de práctica completo a la mitad y otro al final.'],
+          ['Una semana', 'Haz primero la lista de temas y el semáforo (abajo). Cada tema rojo o amarillo debe salir al menos en dos días distintos. Deja el último día para ponerte a prueba con todo.'],
+          ['Tres días', 'Día 1: temas rojos. Día 2: amarillos y una ronda de preguntas de los rojos. Día 3: preguntas de todo, sin leer nada nuevo.'],
+          ['Un día', 'Ve a la siguiente sección.'],
+        ], 'Consejo nuestro, basado en la práctica de evaluación y la práctica distribuida.')
+        + caja('El semáforo de temas', p('Saca la lista de temas de la guía, del temario o de lo que dijo tu profesor. Junto a cada uno, pon un color después de intentar contestar una pregunta de ese tema sin ver nada:')
+          + ul(['<b>Verde:</b> lo explicas o lo resuelves sin ayuda.', '<b>Amarillo:</b> te acuerdas a medias o te equivocas en un paso.', '<b>Rojo:</b> no sabes por dónde empezar.']))
+        + ejemplo('Valeria tiene 17 años, examen final de Química el viernes y trabaja el sábado y el domingo. Así repartió su semana:', tabla(['Día', 'Qué hizo (dos bloques de 40 minutos)'], [
+          ['Lunes', 'Semáforo con 8 temas: 3 rojos, 3 amarillos y 2 verdes. Estudió el primer rojo (balanceo de ecuaciones) y se puso a prueba con 5 ejercicios.'],
+          ['Martes', '10 minutos de ejercicios de balanceo sin ver apuntes. Luego los otros 2 temas rojos.'],
+          ['Miércoles', 'Preguntas de los 3 rojos, mezcladas. Después, los 3 amarillos con tarjetas.'],
+          ['Jueves', 'Examen de práctica con preguntas de los 8 temas, sin apuntes y con reloj. Corrigió y repasó solo lo que falló.'],
+          ['Viernes', 'En el camión, una vuelta rápida a la caja 1 de sus tarjetas. Nada nuevo.'],
+        ]) + p('En total fueron cerca de 5 horas y media, y cada tema difícil salió en por lo menos dos días distintos. Con las mismas horas en una sola noche del jueves, lo habría visto una vez.'))
+        + p('Para el resto del semestre, el autor de la revisión dice que <b>dos bloques cortos de estudio por semana</b> por materia pueden bastar como punto de partida. Así, en finales ya no partes de cero.') },
+
+      { h2: '¿Cómo estudiar para un examen un día antes?', html: p('Si es mañana, ya no te da tiempo de verlo todo. La meta: asegurar los temas que más van a preguntar y llegar descansado.')
+        + ol([
+          ['Haz el semáforo en 20 minutos', 'Lista de temas y color a cada uno. Si tu profesor dijo qué entra o hay guía, empieza por ahí.'],
+          ['Prioriza los amarillos', 'Son los que se arreglan más rápido. Después, los rojos que más peso tienen en el examen.'],
+          ['Ponte a prueba, no releas', 'Por cada tema: lee lo mínimo, cierra y contesta preguntas o ejercicios. Repite con lo que fallaste.'],
+          ['Haz una última ronda en la noche', 'Contesta una o dos preguntas de cada tema que viste hoy. Lo que falles, lo repasas en la mañana.'],
+          ['Duérmete a una hora normal', 'La desvelada te cuesta más de lo que te da.'],
+        ])
+        + p('El IMSS recomienda <b>de 7 a 9 horas de sueño para personas adultas</b> y <b>10 horas para adolescentes</b>. Y el Instituto Nacional de Trastornos Neurológicos de Estados Unidos (NINDS) explica que sin sueño no se forman ni se mantienen las conexiones del cerebro que te permiten aprender y crear recuerdos nuevos.')
+        + p('Para concentrarte, deja el celular en otro cuarto o en modo avión mientras dura cada bloque (consejo nuestro). Si te sirve, usa la técnica Pomodoro: 25 minutos de estudio y 5 de descanso. Es una forma de organizar el tiempo; lo que hagas en esos 25 minutos es lo que cuenta, así que úsalos para ponerte a prueba.') },
+
+      { h2: '¿Cómo estudiar matemáticas para un examen?', html: p('En matemáticas, física y química, ponerte a prueba significa <b>resolver ejercicios sin ver la solución</b>. Ver al profesor resolverlos o leer el ejemplo se siente productivo, pero no es lo que vas a hacer en el examen.')
+        + ul([
+          '<b>Mezcla tipos de problema.</b> En un estudio con volúmenes de figuras, quienes practicaron con problemas mezclados sacaron resultados unas <b>tres veces mejores</b> una semana después que quienes resolvieron todos los del mismo tipo seguidos. Al mezclar, aprendes a reconocer qué método usar, y eso es lo que pide el examen.',
+          '<b>Explica cada paso.</b> Al revisar un ejercicio, di por qué hiciste cada paso. En un estudio de razonamiento lógico, quienes se explicaron los pasos acertaron cerca del <b>90 %</b> en el examen final, contra <b>menos del 30 %</b> de quienes no lo hicieron.',
+          '<b>Lleva una libreta de errores.</b> Copia cada ejercicio que fallaste, en qué te equivocaste y la regla correcta. Antes del examen, resuelve otra vez esos ejercicios.',
+          '<b>Practica como será el examen.</b> Si no te dejan usar calculadora o formulario, practica sin ellos.',
+        ]) },
+
+      { h2: 'Errores comunes al estudiar para un examen', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Pintar todo el libro de amarillo.', 'Convierte lo subrayado en preguntas para tus tarjetas.'],
+          ['Estudiar solo lo que ya te sale.', 'Empieza por amarillos y rojos; lo verde va al final.'],
+          ['Ver videos de ejercicios sin resolver ninguno.', 'Pausa el video y resuelve tú antes de ver la solución.'],
+          ['Estudiar con el celular a la mano.', 'Bloques cortos sin celular y descansos con celular.'],
+        ], 'Consejo nuestro.')
+        + caja('Lista para el día del examen', ul([
+          '¿Dormiste tus horas?',
+          '¿Desayunaste algo, aunque sea ligero?',
+          '¿Llevas lo que piden: credencial, lápiz, goma, calculadora si se permite?',
+          '¿Sabes el salón y la hora, y saliste con tiempo de sobra?',
+          'Al empezar: lee todo el examen y contesta primero lo que sabes. Regresa al final a lo difícil.',
+        ])) },
+
+      { h2: '¿Y si los nervios no te dejan estudiar?', html: p('Un poco de nervios antes de un examen es común. Tener un plan escrito ayuda, porque cambia el «no voy a acabar» por una lista de lo que toca hoy. Si te bloqueas, empieza por algo de 10 minutos: diez tarjetas o dos ejercicios.')
+        + p('Si la ansiedad no te deja dormir ni comer, o sientes que ya no puedes, pide ayuda a alguien de confianza o al departamento de orientación de tu escuela. También puedes llamar a la <b>Línea de la Vida, 800 911 2000</b>: es gratuita, atiende <b>las 24 horas, los 365 días</b>, y la opera la Comisión Nacional de Salud Mental y Adicciones (CONASAMA) de la Secretaría de Salud.') },
+    ],
+    faq: [
+      { p: '¿Cómo estudiar para un examen y sacar 10?', r: 'Nadie te puede asegurar un 10, pero lo que más ayuda es ponerte a prueba sin ver tus apuntes y repasar cada tema en varios días distintos. Empieza por los temas que fallas, haz un examen de práctica antes del real y duerme tus horas la noche anterior.' },
+      { p: '¿Cuáles son las mejores técnicas de estudio?', r: 'Según una revisión de diez técnicas publicada en 2013, las dos con utilidad alta son ponerte a prueba (tarjetas, exámenes de práctica) y repartir el estudio en varios días. Releer, subrayar y hacer resúmenes salieron con utilidad baja.' },
+      { p: '¿Cómo memorizar rápido para un examen?', r: 'Con tarjetas de pregunta y respuesta: contesta antes de voltear, separa las que fallas y sigue hasta acertarlas todas una vez. Luego repite el montón otro día. Repetir en voz alta sin ponerte a prueba se olvida más rápido.' },
+      { p: '¿Sirve el método Pomodoro para estudiar?', r: 'Puede ayudarte a concentrarte: 25 minutos de estudio y 5 de descanso. Es una forma de organizar el tiempo; lo que más cuenta es qué haces en esos 25 minutos. Úsalos para ponerte a prueba, no para releer.' },
+      { p: '¿Cuántas horas debo dormir antes de un examen?', r: 'El IMSS recomienda de 7 a 9 horas para personas adultas y 10 horas para adolescentes. Desvelarte para estudiar te quita el descanso que tu cerebro necesita para guardar lo que aprendiste.' },
+    ],
+    fuentes: [F.dunlosky, F.dunloskyAft, F.imssSueno, F.nindsSueno, F.lineaVida],
+    relacionadas: [S.unam, S.carrera, S.correo],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, a la Real Academia Española ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, a la Real Academia Española, a la CONASAMA, a los Institutos Nacionales de Salud de Estados Unidos, a la American Federation of Teachers ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
