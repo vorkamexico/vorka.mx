@@ -1513,3 +1513,9 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 .sim-av-t .botones { margin-top: 6px; gap: 10px; align-items: center; }
 .sim-av-caja { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .sim-av-correo { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+
+/* Por qué no la opción que eligió (r.porque): cambia según el error del alumno */
+.sim-porque { margin: 10px 0; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--fg, #141114) 5%, transparent); border-left: 3px solid #E0627A; }
+.sim-porque span { display: block; font-size: 13px; font-weight: 700; color: var(--fg-2); margin-bottom: 2px; overflow-wrap: anywhere; }
+.sim-porque p { margin: 0; font-size: 15px; line-height: 1.5; }
+.sim-porque.antes { opacity: .85; }

@@ -1260,9 +1260,14 @@
   }
   // Las pistas y pasos usan {A}…{D} = posición de la opción en el banco; aquí se cambian por la letra que se ve
   function letras(txt, orden) { return rico(txt).replace(/\{([A-F])\}/g, function (_, L) { var i = orden.indexOf(LETRAS.indexOf(L)); return i < 0 ? L : LETRAS[i]; }); }
+  // Por qué no la opción que eligió (r.porque, alineado con r.opciones; null en la correcta). Cambia según su error.
+  function porqueHTML(r, sel, orden, clase) {
+    var t = r.porque && typeof sel === 'number' && sel !== r.correcta ? r.porque[sel] : null;
+    return t ? '<div class="sim-porque' + (clase ? ' ' + clase : '') + '"><span>Elegiste «' + rico(r.opciones[sel]) + '»</span><p>' + letras(t, orden) + '</p></div>' : '';
+  }
   function tutor(r, st, orden) {
     if (st.fase === 'r1') return '';
-    if (st.fase === 'r2') return '<div class="sim-tutor pista" role="status"><div class="sim-tutor-i sim-lobo-i">' + mentor('pensando') + '</div><div><b>Todavía no. Aquí va una pista</b><p>' + letras(r.pista, orden) + '</p><small>Tienes un intento más. Esta vez te mostraremos la solución completa.</small>' + cajaVideos(r.tema, true) + '</div></div>';
+    if (st.fase === 'r2') return '<div class="sim-tutor pista" role="status"><div class="sim-tutor-i sim-lobo-i">' + mentor('pensando') + '</div><div><b>Todavía no. Aquí va una pista</b>' + porqueHTML(r, st.sel1, orden) + '<p>' + letras(r.pista, orden) + '</p><small>Tienes un intento más. Esta vez te mostraremos la solución completa.</small>' + cajaVideos(r.tema, true) + '</div></div>';
     var ok1 = st.ok1, ok2 = st.ok2;
     var parcial = !ok1 && st.p1 > 0 && st.p1 < 1 ? ' Tu primer intento valió ' + n2(st.p1) + ' de 1 punto.' : '';
     var titulo = ok1 ? '¡Correcto a la primera!' : ok2 ? 'Bien, lo lograste en el segundo intento' : st.sinTiempo ? 'Se acabó el tiempo en este reactivo' : 'Esta era la respuesta correcta';
@@ -1272,6 +1277,7 @@
     var fiesta = ok1 && !st.visto ? ' sim-fiesta' : ''; st.visto = 1;
     return '<div class="sim-tutor ' + (ok1 || ok2 ? 'bien' : 'sol') + fiesta + '" role="status"><div class="sim-tutor-i sim-lobo-i">' + cara + '</div><div>' +
       '<b>' + titulo + (ok1 && st.racha >= 3 ? ' <span class="sim-seguidas">' + st.racha + ' seguidas</span>' : '') + '</b>' + ritmoHTML(st) + '<p class="sim-correcta">Respuesta: <b>' + correcta + '</b>' + (parcial ? '<small>' + parcial + '</small>' : '') + '</p>' +
+      (ok1 ? '' : (st.sel2 !== st.sel1 ? porqueHTML(r, st.sel2, orden) : '') + porqueHTML(r, st.sel1, orden, st.sel2 != null && st.sel2 !== st.sel1 ? 'antes' : '')) +
       '<details' + (ok1 ? '' : ' open') + '><summary>Solución paso a paso</summary><ol class="sim-pasos">' + r.pasos.map(function (p) { return '<li>' + letras(p, orden) + '</li>'; }).join('') + '</ol>' +
       '<div class="sim-regla"><span>La regla</span><p>' + letras(r.regla, orden) + '</p></div></details>' + (ok1 ? '' : cajaVideos(r.tema, true)) + apunteHTML(r) + '</div></div>' +
       '<div class="sim-acc"><button class="btn tinta" id="b-sig">' + (ultimo ? 'Terminar sección' : 'Siguiente') + ' ' + FL + '</button></div>';
@@ -1699,7 +1705,7 @@
         var tuya = st.sinTiempo ? 'Sin responder (tiempo agotado)' : textoRespuesta(r, st.sel1, orden) + (st.p1 > 0 && st.p1 < 1 ? ' <small>(' + n2(st.p1) + ' de 1 punto)</small>' : '');
         return '<details class="sim-card sim-rev"><summary><span class="sim-tema">' + esc(B.temas[r.tema].nombre) + '</span><b>' + rico(r.enunciado.split('\n')[0]) + '</b></summary>' +
           (r.texto ? '<p class="sim-nota">Lectura: ' + esc(B.textos[r.texto].titulo) + '</p>' : '') +
-          '<p><span class="sim-no">Tu respuesta:</span> ' + (st.sinTiempo ? esc(tuya) : tuya) + '</p><p><span class="sim-si">Correcta:</span> ' + correcta + '</p>' +
+          '<p><span class="sim-no">Tu respuesta:</span> ' + (st.sinTiempo ? esc(tuya) : tuya) + '</p><p><span class="sim-si">Correcta:</span> ' + correcta + '</p>' + porqueHTML(r, st.sel1, orden) +
           '<ol class="sim-pasos">' + r.pasos.map(function (p) { return '<li>' + letras(p, orden) + '</li>'; }).join('') + '</ol><div class="sim-regla"><span>La regla</span><p>' + letras(r.regla, orden) + '</p></div></details>';
       }).join('') + '</div>';
     }
