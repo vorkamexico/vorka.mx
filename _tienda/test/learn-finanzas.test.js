@@ -35,11 +35,11 @@ const AD_ENV = { ADSENSE_CLIENT: 'ca-pub-1234567890123456', ADSENSE_SLOTS: 'intr
 const OFICIALES = /^https:\/\/(comparador\.banxico\.org\.mx|www\.banxico\.org\.mx|www\.diputados\.gob\.mx|revista\.condusef\.gob\.mx|www\.condusef\.gob\.mx\/documentos|www\.gob\.mx\/(condusef|profedet|profeco|cms)|dof\.gob\.mx|sidof\.segob\.gob\.mx|www\.inegi\.org\.mx|gaceta\.diputados\.gob\.mx|faq\.whatsapp\.com|about\.fb\.com\/ltam\/news)\//;
 
 describe('Vorka Learn › Finanzas personales', () => {
-  it('nueve artículos con URL única en /learn/finanzas/', () => {
-    expect(ARTICULOS_FINANZAS).toHaveLength(9);
-    expect(new Set(RUTAS).size).toBe(9);
+  it('diez artículos con URL única en /learn/finanzas/', () => {
+    expect(ARTICULOS_FINANZAS).toHaveLength(10);
+    expect(new Set(RUTAS).size).toBe(10);
     for (const r of RUTAS) expect(r).toMatch(/^\/learn\/finanzas\/[a-z0-9-]+\/$/);
-    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(9);
+    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(10);
   });
 
   it('cada artículo responde 200 con title ≤ 60, description ≤ 155, canonical, OG de artículo y un solo H1', async () => {
@@ -102,7 +102,7 @@ describe('Vorka Learn › Finanzas personales', () => {
       'como-organizar-una-tanda': '/learn/finanzas/como-prestar-dinero-a-un-familiar-o-amigo/', 'como-salir-de-deudas': '/tienda/cuentas/',
       'como-ahorrar-si-eres-joven': '/tienda/clara/', 'aguinaldo-cuanto-te-toca': '/tienda/clara/',
       'buen-fin-como-comprar-sin-endeudarte': '/tienda/clara/', 'como-hacer-un-presupuesto-personal': '/tienda/clara/',
-      'fraude-por-whatsapp': '/learn/finanzas/como-funciona-una-tarjeta-de-credito/' };
+      'fraude-por-whatsapp': '/learn/finanzas/como-funciona-una-tarjeta-de-credito/', 'como-saber-si-estoy-en-buro-de-credito': '/tienda/clara/' };
     for (const x of ARTICULOS_FINANZAS) {
       const main = principal(await (await pedir(rutaArticuloFinanzas(x))).text());
       const finales = main.match(/<aside class="lr-final"[\s\S]*?<\/aside>/g) || [];
@@ -183,6 +183,9 @@ describe('Vorka Learn › Finanzas personales', () => {
     // Fraude por WhatsApp: anticipo del 10 % de $20,000 = $2,000; más un «seguro» de $1,500 = $3,500
     expect(20000 * 0.10).toBe(2000); expect(2000 + 1500).toBe(3500);
     for (const txt of ['10 % de $20,000 = <b>$2,000</b>', '$2,000 + $1,500 = <b>$3,500</b>']) expect(t).toContain(txt);
+    // Buró de crédito: 400 UDIS cae en el tramo de 24 meses (marzo 2025 → marzo 2027); 1,200 UDIS, en 72 (→ marzo 2031)
+    expect(400 > 25 && 400 <= 500).toBe(true); expect(2025 + 24 / 12).toBe(2027); expect(1200 > 1000).toBe(true); expect(2025 + 72 / 12).toBe(2031);
+    for (const txt of ['Marzo de 2025 + 24 meses = <b>marzo de 2027</b>', 'marzo de 2025 + 72 meses = <b>marzo de 2031</b>']) expect(t).toContain(txt);
     for (const txt of ['= <b>$400</b>', '= <b>$2,400</b>', '= <b>$600</b>', '= <b>$9,000</b>', '= <b>$18,000</b>']) expect(t).toContain(txt);
   });
 
