@@ -1,0 +1,23 @@
+/* Base compartida de las propuestas de Fundación Reyes Baylón */
+:root{
+  color-scheme:light;
+  --ciruela:#1a002d;
+  --indigo:#1804bd;
+  --gris:#a3a1a6;
+  --degradado:linear-gradient(100deg,#1a002d 0%,#1a002d 35%,#1804bd 100%);
+  --marca:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+[data-logo] svg{display:block;width:100%;height:auto}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+svg.corazon{display:block;width:100%;height:auto;overflow:visible}
+
+/* selector de propuestas, solo para revisar */
+.propuestas{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:5px 6px 5px 14px;box-shadow:0 6px 24px rgba(26,0,45,.18);font:500 13px/1 var(--marca);color:var(--ciruela)}
+.propuestas a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--ciruela);text-decoration:none;font-weight:600}
+.propuestas a[aria-current]{background:var(--ciruela);color:#fff}
+.propuestas a:not([aria-current]):hover{background:#eee9f5}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
