@@ -843,6 +843,7 @@
   blockquote cite, .cta-wa-eyebrow, .cta-wa .k, .k { letter-spacing: 0 !important; text-transform: none !important; }
   .cta-wa-eyebrow::before { display: none !important; }
 </style>
+<link rel="stylesheet" href="../ruta/ruta.css?v=1">
 </head>
 <body>
 
@@ -916,6 +917,12 @@
       <div class="ldm-fecha"><div class="k">Selección final</div><b>10</b><span>mayo 2027</span></div>
     </div>
     <p class="ldm-cuenta" id="ldmCuenta">Regístrate con tiempo: la admisión y los documentos también toman semanas.</p>
+    <!-- ruta:reloj -->
+    <div class="ruta-reloj" data-cierre="2027-02-22T10:00:00-06:00">
+      <ol aria-label="Tiempo para el cierre"><li><b data-u="d">–</b><small>días</small></li><li><b data-u="h">–</b><small>horas</small></li><li><b data-u="m">–</b><small>min</small></li><li><b data-u="s">–</b><small>seg</small></li></ol>
+      <span>para el cierre: 22 de febrero de 2027, 10:00 a. m.</span>
+    </div>
+    <!-- /ruta:reloj -->
   </section>
 
   <section class="section" id="que-es" aria-labelledby="h-que">
@@ -963,17 +970,68 @@
 </div>
 
 <div class="shell">
-  <section class="section" id="pasos" aria-labelledby="h-pasos">
+  <section class="section" id="pasos" aria-labelledby="h-pasos" data-ruta="gallagher" data-beca="la Beca Gallagher" data-url="https://vorka.mx/oleynickhdz/gallagher">
     <div class="section-head">
       <div class="section-eyebrow">Cómo aplicar</div>
-      <h2 class="section-title" id="h-pasos">Cuatro pasos, <em>en este orden.</em></h2>
+      <h2 class="section-title" id="h-pasos">Tu ruta, <em>paso a paso.</em></h2>
+      <p class="section-lede">Estas son las etapas en orden. Palomea las que ya hiciste, abre «Cómo se hace» en las que te faltan y gana puntos y logros.</p>
     </div>
-    <ol class="ldm-pasos">
-      <li><h3>Admisión al Tec</h3><p>Presenta la PAA y queda admitido en Campus Monterrey con al menos <strong>1,400 puntos</strong>.</p><a href="#recursos">Practica la PAA →</a></li>
-      <li><h3>Solicitud de beca del Tec</h3><p>Haz el proceso socioeconómico del Tec: debes calificar para el 100% de apoyo.</p><a href="/oleynickhdz/lideres-del-manana/">Ver Líderes del Mañana →</a></li>
-      <li><h3>Solicitud Gallagher</h3><p>Del <strong>1 de diciembre de 2026</strong> al <strong>22 de febrero de 2027, 10:00 a. m.</strong>: cuatro preguntas cortas de ensayo, una carta de referencia y tus calificaciones de prepa.</p><a href="https://gallagherfoundation.org/become-a-scholar/apply-to-our-program-in-mexico" target="_blank" rel="noopener">Ir al sitio oficial →</a></li>
-      <li><h3>Selección</h3><p>El <strong>19 de marzo de 2027</strong> te avisan si pasas a la siguiente fase y el <strong>10 de mayo de 2027</strong> anuncian la selección final.</p></li>
+    <!-- ruta:camino -->
+    <div class="ruta-panel">
+      <div class="ruta-marcador">
+        <div class="ruta-anillo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="fondo" cx="60" cy="60" r="52"/><circle class="lleno" cx="60" cy="60" r="52"/></svg><b>0 %</b></div>
+        <div class="ruta-nivel"><small>Tu nivel</small><strong>Curioso</strong><p>Palomea tu primera etapa para arrancar.</p><span class="ruta-pts"><b>0</b> puntos</span></div>
+      </div>
+      <div class="ruta-logros"><h3>Tus logros</h3><ul><li data-logro="primer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4m0 0h11l-2 4 2 4H4"/></svg><b>Primer paso</b><span>Palomeaste tu primera etapa</span></li><li data-logro="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg><b>Cumples el perfil</b><span>Marcaste todos los requisitos</span></li><li data-logro="mitad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><b>Mitad del camino</b><span>Llevas la mitad de tu ruta</span></li><li data-logro="sabe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg><b>Te la sabes</b><span>Sacaste todo bien en el reto</span></li><li data-logro="grupo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>En el grupo</b><span>Pediste entrar al grupo</span></li><li data-logro="compa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><b>Buen compa</b><span>Le pasaste la guía a alguien</span></li></ul></div>
+    </div>
+    <ol class="ruta-camino">
+      <li class="ruta-etapa" data-id="perfil">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Revisa que cumples el perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Hoy</p><h3>Revisa que cumples el perfil</h3><p>Mexicano, de 17 a 20 años, promedio de prepa de 95 o más y liderazgo que se pueda demostrar.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>Marca la lista de requisitos de esta página. Si te falta uno, revisa las <a href="#otras-becas">otras becas del 100%</a> antes de invertir meses en esta.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="paa">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Saca 1,400 puntos o más en la PAA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Antes de tu admisión</p><h3>Saca 1,400 puntos o más en la PAA</h3><p>La PAA es el examen de admisión del Tec. Gallagher pide 40 puntos más que Líderes del Mañana.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>Practica por sección y con tiempo real hasta que tus simulacros pasen de 1,400 con margen. <a href="https://vorka.mx/simulador-paa/tec-de-monterrey/">Practica la PAA para el Tec</a>.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="admision">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Queda admitido en el Tec, Campus Monterrey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Antes de enviar</p><h3>Queda admitido en el Tec, Campus Monterrey</h3><p>Para entrar a primer semestre en una carrera de máximo 8 semestres.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>La beca Gallagher solo aplica en Campus Monterrey: en tu proceso de admisión elige ese campus.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="apoyo">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Califica al 100% de apoyo del Tec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Antes de enviar</p><h3>Califica al 100% de apoyo del Tec</h3><p>El Tec revisa el ingreso de tu familia con su proceso socioeconómico.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>Completa la solicitud de apoyos y el estudio socioeconómico del Tec. Si tienes dudas del proceso, la página de becas externas del Tec indica escribir a <b>axelmarquez@tec.mx</b> para decir que quieres aplicar a este fondo.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="ensayos">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Escribe tus cuatro ensayos cortos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Del 1 de diciembre al 22 de febrero</p><h3>Escribe tus cuatro ensayos cortos</h3><p>Son cuatro preguntas cortas y puedes contestarlas en español.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>Escribe un borrador por pregunta con ejemplos concretos de lo que hiciste tú: proyectos, premios, servicio. Pide que alguien los lea antes de enviarlos.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="carta">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Consigue tu carta de referencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Con semanas de anticipación</p><h3>Consigue tu carta de referencia</h3><p>De alguien que conozca tu trabajo y tu liderazgo.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>Pídela con tiempo y dale a quien la escribe un resumen de tus proyectos, logros y por qué quieres la beca.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="enviar">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Envía tu solicitud Gallagher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Antes del 22 de febrero, 10:00 a. m.</p><h3>Envía tu solicitud Gallagher</h3><p>Ensayos, carta de referencia y calificaciones de prepa, en el sitio oficial.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p><a href="https://gallagherfoundation.org/become-a-scholar/apply-to-our-program-in-mexico" target="_blank" rel="noopener">Ir a la solicitud oficial</a>. Revisa todo antes de enviar: después del cierre ya no hay cambios.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa meta"><span class="ruta-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
+        <div><p class="ruta-cuando">19 de marzo y 10 de mayo de 2027</p><h3>La meta</h3><p>El 19 de marzo te avisan si pasas a la siguiente fase y el 10 de mayo anuncian la selección final.</p></div></li>
     </ol>
+    <p class="ruta-nota">Toca el círculo de cada etapa cuando la termines. Tu avance se guarda en este celular o computadora.</p>
+    <!-- /ruta:camino -->
     <div class="bc-aviso"><b>¿Dudas sobre el proceso en el Tec?</b> En la página de becas externas del Tec de Monterrey indican que escribas a <b>axelmarquez@tec.mx</b> para decir que quieres aplicar a este fondo.</div>
   </section>
 
@@ -993,7 +1051,7 @@
       </div>
       <ol class="ldm-agenda" aria-label="Pasos para agendar">
         <li><div><p class="t">Paso a paso</p><b>Entra a mi agenda</b><span>Desde el botón de esta sección.</span></div></li>
-        <li><div><b>Elige tu sesión</b><span>Para aspirantes recomiendo la Mentoría Mensual. Si solo tienes una duda, la Asesoría Express.</span><div class="ldm-precios"><em class="r">Mentoría $900/mes · 45 min</em><em>Express $300 · 20 min</em><em>Consultoría $1,400 · 60 min</em></div></div></li>
+        <li><div><b>Elige tu sesión</b><span>Para aspirantes recomiendo la Mentoría Mensual. Si solo tienes una duda, la Asesoría Express.</span><div class="ldm-precios"><em class="r">Mentoría $900/mes · 45 min</em><em>Express $300 · 20 min</em><em>Consultoría $600 · 40 min</em></div></div></li>
         <li><div><b>Elige día y hora</b><span>De lunes a viernes, con al menos 48 horas de anticipación.</span></div></li>
         <li><div><b>Paga y sube tu comprobante</b><span>Te apartamos el horario 12 horas mientras haces tu transferencia.</span></div></li>
         <li><div><b>Contesta el cuestionario</b><span>Al validar tu pago te llega la confirmación con tu enlace de Google Meet.</span></div></li>
@@ -1100,7 +1158,54 @@
     </div>
   </section>
 
-  <section class="section" id="dudas" aria-labelledby="h-dudas">
+    <!-- ruta:reto -->
+  <section class="section" id="reto" aria-labelledby="h-reto">
+    <div class="section-head">
+      <div class="section-eyebrow">Reto</div>
+      <h2 class="section-title" id="h-reto">¿Qué tanto sabes <em>de la beca?</em></h2>
+      <p class="section-lede">Cinco preguntas rápidas. Cada respuesta te explica el porqué y, al final, puedes retar a quien va contigo.</p>
+    </div>
+    <div class="reto-grid">
+      <div class="reto">
+        <div class="reto-barra" aria-hidden="true"></div>
+        <fieldset class="reto-preg" data-ok="1"><legend><small>Pregunta 1 de 5</small>¿Cuántos puntos de PAA pide la Beca Gallagher?</legend>
+          <div class="reto-ops"><button type="button" data-op="0">1,360</button><button type="button" data-op="1">1,400</button><button type="button" data-op="2">1,500</button></div>
+          <p class="reto-porque"><b>1,400 puntos.</b> Son 40 más que los 1,360 de Líderes del Mañana.</p></fieldset>
+        <fieldset class="reto-preg" data-ok="1"><legend><small>Pregunta 2 de 5</small>¿En qué campus estudian los becarios Gallagher de México?</legend>
+          <div class="reto-ops"><button type="button" data-op="0">En el campus que elijas</button><button type="button" data-op="1">Campus Monterrey</button><button type="button" data-op="2">Monterrey o Ciudad de México</button></div>
+          <p class="reto-porque"><b>Campus Monterrey.</b> En México todos los becarios Gallagher estudian ahí.</p></fieldset>
+        <fieldset class="reto-preg" data-ok="1"><legend><small>Pregunta 3 de 5</small>¿En qué idioma contestas la solicitud de México?</legend>
+          <div class="reto-ops"><button type="button" data-op="0">Solo en inglés</button><button type="button" data-op="1">En español</button><button type="button" data-op="2">En inglés y en español</button></div>
+          <p class="reto-porque"><b>En español.</b> La solicitud del programa de México está en español y puedes contestarla en español.</p></fieldset>
+        <fieldset class="reto-preg" data-ok="1"><legend><small>Pregunta 4 de 5</small>¿Puedes tener la Beca Gallagher y otra beca?</legend>
+          <div class="reto-ops"><button type="button" data-op="0">Sí, cualquier otra</button><button type="button" data-op="1">No, salvo premios por mérito</button><button type="button" data-op="2">Solo otra beca del Tec</button></div>
+          <p class="reto-porque"><b>No.</b> Los becarios Gallagher no pueden recibir becas adicionales, salvo premios por mérito.</p></fieldset>
+        <fieldset class="reto-preg" data-ok="1"><legend><small>Pregunta 5 de 5</small>¿Qué promedio necesitas cada año para mantenerla?</legend>
+          <div class="reto-ops"><button type="button" data-op="0">80</button><button type="button" data-op="1">88</button><button type="button" data-op="2">95</button></div>
+          <p class="reto-porque"><b>88 cada año</b>, además de terminar en cuatro años y asistir a los eventos de becarios.</p></fieldset>
+        <div class="reto-nav"><button type="button" class="reto-btn reto-sig">Siguiente pregunta</button></div>
+        <div class="reto-fin" aria-live="polite">
+          <p class="reto-score">0<span> de 5</span></p>
+          <h3>¡Listo!</h3><p class="reto-msj"></p>
+          <div class="acciones"><a class="reto-btn wa" data-comparte="wa" href="https://wa.me/?text=Voy%20por%20la%20Beca%20Gallagher.%20Esta%20gu%C3%ADa%20trae%20requisitos%2C%20fechas%2C%20tu%20ruta%20paso%20a%20paso%20y%20un%20reto%20de%205%20preguntas%3A%20https%3A//vorka.mx/oleynickhdz/gallagher" target="_blank" rel="noopener">Retar a un amigo</a><button type="button" class="reto-btn suave reto-otra">Intentar otra vez</button></div>
+        </div>
+      </div>
+      <aside class="pasala" aria-labelledby="h-pasala">
+        <div>
+          <h3 id="h-pasala">Pásasela a quien va contigo.</h3>
+          <p>Prepararse en equipo es más fácil. Mándale la guía a tu amigo, a tu grupo o a tu maestro.</p>
+          <ul><li>Su propia ruta, paso a paso</li><li>Requisitos y fechas en un solo lugar</li><li>El reto para ver quién sabe más</li></ul>
+        </div>
+        <div class="acciones">
+          <a class="reto-btn wa" data-comparte="wa" href="https://wa.me/?text=Voy%20por%20la%20Beca%20Gallagher.%20Esta%20gu%C3%ADa%20trae%20requisitos%2C%20fechas%2C%20tu%20ruta%20paso%20a%20paso%20y%20un%20reto%20de%205%20preguntas%3A%20https%3A//vorka.mx/oleynickhdz/gallagher" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+          <button type="button" class="reto-btn" data-comparte="nativo">Compartir</button>
+          <button type="button" class="reto-btn suave" data-comparte="copiar">Copiar liga</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <!-- /ruta:reto -->
+<section class="section" id="dudas" aria-labelledby="h-dudas">
     <div class="ldm-dudas">
       <div>
         <h2 id="h-dudas">¿Te quedó una duda?</h2>
@@ -1249,5 +1354,6 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
 })();
 </script>
+<script src="../ruta/ruta.js?v=1" defer></script>
 </body>
 </html>

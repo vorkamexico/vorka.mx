@@ -975,6 +975,7 @@
   @media (max-width: 560px) { .sm-lista { grid-template-columns: 1fr; } }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:wght@400;500;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../becas/ruta/ruta.css?v=1">
 </head>
 <body>
 
@@ -1052,6 +1053,12 @@
       <div class="ldm-fecha"><div class="k">Resultados</div><b>28</b><span>mayo 2027</span></div>
     </div>
     <p class="ldm-cuenta" id="ldmCuenta">Regístrate con tiempo: la admisión y la PAA también toman semanas.</p>
+    <!-- ruta:reloj -->
+    <div class="ruta-reloj" data-cierre="2027-02-26T23:59:00-06:00">
+      <ol aria-label="Tiempo para el cierre"><li><b data-u="d">–</b><small>días</small></li><li><b data-u="h">–</b><small>horas</small></li><li><b data-u="m">–</b><small>min</small></li><li><b data-u="s">–</b><small>seg</small></li></ol>
+      <span>para el cierre general: 26 de febrero de 2027 (Ciencias de la Salud cierra el 12 de febrero)</span>
+    </div>
+    <!-- /ruta:reloj -->
   </section>
 
   <section class="section" id="que-es" aria-labelledby="h-que">
@@ -1108,17 +1115,68 @@
 </div>
 
 <div class="shell">
-  <section class="section" id="pasos" aria-labelledby="h-pasos">
+  <section class="section" id="pasos" aria-labelledby="h-pasos" data-ruta="ldm" data-beca="Líderes del Mañana" data-url="https://vorka.mx/oleynickhdz/ldm">
     <div class="section-head">
       <div class="section-eyebrow">Cómo aplicar</div>
-      <h2 class="section-title" id="h-pasos">Cuatro pasos, <em>en este orden.</em></h2>
+      <h2 class="section-title" id="h-pasos">Tu ruta, <em>paso a paso.</em></h2>
+      <p class="section-lede">Estas son las etapas en orden. Palomea las que ya hiciste, abre «Cómo se hace» en las que te faltan y gana puntos y logros.</p>
     </div>
-    <ol class="ldm-pasos">
-      <li><h3>Registro en línea</h3><p>Crea tu cuenta, captura tus datos y completa las pruebas de preselección.</p><a href="https://preseleccionldm.tec.mx/formulario-pre-registro" target="_blank" rel="noopener">Ir al registro oficial →</a></li>
-      <li><h3>Admisión al Tec</h3><p>Presenta la PAA y obtén <strong>al menos 1,360 puntos</strong>. Entrega tu constancia con promedio de 90 o más y sé admitido en tu carrera.</p><a href="#simulador">Practica la PAA →</a></li>
-      <li><h3>Solicitud de beca</h3><p>Completa la solicitud de apoyos educativos y presenta el estudio socioeconómico del Tec, con el que se acredita que requieres el 100%.</p></li>
-      <li><h3>Liderazgo social</h3><p>Entrega evidencias de tu participación en proyectos de impacto comunitario: fotos, reportes, testimonios o cifras comprobables.</p><a href="#proyecto">Cómo hacer tu proyecto social →</a></li>
+    <!-- ruta:camino -->
+    <div class="ruta-panel">
+      <div class="ruta-marcador">
+        <div class="ruta-anillo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="fondo" cx="60" cy="60" r="52"/><circle class="lleno" cx="60" cy="60" r="52"/></svg><b>0 %</b></div>
+        <div class="ruta-nivel"><small>Tu nivel</small><strong>Curioso</strong><p>Palomea tu primera etapa para arrancar.</p><span class="ruta-pts"><b>0</b> puntos</span></div>
+      </div>
+      <div class="ruta-logros"><h3>Tus logros</h3><ul><li data-logro="primer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4m0 0h11l-2 4 2 4H4"/></svg><b>Primer paso</b><span>Palomeaste tu primera etapa</span></li><li data-logro="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg><b>Cumples el perfil</b><span>Marcaste todos los requisitos</span></li><li data-logro="mitad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><b>Mitad del camino</b><span>Llevas la mitad de tu ruta</span></li><li data-logro="sabe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg><b>Te la sabes</b><span>Sacaste todo bien en el reto</span></li><li data-logro="grupo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>En el grupo</b><span>Pediste entrar al grupo</span></li><li data-logro="compa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><b>Buen compa</b><span>Le pasaste la guía a alguien</span></li></ul></div>
+    </div>
+    <ol class="ruta-camino">
+      <li class="ruta-etapa" data-id="perfil">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Revisa que cumples el perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Hoy</p><h3>Revisa que cumples el perfil</h3><p>Mexicano, máximo 22 años, promedio de 90 o más y proyectos sociales con evidencia.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>Marca la lista de requisitos de esta página. Si te falta el proyecto social, empieza por ahí: es lo que más pesa.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="registro">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Regístrate en línea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Antes del 26 de febrero (Salud: 12 de febrero)</p><h3>Regístrate en línea</h3><p>Crea tu cuenta, captura tus datos y completa las pruebas de preselección.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p><a href="https://preseleccionldm.tec.mx/formulario-pre-registro" target="_blank" rel="noopener">Ir al registro oficial</a>. Hazlo con tiempo: la admisión y la PAA también toman semanas.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="paa">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Saca 1,360 puntos o más en la PAA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Antes de tu admisión</p><h3>Saca 1,360 puntos o más en la PAA</h3><p>La PAA es el examen de admisión del Tec.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>Practica por sección y con tiempo real hasta que tus simulacros pasen de 1,360 con margen. <a href="#simulador">Practica con el simulador</a>.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="admision">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Queda admitido en tu carrera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Antes del cierre</p><h3>Queda admitido en tu carrera</h3><p>Entrega tu constancia con promedio de 90 o más.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>Sigue el proceso de admisión del Tec para la carrera y el campus que quieres.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="solicitud">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Completa tu solicitud de beca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Antes del cierre</p><h3>Completa tu solicitud de beca</h3><p>Solicitud de apoyos educativos y estudio socioeconómico del Tec, con el que se acredita que requieres el 100%.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>Ten a la mano los documentos de ingresos de tu familia: el estudio socioeconómico los pide.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="proyecto">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Arma tu proyecto social con evidencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Lo que más pesa</p><h3>Arma tu proyecto social con evidencia</h3><p>Una necesidad real, lo que hiciste tú, resultados que se cuentan y evidencia que se comprueba.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>Si todavía no tienes proyecto, <a href="#proyecto">aquí ves por dónde empezar</a>: la guía gratis, el test de ideas o sumarte a IMPACTO.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa" data-id="evidencias">
+        <button type="button" class="ruta-ok" aria-pressed="false" aria-label="Ya lo hice: Entrega tus evidencias de liderazgo social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        <div><p class="ruta-cuando">Paso 4 de la convocatoria</p><h3>Entrega tus evidencias de liderazgo social</h3><p>Fotos, reportes, testimonios o cifras comprobables de tu participación.</p>
+          <details><summary>Cómo se hace</summary><div class="ruta-como"><p>Junta fotos con fecha, reportes, testimonios y constancias. Ordénalos para que se entienda qué hiciste y qué cambió.</p></div></details></div>
+        <span class="ruta-gana">+10</span>
+      </li>
+      <li class="ruta-etapa meta"><span class="ruta-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
+        <div><p class="ruta-cuando">28 de mayo de 2027</p><h3>La meta</h3><p>Ese día se publican los resultados de la Convocatoria Nacional 2027.</p></div></li>
     </ol>
+    <p class="ruta-nota">Toca el círculo de cada etapa cuando la termines. Tu avance se guarda en este celular o computadora.</p>
+    <!-- /ruta:camino -->
     <div class="ldm-proy" id="proyecto">
       <div class="pj-top">
         <div class="pj-intro">
@@ -1251,11 +1309,11 @@
             <span class="nota">Sin contrato largo: después del primer mes puedes pagar $450 cada quincena.</span>
           </div>
           <div class="s">
-            <b>Consultoría</b><span class="pr">$1,400 · 60 min</span>
+            <b>Consultoría</b><span class="pr">$600 · 40 min</span>
             <p class="para">Es para ti si ya tienes todo armado y quieres una revisión a fondo en una sola sesión.</p>
             <ul><li>Revisamos completos tu proyecto, tus evidencias y tu postulación.</li><li>Te llevas un documento con los siguientes pasos.</li></ul>
-            <a class="ir" href="https://os.vorka.mx/agendar/oleynickhdz?s=consultoria&amp;o=ldm" target="_blank" rel="noopener">Agendar consultoría <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-            <span class="nota">¿Ya eres becario o egresado de Líderes del Mañana? Tienes una consultoría de 40 minutos a $600: elige esa opción en la agenda.</span>
+            <a class="ir" href="https://os.vorka.mx/agendar/oleynickhdz?s=consultoria_ldm&amp;o=ldm" target="_blank" rel="noopener">Agendar consultoría <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <span class="nota">Precio especial para aspirantes, becarios y egresados de Líderes del Mañana. El precio normal es $1,400.</span>
           </div>
         </div>
       </div>
@@ -1356,7 +1414,54 @@
     </div>
   </section>
 
-  <section class="section" id="dudas" aria-labelledby="h-dudas">
+    <!-- ruta:reto -->
+  <section class="section" id="reto" aria-labelledby="h-reto">
+    <div class="section-head">
+      <div class="section-eyebrow">Reto</div>
+      <h2 class="section-title" id="h-reto">¿Qué tanto sabes <em>de la beca?</em></h2>
+      <p class="section-lede">Cinco preguntas rápidas. Cada respuesta te explica el porqué y, al final, puedes retar a quien va contigo.</p>
+    </div>
+    <div class="reto-grid">
+      <div class="reto">
+        <div class="reto-barra" aria-hidden="true"></div>
+        <fieldset class="reto-preg" data-ok="1"><legend><small>Pregunta 1 de 5</small>¿Cuántos puntos de PAA pide la Convocatoria 2027?</legend>
+          <div class="reto-ops"><button type="button" data-op="0">1,200</button><button type="button" data-op="1">1,360</button><button type="button" data-op="2">1,400</button></div>
+          <p class="reto-porque"><b>Al menos 1,360 puntos.</b> La Beca Gallagher pide 1,400.</p></fieldset>
+        <fieldset class="reto-preg" data-ok="1"><legend><small>Pregunta 2 de 5</small>¿Qué promedio de prepa necesitas?</legend>
+          <div class="reto-ops"><button type="button" data-op="0">85 o más</button><button type="button" data-op="1">90 o más</button><button type="button" data-op="2">95 o más</button></div>
+          <p class="reto-porque"><b>Promedio acumulado de 90/100 o más</b> en preparatoria.</p></fieldset>
+        <fieldset class="reto-preg" data-ok="1"><legend><small>Pregunta 3 de 5</small>¿Cuándo cierra el registro para la mayoría de los programas?</legend>
+          <div class="reto-ops"><button type="button" data-op="0">12 de febrero de 2027</button><button type="button" data-op="1">26 de febrero de 2027</button><button type="button" data-op="2">28 de mayo de 2027</button></div>
+          <p class="reto-porque"><b>26 de febrero de 2027.</b> Ciencias de la Salud cierra antes, el 12 de febrero, y los resultados salen el 28 de mayo.</p></fieldset>
+        <fieldset class="reto-preg" data-ok="1"><legend><small>Pregunta 4 de 5</small>¿Cuánto cuesta postularte?</legend>
+          <div class="reto-ops"><button type="button" data-op="0">$1,400</button><button type="button" data-op="1">Nada</button><button type="button" data-op="2">Depende del campus</button></div>
+          <p class="reto-porque"><b>Nada.</b> El Tec de Monterrey indica que el proceso de selección es sin costo.</p></fieldset>
+        <fieldset class="reto-preg" data-ok="1"><legend><small>Pregunta 5 de 5</small>¿Qué te piden para comprobar tu liderazgo social?</legend>
+          <div class="reto-ops"><button type="button" data-op="0">Diplomas de cursos</button><button type="button" data-op="1">Evidencia de proyectos de impacto comunitario</button><button type="button" data-op="2">Tu promedio de secundaria</button></div>
+          <p class="reto-porque"><b>Evidencia comprobable:</b> fotos, reportes, testimonios o cifras de tu participación en proyectos de impacto comunitario.</p></fieldset>
+        <div class="reto-nav"><button type="button" class="reto-btn reto-sig">Siguiente pregunta</button></div>
+        <div class="reto-fin" aria-live="polite">
+          <p class="reto-score">0<span> de 5</span></p>
+          <h3>¡Listo!</h3><p class="reto-msj"></p>
+          <div class="acciones"><a class="reto-btn wa" data-comparte="wa" href="https://wa.me/?text=Voy%20por%20L%C3%ADderes%20del%20Ma%C3%B1ana.%20Esta%20gu%C3%ADa%20trae%20requisitos%2C%20fechas%2C%20tu%20ruta%20paso%20a%20paso%20y%20un%20reto%20de%205%20preguntas%3A%20https%3A//vorka.mx/oleynickhdz/ldm" target="_blank" rel="noopener">Retar a un amigo</a><button type="button" class="reto-btn suave reto-otra">Intentar otra vez</button></div>
+        </div>
+      </div>
+      <aside class="pasala" aria-labelledby="h-pasala">
+        <div>
+          <h3 id="h-pasala">Pásasela a quien va contigo.</h3>
+          <p>Prepararse en equipo es más fácil. Mándale la guía a tu amigo, a tu grupo o a tu maestro.</p>
+          <ul><li>Su propia ruta, paso a paso</li><li>Requisitos y fechas en un solo lugar</li><li>El reto para ver quién sabe más</li></ul>
+        </div>
+        <div class="acciones">
+          <a class="reto-btn wa" data-comparte="wa" href="https://wa.me/?text=Voy%20por%20L%C3%ADderes%20del%20Ma%C3%B1ana.%20Esta%20gu%C3%ADa%20trae%20requisitos%2C%20fechas%2C%20tu%20ruta%20paso%20a%20paso%20y%20un%20reto%20de%205%20preguntas%3A%20https%3A//vorka.mx/oleynickhdz/ldm" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+          <button type="button" class="reto-btn" data-comparte="nativo">Compartir</button>
+          <button type="button" class="reto-btn suave" data-comparte="copiar">Copiar liga</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <!-- /ruta:reto -->
+<section class="section" id="dudas" aria-labelledby="h-dudas">
     <div class="ldm-dudas">
       <div>
         <h2 id="h-dudas">¿Te quedó una duda?</h2>
@@ -1517,5 +1622,6 @@
   c.addEventListener('scroll', estado, {passive:true}); window.addEventListener('resize', estado); estado();
 })();
 </script>
+<script src="../becas/ruta/ruta.js?v=1" defer></script>
 </body>
 </html>

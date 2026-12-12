@@ -1,0 +1,162 @@
+/* Tu ruta a la beca: avance, etapas, reto y compartir. Lo usan las guías de Líderes del Mañana y Fundación Gallagher.
+   Todo el contenido está en el HTML; este archivo y ruta.js solo le dan vida (avance guardado en este navegador). */
+.ruta-panel { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: center; margin: 0 0 18px; padding: clamp(22px, 3.4vw, 38px); border-radius: 28px; background: radial-gradient(120% 140% at 100% 0%, #2a2112 0%, #111 55%); color: #fff; position: relative; overflow: hidden; }
+.ruta-marcador { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 26px); }
+.ruta-anillo { position: relative; flex: none; width: clamp(104px, 12vw, 132px); aspect-ratio: 1; }
+.ruta-anillo svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ruta-anillo circle { fill: none; stroke-width: 9; }
+.ruta-anillo .fondo { stroke: rgba(255,255,255,.12); }
+.ruta-anillo .lleno { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1); }
+.ruta-anillo b { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.04em; }
+.ruta-nivel small { display: block; font-size: 13px; color: rgba(255,255,255,.6); }
+.ruta-nivel strong { display: block; margin: 2px 0 6px; font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; }
+.ruta-nivel p { margin: 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.75); max-width: 36ch; }
+.ruta-nivel p b { color: var(--accent); }
+.ruta-pts { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 10px; font-size: 14px; color: rgba(255,255,255,.7); }
+.ruta-pts b { font-size: 18px; color: #fff; }
+.ruta-logros h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: rgba(255,255,255,.85); letter-spacing: -.01em; }
+.ruta-logros ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ruta-logros li { display: grid; justify-items: start; gap: 8px; padding: 14px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); transition: background .3s, border-color .3s, transform .3s; }
+.ruta-logros li svg { width: 26px; height: 26px; padding: 6px; border-radius: 10px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.45); box-sizing: content-box; }
+.ruta-logros li b { font-size: 13.5px; line-height: 1.2; color: rgba(255,255,255,.75); }
+.ruta-logros li span { font-size: 12px; line-height: 1.35; color: rgba(255,255,255,.5); }
+.ruta-logros li.si { background: linear-gradient(150deg, rgba(247,179,62,.22), rgba(247,179,62,.06)); border-color: rgba(247,179,62,.45); }
+.ruta-logros li.si svg { background: var(--accent); color: #111; }
+.ruta-logros li.si b { color: #fff; }
+.ruta-logros li.nuevo { animation: ruta-pop .7s cubic-bezier(.2,1.4,.4,1); }
+
+/* Camino */
+.ruta-camino { position: relative; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ruta-etapa { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 18px 20px; border-radius: 22px; background: var(--paper); border: 1px solid var(--rule); transition: border-color .25s, background .25s, box-shadow .25s; }
+.ruta-etapa::before { content: ""; position: absolute; left: 41px; top: -11px; height: 11px; width: 2px; background: var(--rule); }
+.ruta-etapa:first-child::before { display: none; }
+.ruta-ok { grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--rule); background: var(--paper); color: transparent; cursor: pointer; transition: background .25s, border-color .25s, color .25s, transform .2s; padding: 0; }
+.ruta-ok svg { width: 20px; height: 20px; }
+.ruta-ok:hover { border-color: var(--c-green); color: color-mix(in srgb, var(--c-green) 55%, transparent); }
+.ruta-ok:active { transform: scale(.92); }
+.ruta-ok:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ruta-etapa h3 { margin: 2px 0 2px; font-size: 17px; line-height: 1.25; letter-spacing: -.02em; color: var(--ink); font-weight: 750; }
+.ruta-cuando { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.ruta-cuando::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.ruta-etapa > div > p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+.ruta-etapa details { margin-top: 8px; }
+.ruta-etapa summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--accent); padding-bottom: 1px; }
+.ruta-etapa summary::-webkit-details-marker { display: none; }
+.ruta-etapa summary::after { content: "+"; font-weight: 800; color: var(--accent-ink, var(--accent)); }
+.ruta-etapa details[open] summary::after { content: "–"; }
+.ruta-como { margin-top: 10px; padding: 14px 16px; border-radius: 16px; background: var(--paper-2); font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+.ruta-como p { margin: 0 0 8px; }
+.ruta-como p:last-child { margin: 0; }
+.ruta-como a { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.ruta-gana { grid-row: 1; grid-column: 3; align-self: start; padding: 5px 10px; border-radius: 10px; background: var(--paper-2); font-size: 12.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.ruta-etapa.toca { border-color: var(--accent); box-shadow: 0 10px 30px -18px rgba(247,179,62,.9); }
+.ruta-etapa.toca .ruta-gana { background: var(--accent); color: #111; }
+.ruta-etapa.toca .ruta-gana::before { content: "Te toca · "; }
+.ruta-etapa.hecha { background: color-mix(in srgb, var(--c-green) 7%, var(--paper)); border-color: color-mix(in srgb, var(--c-green) 45%, var(--rule)); }
+.ruta-etapa.hecha .ruta-ok { background: var(--c-green); border-color: var(--c-green); color: #fff; }
+.ruta-etapa.hecha .ruta-gana { background: transparent; color: var(--c-green); }
+.ruta-etapa.hecha .ruta-gana::before { content: "Hecho · "; }
+.ruta-etapa.salta .ruta-ok { animation: ruta-pop .55s cubic-bezier(.2,1.5,.4,1); }
+.ruta-etapa.meta { grid-template-columns: 44px minmax(0, 1fr); background: #111; border-color: #111; color: #fff; }
+.ruta-etapa.meta .ruta-ok { cursor: default; background: var(--accent); border-color: var(--accent); color: #111; }
+.ruta-etapa.meta h3 { color: #fff; }
+.ruta-etapa.meta > div > p { color: rgba(255,255,255,.72); }
+.ruta-etapa.meta .ruta-cuando { color: rgba(255,255,255,.6); }
+.ruta-nota { margin: 14px 2px 0; font-size: 13.5px; color: var(--muted); }
+
+/* Reto */
+.reto-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.reto { padding: clamp(22px, 3.2vw, 34px); border-radius: 28px; background: var(--paper); border: 1px solid var(--rule); }
+.reto-barra { display: grid; grid-auto-flow: column; gap: 6px; margin-bottom: 18px; }
+.reto-barra i { height: 6px; border-radius: 99px; background: var(--rule); transition: background .3s; }
+.reto-barra i.bien { background: var(--c-green); }
+.reto-barra i.mal { background: var(--c-red); }
+.reto-barra i.aqui { background: var(--accent); }
+.reto-preg { margin: 0; padding: 0; border: 0; min-width: 0; }
+.reto-preg + .reto-preg { margin-top: 26px; }
+.reto-preg legend { padding: 0; margin-bottom: 14px; font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 800; line-height: 1.25; letter-spacing: -.025em; color: var(--ink); }
+.reto-preg legend small { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.reto-ops { display: grid; gap: 8px; }
+.reto-ops button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--rule); background: var(--paper); color: var(--ink); font: inherit; font-size: 15.5px; font-weight: 600; text-align: left; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+.reto-ops button:hover:not(:disabled) { border-color: var(--ink); transform: translateY(-1px); }
+.reto-ops button:disabled { cursor: default; }
+.reto-ops button.bien { border-color: var(--c-green); background: color-mix(in srgb, var(--c-green) 12%, var(--paper)); }
+.reto-ops button.mal { border-color: var(--c-red); background: color-mix(in srgb, var(--c-red) 10%, var(--paper)); }
+.reto-ops button.bien::after { content: "✓"; font-weight: 900; color: var(--c-green); }
+.reto-ops button.mal::after { content: "✕"; font-weight: 900; color: var(--c-red); }
+.reto-porque { margin: 12px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--paper-2); font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+.reto-porque b { color: var(--ink); }
+.reto.vivo .reto-porque { display: none; }
+.reto.vivo .reto-preg.contestada .reto-porque { display: block; animation: ruta-sube .35s ease; }
+.reto.vivo .reto-preg { display: none; }
+.reto.vivo .reto-preg.actual { display: block; animation: ruta-sube .35s ease; }
+.reto-nav { display: none; margin-top: 16px; }
+.reto.vivo .reto-nav.ver { display: flex; }
+.reto-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper); font: inherit; font-weight: 750; font-size: 15px; cursor: pointer; text-decoration: none; transition: transform .2s; }
+.reto-btn:hover { transform: translateY(-2px); }
+.reto-btn.wa { background: #25D366; color: #08280f; }
+.reto-btn.suave { background: var(--paper-2); color: var(--ink); }
+.reto-fin { display: none; text-align: center; padding: 10px 0 4px; }
+.reto.vivo.fin .reto-fin { display: block; animation: ruta-sube .4s ease; }
+.reto.vivo.fin .reto-preg, .reto.vivo.fin .reto-nav { display: none !important; }
+.reto-score { margin: 0; font-size: clamp(3.6rem, 9vw, 5.4rem); font-weight: 850; letter-spacing: -.06em; line-height: 1; color: var(--ink); }
+.reto-score span { color: var(--muted); font-size: .45em; letter-spacing: -.02em; }
+.reto-fin h3 { margin: 10px 0 6px; font-size: 1.35rem; letter-spacing: -.03em; color: var(--ink); }
+.reto-fin .reto-msj { margin: 0 auto 18px; max-width: 42ch; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+.reto-fin .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+.pasala { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: clamp(22px, 3.2vw, 34px); border-radius: 28px; background: linear-gradient(150deg, #FDE6B0, #F7B33E); color: #111; }
+.pasala h3 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.4vw, 1.8rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 850; }
+.pasala p { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(17,17,17,.78); }
+.pasala ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; }
+.pasala li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 2px; background: #111; vertical-align: middle; }
+.pasala .acciones { display: grid; gap: 8px; }
+.pasala .reto-btn { width: 100%; }
+.pasala .reto-btn.suave { background: rgba(255,255,255,.65); color: #111; }
+
+/* Avance flotante y avisos */
+.ruta-pill { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(17,17,17,.92); color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 700; box-shadow: 0 12px 30px -12px rgba(0,0,0,.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transform: translateY(140%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.ruta-pill.ver { transform: none; }
+.ruta-pill svg { width: 32px; height: 32px; transform: rotate(-90deg); }
+.ruta-pill circle { fill: none; stroke-width: 5; }
+.ruta-pill .fondo { stroke: rgba(255,255,255,.18); }
+.ruta-pill .lleno { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .6s; }
+.ruta-pill small { display: block; font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.6); }
+.ruta-aviso { position: fixed; left: 50%; bottom: 76px; z-index: 70; display: flex; align-items: center; gap: 12px; max-width: min(92vw, 380px); padding: 12px 18px 12px 12px; border-radius: 18px; background: #111; color: #fff; box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); transform: translate(-50%, 30px); opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2,1.3,.4,1), opacity .3s; }
+.ruta-aviso.ver { transform: translate(-50%, 0); opacity: 1; }
+.ruta-aviso svg { flex: none; width: 24px; height: 24px; padding: 8px; border-radius: 12px; background: var(--accent); color: #111; box-sizing: content-box; }
+.ruta-aviso b { display: block; font-size: 14.5px; }
+.ruta-aviso span { display: block; font-size: 13px; color: rgba(255,255,255,.7); }
+.ruta-chispas { position: fixed; inset: 0; z-index: 69; pointer-events: none; overflow: hidden; }
+.ruta-chispas i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: ruta-cae 1.6s cubic-bezier(.3,.6,.5,1) forwards; }
+
+@keyframes ruta-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes ruta-sube { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ruta-cae { to { transform: translate(var(--x, 0), 105vh) rotate(var(--r, 540deg)); opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .ruta-etapa, .ruta-ok, .ruta-logros li, .reto-preg, .reto-fin, .ruta-chispas { animation: none !important; transition: none !important; } .ruta-chispas { display: none; } }
+
+@media (max-width: 960px) { .ruta-panel, .reto-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .ruta-etapa { grid-template-columns: 38px minmax(0, 1fr); padding: 16px; gap: 4px 12px; }
+  .ruta-etapa::before { left: 34px; }
+  .ruta-ok { width: 38px; height: 38px; }
+  .ruta-gana { grid-row: auto; grid-column: 2; justify-self: start; margin-top: 8px; }
+  .ruta-logros ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ruta-marcador { align-items: flex-start; }
+  .ruta-pill { left: 12px; bottom: 12px; }
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ruta-panel { background: radial-gradient(120% 140% at 100% 0%, #2a2112 0%, #161616 60%); border: 1px solid #2a2a2c; } :root:not([data-theme="light"]) .ruta-etapa.meta { background: #1d1d1f; border-color: #2a2a2c; } }
+:root[data-theme="dark"] .ruta-panel { border: 1px solid #2a2a2c; }
+:root[data-theme="dark"] .ruta-etapa.meta { background: #1d1d1f; border-color: #2a2a2c; }
+
+/* Cuenta regresiva en vivo (sección de fechas) */
+.ruta-reloj { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 14px; padding: 16px 20px; border-radius: 22px; background: #111; color: #fff; }
+.ruta-reloj > span { font-size: 14.5px; font-weight: 600; color: rgba(255,255,255,.75); }
+.ruta-reloj ol { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ruta-reloj li { display: grid; justify-items: center; min-width: 62px; padding: 8px 10px; border-radius: 14px; background: rgba(255,255,255,.08); }
+.ruta-reloj li b { font-size: 26px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ruta-reloj li small { font-size: 11.5px; color: rgba(255,255,255,.6); }
+.ruta-reloj li:first-child b { color: var(--accent); }
+.ruta-reloj.cerro ol { display: none; }
+@media (max-width: 600px) { .ruta-reloj { padding: 14px; } .ruta-reloj ol { width: 100%; } .ruta-reloj li { flex: 1; min-width: 0; } .ruta-reloj li b { font-size: 22px; } }
+.ruta-etapa.hecha .ruta-gana { padding-left: 0; padding-right: 0; }
