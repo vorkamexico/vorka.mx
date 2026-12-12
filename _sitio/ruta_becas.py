@@ -136,7 +136,7 @@ GUIAS = {
         ],
         'mentoria': {
             'trabajo': ['Tus cartas de recomendación', 'Tu video de 3 minutos', 'Tu plan para la PAA', 'Tu entrevista y el panel'],
-            'consultoria': ('$1,400 · 60 min', 'consultoria'), 'origen': 'zaber',
+            'consultoria': ('$600 · 40 min', 'consultoria_ldm'), 'origen': 'zaber',
         },
     },
     'tecmilenio': {
@@ -175,7 +175,7 @@ GUIAS = {
         ],
         'mentoria': {
             'trabajo': ['Tu proyecto de impacto', 'Tus videos de postulación', 'Razonamiento para el examen', 'Tu entrevista final'],
-            'consultoria': ('$1,400 · 60 min', 'consultoria'), 'origen': 'tecmilenio',
+            'consultoria': ('$600 · 40 min', 'consultoria_ldm'), 'origen': 'tecmilenio',
         },
     },
 }
