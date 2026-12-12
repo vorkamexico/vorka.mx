@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundación Reyes Baylón A.C. · Propuesta 3</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Fundación Reyes Baylón A.C.: programas de educación, salud, deporte y medio ambiente para empresas, escuelas y municipios de Puebla.">
+<link rel="icon" href="/reyesbaylon/img/isotipo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reyesbaylon/comun.css">
+<style>
+body{background:#f4f3f6;color:#2b2632;font:400 17.5px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--marca);color:var(--ciruela);line-height:1.04;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.2vw,50px);margin-bottom:16px}
+.env{max-width:1200px;margin:0 auto;padding:0 24px}
+.boton{display:inline-block;font:500 16px var(--marca);padding:13px 22px;border-radius:4px;text-decoration:none;background:var(--indigo);color:#fff;transition:background .15s}
+.boton:hover{background:var(--ciruela)}
+.boton.linea{background:transparent;color:var(--ciruela);box-shadow:inset 0 0 0 1.5px var(--ciruela)}
+.boton.linea:hover{background:var(--ciruela);color:#fff}
+
+.barra{background:var(--ciruela);color:#cfc4e3;font:500 13.5px var(--marca)}
+.barra .env{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+header{background:#fff;border-bottom:1px solid #e6e3ec;position:sticky;top:0;z-index:20}
+header .env{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+header .logo{width:180px;color:var(--ciruela)}
+nav{display:flex;gap:28px;font:500 16px var(--marca)}
+nav a{color:var(--ciruela);text-decoration:none}
+nav a:hover{color:var(--indigo)}
+
+/* portada: la foto vive dentro del RB */
+.portada{background:#fff;padding:64px 0 80px;border-bottom:1px solid #e6e3ec}
+.portada .env{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.portada h1{font-size:clamp(42px,5.4vw,72px);margin-bottom:22px}
+.portada p{font-size:19px;max-width:30em}
+.portada .acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.rb-foto svg{display:block;width:100%;height:auto}
+.firma{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:40px;padding-top:24px;border-top:1px solid #e6e3ec;font:500 15px/1.35 var(--marca);color:var(--ciruela);flex-wrap:wrap}
+.firma span{color:#7c7686;font-weight:400;display:block}
+
+/* programas */
+.programas{padding:100px 0}
+.programas .cabeza{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:44px}
+.lista{display:grid;gap:14px}
+.programa{display:grid;grid-template-columns:260px 1fr auto;gap:28px;align-items:center;background:#fff;border-radius:6px;overflow:hidden;padding-right:28px;border-left:6px solid var(--indigo)}
+.programa:nth-child(even){border-left-color:var(--ciruela)}
+.programa img{width:100%;height:180px;object-fit:cover}
+.programa h3{font-size:25px;margin-bottom:6px}
+.programa p{font-size:16.5px;color:#4b4554}
+.programa .lugar{font:500 14px var(--marca);color:var(--indigo);margin-top:8px}
+.programa a{font:500 15px var(--marca);color:var(--ciruela);white-space:nowrap}
+
+/* corazón */
+.valores{background:#fff;padding:100px 0;position:relative;overflow:hidden}
+.valores .marca-agua{position:absolute;left:-8vw;top:-4vw;width:44vw;color:#f4f2f8}
+.valores .env{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.valores .lema{font:500 22px/1.4 var(--marca);color:var(--ciruela);margin-top:20px}
+
+/* respaldo */
+.respaldo{background:var(--degradado);color:#ddd4ee;padding:96px 0}
+.respaldo h2{color:#fff}
+.respaldo .env{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:center}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.docs figure{background:#fff;padding:6px;border-radius:3px;transform:rotate(var(--g,0deg))}
+.docs img{aspect-ratio:654/900;object-fit:cover;width:100%}
+.docs figcaption{font:500 13px/1.3 var(--marca);color:var(--ciruela);padding:7px 2px 2px}
+.respaldo .cluni{margin-top:24px;font:500 16px var(--marca);color:#fff}
+
+/* contacto */
+.contacto{padding:100px 0}
+.contacto .caja{background:#fff;border-radius:8px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;position:relative;overflow:hidden}
+.contacto .caja .marca-agua{position:absolute;right:-60px;bottom:-80px;width:360px;color:#f1eef8}
+.contacto .caja>*{position:relative}
+.contacto ul{list-style:none;display:grid;gap:12px}
+.contacto li a{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border:1.5px solid #e2deea;border-radius:6px;text-decoration:none;color:var(--ciruela);font:500 17px var(--marca);background:#fff}
+.contacto li a:hover{border-color:var(--indigo);color:var(--indigo)}
+
+footer{background:var(--ciruela);color:#cfc4e3;padding:56px 0 90px}
+footer .env{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+footer .logo{width:220px;color:#fff}
+footer p{font:400 15px/1.6 var(--marca)}
+
+@media (max-width:900px){
+  nav{display:none}
+  .portada .env,.programas .cabeza,.valores .env,.respaldo .env,.contacto .caja{grid-template-columns:1fr}
+  .programa{grid-template-columns:1fr;padding:0 0 22px}
+  .programa>div,.programa>a{padding:0 22px}
+  .programa img{height:200px}
+  .contacto .caja{padding:32px 24px}
+}
+@media (max-width:560px){
+  .barra .env span:last-child{display:none}
+  header .logo{width:150px}
+  header .boton{padding:10px 14px;font-size:14.5px;white-space:nowrap}
+  .programas,.valores,.respaldo,.contacto{padding:72px 0}
+  .docs{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="barra"><div class="env"><span>Asociación civil · CLUNI FRB12020921019</span><span>Acatzingo, Puebla · desde 2012</span></div></div>
+<header>
+  <div class="env">
+    <div class="logo" data-logo="logo-horizontal" role="img" aria-label="Fundación Reyes Baylón A.C."></div>
+    <nav><a href="#programas">Programas</a><a href="#valores">Valores</a><a href="#respaldo">Respaldo</a></nav>
+    <a class="boton" href="#contacto">Hagamos alianza</a>
+  </div>
+</header>
+
+<main>
+<section class="portada">
+  <div class="env">
+    <div>
+      <h1>Llevemos un programa a tu comunidad.</h1>
+      <p>Somos una asociación civil de Puebla con más de una década de trabajo en campo. Trabajamos con escuelas, universidades y municipios para llegar a niñas, niños, jóvenes y personas adultas mayores que más lo necesitan.</p>
+      <div class="acciones">
+        <a class="boton" href="#programas">Ver programas</a>
+        <a class="boton linea" href="#respaldo">Nuestro respaldo</a>
+      </div>
+      <div class="firma">
+        <div>Universidades<span>estudiantes del Tec y la UVM</span></div>
+        <div>Escuelas rurales<span>CONAFE</span></div>
+        <div>Municipios<span>DIF Acatzingo y Tecamachalco</span></div>
+        <div>Comunidades<span>rurales de Puebla</span></div>
+      </div>
+    </div>
+    <div class="rb-foto" data-isotipo-foto data-foto="/reyesbaylon/img/africam-grupo.jpg" data-fondo="#1804bd" data-alt="Grupo de niñas y niños de la fundación, dentro de la forma del logo"></div>
+  </div>
+</section>
+
+<section class="programas" id="programas">
+  <div class="env">
+    <div class="cabeza">
+      <h2>Programas que ya sabemos hacer</h2>
+      <p>Cada uno lo hemos llevado a cabo en comunidades de Puebla. Los adaptamos a tu escuela, empresa o municipio.</p>
+    </div>
+    <div class="lista">
+      <article class="programa"><img src="/reyesbaylon/img/conafe-espaldas.jpg" alt="Equipo con uniformes de la fundación"><div><h3>Deporte comunitario</h3><p>Torneos y encuentros juveniles con uniformes, premiación y material para seguir jugando.</p><div class="lugar">El Capulín, Acatzingo · Encuentro de Básquetbol 2016</div></div><a data-wa="Hola, nos interesa el programa de deporte comunitario." href="#">Me interesa →</a></article>
+      <article class="programa"><img src="/reyesbaylon/img/bancas-ninos.jpg" alt="Niños estudiando en pupitres"><div><h3>Escuelas dignas</h3><p>Material didáctico, pupitres y viajes educativos para escuelas rurales.</p><div class="lugar">Escuelas de CONAFE · con estudiantes de la UVM</div></div><a data-wa="Hola, nos interesa el programa Escuelas dignas." href="#">Me interesa →</a></article>
+      <article class="programa"><img src="/reyesbaylon/img/ortopedicos-sillas.jpg" alt="Entrega de sillas de ruedas"><div><h3>Movilidad y salud</h3><p>Sillas de ruedas, andaderas y bastones entregados en casa de cada familia.</p><div class="lugar">Personas con discapacidad y adultas mayores</div></div><a data-wa="Hola, nos interesa el programa de movilidad y salud." href="#">Me interesa →</a></article>
+      <article class="programa"><img src="/reyesbaylon/img/reforesta-escuela.jpg" alt="Reforestación en una escuela"><div><h3>Comunidad verde</h3><p>Reforestaciones y jornadas de limpieza con niñas, niños y familias.</p><div class="lugar">Escuelas y espacios públicos</div></div><a data-wa="Hola, nos interesa el programa Comunidad verde." href="#">Me interesa →</a></article>
+      <article class="programa"><img src="/reyesbaylon/img/reyes-plaza.jpg" alt="Día de Reyes en la plaza"><div><h3>Fechas que unen</h3><p>Día de Reyes, Día del Niño y colectas de temporada con tu equipo como voluntario.</p><div class="lugar">Acatzingo · colecta con el Tec 2016</div></div><a data-wa="Hola, nos interesa una colecta o fecha especial con la fundación." href="#">Me interesa →</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="valores" id="valores">
+  <div class="marca-agua" data-logo="isotipo"></div>
+  <div class="env">
+    <div>
+      <h2>Valores con los que trabajamos</h2>
+      <p>Nuestra visión es un México donde el origen de una persona no determine su destino, y una institución sólida y transparente que trascienda a quienes la fundaron.</p>
+      <p class="lema">Trascender generaciones, haciendo que la solidaridad, el conocimiento y las oportunidades se multipliquen.</p>
+    </div>
+    <svg class="corazon" data-fuente="Jost" data-peso="600"></svg>
+  </div>
+</section>
+
+<section class="respaldo" id="respaldo">
+  <div class="env">
+    <div>
+      <h2>Respaldo y transparencia</h2>
+      <p>Inscritos en el Registro Federal de las Organizaciones de la Sociedad Civil y en el Padrón de Puebla desde 2012, con constancias del DIF y reconocimiento del Ayuntamiento de Acatzingo.</p>
+      <p class="cluni">CLUNI FRB12020921019</p>
+    </div>
+    <div class="docs">
+      <figure style="--g:-1.5deg"><img src="/reyesbaylon/img/doc-cluni.jpg" alt="Constancia CLUNI" loading="lazy"><figcaption>Registro Federal de OSC</figcaption></figure>
+      <figure style="--g:1deg"><img src="/reyesbaylon/img/doc-padron.jpg" alt="Padrón de Puebla" loading="lazy"><figcaption>Padrón de Puebla</figcaption></figure>
+      <figure style="--g:-.5deg"><img src="/reyesbaylon/img/doc-reconocimiento.jpg" alt="Reconocimiento del Ayuntamiento" loading="lazy"><figcaption>Ayuntamiento de Acatzingo</figcaption></figure>
+      <figure style="--g:1deg"><img src="/reyesbaylon/img/doc-dif-2012.jpg" alt="Constancia DIF Acatzingo 2012" loading="lazy"><figcaption>DIF Acatzingo 2012</figcaption></figure>
+      <figure style="--g:-1deg"><img src="/reyesbaylon/img/doc-dif-2017.jpg" alt="Constancia DIF Acatzingo 2017" loading="lazy"><figcaption>DIF Acatzingo 2017</figcaption></figure>
+      <figure style="--g:.5deg"><img src="/reyesbaylon/img/doc-dif-2023.jpg" alt="Constancia DIF Tecamachalco 2023" loading="lazy"><figcaption>DIF Tecamachalco 2023</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="env">
+    <div class="caja">
+      <div class="marca-agua" data-logo="isotipo"></div>
+      <div>
+        <h2>Hagamos alianza</h2>
+        <p>Cuéntanos qué te gustaría lograr y en qué comunidad. Te proponemos un programa, fechas y cómo lo vamos a reportar.</p>
+      </div>
+      <ul>
+        <li><a data-wa="Hola, somos una empresa y nos interesa una alianza con la Fundación Reyes Baylón." href="#">Soy empresa <span>→</span></a></li>
+        <li><a data-wa="Hola, somos una escuela o universidad y nos interesa una alianza con la Fundación Reyes Baylón." href="#">Soy escuela o universidad <span>→</span></a></li>
+        <li><a data-wa="Hola, somos un gobierno municipal y nos interesa una alianza con la Fundación Reyes Baylón." href="#">Soy municipio <span>→</span></a></li>
+        <li><a data-wa="Hola, quiero ser voluntario(a) en la Fundación Reyes Baylón." href="#">Quiero ser voluntario <span>→</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="env">
+    <div class="logo" data-logo="logo-horizontal"></div>
+    <p>Asociación civil sin fines de lucro · Acatzingo, Puebla</p>
+  </div>
+</footer>
+
+<div class="propuestas" aria-label="Propuestas">Propuesta <a href="/reyesbaylon1/">1</a><a href="/reyesbaylon2/">2</a><a href="/reyesbaylon3/" aria-current="page">3</a></div>
+<script src="/reyesbaylon/marca.js"></script>
+</body>
+</html>
