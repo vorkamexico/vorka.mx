@@ -117,13 +117,13 @@
   });
 
   // ---------- Grupo de WhatsApp ----------
-  [].forEach.call(document.querySelectorAll('.vk-wa'), function (a) {
+  [].forEach.call(document.querySelectorAll('.vk-wa, .ldm-rec.canal'), function (a) {
     a.addEventListener('click', function () { if (!est.g) { est.g = 1; guardar(); pintar(); } });
   });
 
   // ---------- Compartir ----------
   function textoCompartir() {
-    var base = 'Voy por ' + BECA + '. Esta guía trae requisitos, fechas, tu ruta paso a paso y un reto de 5 preguntas.';
+    var base = 'Voy por ' + BECA + '. Esta guía trae requisitos, fechas, tu ruta paso a paso y un reto de 5 preguntas: si las contestas todas bien, te ganas 10 % en el simulador PAA.';
     if (est.q) base += ' Yo saqué ' + est.q + ' de ' + preguntas.length + ', ¿tú cuánto sacas?';
     return base + ' ' + URL_GUIA;
   }
@@ -180,6 +180,11 @@
         ['Buen comienzo', 'Ahora ya sabes lo que más se confunde. Repasa la guía y vuelve a intentarlo.'];
       reto.querySelector('.reto-fin h3').textContent = msj[0];
       reto.querySelector('.reto-msj').textContent = msj[1];
+      var premio = reto.querySelector('.reto-premio');
+      if (premio) {
+        premio.hidden = n !== tot;
+        if (n === tot) premio.querySelector('code').textContent = reto.getAttribute('data-premio');
+      }
       reto.classList.add('fin');
       if (n > est.q) { est.q = n; guardar(); pintar(); }
       if (n === tot) chispas();

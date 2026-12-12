@@ -160,3 +160,40 @@
 .ruta-reloj.cerro ol { display: none; }
 @media (max-width: 600px) { .ruta-reloj { padding: 14px; } .ruta-reloj ol { width: 100%; } .ruta-reloj li { flex: 1; min-width: 0; } .ruta-reloj li b { font-size: 22px; } }
 .ruta-etapa.hecha .ruta-gana { padding-left: 0; padding-right: 0; }
+
+/* Premio del reto */
+.reto-premio { display: grid; justify-items: center; gap: 6px; margin: 0 auto 18px; max-width: 360px; padding: 18px; border-radius: 20px; border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--paper)); }
+.reto-premio[hidden] { display: none; }
+.reto-premio b { font-size: 16px; color: var(--ink); }
+.reto-premio span { font-size: 13.5px; color: var(--muted); }
+.reto-premio code { font: 800 24px/1.2 ui-monospace, Menlo, monospace; letter-spacing: 3px; color: var(--ink); user-select: all; }
+.reto-premio .reto-btn { margin-top: 6px; }
+.pasala-premio { margin: 16px 0 0 !important; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.6); font-size: 14.5px !important; color: #111 !important; }
+
+/* Prepárate conmigo, versión ligera */
+.mc { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 60px); padding: clamp(28px, 5vw, 56px); border-radius: 32px; background: #141414; color: #fff; }
+.mc::after { content: ""; position: absolute; z-index: -1; right: -10%; top: -30%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(247,179,62,.26), transparent 65%); }
+.mc h2 { margin: 18px 0 12px; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: .92; letter-spacing: .005em; color: #fff; }
+.mc h2 span { color: var(--accent); }
+.mc-izq > p { margin: 0 0 16px; font-size: 1.05rem; line-height: 1.55; color: rgba(245,245,240,.78); max-width: 40ch; }
+.mc-trabajo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.mc-trabajo li { display: grid; gap: 10px; align-content: start; padding: 14px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); font-size: 14.5px; font-weight: 650; line-height: 1.3; color: #fff; }
+.mc-trabajo svg { width: 20px; height: 20px; padding: 7px; border-radius: 10px; background: rgba(247,179,62,.16); color: var(--accent); box-sizing: content-box; }
+.mc-der { display: grid; gap: 10px; align-content: start; }
+.mc-eti { margin: 0 0 2px; font-size: 15px; font-weight: 700; color: rgba(255,255,255,.85); }
+.mc-ses { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "b e" "s s"; gap: 4px 14px; padding: 16px 48px 16px 18px; border-radius: 20px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: #fff; text-decoration: none; transition: transform .2s, background .2s, border-color .2s; }
+.mc-ses:hover { transform: translateY(-2px); background: rgba(255,255,255,.1); }
+.mc-ses b { grid-area: b; font-size: 17px; letter-spacing: -.02em; }
+.mc-ses em { grid-area: e; font-style: normal; font-weight: 800; font-size: 15px; color: var(--accent); white-space: nowrap; }
+.mc-ses > span:not(.mc-rec) { grid-area: s; font-size: 14px; color: rgba(255,255,255,.65); }
+.mc-ses i { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 18px; color: rgba(255,255,255,.5); }
+.mc-ses.r { grid-template-areas: "r r" "b e" "s s"; background: var(--accent); border-color: var(--accent); color: #111; }
+.mc-ses.r em, .mc-ses.r i { color: #111; }
+.mc-ses.r > span:not(.mc-rec) { color: rgba(17,17,17,.72); }
+.mc-rec { grid-area: r; justify-self: start; margin-bottom: 4px; padding: 3px 10px; border-radius: 999px; background: #111; color: var(--accent); font-size: 12px; font-weight: 700; }
+.mc-como { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.mc-como span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.06); font-size: 13px; font-weight: 600; color: rgba(255,255,255,.8); }
+.mc-como span + span::before { content: "→"; margin-right: 2px; color: var(--accent); }
+.mc-nota { margin: 0; font-size: 13px; color: rgba(255,255,255,.5); }
+@media (max-width: 860px) { .mc { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .mc-trabajo { grid-template-columns: 1fr 1fr; gap: 8px; } .mc-trabajo li { padding: 12px; font-size: 13.5px; } .mc-ses { padding-right: 40px; } .mc-ses i { right: 14px; } }

@@ -52,11 +52,11 @@ GUIAS = {
         'reto': [
             ('¿Cuántos puntos de PAA pide la Beca Gallagher?', ['1,360', '1,400', '1,500'], 1,
              '<b>1,400 puntos.</b> Son 40 más que los 1,360 de Líderes del Mañana.'),
-            ('¿En qué campus estudian los becarios Gallagher de México?', ['En el campus que elijas', 'Campus Monterrey', 'Monterrey o Ciudad de México'], 1,
+            ('¿En qué campus estudian los becarios Gallagher de México?', ['Monterrey o Ciudad de México', 'En el campus que elijas', 'Campus Monterrey'], 2,
              '<b>Campus Monterrey.</b> En México todos los becarios Gallagher estudian ahí.'),
             ('¿En qué idioma contestas la solicitud de México?', ['Solo en inglés', 'En español', 'En inglés y en español'], 1,
              '<b>En español.</b> La solicitud del programa de México está en español y puedes contestarla en español.'),
-            ('¿Puedes tener la Beca Gallagher y otra beca?', ['Sí, cualquier otra', 'No, salvo premios por mérito', 'Solo otra beca del Tec'], 1,
+            ('¿Puedes tener la Beca Gallagher y otra beca?', ['No, salvo premios por mérito', 'Sí, cualquier otra', 'Solo otra beca del Tec'], 0,
              '<b>No.</b> Los becarios Gallagher no pueden recibir becas adicionales, salvo premios por mérito.'),
             ('¿Qué promedio necesitas cada año para mantenerla?', ['80', '88', '95'], 1,
              '<b>88 cada año</b>, además de terminar en cuatro años y asistir a los eventos de becarios.'),
@@ -88,19 +88,135 @@ GUIAS = {
         'reto': [
             ('¿Cuántos puntos de PAA pide la Convocatoria 2027?', ['1,200', '1,360', '1,400'], 1,
              '<b>Al menos 1,360 puntos.</b> La Beca Gallagher pide 1,400.'),
-            ('¿Qué promedio de prepa necesitas?', ['85 o más', '90 o más', '95 o más'], 1,
+            ('¿Qué promedio de prepa necesitas?', ['90 o más', '85 o más', '95 o más'], 0,
              '<b>Promedio acumulado de 90/100 o más</b> en preparatoria.'),
             ('¿Cuándo cierra el registro para la mayoría de los programas?', ['12 de febrero de 2027', '26 de febrero de 2027', '28 de mayo de 2027'], 1,
              '<b>26 de febrero de 2027.</b> Ciencias de la Salud cierra antes, el 12 de febrero, y los resultados salen el 28 de mayo.'),
-            ('¿Cuánto cuesta postularte?', ['$1,400', 'Nada', 'Depende del campus'], 1,
+            ('¿Cuánto cuesta postularte?', ['$1,400', 'Depende del campus', 'Nada'], 2,
              '<b>Nada.</b> El Tec de Monterrey indica que el proceso de selección es sin costo.'),
             ('¿Qué te piden para comprobar tu liderazgo social?', ['Diplomas de cursos', 'Evidencia de proyectos de impacto comunitario', 'Tu promedio de secundaria'], 1,
              '<b>Evidencia comprobable:</b> fotos, reportes, testimonios o cifras de tu participación en proyectos de impacto comunitario.'),
         ],
     },
+    'zaber': {
+        'archivo': 'oleynickhdz/becas/fundacion-zaber/index.html',
+        'css': '../ruta/ruta.css', 'js': '../ruta/ruta.js',
+        'url': 'https://vorka.mx/oleynickhdz/zaber',
+        'beca': 'la Beca ZABER',
+        'grupo': False,
+        'cierre': '2027-02-28T23:59:00-06:00', 'cierre_txt': 'para el cierre: 28 de febrero de 2027, 23:59 h (hora de Monterrey)',
+        'etapas': [
+            ('perfil', 'Revisa que cumples el perfil', 'Hoy', 'Mexicano, soltero, 21 años o menos, promedio de 90 o más y necesidad económica comprobable.',
+             '<p>Marca la lista de requisitos de esta página y revisa la lista de carreras no elegibles en las bases. En el Tec incluye, entre otras, Médico Cirujano, Nutrición, Arte Digital, Diseño y Comunicación.</p>'),
+            ('paa', 'Saca 1,360 en el Tec o 1,300 en la UDEM', 'Antes de tu admisión', 'La PAA es el examen de admisión de las dos universidades.',
+             '<p>Practica por sección y con tiempo real hasta que tus simulacros pasen la meta con margen. <a href="https://vorka.mx/simulador-paa/tec-de-monterrey/">Practica la PAA</a>.</p>'),
+            ('admision', 'Queda admitido en el Tec (Campus Monterrey) o en la UDEM', 'Antes de postularte', 'Con ZABER eliges una sola universidad.',
+             '<p>Solo puedes enviar una solicitud: decide desde ahora a cuál vas y sigue su proceso de admisión.</p>'),
+            ('apoyo', 'Pide apoyo financiero en tu universidad', 'Recomendado antes del 15 de enero', 'Solicitud de beca o Ayuda Financiera en la universidad que elegiste, con su estudio socioeconómico.',
+             '<p>Tip del Tec: en su página de becas externas pide además haber hecho tu solicitud de Líderes del Mañana en Campus Monterrey, así que puedes aprovechar el mismo proceso. <a href="/oleynickhdz/ldm">Ver la guía de Líderes del Mañana</a>.</p>'),
+            ('documentos', 'Junta tus documentos', 'Con semanas de anticipación', 'Kárdex, identificación, comprobantes, foto reciente y dos cartas de recomendación.',
+             '<p>Te piden: formulario de solicitud, comprobante de admisión, comprobante de solicitud de beca, kárdex de prepa, identificación oficial, comprobante de domicilio, dos cartas de recomendación (un profesor y tus actividades), carta de autorización de datos, recibo de nómina o carta de ingresos y foto reciente.</p>'),
+            ('video', 'Graba tu video', 'Antes de postularte', 'De máximo 3 minutos.',
+             '<p>Cuenta quién eres, qué has hecho y qué cambiaría con la beca. Grábalo con buena luz y buen audio, y pide que alguien lo vea antes de subirlo.</p>'),
+            ('enviar', 'Postúlate en línea', 'Antes del 28 de febrero, 23:59 h', 'Formulario y documentos en el sitio de la fundación, en hora de Monterrey.',
+             '<p><a href="https://fundacionzaber.org/postulate/" target="_blank" rel="noopener">Ir a la postulación oficial</a>. Revisa todo antes de enviar.</p>'),
+        ],
+        'meta': ('La meta', '17 de mayo de 2027', 'Entre marzo y mayo hay validación, revisión de perfil, entrevista individual y panel. Los resultados salen el 17 de mayo.'),
+        'reto': [
+            ('¿Cuántos puntos de PAA pide ZABER para el Tec?', ['1,300', '1,360', '1,400'], 1,
+             '<b>1,360 en el Tec</b> y 1,300 en la UDEM.'),
+            ('¿Puedes postularte al Tec y a la UDEM al mismo tiempo?', ['No, eliges una', 'Sí, a las dos', 'Solo si vives en Monterrey'], 0,
+             '<b>No.</b> Con ZABER solo envías una solicitud y eliges una universidad.'),
+            ('¿La beca cubre hospedaje y comida en Monterrey?', ['Sí, todo', 'Solo el primer año', 'No'], 2,
+             '<b>No.</b> Cubre colegiatura, seguros, computadora, formación y parte de la titulación, pero no comida, hospedaje ni gastos personales.'),
+            ('¿Cuánto puede durar tu video?', ['Máximo 1 minuto', 'Máximo 3 minutos', 'Máximo 10 minutos'], 1,
+             '<b>Máximo 3 minutos.</b>'),
+            ('¿Cuándo cierra la convocatoria?', ['28 de febrero de 2027', '15 de enero de 2027', '17 de mayo de 2027'], 0,
+             '<b>28 de febrero de 2027, 23:59 h.</b> El 15 de enero es la fecha recomendada para terminar tu solicitud de apoyo y el 17 de mayo salen los resultados.'),
+        ],
+        'mentoria': {
+            'trabajo': ['Tus cartas de recomendación', 'Tu video de 3 minutos', 'Tu plan para la PAA', 'Tu entrevista y el panel'],
+            'consultoria': ('$1,400 · 60 min', 'consultoria'), 'origen': 'zaber',
+        },
+    },
+    'tecmilenio': {
+        'archivo': 'oleynickhdz/becas/tecmilenio-becas-con-proposito/index.html',
+        'css': '../ruta/ruta.css', 'js': '../ruta/ruta.js',
+        'url': 'https://vorka.mx/oleynickhdz/tecmilenio',
+        'beca': 'Becas con Propósito de Tecmilenio',
+        'grupo': False,
+        'cierre': '2027-04-20T23:59:00-06:00', 'cierre_txt': 'para el cierre del registro: 20 de abril de 2027',
+        'etapas': [
+            ('perfil', 'Revisa que cumples el perfil', 'Hoy', 'Mexicano y viviendo en México, promedio de 87 o más y necesitar la beca del 100%.',
+             '<p>Marca la lista de requisitos de esta página. Si ya eres alumno de Tecmilenio en profesional no puedes aplicar; si terminas la prepa en Tecmilenio, sí.</p>'),
+            ('proyecto', 'Ten listo tu proyecto de impacto', 'Antes de registrarte', 'Un proyecto o idea de impacto positivo en tu comunidad que lo compruebe.',
+             '<p>Si todavía no lo tienes, empieza con la <a href="/oleynickhdz/proyecto-social/#guia">guía para hacer un proyecto social</a> o encuentra una idea con <a href="https://vorka.mx/que-proyecto-social/">¿Qué proyecto social hago?</a>.</p>'),
+            ('formulario', 'Llena el formulario una sola vez', 'Antes del 20 de abril', 'No se puede reenviar.',
+             '<p>Revisa cada dato antes de enviar. En máximo 7 días hábiles te contactan (lada 81) para validar tu información. <a href="https://bcp.tecmilenio.mx/" target="_blank" rel="noopener">Ir al registro oficial</a>.</p>'),
+            ('examen', 'Presenta el examen de postulación', 'Después del formulario', 'Razonamiento verbal y matemático.',
+             '<p>Entrena con el simulador de la sección de <a href="#recursos">recursos</a>: practica por tema y con tiempo real.</p>'),
+            ('videos', 'Entrega videos, recomendación y documentos', 'Después del examen', 'Y haz el estudio socioeconómico.',
+             '<p>Pide tu recomendación con tiempo. En tus videos cuenta tu proyecto y por qué necesitas la beca.</p>'),
+            ('entrevista', 'Examen de inglés y entrevista final', 'Última etapa', 'El examen de inglés es de ubicación.',
+             '<p>El proceso es personal: si recibes ayuda de personal de Tecmilenio te descartan. Ensaya tu entrevista con alguien de confianza.</p>'),
+        ],
+        'meta': ('La meta', '15 de junio de 2027', 'Ese día se publican los resultados.'),
+        'reto': [
+            ('¿Qué promedio mínimo pide Becas con Propósito?', ['80', '87', '90'], 1,
+             '<b>87 de 100</b> en bachillerato, y el mismo 87 para mantener la beca.'),
+            ('¿Puedes estudiar en línea con la beca?', ['No, solo presencial', 'Solo la prepa', 'Sí'], 2,
+             '<b>Sí.</b> La modalidad Profesional Ejecutivo es en línea o híbrida y también está cubierta al 100%.'),
+            ('¿Puede ayudarte alguien de Tecmilenio con tu postulación?', ['No, te descartan', 'Sí, en el formulario', 'Sí, con los videos'], 0,
+             '<b>No.</b> El proceso es personal y si recibes ayuda de personal de Tecmilenio te descartan.'),
+            ('¿Cuántas veces puedes enviar el formulario?', ['Dos', 'Una', 'Las que quieras'], 1,
+             '<b>Una.</b> Llénalo una sola vez y con cuidado: no se puede reenviar.'),
+            ('¿Qué te comprometes a hacer a cambio de la beca?', ['Trabajar en Tecmilenio', 'Nada', 'Desarrollar tu proyecto de impacto y apoyar después a otros'], 2,
+             '<b>Desarrollar tu proyecto de impacto</b> y apoyar después a personas en tu misma situación.'),
+        ],
+        'mentoria': {
+            'trabajo': ['Tu proyecto de impacto', 'Tus videos de postulación', 'Razonamiento para el examen', 'Tu entrevista final'],
+            'consultoria': ('$1,400 · 60 min', 'consultoria'), 'origen': 'tecmilenio',
+        },
+    },
 }
+GUIAS['gallagher']['mentoria'] = {
+    'trabajo': ['Tus cuatro ensayos cortos', 'Quién te escribe la carta de referencia', 'Tu plan rumbo a los 1,400 puntos', 'Tu calendario con el Tec y la fundación'],
+    'consultoria': ('$600 · 40 min', 'consultoria_ldm'), 'origen': 'gallagher',
+}
+PREMIO = {'codigo': 'RETOBECA10', 'liga': 'https://vorka.mx/tienda/?cupon=RETOBECA10#examenes', 'texto': '10 % en el simulador PAA'}
+AGENDA = 'https://os.vorka.mx/agendar/oleynickhdz'
+ICO_MT = ['<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+          '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/>',
+          '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+          '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>']
 
 e = html.escape
+
+
+def mentoria(g):
+    m = g['mentoria']; o = m['origen']
+    trabajo = ''.join(f'<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICO_MT[i]}</svg>{e(t)}</li>' for i, t in enumerate(m['trabajo']))
+    pc, sc = m['consultoria']
+    ses = [('mentoria', 'Mentoría mensual', '$900/mes · 45 min', 'Te acompaño en cada etapa de tu postulación.', True),
+           ('express', 'Asesoría Express', '$300 · 20 min', 'Para resolver una duda puntual.', False),
+           (sc, 'Consultoría', pc, 'Revisión a fondo de tu postulación en una sola sesión.', False)]
+    tarjetas = ''.join(f'''
+          <a class="mc-ses{' r' if rec else ''}" href="{AGENDA}?s={s}&amp;o={o}" target="_blank" rel="noopener">{'<span class="mc-rec">La que recomiendo</span>' if rec else ''}<b>{n}</b><em>{e(p)}</em><span>{e(d)}</span><i aria-hidden="true">→</i></a>''' for s, n, p, d, rec in ses)
+    return f'''<!-- ruta:mentoria -->
+    <div class="mc">
+      <div class="mc-izq">
+        <span class="ldm-sello">★ Súper recomendado</span>
+        <h2 id="h-ment">Prepárate <span>conmigo.</span></h2>
+        <p>Tu promedio abre la puerta; tu historia te distingue. En la mentoría preparamos juntos:</p>
+        <ul class="mc-trabajo">{trabajo}</ul>
+      </div>
+      <div class="mc-der">
+        <p class="mc-eti">Elige tu sesión</p>{tarjetas}
+        <div class="mc-como"><span>Eliges día y hora</span><span>Pagas por transferencia</span><span>Subes tu comprobante</span><span>Te llega tu liga de Meet</span></div>
+        <p class="mc-nota">De lunes a viernes, con al menos 48 horas de anticipación.</p>
+      </div>
+    </div>
+    <!-- /ruta:mentoria -->'''
 
 
 def reloj(g):
@@ -113,7 +229,8 @@ def reloj(g):
 
 
 def camino(g):
-    logros = ''.join(f'<li data-logro="{k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONOS[k]}</svg><b>{e(n)}</b><span>{e(d)}</span></li>' for k, n, d in LOGROS)
+    lista = [(k, 'En el canal', 'Te uniste al canal de avisos') if k == 'grupo' and not g.get('grupo', True) else (k, n, d) for k, n, d in LOGROS]
+    logros = ''.join(f'<li data-logro="{k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONOS[k]}</svg><b>{e(n)}</b><span>{e(d)}</span></li>' for k, n, d in lista)
     etapas = ''
     for k, t, cuando, desc, como in g['etapas']:
         etapas += f'''
@@ -155,15 +272,16 @@ def reto(g):
     <div class="section-head">
       <div class="section-eyebrow">Reto</div>
       <h2 class="section-title" id="h-reto">¿Qué tanto sabes <em>de la beca?</em></h2>
-      <p class="section-lede">Cinco preguntas rápidas. Cada respuesta te explica el porqué y, al final, puedes retar a quien va contigo.</p>
+      <p class="section-lede">Cinco preguntas rápidas. Cada respuesta te explica el porqué. Si contestas las cinco bien, te ganas {PREMIO['texto']}.</p>
     </div>
     <div class="reto-grid">
-      <div class="reto">
+      <div class="reto" data-premio="{PREMIO['codigo']}" data-premio-liga="{PREMIO['liga']}">
         <div class="reto-barra" aria-hidden="true"></div>{pregs}
         <div class="reto-nav"><button type="button" class="reto-btn reto-sig">Siguiente pregunta</button></div>
         <div class="reto-fin" aria-live="polite">
           <p class="reto-score">0<span> de {len(g['reto'])}</span></p>
           <h3>¡Listo!</h3><p class="reto-msj"></p>
+          <div class="reto-premio" hidden><b>Te ganaste {PREMIO['texto']}</b><span>Usa este código al pagar:</span><code></code><a class="reto-btn" href="{PREMIO['liga']}">Usar mi descuento</a></div>
           <div class="acciones"><a class="reto-btn wa" data-comparte="wa" href="{wa}" target="_blank" rel="noopener">Retar a un amigo</a><button type="button" class="reto-btn suave reto-otra">Intentar otra vez</button></div>
         </div>
       </div>
@@ -172,6 +290,7 @@ def reto(g):
           <h3 id="h-pasala">Pásasela a quien va contigo.</h3>
           <p>Prepararse en equipo es más fácil. Mándale la guía a tu amigo, a tu grupo o a tu maestro.</p>
           <ul><li>Su propia ruta, paso a paso</li><li>Requisitos y fechas en un solo lugar</li><li>El reto para ver quién sabe más</li></ul>
+          <p class="pasala-premio"><b>Contesta las 5 bien y te ganas {PREMIO['texto']}.</b> Y tu amigo también, si las saca.</p>
         </div>
         <div class="acciones">
           <a class="reto-btn wa" data-comparte="wa" href="{wa}" target="_blank" rel="noopener">Mandar por WhatsApp</a>
@@ -200,10 +319,17 @@ for clave, g in GUIAS.items():
     ruta = os.path.join(RAIZ, g['archivo'])
     s = open(ruta, encoding='utf-8').read()
     # Estilos y script
-    if 'ruta/ruta.css' not in s:
-        s = s.replace('</head>', f'<link rel="stylesheet" href="{g["css"]}?v=1">\n</head>', 1)
-    if 'ruta/ruta.js' not in s:
-        s = s.replace('</body>', f'<script src="{g["js"]}?v=1" defer></script>\n</body>', 1)
+    V = 2
+    s = re.sub(r'<link rel="stylesheet" href="[./a-z]*ruta/ruta\.css\?v=\d+">\n', '', s)
+    s = re.sub(r'<script src="[./a-z]*ruta/ruta\.js\?v=\d+" defer></script>\n', '', s)
+    s = s.replace('</head>', f'<link rel="stylesheet" href="{g["css"]}?v={V}">\n</head>', 1)
+    s = s.replace('</body>', f'<script src="{g["js"]}?v={V}" defer></script>\n</body>', 1)
+    # Mentoría más ligera: sesiones para elegir y cómo agendar en una línea
+    if g.get('mentoria'):
+        if '<!-- ruta:mentoria -->' in s:
+            s = poner(s, 'mentoria', mentoria(g))
+        else:
+            s = poner(s, 'mentoria', mentoria(g), reemplaza=r'<div class="ldm-mentor">.*?</ol>\s*</div>(?=\s*</section>)')
     # Reloj debajo del texto de días que faltan
     if '<!-- ruta:reloj -->' in s:
         s = poner(s, 'reloj', reloj(g))
