@@ -52,7 +52,7 @@ import { paginaRuta } from './ruta.js';
 import { paginaLiderazgo } from './liderazgo.js';
 import { paginaSimuladores, PAQUETES as PAQUETES_SIMULADORES } from './simuladores-tienda.js';
 import { cargarTemporada } from './temporadas.js';
-import { suscripcionApp, portalApp, reintentarPagoApp, resumenSuscripciones, lugaresApp, creditoApp, cancelarApp } from './suscripciones.js';
+import { suscripcionApp, portalApp, reintentarPagoApp, cobroPendienteApp, resumenSuscripciones, lugaresApp, creditoApp, cancelarApp } from './suscripciones.js';
 import { panelSuscripciones, crearTransferencia, prenderTransferencia, pagoTransferencia, editarTransferencia, revisarTransferencias } from './transferencias.js';
 import { rutasPuntos, codigoDe, saldoDe, nivelActual, marcarEquipo, modoSuscripcion } from './puntos.js';
 import { cambiarCodigo, ventasVendedor, ventasEquipo, ventasPorVendedor, DIAS_CAMBIO } from './codigo-publico.js';
@@ -242,6 +242,7 @@ export class Admin extends WorkerEntrypoint {
   suscripcionApp(email, app) { return suscripcionApp(this.env, email, app); }
   portalApp(email, app, volver) { return portalApp(this.env, email, app, volver); }
   reintentarPagoApp(email, app) { return reintentarPagoApp(this.env, email, app); }
+  cobroPendienteApp(email, app) { return cobroPendienteApp(this.env, email, app); }
   // Cuentas: mes gratis por invitar → saldo a favor en el siguiente cobro
   creditoApp(email, app, centavos, motivo, clave) { return creditoApp(this.env, email, app, centavos, motivo, clave); }
   cancelarApp(email, app) { return cancelarApp(this.env, email, app); }

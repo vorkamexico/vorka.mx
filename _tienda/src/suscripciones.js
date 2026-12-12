@@ -13,6 +13,7 @@
 //   Una cortesía de Vende puede incluir vendedoras (sillas): van en la misma orden como un renglón más del complemento del plan
 //   (la silla de Vende) con la cantidad de sillas, igual que una compra con complementos; cortesiaApp las devuelve en `sillas`.
 //   creditoApp a quien solo tiene cortesía le suma 1 mes con otra orden de cortesía que empieza donde termina la actual.
+import { cobroPendienteDe } from './cobros-alerta.js';
 import { one, all, run, ahoraISO } from './util.js';
 import { llamar } from './pagos/stripe.js';
 
@@ -330,6 +331,17 @@ export async function reintentarPagoApp(env, email, app) {
       : 'No se pudo hacer el cobro con la tarjeta guardada.';
     return { pagada: false, codigo: e.code || null, mensaje, liga: f.hosted_invoice_url || null };
   }
+}
+
+// El cobro pendiente de la suscripción de esa app (tarjeta rechazada), para que la app muestre «Pagar» con la liga segura de
+// Stripe (misma u otra tarjeta). null si está al corriente. Sale de cobros_alerta: no llama a Stripe.
+export async function cobroPendienteApp(env, email, app) {
+  email = String(email || '').trim().toLowerCase();
+  const x = enApps(app);
+  // También la pausada por falta de pago (unpaid): ya no es «vigente», pero pagar su factura la reactiva
+  const v = await vigente(env, email, app) || await one(env, `SELECT * FROM suscripciones WHERE email = ? AND ${x.sql} AND estado = 'unpaid' ORDER BY updated_at DESC LIMIT 1`, email, ...x.a);
+  if (!v || v.metodo === 'transferencia' || !['past_due', 'unpaid'].includes(v.estado)) return null;
+  return cobroPendienteDe(env, v.id);
 }
 
 // La app borró la cuenta de esa persona (por ejemplo, Clara › Borrar mi cuenta): ya no se le vuelve a cobrar.

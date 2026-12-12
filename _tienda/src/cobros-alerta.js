@@ -12,6 +12,7 @@
 // Si Vorka OS no contesta, el cron de cada hora lo vuelve a intentar (etapas ≠ avisado). Nunca tumba el webhook.
 import { one, all, run, ahoraISO } from './util.js';
 import { llamar } from './pagos/stripe.js';
+import { enviar, marco, boton, esc, P, SOPORTE } from './correo.js';
 
 const DIA = 864e5;
 export const DIAS_TARJETA = 3;            // cuántos días antes de la renovación se revisa la tarjeta
@@ -128,6 +129,7 @@ export async function facturaFallida(env, f, fila) {
     monto_centavos: f.amount_due ?? f.amount_remaining ?? fila.monto_centavos, intento: f.attempt_count || 1, proximo_intento: segISO(f.next_payment_attempt),
     vence: segISO(f.period_end || f.created), liga_pago: f.hosted_invoice_url || null, etapas });
   await notificar(env, f.id);
+  await avisarCliente(env, f.id);
 }
 
 async function facturaPagada(env, f, fila) {
@@ -146,6 +148,7 @@ async function cambioSuscripcion(env, sub, fila) {
   for (const r of await all(env, "SELECT id FROM cobros_alerta WHERE suscripcion_id = ? AND tipo = 'tarjeta_rechazada' AND estado = 'abierta'", fila.id)) {
     await sumarEtapas(env, r.id, [fila.estado]);
     await notificar(env, r.id);
+    await avisarCliente(env, r.id);
   }
 }
 
@@ -186,6 +189,10 @@ export async function revisarCobros(env, ahora = Date.now()) {
   // 4. Lo que no se pudo avisar (Vorka OS no contestó)
   for (const r of await all(env, "SELECT id FROM cobros_alerta WHERE estado = 'abierta' AND etapas != avisado LIMIT 20"))
     if (await notificar(env, r.id)) out.reintentos++;
+  // …y los correos al cliente que no salieron (Resend o Vorka OS caídos)
+  for (const r of await all(env, `SELECT id FROM cobros_alerta WHERE estado = 'abierta' AND tipo IN ('tarjeta_rechazada', 'tarjeta_por_vencer')
+      AND etapas != cliente_avisado LIMIT 20`))
+    await avisarCliente(env, r.id);
   // 5. Limpieza: tarjetas por vencer cuya fecha ya pasó (si el cobro falló, ya hay aviso de tarjeta rechazada) y rechazos de
   //    suscripciones canceladas hace más de 2 semanas
   const viejo = new Date(ahora - DIAS_CERRAR * DIA).toISOString();
@@ -215,6 +222,7 @@ export async function revisarTarjetas(env, ahora = Date.now()) {
       await guardar(env, { id, tipo: 'tarjeta_por_vencer', suscripcion_id: s.id, email: s.email, nombre: d.nombre || sub.customer?.name, app: s.app, producto: d.producto,
         monto_centavos: s.monto_centavos, vence: s.periodo_fin, detalle, etapas: ['por_vencer'] });
       await notificar(env, id);
+      await avisarCliente(env, id);
       n++;
     } catch (e) { console.error('cobros: tarjeta', s.id, e?.message); }
   }
@@ -230,6 +238,60 @@ export function tarjetaVence(pm, cobroISO) {
   if (finTarjeta > Date.parse(cobroISO)) return null;
   const marca = String(c.brand || 'Tarjeta').replace(/^./, x => x.toUpperCase()).replace('Amex', 'American Express');
   return `${marca} •••• ${c.last4 || '????'}, vence ${String(c.exp_month).padStart(2, '0')}/${c.exp_year}`;
+}
+
+// ---------- correo al cliente ----------
+// Cada app dice dónde administra el cliente su suscripción (para «o entra a tu cuenta»). Sin app conocida, solo la liga.
+const CUENTA_APP = {
+  vuelve: 'https://os.vorka.mx/vuelve/#/cuenta', mostrador: 'https://os.vorka.mx/vuelve/#/cuenta', agenda: 'https://os.vorka.mx/agenda/#/cuenta',
+  portales: 'https://inmuebles.vorka.mx/panel#/ajustes',
+};
+// Qué etapa se le cuenta al cliente (la más grave a la que llegó). canceled no lleva correo: ya no hay factura que pagar.
+const ETAPAS_CLIENTE = ['por_vencer', 'primero', 'ultimo', 'unpaid'];
+const etapaCliente = e => [...ETAPAS_CLIENTE].reverse().find(x => e.includes(x)) || null;
+
+export function correoCliente(r) {
+  const e = lista(r.etapas), etapa = etapaCliente(e);
+  if (!etapa) return null;
+  const app = appCorta(r), monto = pesos(r.monto_centavos), hola = `Hola${primerNombre(r.nombre) ? ', ' + esc(primerNombre(r.nombre)) : ''}.`;
+  const cuenta = CUENTA_APP[r.app];
+  const ayuda = `<p style="${P}">¿Prefieres pagar por transferencia o tienes alguna duda? Escríbenos a <a href="mailto:${SOPORTE.correo}">${SOPORTE.correo}</a> o por <a href="${SOPORTE.whatsapp}">WhatsApp</a> y lo resolvemos contigo.</p>`;
+  if (etapa === 'por_vencer') {
+    if (!cuenta) return null;
+    const asunto = `Actualiza tu tarjeta para que ${app} siga sin pausas`;
+    const html = marco(asunto, `<p style="${P}">${hola} ${r.detalle === 'sin tarjeta guardada' ? 'No tenemos una tarjeta guardada para' : `La tarjeta con la que pagas ${esc(app)} (${esc(r.detalle || '')}) vence antes de`} tu próximo cobro del ${fechaCorta(r.vence)}.</p>
+<p style="${P}">Para que tu servicio siga igual, pon una tarjeta vigente desde tu cuenta. Toma un minuto.</p>${boton(cuenta, 'Actualizar mi tarjeta')}${ayuda}`, { etiqueta: app });
+    return { asunto, html, texto: `${hola.replace(/<[^>]+>/g, '')} La tarjeta con la que pagas ${app} vence antes de tu cobro del ${fechaCorta(r.vence)}. Actualízala aquí: ${cuenta}\n\n¿Dudas? ${SOPORTE.correo}` };
+  }
+  if (!r.liga_pago) return null;
+  const pausa = etapa === 'unpaid';
+  const asunto = pausa ? `Tu ${app} está en pausa: págalo aquí y se reactiva` : `No pudimos cobrar tu ${app}: págalo aquí en un minuto`;
+  const html = marco(asunto, `<p style="${P}">${hola} Tu banco no aceptó el cobro de ${monto} de tu suscripción de ${esc(app)}. Pasa seguido: por el límite de la tarjeta, porque ya venció o por un bloqueo de seguridad del banco.</p>
+<p style="${P}">${pausa ? 'Por ahora tu servicio quedó en pausa. En cuanto pagues se reactiva solo, con todo como lo dejaste.' : etapa === 'ultimo' ? 'Era el último intento automático: si no se paga, tu servicio se pausa.' : `Tu servicio sigue funcionando${r.proximo_intento ? ` y volveremos a intentar el ${fechaCorta(r.proximo_intento)}` : ''}, pero puedes dejarlo al corriente ya.`} En esta página segura puedes pagar con la misma u otra tarjeta:</p>
+${boton(r.liga_pago, `Pagar ${monto}`)}${cuenta ? `<p style="${P}">Para cambiar la tarjeta de tus siguientes cobros, entra a <a href="${cuenta}">tu cuenta</a>.</p>` : ''}${ayuda}`, { etiqueta: app });
+  return { asunto, html, texto: `${hola.replace(/<[^>]+>/g, '')} Tu banco no aceptó el cobro de ${monto} de ${app}. Págalo con la misma u otra tarjeta aquí: ${r.liga_pago}\n\n¿Dudas? ${SOPORTE.correo}` };
+}
+
+// Le manda al cliente el correo de la etapa nueva (una vez por factura y etapa; si falla, el cron lo reintenta).
+export async function avisarCliente(env, id) {
+  const r = await one(env, 'SELECT * FROM cobros_alerta WHERE id = ?', id);
+  if (!r || r.estado !== 'abierta' || !r.email || !['tarjeta_rechazada', 'tarjeta_por_vencer'].includes(r.tipo)) return false;
+  const e = lista(r.etapas), ya = lista(r.cliente_avisado);
+  if (!e.some(x => !ya.includes(x))) return false;
+  const etapa = etapaCliente(e), c = correoCliente(r);
+  // Nada que mandar (cancelada, sin liga): se marca para no volver a intentarlo
+  if (c && !ya.includes(etapa)) {
+    try { await enviar(env, { para: r.email, ...c, idempotencia: `cobro-cliente-${r.id}-${etapa}`.slice(0, 120) }); }
+    catch (x) { console.error('cobros: correo al cliente', r.id, x?.message); return false; }
+  }
+  await run(env, 'UPDATE cobros_alerta SET cliente_avisado = ?, updated_at = ? WHERE id = ?', r.etapas, ahoraISO(), r.id);
+  return !!c;
+}
+
+// Para las apps (Vuelve, Portales…): el cobro pendiente de esa suscripción, con la liga segura para pagarlo con otra tarjeta
+export async function cobroPendienteDe(env, suscripcionId) {
+  const r = await one(env, "SELECT * FROM cobros_alerta WHERE suscripcion_id = ? AND tipo = 'tarjeta_rechazada' AND estado = 'abierta' ORDER BY created_at DESC LIMIT 1", suscripcionId);
+  return r ? { monto_centavos: r.monto_centavos, liga: r.liga_pago, intento: r.intento, proximo_intento: r.proximo_intento, ultimo: lista(r.etapas).includes('ultimo') } : null;
 }
 
 // ---------- RPC para Vorka OS ----------

@@ -9,7 +9,7 @@ import { revisarCobros, revisarTarjetas, tarjetaVence, mensajeWhatsApp, HORA_TAR
 const SECRETO = 'whsec_prueba';
 const SITIO = 'https://vorka.mx';
 const DIA = 864e5;
-let env, avisos, stripe, A, osCaido;
+let env, avisos, correos, stripe, A, osCaido, correoCaido;
 
 const sub = (o = {}) => ({ id: 'sub_p1', status: 'past_due', customer: 'cus_1', cancel_at_period_end: false,
   metadata: { app: 'portales', email: 'cliente@inmo.mx', product_id: 'prod_portales_basico_mensual' },
@@ -19,9 +19,9 @@ const factura = (o = {}) => ({ id: 'in_1', status: 'open', amount_due: 39900, at
   parent: { subscription_details: { subscription: 'sub_p1' } }, payments: { data: [] }, ...o });
 
 beforeEach(() => {
-  avisos = []; osCaido = false;
+  avisos = []; correos = []; osCaido = false; correoCaido = false;
   env = { DB: d1(), SITE_URL: SITIO, STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: SECRETO, DOWNLOAD_TOKEN_SECRET: 'x'.repeat(64),
-    CORREO: { async enviar() { return { id: 'em' }; }, async avisarCobro(a) { if (osCaido) throw new Error('os caído'); avisos.push(a); return { ok: true }; } } };
+    CORREO: { async enviar(c) { if (correoCaido) throw new Error('resend caído'); correos.push(c); return { id: 'em' }; }, async avisarCobro(a) { if (osCaido) throw new Error('os caído'); avisos.push(a); return { ok: true }; } } };
   stripe = { sub: sub(), facturas: { in_1: factura() } };
   vi.stubGlobal('fetch', vi.fn(async url => {
     const ok = b => new Response(JSON.stringify(b));
@@ -127,6 +127,49 @@ describe('tarjeta rechazada', () => {
   });
 });
 
+describe('correo al cliente', () => {
+  it('le llega la liga segura para pagar con otra tarjeta: una vez por etapa, no en cada reintento', async () => {
+    await evento('invoice.payment_failed', 'in_1');
+    expect(correos).toHaveLength(1);
+    expect(correos[0]).toMatchObject({ para: 'cliente@inmo.mx', idempotencia: 'cobro-cliente-in_1-primero' });
+    expect(correos[0].asunto).toBe('No pudimos cobrar tu Portal inmobiliario: págalo aquí en un minuto');
+    expect(correos[0].html).toContain('https://invoice.stripe.com/i/acct_x/test_1');
+    expect(correos[0].html).toContain('Pagar $399');
+    expect(correos[0].html).toContain('inmuebles.vorka.mx/panel#/ajustes');
+    expect(correos[0].html + correos[0].texto).not.toMatch(/agencia|llam/i);
+    stripe.facturas.in_1 = factura({ attempt_count: 2 });
+    await evento('invoice.payment_failed', 'in_1');
+    expect(correos).toHaveLength(1);
+    stripe.facturas.in_1 = factura({ attempt_count: 4, next_payment_attempt: null });
+    await evento('invoice.payment_failed', 'in_1');
+    expect(correos[1].html).toContain('último intento');
+    stripe.sub = sub({ status: 'unpaid' });
+    await evento('customer.subscription.updated', 'sub_p1');
+    expect(correos[2].asunto).toContain('está en pausa');
+    expect(correos).toHaveLength(3);
+  });
+
+  it('si el correo falla, el cron lo vuelve a mandar', async () => {
+    correoCaido = true;
+    await evento('invoice.payment_failed', 'in_1');
+    expect(correos).toHaveLength(0);
+    expect(avisos).toHaveLength(1);
+    correoCaido = false;
+    await revisarCobros(env, Date.UTC(2026, 11, 9, 3));
+    expect(correos).toHaveLength(1);
+    await revisarCobros(env, Date.UTC(2026, 11, 9, 4));
+    expect(correos).toHaveLength(1);
+  });
+
+  it('la app sabe que hay un cobro pendiente y con qué liga pagarlo', async () => {
+    env.DB.raw.prepare(`INSERT INTO suscripciones (id, email, app, product_id, estado, intervalo, periodo_fin, monto_centavos) VALUES ('sub_p1', 'cliente@inmo.mx', 'portales', 'prod_portales_basico_mensual', 'past_due', 'month', ?, 39900)`)
+      .run(new Date(Date.now() + 20 * DIA).toISOString());
+    await evento('invoice.payment_failed', 'in_1');
+    expect(await A.cobroPendienteApp('Cliente@inmo.mx', 'portales')).toMatchObject({ monto_centavos: 39900, liga: 'https://invoice.stripe.com/i/acct_x/test_1', ultimo: false });
+    expect(await A.cobroPendienteApp('otro@inmo.mx', 'portales')).toBeNull();
+  });
+});
+
 describe('transferencias vencidas', () => {
   it('avisa al vencer y al pausarse; se cierra al registrar el pago', async () => {
     const s = await A.crearSuscripcionTransferencia({ email: 'cliente@vuelve.mx', nombre: 'Lupita Ruiz', product_id: 'prod_vuelve_mensual', monto_centavos: 39900 });
@@ -176,6 +219,10 @@ describe('tarjeta por vencer', () => {
     expect(avisos[0].cuerpo).toContain('Mastercard •••• 4444');
     expect(await revisarTarjetas(env, hora(HORA_TARJETA_UTC))).toBe(0);
     expect((await A.cobrosPorAtender())[0].mensaje).toContain('vence antes de tu próximo cobro');
+    expect(correos).toHaveLength(1);
+    expect(correos[0]).toMatchObject({ para: 'cliente@vuelve.mx' });
+    expect(correos[0].html).toContain('os.vorka.mx/vuelve/#/cuenta');
+    expect(correos[0].html).toContain('Mastercard •••• 4444');
   });
 });
 
