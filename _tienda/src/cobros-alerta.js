@@ -154,7 +154,7 @@ async function cambioSuscripcion(env, sub, fila) {
 
 // ---------- cron de cada hora ----------
 export async function revisarCobros(env, ahora = Date.now()) {
-  const out = { transferencias: 0, red: 0, tarjetas: 0, reintentos: 0, cerradas: 0 };
+  const out = { transferencias: 0, red: 0, tarjetas: 0, reintentos: 0, cerradas: 0, recordatorios: 0 };
   // 1. Transferencias vencidas (revisarTransferencias ya las pasó a past_due / unpaid)
   for (const s of await all(env, `SELECT s.* FROM suscripciones s WHERE s.metodo = 'transferencia' AND s.cobrar = 1 AND s.estado IN ('past_due', 'unpaid') AND s.creador_id IS NULL`)) {
     const d = await datosDe(env, s), id = `tra:${s.id}:${String(s.periodo_fin).slice(0, 10)}`;
@@ -186,6 +186,8 @@ export async function revisarCobros(env, ahora = Date.now()) {
   }
   // 3. Tarjeta por vencer: una vez al día
   if (new Date(ahora).getUTCHours() === HORA_TARJETA_UTC) out.tarjetas = await revisarTarjetas(env, ahora).catch(e => { console.error('cobros: tarjetas', e?.message); return 0; });
+  // 3b. Recordatorio al cliente que sigue sin pagar: una vez al día se revisa a quién le toca
+  if (new Date(ahora).getUTCHours() === HORA_RECORDAR_UTC) out.recordatorios = await recordarClientes(env, ahora).catch(e => { console.error('cobros: recordatorios', e?.message); return 0; });
   // 4. Lo que no se pudo avisar (Vorka OS no contestó)
   for (const r of await all(env, "SELECT id FROM cobros_alerta WHERE estado = 'abierta' AND etapas != avisado LIMIT 20"))
     if (await notificar(env, r.id)) out.reintentos++;
@@ -246,6 +248,12 @@ const CUENTA_APP = {
   vuelve: 'https://os.vorka.mx/vuelve/#/cuenta', mostrador: 'https://os.vorka.mx/vuelve/#/cuenta', agenda: 'https://os.vorka.mx/agenda/#/cuenta',
   portales: 'https://inmuebles.vorka.mx/panel#/ajustes',
 };
+// Lo que pierde si no paga, dicho claro (solo lo que de verdad pasa en cada app)
+const PIERDE = {
+  vuelve: 'Si se pausa, tus clientes dejan de sumar visitas y de recibir tus avisos, y después de 90 días en pausa se borran todos tus clientes registrados, sus visitas y su historial. No se pueden recuperar.',
+  portales: 'Si se pausa, tu panel queda solo para consulta y después tu sitio deja de verse, así que dejan de llegarte prospectos.',
+};
+export const DIAS_RECORDAR = 2, MAX_RECORDATORIOS = 6, HORA_RECORDAR_UTC = 16;   // 10:17 en el centro de México
 // Qué etapa se le cuenta al cliente (la más grave a la que llegó). canceled no lleva correo: ya no hay factura que pagar.
 const ETAPAS_CLIENTE = ['por_vencer', 'primero', 'ultimo', 'unpaid'];
 const etapaCliente = e => [...ETAPAS_CLIENTE].reverse().find(x => e.includes(x)) || null;
@@ -268,8 +276,9 @@ export function correoCliente(r) {
   const asunto = pausa ? `Tu ${app} está en pausa: págalo aquí y se reactiva` : `No pudimos cobrar tu ${app}: págalo aquí en un minuto`;
   const html = marco(asunto, `<p style="${P}">${hola} Tu banco no aceptó el cobro de ${monto} de tu suscripción de ${esc(app)}. Pasa seguido: por el límite de la tarjeta, porque ya venció o por un bloqueo de seguridad del banco.</p>
 <p style="${P}">${pausa ? 'Por ahora tu servicio quedó en pausa. En cuanto pagues se reactiva solo, con todo como lo dejaste.' : etapa === 'ultimo' ? 'Era el último intento automático: si no se paga, tu servicio se pausa.' : `Tu servicio sigue funcionando${r.proximo_intento ? ` y volveremos a intentar el ${fechaCorta(r.proximo_intento)}` : ''}, pero puedes dejarlo al corriente ya.`} En esta página segura puedes pagar con la misma u otra tarjeta:</p>
+${PIERDE[r.app] ? `<p style="${P}"><b>${PIERDE[r.app]}</b></p>` : ''}
 ${boton(r.liga_pago, `Pagar ${monto}`)}${cuenta ? `<p style="${P}">Para cambiar la tarjeta de tus siguientes cobros, entra a <a href="${cuenta}">tu cuenta</a>.</p>` : ''}${ayuda}`, { etiqueta: app });
-  return { asunto, html, texto: `${hola.replace(/<[^>]+>/g, '')} Tu banco no aceptó el cobro de ${monto} de ${app}. Págalo con la misma u otra tarjeta aquí: ${r.liga_pago}\n\n¿Dudas? ${SOPORTE.correo}` };
+  return { asunto, html, texto: `${hola.replace(/<[^>]+>/g, '')} Tu banco no aceptó el cobro de ${monto} de ${app}.${PIERDE[r.app] ? ' ' + PIERDE[r.app] : ''} Págalo con la misma u otra tarjeta aquí: ${r.liga_pago}\n\n¿Dudas? ${SOPORTE.correo}` };
 }
 
 // Le manda al cliente el correo de la etapa nueva (una vez por factura y etapa; si falla, el cron lo reintenta).
@@ -284,8 +293,35 @@ export async function avisarCliente(env, id) {
     try { await enviar(env, { para: r.email, ...c, idempotencia: `cobro-cliente-${r.id}-${etapa}`.slice(0, 120) }); }
     catch (x) { console.error('cobros: correo al cliente', r.id, x?.message); return false; }
   }
-  await run(env, 'UPDATE cobros_alerta SET cliente_avisado = ?, updated_at = ? WHERE id = ?', r.etapas, ahoraISO(), r.id);
+  const mandado = !!c && !ya.includes(etapa);
+  if (mandado) await run(env, 'UPDATE cobros_alerta SET cliente_avisado = ?, cliente_recordado_at = ?, updated_at = ? WHERE id = ?', r.etapas, ahoraISO(), ahoraISO(), r.id);
+  else await run(env, 'UPDATE cobros_alerta SET cliente_avisado = ?, updated_at = ? WHERE id = ?', r.etapas, ahoraISO(), r.id);
   return !!c;
+}
+
+// Recordatorio mientras siga sin pagarse: cada DIAS_RECORDAR días (a media mañana), hasta MAX_RECORDATORIOS. Solo tarjetas
+// rechazadas con liga y suscripción no cancelada; se cuenta desde el último correo (de etapa o recordatorio).
+export function correoRecordatorio(r) {
+  const c = correoCliente({ ...r, etapas: lista(r.etapas).includes('unpaid') ? 'unpaid' : 'primero', proximo_intento: null });
+  if (!c) return null;
+  const app = appCorta(r), monto = pesos(r.monto_centavos);
+  const asunto = lista(r.etapas).includes('unpaid') ? `Recordatorio: tu ${app} sigue en pausa por ${monto}` : `Recordatorio: tu pago de ${app} (${monto}) sigue pendiente`;
+  return { ...c, asunto, html: c.html.replaceAll(esc(c.asunto), esc(asunto)) };
+}
+export async function recordarClientes(env, ahora = Date.now()) {
+  const antes = new Date(ahora - (DIAS_RECORDAR * DIA - 2 * 3600e3)).toISOString();
+  const l = await all(env, `SELECT * FROM cobros_alerta WHERE estado = 'abierta' AND tipo = 'tarjeta_rechazada' AND liga_pago IS NOT NULL AND email IS NOT NULL
+      AND cliente_avisado != '' AND instr(etapas, 'canceled') = 0 AND cliente_recordatorios < ? AND COALESCE(cliente_recordado_at, created_at) < ? LIMIT 30`, MAX_RECORDATORIOS, antes);
+  let n = 0;
+  for (const r of l) {
+    const c = correoRecordatorio(r), k = (r.cliente_recordatorios || 0) + 1;
+    if (!c) continue;
+    try { await enviar(env, { para: r.email, ...c, idempotencia: `cobro-cliente-${r.id}-rec${k}`.slice(0, 120) }); }
+    catch (x) { console.error('cobros: recordatorio al cliente', r.id, x?.message); continue; }
+    await run(env, 'UPDATE cobros_alerta SET cliente_recordatorios = ?, cliente_recordado_at = ?, updated_at = ? WHERE id = ?', k, new Date(ahora).toISOString(), ahoraISO(), r.id);
+    n++;
+  }
+  return n;
 }
 
 // Para las apps (Vuelve, Portales…): el cobro pendiente de esa suscripción, con la liga segura para pagarlo con otra tarjeta

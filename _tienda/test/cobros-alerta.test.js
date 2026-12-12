@@ -4,7 +4,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { d1 } from './d1.js';
 import worker, { Admin } from '../src/index.js';
 import { enc, hex } from '../src/util.js';
-import { revisarCobros, revisarTarjetas, tarjetaVence, mensajeWhatsApp, HORA_TARJETA_UTC } from '../src/cobros-alerta.js';
+import { revisarCobros, revisarTarjetas, tarjetaVence, mensajeWhatsApp, HORA_TARJETA_UTC, HORA_RECORDAR_UTC, MAX_RECORDATORIOS, correoCliente } from '../src/cobros-alerta.js';
 
 const SECRETO = 'whsec_prueba';
 const SITIO = 'https://vorka.mx';
@@ -159,6 +159,34 @@ describe('correo al cliente', () => {
     expect(correos).toHaveLength(1);
     await revisarCobros(env, Date.UTC(2026, 11, 9, 4));
     expect(correos).toHaveLength(1);
+  });
+
+  it('dice lo que se pierde: en Vuelve, los clientes registrados', () => {
+    const c = correoCliente({ tipo: 'tarjeta_rechazada', app: 'vuelve', producto: 'Vuelve · plan mensual', monto_centavos: 39900, etapas: 'primero', liga_pago: 'https://invoice.stripe.com/x' });
+    expect(c.html).toContain('se borran todos tus clientes registrados');
+    expect(c.texto).toContain('90 días en pausa');
+  });
+
+  it('recuerda cada 2 días a media mañana mientras no paga, hasta el tope, y deja de hacerlo al pagar', async () => {
+    await evento('invoice.payment_failed', 'in_1');
+    expect(correos).toHaveLength(1);
+    const dia = (d, h = HORA_RECORDAR_UTC) => Date.now() + d * DIA - (new Date().getUTCHours() - h) * 3600e3;
+    await revisarCobros(env, dia(1));
+    expect(correos).toHaveLength(1);                          // al día siguiente todavía no
+    await revisarCobros(env, dia(2, HORA_RECORDAR_UTC + 1));
+    expect(correos).toHaveLength(1);                          // fuera de la hora, no
+    await revisarCobros(env, dia(2));
+    expect(correos).toHaveLength(2);
+    expect(correos[1].asunto).toBe('Recordatorio: tu pago de Portal inmobiliario ($399) sigue pendiente');
+    expect(correos[1].idempotencia).toBe('cobro-cliente-in_1-rec1');
+    await revisarCobros(env, dia(3));
+    expect(correos).toHaveLength(2);
+    for (let d = 4; d <= 30; d += 2) await revisarCobros(env, dia(d));
+    expect(correos).toHaveLength(1 + MAX_RECORDATORIOS);
+    // pagado: ya no
+    env.DB.raw.prepare("UPDATE cobros_alerta SET estado = 'resuelta', cliente_recordatorios = 0").run();
+    await revisarCobros(env, dia(40));
+    expect(correos).toHaveLength(1 + MAX_RECORDATORIOS);
   });
 
   it('la app sabe que hay un cobro pendiente y con qué liga pagarlo', async () => {
