@@ -319,7 +319,7 @@ for clave, g in GUIAS.items():
     ruta = os.path.join(RAIZ, g['archivo'])
     s = open(ruta, encoding='utf-8').read()
     # Estilos y script
-    V = 5
+    V = 6
     s = re.sub(r'<link rel="stylesheet" href="[./a-z]*ruta/ruta\.css\?v=\d+">\n', '', s)
     s = re.sub(r'<script src="[./a-z]*ruta/ruta\.js\?v=\d+" defer></script>\n', '', s)
     s = s.replace('</head>', f'<link rel="stylesheet" href="{g["css"]}?v={V}">\n</head>', 1)
