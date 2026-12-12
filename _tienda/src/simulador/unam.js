@@ -20,8 +20,9 @@ import * as FIL from './unam/filosofia.js';
 const TEMAS = { ...TEMAS_ESPANOL, ...TEMAS_MATEMATICAS, ...TEMAS_FISICA, ...TEMAS_QUIMICA, ...TEMAS_BIOLOGIA, ...LIT.TEMAS_LITERATURA,
   ...TEMAS_GEOGRAFIA, ...TEMAS_HISTORIA_UNIVERSAL, ...TEMAS_HISTORIA_MEXICO, ...FIL.TEMAS_FILOSOFIA };
 const TEXTOS = { ...TEXTOS_ESPANOL, ...(LIT.TEXTOS_LITERATURA || {}), ...(FIL.TEXTOS_FILOSOFIA || {}) };
-const REACTIVOS = [...REACTIVOS_MATEMATICAS, ...REACTIVOS_FISICA, ...REACTIVOS_QUIMICA, ...REACTIVOS_BIOLOGIA, ...REACTIVOS_HISTORIA_UNIVERSAL,
+const REACTIVOS_TODOS = [...REACTIVOS_MATEMATICAS, ...REACTIVOS_FISICA, ...REACTIVOS_QUIMICA, ...REACTIVOS_BIOLOGIA, ...REACTIVOS_HISTORIA_UNIVERSAL,
   ...REACTIVOS_HISTORIA_MEXICO, ...LIT.REACTIVOS_LITERATURA, ...REACTIVOS_GEOGRAFIA, ...REACTIVOS_ESPANOL, ...FIL.REACTIVOS_FILOSOFIA];
+const REACTIVOS = REACTIVOS_TODOS.filter(r => !r.retirado);   // retirado: true = ya no sale (sigue para historiales)
 
 // Materias (orden en que salen en el simulador) y su práctica libre por materia: 10 reactivos a 1.5 min c/u, como el examen
 const MIN_POR_REACTIVO = 1.5;
@@ -73,7 +74,7 @@ export const UNAM = crearSimulador({
   planes: PLANES, slugIntento: 'simulador-unam-intento', slugExamen: 'simulador-unam-examen',
   incluidos: { calentamiento: 0, corto: 0, examen: 0 },
   escala: { tipo: 'aciertos', total: 120 },
-  banco: { SECCIONES, SECCIONES_CALENTAMIENTO: SECCIONES, TEMAS, TEXTOS, REACTIVOS, AREAS },
+  banco: { SECCIONES, SECCIONES_CALENTAMIENTO: SECCIONES, TEMAS, TEXTOS, REACTIVOS, REACTIVOS_TODOS, AREAS },
   armar: {
     corto: (azar, vistos, a) => armarPorMaterias(BANCO, specs(area(a), 0.5), azar, vistos, 'medio'),
     examen: (azar, vistos, a) => armarPorMaterias(BANCO, specs(area(a)), azar, vistos, 'oficial'),

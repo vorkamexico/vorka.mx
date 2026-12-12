@@ -4,7 +4,7 @@
 // "Simulacro adicional" ($50) suma 1 Medio y "Examen PAA completo adicional" ($100) suma 1 examen.
 import { crearSimulador } from './motor.js';
 import { paginaVentaSimulador } from './venta.js';
-import { SECCIONES, SECCIONES_EXAMEN, TEMAS, TEXTOS, REACTIVOS } from './banco.js';
+import { SECCIONES, SECCIONES_EXAMEN, TEMAS, TEXTOS, REACTIVOS, REACTIVOS_TODOS } from './banco.js';
 import { armarCompleto, armarExamen, armarCalentamiento } from './armar.js';
 import { SECCIONES_CALENTAMIENTO, INCLUIDOS } from './niveles.js';
 import { UNIVERSIDADES, BECAS_PAA, universidadesCliente } from './paa-universidades.js';
@@ -43,7 +43,7 @@ export const PAA = crearSimulador({
   app: APP, ruta: '/simulador-paa', cookie: 'vk_paa', firma: 'simulador', nombre: 'PAA', titulo: 'Simulador PAA',
   planes: PLANES, slugIntento: SLUG_INTENTO, slugExamen: SLUG_EXAMEN, incluidos: INCLUIDOS,
   escala: { tipo: 'paa' },
-  banco: { SECCIONES, SECCIONES_EXAMEN, SECCIONES_CALENTAMIENTO, TEMAS, TEXTOS, REACTIVOS },
+  banco: { SECCIONES, SECCIONES_EXAMEN, SECCIONES_CALENTAMIENTO, TEMAS, TEXTOS, REACTIVOS, REACTIVOS_TODOS },
   armar: { corto: armarCompleto, examen: armarExamen, calentamiento: armarCalentamiento },
   // Lo que la app necesita saber del examen (textos, escala y meta)
   cliente: { examen: 'PAA', escala: 'paa', examenReactivos: EXAMEN_REACTIVOS, examenHoras: EXAMEN_HORAS, globalSecciones: ['lectura', 'redaccion', 'matematicas'],

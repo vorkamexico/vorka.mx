@@ -21,6 +21,10 @@ import { TEXTOS_LECTURA4, REACTIVOS_LECTURA4 } from './extra4-lectura.js';
 import { REACTIVOS_REDACCION4 } from './extra4-redaccion.js';
 import { REACTIVOS_MATEMATICAS4 } from './extra4-matematicas.js';
 import { TEXTOS_INGLES4, REACTIVOS_INGLES4 } from './extra4-ingles.js';
+import { TEXTOS_LECTURA5, REACTIVOS_LECTURA5 } from './extra5-lectura.js';
+import { REACTIVOS_REDACCION5 } from './extra5-redaccion.js';
+import { REACTIVOS_MATEMATICAS5 } from './extra5-matematicas.js';
+import { TEXTOS_INGLES5, REACTIVOS_INGLES5 } from './extra5-ingles.js';
 
 export const SECCIONES = [
   { id: 'lectura', nombre: 'Lectura', minutos: 14, reactivos: 12, color: 'morado',
@@ -932,7 +936,15 @@ const REACTIVOS_BASE = [
 ];
 
 // Banco completo: base + ampliación (extra-*.js). Cada simulacro completo prioriza lo que el estudiante no ha visto.
-export const TEXTOS = { ...TEXTOS_BASE, ...TEXTOS_LECTURA, ...TEXTOS_INGLES, ...TEXTOS_LECTURA3, ...TEXTOS_INGLES3, ...TEXTOS_LECTURA4, ...TEXTOS_INGLES4 };
-export const REACTIVOS = [...REACTIVOS_BASE, ...REACTIVOS_LECTURA, ...REACTIVOS_REDACCION, ...REACTIVOS_MATEMATICAS, ...REACTIVOS_INGLES,
+export const TEXTOS = { ...TEXTOS_BASE, ...TEXTOS_LECTURA, ...TEXTOS_INGLES, ...TEXTOS_LECTURA3, ...TEXTOS_INGLES3, ...TEXTOS_LECTURA4, ...TEXTOS_INGLES4, ...TEXTOS_LECTURA5, ...TEXTOS_INGLES5 };
+export const REACTIVOS_TODOS = [...REACTIVOS_BASE, ...REACTIVOS_LECTURA, ...REACTIVOS_REDACCION, ...REACTIVOS_MATEMATICAS, ...REACTIVOS_INGLES,
   ...REACTIVOS_LECTURA3, ...REACTIVOS_REDACCION3, ...REACTIVOS_MATEMATICAS3, ...REACTIVOS_INGLES3,
-  ...REACTIVOS_LECTURA4, ...REACTIVOS_REDACCION4, ...REACTIVOS_MATEMATICAS4, ...REACTIVOS_INGLES4];
+  ...REACTIVOS_LECTURA4, ...REACTIVOS_REDACCION4, ...REACTIVOS_MATEMATICAS4, ...REACTIVOS_INGLES4,
+  ...REACTIVOS_LECTURA5, ...REACTIVOS_REDACCION5, ...REACTIVOS_MATEMATICAS5, ...REACTIVOS_INGLES5];
+// Retiradas (dic 2026): las más servidas a los alumnos (lecturas enteras y sueltas vistas 9+ veces) y dos casi repetidas.
+// No se borran: historiales y simulacros a medias las siguen encontrando (REACTIVOS_TODOS); ya no salen en nada nuevo.
+const LECTURAS_RETIRADAS = new Set(['tamales', 'bikelibrary', 'skyblue', 'volunteer', 'mudanza', 'abastos']);
+const RETIRADOS = new Set(['M3-alg-15', 'R2-tit-2', 'M-alg-5', 'R2-coh-4', 'M2-alg-9', 'E2-wri-4', 'M3-ari-11', 'I3-gra-4', 'E4-gra-2', 'I3-voc-4', 'I3-str-5']);
+for (const r of REACTIVOS_TODOS) if (RETIRADOS.has(r.id) || LECTURAS_RETIRADAS.has(r.texto)) r.retirado = true;
+for (const k of LECTURAS_RETIRADAS) if (TEXTOS[k]) TEXTOS[k].retirado = true;
+export const REACTIVOS = REACTIVOS_TODOS.filter(r => !r.retirado);

@@ -9,7 +9,7 @@ export function armarPorMaterias(banco, specs, azar = Math.random, vistos = new 
   const delTexto = k => REACTIVOS.filter(r => r.texto === k);
   return specs.map(({ id, reactivos: n, lecturas = 0.4 }) => {
     const sueltos = REACTIVOS.filter(r => r.seccion === id && !r.texto);
-    const textos = barajar(Object.keys(TEXTOS).filter(k => TEXTOS[k].seccion === id), azar)
+    const textos = barajar(Object.keys(TEXTOS).filter(k => !TEXTOS[k].retirado && TEXTOS[k].seccion === id), azar)
       .sort((a, b) => delTexto(a).filter(r => vistos.has(r.id)).length - delTexto(b).filter(r => vistos.has(r.id)).length);
     // Hasta ~40 % de la materia (o la fracción `lecturas`) en lecturas completas (solo si la lectura cabe entera)
     const lect = [];

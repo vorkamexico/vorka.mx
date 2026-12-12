@@ -137,6 +137,8 @@
       var pend = leer(K_PEND);
       if (pend) api('resultados', { method: 'POST', body: JSON.stringify(pend) }).then(function () { guardar(K_PEND, null); }, function (e) { if (e.status) guardar(K_PEND, null); });
       R = {}; B.reactivos.forEach(function (r) { R[r.id] = r; });
+      // Las retiradas siguen en R (historial, simulacro a medias) pero ya no salen en nada nuevo
+      B.reactivos = B.reactivos.filter(function (r) { return !r.retirado; });
       run = leer(K_RUN);
       if (run && (!run.secciones || run.v !== 1)) { run = null; guardar(K_RUN, null); }
       pintarBarra();
@@ -192,7 +194,7 @@
   // Lecturas de la sección, las menos vistas primero
   function textosDe(sid, tipo) {
     var v = vistos(), visto = function (k) { return delTexto(k).filter(function (r) { return v[r.id]; }).length; };
-    return barajar(Object.keys(B.textos).filter(function (k) { return B.textos[k].seccion === sid && (!tipo || B.textos[k].tipo === tipo); }))
+    return barajar(Object.keys(B.textos).filter(function (k) { return !B.textos[k].retirado && B.textos[k].seccion === sid && (!tipo || B.textos[k].tipo === tipo); }))
       .sort(function (a, b) { return visto(a) - visto(b); });
   }
   function armarSeccion(sid) {
