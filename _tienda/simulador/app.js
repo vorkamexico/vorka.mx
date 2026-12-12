@@ -563,6 +563,7 @@
     };
     h(
       '<div class="sim-hoy">' + statsHTML() + '<div id="av-tarjeta"></div>' + retomar +
+      '<div class="sim-hoy-i">' +
       (puedePracticar() && conTemas ? rutaHeroHTML() : '') +
       '<section class="sim-bloque"><h2>Simulacros</h2>' + selArea +
         (!puedePracticar() ? tarjetaPlan('practica', 'Llega al examen con práctica de sobra') : '') +
@@ -577,6 +578,7 @@
       }).join('') + '</div>' : '') +
         (puedePracticar() && debiles.length ? '<button class="sim-op sim-op-practica" data-modo="practica" data-temas="' + debiles.map(function (t) { return t.id; }).join(',') + '"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Practicar mis temas débiles</b><small>' + esc(debiles.map(function (t) { return t.nombre; }).join(' · ')) + '</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
       '</section>' +
+      '</div>' +
       '<section class="sim-bloque sim-bloque-mas"><h2>Lo demás</h2>' +
         acc('acc-meta', esPAA() ? 'Tu universidad y tu meta' : 'Tu meta de aciertos', esPAA() ? (uniInfo() ? esc(uniInfo().nombre) + ' · ' + m + ' por sección' : 'Elige tu universidad') : m + ' de ' + CFG.examenReactivos,
           (esPAA() ? '<div class="sim-meta' + (unis().length && !uniId() ? ' sim-meta-pend' : '') + '">' + uniHTML() + '<span class="etiqueta">Tu meta por sección</span><div class="sim-meta-v"><b class="num" id="meta-v">' + m + '</b><small>de 800 por sección</small></div>' +

@@ -1310,6 +1310,8 @@ body.sim:has(.sim-leccion) .sim-tabs { display: none; }
    Menos ruido: una tira de datos, UNA acción principal (tu lección de hoy), simulacros y lo demás plegado.
    Un solo color fuerte (morado) por pantalla; tarjetas sin bordes dobles; mucho aire entre bloques. */
 .sim-hoy { max-width: 620px; margin: 0 auto; padding-bottom: 30px; display: flex; flex-direction: column; gap: 22px; }
+.sim-hoy-i { display: contents; }
+.sim-hoy > #av-tarjeta:empty { display: none; }
 body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-resena { display: none; }
 #hoy-resena .sim-resena { display: flex; margin-top: 6px; border-radius: 16px; border: 1px solid var(--line); font-size: 14px; }
 /* Tira de datos */
@@ -1381,12 +1383,11 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 /* Computadora: dos columnas que llenan la pantalla. Izquierda lo que haces hoy; derecha lo demás. */
 @media (min-width: 960px) {
   .sim-hoy { max-width: 1120px; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 32px; row-gap: 22px; align-items: start; padding-top: 8px; }
-  .sim-hoy > .sim-stats, .sim-hoy > .sim-aviso { grid-column: 1 / -1; }
-  .sim-hoy > .sim-ruta-hero { grid-column: 1; }
-  .sim-hoy > .sim-bloque:not(.sim-bloque-mas) { grid-column: 1; }
-  .sim-hoy > .sim-bloque-mas { grid-column: 2; grid-row: 3 / span 2; position: sticky; top: 84px; }
-  .sim-hoy > .sim-aviso ~ .sim-bloque-mas { grid-row: 3 / span 2; }
-  .sim-hoy:not(:has(> .sim-aviso)) > .sim-bloque-mas { grid-row: 2 / span 2; }
+  /* Arriba, a todo lo ancho: datos, aviso de racha y simulacro sin terminar. Abajo dos columnas: .sim-hoy-i (lo de hoy)
+     y «Lo demás». Sin números de fila fijos: así, si arriba sale o no un aviso, nada se encima (12-dic). */
+  .sim-hoy > .sim-stats, .sim-hoy > .sim-aviso, .sim-hoy > #av-tarjeta { grid-column: 1 / -1; }
+  .sim-hoy > .sim-hoy-i { grid-column: 1; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .sim-hoy > .sim-bloque-mas { grid-column: 2; position: sticky; top: 84px; }
   .sim-stats { gap: 12px; }
   .sim-st { height: 52px; font-size: 15px; }
   .sim-st-lobo { width: 56px; height: 56px; }
