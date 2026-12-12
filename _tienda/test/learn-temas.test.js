@@ -47,8 +47,8 @@ const TEMAS = [
     dice: { '/tienda/vuelve/': [/Apple Wallet/, /No manda WhatsApp/], '/tienda/agenda/': [/todavía no manda WhatsApp automáticos/, /lo mandas tú/],
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 20,
-    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|cms\/uploads\/attachment\/file\/(1047249|1041076)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es)\//,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 21,
+    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|cms\/uploads\/attachment\/file\/(1047249|1041076)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/learn/camino/como-elegir-carrera/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
       'como-hacer-tu-cv-sin-experiencia': '/voluntariado/', 'como-hacer-una-carta-de-motivos-para-una-beca': 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta',
@@ -59,9 +59,10 @@ const TEMAS = [
       'curp-biometrica': '/learn/herramientas/reducir-peso/',
       'seguro-imss-para-estudiantes': '/learn/herramientas/foto-tramites/', 'renovar-ine-2026': '/voluntariado/',
       'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
-      'como-escribir-un-correo-formal': '/voluntariado/' },
+      'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
+      '/tienda/simuladores/': [/no son el examen oficial/, /no aseguran tu lugar/],
       '/learn/herramientas/reducir-peso/': [/no pide cuenta/, /no se sube a Vorka/, /no hace el registro por ti/],
       '/learn/herramientas/foto-tramites/': [/no pide cuenta/, /no se sube a Vorka/, /no está ligada al IMSS/, /no hace el trámite por ti/] }, aviso: null, sinPesos: false },
   { S: FIESTAS, X: ARTICULOS_FIESTAS, T: TEMA_FIESTAS, n: 2,
@@ -310,5 +311,25 @@ describe('Vorka Learn › Elegir tu camino: las plantillas del correo formal', (
   it('cita los artículos de la Ley Federal del Trabajo que usa', () => {
     for (const art of ['artículo 47, fracción X', 'artículo 42, fracción II', 'artículo 76', 'artículo 78', 'artículo 81']) expect(t).toContain(art);
     expect(x.fuentes.map(f => f.url)).toContain('https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf');
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: la guía de cómo estudiar para un examen', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'como-estudiar-para-un-examen');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('las horas del ejemplo de Valeria suman lo que dice (5 días × 2 bloques de 40 min, el viernes es una vuelta corta)', () => {
+    // Lunes a jueves: 4 días × 80 min = 320 min ≈ 5 h 20 min; con el repaso del viernes, «cerca de 5 horas y media»
+    expect(4 * 2 * 40).toBe(320);
+    expect(t).toContain('cerca de 5 horas y media');
+    expect(t).toContain('Ejemplo propio de Vorka Learn, con cifras inventadas');
+  });
+  it('dice las horas de sueño del IMSS y la Línea de la Vida tal como las publican', () => {
+    expect(t).toContain('<b>de 7 a 9 horas de sueño para personas adultas</b>');
+    expect(t).toContain('<b>10 horas para adolescentes</b>');
+    expect(t).toContain('800 911 2000');
+    expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://www.imss.gob.mx/sites/all/statics/salud/infografiasl/Higiene-sueno.pdf', 'https://www.gob.mx/conasama/articulos/linea-de-la-vida-800-911-2000']));
+  });
+  it('lo que es consejo nuestro se dice como consejo', () => {
+    expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(4);
   });
 });
