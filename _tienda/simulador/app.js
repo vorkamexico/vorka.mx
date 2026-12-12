@@ -496,6 +496,30 @@
     liga: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 20h4v-7H4v7zm6 0h4V5h-4v15zm6 0h4v-10h-4v10z"/></svg>'
   };
   // Tira de arriba: tu lobito, racha, logros y lugar en la Liga. Cada uno lleva a su pantalla.
+  // ---------- Tu preparación para el examen (L.preparacion) ----------
+  // Distribución del examen real: en la UNAM, las materias del área elegida (con el ritmo del examen); si no, B.examen.
+  function examenDist() {
+    var a = infoArea();
+    if (a && a.materias) { var spr = a.examen.minutos / a.examen.reactivos; return a.materias.map(function (m) { return { id: m.id, reactivos: m.reactivos, minutos: m.reactivos * spr }; }); }
+    return B.examen || B.secciones;
+  }
+  function preparacionHTML() {
+    var p = L.preparacion({ historial: YO.historial, reactivos: B.reactivos, examen: examenDist() });
+    var quien = esPAA() ? 'sección' : 'materia';
+    var nota = p.respuestas ? 'Sale de tus ' + L.miles(p.respuestas) + ' respuestas: lo que aciertas a la primera, qué tan difíciles son y cuánto tardas. Lo que no practicas en un mes se va olvidando.'
+      : 'Empieza en 0 %. Sube con cada pregunta que contestes bien a la primera y a buen ritmo, en todas las ' + (esPAA() ? 'secciones' : 'materias') + ' de tu examen.';
+    var secs = p.secciones.map(function (x) {
+      return '<li><span>' + esc(seccion(x.id).nombre) + '</span><i><b style="width:' + x.pct + '%"></b></i><em class="num">' + x.pct + '&nbsp;%</em></li>';
+    }).join('');
+    var ritmo = p.ritmo == null ? '' : '<p class="sim-prep-r">' + (p.ritmo <= 1 ? 'Ritmo: <b>vas a tiempo</b> para el examen.' : 'Ritmo: tardas <b>' + p.ritmo + ' veces</b> lo que da el examen por pregunta. Acertar lento cuenta menos.') + '</p>';
+    var est = !esPAA() && p.respuestas >= 40 ? '<p class="sim-prep-r">Si el examen fuera hoy: unos <b>' + p.aciertos + ' de ' + p.totalReactivos + '</b> aciertos.</p>' : '';
+    var pri = p.prioridad.filter(function (t) { return B.temas[t.id]; });
+    var sube = pri.length ? '<div class="sim-prep-sube"><span>Lo que más te sube ahora</span><p>' + pri.map(function (t) { return esc(B.temas[t.id].nombre) + ' <small>' + (t.respuestas ? t.dominio + '&nbsp;%' : 'sin&nbsp;practicar') + '</small>'; }).join(' · ') + '</p>' +
+      (puedePracticar() ? '<button type="button" class="btn tinta chico" id="b-prep">Practicar eso</button>' : '') + '</div>' : '';
+    return '<section class="sim-card sim-prep" aria-label="Tu preparación para el examen"><div class="sim-prep-cab"><span>Tu preparación para el examen</span><b class="sim-prep-nivel">' + p.nivel + '</b></div>' +
+      '<div class="sim-prep-n"><b class="num">' + p.pct + '&nbsp;%</b><i><b style="width:' + p.pct + '%"></b></i></div>' +
+      '<p class="sim-nota">' + nota + '</p><ul class="sim-prep-secs" aria-label="Por ' + quien + '">' + secs + '</ul>' + ritmo + est + sube + '</section>';
+  }
   function statsHTML() {
     var d = diasPractica(), h0 = hoy(), ra = L.racha(d, h0), lg = L.logros(YO.historial, d, meta()), ok = lg.filter(function (x) { return x.ok; }).length;
     var hizo = d.indexOf(h0) >= 0, n = esc(nombreLobo());
@@ -563,7 +587,7 @@
     };
     h(
       '<div class="sim-hoy">' + statsHTML() + '<div id="av-tarjeta"></div>' + retomar +
-      '<div class="sim-hoy-i">' +
+      '<div class="sim-hoy-i">' + preparacionHTML() +
       (puedePracticar() && conTemas ? rutaHeroHTML() : '') +
       '<section class="sim-bloque"><h2>Simulacros</h2>' + selArea +
         (!puedePracticar() ? tarjetaPlan('practica', 'Llega al examen con práctica de sobra') : '') +
@@ -598,6 +622,7 @@
     app.querySelectorAll('[data-area]').forEach(function (b) { b.onclick = function () { guardar(K_AREA, b.dataset.area); inicio(); }; });
     app.querySelectorAll('.sim-acc-i').forEach(function (d) { d.addEventListener('toggle', function () { HOY_ABIERTO[d.id] = d.open; }); });
     var hl = document.getElementById('b-hoy-leccion'); if (hl) hl.onclick = function () { practicarTemas([hl.dataset.leccion], 5); };
+    var bp = document.getElementById('b-prep'); if (bp) bp.onclick = function () { var pr = L.preparacion({ historial: YO.historial, reactivos: B.reactivos, examen: examenDist() }).prioridad.map(function (t) { return t.id; }).filter(function (id) { return B.temas[id]; }); if (pr.length) practicarTemas(pr, 10); };
     // La invitación a reseñar baja al final del inicio (arriba solo estorbaba)
     var rs = document.querySelector('body > .sim-resena, .sim-resena:not(#hoy-resena .sim-resena)'), hrs = document.getElementById('hoy-resena');
     if (rs && hrs) hrs.appendChild(rs.cloneNode(true));
@@ -1337,6 +1362,7 @@
       // Examen completo: como en la PAA, una sola respuesta y a la siguiente; las explicaciones van en el reporte
       marcarDia();
       st.sel1 = v; st.p1 = L.calificar(r, v); st.ok1 = st.p1 === 1; st.fase = 'fin';
+      if (st.t0) { st.seg = Math.round(((st.acum || 0) + Date.now() - st.t0) / 1000); st.t0 = null; }
       s.idx++; guardar(K_RUN, run);
       if (s.idx >= s.items.length) { detenerReloj(); finSeccion(); } else pregunta();
       return;
@@ -1480,9 +1506,10 @@
     var secs = run.secciones.map(calcSeccion), temas = {}, fallados = [], vistos_ = [];
     run.secciones.forEach(function (s) { s.items.forEach(function (id) {
       var r = R[id], st = run.resp[id] || {};
-      var t = temas[r.tema] || (temas[r.tema] = { ok: 0, total: 0 });
-      var q = st.p1 != null ? st.p1 : st.ok1 ? 1 : 0;
+      var t = temas[r.tema] || (temas[r.tema] = { ok: 0, total: 0, seg: 0, d: 0, dok: 0 });
+      var q = st.p1 != null ? st.p1 : st.ok1 ? 1 : 0, dif = r.dificultad || 2;
       t.total++; t.ok = n2(t.ok + q); if (q < 1) fallados.push(id);
+      t.d += dif; t.dok = n2(t.dok + dif * q); t.seg += st.seg || 0;
       vistos_.push(id);
     }); });
     var global = null;

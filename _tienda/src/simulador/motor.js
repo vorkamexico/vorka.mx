@@ -809,7 +809,7 @@ const e=document.querySelector('[data-espera]');if(e){let s=+e.dataset.espera;co
         id: String(s.id || '').slice(0, 24), puntaje: num(s.puntaje, ...R_PUNTAJE), aciertos: num2(s.aciertos, 0, 200),
         segundo: num(s.segundo, 0, 200), total: num(s.total, 0, 200), tiempo: num(s.tiempo, 0, 36000), limite: num(s.limite, 0, 36000), sinResponder: num(s.sinResponder, 0, 200),
       })) : [],
-      temas: r.temas && typeof r.temas === 'object' ? Object.fromEntries(Object.entries(r.temas).filter(([k]) => BANCO.TEMAS[k]).map(([k, v]) => [k, { ok: num2(v?.ok, 0, 200), total: num(v?.total, 0, 200) }])) : {},
+      temas: r.temas && typeof r.temas === 'object' ? Object.fromEntries(Object.entries(r.temas).filter(([k]) => BANCO.TEMAS[k]).map(([k, v]) => [k, { ok: num2(v?.ok, 0, 200), total: num(v?.total, 0, 200), ...(v?.seg ? { seg: num(v.seg, 0, 36000) } : {}), ...(v?.d ? { d: num(v.d, 0, 600), dok: num2(v?.dok, 0, 600) } : {}) }])) : {},
       fallados: Array.isArray(r.fallados) ? r.fallados.filter(id => typeof id === 'string' && id.length < 40).slice(0, 150) : [],
       global: r.global == null ? null : num(r.global, ...R_GLOBAL),
       meta: num(r.meta, ...R_GLOBAL),

@@ -1519,3 +1519,33 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 .sim-porque span { display: block; font-size: 13px; font-weight: 700; color: var(--fg-2); margin-bottom: 2px; overflow-wrap: anywhere; }
 .sim-porque p { margin: 0; font-size: 15px; line-height: 1.5; }
 .sim-porque.antes { opacity: .85; }
+
+/* «Tu punto de partida» dentro de Lo demás: la tarjeta oscura pierde su fondo ahí, así que su letra clara quedaba casi
+   invisible sobre blanco (12-dic). Dentro del plegable va con la letra normal y sin repetir el título de la fila. */
+.sim-acc-c .sim-primera, .sim-acc-c .sim-primera h2 { color: var(--fg); }
+.sim-acc-c .sim-primera p { color: var(--fg-2); }
+.sim-acc-c .sim-primera .etiqueta { display: none; }
+.sim-acc-c .sim-primera h2 { font-size: 18px; margin: 0 0 4px; }
+
+/* Tu preparación para el examen (L.preparacion): empieza en 0 y sube con aciertos a la primera, dificultad y ritmo */
+.sim-prep { display: grid; gap: 12px; }
+.sim-prep-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.sim-prep-cab span { font-size: 15px; font-weight: 750; }
+.sim-prep-nivel { white-space: nowrap; font-size: 13px; font-weight: 700; color: var(--morado, #6B2A85); }
+.sim-prep-n { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; }
+.sim-prep-n > b { font-size: 34px; line-height: 1; letter-spacing: -.02em; }
+.sim-prep-n i, .sim-prep-secs i { display: block; height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--fg, #141114) 8%, transparent); overflow: hidden; }
+.sim-prep-n i b, .sim-prep-secs i b { display: block; height: 100%; border-radius: 999px; background: var(--j-morado, #8B45E8); min-width: 0; }
+.sim-prep .sim-nota { margin: 0; font-size: 13.5px; }
+.sim-prep-secs { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.sim-prep-secs li { display: grid; grid-template-columns: minmax(0, 9em) 1fr 3.2em; align-items: center; gap: 10px; font-size: 14px; }
+.sim-prep-secs li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sim-prep-secs i { height: 6px; }
+.sim-prep-secs em { font-style: normal; text-align: right; color: var(--fg-2); font-size: 13px; }
+.sim-prep-r { margin: 0; font-size: 14px; color: var(--fg-2); }
+.sim-prep-r b { color: var(--fg); }
+.sim-prep-sube { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+.sim-prep-sube span { font-size: 13px; font-weight: 700; color: var(--fg-2); }
+.sim-prep-sube p { margin: 0; font-size: 14.5px; font-weight: 650; }
+.sim-prep-sube small { font-weight: 500; color: var(--fg-3); }
+.sim-prep-sube .btn { justify-self: start; }
