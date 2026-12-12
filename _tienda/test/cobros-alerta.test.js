@@ -167,10 +167,15 @@ describe('correo al cliente', () => {
     expect(c.texto).toContain('90 días en pausa');
   });
 
+  // La tarjeta se rechaza a las 14:30 del centro de México (después del mediodía): antes, el primer recordatorio se iba
+  // al tercer día y esta prueba fallaba o pasaba según la hora en que se corría. Ahora la hora es fija.
   it('recuerda cada 2 días a media mañana mientras no paga, hasta el tope, y deja de hacerlo al pagar', async () => {
+    const t0 = Date.UTC(2026, 11, 9, 20, 30);
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(t0);
     await evento('invoice.payment_failed', 'in_1');
+    vi.useRealTimers();
     expect(correos).toHaveLength(1);
-    const dia = (d, h = HORA_RECORDAR_UTC) => Date.now() + d * DIA - (new Date().getUTCHours() - h) * 3600e3;
+    const dia = (d, h = HORA_RECORDAR_UTC) => Date.UTC(2026, 11, 9 + d, h, 17);
     await revisarCobros(env, dia(1));
     expect(correos).toHaveLength(1);                          // al día siguiente todavía no
     await revisarCobros(env, dia(2, HORA_RECORDAR_UTC + 1));
@@ -187,6 +192,16 @@ describe('correo al cliente', () => {
     env.DB.raw.prepare("UPDATE cobros_alerta SET estado = 'resuelta', cliente_recordatorios = 0").run();
     await revisarCobros(env, dia(40));
     expect(correos).toHaveLength(1 + MAX_RECORDATORIOS);
+  });
+
+  it('si la tarjeta se rechaza de madrugada, el primer recordatorio sale dos días de calendario después', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(Date.UTC(2026, 11, 9, 7));   // 1:00 del 9-dic en el centro
+    await evento('invoice.payment_failed', 'in_1');
+    vi.useRealTimers();
+    await revisarCobros(env, Date.UTC(2026, 11, 10, HORA_RECORDAR_UTC, 17));
+    expect(correos).toHaveLength(1);
+    await revisarCobros(env, Date.UTC(2026, 11, 11, HORA_RECORDAR_UTC, 17));
+    expect(correos).toHaveLength(2);
   });
 
   it('la app sabe que hay un cobro pendiente y con qué liga pagarlo', async () => {

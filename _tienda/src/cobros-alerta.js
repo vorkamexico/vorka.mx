@@ -308,8 +308,16 @@ export function correoRecordatorio(r) {
   const asunto = lista(r.etapas).includes('unpaid') ? `Recordatorio: tu ${app} sigue en pausa por ${monto}` : `Recordatorio: tu pago de ${app} (${monto}) sigue pendiente`;
   return { ...c, asunto, html: c.html.replaceAll(esc(c.asunto), esc(asunto)) };
 }
+// Se cuenta en días de calendario del centro de México (UTC−6, sin horario de verano): si el último correo fue hace
+// DIAS_RECORDAR días o más, sale el de hoy a media mañana. Antes se pedían ~48 h exactas y, si la tarjeta se rechazó
+// después del mediodía, el primer recordatorio se iba al tercer día (12-dic).
+const MX_MS = 6 * 3600e3;
+export function limiteRecordatorio(ahora) {
+  const inicioHoyMx = Math.floor((ahora - MX_MS) / DIA) * DIA + MX_MS;
+  return inicioHoyMx - (DIAS_RECORDAR - 1) * DIA;
+}
 export async function recordarClientes(env, ahora = Date.now()) {
-  const antes = new Date(ahora - (DIAS_RECORDAR * DIA - 2 * 3600e3)).toISOString();
+  const antes = new Date(limiteRecordatorio(ahora)).toISOString();
   const l = await all(env, `SELECT * FROM cobros_alerta WHERE estado = 'abierta' AND tipo = 'tarjeta_rechazada' AND liga_pago IS NOT NULL AND email IS NOT NULL
       AND cliente_avisado != '' AND instr(etapas, 'canceled') = 0 AND cliente_recordatorios < ? AND COALESCE(cliente_recordado_at, created_at) < ? LIMIT 30`, MAX_RECORDATORIOS, antes);
   let n = 0;
