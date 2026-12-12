@@ -98,7 +98,8 @@ export const CLARA_REGALO = { meses: 3, metodo: 'cortesía: simulador Vorka (3 m
 export function crearSimulador(c) {
   const { app: APP, ruta: RUTA, cookie: COOKIE, banco: BANCO } = c;
   const API = `/api/${APP}`;
-  const REACTIVO = Object.fromEntries(BANCO.REACTIVOS.map(r => [r.id, r]));
+  const TODOS = BANCO.REACTIVOS_TODOS || BANCO.REACTIVOS;   // con las retiradas: historiales y simulacros a medias las siguen encontrando
+  const REACTIVO = Object.fromEntries(TODOS.map(r => [r.id, r]));
   const AREAS = BANCO.AREAS || null;
   const areaValida = a => (AREAS ? (AREAS.some(x => x.id === a) ? a : AREAS[0].id) : null);
   const escalaPAA = c.escala.tipo === 'paa';
@@ -285,7 +286,7 @@ export function crearSimulador(c) {
   function bancoRes() {
     if (!BANCO_RES) {
       const cuerpo = JSON.stringify({ config: c.cliente, secciones: BANCO.SECCIONES, examen: BANCO.SECCIONES_EXAMEN || null, calentamiento: BANCO.SECCIONES_CALENTAMIENTO, areas: AREAS,
-        temas: BANCO.TEMAS, textos: BANCO.TEXTOS, reactivos: BANCO.REACTIVOS });
+        temas: BANCO.TEMAS, textos: BANCO.TEXTOS, reactivos: TODOS });
       let h = 7; for (let i = 0; i < cuerpo.length; i++) h = (h * 31 + cuerpo.charCodeAt(i)) >>> 0;
       BANCO_RES = { cuerpo, v: h.toString(36) + cuerpo.length.toString(36) };
     }

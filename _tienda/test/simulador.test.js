@@ -4,7 +4,7 @@ import worker from '../src/index.js';
 import { crearOrden, aplicarPago } from '../src/modelo.js';
 import { crearToken, correoEntrega } from '../src/entrega.js';
 import { cookieAcceso } from '../src/simulador/index.js';
-import { SECCIONES, SECCIONES_EXAMEN, TEMAS, TEXTOS, REACTIVOS } from '../src/simulador/banco.js';
+import { SECCIONES, SECCIONES_EXAMEN, TEMAS, TEXTOS, REACTIVOS, REACTIVOS_TODOS } from '../src/simulador/banco.js';
 import * as admin from '../src/admin.js';
 
 let env, orden, token;
@@ -98,7 +98,9 @@ describe('acceso al simulador', () => {
     expect(await app.text()).toContain('/simulador-paa/app.js');
     expect(app.headers.get('content-security-policy')).toContain('https://os.vorka.mx');
     const banco = await (await pedir('/api/simulador-paa/banco', { cookie })).json();
-    expect(banco.reactivos.length).toBe(REACTIVOS.length);
+    // Manda también las retiradas (marcadas) para que el historial y los simulacros a medias las encuentren
+    expect(banco.reactivos.length).toBe(REACTIVOS_TODOS.length);
+    expect(banco.reactivos.filter(r => !r.retirado).length).toBe(REACTIVOS.length);
     const yo = await (await pedir('/api/simulador-paa/yo', { cookie })).json();
     expect(yo).toMatchObject({ nombre: 'Ana López', email: 'ana@mail.com', historial: [] });
   });

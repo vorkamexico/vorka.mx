@@ -56,7 +56,7 @@ export function porTema(lista, n, azar, vistos, nivel = null, sinCuota = false) 
 const delTexto = id => REACTIVOS.filter(r => r.texto === id);
 // Lectura menos vista primero (empate: al azar)
 function elegirTexto(sid, tipo, azar, vistos, nivel = null) {
-  const todos = barajar(Object.keys(TEXTOS).filter(k => TEXTOS[k].seccion === sid && (!tipo || TEXTOS[k].tipo === tipo)), azar);
+  const todos = barajar(Object.keys(TEXTOS).filter(k => !TEXTOS[k].retirado && TEXTOS[k].seccion === sid && (!tipo || TEXTOS[k].tipo === tipo)), azar);
   const delNivel = todos.filter(k => textoDelNivel(k, nivel));
   const ids = delNivel.length ? delNivel : todos;
   const vistosDe = k => delTexto(k).filter(r => vistos.has(r.id)).length;
@@ -76,7 +76,7 @@ export function armarSeccion(sid, azar = Math.random, vistos = new Set(), nivel 
     if (falta() > 0) items = [...items, ...porTema(sueltos.filter(r => !vistos.has(r.id)), falta(), azar, vistos, nivel)];
     if (falta() > 0) {
       const usados = new Set(items.map(r => r.texto));
-      const otra = barajar(Object.keys(TEXTOS).filter(k => TEXTOS[k].seccion === sid && !usados.has(k) && textoDelNivel(k, nivel)), azar)
+      const otra = barajar(Object.keys(TEXTOS).filter(k => !TEXTOS[k].retirado && TEXTOS[k].seccion === sid && !usados.has(k) && textoDelNivel(k, nivel)), azar)
         .find(k => delTexto(k).every(r => !vistos.has(r.id)));
       if (otra) items = [...items, ...delTexto(otra).slice(0, falta())];
     }
@@ -98,7 +98,7 @@ export const armarCalentamiento = (azar = Math.random, vistos = new Set()) => SE
 function lecturasHasta(sid, n, azar, vistos, tipos = ['literario', 'no_literario']) {
   const vistosDe = k => delTexto(k).filter(r => vistos.has(r.id)).length;
   // Primero las no vistas; entre ellas, las más difíciles (el Oficial se parece a la PAA real)
-  const porTipo = tipos.map(t => barajar(Object.keys(TEXTOS).filter(k => TEXTOS[k].seccion === sid && (!t || TEXTOS[k].tipo === t)), azar).sort((a, b) => (vistosDe(a) - vistosDe(b)) || (dificultadTexto(b) - dificultadTexto(a))));
+  const porTipo = tipos.map(t => barajar(Object.keys(TEXTOS).filter(k => !TEXTOS[k].retirado && TEXTOS[k].seccion === sid && (!t || TEXTOS[k].tipo === t)), azar).sort((a, b) => (vistosDe(a) - vistosDe(b)) || (dificultadTexto(b) - dificultadTexto(a))));
   const out = [];
   for (let i = 0; out.length < n && porTipo.some(l => l.length); i++) {
     const l = porTipo[i % porTipo.length]; if (!l.length) continue;
