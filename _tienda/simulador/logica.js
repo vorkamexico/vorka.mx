@@ -425,11 +425,63 @@ var SIM_LOGICA = (function () {
   // Ánimo según el medidor de preparación (0–100)
   function animoMedidor(c) { return c >= 70 ? 'festejo' : c >= 45 ? 'feliz' : 'pensando'; }
 
+  // ---------- Preparación para el examen (dic 2026) ----------
+  // Mide qué tan listo está para SU examen con lo que ha demostrado, empezando en 0:
+  //  · Por tema: aciertos a la primera ponderados por dificultad (una difícil vale más que una fácil) y por tiempo
+  //    (acertar tardando más que el ritmo del examen vale menos). Lo de hace un mes pesa la mitad (se olvida).
+  //  · Cada tema empieza con PRIOR respuestas «en cero»: con pocas respuestas no puede salir alto. 10 de 10 ≈ 60 %,
+  //    30 de 30 ≈ 83 %. Así el número es exigente y solo sube con práctica real y sostenida.
+  //  · Por sección: promedio de sus temas según cuántas preguntas de cada tema hay en el banco; tema sin practicar = 0.
+  //  · Total: secciones con el peso que tienen en el examen (en la UNAM, las materias de su área).
+  // historial: [{ fecha, temas: { tema: { ok, total, seg?, d?, dok? } } }]; reactivos: el banco; examen: [{ id, reactivos, minutos }]
+  var PREP_PRIOR = 6, PREP_VIDA = 30;
+  function factorTiempo(segPorReactivo, ritmo) {
+    if (!segPorReactivo || !ritmo) return 1;
+    var r = segPorReactivo / ritmo;
+    return r <= 1 ? 1 : r >= 2.5 ? 0.6 : 1 - 0.4 * (r - 1) / 1.5;
+  }
+  function preparacion(o) {
+    var ahora = o.ahora || Date.now(), examen = (o.examen || []).filter(function (x) { return x && x.reactivos; });
+    var secDe = {}, enBanco = {}, ritmo = {};
+    (o.reactivos || []).forEach(function (r) { secDe[r.tema] = r.seccion; var e = enBanco[r.seccion] || (enBanco[r.seccion] = {}); e[r.tema] = (e[r.tema] || 0) + 1; });
+    examen.forEach(function (x) { ritmo[x.id] = x.minutos ? x.minutos * 60 / x.reactivos : 0; });
+    // Evidencia por tema con olvido
+    var ev = {}, segT = 0, nT = 0, ritmoT = 0;
+    (o.historial || []).forEach(function (h) {
+      var dias = Math.max(0, (ahora - Date.parse(h.fecha || 0)) / 864e5), w = Math.pow(0.5, dias / PREP_VIDA);
+      Object.keys(h.temas || {}).forEach(function (k) {
+        var t = h.temas[k]; if (!t || !t.total || !secDe[k]) return;
+        var exito = t.d && t.dok != null ? Math.min(1, t.dok / t.d) : Math.min(1, (t.ok || 0) / t.total);
+        var rt = ritmo[secDe[k]], spr = t.seg ? t.seg / t.total : 0;
+        if (spr && rt) { segT += t.seg; nT += t.total; ritmoT += rt * t.total; }
+        var e = ev[k] || (ev[k] = { n: 0, k: 0, total: 0 });
+        e.n += w * t.total; e.k += w * t.total * exito * factorTiempo(spr, rt); e.total += t.total;
+      });
+    });
+    var dominio = function (k) { var e = ev[k]; return e ? e.k / (e.n + PREP_PRIOR) : 0; };
+    var secciones = examen.map(function (x) {
+      var temas = enBanco[x.id] || {}, ids = Object.keys(temas), peso = ids.reduce(function (a, k) { return a + temas[k]; }, 0) || 1;
+      var pct = ids.reduce(function (a, k) { return a + temas[k] * dominio(k); }, 0) / peso;
+      return { id: x.id, reactivos: x.reactivos, pct: Math.round(100 * pct), valor: pct, temas: ids.length, practicados: ids.filter(function (k) { return ev[k]; }).length };
+    });
+    var totalR = examen.reduce(function (a, x) { return a + x.reactivos; }, 0) || 1;
+    var valor = secciones.reduce(function (a, s) { return a + s.valor * s.reactivos; }, 0) / totalR;
+    // Lo que más sube la preparación: peso del tema en el examen × lo que le falta
+    var prioridad = [];
+    secciones.forEach(function (s) { var temas = enBanco[s.id] || {}, peso = Object.keys(temas).reduce(function (a, k) { return a + temas[k]; }, 0) || 1;
+      Object.keys(temas).forEach(function (k) { prioridad.push({ id: k, seccion: s.id, dominio: Math.round(100 * dominio(k)), ganancia: s.reactivos / totalR * temas[k] / peso * (1 - dominio(k)), respuestas: ev[k] ? ev[k].total : 0 }); }); });
+    prioridad.sort(function (a, b) { return b.ganancia - a.ganancia; });
+    var respuestas = Object.keys(ev).reduce(function (a, k) { return a + ev[k].total; }, 0);
+    return { pct: Math.round(100 * valor), secciones: secciones, prioridad: prioridad.slice(0, 3), respuestas: respuestas,
+      ritmo: nT >= 10 ? Math.round(100 * segT / ritmoT) / 100 : null, aciertos: Math.round(valor * totalR), totalReactivos: totalR, nivel: nivelPrep(Math.round(100 * valor)) };
+  }
+  function nivelPrep(p) { return p >= 85 ? 'Muy preparado' : p >= 70 ? 'Listo para competir' : p >= 50 ? 'Ya casi' : p >= 25 ? 'En camino' : p > 0 ? 'Empezando' : 'Sin empezar'; }
+
   return { numero: numero, expresion: expresion, mismaExpresion: mismaExpresion, calificar: calificar, puntos2: puntos2,
     diaDe: diaDe, masDias: masDias, semanaDe: semanaDe, diasEntre: diasEntre, planEstudio: planEstudio, sesionesHechas: sesionesHechas,
     fechaCorta: fechaCorta, hora: hora, fechaLarga: fechaLarga, tipoDe: tipoDe, miles: miles, pasoRedondo: pasoRedondo, rangoEje: rangoEje, datosGrafica: datosGrafica,
     partesPAA: partesPAA, puntajeUni: puntajeUni, TABLA_LR: TABLA_LR, TABLA_M: TABLA_M, puntajeTabla: puntajeTabla, parteDeSeccion: parteDeSeccion,
     aciertosEquivalentes: aciertosEquivalentes, minimoLR: minimoLR, combinacionesMeta: combinacionesMeta, faltanParaMeta: faltanParaMeta, metaEnEscala: metaEnEscala, cumpleMinimos: cumpleMinimos,
     temasPorSeccion: temasPorSeccion, caminoSeccion: caminoSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica,
-    racha: racha, mejorRacha: mejorRacha, diasSemana: diasSemana, logros: logros, LOGROS: LOGROS, preguntasDe: preguntasDe, animoInicio: animoInicio, animoMedidor: animoMedidor };
+    racha: racha, mejorRacha: mejorRacha, diasSemana: diasSemana, logros: logros, LOGROS: LOGROS, preguntasDe: preguntasDe, animoInicio: animoInicio, animoMedidor: animoMedidor, preparacion: preparacion, factorTiempo: factorTiempo };
 })();
