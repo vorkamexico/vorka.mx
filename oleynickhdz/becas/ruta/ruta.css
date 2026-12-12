@@ -184,6 +184,7 @@
 .mc-ses { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "b e" "s s"; gap: 4px 14px; padding: 16px 48px 16px 18px; border-radius: 20px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: #fff; text-decoration: none; transition: transform .2s, background .2s, border-color .2s; }
 .mc-ses:hover { transform: translateY(-2px); background: rgba(255,255,255,.1); }
 .mc-ses b { grid-area: b; font-size: 17px; letter-spacing: -.02em; }
+.mc-ses em s { margin-right: 6px; font-weight: 600; color: rgba(255,255,255,.5); }
 .mc-ses em { grid-area: e; font-style: normal; font-weight: 800; font-size: 15px; color: var(--accent); white-space: nowrap; }
 .mc-ses > span:not(.mc-rec) { grid-area: s; font-size: 14px; color: rgba(255,255,255,.65); }
 .mc-ses i { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 18px; color: rgba(255,255,255,.5); }
@@ -197,3 +198,14 @@
 .mc-nota { margin: 0; font-size: 13px; color: rgba(255,255,255,.5); }
 @media (max-width: 860px) { .mc { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .mc-trabajo { grid-template-columns: 1fr 1fr; gap: 8px; } .mc-trabajo li { padding: 12px; font-size: 13.5px; } .mc-ses { padding-right: 40px; } .mc-ses i { right: 14px; } }
+
+/* Grupo de WhatsApp: los pasos ocupan toda la altura del bloque, sin hueco abajo */
+@media (min-width: 961px) {
+  .vk-cuerpo { align-items: stretch; }
+  .vk-pasos { height: 100%; grid-template-rows: 1fr 1fr; }
+  .vk-pasos li { align-content: center; gap: 16px 14px; padding: 22px; }
+}
+/* Reto: el contenido va centrado en su tarjeta y la sección no deja tanto aire abajo */
+.reto.vivo { display: flex; flex-direction: column; }
+.reto.vivo .reto-preg.actual, .reto.vivo.fin .reto-fin { margin-block: auto; }
+#reto { padding-bottom: clamp(16px, 3vw, 40px); }

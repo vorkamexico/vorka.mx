@@ -136,7 +136,7 @@ GUIAS = {
         ],
         'mentoria': {
             'trabajo': ['Tus cartas de recomendación', 'Tu video de 3 minutos', 'Tu plan para la PAA', 'Tu entrevista y el panel'],
-            'consultoria': ('$600 · 40 min', 'consultoria_ldm'), 'origen': 'zaber',
+            'consultoria': ('$600 · 40 min', 'consultoria_ldm', '$1,400'), 'origen': 'zaber',
         },
     },
     'tecmilenio': {
@@ -175,13 +175,13 @@ GUIAS = {
         ],
         'mentoria': {
             'trabajo': ['Tu proyecto de impacto', 'Tus videos de postulación', 'Razonamiento para el examen', 'Tu entrevista final'],
-            'consultoria': ('$600 · 40 min', 'consultoria_ldm'), 'origen': 'tecmilenio',
+            'consultoria': ('$600 · 40 min', 'consultoria_ldm', '$1,400'), 'origen': 'tecmilenio',
         },
     },
 }
 GUIAS['gallagher']['mentoria'] = {
     'trabajo': ['Tus cuatro ensayos cortos', 'Quién te escribe la carta de referencia', 'Tu plan rumbo a los 1,400 puntos', 'Tu calendario con el Tec y la fundación'],
-    'consultoria': ('$600 · 40 min', 'consultoria_ldm'), 'origen': 'gallagher',
+    'consultoria': ('$600 · 40 min', 'consultoria_ldm', '$1,400'), 'origen': 'gallagher',
 }
 PREMIO = {'codigo': 'RETOBECA10', 'liga': 'https://vorka.mx/tienda/?cupon=RETOBECA10#examenes', 'texto': '10 % en el simulador PAA'}
 AGENDA = 'https://os.vorka.mx/agendar/oleynickhdz'
@@ -196,12 +196,12 @@ e = html.escape
 def mentoria(g):
     m = g['mentoria']; o = m['origen']
     trabajo = ''.join(f'<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICO_MT[i]}</svg>{e(t)}</li>' for i, t in enumerate(m['trabajo']))
-    pc, sc = m['consultoria']
+    pc, sc, normal = m['consultoria']
     ses = [('mentoria', 'Mentoría mensual', '$900/mes · 45 min', 'Te acompaño en cada etapa de tu postulación.', True),
            ('express', 'Asesoría Express', '$300 · 20 min', 'Para resolver una duda puntual.', False),
-           (sc, 'Consultoría', pc, 'Revisión a fondo de tu postulación en una sola sesión.', False)]
+           (sc, 'Consultoría', pc, 'Revisión a fondo de tu postulación en una sola sesión. Precio especial por ir por una beca.', False)]
     tarjetas = ''.join(f'''
-          <a class="mc-ses{' r' if rec else ''}" href="{AGENDA}?s={s}&amp;o={o}" target="_blank" rel="noopener">{'<span class="mc-rec">La que recomiendo</span>' if rec else ''}<b>{n}</b><em>{e(p)}</em><span>{e(d)}</span><i aria-hidden="true">→</i></a>''' for s, n, p, d, rec in ses)
+          <a class="mc-ses{' r' if rec else ''}" href="{AGENDA}?s={s}&amp;o={o}" target="_blank" rel="noopener">{'<span class="mc-rec">La que recomiendo</span>' if rec else ''}<b>{n}</b><em>{'<s>' + e(normal) + '</s> ' if s == sc and normal else ''}{e(p)}</em><span>{e(d)}</span><i aria-hidden="true">→</i></a>''' for s, n, p, d, rec in ses)
     return f'''<!-- ruta:mentoria -->
     <div class="mc">
       <div class="mc-izq">
@@ -319,7 +319,7 @@ for clave, g in GUIAS.items():
     ruta = os.path.join(RAIZ, g['archivo'])
     s = open(ruta, encoding='utf-8').read()
     # Estilos y script
-    V = 2
+    V = 4
     s = re.sub(r'<link rel="stylesheet" href="[./a-z]*ruta/ruta\.css\?v=\d+">\n', '', s)
     s = re.sub(r'<script src="[./a-z]*ruta/ruta\.js\?v=\d+" defer></script>\n', '', s)
     s = s.replace('</head>', f'<link rel="stylesheet" href="{g["css"]}?v={V}">\n</head>', 1)
