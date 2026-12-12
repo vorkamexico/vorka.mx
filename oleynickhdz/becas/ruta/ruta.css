@@ -209,3 +209,20 @@
 .reto.vivo { display: flex; flex-direction: column; }
 .reto.vivo .reto-preg.actual, .reto.vivo.fin .reto-fin { margin-block: auto; }
 #reto { padding-bottom: clamp(16px, 3vw, 40px); }
+
+/* Grupo de WhatsApp, versión limpia: un fondo, un título, dos botones */
+.vg { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-bottom: 14px; padding: clamp(26px, 4vw, 48px); border-radius: 28px; background: #141414; color: #fff; }
+.vg-marca { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.7); }
+.vg-marca img { width: 28px; height: auto; display: block; }
+.vg h3 { margin: 16px 0 10px; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 800; color: #fff; }
+.vg-txt p { margin: 0; max-width: 46ch; font-size: 15.5px; line-height: 1.6; color: rgba(255,255,255,.7); }
+.vg-acc { display: grid; gap: 10px; }
+.vg-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 20px; border-radius: 999px; font-size: 16px; font-weight: 800; text-decoration: none; transition: transform .2s; }
+.vg-btn:hover { transform: translateY(-2px); }
+.vg-btn svg { width: 18px; height: 18px; }
+.vg-btn small { position: absolute; left: 22px; font-size: 12px; font-weight: 700; opacity: .6; }
+.vg-ig { background: #fff; color: #111; }
+.vg-wa { background: #25D366; color: #08280f; }
+.vg-acc p { margin: 2px 0 0; text-align: center; font-size: 13.5px; color: rgba(255,255,255,.55); }
+@media (max-width: 860px) { .vg { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .vg-btn small { position: static; } .vg-btn { flex-wrap: wrap; } }
