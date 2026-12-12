@@ -1501,3 +1501,14 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
   .lg-en-app .lg-modos { grid-template-columns: repeat(2, 1fr); }
   .lg-en-app .lg-com { max-width: 760px; margin: 0 auto; }
 }
+
+/* Avisos de racha (dic 2026) */
+.sim-av { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 18px; background: var(--morado-suave); border: 1px solid #e3d4ea; margin: 0 0 14px; }
+.sim-av-l { width: 64px; flex: none; }
+.sim-av-l .lobo { width: 64px; height: 64px; }
+.sim-av-t { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sim-av-t b { font-size: 15.5px; }
+.sim-av-t span { font-size: 14px; color: var(--gris, #5e5a63); line-height: 1.45; }
+.sim-av-t .botones { margin-top: 6px; gap: 10px; align-items: center; }
+.sim-av-caja { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.sim-av-correo { display: flex; gap: 10px; align-items: center; font-size: 14px; }

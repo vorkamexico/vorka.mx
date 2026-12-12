@@ -27,6 +27,7 @@ import { apiCarrito, paginaCarrito } from './carrito.js';
 import { rutasSimulador, simuladores } from './simulador/index.js';
 import { crearReto, jugarReto, miReto, correoReto, paginaReto, paginaRetoInicio, premiosRetos } from './simulador/reto.js';
 import { recordatoriosEstudio } from './simulador/estudio.js';
+import { avisosRacha, bajaAvisos } from './simulador/avisos.js';
 import { estadoLiga, lugarLiga, rondaLiga, responderLiga, nombreJugadorLiga, salirLiga, terminarRonda, tituloLiga, comunidadLiga, salaLiga, reaccionLiga, retarLiga, retoLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga } from './simulador/liga.js';
 import { rutasLearn } from './simulador/guias.js';
 import { rutasLearnExtra } from './learn/extra.js';
@@ -404,6 +405,7 @@ export default {
     // Simuladores: recordatorio de estudio al celular a la hora que eligió cada quien (src/simulador/estudio.js)
     ctx.waitUntil(recordatoriosEstudio(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: recordatorios', JSON.stringify(r)); }).catch(e => console.error('simulador: recordatorios', e?.message)));
     // Simuladores: seguimiento del diagnóstico gratis (retomar, tema débil, 10 % personal) y, después de la reseña, el puntaje real
+    ctx.waitUntil(avisosRacha(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: avisos de racha', JSON.stringify(r)); }).catch(e => console.error('simulador: avisos de racha', e?.message)));
     ctx.waitUntil(seguimientoDiagnosticos(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: seguimiento', JSON.stringify(r)); }).catch(e => console.error('simulador: seguimiento', e?.message)));
     ctx.waitUntil(pedirPuntajes(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisadas) console.log('simulador: puntajes', JSON.stringify(r)); }).catch(e => console.error('simulador: puntajes', e?.message)));
     // Liga Vorka: los lunes a las 0:00 (centro de México) cierra la semana de cada grupo (suben y bajan de división)
@@ -533,6 +535,7 @@ async function atender(request, env, ctx, url) {
     if (rsn && ['GET', 'HEAD', 'POST'].includes(request.method))
       return await (rsn[2] ? bajaResenas(request, env, rsn[1]) : request.method === 'POST' ? paginaResenaPost(request, env, rsn[1]) : paginaResenaGet(env, rsn[1], url));
     // Simuladores: baja de los correos del diagnóstico y «¿cuánto sacaste?» (src/simulador/seguimiento.js)
+    if (url.pathname === '/tienda/simulador-avisos' && ['GET', 'HEAD', 'POST'].includes(request.method)) return await bajaAvisos(request, env, url);
     if (url.pathname === '/tienda/simulador-baja' && ['GET', 'HEAD', 'POST'].includes(request.method)) return await bajaSeguimiento(request, env, url);
     const pjt = url.pathname.match(/^\/tienda\/puntaje\/([^/]{1,100})\/?$/);
     if (pjt && ['GET', 'HEAD', 'POST'].includes(request.method)) return await paginaPuntajeRuta(request, env, pjt[1], url, simuladores());

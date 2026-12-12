@@ -10,6 +10,7 @@
 // con la misma llave VAPID de Puntos Vorka (src/puntos-push.js).
 import { one, all, run, json, fail } from '../util.js';
 import { llavesPush, mandarPush } from '../puntos-push.js';
+import { rutaAvisos } from './avisos.js';
 
 export const TZ = 'America/Mexico_City';
 const MAX_APUNTES = 400, MAX_TEXTO = 4000, MAX_SESIONES = 400, MAX_TEMAS = 60, MAX_PUSH = 5, POR_CORRIDA = 300;
@@ -118,14 +119,17 @@ export function crearEstudio({ APP, RUTA, BANCO, REACTIVO }) {
       ON CONFLICT(endpoint) DO UPDATE SET email = excluded.email, app = excluded.app, p256dh = excluded.p256dh, auth = excluded.auth`, email, APP, e, k.p256dh, k.auth);
     await run(env, 'DELETE FROM simulador_push WHERE email = ? AND app = ? AND id NOT IN (SELECT id FROM simulador_push WHERE email = ? AND app = ? ORDER BY id DESC LIMIT ?)', email, APP, email, APP, MAX_PUSH);
     const sub = await one(env, 'SELECT * FROM simulador_push WHERE endpoint = ?', e);
-    const ok = await enviarSub(env, await llavesPush(env), sub, { titulo: '¡Listo! Recordatorios activados', cuerpo: 'Así te vamos a avisar cuando te toque estudiar.', url: `${RUTA}/?app=1`, tag: 'prueba' });
+    const ok = await enviarSub(env, await llavesPush(env), sub, { titulo: '¡Listo! Avisos activados 🐺', cuerpo: 'Así te voy a avisar para que no pierdas tu racha.', url: `${RUTA}/?app=1`, tag: 'prueba' });
     return json({ ok: true, prueba: ok });
   }
 
   async function rutas(req, env, p, a, permitido) {
-    if (![`${API}/estudio`, `${API}/estudio/borrar`, `${API}/apuntes`, `${API}/push`, `${API}/push/quitar`].includes(p)) return null;
-    if (!permitido) return fail('El plan de estudio, los recordatorios y los apuntes vienen en el plan Completo.', 403);
+    if (![`${API}/estudio`, `${API}/estudio/borrar`, `${API}/apuntes`, `${API}/push`, `${API}/push/quitar`, `${API}/avisos`].includes(p)) return null;
     const email = String(a.orden.email).toLowerCase(), M = req.method;
+    // Avisos de racha (avisos.js): para todos los que tienen el simulador o la Liga, no solo el plan Completo
+    if (p === `${API}/avisos`) return rutaAvisos(req, env, email);
+    const paraTodos = p === `${API}/push` || p === `${API}/push/quitar`;
+    if (!permitido && !paraTodos) return fail('El plan de estudio, los recordatorios y los apuntes vienen en el plan Completo.', 403);
     if (p === `${API}/estudio` && M === 'GET') return json(await leer(env, email), 200, { 'cache-control': 'no-store' });
     if (M !== 'POST') return fail('Método no permitido', 405);
     const b = await req.json().catch(() => ({}));
@@ -175,6 +179,8 @@ export async function recordatoriosEstudio(env, fecha, sims) {
       out.sinAcceso++; continue;
     }
     let sesiones = []; try { sesiones = JSON.parse(f.sesiones || '[]'); } catch { }
+    // Si ya practicó hoy, no hace falta recordarle
+    if (await one(env, 'SELECT 1 x FROM simulador_dias WHERE email = ? AND app = ? AND dia = ?', f.email, f.app, dia)) { await marcar(); continue; }
     const msg = mensajeRecordatorio({ hoy: dia, fecha_examen: f.fecha_examen, sesiones, temas: sim.BANCO.TEMAS, ruta: sim.RUTA });
     await marcar();
     if (!msg) continue;

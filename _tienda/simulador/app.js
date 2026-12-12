@@ -562,7 +562,7 @@
       return '<details class="sim-acc-i" id="' + id + '"' + (ab ? ' open' : '') + '><summary><span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><i aria-hidden="true">' + FL + '</i></summary><div class="sim-acc-c">' + cuerpo + '</div></details>';
     };
     h(
-      '<div class="sim-hoy">' + statsHTML() + retomar +
+      '<div class="sim-hoy">' + statsHTML() + '<div id="av-tarjeta"></div>' + retomar +
       (puedePracticar() && conTemas ? rutaHeroHTML() : '') +
       '<section class="sim-bloque"><h2>Simulacros</h2>' + selArea +
         (!puedePracticar() ? tarjetaPlan('practica', 'Llega al examen con práctica de sobra') : '') +
@@ -587,6 +587,7 @@
             '<p class="sim-nota">' + esc(CFG.metaNota || 'Se entra por número de aciertos hasta llenar el cupo de cada carrera. Revisa los aciertos de concursos anteriores de la tuya y ponlos aquí.') + '</p></div>'), false) +
         acc('acc-res', u ? 'Tu último resultado' : 'Tu punto de partida', u ? '' : 'Haz tu primer simulacro', resumen + historial()) +
         acc('acc-est', 'Tu plan de estudio', tieneEstudio() ? 'Recordatorios y apuntes' : 'Con el plan Completo', '<div id="est-card" class="sim-est-caja">' + tarjetaEstudio() + '</div>') +
+        acc('acc-avisos', 'Avisos de tu racha', 'Que tu lobito te avise', '<div id="av-caja" class="sim-av-caja"><p class="sim-nota">Cargando…</p></div>') +
         acc('acc-tuyo', 'Tu simulador', 'Lo que incluye tu plan', '<div id="tuyo-card">' + tarjetaTuyo() + '</div>') +
         '<div id="mis-sims"></div>' +
         '<div id="hoy-resena"></div>' +
@@ -630,6 +631,7 @@
     conectarEstudio();
     conectarTuyo();
     conectarManada();
+    conectarAvisos();
     precargarManada();
     pintarMisSims();
     pintarLugar();
@@ -1992,13 +1994,62 @@
     }).then(function (reg) {
       // Si este dispositivo ya estaba suscrito y el servidor lo tiene, no se vuelve a registrar (ni a mandar el aviso de prueba)
       return reg.pushManager.getSubscription().then(function (sub) {
-        if (sub && EST.push.suscripciones) return null;
-        return (sub ? Promise.resolve(sub) : reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64aBytes(EST.push.pub) }))
+        var PK = (EST && EST.push) || AV;
+        if (sub && PK.suscripciones) return null;
+        return (sub ? Promise.resolve(sub) : reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64aBytes(PK.pub) }))
           .catch(function () { throw new Error('No pudimos activar los recordatorios en este navegador. Si estás en una ventana de incógnito, ábrelo en una normal o instala la app.'); })
           .then(function (s) { return api('push', { method: 'POST', body: JSON.stringify(s.toJSON()) }); })
-          .then(function () { EST.push.suscripciones = (EST.push.suscripciones || 0) + 1; });
+          .then(function () { PK.suscripciones = (PK.suscripciones || 0) + 1; if (AV && PK !== AV) AV.suscripciones = PK.suscripciones; });
       });
     });
+  }
+
+  // ---------- avisos de racha (estilo Duolingo; src/simulador/avisos.js) ----------
+  // Para todos los que tienen el simulador o la Liga: push a este dispositivo y, si no hay push, correo (se puede apagar).
+  // Arriba, una tarjeta para activarlos (se oculta 7 días con «Ahora no»); en «Lo demás», el apartado para manejarlos.
+  var AV = null, K_AV_NO = 'vk_avisos_no';
+  function cargarAvisos() { return AV ? Promise.resolve(AV) : api('avisos').then(function (d) { AV = d; return d; }, function () { return null; }); }
+  function suscritoAqui() {
+    if (!pushPosible()) return Promise.resolve(false);
+    return navigator.serviceWorker.getRegistration(RUTA + '/').then(function (reg) { return reg ? reg.pushManager.getSubscription() : null; }).then(function (s) { return !!s; }, function () { return false; });
+  }
+  function conectarAvisos() {
+    cargarAvisos().then(function (d) {
+      if (!d) return;
+      suscritoAqui().then(function (aqui) { pintarAvisos(aqui); });
+    });
+  }
+  function pintarAvisos(aqui) {
+    var x = miLobo(), n = x && x.nombre ? esc(x.nombre) : 'tu lobito', N = n.charAt(0).toUpperCase() + n.slice(1), caja = document.getElementById('av-caja'), tj = document.getElementById('av-tarjeta');
+    var ios = esIOS() && !standalone(), bloq = pushPosible() && Notification.permission === 'denied', puede = pushPosible() && !ios && !bloq;
+    var no = leer(K_AV_NO);
+    if (tj) tj.innerHTML = !aqui && puede && !(no && Date.now() - no < 7 * 864e5) ?
+      '<div class="sim-av"><div class="sim-av-l">' + lobo('uy') + '</div><div class="sim-av-t"><b>¿Te aviso para que no pierdas tu racha?</b><span>' + N + ' te manda un aviso cuando no hayas practicado. Nada más, prometido.</span>' +
+      '<div class="botones"><button type="button" class="btn tinta chico" id="av-si">Activar avisos</button><button type="button" class="sim-link" id="av-no">Ahora no</button></div></div></div>' : '';
+    if (caja) caja.innerHTML =
+      '<p class="sim-nota">Si un día no practicas, ' + n + ' te avisa a la hora en que sueles estudiar, y en la Hora del lobo si tu racha está en peligro. Máximo dos al día y nunca de noche.</p>' +
+      (aqui ? '<p class="sim-si">' + ICONO.ok + ' Este dispositivo ya recibe los avisos.</p><button type="button" class="sim-link" id="av-quitar">Desactivar en este dispositivo</button>'
+        : puede ? '<button type="button" class="btn tinta chico" id="av-si2">Activar en este dispositivo</button>'
+        : bloq ? '<p class="sim-nota">Las notificaciones de este sitio están bloqueadas. Permítelas en la configuración de tu navegador (el candado junto a la dirección) y vuelve aquí.</p>'
+        : ios ? '<p class="sim-nota">En iPhone, primero instala la app: toca <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>. Ábrela desde ahí y activa los avisos.</p>'
+        : '<p class="sim-nota">Este navegador no permite avisos. Te los mandamos por correo.</p>') +
+      '<label class="sim-av-correo"><input type="checkbox" id="av-correo"' + (AV.correo ? ' checked' : '') + '><span>Si no tengo avisos activados, mándamelos por correo</span></label>';
+    var activar = function (b) {
+      b.disabled = true; b.textContent = 'Activando…';
+      activarPush().then(function () { guardar(K_AV_NO, null); pintarAvisos(true); }, function (m) { alert(m.message || m); pintarAvisos(false); });
+    };
+    var si = document.getElementById('av-si'); if (si) si.onclick = function () { activar(si); };
+    var si2 = document.getElementById('av-si2'); if (si2) si2.onclick = function () { activar(si2); };
+    var nn = document.getElementById('av-no'); if (nn) nn.onclick = function () { guardar(K_AV_NO, Date.now()); tj.innerHTML = ''; };
+    var q = document.getElementById('av-quitar'); if (q) q.onclick = function () {
+      navigator.serviceWorker.getRegistration(RUTA + '/').then(function (reg) { return reg && reg.pushManager.getSubscription(); }).then(function (sub) {
+        if (!sub) return;
+        return api('push/quitar', { method: 'POST', body: JSON.stringify({ endpoint: sub.endpoint }) }).then(function () { return sub.unsubscribe(); });
+      }).then(function () { AV.suscripciones = Math.max(0, (AV.suscripciones || 1) - 1); if (EST && EST.push) EST.push.suscripciones = AV.suscripciones; pintarAvisos(false); }, function () { pintarAvisos(false); });
+    };
+    var c = document.getElementById('av-correo'); if (c) c.onchange = function () {
+      api('avisos', { method: 'POST', body: JSON.stringify({ correo: c.checked }) }).then(function (d) { AV = d; }, function () { c.checked = !c.checked; });
+    };
   }
 
   // ---------- apuntes ----------

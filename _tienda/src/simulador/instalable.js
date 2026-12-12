@@ -62,7 +62,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { cuerpo: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.titulo || 'Hora de estudiar', {
-    body: d.cuerpo || '', icon: ICONO, badge: ICONO, tag: d.tag || 'estudio', renotify: true, data: { url: d.url || RUTA + '/?app=1' },
+    body: d.cuerpo || '', icon: d.icono || ICONO, badge: ICONO, tag: d.tag || 'estudio', renotify: true, data: { url: d.url || RUTA + '/?app=1' },
   }));
 });
 self.addEventListener('notificationclick', e => {
