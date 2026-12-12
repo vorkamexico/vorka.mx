@@ -100,9 +100,11 @@ const GRUPOS_EXTRA = [
   ] },
 ];
 const ORGANIZADOR = 'brindi-paquete-organizador';
-// Íconos de línea para «Fina para tus invitados» (diseño, secciones a la medida, álbum)
+// Íconos de línea para «Fina para tus invitados» (sobre, confirmar, mapa, diseño, secciones a la medida, álbum)
 const ICO = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const ICONOS = [ICO('<path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.5 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>'),
+const ICONOS = [ICO('<rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M3 7.5l9 6 9-6"/>'),
+  ICO('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  ICO('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),ICO('<path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.5 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>'),
   ICO('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
   ICO('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')];
 // Tutorial: los 4 pasos de siempre y, abierto a quien quiera, el detalle de cada uno
@@ -118,7 +120,7 @@ const PASOS = [
 const TUTORIAL = [
   ['Entra a Brindi', `Abre <a href="${OS}/brindi/">os.vorka.mx/brindi</a> y escribe tu correo. Te mandamos un código de 6 dígitos y lo escribes ahí mismo para entrar; ya adentro puedes crear tu contraseña y la próxima entras directo.`],
   ['Crea tu evento', 'Toca “Crear”, elige qué celebras (boda, XV años, bautizo, cumpleaños, graduación, aniversario u otra celebración a la que tú le pones nombre) y pon la fecha y el lugar. La invitación ya viene con las secciones que le van a ese evento.'],
-  ['Elige un diseño', 'Escoge uno de los 7 diseños. Cambias la paleta de colores (hay 21) y la tipografía (hay 13) cuando quieras.'],
+  ['Elige un diseño', 'Escoge uno de los 7 diseños. Cambias la paleta de colores (hay 21) y la tipografía (hay 13) cuando quieras. Todos abren con un sobre ilustrado; en Diseño puedes verlo con «Ver cómo se abre» o apagarlo.'],
   ['Personalízala', 'Cambia los textos, sube tu foto de portada y elige qué secciones aparecen: padrinos, itinerario, vestimenta, mesa de regalos, hospedaje… La vista previa se actualiza mientras editas.'],
   ['Agrega a tus invitados', 'Escríbelos uno por uno o sube tu lista desde Excel (Celebración y Premium). A cada uno le pones cuántos lugares tiene.'],
   ['Publícala', 'Cuando te guste, toca “Publicar”. Si aún no tienes plan, ahí mismo te lleva a comprarlo; con el mismo correo se activa solo.'],
@@ -127,7 +129,7 @@ const TUTORIAL = [
   ['El día del evento', 'En Premium, cada invitado confirmado trae su pase con QR. Tu equipo lo escanea en la entrada desde el celular y ve cuántos lugares tiene.'],
   ['Después del evento', 'Descarga tu lista en Excel. La invitación sigue en línea 30 días después del evento y luego muestra un mensaje de agradecimiento. Si tienes álbum de fotos, sigue abierto 6 meses para que tus invitados suban sus fotos.'],
 ];
-const DEMOS = [['demo-boda-editorial', 'Boda', 'Atelier · editorial de lujo', 'revista'], ['demo-boda', 'Boda', 'Aurora · romántica, con sobre que se abre', 'aurora'],
+const DEMOS = [['demo-boda-editorial', 'Boda', 'Atelier · editorial de lujo', 'revista'], ['demo-boda', 'Boda', 'Aurora · romántica y atemporal', 'aurora'],
   ['demo-xv', 'XV años', 'Gala · glamour para una noche de fiesta', 'gala'], ['demo-bautizo', 'Bautizo', 'Jardín · botánica contemporánea', 'jardin'],
   ['demo-graduacion', 'Graduación', 'Línea · moderna y arquitectónica', 'linea'], ['demo-cumple', 'Cumpleaños', 'Confeti · expresiva y colorida', 'confeti'],
   ['demo-pradera', 'Aniversario', 'Pradera · flores de acuarela', 'flores']];
@@ -308,7 +310,7 @@ export async function paginaBrindi(env, req, url, clave = '') {
 ${heroMarca('brindi', {
   titular: V.h1, apoyo: V.lead,
   // En vez del objeto genérico: tres de los diseños reales, como se ven en el celular (capturas de las demostraciones)
-  objeto: `<a class="br-abanico" href="#demos" aria-label="Ver los 7 diseños y probarlos">${[['atelier', 'Atelier'], ['pradera', 'Pradera'], ['gala', 'Gala']].map(([k, n]) => `<figure class="br-ab-${k}"><img src="/assets/tienda/v3/brindi-diseno-${k}.webp" alt="Invitación con el diseño ${n}" width="520" height="1000"${k === 'pradera' ? ' fetchpriority="high"' : ''} decoding="async"></figure>`).join('')}<span class="br-ab-pie">Atelier, Pradera y Gala · y 4 diseños más</span></a>`,
+  objeto: `<a class="br-abanico" href="#demos" aria-label="Ver los 7 diseños y probarlos">${[['atelier', 'Atelier', 'brindi-diseno-atelier', 'Invitación con el diseño Atelier'], ['pradera', 'Pradera', 'brindi-sobre-pradera', 'Invitación Pradera cerrada en su sobre con moño, lista para abrir'], ['gala', 'Gala', 'brindi-diseno-gala', 'Invitación con el diseño Gala']].map(([k, n, img, alt]) => `<figure class="br-ab-${k}"><img src="/assets/tienda/v3/${img}.webp" alt="${alt}" width="520" height="1000"${k === 'pradera' ? ' fetchpriority="high"' : ''} decoding="async"></figure>`).join('')}<span class="br-ab-pie">Se abre como un sobre · 7 diseños</span></a>`,
   botones: `<a class="pm-btn" id="br-cta" href="${clave ? IR : '#eventos-abiertos'}"${clave ? ' rel="noopener"' : ''}>Créala gratis ${FLECHA}</a>${aLaVenta ? '<a class="pm-btn sec" href="#planes">Ver precios</a>' : ''}`,
   despues: `<p class="pm-precio">${gratis ? `<b>Gratis hasta ${gratis.max_invitados} invitados</b>${aLaVenta ? ` · después, un solo pago por evento` : ''}` : aLaVenta ? `<b>Desde ${precio({ precio_centavos: desde })}</b> un pago por evento · pagas solo cuando la quieras publicar, sin mensualidades` : 'Muy pronto a la venta. Ya puedes crear tu invitación gratis y verla en vista previa.'}</p><p class="t-ya">¿Ya tienes cuenta? <a href="${OS}/brindi/">Entra aquí</a></p>`,
 })}
@@ -330,7 +332,7 @@ ${clave === 'organizadores' ? '' : `
   </div>
 </div></section>`}
 <section class="t-sec" id="demos"><div class="marco">
-  <div class="cab rv"><span class="etiqueta">Pruébala aquí</span><h2 class="h2">Ábrela como si fueras invitado</h2><p class="lead">Toca un diseño para verlo en el celular. Es de demostración: nada se guarda.</p></div>
+  <div class="cab rv"><span class="etiqueta">Pruébala aquí</span><h2 class="h2">Ábrela como si fueras invitado</h2><p class="lead">Toca un diseño para verlo en el celular y toca el moño para abrir el sobre. Es de demostración: nada se guarda.</p></div>
   <div class="br-vivo">
   <div class="br-tel" aria-label="Ejemplo de invitación en un celular"><iframe id="br-iframe" src="${OS}/i/${V.demo}" title="Demostración de una invitación" loading="lazy"></iframe><span class="br-tel-cinta">Toca y explora · demostración</span></div>
   <div class="br-demos">${ordenDemos.map(([s, t, d, og]) => `<a class="br-demo rv${s === V.demo ? ' si' : ''}" href="${OS}/i/${s}" data-demo="${OS}/i/${s}" target="_blank" rel="noopener"><img src="${OS}/brindi/og/${og}.webp" alt="" loading="lazy" width="1200" height="630"><b>${t}</b><span>${d}</span>${og === 'gala' ? `<span class="br-demo-nota">Diseño Gala · incluido en Premium${gala ? ` o +${precio(gala.prod)} en otro plan` : ''}</span>` : ''}<span class="flecha">Ver en el celular</span></a>`).join('')}</div>
@@ -369,7 +371,10 @@ ${clave === 'organizadores' ? `
 </div></section>` : `
 <section class="t-sec suave"><div class="marco">
   <div class="cab rv"><span class="etiqueta">Lo que la hace especial</span><h2 class="h2">Fina para tus invitados, fácil para ti</h2></div>
-  <ul class="br-ben br-ben-t">${[['Se ve increíble', '7 diseños de autor, 21 paletas y 13 letras. Los haces tuyos sin saber de diseño.'],
+  <ul class="br-ben br-ben-t">${[['Se abre como un sobre', 'Tus invitados tocan el moño y el sobre se abre con el arte de tu diseño. Si es liga personal, el sobre trae su nombre.'],
+    ['Confirman en un toque', 'Al bajar por la invitación aparece el botón «Confirmar asistencia». Cada quien dice cuántos van y tú lo ves al momento.'],
+    ['Llegan sin perderse', 'Cada lugar trae su mapa dentro de la invitación, además de los botones para abrir Google Maps o Mapas.'],
+    ['Se ve increíble', '7 diseños de autor, 21 paletas y 13 letras. Los haces tuyos sin saber de diseño.'],
     ['A la medida de tu evento', 'Padrinos, vals, misa, itinerario, mesa de regalos: pones solo lo que tu evento necesita.'],
     ['Álbum de fotos con QR', `Tus invitados suben sus fotos con un QR y tú eliges cuáles se ven. Dura 6 meses${extras.find(x => x.slug === 'brindi-album') ? ` · ${precio(extras.find(x => x.slug === 'brindi-album').prod)} o incluido en Premium` : ''}.`]].map(([t, d], k) => `<li class="rv" style="--d:${(k % 3) * .05}s"><i class="br-ico" aria-hidden="true">${ICONOS[k]}</i><b>${t}</b><p>${d}</p></li>`).join('')}</ul>
 </div></section>`}
