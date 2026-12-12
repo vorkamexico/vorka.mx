@@ -94,6 +94,11 @@ const F = {
   metaEstafas: { nombre: 'Meta: Nuevas herramientas de WhatsApp y consejos para evitar estafas por mensajes (5 de agosto de 2025)', url: 'https://about.fb.com/ltam/news/2025/08/nuevas-herramientas-de-whatsapp-y-consejos-para-evitar-estafas-por-mensajes/' },
   dofExtorsion: { nombre: 'Diario Oficial de la Federación: Acuerdo por el que se establecen la organización, integración y el funcionamiento del Centro de Atención a Denuncias por el Delito de Extorsión (2026; número 089)', url: 'https://sidof.segob.gob.mx/notas/docFuente/5802180' },
   sspcCiberguia: { nombre: 'Secretaría de Seguridad y Protección Ciudadana: Ciberguía 2.0 (reportes al 088)', url: 'https://www.gob.mx/cms/uploads/attachment/file/805352/ciberguia-2-12-22_.pdf' },
+  // Buró de crédito (revisadas el 12 de diciembre de 2026): la ley (texto vigente, última reforma DOF 24-01-2024), el texto
+  // compilado de la Circular 27/2008 de Banxico (reglas cuarta, quinta, décima y decimosegunda) y CONDUSEF.
+  lrsicBuro: { nombre: 'Ley para Regular las Sociedades de Información Crediticia (artículos 23, 24, 39 a 45 y 48; última reforma DOF 24-01-2024)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LRSIC.pdf' },
+  banxico27: { nombre: 'Banco de México: Circular 27/2008, texto compilado (reglas cuarta y quinta, Reporte de Crédito Especial; décima, reclamaciones; decimosegunda, eliminación de créditos menores a mil UDIS)', url: 'https://www.banxico.org.mx/marco-normativo/normativa-emitida-por-el-banco-de-mexico/circular-27-2008/%7BBC4333FE-070F-E727-199E-CA6BCF2CBA66%7D.pdf' },
+  condusefTemida: { nombre: 'CONDUSEF, revista Proteja su Dinero: El Buró, la lista más temida (enero de 2023)', url: 'https://revista.condusef.gob.mx/usuario-inteligente/en-voz-de/2023/01/el-buro-la-lista-mas-temida/' },
 };
 
 // ---------- piezas ----------
@@ -101,7 +106,7 @@ const F = {
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
 <p class="gu-ej-p">${titulo}</p>${html}</div>`;
 const r = slug => `${RUTA_FINANZAS}${slug}/`;
-const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal', fraude: 'fraude-por-whatsapp' };
+const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal', fraude: 'fraude-por-whatsapp', buro: 'como-saber-si-estoy-en-buro-de-credito' };
 
 // Llamados finales (uno por artículo). Cuentas se describe con lo que de verdad hace (src/cuentas.js y /legal/cuentas/).
 const final = (etiqueta, t, d, href, boton) => `<aside class="lr-final" aria-label="${esc(etiqueta)}"><p><b class="lr-final-t">${t}</b>${d}</p>
@@ -149,6 +154,14 @@ const LLAMADO = {
     puntos: ['El resumen de tu mes, para comparar lo que planeaste con lo que de verdad gastaste.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago para no generar intereses.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
     nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
+  // Clara para cuidar el historial: lo que más pesa es pagar a tiempo, y Clara recuerda el corte y el pago de la tarjeta
+  // (mismos datos de la ficha que «clara»; no consulta ni modifica el Buró)
+  claraBuro: llamadoProducto({ etiqueta: 'Paga a tiempo con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Quieres que no se te vuelva a pasar una fecha de pago?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['Si tienes tarjeta de crédito, te recuerda el corte y el pago para no atrasarte.', 'El resumen de tu mes, para ver si te alcanza para pagar lo que debes.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no consulta ni cambia tu Buró de Crédito, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   // Cuentas no tiene que ver con tarjetas: el siguiente paso útil es la guía de deudas
   deudas: llamadoGuia({ titulo: '¿Ya traes un saldo que no alcanzas a liquidar?',
     texto: 'Si tu tarjeta ya se volvió una deuda, te explicamos cómo ordenarla, negociar con tu banco y cuidar tu historial, paso a paso.',
@@ -165,6 +178,116 @@ const LLAMADO = {
 
 // ---------- los artículos ----------
 export const ARTICULOS_FINANZAS = [
+  // =============== 10. Cómo saber si estoy en buró de crédito (guía; Clara) ===============
+  // Revisada el 12 de diciembre de 2026: Ley para Regular las Sociedades de Información Crediticia (texto vigente, última
+  // reforma DOF 24-01-2024; artículos 23, 24, 39 a 45 y 48), texto compilado de la Circular 27/2008 de Banxico (reglas
+  // cuarta, quinta, décima y decimosegunda) y CONDUSEF (revista, enero de 2023; alerta de 2017 sobre páginas que ofrecen
+  // borrarte). Sin montos en pesos fuera de ejemplos: los plazos de borrado y las tarifas van en UDIS, como en la norma.
+  // El texto de reclamación para copiar, la lista para leer el reporte y los consejos para mejorar el historial son
+  // consejo nuestro y se dice así. No se afirma nada sobre cómo se calcula ningún score (no hay fuente oficial).
+  {
+    slug: S.buro, llamado: 'claraBuro', actualizado: '2026-12-12', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo saber si estoy en buró de crédito y consultarlo gratis',
+    descripcion: 'Pide tu reporte de buró de crédito gratis, revisa si tiene errores, reclámalos con un texto listo y sabe cuánto tarda en borrarse un atraso.',
+    h1: 'Cómo saber si estoy en buró de crédito, consultarlo gratis y corregir errores',
+    lead: 'Si alguna vez tuviste una tarjeta, un préstamo, un celular a plazos o una compra a crédito en una tienda, ya estás en el buró de crédito, y eso no es malo por sí solo. Para saber qué dice de ti, pide tu Reporte de Crédito Especial: es gratis una vez cada 12 meses por internet y te lo deben entregar en máximo 5 días hábiles. Aquí tienes los pasos, cómo leerlo, cómo reclamar un error y cuánto tarda en borrarse un atraso.',
+    secciones: [
+      { h2: '¿Cómo saber si estoy en buró de crédito?', html: caja('Lo esencial', ul([
+          'Estar en el buró solo significa que tienes historial. Lo que importa es si dice que pagas a tiempo o con atraso.',
+          'Pide tu reporte gratis en Buró de Crédito y en Círculo de Crédito: cada una guarda lo que le reportan, así que conviene revisar las dos.',
+          'Si ves un crédito que no es tuyo o un dato mal, reclámalo: tienes dos reclamaciones gratis al año en cada sociedad.',
+          'Nadie puede «borrarte del buró» a cambio de dinero. Quien te lo ofrezca te quiere estafar.',
+        ]))
+        + p('En México hay sociedades de información crediticia que guardan tu historial de pagos: las más conocidas son <b>Buró de Crédito</b> y <b>Círculo de Crédito</b>. Bancos, financieras, apps de préstamos y tiendas que venden a crédito les reportan cada mes cómo vas pagando.')
+        + p('CONDUSEF lo aclara: <b>no es una lista negra</b>, y estas sociedades <b>no aprueban ni rechazan créditos</b>. Eso lo decide quien te presta, revisando tu historial.')
+        + p('Si nunca has tenido ningún crédito, lo más probable es que no aparezcas. CONDUSEF explica que el historial se forma desde que solicitas un crédito.') },
+
+      { h2: '¿Cómo consultar mi buró de crédito gratis?', html: p('La ley te da derecho a un <b>Reporte de Crédito Especial gratis cada 12 meses</b>, si lo pides por la página de internet de la sociedad, por correo electrónico o en su oficina de atención (artículo 41 y regla cuarta de Banxico). Te lo deben entregar en <b>máximo 5 días hábiles</b> (artículo 40).')
+        + ol([
+          ['Escribe tú la dirección oficial', `Entra a ${ext('https://www.burodecredito.com.mx/', 'burodecredito.com.mx')} y a ${ext('https://www.circulodecredito.com.mx/', 'circulodecredito.com.mx')} escribiendo la dirección, no desde un anuncio ni una liga que te mandaron por chat.`],
+          ['Busca el Reporte de Crédito Especial', 'Es el reporte para personas. Si en la página ves otros productos con costo, no los necesitas para ver tu historial.'],
+          ['Llena tus datos', 'Nombre completo, domicilio con código postal y tu CURP, tu RFC o tu fecha de nacimiento (regla quinta de Banxico).'],
+          ['Contesta las preguntas de identidad', 'Si tienes tarjeta de crédito, te piden datos de una: el número de la cuenta, quién te la dio y tu límite de crédito. También si tienes crédito hipotecario o de auto. Si no tienes, contesta que no.'],
+          ['Recibe y guarda tu reporte', 'Descárgalo o recíbelo por correo y guárdalo. Te va a servir para comparar el próximo año y como prueba si reclamas.'],
+        ])
+        + caja('Antes de empezar, ten a la mano', ul([
+          'Tu CURP o tu RFC (con uno basta; también sirve tu fecha de nacimiento).',
+          'Tu domicilio tal como lo diste al pedir tus créditos.',
+          'Tu tarjeta de crédito y un estado de cuenta, si tienes: ahí vienen el número y el límite.',
+          'Un correo al que sí entres.',
+        ]))
+        + p('Si ya pediste tu reporte gratis en los últimos 12 meses, el siguiente tiene costo. Por internet, la tarifa máxima es de <b>3 UDIS</b> (regla cuarta de Banxico); la UDI es una unidad que Banxico publica a diario, así que el monto en pesos cambia un poco.')
+        + nota('¿No tienes tarjeta de crédito ni RFC? Igual puedes pedirlo: la regla de Banxico acepta la CURP o la fecha de nacimiento, y en las preguntas de tarjeta, hipoteca o auto contestas que no tienes.') },
+
+      { h2: '¿Cómo leer tu reporte de buró de crédito?', html: p('La ley obliga a las sociedades a explicar su reporte y a publicar el significado de las claves que usan (artículo 40). Consejo nuestro: revísalo con esta lista, renglón por renglón.')
+        + tabla(['Qué revisar', 'Qué buscar', 'Si algo está mal'], [
+          ['Tus datos personales', 'Nombre, CURP o RFC, domicilios y fecha de nacimiento.', 'Un dato que no es tuyo puede indicar que te confunden con otra persona.'],
+          ['Cada crédito', 'Quién te lo dio, tipo de crédito, fecha de apertura, límite y saldo.', 'Un crédito que nunca pediste puede ser un error o un robo de identidad. Reclama.'],
+          ['Tu forma de pago', 'Si cada mes aparece al corriente o con atraso.', 'Un atraso que no tuviste: junta tus comprobantes y reclama.'],
+          ['Créditos que ya pagaste', 'Que aparezcan liquidados o cerrados, con saldo en cero.', 'Si ya pagaste y sigue con saldo, reclama con tu carta de liquidación.'],
+          ['Claves de observación', 'Abreviaturas junto a un crédito, por ejemplo cuando se pagó con descuento.', 'Busca su significado en la página de la sociedad. Si no corresponde, reclama.'],
+        ], 'Las columnas y nombres exactos cambian según la sociedad; usa el instructivo que viene con tu reporte.')
+        + p('Si te negaron un crédito por lo que dice tu reporte, quien te lo negó <b>está obligado a decírtelo y darte los datos de la sociedad</b> que emitió el reporte (artículo 39). Pídeselo y consulta ese reporte primero.') },
+
+      { h2: '¿Qué hago si hay un error en mi buró de crédito?', html: p('Presenta una reclamación ante la sociedad que tiene el error. Se puede hacer por escrito, correo, internet, teléfono o correo electrónico (artículo 42), y <b>las dos primeras de cada año son gratis</b> (regla décima de Banxico).')
+        + ol([
+          ['Identifica el registro', 'Anota qué crédito está mal y qué está mal: que no es tuyo, el saldo, un atraso o que ya lo pagaste.'],
+          ['Junta tus pruebas', 'Comprobantes de pago, carta de liquidación o estados de cuenta. Si no tienes, la ley te pide explicar por qué.'],
+          ['Presenta la reclamación', 'En la página de la sociedad, en la sección de reclamaciones. Puedes objetar varios registros en la misma.'],
+          ['Guarda tu número de control', 'La sociedad te lo tiene que dar para darle seguimiento (artículo 42).'],
+          ['Espera la respuesta', 'La sociedad manda tu reclamación a quien te dio el crédito en 5 días hábiles y marca el registro como «registro impugnado». Quien te dio el crédito tiene 15 días naturales para responder. <b>Si no responde, la sociedad debe corregir el registro como lo pediste</b> (artículos 43 y 44).'],
+        ])
+        + caja('Texto de reclamación, para copiar', p('«Reclamo el registro del crédito otorgado por [nombre de la institución o tienda], número de cuenta terminación [últimos 4 dígitos], que aparece en mi Reporte de Crédito Especial del [fecha]. La información es incorrecta porque [no contraté ese crédito / lo liquidé el (fecha) / no tuve atraso en (mes)]. Adjunto [comprobante de pago / carta de liquidación / estado de cuenta]. Solicito que se [elimine el registro / se actualice el saldo a cero / se corrija el atraso].»'))
+        + p('Si quien te dio el crédito dice que la información está bien, te tiene que mandar sus pruebas. Si no estás de acuerdo, puedes pedir que tu reporte incluya un texto tuyo de <b>hasta 200 palabras</b> con tu versión (artículo 45). También puedes reclamar a la institución ante CONDUSEF o, si es una tienda, ante PROFECO (artículo 48).') },
+
+      { h2: '¿Cuánto tiempo dura el buró de crédito?', html: p('Tu historial no se borra completo: los pagos puntuales también se guardan, y eso te ayuda. Lo que se borra son los atrasos, según cuánto debías. Para atrasos ininterrumpidos, la ley cuenta <b>72 meses (6 años)</b> desde que se reportó el primer atraso (artículo 23). Los créditos chicos se borran antes, según las reglas de Banxico:')
+        + tabla(['Saldo del crédito (sin intereses ni comisiones)', 'Se borra después de'], [
+          ['Hasta 25 UDIS', '<b>12 meses</b>'],
+          ['Más de 25 y hasta 500 UDIS', '<b>24 meses</b>'],
+          ['Más de 500 y hasta 1,000 UDIS', '<b>48 meses</b>'],
+          ['Más de 1,000 UDIS', '<b>72 meses</b>, desde el primer atraso'],
+        ], 'Para créditos de hasta 1,000 UDIS, el plazo corre desde que se reportó como vencido o desde la última vez que se actualizó, lo que pase primero (regla decimosegunda de Banxico). Para pasarlo a pesos, multiplica por el valor de la UDI que publica Banxico.')
+        + ejemplo('Andrea tiene 21 años. En marzo de 2025 dejó de pagar un préstamo de una app; el saldo, sin intereses, equivale a 400 UDIS. ¿Cuándo se borra el atraso?', ul([
+            '400 UDIS está entre 25 y 500 UDIS: le toca el plazo de <b>24 meses</b>.',
+            'Marzo de 2025 + 24 meses = <b>marzo de 2027</b>.',
+            'Si en vez de 400 debiera 1,200 UDIS, el plazo sería de 72 meses: marzo de 2025 + 72 meses = <b>marzo de 2031</b>.',
+          ]))
+        + p('Hay excepciones: no se borra en el plazo normal si la deuda está en juicio, si el crédito es de <b>400 mil UDIS o más</b>, o si hay una sentencia por un delito patrimonial relacionado con el crédito (artículos 23 y 24).') },
+
+      { h2: '¿Cómo salir del buró de crédito si ya pagué?', html: p('Pagar no te saca del buró, pero sí cambia lo que dice: CONDUSEF explica que tu historial <b>se actualiza por lo menos una vez al mes</b>, así que tu crédito debe aparecer liquidado. El atraso que tuviste se queda registrado hasta que se cumpla su plazo.')
+        + ol([
+          ['Pide tu comprobante', 'Al liquidar, pide una carta o constancia de que la deuda quedó pagada y guárdala.'],
+          ['Revisa tu reporte uno o dos meses después', 'Consejo nuestro: dale tiempo a la actualización mensual y luego confirma que el saldo esté en cero.'],
+          ['Si no se actualizó, reclama', 'Con tu carta de liquidación como prueba, como en la sección anterior.'],
+        ])
+        + p('Si pagaste con descuento (una quita o un convenio de finiquito), la ley dice que el crédito se marca como pagado con una <b>clave de observación</b> y se borra en el mismo plazo que el atraso (artículo 23). Lo explicamos en la guía de cómo salir de deudas.')
+        + caja('Cuidado con quien promete borrarte', ul([
+          '<b>Nadie puede borrarte del buró a cambio de dinero.</b> CONDUSEF lo ha alertado varias veces.',
+          'El Buró de Crédito <b>no atiende por chat</b> y <b>no cobra deudas</b>, según CONDUSEF.',
+          'No des tus datos en páginas que se parecen a las oficiales: escribe tú la dirección.',
+        ])) },
+
+      { h2: '¿Cómo mejorar mi historial crediticio?', html: p('Las sociedades no te califican como «bueno» o «malo»: cada institución lee tu historial con sus propios criterios. Lo que sí está en tus manos es lo que se reporta cada mes. Consejos nuestros:')
+        + ul([
+          '<b>Paga antes de la fecha límite, siempre.</b> Pon una alarma o activa el pago automático del mínimo como red de seguridad, y paga más que el mínimo cuando puedas.',
+          '<b>Si ya vas atrasado, ponte al corriente o negocia antes de que pasen más meses.</b> Cada mes que sigues atrasado se reporta.',
+          '<b>No pidas varios créditos al mismo tiempo</b> para ver cuál te aprueban. Mejor compara primero.',
+          '<b>Si no tienes historial, empieza chico:</b> un crédito que puedas pagar completo cada mes, y úsalo poco.',
+          '<b>Revisa tu reporte cada año</b> en las dos sociedades. Es gratis y así detectas un robo de identidad a tiempo.',
+        ])
+        + p('Pon hoy en tu calendario la fecha para pedir tu reporte gratis el próximo año. Y si conoces a alguien que tiene miedo de revisar su buró, mándale esta guía: saber qué dice es el primer paso para arreglarlo.') },
+    ],
+    faq: [
+      { p: '¿Qué es el buró de crédito?', r: 'Es una sociedad de información crediticia: guarda tu historial de pagos de tarjetas, préstamos y compras a crédito. No es una lista negra ni aprueba créditos; quien te presta revisa tu historial y decide. En México también existe Círculo de Crédito.' },
+      { p: '¿Cómo saber si estoy en buró de crédito gratis?', r: 'Pide tu Reporte de Crédito Especial en la página oficial de Buró de Crédito y de Círculo de Crédito. Es gratis una vez cada 12 meses por internet o correo electrónico, y te lo deben entregar en máximo 5 días hábiles.' },
+      { p: '¿Cómo consultar mi buró de crédito si no tengo tarjeta de crédito?', r: 'Igual puedes pedirlo. Te piden nombre, domicilio y tu CURP, RFC o fecha de nacimiento; en las preguntas sobre tarjeta, hipoteca o auto contestas que no tienes.' },
+      { p: '¿Cuánto tiempo dura el buró de crédito?', r: 'Los atrasos se borran según el saldo: hasta 25 UDIS, en 12 meses; hasta 500, en 24; hasta 1,000, en 48; y arriba de 1,000 UDIS, 72 meses después del primer atraso. Hay excepciones, como una deuda en juicio.' },
+      { p: '¿Cómo salir del buró de crédito si ya pagué?', r: 'Pagar no borra el historial, pero tu crédito debe aparecer liquidado en la siguiente actualización mensual. El atraso se queda hasta que se cumple su plazo. Si no se actualizó, reclama con tu comprobante de pago.' },
+    ],
+    fuentes: [F.lrsicBuro, F.banxico27, F.condusefTemida, F.condusefBuro],
+    relacionadas: [S.deudas, S.tarjeta, S.fraude],
+  },
+
   // =============== 9. Fraude por WhatsApp (guía; sin producto) ===============
   // Revisada el 8 de diciembre de 2026: alerta de CONDUSEF sobre el modus operandi de los suplantadores (noviembre de 2026),
   // comunicado 090 de CONDUSEF (junio de 2026, herramienta «Consulta y Reporta» y alza de reclamaciones entre jóvenes de
