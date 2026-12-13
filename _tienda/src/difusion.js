@@ -8,19 +8,27 @@ import { ligaBajaAvisos } from './simulador/avisos.js';
 const POR_CORRIDA = 40, MAX_INTENTOS = 3;
 const primerNombre = n => String(n || '').trim().split(/\s+/)[0] || '';
 
-export const CAMPANAS = {
-  'paa-novedades-2026-12': {
-    asunto: 'Tu simulador PAA ya te dice qué tan listo estás',
+// Novedades de dic 2026 para cada simulador: campaña «sim-novedades-2026-12:<app>»
+const SIMS = {
+  'simulador-paa': { titulo: 'Simulador PAA', examen: 'la PAA', ruta: '/simulador-paa/', nuevas: 'Ya son más de 670 preguntas' },
+  'simulador-unam': { titulo: 'Simulador UNAM', examen: 'el examen de la UNAM', ruta: '/simulador-unam/', nuevas: 'Ya son más de 520 preguntas' },
+  'simulador-exani-ii': { titulo: 'Simulador EXANI-II', examen: 'el EXANI-II', ruta: '/simulador-exani-ii/' },
+  'simulador-excoba': { titulo: 'Simulador EXCOBA', examen: 'el EXCOBA', ruta: '/simulador-excoba/' },
+};
+function novedades(sim) {
+  return {
+    asunto: `Tu ${sim.titulo} ya te dice qué tan listo estás`,
     correo(nombre, baja) {
       const hola = nombre ? `Hola, ${esc(nombre)}:` : 'Hola:';
-      const url = 'https://vorka.mx/simulador-paa/', reto = 'https://vorka.mx/reto/';
+      const url = `https://vorka.mx${sim.ruta}`, reto = 'https://vorka.mx/reto/';
       const h3 = t => `<p style="${P};font-size:18px;font-weight:700;color:#141114;margin-top:30px">${t}</p>`;
+      const nuevas = sim.nuevas ? `Además, sumamos preguntas nuevas y retiramos las que más se repetían. ${sim.nuevas}: es muy difícil que te las acabes, así que cada práctica te sigue enseñando algo.` : '';
       const html = marco('¿Ya viste cómo vas para tu examen?', `
 <p style="${P}">${hola}</p>
-<p style="${P}">Tu simulador ahora te dice qué tan preparado estás para la PAA. Empiezas en 0 % y sube con lo que practicas:</p>
+<p style="${P}">Tu simulador ahora te dice qué tan preparado estás para ${sim.examen}. Empiezas en 0 % y sube con lo que practicas:</p>
 ${lista(['Lo que contestas bien a la primera.', 'Lo que fallas.', 'El tiempo que tardas, comparado con el que tendrás el día del examen.'])}
 <p style="${P}">Las preguntas difíciles cuentan más. Si dejas de practicar un tema, tu avance en ese tema baja poco a poco, igual que pasa con lo que no repasas. También te marca los 3 temas que más te suben el porcentaje, con un botón para practicarlos ahí mismo.</p>
-<p style="${P}">Además, sumamos preguntas y lecturas nuevas y retiramos las que más habían salido. Ya son más de 670 preguntas: es muy difícil que te las acabes, así que cada práctica te sigue enseñando algo.</p>
+${nuevas ? `<p style="${P}">${nuevas}</p>` : ''}
 ${boton(url, 'Ver cómo voy')}
 ${h3('Tu lobito te acompaña')}
 <p style="${P}">Ponle nombre, pelaje y playera a tu lobito. Cada día que practicas crece tu racha, y si se te olvida, él te avisa. Cada semana juegas la Liga contra otros alumnos: preguntas cortas, misiones y logros.</p>
@@ -29,18 +37,16 @@ ${h3('Reta a tus amigos y gánate un simulador')}
 ${lista(['Tus amigos se llevan 20 % de descuento en su simulador con el código de tu reto.', 'Cuando 3 de ellos lo compren, te llega por correo un simulador completo de regalo.', 'Ese simulador es tuyo: se lo puedes regalar a quien quieras o venderlo tú.'])}
 <p style="${P}">Ponte trucha: entre más amigos invites, más rápido llegas a las 3 compras.</p>
 ${boton(reto, 'Armar mi reto')}
-<p style="${P};color:#8b8790;font-size:13px;text-align:center">Te escribimos porque tienes el Simulador PAA. Si no quieres correos del simulador, <a href="${esc(baja)}" style="color:#8b8790;text-decoration:underline">desactívalos aquí</a>.</p>`, { etiqueta: 'Simulador PAA' });
+<p style="${P};color:#8b8790;font-size:13px;text-align:center">Te escribimos porque tienes el ${esc(sim.titulo)}. Si no quieres correos del simulador, <a href="${esc(baja)}" style="color:#8b8790;text-decoration:underline">desactívalos aquí</a>.</p>`, { etiqueta: sim.titulo });
       const texto = `${hola}
 
-Tu simulador ahora te dice qué tan preparado estás para la PAA. Empiezas en 0 % y sube con lo que practicas:
+Tu simulador ahora te dice qué tan preparado estás para ${sim.examen}. Empiezas en 0 % y sube con lo que practicas:
 - Lo que contestas bien a la primera.
 - Lo que fallas.
 - El tiempo que tardas, comparado con el que tendrás el día del examen.
 
 Las preguntas difíciles cuentan más. Si dejas de practicar un tema, tu avance en ese tema baja poco a poco. También te marca los 3 temas que más te suben el porcentaje, con un botón para practicarlos ahí mismo.
-
-Además, sumamos preguntas y lecturas nuevas y retiramos las que más habían salido. Ya son más de 670 preguntas: es muy difícil que te las acabes.
-
+${nuevas ? `\n${nuevas}\n` : ''}
 Ver cómo voy: ${url}
 
 Tu lobito te acompaña
@@ -55,7 +61,13 @@ Arma un reto en ${reto}: tus amigos contestan las mismas 10 preguntas que tú y 
 Si no quieres correos del simulador: ${baja}`;
       return { html, texto };
     },
-  },
+  };
+}
+
+export const CAMPANAS = {
+  // La primera (ya mandada): mismo texto que novedades(SIMS['simulador-paa'])
+  'paa-novedades-2026-12': novedades({ titulo: 'Simulador PAA', examen: 'la PAA', ruta: '/simulador-paa/', nuevas: 'Ya son más de 670 preguntas' }),
+  ...Object.fromEntries(Object.entries(SIMS).map(([app, sim]) => [`sim-novedades-2026-12:${app}`, novedades(sim)])),
 };
 
 export async function enviarDifusion(env) {
