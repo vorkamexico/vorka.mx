@@ -1,5 +1,6 @@
 // Tienda Vorka México · punto de entrada del Worker
 // Rutas (se irán llenando por bloques): /tienda*, /api/*, /descargas*
+import { enviarDifusion } from './difusion.js';
 import { itemsCatalogo, mensajeCatalogo, ligaCatalogo, PORTADA_CATALOGO } from './catalogo-compartir.js';
 import { WorkerEntrypoint } from 'cloudflare:workers';
 import { json, fail } from './util.js';
@@ -403,6 +404,8 @@ export default {
     // Ficha OXXO sin pagar: un correo con el botón a su ficha antes de que venza (recordatorio-oxxo.js)
     ctx.waitUntil(recordatoriosOxxo(env, event?.scheduledTime ?? Date.now()).then(r => { if (r.revisadas) console.log('oxxo: recordatorios', JSON.stringify(r)); }).catch(e => console.error('oxxo: recordatorios', e?.message)));
     ctx.waitUntil(recordatoriosAutomaticos(env, event?.scheduledTime ?? Date.now()).then(r => { if (r.revisadas) console.log('recordatorios', JSON.stringify(r)); }).catch(e => console.error('recordatorios', e?.message)));
+    // Correos a un grupo cargados a mano en correos_difusion (src/difusion.js)
+    ctx.waitUntil(enviarDifusion(env).then(r => { if (r.enviados || r.omitidos || r.errores) console.log('difusion', JSON.stringify(r)); }).catch(e => console.error('difusion', e?.message)));
     // Simuladores: recordatorio de estudio al celular a la hora que eligió cada quien (src/simulador/estudio.js)
     ctx.waitUntil(recordatoriosEstudio(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: recordatorios', JSON.stringify(r)); }).catch(e => console.error('simulador: recordatorios', e?.message)));
     // Simuladores: seguimiento del diagnóstico gratis (retomar, tema débil, 10 % personal) y, después de la reseña, el puntaje real

@@ -310,7 +310,7 @@ export async function bajaAvisos(request, env, url) {
   if (!valida) return pag('Esta liga no es válida', 'Si ya no quieres nuestros correos, escríbenos a <a href="mailto:hola@vorka.mx">hola@vorka.mx</a>.', '', 404);
   if (request.method === 'POST') {
     await run(env, `INSERT INTO simulador_avisos (email, correo_baja, actualizado) VALUES (?, 1, ?) ON CONFLICT(email) DO UPDATE SET correo_baja = 1, actualizado = excluded.actualizado`, email, new Date().toISOString());
-    return pag('Listo, ya no te escribimos', 'No te mandaremos más avisos de racha por correo. Si los quieres de vuelta, actívalos en tu simulador, en «Avisos de tu racha».');
+    return pag('Listo, ya no te escribimos', 'No te mandaremos más correos del simulador (avisos de racha y novedades). Si los quieres de vuelta, actívalos en tu simulador, en «Avisos de tu racha».');
   }
   return pag('¿Desactivar los avisos por correo?', 'Dejamos de mandarte correos cuando tu racha esté en peligro. Tu simulador y tu progreso siguen igual.',
     '<form method="post"><button class="btn tinta" type="submit">Sí, desactivarlos</button></form>');
