@@ -1005,7 +1005,7 @@ const SCRIPT_APP = String.raw`(function(){
 
 // ---------- service worker, manifiesto e íconos ----------
 export const SW = `// Puntos Vorka · service worker (alcance /tienda/cuenta/): avisos push y la app sin conexión
-const CACHE = 'puntos-vorka-v1';
+const CACHE = 'puntos-vorka-v2';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/tienda/cuenta/iconos/192.png'])).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);

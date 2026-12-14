@@ -62,12 +62,20 @@ def icono(lado, escala_v=0.56, redondo=False):
     img.save(buf, 'PNG', optimize=True)
     return buf.getvalue()
 
-iconos = {
-    '192': icono(192),
-    '512': icono(512),
-    '180': icono(180),                  # apple-touch-icon (iOS le pone sus propias esquinas)
-    'maskable': icono(512, escala_v=0.44),   # zona segura para Android (círculo del 80 %)
-}
+# Desde el 14-dic-2026 cada app del ecosistema tiene su propio dibujo (Puntos: estrella blanca sobre ámbar) para
+# distinguirlas en el modo transparente de iOS, donde el color desaparece. Los PNG salen de PROPUESTAS/iconos-apps
+# (armar.mjs); pasa su carpeta como argumento. Sin argumento se dibuja la V dorada de antes.
+import sys
+if len(sys.argv) > 1:
+    leer = lambda n: open(os.path.join(sys.argv[1], f'puntos-{n}.png'), 'rb').read()
+    iconos = {'192': leer(192), '512': leer(512), '180': leer(180), 'maskable': leer(512)}   # la estrella ya cabe en la zona segura
+else:
+    iconos = {
+        '192': icono(192),
+        '512': icono(512),
+        '180': icono(180),                  # apple-touch-icon (iOS le pone sus propias esquinas)
+        'maskable': icono(512, escala_v=0.44),   # zona segura para Android (círculo del 80 %)
+    }
 with open(SALIDA, 'w', encoding='utf-8') as f:
     f.write('// GENERADO por _tienda/iconos-puntos.py: no editar a mano\n')
     f.write('export const ICONOS = ' + json.dumps({k: base64.b64encode(v).decode() for k, v in iconos.items()}) + ';\n')
