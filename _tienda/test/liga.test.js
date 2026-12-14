@@ -286,7 +286,20 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     const e = await estado(cookies[0]);
     expect(e).toMatchObject({ division: 2, xp: 0, grupo: [] });   // semana nueva, desde cero
     await jugar(cookies[0]);
-    expect(await estado(cookies[0])).toMatchObject({ division: 2, divisionNombre: LIGA.divisiones[1], ambito: 'simulador-paa' });
+    // Con menos de LIGA.todosJuntos jugadores, todos siguen en el mismo grupo: cada quien con su división
+    const e2 = await estado(cookies[0]);
+    expect(e2).toMatchObject({ division: 2, divisionNombre: LIGA.divisiones[1], ambito: 'general' });
+    await jugar(cookies[1]);
+    const e3 = await estado(cookies[1]);
+    expect(e3.division).toBe(1);
+    expect(e3.grupo.map(f => f.yo)).toContain(true);
+    expect(e3.grupo.length).toBe(2);   // el de la división 2 y el de la 1, en el mismo grupo
+  });
+
+  it('todos juntos: en el grupo mixto nadie baja y cada quien sube desde su división', () => {
+    const g = cerrarGrupo([{ xp: 300, division: 2 }, { xp: 200, division: LIGA.divisiones.length }, { xp: 100, division: 1 }, { xp: 50, division: 3 }, { xp: 10, division: 1 }], 0);
+    expect(g.map(f => f.resultado)).toEqual(['sube', 'queda', 'queda', 'queda', 'queda']);
+    expect(g.map(f => f.siguiente)).toEqual([3, LIGA.divisiones.length, 1, 3, 1]);
   });
 
   it('grupos de 10 y «Cerca de ti»: 10 filas alrededor de la tuya, sin decir cuántos son', async () => {
