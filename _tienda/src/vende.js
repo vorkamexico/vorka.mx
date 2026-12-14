@@ -167,8 +167,8 @@ ${await masTienda(env, 'negocios')}
 
 const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('ve')}
 /* Estilo de marca (portadas v4): blanco, tinta y el color de Vende; sin fondos oscuros */
-.ve{--ve-c:#C2256F;--ve-c2:#C2256F;--morado:#C2256F}
-[data-tema="oscuro"] .ve{--ve-c2:color-mix(in srgb,#C2256F 55%,#fff);--morado:var(--ve-c2)}
+.ve{--ve-c:#A8285F;--ve-c2:#A8285F;--morado:#A8285F}
+[data-tema="oscuro"] .ve{--ve-c2:color-mix(in srgb,#A8285F 55%,#fff);--morado:var(--ve-c2)}
 /* en oscuro, los acentos de las secciones de marca se aclaran para leerse bien */
 [data-tema="oscuro"] .pm-et:not(.gris),[data-tema="oscuro"] .pm-grande b{color:color-mix(in srgb,var(--pm) 55%,#fff)}
 .pm-precio{margin:16px 0 0;font-size:15px;color:var(--fg-2)}.pm-precio b{font-size:22px;color:var(--fg);letter-spacing:-.02em}

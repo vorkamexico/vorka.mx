@@ -161,8 +161,8 @@ ${await masTienda(env, 'negocios')}
 }
 
 const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('bl')}
-.bl{--bl-c:#A3245E;--bl-c2:#A3245E}
-[data-tema="oscuro"] .bl{--bl-c2:color-mix(in srgb,#A3245E 55%,#fff)}
+.bl{--bl-c:#B4235A;--bl-c2:#B4235A}
+[data-tema="oscuro"] .bl{--bl-c2:color-mix(in srgb,#B4235A 55%,#fff)}
 [data-tema="oscuro"] .pm-et:not(.gris),[data-tema="oscuro"] .pm-grande b{color:color-mix(in srgb,var(--pm) 55%,#fff)}
 .pm-precio{margin:16px 0 0;font-size:15px;color:var(--fg-2)}.pm-precio b{font-size:22px;color:var(--fg);letter-spacing:-.02em}
 .bl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--bl-c);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 12px 28px -14px var(--bl-c)}
