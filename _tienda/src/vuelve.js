@@ -286,7 +286,6 @@ body:has(.vu-empezar) .t-main{padding:0;margin:0}
 
 const CSS = `${CSS_MARCA}${CSS_SECCIONES}
 .vu{--pm-t:var(--pm);font-family:'Inter',system-ui,-apple-system,sans-serif}
-:root[data-tema=oscuro] .vu{--pm:#F3F1F4!important}:root[data-tema=oscuro] .vu .pm-btn,:root[data-tema=oscuro] .vu #form-vuelve .btn.acento{color:#141114}@media(prefers-color-scheme:dark){:root:not([data-tema=claro]) .vu{--pm:#F3F1F4!important}:root:not([data-tema=claro]) .vu .pm-btn,:root:not([data-tema=claro]) .vu #form-vuelve .btn.acento{color:#141114}}
 /* en oscuro, el color de Vuelve se aclara para que ligas e iconos se lean */
 :root[data-tema=oscuro] .vu{--pm-t:color-mix(in srgb,var(--pm) 55%,#fff)}@media(prefers-color-scheme:dark){:root:not([data-tema=claro]) .vu{--pm-t:color-mix(in srgb,var(--pm) 55%,#fff)}}
 /* Sin letreritos en mayúsculas ni pasos numerados en esta página */

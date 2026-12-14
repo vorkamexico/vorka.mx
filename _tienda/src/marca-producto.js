@@ -112,7 +112,10 @@ export const CSS_SECCIONES = `
 .pm-indice{position:relative;z-index:2;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .pm-indice .marco{display:flex;align-items:center;gap:24px;min-height:54px;overflow-x:auto;scrollbar-width:none}.pm-indice .marco::-webkit-scrollbar{display:none}
 .pm-indice a{flex:none;font-size:14.5px;font-weight:600;color:var(--fg-2);text-decoration:none;padding:16px 0}.pm-indice a:hover{color:var(--fg)}
-.pm-indice-btn{margin-left:auto;flex:none}.pm-indice .pm-btn,.pm-hero .pm-btn:not(.sec){color:#fff!important}.pm-indice-btn .pm-btn{min-height:40px;padding:0 18px;font-size:14.5px}
+.pm-indice-btn{margin-left:auto;flex:none}.pm-indice .pm-btn,.pm-hero .pm-btn:not(.sec){color:#fff!important}
+/* Apps de color negro (Vuelve, como su ícono): en tema oscuro su color pasa a claro y el botón lleva letra oscura */
+:root[data-tema=oscuro] [style*="--pm:#141114"]{--pm:#F3F1F4!important}:root[data-tema=oscuro] [style*="--pm:#141114"] .pm-btn:not(.sec),:root[data-tema=oscuro] [style*="--pm:#141114"] .btn.acento{color:#141114!important}
+@media(prefers-color-scheme:dark){:root:not([data-tema=claro]) [style*="--pm:#141114"]{--pm:#F3F1F4!important}:root:not([data-tema=claro]) [style*="--pm:#141114"] .pm-btn:not(.sec),:root:not([data-tema=claro]) [style*="--pm:#141114"] .btn.acento{color:#141114!important}}.pm-indice-btn .pm-btn{min-height:40px;padding:0 18px;font-size:14.5px}
 @media(max-width:720px){.pm-indice-btn{display:none}}
 .pm-sec{padding:76px 0 0;scroll-margin-top:64px}
 .pm-et{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pm);margin:0}.pm-et.gris{color:var(--fg-2)}
