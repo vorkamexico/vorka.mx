@@ -1290,7 +1290,7 @@ const resumen=t=>{pila.textContent='';const todo=premios.concat([t.premios]).fil
   :x.resultado==='ganaste'?'Le ganaste a '+x.rival+': '+x.mio+' a '+x.suyo+(x.mio===x.suyo?', por terminar más rápido.':'.')
   :x.resultado==='perdiste'?'Te ganó '+x.rival+': '+x.suyo+' a '+x.mio+(x.mio===x.suyo?', por terminar más rápido.':'. Puedes volver a retar desde la sala.'):'Empate con '+x.rival+': '+x.mio+' a '+x.suyo+'.'));z.append(b)}
 const pz2=el('button','lg-presume');pz2.type='button';pz2.append(ico('compartir'),'Compartir mi ronda');pz2.onclick=()=>presumir({ronda:t,modo:r.modo,mejor,niv,log,rac});if(t.perfecta||niv||log.length||rac||(agu&&t.aciertos>=3)||(rel&&t.aciertos>=5)||(!agu&&!rel&&t.aciertos>=t.preguntas*0.6))z.append(pz2);
-const v=el('button','btn '+(t.reto?'acento':'blanco')+' lg-bt',D.vista==='comunidad'?'Volver a la comunidad':'Volver a Jugar');v.onclick=volver;
+const v=el('button','btn '+(t.reto?'acento':'blanco')+' lg-bt',D.vista==='comunidad'?'Volver a la comunidad':'Ver mi lugar');v.onclick=volver;
 if(t.reto)z.append(v);else{const otra=el('button','btn acento lg-bt',agu?'Intentar otra vez':esc?'Otra Escalera':'Otra '+(rel?'ronda Relámpago':'ronda'));otra.onclick=()=>jugar(r.modo,sec,otra);z.append(otra,v)}
  pinta(z);subir();S.fin();if(grande)setTimeout(confeti,250)};
 una()}

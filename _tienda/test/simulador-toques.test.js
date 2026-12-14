@@ -60,9 +60,9 @@ describe('simulador: toques al instante y ranking a la vista', () => {
     expect(xpRespuesta({ correcta: true, dif: 2, segundos: 1, minSeg: JUEGO.relampago.segundosMin }).xp).toBeGreaterThan(0);
   });
 
-  it('textos: «Volver a Jugar» y «Compartir», sin «mi liga» ni «presumir»', async () => {
+  it('textos: «Ver mi lugar» y «Compartir», sin «mi liga» ni «presumir»', async () => {
     const js = await archivoLiga('js').text();
-    expect(js).toContain('Volver a Jugar');
+    expect(js).toContain("'Ver mi lugar'");
     expect(js).toContain('Compartir mi ronda');
     expect(js).not.toMatch(/'Volver a mi liga'|'Presumir|'Presume tu/);
   });
