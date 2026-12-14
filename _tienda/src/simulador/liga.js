@@ -1005,7 +1005,8 @@ const CSS = `.lg{--pm:var(--pm0)}:root[data-tema="oscuro"] .lg{--pm:color-mix(in
 // Cliente de la liga (sin dependencias). Todo lo que escribe la gente entra con textContent.
 const JS = `(()=>{
 const D=window.LG,$=s=>document.querySelector(s);
-const api=(r,b)=>fetch('/api/liga/'+r,{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify(Object.assign({app:D.app},b||{}))}).then(async x=>{const j=await x.json().catch(()=>({}));if(!x.ok){const e=new Error(j.error||'Algo falló. Intenta de nuevo.');e.status=x.status;throw e}return j});
+const api=(r,b)=>fetch('/api/liga/'+r,{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify(Object.assign({app:D.app},b||{}))}).then(async x=>{const j=await x.json().catch(()=>({}));if(x.status===401&&!/fresco=/.test(location.search)){try{navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage('olvidar')}catch(z){}location.replace(location.pathname+'?fresco='+Date.now());return new Promise(()=>{})}
+ if(!x.ok){const e=new Error(j.error||'Algo falló. Intenta de nuevo.');e.status=x.status;throw e}return j});
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const P={escalera:'<path d="M3 21v-4.5h4.5V12H12V7.5h4.5V3H21v18z"/>',llama:'<path d="M12 2c.9 3.6 6 5.7 6 12a6 6 0 0 1-12 0c0-2.9 1.6-4.9 3-6 0 1.9.8 3.1 2 3.4C10.6 8.6 10.3 5 12 2z"/>',huella:'<ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10.4" r="2.3"/><circle cx="9.6" cy="6.4" r="2.3"/><circle cx="14.4" cy="6.4" r="2.3"/><circle cx="18.4" cy="10.4" r="2.3"/>',
 escudo:'<path d="M12 2.2l8 3v6.1c0 5-3.4 9.3-8 10.9-4.6-1.6-8-5.9-8-10.9V5.2z"/>',
@@ -1117,7 +1118,7 @@ if(E.vence&&E.vence-ahora<14*864e5){const dd=Math.max(0,Math.ceil((E.vence-ahora
 const M=E.manada||{},lu=el('div','lg-caja lg-lugar'),lv=el('button','lg-ver');lv.type='button';
 const lt=el('div');lt.append(el('small','','Tu lugar de la semana'),el('span','',M.lugar?(M.rival?'Te faltan '+M.rival.faltan+' XP para pasar a '+M.rival.n+'.':'Vas en primer lugar. Que nadie te alcance.'):'Juega una ronda y entra al ranking.'));
 lv.append(el('b','lg-pos',M.lugar?M.lugar+'.º':'—'),lt);lv.setAttribute('aria-label','Ver el ranking');lu.append(lv);
-const pr=el('button','lg-presume');pr.type='button';pr.append(ico('compartir'),'Presumir');pr.onclick=()=>presumir({});lu.append(pr);
+const pr=el('button','lg-presume');pr.type='button';pr.append(ico('compartir'),'Compartir');pr.onclick=()=>presumir({});lu.append(pr);
 lv.onclick=()=>{const b=document.querySelector('.lg-tabs [data-v=todos]');if(b)b.click();const l=document.querySelector('.lg-liga');if(l){const d=l.closest('details');if(d)d.open=true;l.scrollIntoView({behavior:'smooth',block:'start'})}};c.append(lu);
 // Racha
 const rc=el('div','lg-caja lg-racha');const cab=el('div','lg-cab');cab.append(img(R.hecha?'festejo':R.racha?'feliz':'tranquilo'));const t=el('div');
@@ -1208,7 +1209,7 @@ async function dibujarPresume(o){const W=1080,H=1920,c=document.createElement('c
   x.fillStyle='#3d1650';x.font='800 92px '+F;x.fillText(v,px+w/2,y+118);x.fillStyle='#6b5a73';x.font='500 34px '+F;x.fillText(et,px+w/2,y+180)});
  x.fillStyle='#fff';x.font='700 54px '+F;x.fillText('Juega conmigo',W/2,1680);x.fillStyle='rgba(251,246,238,.8)';x.font='500 40px '+F;x.fillText('vorka.mx'+D.ruta,W/2,1750);
  return new Promise(ok=>c.toBlob(b=>ok(b&&{blob:b,url:c.toDataURL('image/png')}),'image/png'))}
-async function presumir(o){const c=el('div','lg-detalle');c.append(el('h2','','Presume tu avance'),el('p','lg-cargando','Armando tu imagen…'));const cerrar=hoja(c);
+async function presumir(o){const c=el('div','lg-detalle');c.append(el('h2','','Comparte tu avance'),el('p','lg-cargando','Armando tu imagen…'));const cerrar=hoja(c);
  let im=null;try{im=await dibujarPresume(o)}catch(e){}c.querySelector('.lg-cargando').remove();
  if(!im){c.append(el('p','lg-err','No pudimos armar la imagen. Intenta de nuevo.'));return}
  const blob=im.blob,url=im.url,pv=el('img','lg-tarjeta');pv.src=url;pv.alt='Tu tarjeta para compartir';c.append(pv);
@@ -1261,7 +1262,7 @@ const contestar=(k,ops,z)=>{if(acabo)return;const q=r.preguntas[i],n=q.o.length,
  const manda=()=>api('responder',{ronda:r.ronda,i:yo,opcion:k});
  cola=cola.then(()=>manda().catch(e=>e&&e.status?Promise.reject(e):new Promise(t=>setTimeout(t,700)).then(manda))).then(x=>{
   if(x.xp){ponXp(x.xp);xpTxt.textContent='+'+x.xp+' XP'+(x.doble?' (doble)':'');if(!quieto&&bk.isConnected){const f=el('span','lg-flota','+'+x.xp);bk.append(f);setTimeout(()=>f.remove(),900)}}
-  else if(x.correcta)xpTxt.textContent=x.motivo==='rapido'?'Muy rápido: esta no suma.':'Ya llegaste al tope de hoy.';
+  else if(x.correcta)xpTxt.textContent=x.motivo==='rapido'?'Picaste antes de leerla: esta no suma.':'Ya llegaste al tope de hoy.';
   if(x.huella){aviso('huella','Nueva huella en '+x.huella.nombre,x.huella.huellas+' de 5','fuego');S.premio()}
   premios.push(x.premios);avisarPremios(x.premios)}).catch(e=>{if(acabo&&rel)return;if(!(e&&e.status===409))aviso('reloj','Una respuesta no se guardó','Revisa tu conexión: las que siguen sí cuentan.')});
  if(rel){i++;setTimeout(()=>{if(acabo)return;if(i<N)una();else{acabo=true;clearInterval(timer);terminar()}},ok?220:600);return}
@@ -1288,13 +1289,14 @@ const resumen=t=>{pila.textContent='';const todo=premios.concat([t.premios]).fil
  b.append(el('span','',x.estado==='pendiente'?'Reto enviado a '+x.rival+': tiene 48 horas para superar tus '+x.mio+' aciertos.'
   :x.resultado==='ganaste'?'Le ganaste a '+x.rival+': '+x.mio+' a '+x.suyo+(x.mio===x.suyo?', por terminar más rápido.':'.')
   :x.resultado==='perdiste'?'Te ganó '+x.rival+': '+x.suyo+' a '+x.mio+(x.mio===x.suyo?', por terminar más rápido.':'. Puedes volver a retar desde la sala.'):'Empate con '+x.rival+': '+x.mio+' a '+x.suyo+'.'));z.append(b)}
-const pz2=el('button','lg-presume');pz2.type='button';pz2.append(ico('compartir'),'Presumir mi ronda');pz2.onclick=()=>presumir({ronda:t,modo:r.modo,mejor,niv,log,rac});if(t.perfecta||niv||log.length||rac||(agu&&t.aciertos>=3)||(rel&&t.aciertos>=5)||(!agu&&!rel&&t.aciertos>=t.preguntas*0.6))z.append(pz2);
-const v=el('button','btn '+(t.reto?'acento':'blanco')+' lg-bt',D.vista==='comunidad'?'Volver a la comunidad':'Volver a mi liga');v.onclick=volver;
+const pz2=el('button','lg-presume');pz2.type='button';pz2.append(ico('compartir'),'Compartir mi ronda');pz2.onclick=()=>presumir({ronda:t,modo:r.modo,mejor,niv,log,rac});if(t.perfecta||niv||log.length||rac||(agu&&t.aciertos>=3)||(rel&&t.aciertos>=5)||(!agu&&!rel&&t.aciertos>=t.preguntas*0.6))z.append(pz2);
+const v=el('button','btn '+(t.reto?'acento':'blanco')+' lg-bt',D.vista==='comunidad'?'Volver a la comunidad':'Volver a Jugar');v.onclick=volver;
 if(t.reto)z.append(v);else{const otra=el('button','btn acento lg-bt',agu?'Intentar otra vez':esc?'Otra Escalera':'Otra '+(rel?'ronda Relámpago':'ronda'));otra.onclick=()=>jugar(r.modo,sec,otra);z.append(otra,v)}
  pinta(z);subir();S.fin();if(grande)setTimeout(confeti,250)};
 una()}
 try{const f=!location.search&&sessionStorage.getItem(KF);if(f){caja.innerHTML=f;caja.inert=true;caja.classList.add('lg-previa')}}catch(e){}
-if(D.vista==='comunidad')comunidad();else cargar()})();`;
+if(D.vista==='comunidad')comunidad();else cargar();
+try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active&&r.active.postMessage('precargar'),1500))}catch(e){}})();`;
 
 // Código y estilos de Jugar/Comunidad como archivos aparte con caché larga (antes iban dentro de cada página: ~70 KB por visita)
 const huella = t => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h.toString(36); };

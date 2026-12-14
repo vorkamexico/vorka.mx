@@ -11,7 +11,8 @@ export const LIGA = {
   meta: 50,                  // XP del día con la que el día cuenta en la racha del simulador (la del lobito)
   xpPorDificultad: { 1: 10, 2: 15, 3: 20 },
   combo: { desde: 3, bono: 5 }, // a partir del 3.er acierto seguido en la ronda, cada acierto da 5 XP más
-  segundosMin: 3,            // contestar más rápido que esto no da XP (nadie lee y piensa en menos)
+  segundosMin: 1.2,          // entre una respuesta y la siguiente (incluye picar «Siguiente»): menos que esto es picar sin leer, no da XP.
+                             // Era 3 s y castigaba a quien sí lee rápido (dic 2026); 1.2 s solo frena a quien pica al azar o a un bot.
   minXpParaSubir: 60,        // para subir de división hay que haber jugado de verdad
   rondasDia: 40,             // rondas por día por jugador (antiabuso; no bloquea el juego normal)
 };
@@ -97,7 +98,7 @@ export const JUEGO = {
   modos: ['clasica', 'relampago', 'materia', 'escalera', 'aguante'],
   escalera: { porNivel: 4 },                   // 4 básicas, 4 intermedias y 4 avanzadas, en ese orden
   aguante: { max: 40 },                        // Hasta fallar: preguntas sin parar hasta el primer error (tope 40)
-  relampago: { segundos: 60, gracia: 5, preguntas: 30, segundosMin: 1.5 },
+  relampago: { segundos: 60, gracia: 5, preguntas: 30, segundosMin: 0.8 },
   perfecta: { bono: 10, maxDia: 3 },          // ronda sin fallas (clásica o materia): +10, hasta 3 al día
   horaLobo: { desde: 20, hasta: 21, factor: 2 }, // doble XP de 8 a 9 de la noche (centro de México)
   escudos: { cada: 7, max: 2 },               // cada 7 días de racha ganas un escudo; protege un día sin jugar

@@ -69,6 +69,12 @@
   // MANTENER: al contestar se vuelve a pintar la misma pregunta; no se brinca hasta arriba
   var MANTENER = false, PARCIAL = false;
   function h(html) { var y = window.scrollY; if (app.classList.contains('sim-previa')) { app.inert = false; app.classList.remove('sim-previa'); } app.innerHTML = html; app.focus({ preventScroll: true }); window.scrollTo(0, MANTENER ? y : 0); }
+  // Recarga que siempre va al servidor (el service worker abre Estudiar/Jugar/Comunidad desde su copia; ?fresco= la salta)
+  function recargar(olvidar) {
+    try { if (olvidar && navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('olvidar'); } catch (e) { }
+    try { if (olvidar) sessionStorage.clear(); } catch (e) { }
+    location.replace(location.pathname + '?fresco=' + Date.now() + location.hash);
+  }
   function api(ruta, op) {
     return fetch('/api/' + APP + '/' + ruta, Object.assign({ credentials: 'same-origin', headers: { 'content-type': 'application/json' } }, op || {}))
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw Object.assign(new Error(d.error || 'Algo falló'), { status: r.status, datos: d }); return d; }); });
@@ -160,7 +166,7 @@
     return pB.then(function (banco) {
       armarDatos(banco, previo); arrancar();
       pY.then(function (fresco) {
-        if (fresco.email !== previo.email) { try { sessionStorage.removeItem(K_YO_SES); } catch (e) { } location.reload(); return; }
+        if (fresco.email !== previo.email) { recargar(true); return; }
         if (JSON.stringify(fresco) === JSON.stringify(YO)) return;
         YO = fresco; guardarYo();
         // Repinta solo si sigue en el inicio (no le cambia la pantalla a media pregunta) y nunca con el dedo encima de un botón
@@ -168,7 +174,7 @@
           if (DEDO) return setTimeout(repinta, 250);
           if (document.querySelector('.sim-hoy') && !document.querySelector('.sim-hoja-f, .sim-tour-c')) { MANTENER = true; inicio(); MANTENER = false; }
         })();
-      }, function (e) { if (e && e.status === 401) location.reload(); });
+      }, function (e) { if (e && e.status === 401) recargar(true); });
     });
   }
   // ¿Hay un dedo (o clic) a medio tocar? Se suelta un instante después del click para que el toque termine en el mismo botón
@@ -189,12 +195,14 @@
   function iniciar() {
     cargarDatos().then(function () {
       // App instalable (service worker) y, con plan Completo, el plan de estudio. #hoy = vino de un recordatorio
-      registrarSW();
+      registrarSW().then(function () {   // con calma: que Jugar y Comunidad queden guardadas en el celular
+        if (navigator.serviceWorker) navigator.serviceWorker.ready.then(function (r) { setTimeout(function () { if (r.active) r.active.postMessage('precargar'); }, 1500); });
+      });
       cargarVideos();
       api('clara').then(function (d) { CLARA = d; var c = document.getElementById('clara-caja'); if (c) { c.outerHTML = claraHTML(); conectarClara(); } if (!document.querySelector('.sim-q-cab')) pintarBarra(); }, function () { });
-      if (location.hash === '#hoy' || /[?&]app=1/.test(location.search)) try { history.replaceState(null, '', RUTA + '/'); } catch (e2) { }
+      if (location.hash === '#hoy' || /[?&](app=1|fresco=)/.test(location.search)) try { history.replaceState(null, '', RUTA + '/' + (location.hash === '#hoy' ? '' : location.hash)); } catch (e2) { }
     }).catch(function (e) {
-      if (e.status === 401) { location.reload(); return; }
+      if (e.status === 401) { recargar(true); return; }
       h('<section class="sim-vacio"><h1>No pudimos cargar el simulador</h1><p>Revisa tu conexión e inténtalo de nuevo.</p><button class="btn tinta" id="reint">Reintentar</button></section>');
       document.getElementById('reint').onclick = function () { location.reload(); };
     });
@@ -211,7 +219,7 @@
   }
   function salir() {
     if (!confirm('¿Cerrar sesión en este dispositivo? Para volver a entrar escribes tu correo y te mandamos un código.')) return;
-    api('salir', { method: 'POST' }).finally(function () { location.reload(); });
+    api('salir', { method: 'POST' }).finally(function () { recargar(true); });
   }
 
   // ---------- armar simulacros ----------
@@ -983,14 +991,14 @@
   function cierreTexto(ms) { var h = (ms - Date.now()) / 36e5; return h < 24 ? 'Cierra esta noche' : h < 48 ? 'Cierra mañana en la noche' : 'Cierra en ' + Math.floor(h / 24) + ' días'; }
   function ligaCajaHTML(m) {
     // Mientras llega el primer dato, el lugar ya está apartado: así nada brinca bajo el dedo
-    if (!m) return '<div class="sim-liga sim-liga-espera" aria-hidden="true"><span class="sim-liga-cab"><b>Liga de la semana</b></span></div>';
+    if (!m) return '<div class="sim-liga sim-liga-espera" aria-hidden="true"><span class="sim-liga-cab"><b>Ranking de la semana</b></span></div>';
     var top = m.top || [], titulo, sub = '';
     if (!m.lugar) { titulo = top.length ? 'Juega una ronda y entra al ranking' : 'Nadie ha jugado esta semana'; sub = top.length ? '10 preguntas rápidas de tu examen.' : 'Juega una ronda y empieza en primer lugar.'; }
     else if (m.rival) titulo = 'Te faltan <b class="num">' + m.rival.faltan + ' XP</b> para pasar a ' + esc(m.rival.n).replace(/ /g, '&nbsp;');
     else titulo = 'Vas en primer lugar';
     if (m.lugar && m.abajo) sub = esc(m.abajo.n) + ' viene detrás, a ' + (m.xp - m.abajo.xp) + ' XP';
-    return '<a class="sim-liga" href="' + RUTA + '/liga/" aria-label="Liga de la semana: ' + (m.lugar ? 'vas ' + m.lugar + '.º' : 'sin lugar todavía') + '. Abrir Jugar">' +
-      '<span class="sim-liga-cab"><b>Liga de la semana</b><span>' + (m.cierre ? cierreTexto(m.cierre) : '') + FL + '</span></span>' +
+    return '<a class="sim-liga" href="' + RUTA + '/liga/" aria-label="Ranking de la semana: ' + (m.lugar ? 'vas ' + m.lugar + '.º' : 'sin lugar todavía') + '. Abrir Jugar">' +
+      '<span class="sim-liga-cab"><b>Ranking de la semana</b><span>' + (m.cierre ? cierreTexto(m.cierre) : '') + FL + '</span></span>' +
       '<span class="sim-liga-yo"><b class="sim-liga-pos num">' + (m.lugar ? m.lugar + '.º' : '–') + '</b><span><span class="sim-liga-t">' + titulo + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</span></span>' +
       (top.length ? '<ol class="sim-liga-podio" aria-label="Los primeros de la semana">' + top.map(function (f) {
         return '<li' + (f.yo ? ' class="yo"' : '') + '><span class="k num">' + f.k + '.º</span><span class="n">' + (f.yo ? 'Tú' : esc(f.n)) + '</span><span class="x num">' + f.xp + ' XP</span></li>';
@@ -2595,9 +2603,9 @@
     document.documentElement.classList.add('actualizando');
     var fin = function () { actualizando = false; document.documentElement.classList.remove('actualizando'); };
     return versionNueva().then(function (nueva) {
-      if (nueva) { location.reload(); return; }   // se queda girando hasta que la página se va
+      if (nueva) { recargar(); return; }   // se queda girando hasta que la página se va
       return cargarDatos().then(fin, function (e) {
-        if (e && e.status === 401) { location.reload(); return; }
+        if (e && e.status === 401) { recargar(true); return; }
         fin(); avisoBreve('No pudimos actualizar. Revisa tu conexión.');
       });
     });

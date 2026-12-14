@@ -53,11 +53,34 @@ export function serviceWorker({ ruta, app, titulo }) {
 <p style="font-size:12px;color:#A8A4A9;margin-top:28px">Powered by vorka.mx</p></div></body></html>`;
   return `// Service worker de ${titulo} (generado por src/simulador/instalable.js)
 const RUTA = ${JSON.stringify(ruta)}, ICONO = ${JSON.stringify(iconoDe(app, 'icono-192'))}, OFFLINE = ${JSON.stringify(offline)};
+// Estudiar, Jugar y Comunidad se abren desde la copia guardada (al instante, sin esperar al servidor) y la copia se actualiza
+// por detrás. Solo se guardan las páginas de la app de verdad (cabecera x-sim-app); si el servidor manda otra cosa (venta,
+// sesión cerrada, otra cuenta) la copia se borra. ?fresco=… siempre va al servidor (la app lo usa al cerrar sesión o al
+// detectar versión nueva), así que nunca se queda atorada en una copia vieja.
+const CACHE = 'sim-paginas-v1', PAGINAS = [RUTA + '/', RUTA + '/liga/', RUTA + '/liga/comunidad/'];
+const sinRed = () => new Response(OFFLINE, { headers: { 'content-type': 'text/html; charset=utf-8' } });
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', e => e.waitUntil(Promise.all([self.clients.claim(),
+  self.registration.navigationPreload ? self.registration.navigationPreload.enable().catch(() => {}) : null,
+  caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('sim-paginas-') && k !== CACHE).map(k => caches.delete(k))))])));
+// 'precargar' (lo manda la app ya abierta): guarda las pestañas que aún no tiene, para que la primera visita también sea al instante
+const guardar = (c, ruta, r) => r.ok && !r.redirected && r.headers.get('x-sim-app') === '1' ? c.put(ruta, r) : c.delete(ruta);
+self.addEventListener('message', e => {
+  if (e.data === 'olvidar') e.waitUntil(caches.delete(CACHE));
+  if (e.data === 'precargar') e.waitUntil(caches.open(CACHE).then(c => Promise.all(PAGINAS.map(ruta => c.match(ruta).then(h => h ||
+    fetch(ruta, { credentials: 'same-origin' }).then(r => guardar(c, ruta, r)).catch(() => {}))))));
+});
 self.addEventListener('fetch', e => {
   if (e.request.mode !== 'navigate') return;
-  e.respondWith(fetch(e.request).catch(() => new Response(OFFLINE, { headers: { 'content-type': 'text/html; charset=utf-8' } })));
+  const u = new URL(e.request.url), red = () => Promise.resolve(e.preloadResponse).then(p => p || fetch(e.request));
+  if (u.search || !PAGINAS.includes(u.pathname)) return e.respondWith(red().catch(sinRed));
+  const caja = caches.open(CACHE);
+  const nueva = red().then(r => {
+    const copia = r.clone();
+    return caja.then(c => guardar(c, u.pathname, copia)).catch(() => {}).then(() => r);
+  });
+  e.waitUntil(nueva.catch(() => {}));
+  e.respondWith(caja.then(c => c.match(u.pathname)).then(copia => copia || nueva.catch(sinRed), () => nueva.catch(sinRed)));
 });
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { cuerpo: e.data ? e.data.text() : '' }; }

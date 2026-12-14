@@ -1405,7 +1405,7 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 /* ============ Cambio de pestañas fluido (dic 2026) ============
    Transición entre páginas (Safari 18.2+, Chrome 126+): la barra de arriba y la de abajo se quedan quietas
    y solo el contenido cruza suave. Donde no hay soporte, se ignora. */
-@view-transition { navigation: auto; }
+/* Sin transición entre páginas: mientras dura, los toques no llegan a la página nueva (se sentía «no jala»). */
 .sim-barra { view-transition-name: sim-barra; }
 .sim-tabs { view-transition-name: sim-tabs; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; animation-timing-function: ease-out; }
@@ -1573,3 +1573,10 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 .sim-liga-podio li.yo { background: var(--j-morado-t); }
 .sim-liga-podio li.yo .k, .sim-liga-podio li.yo .n { color: var(--j-morado); }
 @media (prefers-reduced-motion: reduce) { .sim-liga { transition: none; } }
+
+/* Toque inmediato (TOQUE_JS en motor.js): al poner el dedo el botón se hunde ese mismo cuadro; al soltar regresa suave */
+.apretado { transform: scale(.965) !important; filter: brightness(.94); transition: transform 0s, filter 0s !important; }
+.sim-tabs a.apretado, .sim-tabs a.yendo { color: var(--j-morado, #8B45E8); background: var(--j-morado-t, rgba(139, 69, 232, .14)); }
+.sim-tabs:has(a.yendo) a[aria-current="page"]:not(.yendo) { color: var(--fg-2); background: transparent; }
+.sim-q .sim-opc, .lg-ops button { transition-duration: .06s !important; }
+@media (prefers-reduced-motion: reduce) { .apretado { transform: none !important; } }
