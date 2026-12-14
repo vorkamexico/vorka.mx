@@ -12,7 +12,9 @@
 //   como título en el ranking) y dominio por materia (5 huellas). Todo se gana jugando; nada se compra.
 // - Antitrampa: el servidor arma cada ronda y guarda la respuesta correcta; el navegador manda solo la opción elegida, una por
 //   pregunta. Muy rápido no da XP. El Relámpago se cierra a los 60 s (más una gracia). El jugador es el correo de la compra.
-// - Grupos: hasta 30 de la misma división. Un examen tiene liga propia cuando la semana pasada juntó LIGA.minPorExamen
+// - Mientras la base sea chica (LIGA.todosJuntos), todos juegan en el mismo grupo: todos los simuladores y todas las
+//   divisiones juntos (grupo con division 0); cada quien conserva su división y sube desde la suya.
+// - Después: grupos de la misma división. Un examen tiene liga propia cuando la semana pasada juntó LIGA.minPorExamen
 //   jugadores; mientras tanto se juega en la liga general (todos los exámenes). Nunca se rellena con jugadores falsos:
 //   con pocos jugadores, las tablas no dicen cuántos son («Cerca de ti» = 10 filas alrededor de la tuya; conteos solo desde 10).
 // - Los lunes a las 0:00 (centro de México) cierra la semana (cerrarLigas, en el cron de cada hora): suben y bajan.
@@ -144,14 +146,17 @@ export async function asegurarSemana(env, jugador, app, ahora = Date.now()) {
   const semana = semanaDe(ahora);
   const ya = await one(env, 'SELECT * FROM liga_semanas WHERE semana = ? AND jugador_id = ? AND app = ?', semana, jugador.id, app);
   if (ya) return ya;
-  const [antes, activos] = await Promise.all([
+  const [antes, activos, todos] = await Promise.all([
     one(env, 'SELECT division, siguiente FROM liga_semanas WHERE jugador_id = ? AND app = ? AND semana < ? ORDER BY semana DESC LIMIT 1', jugador.id, app, semana),
     one(env, 'SELECT COUNT(*) AS n FROM liga_semanas WHERE semana = ? AND app = ? AND xp > 0', semanaAnterior(semana), app),
+    one(env, 'SELECT COUNT(DISTINCT jugador_id) AS n FROM liga_semanas WHERE semana = ? AND xp > 0', semanaAnterior(semana)),
   ]);
   const division = Math.min(LIGA.divisiones.length, Math.max(1, antes?.siguiente ?? antes?.division ?? 1));
-  const ambito = (activos?.n || 0) >= LIGA.minPorExamen ? app : 'general';
-  let g = await one(env, 'SELECT id FROM liga_grupos WHERE semana = ? AND ambito = ? AND division = ? AND n < ? AND cerrado_at IS NULL ORDER BY id LIMIT 1', semana, ambito, division, LIGA.grupo);
-  if (!g) { await run(env, 'INSERT INTO liga_grupos (semana, ambito, division) VALUES (?,?,?)', semana, ambito, division); g = await one(env, 'SELECT MAX(id) AS id FROM liga_grupos WHERE semana = ? AND ambito = ? AND division = ?', semana, ambito, division); }
+  // Base chica: todos con todos (grupo de division 0). Si no, por división y, con suficientes, por examen.
+  const juntos = (todos?.n || 0) < LIGA.todosJuntos;
+  const ambito = !juntos && (activos?.n || 0) >= LIGA.minPorExamen ? app : 'general', divGrupo = juntos ? 0 : division;
+  let g = await one(env, 'SELECT id FROM liga_grupos WHERE semana = ? AND ambito = ? AND division = ? AND n < ? AND cerrado_at IS NULL ORDER BY id LIMIT 1', semana, ambito, divGrupo, LIGA.grupo);
+  if (!g) { await run(env, 'INSERT INTO liga_grupos (semana, ambito, division) VALUES (?,?,?)', semana, ambito, divGrupo); g = await one(env, 'SELECT MAX(id) AS id FROM liga_grupos WHERE semana = ? AND ambito = ? AND division = ?', semana, ambito, divGrupo); }
   try {
     await env.DB.batch([
       env.DB.prepare('INSERT INTO liga_semanas (semana, jugador_id, app, grupo_id, division) VALUES (?,?,?,?,?)').bind(semana, jugador.id, app, g.id, division),
@@ -218,10 +223,10 @@ export async function estadoLiga(req, env, sims, ahora = Date.now()) {
 // Tabla del grupo con la zona de cada quien (sube, queda o baja si la semana cerrara ahora)
 async function tablaGrupo(env, grupoId, yo) {
   const g = await one(env, 'SELECT division FROM liga_grupos WHERE id = ?', grupoId);
-  const filas = await all(env, `SELECT s.jugador_id, s.xp, s.app, j.nombre, j.inicial, j.oculto, j.titulo, j.xp_total FROM liga_semanas s JOIN liga_jugadores j ON j.id = s.jugador_id
+  const filas = await all(env, `SELECT s.jugador_id, s.xp, s.app, s.division, j.nombre, j.inicial, j.oculto, j.titulo, j.xp_total FROM liga_semanas s JOIN liga_jugadores j ON j.id = s.jugador_id
     WHERE s.grupo_id = ? AND (s.xp > 0 OR s.jugador_id = ?) ORDER BY s.xp DESC, s.actualizado ASC LIMIT ?`, grupoId, yo, LIGA.grupo + 5);
   const visibles = filas.filter(f => !f.oculto || f.jugador_id === yo);
-  const zonas = cerrarGrupo(visibles.filter(f => f.xp > 0).map(f => ({ id: f.jugador_id, xp: f.xp })), g?.division || 1);
+  const zonas = cerrarGrupo(visibles.filter(f => f.xp > 0).map(f => ({ id: f.jugador_id, xp: f.xp, division: f.division })), g?.division ?? 1);
   return visibles.map((f, k) => ({ k: k + 1, n: nombreVisible(f), xp: f.xp, ex: examenDe(f.app), yo: f.jugador_id === yo, t: textoTitulo(f.titulo), lv: nivelDe(f.xp_total).nivel,
     zona: f.xp > 0 ? zonas.find(z => z.id === f.jugador_id)?.resultado : 'queda' }));
 }
@@ -662,9 +667,9 @@ export async function cerrarLigas(env, ahora = Date.now()) {
   const grupos = await all(env, 'SELECT id, division FROM liga_grupos WHERE semana < ? AND cerrado_at IS NULL ORDER BY id LIMIT 40', semanaDe(ahora));
   let cerrados = 0;
   for (const g of grupos) {
-    const filas = await all(env, 'SELECT jugador_id, app, semana, xp FROM liga_semanas WHERE grupo_id = ? ORDER BY xp DESC, actualizado ASC', g.id);
+    const filas = await all(env, 'SELECT jugador_id, app, semana, xp, division FROM liga_semanas WHERE grupo_id = ? ORDER BY xp DESC, actualizado ASC', g.id);
     const conXp = cerrarGrupo(filas.filter(f => f.xp > 0), g.division);
-    const sinXp = filas.filter(f => f.xp <= 0).map(f => ({ ...f, lugar: null, resultado: 'queda', siguiente: g.division }));
+    const sinXp = filas.filter(f => f.xp <= 0).map(f => ({ ...f, lugar: null, resultado: 'queda', siguiente: g.division || f.division || 1 }));
     // El primer lugar cuenta como logro solo si compitió con al menos 2 personas más
     const primero = conXp.length >= 3 ? conXp[0] : null;
     await env.DB.batch([
@@ -746,7 +751,7 @@ export async function paginaLiga(env, sim, req, vista = 'jugar') {
       <li>Cada acierto da 10, 15 o 20 XP según su dificultad y lo que pesa esa materia en el ${esc(g.examen)}. Desde el ${LIGA.combo.desde}.er acierto seguido, ${LIGA.combo.bono} XP más. De 8 a 9 de la noche, doble XP.</li>
       <li>Junta ${LIGA.meta} XP al día para seguir tu racha. Cada ${JUEGO.escudos.cada} días ganas un escudo que la cuida si un día no puedes jugar.</li>
       <li>Misiones nuevas cada día, logros, tu nivel y huellas por materia: tu progreso no se reinicia.</li>
-      <li>Compites con un grupo de hasta ${LIGA.grupo} personas que también tienen el simulador. El lunes a las 0:00 se reinicia: los primeros suben de división y, en grupos grandes, los últimos bajan.</li>
+      <li>Compites con un grupo de hasta ${LIGA.grupo} personas de todos los simuladores de Vorka (PAA, UNAM, Inglés y los demás): gana quien junta más XP, sin importar su examen. El lunes a las 0:00 se reinicia: los primeros suben de división y, en grupos grandes, los últimos bajan.</li>
       <li>Sin vidas: juegas todo lo que quieras. El tope de ${LIGA.tope} XP al día es para que la tabla sea justa.</li>
     </ul></div>`;
   let cuerpoHtml, script = '', barraHtml = '', headExtra = '';
