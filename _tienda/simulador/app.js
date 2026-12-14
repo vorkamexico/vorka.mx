@@ -67,8 +67,8 @@
   function uniInfo() { var id = uniId(); for (var i = 0; i < unis().length; i++) if (unis()[i].id === id) return unis()[i]; return null; }
   function seccion(id) { for (var i = 0; i < B.secciones.length; i++) if (B.secciones[i].id === id) return B.secciones[i]; return { id: id, nombre: 'Práctica', minutos: 0, reactivos: 0 }; }
   // MANTENER: al contestar se vuelve a pintar la misma pregunta; no se brinca hasta arriba
-  var MANTENER = false;
-  function h(html) { var y = window.scrollY; if (app.inert) { app.inert = false; app.classList.remove('sim-previa'); } app.innerHTML = html; app.focus({ preventScroll: true }); window.scrollTo(0, MANTENER ? y : 0); }
+  var MANTENER = false, PARCIAL = false;
+  function h(html) { var y = window.scrollY; if (app.classList.contains('sim-previa')) { app.inert = false; app.classList.remove('sim-previa'); } app.innerHTML = html; app.focus({ preventScroll: true }); window.scrollTo(0, MANTENER ? y : 0); }
   function api(ruta, op) {
     return fetch('/api/' + APP + '/' + ruta, Object.assign({ credentials: 'same-origin', headers: { 'content-type': 'application/json' } }, op || {}))
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw Object.assign(new Error(d.error || 'Algo falló'), { status: r.status, datos: d }); return d; }); });
@@ -129,23 +129,62 @@
 
   // ---------- arranque ----------
   // Pide el banco y la cuenta y pinta el inicio (al abrir y al actualizar con el logo o deslizando hacia abajo)
+  // «yo» de la última visita en esta pestaña (sessionStorage): al volver de Jugar o Comunidad el inicio se arma con él en cuanto
+  // está el banco (viene de la caché del navegador) y ya responde a los toques; el «yo» fresco llega por red y repinta si cambió.
+  var K_YO_SES = 'vk_yo_' + APP;
+  function yoGuardado() { try { var v = sessionStorage.getItem(K_YO_SES); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function guardarYo() { try { if (YO) sessionStorage.setItem(K_YO_SES, JSON.stringify(YO)); } catch (e) { } }
+  function armarDatos(banco, yo) {
+    B = banco; YO = yo; if (B.config) CFG = B.config;
+    llaves(YO.email);
+    R = {}; B.reactivos.forEach(function (r) { R[r.id] = r; });
+    // Las retiradas siguen en R (historial, simulacro a medias) pero ya no salen en nada nuevo
+    B.reactivos = B.reactivos.filter(function (r) { return !r.retirado; });
+  }
+  function arrancar() {
+    // Resultado que no se pudo guardar por falta de conexión: se manda ahora
+    var pend = leer(K_PEND);
+    if (pend) api('resultados', { method: 'POST', body: JSON.stringify(pend) }).then(function () { guardar(K_PEND, null); }, function (e) { if (e.status) guardar(K_PEND, null); });
+    run = leer(K_RUN);
+    if (run && (!run.secciones || run.v !== 1)) { run = null; guardar(K_RUN, null); }
+    pintarBarra();
+    uniPendiente();
+    subirManada();
+    if (!miLobo()) pantallaLobo(true); else if (location.hash === '#perfil') perfil(false); else inicio();
+    repetirToque();
+  }
   function cargarDatos() {
-    return Promise.all([api('banco' + (SIM.bv ? '?v=' + SIM.bv : '')), api('yo')]).then(function (res) {
-      B = res[0]; YO = res[1]; if (B.config) CFG = B.config;
-      llaves(YO.email);
-      // Resultado que no se pudo guardar por falta de conexión: se manda ahora
-      var pend = leer(K_PEND);
-      if (pend) api('resultados', { method: 'POST', body: JSON.stringify(pend) }).then(function () { guardar(K_PEND, null); }, function (e) { if (e.status) guardar(K_PEND, null); });
-      R = {}; B.reactivos.forEach(function (r) { R[r.id] = r; });
-      // Las retiradas siguen en R (historial, simulacro a medias) pero ya no salen en nada nuevo
-      B.reactivos = B.reactivos.filter(function (r) { return !r.retirado; });
-      run = leer(K_RUN);
-      if (run && (!run.secciones || run.v !== 1)) { run = null; guardar(K_RUN, null); }
-      pintarBarra();
-      uniPendiente();
-      subirManada();
-      if (!miLobo()) pantallaLobo(true); else if (location.hash === '#perfil') perfil(false); else inicio();
+    var pB = api('banco' + (SIM.bv ? '?v=' + SIM.bv : '')), pY = api('yo'), previo = B ? null : yoGuardado();
+    if (!previo) return Promise.all([pB, pY]).then(function (res) { armarDatos(res[0], res[1]); guardarYo(); arrancar(); });
+    // Con el «yo» guardado no se espera a la red: se pinta ya y se actualiza en segundo plano
+    return pB.then(function (banco) {
+      armarDatos(banco, previo); arrancar();
+      pY.then(function (fresco) {
+        if (fresco.email !== previo.email) { try { sessionStorage.removeItem(K_YO_SES); } catch (e) { } location.reload(); return; }
+        if (JSON.stringify(fresco) === JSON.stringify(YO)) return;
+        YO = fresco; guardarYo();
+        // Repinta solo si sigue en el inicio (no le cambia la pantalla a media pregunta) y nunca con el dedo encima de un botón
+        (function repinta() {
+          if (DEDO) return setTimeout(repinta, 250);
+          if (document.querySelector('.sim-hoy') && !document.querySelector('.sim-hoja-f, .sim-tour-c')) { MANTENER = true; inicio(); MANTENER = false; }
+        })();
+      }, function (e) { if (e && e.status === 401) location.reload(); });
     });
+  }
+  // ¿Hay un dedo (o clic) a medio tocar? Se suelta un instante después del click para que el toque termine en el mismo botón
+  var DEDO = 0;
+  document.addEventListener('pointerdown', function () { DEDO = 1; }, true);
+  ['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function () { setTimeout(function () { DEDO = 0; }, 80); }, true); });
+  // Toques sobre la foto del inicio (mientras carga): se guardan y se repiten en cuanto el inicio de verdad está listo
+  var TOQUE = null;
+  function selectorDe(el) {
+    if (el.id) return '#' + el.id;
+    var a = [].slice.call(el.attributes).filter(function (x) { return /^data-/.test(x.name); });
+    return a.length ? el.tagName.toLowerCase() + a.map(function (x) { return '[' + x.name + '="' + String(x.value).replace(/"/g, '\\"') + '"]'; }).join('') : null;
+  }
+  function repetirToque() {
+    var t = TOQUE; TOQUE = null; if (!t) return;
+    var el = document.querySelector(t); if (el && !el.disabled) el.click();
   }
   function iniciar() {
     cargarDatos().then(function () {
@@ -588,7 +627,7 @@
       return '<details class="sim-acc-i" id="' + id + '"' + (ab ? ' open' : '') + '><summary><span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><i aria-hidden="true">' + FL + '</i></summary><div class="sim-acc-c">' + cuerpo + '</div></details>';
     };
     h(
-      '<div class="sim-hoy">' + statsHTML() + '<div id="av-tarjeta"></div>' + retomar +
+      '<div class="sim-hoy">' + statsHTML() + '<div id="liga-caja" class="sim-liga-caja">' + ligaCajaHTML(LUGAR) + '</div><div id="av-tarjeta"></div>' + retomar +
       '<div class="sim-hoy-i">' + preparacionHTML() +
       (puedePracticar() && conTemas ? rutaHeroHTML() : '') +
       '<section class="sim-bloque"><h2>Simulacros</h2>' + selArea +
@@ -665,6 +704,7 @@
     pintarMisSims();
     pintarLugar();
     try { sessionStorage.setItem('vk_foto_' + APP, app.innerHTML); } catch (e) { }
+    guardarYo();
     if (!tourVisto && !leer(K_TOUR)) { tourVisto = true; setTimeout(function () { if (document.querySelector('.sim-hoy')) recorrido(); }, 700); }
   }
   // Vuelve a pintar el inicio sin perder el lugar en la página (al cambiar meta o universidad) y deja el foco donde estaba
@@ -937,12 +977,36 @@
   }
   // Inicio: solo si tiene más de uno, una franja para brincar entre ellos
   // Tu lugar de la semana en la manada, en la tarjeta «Liga semanal» (si falla, se queda el texto de siempre)
-  var LUGAR = null;
+  var LUGAR = null, K_LUGAR = 'vk_lugar_' + APP;
+  // Liga de la semana a la vista en el inicio: tu lugar, quién va arriba y cuánto te falta para pasar al de enfrente.
+  // Toda la tarjeta lleva a Jugar. Se pinta con lo último guardado en esta pestaña y se actualiza en segundo plano.
+  function cierreTexto(ms) { var h = (ms - Date.now()) / 36e5; return h < 24 ? 'Cierra esta noche' : h < 48 ? 'Cierra mañana en la noche' : 'Cierra en ' + Math.floor(h / 24) + ' días'; }
+  function ligaCajaHTML(m) {
+    // Mientras llega el primer dato, el lugar ya está apartado: así nada brinca bajo el dedo
+    if (!m) return '<div class="sim-liga sim-liga-espera" aria-hidden="true"><span class="sim-liga-cab"><b>Liga de la semana</b></span></div>';
+    var top = m.top || [], titulo, sub = '';
+    if (!m.lugar) { titulo = top.length ? 'Juega una ronda y entra al ranking' : 'Nadie ha jugado esta semana'; sub = top.length ? '10 preguntas rápidas de tu examen.' : 'Juega una ronda y empieza en primer lugar.'; }
+    else if (m.rival) titulo = 'Te faltan <b class="num">' + m.rival.faltan + ' XP</b> para pasar a ' + esc(m.rival.n).replace(/ /g, '&nbsp;');
+    else titulo = 'Vas en primer lugar';
+    if (m.lugar && m.abajo) sub = esc(m.abajo.n) + ' viene detrás, a ' + (m.xp - m.abajo.xp) + ' XP';
+    return '<a class="sim-liga" href="' + RUTA + '/liga/" aria-label="Liga de la semana: ' + (m.lugar ? 'vas ' + m.lugar + '.º' : 'sin lugar todavía') + '. Abrir Jugar">' +
+      '<span class="sim-liga-cab"><b>Liga de la semana</b><span>' + (m.cierre ? cierreTexto(m.cierre) : '') + FL + '</span></span>' +
+      '<span class="sim-liga-yo"><b class="sim-liga-pos num">' + (m.lugar ? m.lugar + '.º' : '–') + '</b><span><span class="sim-liga-t">' + titulo + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</span></span>' +
+      (top.length ? '<ol class="sim-liga-podio" aria-label="Los primeros de la semana">' + top.map(function (f) {
+        return '<li' + (f.yo ? ' class="yo"' : '') + '><span class="k num">' + f.k + '.º</span><span class="n">' + (f.yo ? 'Tú' : esc(f.n)) + '</span><span class="x num">' + f.xp + ' XP</span></li>';
+      }).join('') + '</ol>' : '') + '</a>';
+  }
   function pintarLugar() {
-    var poner = function () { var e = document.getElementById('liga-lugar'); if (e && LUGAR) e.textContent = LUGAR.lugar ? LUGAR.lugar + '.º' : 'Jugar'; };
+    var poner = function () {
+      var e = document.getElementById('liga-lugar'); if (e && LUGAR) e.textContent = LUGAR.lugar ? LUGAR.lugar + '.º' : 'Jugar';
+      var c = document.getElementById('liga-caja'); if (c && LUGAR) c.innerHTML = ligaCajaHTML(LUGAR);
+    };
+    var quitar = function () { var c = document.getElementById('liga-caja'); if (c && !LUGAR) c.innerHTML = ''; };
     if (LUGAR) return poner();
+    try { LUGAR = JSON.parse(sessionStorage.getItem(K_LUGAR) || 'null'); } catch (e) { }
+    if (LUGAR) poner();
     fetch('/api/liga/lugar', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ app: APP }) })
-      .then(function (r) { return r.ok ? r.json() : null; }).then(function (m) { if (m) { LUGAR = m; poner(); } }).catch(function () { });
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (m) { if (m) { LUGAR = m; try { sessionStorage.setItem(K_LUGAR, JSON.stringify(m)); } catch (e) { } poner(); } else quitar(); }).catch(quitar);
   }
   function pintarMisSims() {
     misSims(function (l) {
@@ -1276,9 +1340,16 @@
     // La pista va justo arriba del botón para el segundo intento
     var nOps = r.opciones ? r.opciones.length : 4, atajos = r.tipo === 'clasificar' ? '<kbd>Tab</kbd> moverte · <kbd>Enter</kbd> confirmar' : '<kbd>A</kbd>–<kbd>' + LETRAS[nOps - 1] + '</kbd> ' + (r.tipo === 'multiple' ? 'marcar' : 'elegir') + ' · <kbd>Enter</kbd> confirmar';
     var accion = st.fase === 'fin' ? '' : r.tipo === 'abierta' || r.tipo === 'numerica' ? '' : '<div class="sim-acc"><span class="sim-atajos" aria-hidden="true">' + atajos + '</span><button class="btn tinta" id="b-conf" disabled>' + (st.fase === 'r2' ? 'Confirmar segundo intento' : 'Confirmar respuesta') + '</button></div>';
-    h('<section class="sim-q' + (texto ? ' con-texto' : '') + '">' + cab +
-      '<div class="sim-q-cols">' + lectura + '<div class="sim-q-main"><h1 class="sim-enun">' + rico(r.enunciado) + '</h1>' + (r.figura ? '<figure class="sim-fig">' + r.figura + '</figure>' : '') + tabla + cuerpo +
-      '<div id="tutor">' + tutor(r, st, orden) + '</div>' + accion + '</div></div></section>');
+    // Al contestar solo cambian las opciones, el tutor y el botón: se repintan esas tres partes y la lectura, el enunciado
+    // y la figura se quedan como están (antes se volvía a armar toda la pantalla y en celulares lentos se sentía el retraso)
+    var qc = PARCIAL && document.getElementById('q-cuerpo'), qt = PARCIAL && document.getElementById('tutor'), qa = PARCIAL && document.getElementById('q-acc');
+    if (qc && qt && qa) {
+      qc.innerHTML = cuerpo; qt.innerHTML = tutor(r, st, orden); qa.innerHTML = accion;
+      var hv = s.items.length <= 12 && app.querySelector('.sim-huellas'); if (hv) hv.outerHTML = huellasAvance(s, s.idx);
+    }
+    else h('<section class="sim-q' + (texto ? ' con-texto' : '') + '">' + cab +
+      '<div class="sim-q-cols">' + lectura + '<div class="sim-q-main"><h1 class="sim-enun">' + rico(r.enunciado) + '</h1>' + (r.figura ? '<figure class="sim-fig">' + r.figura + '</figure>' : '') + tabla + '<div id="q-cuerpo">' + cuerpo + '</div>' +
+      '<div id="tutor">' + tutor(r, st, orden) + '</div><div id="q-acc">' + accion + '</div></div></div></section>');
     if (texto) texto.visto = true;
     if (st.fase === 'r1') st.t0 = Date.now();
     conectarPregunta(r, st, orden);
@@ -1379,7 +1450,7 @@
     } else if (st.fase === 'r2') {
       st.sel2 = v; st.ok2 = esCorrecta(r, v); st.fase = 'fin';
     }
-    MANTENER = true; pregunta(); MANTENER = false;
+    MANTENER = true; PARCIAL = true; pregunta(); PARCIAL = false; MANTENER = false;
     var t = document.getElementById('tutor'); if (t && t.firstChild) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     // Guardar en el celular después de pintar: la respuesta se ve al instante
     setTimeout(function () { guardar(K_RUN, run); }, 0);
@@ -1426,7 +1497,7 @@
     };
     var inp = document.getElementById('resp'); if (inp) inp.oninput = function () { inp.setCustomValidity(''); };
     var sig = document.getElementById('b-sig');
-    if (sig) sig.onclick = function () { var s = secActual(); s.idx++; guardar(K_RUN, run); if (s.idx >= s.items.length) finSeccion(); else pregunta(); };
+    if (sig) sig.onclick = function () { var s = secActual(); s.idx++; if (s.idx >= s.items.length) { guardar(K_RUN, run); finSeccion(); } else { pregunta(); setTimeout(function () { guardar(K_RUN, run); }, 0); } };
     conectarApunte(r);
     llenarVideos();
     void orden;
@@ -2582,7 +2653,18 @@
   // Al volver de Jugar o Comunidad se ve al instante el último inicio (sin tocar) mientras llegan los datos frescos
   if (!location.hash && !/[?&](plan|pago|compra)=/.test(location.search)) try {
     var foto = sessionStorage.getItem('vk_foto_' + APP);
-    if (foto) { app.innerHTML = foto; app.inert = true; app.classList.add('sim-previa'); }
+    if (foto) {
+      app.innerHTML = foto; app.classList.add('sim-previa');
+      // La foto no es inerte: el toque se ve al instante (botón presionado) y se repite cuando el inicio está listo
+      app.addEventListener('click', function (e) {
+        if (!app.classList.contains('sim-previa')) return;
+        var b = e.target.closest && e.target.closest('button, [role="button"], summary, input');
+        if (!b || !app.contains(b)) return;
+        e.preventDefault(); e.stopPropagation();
+        var sel = selectorDe(b); if (!sel) return;
+        TOQUE = sel; [].forEach.call(app.querySelectorAll('.sim-pulsado'), function (x) { x.classList.remove('sim-pulsado'); }); b.classList.add('sim-pulsado');
+      }, true);
+    }
   } catch (e) { }
   iniciar();
 })();

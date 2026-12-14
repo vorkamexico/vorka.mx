@@ -863,6 +863,9 @@ const e=document.querySelector('[data-espera]');if(e){let s=+e.dataset.espera;co
     const it = (k, href, txt, extra = '') => `<a href="${href}"${tab === k ? ' aria-current="page"' : ''}${extra}>${svgTab(soloLiga && k === 'estudiar' ? 'candado' : k)}<span>${txt}</span></a>`;
     return `<nav class="sim-tabs" aria-label="Secciones de tu simulador">${it('estudiar', soloLiga ? `${RUTA}/?plan=paquete#comprar` : `${RUTA}/`, 'Estudiar', soloLiga ? ' title="Los simulacros vienen con el simulador completo"' : '')}${it('jugar', `${RUTA}/liga/`, 'Jugar')}${it('comunidad', `${RUTA}/liga/comunidad/`, 'Comunidad')}</nav>`;
   }
+  // Estudiar, Jugar y Comunidad son páginas aparte: Chrome (Android) empieza a cargar la pestaña al poner el dedo encima, así
+  // que al soltar ya está lista. Safari lo ignora sin romper nada.
+  const precargaTabs = n => `<script type="speculationrules" nonce="${n}">{"prerender":[{"where":{"selector_matches":".sim-tabs a:not([aria-current])"},"eagerness":"conservative"}]}</script>`;
   // Pantallas de la app que no son los simulacros (Jugar y Comunidad): mismo encabezado, misma barra de abajo, instalable
   function paginaApp({ titulo, cuerpo, head = '', script = '', scriptSrc = '', tab, soloLiga = false }) {
     const n = nonce(), cab = seguridad(n);
@@ -894,7 +897,7 @@ ${head}
 </header>
 <main id="app" class="sim-main" tabindex="-1">${cuerpo}</main>
 <footer class="sim-pie"><a href="https://vorka.mx/" target="_blank" rel="noopener">Powered by <b>vorka.mx</b></a></footer>
-${navApp(tab, soloLiga)}
+${navApp(tab, soloLiga)}${precargaTabs(n)}
 ${script ? `<script nonce="${n}">${script}</script>` : ''}
 ${scriptSrc ? `<script src="${scriptSrc}" defer></script>` : ''}
 </body>
@@ -940,7 +943,7 @@ ${resena ? `<a class="sim-resena" href="${RUTA}/resena"><span>¿Te está sirvien
   <div class="sim-cargando"><span class="sim-giro" aria-hidden="true"></span>Preparando tu simulador…</div>
 </main>
 <footer class="sim-pie"><a href="https://vorka.mx/" target="_blank" rel="noopener">Powered by <b>vorka.mx</b></a></footer>
-${navApp('estudiar')}
+${navApp('estudiar')}${precargaTabs(n)}
 <script nonce="${n}">window.SIM = ${JSON.stringify({ nombre: a.orden.nombre.split(' ')[0], app: APP, ruta: RUTA, os: OS, bv: bancoRes().v, logo: LOGO, check: CHECK, flecha: FLECHA, icono: iconoDe(APP, 'icono-192'), color: colorDe(APP) }).replace(/</g, '\\u003c')};</script>
 <script src="${RUTA}/app.js?v=${V_JS}" defer></script>
 </body>

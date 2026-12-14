@@ -307,6 +307,12 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     const l = await (await pedir('/api/liga/lugar', { app: 'simulador-paa' }, cookies[13])).json();
     expect(l).toMatchObject({ lugar: yo.k, xp: yo.xp });
     expect(JSON.stringify(l)).not.toMatch(/total|de \d+/);
+    // …con quién va arriba (los 3 primeros), tu fila y quién viene detrás, para el ranking a la vista del inicio
+    expect(l.top.map(f => f.k)).toEqual([1, 2, 3]);
+    expect(l.yo).toMatchObject({ k: yo.k, xp: yo.xp, yo: true });
+    const detras = e.todos.find(x => x.k === yo.k + 1);
+    expect(l.abajo ? l.abajo.n : null).toBe(detras ? detras.n : null);
+    expect(Object.keys(l.top[0]).sort()).toEqual(['k', 'n', 'xp', 'yo']);   // sin correos ni ids
     // Al terminar una ronda te dice tu lugar nuevo
     const { fin } = await jugar(cookies[0], { cuantas: 10, seg: 8, terminar: true });
     expect(fin.manada.lugar).toBeGreaterThanOrEqual(1);

@@ -1415,8 +1415,8 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 .sim-tabs a { -webkit-tap-highlight-color: transparent; transition: background .12s, color .12s, transform .12s; }
 .sim-tabs a:active { transform: scale(.96); background: var(--j-morado-t, rgba(139, 69, 232, .14)); color: var(--j-morado, #8B45E8); }
 /* Última pantalla mientras llegan los datos: se ve igual, solo sin poder tocarla */
-.sim-previa, .lg-previa { pointer-events: none; }
-.sim-previa .sim-ruta-btn, .lg-previa button { opacity: .85; }
+/* Foto de la última pantalla mientras llegan los datos: sí recibe toques (se repiten al estar lista) y se ven presionados */
+.sim-previa .sim-pulsado, .lg-previa .lg-pulsado { transform: scale(.97); opacity: .7; transition: transform .08s, opacity .08s; }
 /* Esqueleto en lugar de «Preparando…» la primera vez */
 .sim-cargando { display: grid; gap: 14px; max-width: 620px; margin: 8px auto 0; padding: 0; align-items: stretch; color: transparent; font-size: 0; }
 .sim-cargando::before, .sim-cargando::after { content: ""; display: block; border-radius: 22px; background: linear-gradient(90deg, var(--bg-2) 0, var(--bg-3) 50%, var(--bg-2) 100%); background-size: 200% 100%; animation: simBrillo 1.2s linear infinite; }
@@ -1549,3 +1549,27 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 .sim-prep-sube p { margin: 0; font-size: 14.5px; font-weight: 650; }
 .sim-prep-sube small { font-weight: 500; color: var(--fg-3); }
 .sim-prep-sube .btn { justify-self: start; }
+
+/* Liga de la semana en el inicio: tu lugar, cuánto te falta y el podio, compacta para no empujar «Hoy te toca». Toda la tarjeta lleva a Jugar. */
+.sim-hoy > .sim-liga-caja:empty { display: none; }
+.sim-liga { display: block; padding: 14px 16px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); color: var(--fg); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .12s, border-color .15s; }
+.sim-liga:active { transform: scale(.99); border-color: color-mix(in srgb, var(--j-morado) 40%, var(--line)); }
+@media (hover: hover) { .sim-liga:hover { border-color: color-mix(in srgb, var(--j-morado) 35%, var(--line)); } }
+.sim-liga-espera { min-height: 150px; pointer-events: none; }
+.sim-liga-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+.sim-liga-cab b { font-weight: 700; }
+.sim-liga-cab > span { display: inline-flex; align-items: center; gap: 4px; color: var(--fg-3); font-size: 13px; }
+.sim-liga-cab svg { width: 15px; height: 15px; color: var(--j-morado); }
+.sim-liga-yo { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.sim-liga-pos { flex: none; min-width: 52px; font-size: 32px; line-height: 1; font-weight: 800; color: var(--j-morado); letter-spacing: -.02em; }
+.sim-liga-t { display: block; font-size: 15px; line-height: 1.3; font-weight: 600; }
+.sim-liga-t b { color: var(--j-morado); font-weight: 750; }
+.sim-liga-yo small { display: block; margin-top: 2px; color: var(--fg-2); font-size: 13px; line-height: 1.3; }
+.sim-liga-podio { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sim-liga-podio li { display: grid; grid-template-columns: auto 1fr; column-gap: 6px; align-items: baseline; padding: 7px 9px; border-radius: 12px; background: var(--bg-2); min-width: 0; }
+.sim-liga-podio .k { grid-row: span 2; color: var(--fg-3); font-weight: 750; font-size: 13px; }
+.sim-liga-podio .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; font-size: 13.5px; }
+.sim-liga-podio .x { color: var(--fg-2); font-size: 12.5px; }
+.sim-liga-podio li.yo { background: var(--j-morado-t); }
+.sim-liga-podio li.yo .k, .sim-liga-podio li.yo .n { color: var(--j-morado); }
+@media (prefers-reduced-motion: reduce) { .sim-liga { transition: none; } }

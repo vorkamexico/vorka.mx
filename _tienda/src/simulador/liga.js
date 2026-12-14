@@ -234,7 +234,8 @@ async function manadaSemana(env, semana, yo) {
   const visibles = filas.filter(f => !f.oculto || f.jugador_id === yo).map((f, k) => ({ k: k + 1, n: nombreVisible(f), xp: f.xp, div: nombreDivision(f.division), yo: f.jugador_id === yo, t: textoTitulo(f.titulo), lv: nivelDe(f.xp_total).nivel }));
   const i = visibles.findIndex(f => f.yo);
   const desde = i < 0 ? 0 : Math.max(0, Math.min(i - Math.floor(CERCA / 2), visibles.length - CERCA));
-  return { cerca: visibles.slice(desde, desde + CERCA), tu: tuLugar(visibles, i) };
+  const fila = f => f && { k: f.k, n: f.n, xp: f.xp, yo: f.yo };
+  return { cerca: visibles.slice(desde, desde + CERCA), tu: tuLugar(visibles, i), top: visibles.slice(0, 3).map(fila), yo: fila(visibles[i]), abajo: i < 0 ? null : fila(visibles[i + 1]) };
 }
 // Tu lugar en la manada y a quién alcanzas (sin decir cuántos son en total)
 function tuLugar(visibles, i) {
@@ -249,7 +250,8 @@ export async function lugarLiga(req, env, sims, ahora = Date.now()) {
   const c = await deLaCompra(req, env, sims, d.app);
   if (c.error) return c.error;
   const m = await manadaSemana(env, semanaDe(ahora), c.jugador.id);
-  return json({ ...m.tu, cierre: cierreDe(semanaDe(ahora)) });
+  // Para la tarjeta del inicio: los 3 de arriba, tu fila y quién viene detrás de ti (sin decir cuántos son en total)
+  return json({ ...m.tu, top: m.top, yo: m.yo, abajo: m.abajo, cierre: cierreDe(semanaDe(ahora)) });
 }
 
 // ---------- Comunidad (sin chat): quién estudia hoy, salas por materia y reacciones fijas ----------
@@ -1047,7 +1049,10 @@ const pinta=(...n)=>{caja.textContent='';caja.inert=false;caja.classList.remove(
 const subir=()=>{const y=caja.getBoundingClientRect().top+scrollY-84;if(Math.abs(scrollY-y)>40)window.scrollTo({top:y,behavior:quieto?'auto':'smooth'})};
 const barra=(va,de,clase)=>{const b=el('div','lg-barra '+(clase||''));const i=el('i');i.style.width=Math.min(100,de?va/de*100:0)+'%';b.append(i);return b};
 const tabla=(filas,ex)=>{const ol=el('ol','lg-tabla');filas.forEach(f=>{const li=el('li',(f.yo?'yo ':'')+(f.zona||''));li.append(el('span','k',String(f.k)));const n=el('span','n');n.append(el('span','nm',f.n));const sub=[ex?f.ex:f.div,f.lv?'Nivel '+f.lv:'',f.t].filter(Boolean).join(' · ');if(sub)n.append(el('small','',sub));li.append(n,el('span','x',f.xp+' XP'));ol.append(li)});return ol};
-function comunidad(){api('comunidad').then(C=>{pintaCom(C);foto()}).catch(x=>pinta(el('p','lg-err',x.message)))}
+// Datos de la última visita en esta pestaña: se pinta con ellos al instante (ya responde a los toques) y luego llega lo fresco
+const KD='lg_datos_'+D.app+'_'+D.vista,datosPrevios=()=>{try{return JSON.parse(sessionStorage.getItem(KD)||'null')}catch(e){return null}},guardaDatos=j=>{try{sessionStorage.setItem(KD,JSON.stringify(j))}catch(e){}};
+let primera=true;const conPrevios=(pintar)=>{const p=primera&&!location.search&&datosPrevios();primera=false;if(p){try{pintar(p)}catch(e){}}return p};
+function comunidad(){const p=conPrevios(pintaCom);api('comunidad').then(C=>{guardaDatos(C);if(!p||JSON.stringify(p)!==JSON.stringify(C)){const y=scrollY;pintaCom(C);if(p)window.scrollTo(0,y)}foto()}).catch(x=>{if(!p)pinta(el('p','lg-err',x.message))})}
 function pintaCom(C){const c=el('div','lg-panel lg-com');
 const tot=Object.values(C.recibidas).reduce((a,b)=>a+b,0);
 if(tot){const b=el('div','lg-banner lg-recib');b.append(el('span','lg-emo',Object.entries(C.recibidas).map(([k,n])=>C.reacciones[k]+' '+n).join('   ')),el('span','','Hoy te mandaron ánimo '+(tot===1?'1 vez':tot+' veces')+'.'));c.append(b)}
@@ -1091,7 +1096,7 @@ else c.append(el('p','lg-chico','Nadie ha jugado esta sala esta semana. Si entre
 if(j.tabla.some(f=>!f.yo))c.append(el('p','lg-chico','Toca «Retar» para un duelo de 10 preguntas de '+j.sala.nombre+'. Cada quien contesta con su simulador.'));
 c.append(el('p','lg-chico lg-tuyo','Entrenas con tu simulador '+D.examen+':'));
 j.secs.forEach(m=>{const b=el('a','btn acento lg-bt','Entrenar '+m.nombre);b.href=D.ruta+'/liga/?jugar=materia&sec='+encodeURIComponent(m.id);c.append(b)});hoja(c)}).catch(x=>{bt.disabled=false;aviso('x','No se pudo abrir la sala',x.message)})}
-function cargar(){api('estado').then(j=>{E=j;panel();foto();const q=new URLSearchParams(location.search);if(q.get('jugar')==='materia'&&q.get('sec')){history.replaceState(null,'',location.pathname);jugar('materia',q.get('sec'))}}).catch(x=>pinta(el('p','lg-err',x.message)))}
+function cargar(){const p=conPrevios(j=>{E=j;panel()});api('estado').then(j=>{guardaDatos(j);if(!p||JSON.stringify(p)!==JSON.stringify(j)){const y=scrollY;E=j;panel();if(p)window.scrollTo(0,y)}foto();const q=new URLSearchParams(location.search);if(q.get('jugar')==='materia'&&q.get('sec')){history.replaceState(null,'',location.pathname);jugar('materia',q.get('sec'))}}).catch(x=>{if(!p)pinta(el('p','lg-err',x.message))})}
 // ---------- panel ----------
 function chip(icono,valor,etiqueta,clase){const c=el('div','lg-chip '+(clase||''));c.title=etiqueta;c.append(ico(icono),el('b','',String(valor)));c.append(el('span','vh',etiqueta));return c}
 function panel(){const c=el('div','lg-panel'),R=E.racha;
@@ -1105,7 +1110,7 @@ if(E.retosPendientes){const b=el('a','lg-banner lg-retob');b.href=D.ruta+'/liga/
 if(E.horaLobo.activa){const b=el('div','lg-banner lobo-on');b.append(ico('luna'),el('span','','Hora del lobo: doble XP hasta las '+hora(E.horaLobo.termina)+'.'));c.append(b)}
 else if(ahora<E.horaLobo.empieza){const b=el('div','lg-banner');b.append(ico('luna'),el('span','','Hoy a las '+hora(E.horaLobo.empieza)+', Hora del lobo: doble XP por una hora.'));c.append(b)}
 // Cómo le fue la semana pasada (una vez)
-const kp='lg-pasada-'+D.app+'-'+E.semana;if(E.pasada&&!localStorage.getItem(kp)){const p=E.pasada,b=el('div','lg-semana '+p.resultado);b.append(img(p.resultado==='sube'?'festejo':p.resultado==='baja'?'uy':'tranquilo'));const t=el('div');t.append(el('b','','La semana pasada quedaste '+p.lugar+'.º'),el('p','',p.resultado==='sube'?'Subiste a '+p.siguiente+'.':p.resultado==='baja'?'Bajaste a '+p.siguiente+'. Esta semana la recuperas.':'Sigues en '+p.siguiente+'.'));b.append(t);const ok=el('button','lg-cerrar');ok.type='button';ok.append(ico('x'));ok.setAttribute('aria-label','Cerrar');ok.onclick=()=>{localStorage.setItem(kp,'1');b.remove()};b.append(ok);c.append(b);if(p.resultado==='sube'){setTimeout(confeti,300);S.premio()}}
+const kp='lg-pasada-'+D.app+'-'+E.semana;if(E.pasada&&!localStorage.getItem(kp)){const p=E.pasada,b=el('div','lg-semana '+p.resultado);b.append(img(p.resultado==='sube'?'festejo':p.resultado==='baja'?'uy':'tranquilo'));const t=el('div');t.append(el('b','','La semana pasada quedaste '+p.lugar+'.º'),el('p','',p.resultado==='sube'?'Subiste a '+p.siguiente+'.':p.resultado==='baja'?'Bajaste a '+p.siguiente+'. Esta semana la recuperas.':'Sigues en '+p.siguiente+'.'));b.append(t);const ok=el('button','lg-cerrar');ok.type='button';ok.append(ico('x'));ok.setAttribute('aria-label','Cerrar');ok.onclick=()=>{localStorage.setItem(kp,'1');b.remove()};b.append(ok);c.append(b);if(p.resultado==='sube'&&!window.lgSubio){window.lgSubio=1;setTimeout(confeti,300);S.premio()}}
 // Renovación
 if(E.vence&&E.vence-ahora<14*864e5){const dd=Math.max(0,Math.ceil((E.vence-ahora)/864e5)),b=el('div','lg-banner renueva');b.append(ico('escudo'));const s=el('span','',(D.soloLiga?'Tu Liga vence ':'Tu acceso vence ')+(dd?'en '+dd+(dd===1?' día':' días'):'hoy')+'. Renueva y tu racha, nivel y logros siguen contigo. ');const a=el('a','','Renovar');a.href='#renovar';a.onclick=e=>{e.preventDefault();renovar()};s.append(a);b.append(s);c.append(b)}
 // Tu lugar en la manada, arriba de todo
