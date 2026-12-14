@@ -38,7 +38,10 @@ const negritas = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const titularHtml = t => { const [a, r = ''] = t.split('['), [m, z = ''] = r.split(']'); return `${esc(a)}${m ? `<em>${esc(m)}</em>` : ''}${esc(z)}`; };
 
 // La línea de marca, para usarla también fuera del hero (encabezados de compra, correos…)
-export const lineaMarca = (k, { h = 'p' } = {}) => `<${h} class="pm-marca"><span class="pm-v">${V}</span><b>${esc(MARCAS[k]?.[1] || '')}</b><small>by Vorka México</small></${h}>`;
+// Ícono propio de cada app (el mismo que sale en la pantalla de inicio del celular, PROPUESTAS/iconos-apps); los demás llevan la V
+export const ICONOS_APP = { vuelve: 1, vende: 1, cuentas: 1, clara: 1, agenda: 1, brillo: 1, 'brillo-paquete': 'brillo' };
+export const iconoApp = k => ICONOS_APP[k] ? `/assets/tienda/iconos/${ICONOS_APP[k] === 1 ? k : ICONOS_APP[k]}.png?v=1` : '';
+export const lineaMarca = (k, { h = 'p' } = {}) => `<${h} class="pm-marca">${iconoApp(k) ? `<img class="pm-ico" src="${iconoApp(k)}" alt="" width="40" height="40">` : `<span class="pm-v">${V}</span>`}<b>${esc(MARCAS[k]?.[1] || '')}</b><small>by Vorka México</small></${h}>`;
 
 /**
  * heroMarca(k, { apoyo, botones, antes, despues, nav, titular, datos, h1 }) → <section> de arriba de la página
@@ -63,7 +66,7 @@ export const CSS_MARCA = `
 @media(min-width:960px){.pm-g{grid-template-columns:1.1fr .9fr;gap:56px;padding-top:20px;padding-bottom:34px}}
 .pm-marca{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .4em;margin:0;font:750 22px/1.2 var(--font,Inter,sans-serif);letter-spacing:-.02em;color:var(--fg)}
 .pm-marca small{font-size:.66em;font-weight:600;color:var(--fg-2);letter-spacing:0;white-space:nowrap}
-.pm-v{display:inline-block;width:1.05em;height:1em;vertical-align:-.12em;color:var(--fg)}.pm-v svg{width:100%;height:100%;display:block}
+.pm-ico{width:40px;height:40px;border-radius:10px;align-self:center;margin-right:.15em;box-shadow:0 1px 3px rgba(0,0,0,.18)}.pm-v{display:inline-block;width:1.05em;height:1em;vertical-align:-.12em;color:var(--fg)}.pm-v svg{width:100%;height:100%;display:block}
 .pm-h1{font:800 clamp(38px,6.4vw,64px)/1.03 var(--font,Inter,sans-serif);letter-spacing:-.045em;margin:22px 0 0;color:var(--fg)}
 .pm-h1 em{font-style:normal;color:var(--pm)}
 :root[data-tema=oscuro] .pm-h1 em{color:color-mix(in srgb,var(--pm) 55%,#fff)}
