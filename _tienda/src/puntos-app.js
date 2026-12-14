@@ -422,10 +422,11 @@ export const formEntrar = ({ enApp = false, invito = null, condiciones = '/legal
 <div class="pv-entrada" id="pv-entrada"${invito ? ` data-invito="${esc(invito)}"` : ''}>
   <form class="pv-paso" id="pv-p-correo" novalidate>
     <div style="display:grid;gap:16px">
-      <div><h2>${enApp ? 'Entra o crea tu cuenta' : 'Crea tu cuenta o entra'}</h2><p class="pv-sub" style="margin-top:6px">Escribe tu correo: si ya tienes cuenta, te pedimos tu contraseña; si no, la creas en un minuto.</p></div>
+      <div><h2>${enApp ? 'Entra o crea tu cuenta' : 'Crea tu cuenta o entra'}</h2><p class="pv-sub" style="margin-top:6px">Con tu correo y tu contraseña. ¿Aún no tienes cuenta? Escribe solo tu correo y la creas en un minuto.</p></div>
       <div class="pv-campo"><label for="pv-email">Correo electrónico</label><input id="pv-email" name="email" type="email" inputmode="email" autocomplete="username" required maxlength="254" placeholder="tu@correo.com"></div>
+      <div class="pv-campo"><label for="pv-clave-1">Contraseña</label><div class="pv-clave"><input id="pv-clave-1" name="clave" type="password" autocomplete="current-password" maxlength="200" placeholder="Si ya tienes cuenta">${ojo('pv-clave-1')}</div></div>
       <p class="pv-error" role="alert" hidden></p>
-      <button class="pv-btn oro ancho" type="submit"><span>Continuar</span>${I.flecha}</button>
+      <button class="pv-btn oro ancho" type="submit"><span>Entrar</span>${I.flecha}</button>
       <div class="pv-pie"><span>Usa el correo con el que compras en la tienda.</span></div>
     </div>
   </form>
@@ -487,7 +488,14 @@ export const SCRIPT_ENTRAR = String.raw`(function(){
   // 1) correo
   P.correo.addEventListener('submit',function(ev){ ev.preventDefault(); var f=P.correo, b=f.querySelector('button[type=submit]');
     var em=f.email.value.trim().toLowerCase(); if(!em||!f.email.checkValidity()){ error(f,'Escribe un correo válido.'); f.email.focus(); return; }
-    email=em; cargando(b,true,'Revisando…');
+    email=em;
+    // Correo y contraseña en la misma pantalla (14-dic-2026): con contraseña entra directo; sin ella, sigue el camino de siempre
+    if(f.clave.value){ cargando(b,true,'Entrando…');
+      llamar('/api/puntos/login',{email:em,clave:f.clave.value}).then(function(x){ if(x.ok) return adentro(b); cargando(b,false);
+        if(x.j.existe===false){ P.nueva.clave.value=f.clave.value; ir('nueva'); return; } if(x.j.con_clave===false){ pedirCodigo('Ya tienes cuenta. Para entrar, crea tu contraseña (solo esta vez). Te mandamos un código a'); return; }
+        error(f,x.j.error||'El correo o la contraseña no coinciden.'); f.clave.select(); });
+      return; }
+    cargando(b,true,'Revisando…');
     llamar('/api/puntos/existe',{email:em}).then(function(x){ cargando(b,false); if(!x.ok){ error(f,x.j.error||'No se pudo revisar. Intenta de nuevo.'); return; }
       if(!x.j.existe) ir('nueva');
       else if(x.j.con_clave){ document.getElementById('pv-hola').textContent=x.j.nombre?'Hola de nuevo, '+x.j.nombre:'Hola de nuevo'; ir('clave'); }
