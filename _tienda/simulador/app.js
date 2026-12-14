@@ -1353,7 +1353,7 @@
     if (r.tipo === 'multiple') cuerpo = cuerpoMultiple(r, st, orden);
     else if (r.tipo === 'clasificar') cuerpo = cuerpoClasificar(r, st, orden);
     else if (r.tipo === 'abierta' || r.tipo === 'numerica') {
-      cuerpo = '<form class="sim-abierta" id="f-abierta" autocomplete="off"><label for="resp">' + (r.expresion ? 'Escribe la expresión' : 'Tu respuesta') + '</label><div class="sim-abierta-f"><input id="resp" ' + (r.expresion ? 'inputmode="text" autocapitalize="off" spellcheck="false" maxlength="60" aria-describedby="resp-ayuda"' : 'inputmode="decimal" maxlength="14"') + ' ' + (st.fase === 'fin' ? 'disabled' : '') + ' value="' + esc(st.fase === 'r2' ? '' : (st.sel2 != null ? st.sel2 : st.sel1 != null ? st.sel1 : '')) + '">' + (r.unidad ? '<span class="sim-unidad">' + esc(r.unidad) + '</span>' : '') + '<button class="btn tinta" ' + (st.fase === 'fin' ? 'disabled' : '') + '>Confirmar</button></div>' +
+      cuerpo = '<form class="sim-abierta" id="f-abierta" autocomplete="off"><label for="resp">' + (r.palabras ? 'Escribe lo que va en el espacio' : r.expresion ? 'Escribe la expresión' : 'Tu respuesta') + '</label><div class="sim-abierta-f"><input id="resp" ' + (r.palabras ? 'inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="done"' : r.expresion ? 'inputmode="text" autocapitalize="off" spellcheck="false" maxlength="60" aria-describedby="resp-ayuda"' : 'inputmode="decimal" maxlength="14"') + ' ' + (st.fase === 'fin' ? 'disabled' : '') + ' value="' + esc(st.fase === 'r2' ? '' : (st.sel2 != null ? st.sel2 : st.sel1 != null ? st.sel1 : '')) + '">' + (r.unidad ? '<span class="sim-unidad">' + esc(r.unidad) + '</span>' : '') + '<button class="btn tinta" ' + (st.fase === 'fin' ? 'disabled' : '') + '>Confirmar</button></div>' +
         (r.expresion && st.fase !== 'fin' ? '<p class="sim-nota" id="resp-ayuda">Usa ^ para potencias (x^2) y * o nada para multiplicar: 3x, 2(x+1).</p>' : '') +
         (st.sel1 != null && st.fase !== 'r1' ? '<p class="sim-nota">Primer intento: <b>' + esc(st.sel1) + '</b>' + (st.sel2 != null ? ' · Segundo intento: <b>' + esc(st.sel2) + '</b>' : '') + '</p>' : '') + '</form>';
     } else {
@@ -1522,7 +1522,7 @@
     var f = document.getElementById('f-abierta');
     if (f) f.onsubmit = function (e) {
       e.preventDefault(); var v = document.getElementById('resp').value;
-      if (r.expresion ? !L.expresion(v) : isNaN(normal(v))) { document.getElementById('resp').setCustomValidity(r.expresion ? 'Escribe una expresión, como 2x+6 o (x+1)^2.' : 'Escribe un número (puede ser fracción, como 3/4).'); document.getElementById('resp').reportValidity(); return; }
+      if (r.palabras ? !v.trim() : r.expresion ? !L.expresion(v) : isNaN(normal(v))) { document.getElementById('resp').setCustomValidity(r.palabras ? 'Escribe tu respuesta.' : r.expresion ? 'Escribe una expresión, como 2x+6 o (x+1)^2.' : 'Escribe un número (puede ser fracción, como 3/4).'); document.getElementById('resp').reportValidity(); return; }
       responder(r, st, v.trim());
     };
     var inp = document.getElementById('resp'); if (inp) inp.oninput = function () { inp.setCustomValidity(''); };

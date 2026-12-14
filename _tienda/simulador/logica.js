@@ -358,6 +358,9 @@ var SIM_LOGICA = (function () {
     }
     return probados >= 3;
   }
+  // Respuesta escrita (palabras: true, como el inglés de «completa escribiendo»): sin importar mayúsculas, espacios de
+  // más, apóstrofos curvos ni el punto final
+  function textoPlano(v) { return String(v == null ? '' : v).toLowerCase().replace(/[\u2018\u2019\u00b4`]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '').trim(); }
   function mismoNumero(r, v, a) {
     var n = numero(v), x = numero(a); if (isNaN(n) || isNaN(x)) return false;
     return Math.abs(n - x) <= Math.max(1e-6, Number(r.tolerancia) || 0) + 1e-9;
@@ -370,7 +373,7 @@ var SIM_LOGICA = (function () {
       if (v == null || String(v).trim() === '') return 0;
       // sinParentesis: «desarrolla» o «simplifica»; copiar la expresión del enunciado no cuenta
       if (r.expresion && r.sinParentesis && /[()]/.test(String(v))) return 0;
-      return (r.respuestas || []).some(function (a) { return r.expresion ? mismaExpresion(v, a) : mismoNumero(r, v, a); }) ? 1 : 0;
+      return (r.respuestas || []).some(function (a) { return r.palabras ? textoPlano(v) === textoPlano(a) : r.expresion ? mismaExpresion(v, a) : mismoNumero(r, v, a); }) ? 1 : 0;
     }
     if (r.tipo === 'multiple') {
       if (!Array.isArray(v)) return 0;
@@ -504,6 +507,6 @@ var SIM_LOGICA = (function () {
     fechaCorta: fechaCorta, hora: hora, fechaLarga: fechaLarga, tipoDe: tipoDe, miles: miles, pasoRedondo: pasoRedondo, rangoEje: rangoEje, datosGrafica: datosGrafica,
     partesPAA: partesPAA, puntajeUni: puntajeUni, TABLA_LR: TABLA_LR, TABLA_M: TABLA_M, puntajeTabla: puntajeTabla, parteDeSeccion: parteDeSeccion,
     aciertosEquivalentes: aciertosEquivalentes, minimoLR: minimoLR, combinacionesMeta: combinacionesMeta, faltanParaMeta: faltanParaMeta, metaEnEscala: metaEnEscala, cumpleMinimos: cumpleMinimos,
-    temasPorSeccion: temasPorSeccion, temasPorNivel: temasPorNivel, caminoSeccion: caminoSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica,
+    textoPlano: textoPlano, temasPorSeccion: temasPorSeccion, temasPorNivel: temasPorNivel, caminoSeccion: caminoSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica,
     racha: racha, mejorRacha: mejorRacha, diasSemana: diasSemana, logros: logros, LOGROS: LOGROS, preguntasDe: preguntasDe, animoInicio: animoInicio, animoMedidor: animoMedidor, preparacion: preparacion, factorTiempo: factorTiempo };
 })();

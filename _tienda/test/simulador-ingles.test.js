@@ -64,7 +64,8 @@ describe('simulador de inglés', () => {
     expect(new Set(b.reactivos.map(x => x.id)).size).toBe(b.reactivos.length);
     for (const x of b.reactivos) {
       expect(Object.keys(EXAMEN), x.id).toContain(x.seccion);
-      expect(x.opciones.length, x.id).toBeGreaterThanOrEqual(3);
+      if (x.tipo === 'abierta') expect(x.palabras && x.respuestas.length > 0, x.id).toBe(true);
+      else expect(x.opciones.length, x.id).toBeGreaterThanOrEqual(3);
       expect(b.temas?.[x.tema] ?? true, x.id).toBeTruthy();
     }
     for (const [s, n] of Object.entries(EXAMEN)) expect(b.reactivos.filter(x => x.seccion === s).length, s).toBeGreaterThanOrEqual(2 * n);
@@ -86,7 +87,7 @@ describe('simulador de inglés', () => {
     }
     const a1 = b.reactivos.filter(x => x.nivel === 1);
     expect(a1.length).toBeGreaterThanOrEqual(80);
-    expect(a1.every(x => x.id.startsWith('EN-pri-'))).toBe(true);
+    expect(a1.every(x => /^EN-(pri|esc)-/.test(x.id))).toBe(true);
     const ctx = {}; vm.createContext(ctx); vm.runInContext(LOGICA_JS, ctx);
     const L = ctx.SIM_LOGICA;
     const g = L.temasPorNivel(b, {});
@@ -95,6 +96,16 @@ describe('simulador de inglés', () => {
     expect(c.siguiente).toBe(g[0].temas[0].id);
     expect(c.partes.map(p => p.sec)).toEqual([...new Set(g[0].temas.map(t => t.sec))]);
     expect(g[0].temas[0].nombre).not.toContain('·');   // en la ruta, sin el «· A1»
+    // «completa escribiendo»: en todos los niveles, se califica sin importar mayúsculas ni apóstrofo curvo, y no entra a la Liga
+    const esc = b.reactivos.filter(x => x.tipo === 'abierta');
+    expect(new Set(esc.map(x => x.nivel))).toEqual(new Set([1, 2, 3, 4]));
+    const r = { tipo: 'abierta', palabras: true, respuestas: ["isn't", 'is not'] };
+    expect(L.calificar(r, ' Isn’t. ')).toBe(1);
+    expect(L.calificar(r, 'is  not')).toBe(1);
+    expect(L.calificar(r, 'isnt')).toBe(0);
+    expect(L.calificar(r, '')).toBe(0);
+    const ronda = materiasLiga(simuladorDe('simulador-ingles'));
+    expect(ronda.length).toBeGreaterThan(0);
     // sin niveles (los demás simuladores) la ruta sigue por sección
     expect(L.temasPorNivel({ ...b, config: { ...b.config, niveles: undefined } }, {})).toBeNull();
   });
