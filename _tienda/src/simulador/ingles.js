@@ -16,6 +16,7 @@ import { TEMAS_GRAMATICA, REACTIVOS_GRAMATICA } from './ingles/gramatica.js';
 import { TEMAS_VOCABULARIO, REACTIVOS_VOCABULARIO } from './ingles/vocabulario.js';
 import { TEMAS_CONVERSACION, REACTIVOS_CONVERSACION } from './ingles/conversacion.js';
 import { TEMAS_PRINCIPIANTE, REACTIVOS_PRINCIPIANTE } from './ingles/principiante.js';
+import { REACTIVOS_ESCRIBIR } from './ingles/escribir.js';
 
 // Secciones: [id, nombre, color, qué entrena, reactivos en el examen completo, minutos, fracción en lecturas]
 export const PRUEBA = [
@@ -75,7 +76,7 @@ const reacomodar = x => {
 const viejos = [...REACTIVOS_PAA.filter(x => x.seccion === 'ingles'), ...REACTIVOS_EXANI, ...REACTIVOS_INGLES_UG, ...REACTIVOS_INGLES_P2]
   .filter(x => !usados.has(x.id) && usados.add(x.id)).map(reacomodar);
 for (const k of Object.keys(TEXTOS)) if (!viejos.some(x => x.texto === k)) delete TEXTOS[k];
-const nuevos = [...REACTIVOS_PRINCIPIANTE, ...REACTIVOS_GRAMATICA, ...REACTIVOS_VOCABULARIO, ...REACTIVOS_CONVERSACION].map(x => ({ ...x, seccion: SECCION_NUEVA[x.seccion] || x.seccion }));
+const nuevos = [...REACTIVOS_PRINCIPIANTE, ...REACTIVOS_ESCRIBIR, ...REACTIVOS_GRAMATICA, ...REACTIVOS_VOCABULARIO, ...REACTIVOS_CONVERSACION].map(x => ({ ...x, seccion: SECCION_NUEVA[x.seccion] || x.seccion }));
 
 // ---------- niveles (dic 2026): la práctica va por lecciones de lo más fácil a lo más difícil ----------
 // Brandon: «que pueda ir de más bajito a menos bajito» y que se preparen para el B1. Cada tema se parte por nivel
