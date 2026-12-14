@@ -302,6 +302,29 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     expect(g.map(f => f.siguiente)).toEqual([3, LIGA.divisiones.length, 1, 3, 1]);
   });
 
+  it('quien tiene dos simuladores sale una vez en su grupo, con la XP sumada, y al cerrar cuenta como una persona', async () => {
+    const dos = async app => { const o = await crearOrden(env, { items: [{ slug: app === 'simulador-paa' ? app : `${app}-paquete` }], email: 'dos@mail.com', nombre: 'Dora Sanz' });
+      await aplicarPago(env, o.id, { resultado: 'aprobado', monto_centavos: o.monto_centavos ?? 24900, moneda: 'MXN', metodo_pago: 'card' });
+      return (await cookieAcceso(env, o.id, Date.now() + 30 * 864e5, app)).split(';')[0]; };
+    const paa = await dos('simulador-paa'), unam = await dos('simulador-unam'), otro = await comprar('Beto Ruiz'), otra = await comprar('Ceci Paz');
+    await jugar(paa); await jugar(unam, { app: 'simulador-unam' }); await jugar(otro, { bien: i => i % 2 === 0 }); await jugar(otra, { bien: i => i < 2 });
+    const e = await estado(unam, 'simulador-unam');
+    const yo = e.grupo.filter(f => f.yo);
+    expect(yo.length).toBe(1);
+    expect(e.grupo.filter(f => f.n === yo[0].n).length).toBe(1);
+    const filas = env.DB.raw.prepare("SELECT xp, grupo_id FROM liga_semanas WHERE app IN ('simulador-paa','simulador-unam') AND jugador_id = (SELECT jugador_id FROM liga_semanas GROUP BY jugador_id HAVING COUNT(*) = 2)").all();
+    expect(new Set(filas.map(f => f.grupo_id)).size).toBe(1);
+    expect(yo[0].xp).toBe(filas[0].xp + filas[1].xp);
+    expect(e.xp).toBe(yo[0].xp);
+    expect(yo[0].ex).toContain(',');
+    expect(e.grupo.length).toBe(3);
+    ahora = Date.parse('2026-12-14T06:30:00Z'); vi.setSystemTime(ahora);
+    await cerrarLigas(env, ahora);
+    const cierre = env.DB.raw.prepare("SELECT jugador_id, lugar, resultado FROM liga_semanas WHERE semana = '2026-12-07' ORDER BY lugar").all();
+    const lugares = [...new Set(cierre.map(f => f.lugar))];
+    expect(lugares).toEqual([1, 2, 3]);   // 4 filas, 3 personas
+  });
+
   it('grupos de 10 y «Cerca de ti»: 10 filas alrededor de la tuya, sin decir cuántos son', async () => {
     const cookies = [];
     for (let k = 0; k < 14; k++) cookies.push(await comprar(`Jugador${'abcdefghijklmnopqrstuvwxyz'[k]} X`));

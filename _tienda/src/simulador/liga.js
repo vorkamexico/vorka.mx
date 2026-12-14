@@ -155,12 +155,15 @@ export async function asegurarSemana(env, jugador, app, ahora = Date.now()) {
   // Base chica: todos con todos (grupo de division 0). Si no, por división y, con suficientes, por examen.
   const juntos = (todos?.n || 0) < LIGA.todosJuntos;
   const ambito = !juntos && (activos?.n || 0) >= LIGA.minPorExamen ? app : 'general', divGrupo = juntos ? 0 : division;
-  let g = await one(env, 'SELECT id FROM liga_grupos WHERE semana = ? AND ambito = ? AND division = ? AND n < ? AND cerrado_at IS NULL ORDER BY id LIMIT 1', semana, ambito, divGrupo, LIGA.grupo);
+  // Con todos juntos, tu otro simulador de esta semana te lleva al mismo grupo (sales una vez, con la XP sumada)
+  const mio = juntos ? await one(env, `SELECT s.grupo_id AS id FROM liga_semanas s JOIN liga_grupos g ON g.id = s.grupo_id
+    WHERE s.semana = ? AND s.jugador_id = ? AND g.division = 0 AND g.cerrado_at IS NULL LIMIT 1`, semana, jugador.id) : null;
+  let g = mio || await one(env, 'SELECT id FROM liga_grupos WHERE semana = ? AND ambito = ? AND division = ? AND n < ? AND cerrado_at IS NULL ORDER BY id LIMIT 1', semana, ambito, divGrupo, LIGA.grupo);
   if (!g) { await run(env, 'INSERT INTO liga_grupos (semana, ambito, division) VALUES (?,?,?)', semana, ambito, divGrupo); g = await one(env, 'SELECT MAX(id) AS id FROM liga_grupos WHERE semana = ? AND ambito = ? AND division = ?', semana, ambito, divGrupo); }
   try {
     await env.DB.batch([
       env.DB.prepare('INSERT INTO liga_semanas (semana, jugador_id, app, grupo_id, division) VALUES (?,?,?,?,?)').bind(semana, jugador.id, app, g.id, division),
-      env.DB.prepare('UPDATE liga_grupos SET n = n + 1 WHERE id = ?').bind(g.id),
+      ...(mio ? [] : [env.DB.prepare('UPDATE liga_grupos SET n = n + 1 WHERE id = ?').bind(g.id)]),
     ]);
   } catch (e) { if (!/UNIQUE|PRIMARY/i.test(e?.message || '')) throw e; }
   return one(env, 'SELECT * FROM liga_semanas WHERE semana = ? AND jugador_id = ? AND app = ?', semana, jugador.id, app);
@@ -207,7 +210,7 @@ export async function estadoLiga(req, env, sims, ahora = Date.now()) {
     jugador: { nombre: nombreVisible(jugador), nombrePila: jugador.nombre, inicial: jugador.inicial, oculto: !!jugador.oculto, titulo: jugador.titulo || '', mejorAguante: jugador.mejor_aguante || 0 },
     lobo,
     division, divisionNombre: nombreDivision(division), ambito: g?.ambito || null,
-    xp: s?.xp || 0, lugar: grupo.findIndex(x => x.yo) + 1 || null, grupo, todos: todos.cerca, manada: todos.tu, xpHoy: dia?.xp || 0,
+    xp: grupo.find(x => x.yo)?.xp ?? s?.xp ?? 0, lugar: grupo.findIndex(x => x.yo) + 1 || null, grupo, todos: todos.cerca, manada: todos.tu, xpHoy: dia?.xp || 0,
     nivel: { ...lv, xp: jugador.xp_total }, racha: { ...rachaHoy(jugador, hoy), max: jugador.racha_max, escudos: jugador.escudos },
     semana7: Array.from({ length: 7 }, (_, k) => { const dd = sumarDias(hoy, k - 6), x = dias.find(y => y.dia === dd); return { dia: dd, hecho: (x?.xp || 0) >= LIGA.meta }; }),
     misiones: misionesHoy(jugador.id, hoy, dia),
@@ -220,14 +223,16 @@ export async function estadoLiga(req, env, sims, ahora = Date.now()) {
     retosPendientes: (await one(env, "SELECT COUNT(*) n FROM liga_retos WHERE para_id = ? AND para_app = ? AND estado = 'pendiente' AND vence > ?", jugador.id, sim.APP, new Date(ahora).toISOString()))?.n || 0,
   });
 }
-// Tabla del grupo con la zona de cada quien (sube, queda o baja si la semana cerrara ahora)
+// Tabla del grupo con la zona de cada quien (sube, queda o baja si la semana cerrara ahora).
+// Quien juega con varios simuladores sale una sola vez, con la XP de todos sumada y sus exámenes juntos.
 async function tablaGrupo(env, grupoId, yo) {
   const g = await one(env, 'SELECT division FROM liga_grupos WHERE id = ?', grupoId);
-  const filas = await all(env, `SELECT s.jugador_id, s.xp, s.app, s.division, j.nombre, j.inicial, j.oculto, j.titulo, j.xp_total FROM liga_semanas s JOIN liga_jugadores j ON j.id = s.jugador_id
-    WHERE s.grupo_id = ? AND (s.xp > 0 OR s.jugador_id = ?) ORDER BY s.xp DESC, s.actualizado ASC LIMIT ?`, grupoId, yo, LIGA.grupo + 5);
+  const filas = (await all(env, `SELECT s.jugador_id, SUM(s.xp) xp, GROUP_CONCAT(s.app) apps, MAX(s.division) division, MIN(s.actualizado) act, j.nombre, j.inicial, j.oculto, j.titulo, j.xp_total
+    FROM liga_semanas s JOIN liga_jugadores j ON j.id = s.jugador_id WHERE s.grupo_id = ? AND (s.xp > 0 OR s.jugador_id = ?)
+    GROUP BY s.jugador_id ORDER BY xp DESC, act ASC LIMIT ?`, grupoId, yo, LIGA.grupo + 5)).map(f => ({ ...f, app: String(f.apps || '').split(',')[0] }));
   const visibles = filas.filter(f => !f.oculto || f.jugador_id === yo);
   const zonas = cerrarGrupo(visibles.filter(f => f.xp > 0).map(f => ({ id: f.jugador_id, xp: f.xp, division: f.division })), g?.division ?? 1);
-  return visibles.map((f, k) => ({ k: k + 1, n: nombreVisible(f), xp: f.xp, ex: examenDe(f.app), yo: f.jugador_id === yo, t: textoTitulo(f.titulo), lv: nivelDe(f.xp_total).nivel,
+  return visibles.map((f, k) => ({ k: k + 1, n: nombreVisible(f), xp: f.xp, ex: [...new Set(String(f.apps || '').split(',').map(examenDe).filter(Boolean))].join(', '), yo: f.jugador_id === yo, t: textoTitulo(f.titulo), lv: nivelDe(f.xp_total).nivel,
     zona: f.xp > 0 ? zonas.find(z => z.id === f.jugador_id)?.resultado : 'queda' }));
 }
 // «Cerca de ti»: ranking de la semana de toda la manada (todos los simuladores; la XP de quien tiene varios se suma).
@@ -667,15 +672,25 @@ export async function cerrarLigas(env, ahora = Date.now()) {
   const grupos = await all(env, 'SELECT id, division FROM liga_grupos WHERE semana < ? AND cerrado_at IS NULL ORDER BY id LIMIT 40', semanaDe(ahora));
   let cerrados = 0;
   for (const g of grupos) {
-    const filas = await all(env, 'SELECT jugador_id, app, semana, xp, division FROM liga_semanas WHERE grupo_id = ? ORDER BY xp DESC, actualizado ASC', g.id);
-    const conXp = cerrarGrupo(filas.filter(f => f.xp > 0), g.division);
-    const sinXp = filas.filter(f => f.xp <= 0).map(f => ({ ...f, lugar: null, resultado: 'queda', siguiente: g.division || f.division || 1 }));
+    const filas = await all(env, 'SELECT jugador_id, app, semana, xp, division, actualizado FROM liga_semanas WHERE grupo_id = ? ORDER BY xp DESC, actualizado ASC', g.id);
+    // Una persona = un lugar: quien jugó con varios simuladores compite con la XP sumada; el resultado vale para cada uno
+    const porJugador = new Map();
+    for (const f of filas) { const p = porJugador.get(f.jugador_id); if (p) { p.xp += f.xp; p.division = Math.max(p.division, f.division || 1); } else porJugador.set(f.jugador_id, { jugador_id: f.jugador_id, xp: f.xp, division: f.division || 1, act: f.actualizado }); }
+    const ranking = cerrarGrupo([...porJugador.values()].filter(p => p.xp > 0).sort((a, b) => b.xp - a.xp || String(a.act).localeCompare(String(b.act))), g.division);
+    const max = LIGA.divisiones.length;
+    const conXp = filas.filter(f => porJugador.get(f.jugador_id).xp > 0).map(f => {
+      const r = ranking.find(x => x.jugador_id === f.jugador_id), base = g.division || f.division || 1;
+      const siguiente = Math.min(max, Math.max(1, base + (r.resultado === 'sube' ? 1 : r.resultado === 'baja' ? -1 : 0)));
+      return { ...f, lugar: r.lugar, resultado: siguiente === base ? 'queda' : r.resultado, siguiente };
+    });
+    const sinXp = filas.filter(f => porJugador.get(f.jugador_id).xp <= 0).map(f => ({ ...f, lugar: null, resultado: 'queda', siguiente: g.division || f.division || 1 }));
     // El primer lugar cuenta como logro solo si compitió con al menos 2 personas más
-    const primero = conXp.length >= 3 ? conXp[0] : null;
+    const primero = ranking.length >= 3 ? ranking[0] : null;
+    const subieron = new Map(conXp.filter(f => f.resultado === 'sube').map(f => [f.jugador_id, f]));
     await env.DB.batch([
       ...[...conXp, ...sinXp].map(f => env.DB.prepare('UPDATE liga_semanas SET lugar = ?, resultado = ?, siguiente = ? WHERE semana = ? AND jugador_id = ? AND app = ?')
         .bind(f.lugar, f.resultado, f.siguiente, f.semana, f.jugador_id, f.app)),
-      ...conXp.filter(f => f.resultado === 'sube').map(f => env.DB.prepare('UPDATE liga_jugadores SET division_max = MAX(division_max, ?) WHERE id = ?').bind(f.siguiente, f.jugador_id)),
+      ...[...subieron.values()].map(f => env.DB.prepare('UPDATE liga_jugadores SET division_max = MAX(division_max, ?) WHERE id = ?').bind(f.siguiente, f.jugador_id)),
       ...(primero ? [env.DB.prepare('UPDATE liga_jugadores SET primeros = primeros + 1 WHERE id = ?').bind(primero.jugador_id)] : []),
       env.DB.prepare('UPDATE liga_grupos SET cerrado_at = ? WHERE id = ?').bind(new Date(ahora).toISOString(), g.id),
     ]);
