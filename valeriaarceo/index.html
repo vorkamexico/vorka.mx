@@ -161,7 +161,7 @@
 .pv{margin-top:16px;padding:18px;border-radius:18px;background:rgba(176,106,209,.14);border:1px solid rgba(176,106,209,.35)}
 .pv-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .pv-t span{font-size:15px;color:var(--claro)}
-.pv-t b{font-size:34px;letter-spacing:-.045em;color:#fff}
+.pv-t b{font-size:34px;letter-spacing:-.045em;color:#fff;white-space:nowrap;flex:none}
 .pv-f{font-size:14px;color:#d9b6ea;margin-top:2px}
 .pv-pts{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 10px}
 .pv-pts i{width:12px;height:12px;border-radius:3px;background:rgba(255,255,255,.14)}
@@ -418,7 +418,7 @@
           <div><span>Proyectos</span><b id="o-proy">$0</b></div>
         </div>
         <div class="pv">
-          <div class="pv-t"><span>Tu % en tu siguiente venta</span><b id="o-pv">60 %</b></div>
+          <div class="pv-t"><span>Tu % en tu siguiente venta</span><b id="o-pv">60&nbsp;%</b></div>
           <div class="pv-f" id="o-pv-f">30 % comisión + 30 % puntos</div>
           <div class="pv-pts" id="o-dots" aria-hidden="true"></div>
           <em id="o-pv-m">Te faltan 15 ventas para Oro: 67.5 % por venta</em>
@@ -506,7 +506,7 @@
   var NIV = [[0, 10, 'Inicial'], [3, 15, 'Bronce'], [10, 20, 'Plata'], [25, 25, 'Oro'], [50, 30, 'Diamante']];
   var nivDe = function (k) { var v = 0; NIV.forEach(function (x, i) { if (k >= x[0]) v = i; }); return v; };
   var ptsPct = function (i) { return Math.min(40, NIV[i][1] * 1.5); };
-  var pc = function (x) { return String(x) + ' %'; };
+  var pc = function (x) { return String(x) + '\u00a0%'; };
   function cuenta() {
     var mensual = 0, n = 0, pts = 0, k = 0;
     calc.querySelectorAll('.fila[data-p]').forEach(function (r) {
