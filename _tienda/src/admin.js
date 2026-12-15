@@ -2,6 +2,7 @@
 // (service binding a la clase Admin de index.js): no tienen ruta pública.
 // Vorka OS se encarga de que solo el rol Ejecutivo llegue aquí.
 import { nombreDeCuenta } from './codigo-publico.js';
+import { SQL_PROTEGIDO } from './descuentos.js';
 import { z } from 'zod';
 import { revocarRuta, estadoRuta } from './ruta-entrega.js';
 import { all, one, run, ahoraISO } from './util.js';
@@ -589,7 +590,8 @@ export async function reporteAfiliados(env, { mes }) {
   const [a, m] = mes.split('-').map(Number);
   const desde = inicioDia(`${mes}-01`), hasta = inicioDia(`${m === 12 ? a + 1 : a}-${String(m === 12 ? 1 : m + 1).padStart(2, '0')}-01`);
   const filas = await all(env, `SELECT a.code, a.nombre, a.email, COUNT(o.id) ventas, COALESCE(SUM(o.monto_centavos), 0) monto_centavos,
-      COALESCE(SUM(ROUND(o.monto_centavos * COALESCE(o.comision_pct, a.comision_pct) / 100.0)), 0) comision_centavos
+      -- Con un descuento de Vorka (SQL_PROTEGIDO) la comisión es sobre el precio sin ese descuento (decisión del dueño, 14-dic-2026)
+      COALESCE(SUM(ROUND((o.monto_centavos + CASE WHEN ${SQL_PROTEGIDO('o')} THEN o.descuento_codigo_centavos ELSE 0 END) * COALESCE(o.comision_pct, a.comision_pct) / 100.0)), 0) comision_centavos
     FROM affiliates a LEFT JOIN orders o ON o.ref_code = a.code AND o.estado = 'paid' AND o.paid_at >= ? AND o.paid_at < ?
     WHERE a.tipo = 'dinero' GROUP BY a.code ORDER BY comision_centavos DESC, a.nombre`, desde, hasta);
   const total = filas.reduce((s, f) => ({ ventas: s.ventas + f.ventas, monto_centavos: s.monto_centavos + f.monto_centavos, comision_centavos: s.comision_centavos + f.comision_centavos }), { ventas: 0, monto_centavos: 0, comision_centavos: 0 });

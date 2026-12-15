@@ -348,7 +348,7 @@ async function cargarCompra(ruta, { guardado = null } = {}) {
   const scripts = [...html.matchAll(/<script nonce="[^"]+">([\s\S]*?)<\/script>/g)].map(m => m[1]);
   const socio = scripts.find(s => s.includes('t-socio-abrir')), cupon = scripts.find(s => s.includes("localStorage.setItem('vorka_cupon'"));
   const el = (extra = {}) => ({ hidden: false, value: '', textContent: '', className: '', classList: { add() {}, toggle() {} }, setAttribute() {}, addEventListener() {}, appendChild() {}, focus() {}, ...extra });
-  const nodos = { button: el(), '.t-socio-c': el({ hidden: true }), input: el(), '#codigo-msj': el() };
+  const nodos = { button: el(), '.t-socio-c': el({ hidden: true }), '#codigo': el(), '#referido': el(), '#codigo-msj': el(), '#referido-msj': el({ textContent: 'ayuda' }) };
   const caja = el({ querySelector: s => nodos[s] });
   const terminos = el({ closest: () => el({ before() {} }) });
   const form = el({ querySelector: s => s === 'input[name=terminos]' ? terminos : s.includes('slug') ? { value: new URL(SITIO + ruta).pathname.split('/').filter(Boolean).at(-1) } : null });
@@ -365,7 +365,7 @@ async function cargarCompra(ruta, { guardado = null } = {}) {
   vm.runInNewContext(cupon, ctx);
   vm.runInNewContext(socio.replace('if(window.VD)', 'if(window.VD)').replace(/VD\.fijar/g, 'window.VD.fijar'), ctx);
   await new Promise(r => setTimeout(r, 60));
-  return { input: nodos.input, abierto: !nodos['.t-socio-c'].hidden, almacen, fijados };
+  return { input: nodos['#codigo'], referido: nodos['#referido'], abierto: !nodos['.t-socio-c'].hidden, almacen, fijados };
 }
 
 describe('?cupon= en la tienda', () => {

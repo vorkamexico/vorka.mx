@@ -481,7 +481,7 @@ async function atender(request, env, ctx, url) {
         ({ id, slug, nombre, descripcion_corta, precio_centavos, moneda, imagen, categoria })));
     if (url.pathname === '/api/checkout' && request.method === 'POST') return await checkout(request, env, ctx);
     // Carrito (carrito.js): sus productos con el descuento automático, y su página
-    if (url.pathname === '/api/carrito' && request.method === 'GET') return await apiCarrito(env, url);
+    if (url.pathname === '/api/carrito' && request.method === 'GET') return await apiCarrito(env, url, request);
     if (url.pathname === '/api/simulador/prueba' && request.method === 'POST') return await registrarPrueba(request, env, simuladores());
     if (url.pathname === '/api/simulador/paso' && request.method === 'POST') return await registrarPaso(request, env, simuladores(), dentroDelLimite);
     if (url.pathname === '/api/simulador/prueba/codigo' && request.method === 'POST') return await codigoPrueba(request, env, simuladores(), dentroDelLimite);
