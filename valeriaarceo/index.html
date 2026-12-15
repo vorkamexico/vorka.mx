@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta Vorka Mérida</title>
+<meta name="claude:search" content="Propuesta de colaboración para sumarse al equipo de Vorka en Mérida: por qué tener página propia, qué pedimos, qué ofrecemos, patrocinios, voluntariado y plan de los primeros 90 días. Página sobria en crema y morado con una credencial del equipo como imagen principal.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/v3/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F2EF,#1b1220);--ink:light-dark(#1d1820,#f4f2ef);--soft:light-dark(#5d5662,#c9bfd0);--pan:light-dark(#ffffff,#26192d);--line:light-dark(#e3ddd8,#3a2a42);--mor:light-dark(#6B2A85,#C08ADB);--lila:#C08ADB}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:300}
+h1 b,h2 b{font-weight:800}
+h1 b{color:var(--mor)}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:300;margin-bottom:18px}
+h3{font-size:20px;font-weight:800;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--mor)}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft)}
+.muted{color:var(--soft);font-size:15px}
+nav.scroll{display:flex;gap:22px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;font-weight:600;white-space:nowrap}
+nav.scroll a{color:var(--ink);text-decoration:none}
+nav.scroll a:hover{color:var(--mor)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+
+/* portada */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .who{font-weight:600;color:var(--soft);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:#6B2A85;color:#fff;font-weight:600;text-decoration:none;border-radius:6px;margin-top:10px}
+.btn:focus-visible{outline:3px solid var(--lila);outline-offset:3px}
+.card{position:relative;aspect-ratio:1.58;border-radius:20px;background:linear-gradient(150deg,#7b3497,#4e1c63);color:#fff;padding:clamp(20px,3vw,32px);box-shadow:0 30px 50px -24px rgba(60,20,80,.55);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.card::after{content:"";position:absolute;right:-18%;top:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.07)}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:clamp(18px,2vw,24px);letter-spacing:.02em}
+.card .top span{font-weight:400;font-size:14px;opacity:.8}
+.card .nm{font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.05}
+.card .rl{font-weight:300;font-size:clamp(15px,1.6vw,18px);opacity:.92}
+.card .bt{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:14px;opacity:.9}
+.qr{width:54px;height:54px;background:#fff;border-radius:6px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:5px;flex:none}
+.qr i{background:#4e1c63;border-radius:1px}.qr i.o{background:transparent}
+.cardnote{margin-top:12px;font-size:14px;color:var(--soft);text-align:center}
+
+/* ABC */
+.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.abc article{background:var(--pan);border-radius:14px;padding:26px 24px}
+.abc .l{font-size:64px;font-weight:800;color:var(--mor);line-height:1;margin-bottom:12px}
+.abc ul{margin:10px 0 0;padding-left:18px}
+.abc li{margin-bottom:6px}
+.meta{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.meta b{color:var(--mor)}
+
+/* qué ofrece */
+.give{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.give div{padding:18px 0;border-top:1px solid var(--line)}
+.give p{margin:0;color:var(--soft)}
+
+/* productos */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-weight:600;color:var(--soft);padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:800;white-space:nowrap}
+
+/* patrocinios */
+.dark{background:#2a1433;color:#f4f2ef}
+.dark .muted,.dark .lead{color:#d4c6dc}
+.dark h2 b{color:var(--lila)}
+.sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.sp div{border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:20px}
+.sp h3{color:#fff}
+.sp p{margin:0;color:#d4c6dc}
+
+/* 90 días */
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tl article{background:var(--pan);border-radius:14px;padding:24px;border-top:6px solid var(--mor)}
+.tl article:nth-child(1){border-top-color:#d9c3e4}
+.tl article:nth-child(2){border-top-color:var(--lila)}
+.tl .w{font-weight:600;color:var(--soft);font-size:15px;margin-bottom:4px}
+.tl ul{padding-left:18px;margin:8px 0 0}
+.tl li{margin-bottom:6px}
+.kpi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.kpi b{color:var(--mor);font-size:18px}
+
+/* reglas */
+.rules{columns:2;column-gap:48px}
+.rules div{break-inside:avoid;padding:14px 0;border-top:1px solid var(--line)}
+.rules p{margin:0;color:var(--soft)}
+
+.end{background:#6B2A85;color:#fff}
+.end h2 b{color:#fff}
+.end p{color:#efe3f5}
+.end .btn{background:#fff;color:#6B2A85}
+
+@media(max-width:860px){.hero,.abc,.tl{grid-template-columns:minmax(0,1fr)}.give,.sp{grid-template-columns:minmax(0,1fr)}.rules{columns:1}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-weight:600}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#encontrarte">Que te encuentren</a>
+  <a href="#abc">Lo que necesitamos</a>
+  <a href="#ofrecemos">Lo que te damos</a>
+  <a href="#vender">Qué puedes ofrecer</a>
+  <a href="#patrocinios">Patrocinios</a>
+  <a href="#impacto">Voluntariado</a>
+  <a href="#plan">Primeros 90 días</a>
+  <a href="#acuerdos">Acuerdos</a>
+</nav>
+
+<section class="band">
+  <div class="in hero">
+    <div>
+      <div class="who">Propuesta para Valeria Arceo · diciembre 2026</div>
+      <h1>Valeria, queremos que seas <b>Vorka en Mérida</b></h1>
+      <p class="lead" style="margin-top:20px">Más que una colaboración: te invitamos a ser parte del equipo. Te presentas como Vorka, tienes tu página, tu credencial y tu código, y abres camino en Mérida con negocios, escuelas y organizaciones que ya te conocen y confían en ti.</p>
+      <p class="lead">Aquí está lo que te pedimos, lo que te damos y cómo arrancamos.</p>
+      <a class="btn" href="https://wa.me/524612242547?text=Hola%2C%20le%C3%AD%20la%20propuesta%20de%20Vorka%20M%C3%A9rida">Platicarlo por WhatsApp</a>
+    </div>
+    <div>
+      <div class="card" role="img" aria-label="Credencial del equipo Vorka con el nombre de Valeria Arceo, Mérida">
+        <div class="top">VORKA <span>Equipo</span></div>
+        <div>
+          <div class="nm">Valeria Arceo</div>
+          <div class="rl">Representante en Mérida, Yucatán</div>
+        </div>
+        <div class="bt">
+          <div>vorka.mx/equipo/valeria<br>Código VALERIA</div>
+          <div class="qr" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="cardnote">Tu credencial digital en Vorka OS, con tu página y tu código de referido</div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="encontrarte">
+  <div class="in hero" style="align-items:center">
+    <div>
+      <h2>Te buscamos en Google <b>y no apareces</b></h2>
+      <p class="lead">Escribimos "Valeria Arceo Mérida" y no salió nada tuyo: ni tus proyectos, ni tu trabajo, ni una forma de contactarte. Con todo lo que haces y la gente que conoces, eso es una puerta cerrada.</p>
+      <p class="lead">Por eso el primer paso es tu página en vorka.mx. Cuando alguien te busque, un negocio, una escuela o una persona que quiera sumarse a tus causas, va a encontrar quién eres, qué impulsas y cómo escribirte.</p>
+    </div>
+    <div class="sp" style="grid-template-columns:minmax(0,1fr);margin:0">
+      <div><h3>Tu nombre con respaldo</h3><p>Una página en un sitio que Google ya conoce y visita seguido, con tu foto, tu historia y tus proyectos.</p></div>
+      <div><h3>Tus proyectos visibles</h3><p>Cada causa o iniciativa tuya con su espacio, para que quien quiera apoyar sepa dónde.</p></div>
+      <div><h3>Un solo lugar para contactarte</h3><p>WhatsApp e Instagram a un toque, y lo que llegue por Vorka queda ligado a ti.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="abc">
+  <div class="in">
+    <h2>El <b>A B C</b> de lo que necesitamos en Mérida</h2>
+    <p class="lead">Tres frentes. Tú pones los contactos y la confianza; nosotros ponemos los productos, el material, las cotizaciones y la entrega.</p>
+    <div class="abc">
+      <article>
+        <div class="l">A</div>
+        <h3>Abrir puertas</h3>
+        <p>Presentarnos con las personas correctas de tu red, con una plática corta o un mensaje tuyo.</p>
+        <ul>
+          <li>Dueños de negocios: cafeterías, estéticas, boutiques, restaurantes, academias</li>
+          <li>Directores de prepas y universidades</li>
+          <li>Asociaciones, cámaras empresariales y gobierno municipal</li>
+        </ul>
+        <div class="meta">Meta: <b>10 presentaciones al mes</b></div>
+      </article>
+      <article>
+        <div class="l">B</div>
+        <h3>Bajar negocios</h3>
+        <p>Convertir esas presentaciones en clientes, con tu código para que todo cuente a tu favor.</p>
+        <ul>
+          <li>Vuelve, la tarjeta de lealtad digital</li>
+          <li>Acompañamiento para crecer: estrategia, contenido y redes</li>
+          <li>Páginas web y apps a la medida</li>
+          <li>Simuladores de examen para escuelas</li>
+        </ul>
+        <div class="meta">Meta: <b>3 negocios activos al tercer mes</b></div>
+      </article>
+      <article>
+        <div class="l">C</div>
+        <h3>Crear comunidad</h3>
+        <p>Que Vorka se vea en Mérida: eventos, causas y jóvenes que se suman.</p>
+        <ul>
+          <li>Patrocinios a nombre de Vorka</li>
+          <li>Voluntariado IMPACTO en Mérida</li>
+          <li>Historias de negocios y proyectos locales en la revista Sparks</li>
+        </ul>
+        <div class="meta">Meta: <b>1 evento y 1 alianza por trimestre</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ofrecemos" style="background:var(--pan)">
+  <div class="in">
+    <h2>Lo que te damos como <b>parte del equipo</b></h2>
+    <div class="give">
+      <div><h3>Tu página en vorka.mx</h3><p>vorka.mx/equipo/valeria con tu foto, tu historia y tu código. Quien agenda desde ahí queda ligado a ti.</p></div>
+      <div><h3>Credencial y acceso a Vorka OS</h3><p>Ves tus ventas, tus clientes y lo que llevas ganado en tiempo real, desde el celular.</p></div>
+      <div><h3>Tu comisión</h3><p>Ganas por cada venta que entra con tu código. Se va sumando y la pides cuando quieras; el detalle va en el acuerdo.</p></div>
+      <div><h3>Tus puntos (aparte)</h3><p>Además de tu comisión, juntas puntos Vorka para canjear en la tienda.</p></div>
+      <div><h3>Presentación oficial</h3><p>Te presentamos en las redes de Vorka y de Brandon como representante en Mérida, con una nota en la revista Sparks.</p></div>
+      <div><h3>Capacitación y kit de venta</h3><p>Cómo explicar cada producto, mensajes listos para WhatsApp, demos y cotizaciones con tu nombre que se mandan como liga.</p></div>
+      <div><h3>Voluntarios para tus proyectos</h3><p>Acceso al voluntariado de IMPACTO para sumar manos a las causas que tú ya impulsas.</p></div>
+      <div><h3>Patrocinios con respaldo</h3><p>Un presupuesto de apoyos en especie que puedes ofrecer a nombre de Vorka.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="vender">
+  <div class="in">
+    <h2>Qué puedes <b>ofrecer</b> desde el primer día</h2>
+    <p class="lead">Productos que ya funcionan y que ya tienen página, precio y entrega. Tú no tienes que operar nada.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Producto</th><th>Para quién en Mérida</th><th>Precio</th></tr></thead>
+      <tbody>
+        <tr><td>Vuelve</td><td>Cafeterías, restaurantes, estéticas, gimnasios, consultorios: cualquier negocio que quiera que sus clientes regresen</td><td>Desde $399 al mes</td></tr>
+        <tr><td>Mostrador</td><td>Tiendas, boutiques, papelerías, florerías: inventario y caja desde el celular</td><td>$499 al mes, o $799 con Vuelve</td></tr>
+        <tr><td>Brillo</td><td>Estéticas y salones de belleza: agenda, servicios y comisiones del equipo</td><td>Por cotización</td></tr>
+        <tr><td>Crecer en redes</td><td>Negocios que quieren estrategia, contenido mensual y pauta</td><td>Por cotización</td></tr>
+        <tr><td>Página o app a la medida</td><td>Empresas, profesionistas y organizaciones</td><td>Por cotización</td></tr>
+        <tr><td>Simuladores</td><td>Prepas y academias que preparan alumnos para examen de admisión</td><td>Precio especial para escuelas</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="muted" style="margin-top:14px">Los precios de cotización los arma Vorka y te llegan con tu nombre para que solo los mandes.</p>
+  </div>
+</section>
+
+<section class="band dark" id="patrocinios">
+  <div class="in">
+    <h2>Patrocinios <b>a nombre de Vorka</b></h2>
+    <p class="lead">Puedes llegar a un evento, una escuela o una causa y decir "Vorka los apoya". Son apoyos en especie, que no cuestan efectivo y que ponen la marca frente a la gente correcta.</p>
+    <div class="sp">
+      <div><h3>Premios para eventos</h3><p>Meses de Vuelve o de Mostrador para rifas, concursos de emprendimiento y ferias de negocios.</p></div>
+      <div><h3>Becas de simulador</h3><p>Accesos a simuladores para alumnos destacados o de bajos recursos de una prepa de Mérida.</p></div>
+      <div><h3>Asesorías gratuitas para emprendedores</h3><p>Sesiones de 40 minutos por videollamada, como las que ya damos en Celaya y Cortazar, con un aliado local que las patrocine.</p></div>
+      <div><h3>Difusión en Sparks</h3><p>Una nota en la revista para la iniciativa o el negocio que patrocinamos.</p></div>
+      <div><h3>Plática de Brandon</h3><p>Conferencia sobre emprendimiento o liderazgo joven en un evento o escuela que tú consigas.</p></div>
+      <div><h3>Tu marca y la nuestra juntas</h3><p>Si tus proyectos tienen evento, Vorka puede aparecer como patrocinador y sumar difusión.</p></div>
+    </div>
+    <p class="muted" style="margin-top:18px">Cada patrocinio se aprueba antes con Brandon y tiene un tope por trimestre que definimos juntos.</p>
+  </div>
+</section>
+
+<section class="band" id="impacto">
+  <div class="in hero" style="align-items:start">
+    <div>
+      <h2>Voluntariado <b>IMPACTO</b>, también para tus proyectos</h2>
+      <p class="lead">IMPACTO es la red de jóvenes voluntarios que trabaja con Vorka. Queremos abrir un grupo en Mérida, y tú puedes ser quien lo arranque.</p>
+      <p>Te sirve por partida doble: los voluntarios apoyan las actividades de Vorka en la ciudad y también pueden sumarse a las causas y proyectos que tú ya traes. Tú ganas manos y ellos ganan experiencia, horas y constancia.</p>
+    </div>
+    <div class="give" style="grid-template-columns:minmax(0,1fr)">
+      <div><h3>Convocar</h3><p>Abrimos la convocatoria para Mérida con tu nombre como contacto local.</p></div>
+      <div><h3>Asignar</h3><p>Los voluntarios entran a la Base de IMPACTO y tú les asignas tareas de tus proyectos.</p></div>
+      <div><h3>Difundir</h3><p>Si tú o alguien de tu red tiene una buena iniciativa, compártela con Vorka y la difundimos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plan" style="background:var(--pan)">
+  <div class="in">
+    <h2>Los primeros <b>90 días</b></h2>
+    <p class="lead">Un arranque concreto para medir si funciona para las dos partes. Al terminar lo revisamos y ajustamos.</p>
+    <div class="tl">
+      <article>
+        <div class="w">Mes 1 · enero</div>
+        <h3>Arranque</h3>
+        <ul>
+          <li>Capacitación y kit de venta</li>
+          <li>Tu página, credencial y código listos</li>
+          <li>Presentación oficial en redes</li>
+          <li>Lista de 30 contactos prioritarios</li>
+        </ul>
+        <div class="kpi"><b>10</b><span>presentaciones</span></div>
+      </article>
+      <article>
+        <div class="w">Mes 2 · febrero</div>
+        <h3>Primeros clientes</h3>
+        <ul>
+          <li>Demos de Vuelve y Mostrador</li>
+          <li>Primera cotización de acompañamiento</li>
+          <li>Convocatoria IMPACTO Mérida</li>
+        </ul>
+        <div class="kpi"><b>3</b><span>negocios en prueba</span><b>5</b><span>voluntarios</span></div>
+      </article>
+      <article>
+        <div class="w">Mes 3 · marzo</div>
+        <h3>Presencia</h3>
+        <ul>
+          <li>Primer evento o escuela patrocinada</li>
+          <li>Una alianza con escuela, cámara o municipio</li>
+          <li>Revisión de resultados con Brandon</li>
+        </ul>
+        <div class="kpi"><b>3</b><span>negocios pagando</span><b>1</b><span>alianza firmada</span></div>
+      </article>
+    </div>
+    <p class="muted" style="margin-top:16px">Las metas son una propuesta para arrancar; las ajustamos contigo según tu tiempo y tu red.</p>
+  </div>
+</section>
+
+<section class="band" id="acuerdos">
+  <div class="in">
+    <h2>Cómo nos <b>organizamos</b></h2>
+    <div class="rules">
+      <div><h3>Seguimiento</h3><p>Un mensaje semanal por WhatsApp con avances y una videollamada al mes con Brandon.</p></div>
+      <div><h3>Todo queda en Vorka OS</h3><p>Tus prospectos, cotizaciones y ventas se registran ahí para que nada se pierda y tu comisión cuadre.</p></div>
+      <div><h3>Precios claros</h3><p>Se ofrece lo que está en la tienda o en una cotización de Vorka. Si un cliente pide algo especial, lo armamos juntos.</p></div>
+      <div><h3>Uso de la marca</h3><p>Usas el logo y los materiales oficiales; patrocinios y alianzas se aprueban antes de anunciarse.</p></div>
+      <div><h3>Tus proyectos siguen siendo tuyos</h3><p>Ser parte de Vorka no te pide dejar nada. Lo que construimos juntos suma a los dos lados.</p></div>
+      <div><h3>Acuerdo por escrito</h3><p>Ponemos todo en un acuerdo sencillo: tu papel, tu comisión, los patrocinios y la revisión a los 90 días.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="in">
+    <h2>¿Te late? <b>Arrancamos en enero</b></h2>
+    <p>Si te interesa, platiquemos por WhatsApp para resolver dudas, definir tu comisión y dejar lista tu página.</p>
+    <a class="btn" href="https://wa.me/524612242547?text=Hola%2C%20le%C3%AD%20la%20propuesta%20de%20Vorka%20M%C3%A9rida">Escribir por WhatsApp</a>
+    <p style="margin-top:14px;font-size:15px">WhatsApp 461 224 2547 · Instagram @vorka.mx</p>
+  </div>
+</section>
+
+<script>
+{
+  const q=document.querySelector('.qr');
+  const p='11101100110101101011100111';
+  q.innerHTML=[...Array(25)].map((_,i)=>'<i'+(p[i]==='1'?'':' class="o"')+'></i>').join('');
+}
+</script>
+</body>
+</html>
