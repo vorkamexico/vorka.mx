@@ -1598,3 +1598,30 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 .sim-tips ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .sim-tips li b { display: block; font-size: 15px; }
 .sim-tips li span { color: var(--fg-2); font-size: 14.5px; line-height: 1.45; }
+
+/* Ranking de la semana (14-dic): el podio llena el ancho con los que haya (con 2 ya no queda un hueco a la derecha) y en
+   computadora la tarjeta va a todo lo ancho: tu lugar a la izquierda y los primeros a la derecha. */
+.sim-liga-podio { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+@media (min-width: 960px) {
+  .sim-hoy > .sim-liga-caja { grid-column: 1 / -1; }
+  .sim-liga:not(.sim-liga-espera) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 28px; align-items: center; padding: 18px 22px; }
+  .sim-liga-espera { min-height: 96px; }
+  .sim-liga-cab { grid-column: 1 / -1; }
+  .sim-liga-yo { margin-top: 10px; }
+  .sim-liga-podio { margin-top: 10px; }
+  .sim-liga-podio li { padding: 10px 14px; }
+}
+
+/* Practica por materia: una lección con tutor por materia */
+.sim-materias { display: flex; flex-direction: column; gap: 10px; }
+.sim-mat-l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sim-mat { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; padding: 14px 14px 12px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s, border-color .15s; }
+.sim-mat:active { transform: scale(.98); }
+@media (hover: hover) { .sim-mat:hover { border-color: color-mix(in srgb, var(--j-morado, #8B45E8) 40%, var(--line)); } }
+.sim-mat-cab { display: flex; align-items: center; gap: 8px; }
+.sim-mat-cab b { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sim-mat-cab .sim-punto { height: 18px; width: 8px; }
+.sim-mat-cab svg { width: 16px; height: 16px; flex: none; color: var(--j-morado, #8B45E8); }
+.sim-mat small { font-size: 13.5px; color: var(--fg-2); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.sim-mat em { font-style: normal; font-size: 12.5px; color: var(--fg-3); }
+.sim-mat .s-oro { background: var(--oro, #E8B33A); }
