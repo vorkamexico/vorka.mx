@@ -90,6 +90,13 @@
 .com article.ancho .pct{color:#d9b6ea}
 .com article.ancho p{color:var(--claro-2)}
 
+.esc{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.esc p{color:var(--fg-2);font-size:15.5px;margin-bottom:16px}
+.esc-f{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:14px;align-items:center;padding:7px 0;font-size:15px}
+.esc-f div{height:12px;background:var(--bg-2);border-radius:99px;overflow:hidden}
+.esc-f i{display:block;height:100%;background:var(--morado);border-radius:99px}
+.esc-f b{color:var(--morado);text-align:right;font-size:17px}
+@media(max-width:600px){.esc-f{grid-template-columns:minmax(0,1fr) 3.5em}.esc-f div{grid-column:1/-1;order:3}}
 /* tabla */
 .tw{overflow-x:auto;margin-top:26px}
 .va table{width:100%;border-collapse:collapse;font-size:16px}
@@ -102,7 +109,7 @@
 .va .noche{background:var(--noche);color:var(--claro)}
 .va .noche .lead,.va .noche .nota{color:var(--claro-2)}
 .va .noche h2 b{color:#d9b6ea}
-.pat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.pat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
 .pat div{border:1px solid var(--linea-o);background:var(--noche-2);border-radius:20px;padding:22px}
 .pat p{margin:0;color:var(--claro-2);font-size:15.5px}
 
@@ -155,10 +162,10 @@
     <div>
       <p class="va-para">Propuesta para Valeria Arceo · diciembre 2026</p>
       <h1>Valeria, queremos que seas <b>Vorka en Mérida</b></h1>
-      <p class="lead">Más que una colaboración: te invitamos a ser parte del equipo. Te presentas como Vorka, tienes tu página, tu credencial y tu código, y abres camino en Mérida con los negocios, escuelas y organizaciones que ya confían en ti.</p>
+      <p class="lead">Nos encanta lo que haces con las juventudes y los emprendedores de Yucatán, y creemos que juntas las cosas pueden crecer mucho más. Por eso te invitamos a ser parte del equipo: tu página, tu credencial, tu código y todo Vorka detrás de ti para abrir camino en Mérida.</p>
       <div class="botones">
         <a class="btn plata" href="https://wa.me/524612242547?text=Hola%2C%20le%C3%AD%20la%20propuesta%20de%20Vorka%20M%C3%A9rida" target="_blank" rel="noopener">Platiquemos por WhatsApp</a>
-        <a class="btn vidrio" href="#abc">Ver la propuesta</a>
+        <a class="btn vidrio" href="#abc">Ver la idea completa</a>
       </div>
     </div>
     <div>
@@ -176,11 +183,11 @@
   <div class="marco va-tray">
     <div>
       <h2>Ya tienes la trayectoria. <b>Falta que te encuentren.</b></h2>
-      <p class="lead">Innovación social, empleabilidad juvenil, finanzas personales y emprendimiento: llevas años formando jóvenes y acompañando proyectos en Yucatán. Es justo lo que hace Vorka.</p>
+      <p class="lead">Innovación social, empleabilidad juvenil, finanzas personales y emprendimiento: llevas años formando jóvenes y acompañando proyectos en Yucatán. Hacemos lo mismo, y por eso pensamos en ti.</p>
       <div class="google">
         <h3>Te buscamos en Google y no apareces</h3>
-        <p>Escribimos "Valeria Arceo Mérida Yucatán" y salieron otras personas. Ni tus reconocimientos, ni tus talleres, ni tu página.</p>
-        <p>Por eso el primer paso es tu página en vorka.mx: un sitio que Google ya conoce y visita seguido, con tu historia, tus talleres y tus proyectos, para que te encuentre quien te busque.</p>
+        <p>Escribimos "Valeria Arceo Mérida Yucatán" y salieron otras personas. Tus reconocimientos, tus talleres y tu página no aparecieron, y eso es una lástima con todo lo que has hecho.</p>
+        <p>Lo primero que queremos regalarte es tu página en vorka.mx: un sitio que Google ya conoce y visita seguido, con tu historia, tus talleres y tus proyectos, para que te encuentre quien te busque.</p>
       </div>
     </div>
     <div class="logros">
@@ -196,7 +203,7 @@
 <section class="sec" id="abc" style="background:var(--bg-2)">
   <div class="marco">
     <h2>El <b>A B C</b> de lo que necesitamos en Mérida</h2>
-    <p class="lead">Tú pones los contactos y la confianza. Vorka pone los productos, el material, las cotizaciones y la entrega.</p>
+    <p class="lead">Tú conoces a la gente de Mérida y la gente confía en ti. Nosotros ponemos los productos, el material, las cotizaciones y la entrega, para que tú solo te enfoques en conectar.</p>
     <div class="abc">
       <article>
         <div class="letra">A</div>
@@ -218,7 +225,7 @@
         <div class="letra">C</div>
         <h3>Crear comunidad</h3>
         <p>Que Vorka se vea en Mérida: eventos, causas y jóvenes que se suman.</p>
-        <ul><li>Patrocinios a nombre de Vorka</li><li>Voluntariado IMPACTO en Mérida</li><li>Historias de negocios y proyectos locales en la revista Sparks</li></ul>
+        <ul><li>Patrocinios a nombre de Vorka</li><li>Abrir Tú en Vorka en Mérida</li><li>Historias de negocios y proyectos locales en la revista Sparks</li></ul>
         <div class="meta-sp"></div>
         <div class="meta">Meta: <b>1 evento y 1 alianza por trimestre</b></div>
       </article>
@@ -228,8 +235,8 @@
 
 <section class="sec" id="damos">
   <div class="marco">
-    <h2>Herramientas <b>que te pagamos</b></h2>
-    <p class="lead">Para que crees contenido, diseñes y trabajes más rápido, como el resto del equipo.</p>
+    <h2>Herramientas <b>con las que cuentas</b></h2>
+    <p class="lead">Corren por cuenta de Vorka, para que crees contenido, diseñes y prepares tus talleres más rápido.</p>
     <div class="herr">
       <div><strong>Canva Pro</strong><p>Plantillas, marca de Vorka y diseño sin límites para tus talleres, posts y propuestas.</p></div>
       <div><strong>CapCut Pro</strong><p>Edición de video completa para reels, testimonios y cobertura de eventos.</p></div>
@@ -240,9 +247,9 @@
     <div class="dar">
       <div><h3>Tu página en vorka.mx</h3><p>Con tu foto, tu historia, tus talleres y tus reconocimientos. Quien agenda desde ahí queda ligado a ti.</p></div>
       <div><h3>Credencial y acceso a Vorka OS</h3><p>Ves tus ventas, tus clientes y lo que llevas ganado en tiempo real, desde el celular.</p></div>
-      <div><h3>Presentación oficial</h3><p>Te presentamos en las redes de Vorka y de Brandon como representante en Mérida, con una nota en la revista Sparks.</p></div>
+      <div><h3>Tu nota en Sparks Mérida</h3><p>Una nota en la revista Sparks sobre ti, tu trayectoria y lo que impulsas en Mérida.</p></div>
       <div><h3>Material y cotizaciones listas</h3><p>Demos, mensajes para WhatsApp y cotizaciones con tu nombre que se mandan como liga.</p></div>
-      <div><h3>Voluntarios para tus proyectos</h3><p>El voluntariado de IMPACTO también puede sumarse a tus talleres y causas.</p></div>
+      <div><h3>Jóvenes para tus proyectos</h3><p>Los chicos de Tú en Vorka también pueden sumarse a tus talleres y causas.</p></div>
       <div><h3>Patrocinios con respaldo</h3><p>Apoyos en especie que puedes ofrecer a nombre de Vorka.</p></div>
     </div>
   </div>
@@ -250,14 +257,23 @@
 
 <section class="sec" id="comision" style="background:var(--bg-2)">
   <div class="marco">
-    <h2>Tu comisión, <b>igual que el equipo</b></h2>
-    <p class="lead">Todo lo que entra con tu código cuenta para ti. Tu comisión se va sumando en Vorka OS y la pides desde $200 cuando quieras; si no la pides, se paga sola a los 3 meses.</p>
+    <h2>Lo que <b>ganas</b></h2>
+    <p class="lead">Todo lo que entra con tu código cuenta para ti. Lo ves en Vorka OS, se va sumando y lo pides desde $200 cuando quieras; si se te olvida, se te paga solo a los 3 meses.</p>
     <div class="com">
       <article><div class="pct">30 %</div><div class="que">Primer pago de cada plan</div><p>Vuelve, Mostrador, Brillo y cualquier app o servicio con pago mensual.</p></article>
       <article><div class="pct">10 %</div><div class="que">Renovaciones</div><p>Cada mes que el cliente renueva, mientras sigas activa (al menos una venta en los últimos 30 días).</p></article>
       <article><div class="pct">10 %</div><div class="que">Productos de pago único</div><p>Simuladores, guías y todo lo que se compra una sola vez en la tienda.</p></article>
-      <article><div class="pct">+ puntos</div><div class="que">Tus puntos (aparte)</div><p>Además de tu comisión, juntas puntos Vorka para canjear en la tienda.</p></article>
-      <article class="ancho"><div class="pct">30 % de la ganancia</div><div class="que">Proyectos que tú consigas</div><p>Estrategia, contenido mensual, páginas, apps a la medida y talleres para empresas. Ganas el 30 % de lo que queda después de costos del proyecto. Si el proyecto lo sacas tú completa, la ganancia puede ser íntegra para ti: lo acordamos en cada caso.</p></article>
+      <article><div class="pct">+ puntos</div><div class="que">Tus puntos (aparte)</div><p>Se canjean en la tienda de Vorka y crecen con tu nivel, como ves abajo.</p></article>
+      <article class="ancho"><div class="pct">30 % de la ganancia</div><div class="que">Proyectos que tú consigas</div><p>Estrategia, contenido mensual, páginas, apps a la medida y talleres para empresas. Ganas el 30 % de lo que queda después de costos del proyecto.</p></article>
+    </div>
+    <div class="esc">
+      <h3>Y mientras más vendes, más crece</h3>
+      <p>Además de tu comisión, cada venta te da puntos Vorka. El porcentaje sube con tu nivel del semestre:</p>
+      <div class="esc-f"><span>Inicial</span><div><i style="width:33%"></i></div><b>10 %</b></div>
+      <div class="esc-f"><span>Bronce · 3 ventas</span><div><i style="width:50%"></i></div><b>15 %</b></div>
+      <div class="esc-f"><span>Plata · 10 ventas</span><div><i style="width:67%"></i></div><b>20 %</b></div>
+      <div class="esc-f"><span>Oro · 25 ventas</span><div><i style="width:83%"></i></div><b>25 %</b></div>
+      <div class="esc-f"><span>Diamante · 50 ventas</span><div><i style="width:100%"></i></div><b>30 %</b></div>
     </div>
   </div>
 </section>
@@ -286,30 +302,29 @@
 <section class="sec noche" id="patrocinios">
   <div class="marco">
     <h2>Patrocinios <b>a nombre de Vorka</b></h2>
-    <p class="lead">Puedes llegar a un evento, una escuela o una causa y decir "Vorka los apoya". Son apoyos en especie: no cuestan dinero y ponen la marca frente a la gente correcta.</p>
+    <p class="lead">Si un evento, una escuela o una causa que te importa necesita apoyo, puedes decir "Vorka los apoya". Son apoyos en especie que ayudan a quien los recibe y nos dan a conocer en Mérida.</p>
     <div class="pat">
       <div><h3>Premios para eventos</h3><p>Meses de Vuelve o Mostrador para concursos de emprendimiento, ideathons y ferias de negocios.</p></div>
       <div><h3>Becas de simulador</h3><p>Accesos para alumnos destacados o de bajos recursos de una prepa de Mérida.</p></div>
-      <div><h3>Asesorías gratuitas</h3><p>Sesiones de 40 minutos por videollamada para emprendedores, como las que damos en Celaya y Cortazar.</p></div>
-      <div><h3>Difusión en Sparks</h3><p>Una nota en la revista para la iniciativa o el negocio que patrocinamos.</p></div>
-      <div><h3>Plática de Brandon</h3><p>Emprendimiento y liderazgo joven, en un evento o escuela que tú consigas.</p></div>
-      <div><h3>Tus talleres con Vorka</h3><p>Tus talleres de finanzas, empleabilidad o innovación social pueden llevar el respaldo de Vorka como patrocinador.</p></div>
+      <div><h3>Asesorías gratuitas</h3><p>Sesiones de 40 minutos por videollamada para emprendedores, como las que damos en Celaya y Cortazar. Si tienes chance, tú también puedes darlas.</p></div>
+      <div><h3>Tus talleres con Vorka</h3><p>Tus talleres de finanzas, empleabilidad o innovación social pueden llevar el respaldo de Vorka, con su nota en Sparks.</p></div>
     </div>
-    <p class="nota">Cada patrocinio se aprueba antes con Brandon y tiene un tope por trimestre que definimos juntos.</p>
+    <p class="nota">Los platicamos antes para planearlos bien y que alcancen para todo el trimestre.</p>
   </div>
 </section>
 
-<section class="sec" id="impacto">
+<section class="sec" id="tuenvorka">
   <div class="marco imp">
     <div>
-      <h2>Voluntariado <b>IMPACTO</b>, también para tus proyectos</h2>
-      <p class="lead">IMPACTO es la red de jóvenes voluntarios que trabaja con Vorka. Queremos abrir un grupo en Mérida, y tú, que ya trabajas con juventudes, puedes ser quien lo arranque.</p>
-      <p>Los voluntarios apoyan las actividades de Vorka en la ciudad y también pueden sumarse a tus talleres y causas. Tú ganas manos; ellos ganan experiencia, horas y constancia.</p>
+      <h2>Tú en Vorka, <b>también para tus proyectos</b></h2>
+      <p class="lead">Tú en Vorka es nuestro programa para jóvenes de 16 a 29 años que quieren aprender haciendo proyectos reales de impacto social. Hoy arranca en el Bajío y queremos llevarlo a Mérida contigo.</p>
+      <p>Tú ya trabajas con juventudes: los chicos que se sumen pueden ayudar en las actividades de Vorka en la ciudad y también en tus talleres y causas. Tú ganas manos y ellos ganan experiencia, mentoría y portafolio.</p>
+      <p><a href="/voluntariado/">Conoce Tú en Vorka</a></p>
     </div>
     <div class="dar" style="grid-template-columns:minmax(0,1fr);margin:0">
-      <div><h3>Convocar</h3><p>Abrimos la convocatoria para Mérida con tu nombre como contacto local.</p></div>
-      <div><h3>Asignar</h3><p>Los voluntarios entran a la Base de IMPACTO y tú les asignas tareas de tus proyectos.</p></div>
-      <div><h3>Difundir</h3><p>Si tú o alguien de tu red tiene una buena iniciativa, compártela con Vorka y la difundimos.</p></div>
+      <div><h3>Abrir Mérida</h3><p>Abrimos la convocatoria en Mérida contigo como contacto local.</p></div>
+      <div><h3>Sumarlos a tus proyectos</h3><p>Eliges qué áreas te sirven: redacción, edición, estrategia, guía de proyectos y más.</p></div>
+      <div><h3>Contar lo que hacen</h3><p>Si tú o alguien de tu red tiene una buena iniciativa, compártela con Vorka y la difundimos.</p></div>
     </div>
   </div>
 </section>
@@ -317,46 +332,44 @@
 <section class="sec" id="plan" style="background:var(--bg-2)">
   <div class="marco">
     <h2>Los primeros <b>90 días</b></h2>
-    <p class="lead">Un arranque concreto para ver si funciona para las dos partes. Al terminar lo revisamos y ajustamos.</p>
+    <p class="lead">Una idea de cómo arrancar, sin presión. Al terminar vemos juntas qué funcionó y qué ajustamos.</p>
     <div class="tl">
       <article>
         <div class="mes">Enero</div><h3>Arranque</h3>
-        <ul><li>Tu página, credencial y código listos</li><li>Canva Pro, CapCut Pro y Claude Pro activos</li><li>Presentación oficial en redes y Sparks</li><li>Lista de 30 contactos prioritarios</li></ul>
+        <ul><li>Tu página, credencial y código listos</li><li>Canva Pro, CapCut Pro y Claude Pro activos</li><li>Tu nota en Sparks Mérida</li><li>Lista de 30 contactos prioritarios</li></ul>
         <div class="kpi"><span><b>10</b>presentaciones</span></div>
       </article>
       <article>
         <div class="mes">Febrero</div><h3>Primeros clientes</h3>
-        <ul><li>Demos de Vuelve, Mostrador y Brillo</li><li>Primera cotización de proyecto</li><li>Convocatoria IMPACTO Mérida</li></ul>
+        <ul><li>Demos de Vuelve, Mostrador y Brillo</li><li>Primera cotización de proyecto</li><li>Convocatoria de Tú en Vorka en Mérida</li></ul>
         <div class="kpi"><span><b>3</b>negocios en prueba</span><span><b>5</b>voluntarios</span></div>
       </article>
       <article>
         <div class="mes">Marzo</div><h3>Presencia</h3>
-        <ul><li>Primer evento o escuela patrocinada</li><li>Una alianza con escuela, cámara o municipio</li><li>Revisión de resultados con Brandon</li></ul>
+        <ul><li>Primer evento o escuela patrocinada</li><li>Una alianza con escuela, cámara o municipio</li><li>Celebrar lo logrado y planear lo que sigue</li></ul>
         <div class="kpi"><span><b>3</b>negocios pagando</span><span><b>1</b>alianza</span></div>
       </article>
     </div>
-    <p class="nota">Las metas son una propuesta para arrancar; las ajustamos contigo según tu tiempo y tu red.</p>
+    <p class="nota">Las metas son solo una guía; las ajustamos a tu tiempo y a tus proyectos.</p>
   </div>
 </section>
 
 <section class="sec" id="acuerdos">
   <div class="marco">
-    <h2>Cómo nos <b>organizamos</b></h2>
+    <h2>Cómo <b>trabajamos juntas</b></h2>
     <div class="reglas">
-      <div><h3>Seguimiento</h3><p>Un mensaje semanal por WhatsApp con avances y una videollamada al mes con Brandon.</p></div>
-      <div><h3>Todo queda en Vorka OS</h3><p>Tus prospectos, cotizaciones y ventas se registran ahí para que nada se pierda y tu comisión cuadre.</p></div>
-      <div><h3>Precios claros</h3><p>Se ofrece lo que está en la tienda o en una cotización de Vorka. Si un cliente pide algo especial, lo armamos juntos.</p></div>
-      <div><h3>Uso de la marca</h3><p>Usas el logo y los materiales oficiales; patrocinios y alianzas se aprueban antes de anunciarse.</p></div>
-      <div><h3>Tus proyectos siguen siendo tuyos</h3><p>Ser parte de Vorka no te pide dejar nada. Lo que construimos juntos suma a los dos lados.</p></div>
-      <div><h3>Acuerdo por escrito</h3><p>Un acuerdo sencillo con tu papel, tu comisión, los patrocinios y la revisión a los 90 días.</p></div>
+      <div><h3>Siempre en contacto</h3><p>Un mensaje por WhatsApp cada semana para ver cómo vas y una videollamada al mes para platicar con calma.</p></div>
+      <div><h3>Todo a la vista</h3><p>Tus prospectos, cotizaciones y ventas quedan en Vorka OS, así siempre sabes cuánto llevas.</p></div>
+      <div><h3>Precios claros</h3><p>Ofreces lo que está en la tienda o en una cotización de Vorka. Si un cliente pide algo especial, lo armamos juntas.</p></div>
+      <div><h3>Tus proyectos siguen siendo tuyos</h3><p>Ser parte de Vorka no te pide dejar nada. Lo que construimos juntas suma a los dos lados.</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec va-cierre">
   <div class="marco">
-    <h2>¿Te late? <b>Arrancamos en enero.</b></h2>
-    <p class="lead" style="color:rgba(255,255,255,.85)">Platiquemos por WhatsApp para resolver dudas y dejar lista tu página.</p>
+    <h2>¿Te late? <b>Nos encantaría tenerte.</b></h2>
+    <p class="lead" style="color:rgba(255,255,255,.85)">Escríbenos por WhatsApp con tus dudas o ideas. Si te late, en enero dejamos lista tu página y arrancamos.</p>
     <div class="botones"><a class="btn plata" href="https://wa.me/524612242547?text=Hola%2C%20le%C3%AD%20la%20propuesta%20de%20Vorka%20M%C3%A9rida" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
     <p class="chico-t">WhatsApp 461 224 2547 · Instagram @vorka.mx</p>
   </div>
