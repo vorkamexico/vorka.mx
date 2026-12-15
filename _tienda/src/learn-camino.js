@@ -61,6 +61,9 @@
 //    trastorno de ansiedad social en español; UNAM Global, consejos de la FES Iztacala del 1 de octubre de 2026; boletín
 //    104/2025 del IMSS sobre respiración diafragmática; Línea de la Vida de la CONASAMA) se revisó el 14 de diciembre de
 //    2026. El guion, los tiempos, el plan de ensayo y las frases de rescate son consejo nuestro y la guía lo dice.
+//    La de cómo pedir aumento de sueldo (Ley Federal del Trabajo, artículos 47, 51, 52, 57, 85, 86, 90, 133 y 399 Bis; boletín
+//    09/2026 de la CONASAMI sobre el salario mínimo 2027; boletín 788/26 del INEGI sobre la inflación de noviembre de 2026;
+//    Portal del Empleo; IMCO; PROFEDET) se revisó el 13 de diciembre de 2026. El método de cálculo y el guion son consejo nuestro.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -203,10 +206,14 @@ const F = {
   nimhSocial: { nombre: 'NIMH, Institutos Nacionales de Salud de Estados Unidos: El trastorno de ansiedad social, más allá de la simple timidez (en español)', url: 'https://www.nimh.nih.gov/health/publications/espanol/trastorno-de-ansiedad-social-mas-alla-de-la-simple-timidez' },
   unamHablar: { nombre: 'UNAM Global: Consejos de expertos para perder el miedo a hablar en público (FES Iztacala, 1 de octubre de 2026)', url: 'https://unamglobal.unam.mx/global_revista/consejos-de-expertos-para-perder-el-miedo-a-hablar-en-publico/' },
   imssRelajacion: { nombre: 'IMSS: Boletín 104/2025, Promueve IMSS el uso de técnicas de relajación para mantener el bienestar físico y mental (27 de febrero de 2025)', url: 'https://www.imss.gob.mx/sites/all/statics/i2f_news/IMSS.%20Boletin.%20Promueve%20IMSS%20el%20uso%20de%20t%C3%A9cnicas%20de%20relajaci%C3%B3n%20para%20mantener%20el%20bienestar%20f%C3%ADsico%20y%20mental%5B1%5D.pdf' },
+  // Cómo pedir aumento de sueldo (revisadas el 13 de diciembre de 2026)
+  lftAumento: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 47, 51, fracción IV; 52, 57, 85, 86, 90, 133, fracción VII, y 399 Bis), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+  conasami2027: { nombre: 'CONASAMI: Boletín 09/2026, Salario mínimo aumenta 10.5 % en 2027 y alcanza 10,588 pesos mensuales (7 de diciembre de 2026)', url: 'https://www.gob.mx/conasami/prensa/salario-minimo-aumenta-10-5-en-2027-y-alcanza-10-588-pesos-mensuales-avanza-la-recuperacion-del-poder-adquisitivo-442558' },
+  inegiInpc: { nombre: 'INEGI: Boletín de indicador 788/26, Índice Nacional de Precios al Consumidor, noviembre de 2026 (9 de diciembre de 2026)', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -361,6 +368,13 @@ const LLAMADO = {
     puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
     nota: 'Tú en Vorka es un programa de voluntariado de Vorka México: no es un curso de oratoria ni da apoyo económico.',
     href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
+  // Clara para quien pide (o ya consiguió) un aumento: que el dinero extra tenga destino (mismos datos de su ficha, src/clara.js)
+  claraAumento: llamadoProducto({ etiqueta: 'Dale destino a tu aumento con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Quieres que el aumento sí se note a fin de mes?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['El resumen de tu mes, para ver a dónde se va lo que ganas.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
     href: r(S.carrera), boton: 'Lee: cómo elegir carrera' }),
@@ -2215,9 +2229,144 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.brooks, F.nimhSocial, F.unamHablar, F.imssRelajacion, F.lineaVida],
     relacionadas: [S.entrevista, S.correo, S.estudiar],
   },
+  // =============== 23. Cómo pedir aumento de sueldo (Clara) ===============
+  // Revisada el 13 de diciembre de 2026: Ley Federal del Trabajo (texto vigente, reforma DOF 14-05-2026: artículos 47, 51,
+  // fracción IV; 52, 57, 85, 86, 90, 133, fracción VII, y 399 Bis); CONASAMI, boletín 09/2026 del 7 de diciembre de 2026
+  // (salario mínimo 2027: 348.12 pesos diarios en la zona general, +10.5 %, y 462.91 en la Zona Libre de la Frontera Norte,
+  // +5 %, desde el 1 de enero de 2027; al revisar no estaba publicado en el DOF y la guía lo dice); INEGI, boletín 788/26 del
+  // 9 de diciembre de 2026 (inflación anual de noviembre de 2026: 3.88 %); Portal del Empleo; IMCO Compara Carreras;
+  // PROFEDET. El método para calcular cuánto pedir, el guion, los correos, las respuestas a objeciones y los errores son
+  // consejo nuestro y se dicen así. Mariana y sus cifras son inventadas y están marcadas.
+  {
+    slug: S.aumento, llamado: 'claraAumento', actualizado: '2026-12-13', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo pedir aumento de sueldo: cuánto pedir y qué decir',
+    descripcion: 'Calcula cuánto pedir, prepara la plática con tu jefe y manda el correo para pedir tu aumento esta semana, con guion y respuestas a cada «no».',
+    h1: 'Cómo pedir aumento de sueldo: cuánto pedir, qué decirle a tu jefe y un correo de ejemplo',
+    lead: 'Para pedir un aumento de sueldo necesitas tres cosas: <b>pruebas de lo que aportas, una cifra que puedas explicar y una plática agendada con quien decide</b>. Si llegas con eso, tu jefe tiene algo concreto que defender ante quien aprueba el dinero. Aquí tienes cómo calcular la cifra, el guion de la plática, el correo para pedir la reunión y qué contestar si te dicen que no.',
+    secciones: [
+      { h2: '¿Cómo pedir un aumento de sueldo a mi jefe?', html: caja('Lo esencial', ul([
+          'Pide una <b>reunión a solas</b> para hablar de tu sueldo. No lo sueltes en el pasillo ni en un chat de grupo.',
+          'Lleva <b>tres logros con números</b>: qué hiciste, cuánto y qué cambió para la empresa.',
+          'Di <b>una cifra concreta</b> que sacaste de vacantes parecidas a la tuya, no «lo que me puedan dar».',
+          'Si te dicen que no, pide <b>qué te falta y para cuándo</b> lo pueden volver a revisar, y déjalo por escrito.',
+        ]))
+        + p('Este plan es consejo nuestro. Te toma una o dos semanas, porque necesitas juntar pruebas y escoger el momento:')
+        + ol([
+          ['Junta tus pruebas', 'Revisa tus últimos 6 a 12 meses: tareas nuevas que te pasaron, problemas que resolviste, clientes, ventas, errores que bajaste, gente que capacitaste. Anota cada una con su número.'],
+          ['Investiga cuánto pagan por tu puesto', `Busca cinco vacantes con tus mismas tareas en tu ciudad. Abajo está cómo convertir eso en una cifra.`],
+          ['Agenda la reunión', 'Por correo o mensaje, con el tema claro y unos días de anticipación. Más abajo tienes el texto para copiar.'],
+          ['Ensaya en voz alta', 'Sobre todo la cifra. Si al decirla te ríes o pides perdón, ensaya otra vez.'],
+          ['Ten la plática y cierra por escrito', 'Ese mismo día manda un correo con lo que acordaron: monto, fecha o lo que quedó pendiente.'],
+        ]) },
+
+      { h2: '¿Cuánto pedir de aumento de sueldo?', html: p('Una cifra con explicación se discute; un «quiero ganar más» se archiva. Este cálculo es consejo nuestro y usa dos datos públicos:')
+        + ol([
+          ['El piso: lo que subieron los precios', `Según el INEGI, la <b>inflación anual fue de 3.88 %</b> en noviembre de 2026. Si tu sueldo no sube al menos eso en un año, con el mismo dinero compras menos. Multiplica tu sueldo por 1.0388 y ese es tu piso.`],
+          ['La meta: lo que paga el mercado', `Busca cinco vacantes de tu puesto, con tus tareas, en tu ciudad, en el ${ext('https://www.empleo.gob.mx/', 'Portal del Empleo')} y en bolsas de trabajo. Suma los sueldos y divide entre cinco. Si tienes carrera, en ${ext('https://comparacarreras.imco.org.mx/', 'Compara Carreras del IMCO')} ves el ingreso promedio de quienes la estudiaron.`],
+          ['Tu cifra y tu mínimo', 'Pide la meta. Antes de entrar, decide cuál es la cifra más baja que aceptarías hoy, y no la digas.'],
+          ['Revisa si es bruto o neto', 'Compara siempre igual con igual: las vacantes casi siempre publican el sueldo bruto, antes de impuestos y descuentos. Usa tu sueldo bruto del recibo de nómina.'],
+        ])
+        + ejemplo('Mariana tiene 22 años y es auxiliar administrativa en una distribuidora. Gana $12,500 brutos al mes y lleva 14 meses. Desde agosto también hace la facturación, que antes llevaba otra persona. ¿Cuánto pide?', ul([
+            'Piso por inflación: $12,500 × 1.0388 = <b>$12,985</b>.',
+            'Encuentra cinco vacantes de «auxiliar administrativo con facturación» en su ciudad: $13,500, $14,000, $14,000, $14,500 y $15,000. Suma: <b>$71,000</b>.',
+            'Promedio: $71,000 ÷ 5 = <b>$14,200</b>. Esa es su meta: $1,700 más, un <b>13.6 %</b>.',
+            'Su mínimo, que se guarda: <b>$13,500</b>, un 8 % más.',
+          ])
+          + p('Su frase: «Por las tareas que llevo hoy y lo que pagan puestos parecidos en la ciudad, te propongo un sueldo de $14,200 al mes».'))
+        + p('Si ganas el <b>salario mínimo</b>, el aumento te toca por ley. La CONASAMI acordó que desde el <b>1 de enero de 2027</b> el mínimo general pasa de $315.04 a <b>$348.12 diarios</b> (10.5 % más) y en la Zona Libre de la Frontera Norte de $440.87 a <b>$462.91</b> (5 % más). Ningún sueldo por una jornada puede quedar debajo de esa cifra (Ley Federal del Trabajo, artículos 85 y 90). Al revisar esta guía el acuerdo aún no aparecía en el Diario Oficial; confírmalo ahí.') },
+
+      { h2: '¿Cuándo es el mejor momento para pedir aumento de sueldo?', html: p('El cuándo pesa casi tanto como el cuánto. Esta tabla es consejo nuestro:')
+        + tabla(['Buen momento', 'Mal momento'], [
+          ['Unas semanas <b>antes</b> de que armen el presupuesto del año o de tu evaluación.', 'Cuando el presupuesto ya está cerrado.'],
+          ['Justo después de un logro que tu jefe vio.', 'La semana de un error tuyo o de un cierre complicado.'],
+          ['Cuando te pasaron tareas de otro puesto y ya llevas meses haciéndolas bien.', 'Al mes de entrar o después de faltar seguido.'],
+          ['Cuando cumples un año y nadie ha revisado tu sueldo.', 'Cuando la empresa está despidiendo gente o recortando gastos.'],
+        ], 'Consejo nuestro.')
+        + p('Pregunta a recursos humanos o a tu jefe en qué mes revisan sueldos. Si trabajas con <b>contrato colectivo</b>, el sindicato y la empresa revisan los salarios cada año (Ley Federal del Trabajo, artículo 399 Bis): pregunta a tu delegado cuándo toca.') },
+
+      { h2: '¿Qué decir para pedir un aumento de sueldo?', html: p('La plática dura de 10 a 20 minutos. Este guion es consejo nuestro; cambia lo que está entre corchetes y dilo con tus palabras:')
+        + caja('Guion para la reunión', ol([
+          ['Abre directo', '«Gracias por el espacio. Quiero hablar de mi sueldo y de lo que estoy haciendo en el puesto.»'],
+          ['Pon tus pruebas', '«En estos [meses] [logro 1 con número], [logro 2 con número] y desde [mes] también llevo [tarea nueva].»'],
+          ['Di tu cifra', '«Por eso y por lo que pagan puestos parecidos en [ciudad], te propongo un sueldo de [cifra] al mes.»'],
+          ['Calla', 'Después de la cifra, espera la respuesta. Llenar el silencio con «bueno, o lo que se pueda» te baja la cifra tú solo.'],
+          ['Cierra con un paso siguiente', '«¿Qué necesitas de mí para llevarlo a quien lo aprueba? ¿Para cuándo podríamos tener respuesta?»'],
+        ]))
+        + p('Habla de lo que aportas. «Necesito más porque subió mi renta» es real, pero no le da a tu jefe un argumento que pueda defender arriba. Y no compares con lo que gana un compañero: suele cerrar la plática.')
+        + tabla(['Si te dicen…', 'Puedes contestar'], [
+          ['«No hay presupuesto.»', '«Entiendo. ¿En qué mes se abre el presupuesto y qué tendría que lograr para estar en él?»'],
+          ['«A todos les damos el mismo porcentaje.»', '«Va. Mis tareas cambiaron desde [mes]; ¿se puede revisar el puesto, además del porcentaje general?»'],
+          ['«Todavía no llevas tanto tiempo.»', '«¿Qué tiempo y qué resultados necesitas ver? Lo anoto y lo revisamos en esa fecha.»'],
+          ['«Déjame verlo.»', '«Claro. ¿Te parece si lo platicamos de nuevo el [fecha]?»'],
+          ['«Te puedo dar menos de lo que pides.»', 'Si llega a tu mínimo, puedes aceptar y pedir fecha para revisar el resto. Si no llega, pide tiempo para pensarlo.'],
+        ], 'Consejo nuestro.') },
+
+      { h2: 'Ejemplo de correo para pedir aumento de sueldo', html: p('Por correo pides la reunión. El sueldo platícalo en persona o por videollamada: así ves la reacción y puedes contestar dudas. Si tu jefe solo atiende por escrito, usa el segundo modelo completo.')
+        + correo('Para pedir la reunión', 'Reunión para revisar mi sueldo – [tu nombre]', [
+          'Hola, [nombre de tu jefa o jefe]:',
+          'Me gustaría agendar 20 minutos contigo para platicar de mi sueldo y de cómo han cambiado mis tareas desde [mes]. ¿Te queda bien el [día] a las [hora], o me dices qué día te funciona?',
+          'Gracias.',
+          'Saludos,<br>[Nombre completo]<br>[Puesto]',
+        ])
+        + correo('Para pedirlo por escrito o confirmar lo que hablaron', 'Solicitud de revisión de sueldo – [tu nombre]', [
+          'Hola, [nombre]:',
+          'Te escribo para pedirte que revisemos mi sueldo. En los últimos [meses]: [logro 1 con número]; [logro 2 con número], y desde [mes] llevo además [tarea nueva].',
+          'Revisé vacantes con estas mismas tareas en [ciudad] y pagan alrededor de [cifra] al mes. Por eso te propongo un sueldo de [cifra] brutos mensuales a partir de [fecha].',
+          '[Si ya hablaron: «Como quedamos hoy, lo revisas con [quién] y me das respuesta el [fecha]».]',
+          'Gracias por tomarlo en cuenta.',
+          'Saludos,<br>[Nombre completo]<br>[Puesto]',
+        ])
+        + p('Más plantillas en ' + a(r(S.correo), 'la guía del correo formal') + '.') },
+
+      { h2: '¿La ley obliga a darme un aumento de sueldo?', html: p('Fuera del salario mínimo y de la revisión anual de los contratos colectivos, <b>la ley no fija un aumento obligatorio cada año</b>: lo demás se negocia. Lo que sí dice la Ley Federal del Trabajo:')
+        + tabla(['Lo que dice la ley', 'Qué significa para ti'], [
+          ['El salario debe ser remunerador y nunca menor al mínimo; para fijarlo se toman en cuenta la cantidad y la calidad del trabajo (artículo 85).', 'Si ganas el mínimo, el aumento de enero te toca sin pedirlo.'],
+          ['A trabajo igual, en puesto, jornada y condiciones de eficiencia iguales, salario igual; el Estado debe promover acciones para cerrar la brecha salarial de género (artículo 86).', 'Si haces lo mismo que otra persona en tu mismo puesto, jornada y condiciones, te corresponde el mismo salario.'],
+          ['El patrón no puede reducir tu salario: si lo hace, puedes terminar la relación sin responsabilidad para ti en los 30 días siguientes y pedir indemnización (artículos 51, fracción IV, y 52).', 'Pedir aumento no puede costarte una baja de sueldo.'],
+          ['Las causas por las que el patrón puede rescindir la relación sin responsabilidad para él están en el artículo 47, y pedir un aumento no está entre ellas. Además, le está prohibido cualquier acto que restrinja los derechos que te dan las leyes (artículo 133, fracción VII).', 'Pedir un aumento de forma respetuosa no es motivo legal para correrte.'],
+          ['Puedes pedir al Tribunal laboral que modifique tus condiciones cuando el salario no sea remunerador (artículo 57).', 'Es un último recurso; primero pide orientación gratuita.'],
+        ], 'Ley Federal del Trabajo, texto vigente con reforma del DOF del 14 de mayo de 2026.')
+        + p('Si te bajan el sueldo, no te pagan completo o te tratan peor por pedir un aumento, la <b>PROFEDET</b> da orientación y representación gratuitas: 800 911 7877 y 800 717 2942. Guarda tus recibos de nómina y los correos.') },
+
+      { h2: '¿Qué hacer si no me dan el aumento de sueldo?', html: p('Un «no» hoy puede ser un «sí» en seis meses si sales de la reunión con algo concreto. Estos pasos son consejo nuestro:')
+        + ol([
+          ['Pide criterios y fecha', '«¿Qué tendría que lograr para que me lo aprueben, y cuándo lo revisamos?» Anótalo y mándalo por correo.'],
+          ['Negocia otras cosas', 'Si no hay dinero, a veces sí hay: un curso pagado, horario flexible, un día de home office, cambio de nombre del puesto o más vacaciones de las que marca la ley.'],
+          ['Cumple y vuelve en la fecha', 'Lleva tus nuevas pruebas a la reunión acordada. Si la fecha pasa y nadie la recuerda, tú pídela.'],
+          ['Mide el mercado', 'Si en dos revisiones no cambia nada y las vacantes pagan claramente más, busca trabajo sin renunciar todavía. Prepárate con ' + a(r(S.entrevista), 'la guía de la entrevista') + '.'],
+        ])
+        + p('Menciona una oferta de otro lado solo si de verdad te irías: amenazar sin intención suele romper la confianza.') },
+
+      { h2: 'Errores al pedir aumento de sueldo', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Pedirlo de pasada o por WhatsApp.', 'Agenda una reunión a solas con tema claro.'],
+          ['Decir «lo que me puedan dar».', 'Di una cifra con su explicación.'],
+          ['Aceptar «luego lo vemos» sin fecha.', 'Pide fecha y confírmala por correo.'],
+          ['Comparar tu neto con el bruto de una vacante.', 'Compara bruto con bruto.'],
+          ['Que el aumento se vaya en gastos nuevos.', 'Decide desde antes a qué va: ahorro, una deuda o tu presupuesto.'],
+        ], 'Consejo nuestro.')
+        + caja('Antes de entrar a la reunión', ul([
+          '¿Tengo tres logros con número?',
+          '¿Sé mi cifra, de dónde sale y si es bruta?',
+          '¿Decidí mi mínimo y me lo voy a guardar?',
+          '¿Ensayé la cifra en voz alta?',
+          '¿Tengo lista la pregunta del paso siguiente?',
+        ]))
+        + p('Cuando llegue el aumento, ajusta ' + a('/learn/finanzas/como-hacer-un-presupuesto-personal/', 'tu presupuesto personal') + ' ese mismo mes, antes de que el dinero extra se reparta solo.') },
+    ],
+    faq: [
+      { p: '¿Cómo pedir un aumento de sueldo a mi jefe?', r: 'Pide una reunión a solas, lleva tres logros con números, di una cifra concreta basada en lo que pagan vacantes parecidas en tu ciudad y cierra preguntando qué sigue y para cuándo habrá respuesta. Después confirma lo acordado por correo.' },
+      { p: '¿Cuánto pedir de aumento de sueldo?', r: 'Como piso, lo que subieron los precios: la inflación anual fue de 3.88 % en noviembre de 2026, según el INEGI. Como meta, el promedio de cinco vacantes con tus mismas tareas en tu ciudad. Decide también tu mínimo y no lo digas.' },
+      { p: '¿Cómo pedir aumento de sueldo por correo?', r: 'Usa el correo para pedir la reunión, con un asunto claro como «Reunión para revisar mi sueldo». Si tienes que pedirlo por escrito, incluye tus logros con números, lo que pagan puestos parecidos, la cifra bruta mensual que propones y desde qué fecha.' },
+      { p: '¿Cada cuánto pedir aumento de sueldo?', r: 'Como consejo, una vez al año o cuando cambian mucho tus tareas. Pregunta en qué mes revisan sueldos en tu empresa y pide unas semanas antes de que armen el presupuesto.' },
+      { p: '¿Es obligatorio el aumento de sueldo cada año?', r: 'Solo si ganas el salario mínimo, que sube el 1 de enero, o si tienes contrato colectivo, cuyos salarios se revisan cada año (Ley Federal del Trabajo, artículo 399 Bis). Fuera de eso, el aumento se negocia.' },
+      { p: '¿Me pueden correr por pedir aumento de sueldo?', r: 'Pedir un aumento no está entre las causas por las que el patrón puede rescindir la relación sin responsabilidad para él (Ley Federal del Trabajo, artículo 47), y tampoco te pueden bajar el sueldo (artículo 51, fracción IV). Si te pasa algo así, acude a la PROFEDET, que orienta gratis.' },
+    ],
+    fuentes: [F.lftAumento, F.conasami2027, F.inegiInpc, F.empleo, F.imco, F.profedet],
+    relacionadas: [S.entrevista, S.correo, S.vacaciones],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, a la Real Academia Española, a la CONASAMA, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la American Federation of Teachers ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la American Federation of Teachers ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
