@@ -927,7 +927,7 @@ export async function sitemapTienda(env) {
     // Simulacro gratis de 10 preguntas (simulador/gratis.js): uno por simulador a la venta
     ...Object.keys(GRATIS).filter(app => ps.some(p => p.contenido.acceso?.app === app)).map(app => `<url><loc>${SITIO}/${app}/gratis/</loc><priority>0.8</priority></url>`),
     // PIENSE II por escuela: solo cuando el simulador está a la venta
-    ...(ps.some(p => p.contenido.acceso?.app === 'simulador-piense-ii') ? ['prepatec', 'cetys', 'udeg'].map(k => `<url><loc>${SITIO}/simulador-piense-ii/${k}/</loc><priority>0.7</priority></url>`) : []),
+    ...(ps.some(p => p.contenido.acceso?.app === 'simulador-piense-ii') ? ['guia', 'prepatec', 'cetys', 'udeg'].map(k => `<url><loc>${SITIO}/simulador-piense-ii/${k}/</loc><priority>0.7</priority></url>`) : []),
     // Test vocacional para escuelas (licencias para grupo): página propia, aunque las licencias estén ocultas en el catálogo
     ...(ps.some(p => p.slug === 'test-vocacional') ? [`<url><loc>${SITIO}/test-vocacional/escuelas/</loc><priority>0.8</priority></url>`] : []),
     // Las guías viven en Vorka Learn y tienen su propio sitemap: /learn/sitemap.xml (en robots.txt)

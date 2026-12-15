@@ -14,10 +14,13 @@ import { TEMAS_HABILIDAD_COGNOSCITIVA_B, REACTIVOS_HABILIDAD_COGNOSCITIVA_B } fr
 import { TEMAS_ESPANOL, TEXTOS_ESPANOL, REACTIVOS_ESPANOL } from './piense-ii/espanol.js';
 import { TEMAS_MATEMATICAS, REACTIVOS_MATEMATICAS } from './piense-ii/matematicas.js';
 import { TEMAS_INGLES_P2, TEXTOS_INGLES_P2, REACTIVOS_INGLES_P2 } from './piense-ii/ingles.js';
+import { RETO } from './reto-reglas.js';
+import { FLECHA } from '../marco.generado.js';
 
 const TEMAS = { ...TEMAS_HABILIDAD_COGNOSCITIVA, ...TEMAS_HABILIDAD_COGNOSCITIVA_B, ...TEMAS_ESPANOL, ...TEMAS_MATEMATICAS, ...TEMAS_INGLES_P2 };
 const TEXTOS = { ...TEXTOS_ESPANOL, ...TEXTOS_INGLES_P2 };
-const REACTIVOS = [...REACTIVOS_HABILIDAD_COGNOSCITIVA, ...REACTIVOS_HABILIDAD_COGNOSCITIVA_B, ...REACTIVOS_ESPANOL, ...REACTIVOS_MATEMATICAS, ...REACTIVOS_INGLES_P2];
+export const TEMAS_PIENSE = TEMAS;
+export const REACTIVOS = [...REACTIVOS_HABILIDAD_COGNOSCITIVA, ...REACTIVOS_HABILIDAD_COGNOSCITIVA_B, ...REACTIVOS_ESPANOL, ...REACTIVOS_MATEMATICAS, ...REACTIVOS_INGLES_P2];
 
 // Pruebas en el orden de la guía: [id, nombre, color, qué evalúa, ejercicios, minutos, opciones, fracción en lecturas]
 // Los minutos por prueba son nuestros (la guía solo fija 2 h 35 min en total): suman 155.
@@ -60,6 +63,21 @@ export const PIENSE_II = crearSimulador({
   venta: (env, req, url) => paginaVentaSimulador(PIENSE_II, VENTA, env, req, url),
 });
 
+// ---------- Reto entre amigos (dic 2026) ----------
+// Todo el salón de 3.º de secundaria presenta el PIENSE II en las mismas semanas: el reto gratis de 10 preguntas
+// (Reto Vorka, reto.js) se ofrece en todas las páginas del PIENSE II, no solo al terminar el simulacro gratis.
+export const CSS_RETO_PIENSE = `.pr-reto{display:grid;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px);box-shadow:var(--sombra)}
+@media(min-width:760px){.pr-reto{grid-template-columns:1fr auto}}
+.pr-reto h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;line-height:1.15}.pr-reto p{color:var(--fg-2);margin-top:8px;max-width:620px}
+.pr-reto ol{margin:14px 0 0;padding-left:20px;color:var(--fg-2);display:grid;gap:4px;font-size:15.5px}.pr-reto ol b{color:var(--fg)}
+.pr-reto .btn{white-space:nowrap}`;
+export const bloqueRetoPiense = (clase = '') => `<section class="t-sec ${clase}"><div class="marco"><div class="pr-reto">
+  <div><h2>¿Quién de tu salón saca más en el PIENSE II?</h2>
+  <p>Todo tu grupo presenta el examen en las mismas semanas. Haz el simulacro gratis de 10 preguntas y manda tu liga al grupo de WhatsApp: contestan tus mismas preguntas y ven la tabla.</p>
+  <ol><li><b>Tú</b> contestas 10 preguntas gratis, sin cuenta.</li><li><b>Tus amigos</b> juegan tu reto y pagan ${RETO.pct}&nbsp;% menos el simulador con tu código.</li><li><b>Si ${RETO.premioCompras} lo compran</b>, te regalamos el simulador completo.</li></ol></div>
+  <a class="btn acento" href="${'/simulador-piense-ii'}/gratis/">Hacer mis 10 y retar ${FLECHA}</a>
+</div></div></section>`;
+
 // ---------- página de venta ----------
 // Solo datos verificados en la guía oficial del College Board y en tec.mx/prepatec (fuentes en el aviso).
 const SITIO = 'https://vorka.mx';
@@ -85,7 +103,7 @@ const ej = REACTIVOS.find(r => r.seccion === 'habilidad_cognoscitiva' && r.tema 
 
 const VENTA = {
   sku: 'prod_simulador_piense_ii', nombreProducto: 'Simulador PIENSE II en línea', descripcion: DESCRIPCION, planInicial: 'paquete',
-  tituloSEO: 'Simulador PIENSE II 2027 para PrepaTec en línea | Vorka México',
+  tituloSEO: 'Simulador PIENSE II 2027: examen de admisión PrepaTec | Vorka México',
   og: `${SITIO}${IMG}/v3/simulador-piense-ii-og.jpg`, imagenesLD: [`${SITIO}${IMG}/v3/simulador-piense-ii-portada.webp`, `${SITIO}${IMG}/v3/simulador-piense-ii-og.jpg`],
   imagenes: { portada: `${IMG}/v3/simulador-piense-ii-portada.webp`, og: `${IMG}/v3/simulador-piense-ii-og.jpg`, paso1: `${IMG}/v3/simulador-piense-ii-paso-reloj.webp`, paso2: `${IMG}/v3/simulador-piense-ii-paso-tutor.webp`, reporte: `${IMG}/simulador-piense-ii-reporte.png`, regalo: `${IMG}/simulador-piense-ii-regalo.png` },
   banco: REACTIVOS.length,
@@ -144,9 +162,11 @@ const VENTA = {
   <div class="sv-grid">
     <a class="sv-card" style="text-decoration:none;color:inherit" href="${RUTA}/prepatec/"><h3>PIENSE II para PrepaTec</h3><p>Tec de Monterrey: cómo es la prueba, los 134 puntos de la Beca al Talento Académico y los 107 de la beca socioeconómica.</p></a>
     <a class="sv-card" style="text-decoration:none;color:inherit" href="${RUTA}/cetys/"><h3>PIENSE II para CETYS</h3><p>Prepa de CETYS en Mexicali, Tijuana y Ensenada: los 53 y 64 puntos que piden sus becas.</p></a>
-    <a class="sv-card" style="text-decoration:none;color:inherit" href="${RUTA}/udeg/"><h3>PIENSE II para la prepa de la UdeG</h3><p>El examen vale el 50 % de tu puntaje de admisión; tu promedio de secundaria, el otro 50 %.</p></a>
+    <a class="sv-card" style="text-decoration:none;color:inherit" href="${RUTA}/udeg/"><h3>Examen de la prepa de la UdeG</h3><p>El PIENSE II vale el 50 % de tu puntaje de admisión; tu promedio de secundaria, el otro 50 %.</p></a>
+    <a class="sv-card" style="text-decoration:none;color:inherit" href="${RUTA}/guia/"><h3>Guía de estudio PIENSE II</h3><p>Qué viene en cada prueba, ejemplos resueltos de los 8 tipos de razonamiento y un plan de 4 semanas.</p></a>
   </div>
-</div></section>`,
+</div></section>
+<style>${CSS_RETO_PIENSE}</style>${bloqueRetoPiense()}`,
   faqTitulo: 'Sobre la prueba y el simulador',
   faq: FAQ_PIENSE,
   final: 'Haz un Calentamiento hoy para ver qué pruebas te faltan y, cuando estés listo, el examen completo para medirte como el día de la prueba.',

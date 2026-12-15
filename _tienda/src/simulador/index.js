@@ -25,6 +25,7 @@ import { paginaExaniUniversidad, paginaSelector } from './exani-universidades.js
 import { paginaExcobaUniversidad } from './excoba-universidades.js';
 import { PIENSE_II } from './piense-ii.js';
 import { paginaPienseEscuela } from './piense-escuelas.js';
+import { paginaPienseGuia } from './piense-guia.js';
 import { INGLES } from './ingles.js';
 import { paginaGratis } from './gratis.js';
 import { paginaLiga, archivoLiga } from './liga.js';
@@ -133,7 +134,7 @@ export async function rutasSimulador(req, env, url) {
   // PIENSE II: una página por escuela (/simulador-piense-ii/prepatec/)
   const pz = url.pathname.match(/^\/simulador-piense-ii\/([a-z]+)(\/?)$/);
   if (pz && (req.method === 'GET' || req.method === 'HEAD')) {
-    const r = await paginaPienseEscuela(env, pz[1]);
+    const r = pz[1] === 'guia' ? await paginaPienseGuia(env) : await paginaPienseEscuela(env, pz[1]);
     if (r) return pz[2] ? r : Response.redirect(`${url.origin}/simulador-piense-ii/${pz[1]}/`, 301);
   }
   for (const s of simuladores()) { const r = await s.rutas(req, env, url); if (r) return r; }

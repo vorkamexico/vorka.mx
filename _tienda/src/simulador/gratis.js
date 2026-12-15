@@ -84,7 +84,7 @@ export const GRATIS = {
     secciones: 'Habilidad cognoscitiva, Español, Matemáticas e Inglés',
     lead: 'Contesta 10 ejercicios tipo PIENSE II de las 4 pruebas (Habilidad cognoscitiva, Español, Matemáticas e Inglés) y ve al instante cómo te fue en cada una. Sin cuenta y sin tarjeta.',
     puntaje: 'Los aciertos de las 4 pruebas completas (154 ejercicios) los da el simulador completo.',
-    ligas: [['/simulador-piense-ii/prepatec/', 'PIENSE II PrepaTec'], ['/simulador-piense-ii/cetys/', 'PIENSE II CETYS'], ['/simulador-piense-ii/udeg/', 'PIENSE II prepa UdeG']],
+    ligas: [['/simulador-piense-ii/guia/', 'Guía PIENSE II con ejemplos resueltos'], ['/simulador-piense-ii/prepatec/', 'PIENSE II PrepaTec'], ['/simulador-piense-ii/cetys/', 'PIENSE II CETYS'], ['/simulador-piense-ii/udeg/', 'PIENSE II prepa UdeG']],
   },
   'simulador-ingles': {
     examen: 'inglés', nombre: 'Simulador de Inglés', frase: 'Examen de inglés gratis', org: 'a Cambridge, a ETS ni a ninguna institución certificadora',
