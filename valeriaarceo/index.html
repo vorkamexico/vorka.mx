@@ -69,13 +69,15 @@
 
 /* herramientas */
 .herr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.herr div{border-radius:var(--r);padding:28px;color:#fff;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
-.herr div:nth-child(1){background:linear-gradient(140deg,#00c4cc,#7d2ae8)}
-.herr div:nth-child(2){background:#111}
-.herr div:nth-child(3){background:#c96442}
-.herr small{opacity:.8;font-weight:600;font-size:13.5px}
-.herr strong{font-size:30px;font-weight:750;letter-spacing:-.035em;line-height:1.05;display:block;margin-top:6px}
-.herr p{margin-top:14px;opacity:.9;font-size:15.5px}
+.herr article{padding:28px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.herr .logo{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;letter-spacing:-.04em}
+.herr .canva{background:linear-gradient(140deg,#00c4cc,#7d2ae8)}
+.herr .capcut{background:#111}
+.herr .claude{background:#c96442}
+.herr small{font-size:13px;color:var(--fg-3);font-weight:650}
+.herr h3{font-size:24px;font-weight:750;letter-spacing:-.03em;margin-top:2px}
+.herr p{color:var(--fg-2);font-size:15.5px}
+.herr .inc{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;font-weight:650;color:var(--morado)}
 .mas{margin-top:clamp(56px,7vw,88px)}
 
 /* ganancias */
@@ -115,6 +117,36 @@
 .tev p{color:var(--fg-2);font-size:15.5px}
 
 /* 90 días */
+.ruta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ruta small{font-size:13px;color:var(--fg-3);font-weight:650}
+.ruta h3{font-size:clamp(28px,3vw,36px)!important;letter-spacing:-.04em!important;margin:4px 0 14px!important}
+.ruta .av{height:10px;border-radius:99px;background:var(--bg-2);overflow:hidden;margin-bottom:16px}
+.ruta .av i{display:block;height:100%;background:var(--morado);border-radius:99px}
+.calc{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.calc-in{padding:clamp(24px,3vw,36px)}
+.calc-in h3{font-size:24px;font-weight:750;letter-spacing:-.03em}
+.calc-in>p{color:var(--fg-2);font-size:15.5px;margin:6px 0 18px}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.fila b{display:block;font-size:17px}
+.fila small{color:var(--fg-2);font-size:14px}
+.ctl{display:flex;align-items:center;gap:6px;flex:none}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--bg);font-size:22px;line-height:1;cursor:pointer;color:var(--fg)}
+.ctl button:hover{border-color:var(--morado);color:var(--morado)}
+.ctl input{width:56px;height:44px;text-align:center;font:700 18px/1 inherit;border:0;background:transparent;color:var(--fg);-moz-appearance:textfield}
+.ctl input::-webkit-inner-spin-button,.ctl input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ctl.dinero{border:1px solid var(--line-2);border-radius:999px;padding:0 16px;height:46px}
+.ctl.dinero span{color:var(--fg-2);font-weight:650}
+.ctl.dinero input{width:110px;text-align:right}
+.ctl button:focus-visible,.ctl input:focus-visible{outline:3px solid var(--morado);outline-offset:2px;border-radius:12px}
+.calc-out{background:var(--noche);color:var(--claro);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:4px}
+.calc-out>small{color:var(--claro-3);font-weight:650;font-size:14px;margin-bottom:8px}
+.calc-out .o{padding:14px 0;border-top:1px solid var(--linea-o);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 12px}
+.calc-out .o span{font-size:15px;color:var(--claro-2)}
+.calc-out .o b{font-size:26px;letter-spacing:-.035em;text-align:right}
+.calc-out .o em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--claro-3)}
+.calc-out .total{margin-top:auto}
+.calc-out .total b{font-size:clamp(38px,4.4vw,52px);background:var(--metal-osc);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:980px){.ruta,.calc{grid-template-columns:minmax(0,1fr)}}
 .dias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .dias .caja{position:relative;overflow:hidden}
 .dias .caja::before{content:"";position:absolute;left:0;top:0;height:5px;background:var(--morado)}
@@ -212,14 +244,14 @@
         <h3>Abrir puertas</h3>
         <p>Llevar a Vorka con las personas correctas de tu red.</p>
         <ul><li>Armar y cuidar tu lista de prospectos en Vorka OS</li><li>Presentarnos con dueños de negocio, escuelas y organizaciones</li><li>Darle seguimiento a cada contacto hasta tener respuesta</li></ul>
-        <div class="meta"><div>Meta<b>10 presentaciones al mes</b></div></div>
+        <div class="meta"><div>Meta<b>30 contactos en tu lista</b></div></div>
       </article>
       <article>
         <div class="le metal">B</div>
         <h3>Cerrar negocios</h3>
         <p>Convertir esas pláticas en clientes, con tu código.</p>
         <ul><li>Mostrar tú misma las demos de Vuelve, Mostrador y Brillo</li><li>Detectar proyectos y pedir la cotización a Vorka</li><li>Acompañar a cada cliente en su arranque</li></ul>
-        <div class="meta"><div>Meta<b>3 negocios activos al tercer mes</b></div></div>
+        <div class="meta"><div>Meta<b>10 clientes en 3 meses</b></div></div>
       </article>
       <article>
         <div class="le metal">C</div>
@@ -239,9 +271,9 @@
       <p class="lead">Corren por cuenta de Vorka, para que crees contenido, diseñes y prepares tus talleres más rápido.</p>
     </div>
     <div class="herr">
-      <div><div><small>Diseño</small><strong>Canva Pro</strong></div><p>Plantillas, marca de Vorka y diseño sin límites para tus talleres, posts y propuestas.</p></div>
-      <div><div><small>Video</small><strong>CapCut Pro</strong></div><p>Edición completa para reels, testimonios y contenido de tus proyectos.</p></div>
-      <div><div><small>Inteligencia artificial</small><strong>Claude Pro</strong></div><p>Para preparar propuestas, talleres, textos e ideas en minutos.</p></div>
+      <article><span class="logo canva">C</span><div><small>Diseño</small><h3>Canva Pro</h3></div><p>Plantillas, marca de Vorka y diseño sin límites para tus talleres, posts y propuestas.</p><span class="inc">Incluido por Vorka</span></article>
+      <article><span class="logo capcut">C</span><div><small>Video</small><h3>CapCut Pro</h3></div><p>Edición completa para reels, testimonios y contenido de tus proyectos.</p><span class="inc">Incluido por Vorka</span></article>
+      <article><span class="logo claude">C</span><div><small>Inteligencia artificial</small><h3>Claude Pro</h3></div><p>Para preparar propuestas, talleres, textos e ideas en minutos.</p><span class="inc">Incluido por Vorka</span></article>
     </div>
 
     <div class="cab par mas">
@@ -313,7 +345,7 @@
       <article><small>Negocios</small><h3>Meses de Vuelve o Mostrador</h3><p>Para emprendedores de un programa social o de incubación con el que trabajes.</p></article>
       <article><small>Tus talleres</small><h3>Con el respaldo de Vorka</h3><p>Tus talleres de finanzas, empleabilidad o innovación social pueden llevar el apoyo de Vorka y su nota en Sparks.</p></article>
     </div>
-    <p class="nota">Los platicamos antes para planearlos bien y que alcancen para todo el trimestre.</p>
+    <p class="nota">Si tienes tu propia idea para hacer presencia, como regalar suscripciones a ciertos negocios, va. Solo lo platicamos antes para planearlo bien.</p>
   </div>
 </section>
 
@@ -329,15 +361,33 @@
 <section class="sec suave" id="arranque">
   <div class="marco">
     <div class="cab par">
-      <div><span class="etiqueta">Los primeros 90 días</span><h2 class="h2" style="margin-top:18px">Así podríamos <span class="metal">arrancar.</span></h2></div>
-      <p class="lead">Una idea, sin presión. Al terminar vemos juntas qué funcionó y qué ajustamos.</p>
+      <div><span class="etiqueta">Los primeros 90 días</span><h2 class="h2" style="margin-top:18px">10 clientes <span class="metal">en 3 meses.</span></h2></div>
+      <p class="lead">Es menos de uno por semana. Con tu red, es muy alcanzable, y aquí ves cuánto representa.</p>
     </div>
-    <div class="dias">
-      <div class="caja"><small>Enero</small><h3>Arranque</h3><ul><li>Tu página, credencial y código listos</li><li>Canva Pro, CapCut Pro y Claude Pro activos</li><li>Tu nota en Sparks Mérida</li><li>Tu lista de 30 contactos en Vorka OS</li></ul></div>
-      <div class="caja"><small>Febrero</small><h3>Primeros clientes</h3><ul><li>10 presentaciones al mes</li><li>Demos de Vuelve, Mostrador y Brillo</li><li>Primera cotización de proyecto</li></ul></div>
-      <div class="caja"><small>Marzo</small><h3>Crecer</h3><ul><li>3 negocios activos</li><li>Primera escuela con becas de simulador</li><li>Una alianza con escuela u organización</li></ul></div>
+    <div class="ruta">
+      <div class="caja"><small>Enero</small><h3>2 clientes</h3><div class="av"><i style="width:20%"></i></div><p>Tu página, tu credencial y tus herramientas listas. Empiezas con tu gente más cercana.</p></div>
+      <div class="caja"><small>Febrero</small><h3>5 clientes</h3><div class="av"><i style="width:50%"></i></div><p>Tres más. Ya tienes casos en Mérida para enseñar.</p></div>
+      <div class="caja"><small>Marzo</small><h3>10 clientes</h3><div class="av"><i style="width:100%"></i></div><p>Cinco más, con recomendaciones de los primeros.</p></div>
     </div>
-    <p class="nota">Las metas son solo una guía; las ajustamos a tu tiempo y a tus proyectos.</p>
+
+    <div class="calc" id="calculadora">
+      <div class="calc-in">
+        <h3>Calcula lo que ganas</h3>
+        <p>Mueve los números con los clientes que crees que puedes conseguir.</p>
+        <div class="fila" data-p="399"><div><b>Vuelve</b><small>$399 al mes</small></div><div class="ctl"><button type="button" data-d="-1" aria-label="Quitar un cliente de Vuelve">−</button><input id="c-vuelve" type="number" inputmode="numeric" min="0" max="99" value="6" aria-label="Clientes de Vuelve"><button type="button" data-d="1" aria-label="Agregar un cliente de Vuelve">+</button></div></div>
+        <div class="fila" data-p="499"><div><b>Mostrador</b><small>$499 al mes</small></div><div class="ctl"><button type="button" data-d="-1" aria-label="Quitar un cliente de Mostrador">−</button><input id="c-mostrador" type="number" inputmode="numeric" min="0" max="99" value="2" aria-label="Clientes de Mostrador"><button type="button" data-d="1" aria-label="Agregar un cliente de Mostrador">+</button></div></div>
+        <div class="fila" data-p="349"><div><b>Brillo Básico</b><small>$349 al mes</small></div><div class="ctl"><button type="button" data-d="-1" aria-label="Quitar un cliente de Brillo">−</button><input id="c-brillo" type="number" inputmode="numeric" min="0" max="99" value="2" aria-label="Clientes de Brillo"><button type="button" data-d="1" aria-label="Agregar un cliente de Brillo">+</button></div></div>
+        <div class="fila proy"><div><b>Ganancia de proyectos</b><small>Lo que queda después de costos</small></div><div class="ctl dinero"><span>$</span><input id="c-proy" type="number" inputmode="numeric" min="0" step="1000" value="0" aria-label="Ganancia de proyectos en pesos"></div></div>
+      </div>
+      <div class="calc-out">
+        <small id="o-n">10 clientes</small>
+        <div class="o"><span>Al cerrarlos</span><b id="o-alta">$1,227</b><em>30 % del primer pago</em></div>
+        <div class="o"><span>Cada mes después</span><b id="o-mes">$409</b><em>10 % mientras renueven</em></div>
+        <div class="o"><span>Proyectos</span><b id="o-proy">$0</b><em>30 % de la ganancia</em></div>
+        <div class="o total"><span>En tu primer año</span><b id="o-anio">$5,726</b><em>Más tus puntos aparte</em></div>
+      </div>
+    </div>
+    <p class="nota">Cálculo con los precios de la tienda: tu comisión en el primer pago más 11 meses de renovaciones, si tus clientes siguen y tú mantienes al menos una venta cada 30 días. Las metas son solo una guía; las ajustamos a tu tiempo y a tus proyectos.</p>
   </div>
 </section>
 
@@ -349,7 +399,7 @@
     <div class="g2">
       <div class="caja"><h3>Siempre en contacto</h3><p>Un mensaje por WhatsApp cada semana para ver cómo vas y una videollamada al mes para platicar con calma.</p></div>
       <div class="caja"><h3>Todo a la vista</h3><p>Tus prospectos, cotizaciones y ventas quedan en Vorka OS, así siempre sabes cuánto llevas.</p></div>
-      <div class="caja"><h3>Precios claros</h3><p>Ofreces lo que está en la tienda o en una cotización de Vorka. Si un cliente pide algo especial, lo armamos juntas.</p></div>
+      <div class="caja"><h3>Tu estrategia se respeta</h3><p>Tú conoces Mérida. Si quieres regalar suscripciones, dar meses de prueba o apoyar a alguien para hacer presencia, lo platicamos y te respaldamos. Los precios base son los de la tienda.</p></div>
       <div class="caja"><h3>Tus proyectos siguen siendo tuyos</h3><p>Ser parte de Vorka no te pide dejar nada. Lo que construimos juntas suma a los dos lados.</p></div>
     </div>
   </div>
@@ -409,6 +459,28 @@
   var q = document.querySelector('.qr'), p = '11101100110101101011100111', h = '';
   for (var i = 0; i < 25; i++) h += '<i' + (p[i] === '1' ? '' : ' class="o"') + '></i>';
   if (q) q.innerHTML = h;
+  var calc = document.getElementById('calculadora');
+  if (!calc) return;
+  var f = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 0 });
+  var m = function (n) { return '$' + f.format(Math.round(n)); };
+  var num = function (el) { var v = parseInt(el.value, 10); return isNaN(v) || v < 0 ? 0 : v; };
+  function cuenta() {
+    var mensual = 0, n = 0;
+    calc.querySelectorAll('.fila[data-p]').forEach(function (r) { var c = num(r.querySelector('input')); n += c; mensual += c * Number(r.dataset.p); });
+    var proy = num(document.getElementById('c-proy')) * 0.3;
+    var alta = mensual * 0.3, mes = mensual * 0.1;
+    document.getElementById('o-n').textContent = n === 1 ? '1 cliente' : n + ' clientes';
+    document.getElementById('o-alta').textContent = m(alta);
+    document.getElementById('o-mes').textContent = m(mes);
+    document.getElementById('o-proy').textContent = m(proy);
+    document.getElementById('o-anio').textContent = m(alta + mes * 11 + proy);
+  }
+  calc.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-d]'); if (!b) return;
+    var i = b.parentNode.querySelector('input'); i.value = Math.max(0, Math.min(99, num(i) + Number(b.dataset.d))); cuenta();
+  });
+  calc.addEventListener('input', cuenta);
+  cuenta();
 })();
 </script>
 </body>
