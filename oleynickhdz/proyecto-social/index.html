@@ -1175,7 +1175,7 @@
     text-wrap: balance;
   }
   :root[data-theme="dark"] .impacto-h,
-  :root:not([data-theme="light"]) .impacto-h { color: var(--ink); }
+  :root:not([data-theme="light"]) .impacto-h { color: var(--dark-fg); }
   .impacto-h .under {
     background: linear-gradient(var(--ink), var(--ink)) 0 92%/100% 4px no-repeat;
     padding-bottom: 2px;
@@ -1268,6 +1268,110 @@
   }
   :root[data-theme="dark"] .impacto-note,
   :root:not([data-theme="light"]) .impacto-note { color: rgba(255,255,255,0.55); }
+
+  /* ============ LEARN + SIMULADORES ============ */
+  .sigue-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .sigue-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(26px, 3.2vw, 36px);
+    border-radius: 22px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+    overflow: hidden;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .sigue-card:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(0,0,0,.35); }
+  .sigue-card.c-learn {
+    background: linear-gradient(155deg, color-mix(in srgb, var(--c-blue) 14%, var(--paper)) 0%, var(--paper) 70%);
+    border-color: color-mix(in srgb, var(--c-blue) 28%, transparent);
+  }
+  .sigue-card.c-sim {
+    background: linear-gradient(155deg, color-mix(in srgb, var(--c-green) 16%, var(--paper)) 0%, var(--paper) 70%);
+    border-color: color-mix(in srgb, var(--c-green) 30%, transparent);
+  }
+  .sigue-card.c-learn:hover { border-color: var(--c-blue); }
+  .sigue-card.c-sim:hover { border-color: var(--c-green); }
+  .sigue-card::after {
+    content: "";
+    position: absolute;
+    right: -70px; top: -70px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    opacity: .28;
+    pointer-events: none;
+  }
+  .sigue-card.c-learn::after { background: radial-gradient(circle, var(--c-blue) 0%, transparent 70%); }
+  .sigue-card.c-sim::after { background: radial-gradient(circle, var(--c-green) 0%, transparent 70%); }
+  .sigue-top { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+  .sigue-ico {
+    width: 44px; height: 44px;
+    border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .sigue-ico svg { width: 22px; height: 22px; }
+  .c-learn .sigue-ico { background: var(--c-blue); }
+  .c-sim .sigue-ico { background: var(--c-green); }
+  .sigue-donde { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .sigue-h {
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    margin: 0;
+    color: var(--ink);
+    position: relative; z-index: 1;
+    text-wrap: balance;
+  }
+  .sigue-p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-soft); position: relative; z-index: 1; }
+  .sigue-chips { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+  .sigue-chips a {
+    display: inline-flex; align-items: center;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    font-size: 13px; font-weight: 600;
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+  }
+  .c-learn .sigue-chips a:hover { border-color: var(--c-blue); }
+  .c-sim .sigue-chips a:hover { border-color: var(--c-green); }
+  .sigue-link {
+    margin-top: auto;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 15px;
+    color: var(--ink);
+    text-decoration: none;
+    position: relative; z-index: 1;
+  }
+  .sigue-link svg { width: 16px; height: 16px; transition: transform .2s; }
+  .sigue-link:hover svg { transform: translate(2px, -2px); }
+  .sigue-link {
+    align-self: flex-start;
+    padding: 12px 20px;
+    border-radius: 999px;
+    color: #FFFFFF;
+    transition: filter .2s;
+  }
+  .sigue-link:hover { filter: brightness(1.08); }
+  .c-learn .sigue-link { background: var(--c-blue); }
+  .c-sim .sigue-link { background: #4E8A22; }
+  @media (max-width: 760px) {
+    .sigue-grid { grid-template-columns: 1fr; }
+  }
 
   /* ============ FAQ ============ */
   .faq {
@@ -2220,6 +2324,43 @@
         </a>
         <span class="impacto-note">Ser parte de IMPACTO no garantiza una beca ni programas externos, pero sí fortalece tu liderazgo y tu historia.</span>
       </div>
+    </div>
+    <div class="sigue-grid">
+      <article class="sigue-card c-learn">
+        <div class="sigue-top">
+          <span class="sigue-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5C4.5 5 8 5 12 7c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 7v12.5"/></svg></span>
+          <span class="sigue-donde">vorka.mx/learn</span>
+        </div>
+        <h3 class="sigue-h">Aprende lo que la escuela no te explica.</h3>
+        <p class="sigue-p">Guías claras con fuentes oficiales para entrar a la universidad, conseguir becas, elegir carrera y manejar tu dinero. Gratis y sin registrarte.</p>
+        <ul class="sigue-chips" role="list">
+          <li><a href="https://vorka.mx/learn/">Admisión y becas</a></li>
+          <li><a href="https://vorka.mx/learn/">Elegir carrera</a></li>
+          <li><a href="https://vorka.mx/learn/herramientas/">Calculadoras de dinero</a></li>
+        </ul>
+        <a class="sigue-link" href="https://vorka.mx/learn/">Entra a Vorka Learn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="sigue-card c-sim">
+        <div class="sigue-top">
+          <span class="sigue-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5.5h2.5A1.5 1.5 0 0 1 19 7v12.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V7a1.5 1.5 0 0 1 1.5-1.5H9"/><path d="m8.5 13 2.3 2.3L15.5 10.5"/></svg></span>
+          <span class="sigue-donde">Simuladores de admisión</span>
+        </div>
+        <h3 class="sigue-h">Llega al examen sabiendo qué te van a preguntar.</h3>
+        <p class="sigue-p">Practica con preguntas tipo examen, ve tu resultado por sección y descubre qué repasar. Empieza con un simulacro gratis de 10 preguntas.</p>
+        <ul class="sigue-chips" role="list">
+          <li><a href="https://vorka.mx/simulador-paa/">PAA</a></li>
+          <li><a href="https://vorka.mx/simulador-unam/">UNAM</a></li>
+          <li><a href="https://vorka.mx/simulador-ipn/">IPN</a></li>
+          <li><a href="https://vorka.mx/simulador-exani-ii/">EXANI-II</a></li>
+          <li><a href="https://vorka.mx/simulador-ecoems/">ECOEMS</a></li>
+          <li><a href="https://vorka.mx/simulador-excoba/">EXCOBA</a></li>
+          <li><a href="https://vorka.mx/simulador-prepa-ug/">Prepa UG</a></li>
+          <li><a href="https://vorka.mx/simulador-piense-ii/">PIENSE II</a></li>
+          <li><a href="https://vorka.mx/simulador-ingles/">Inglés</a></li>
+        </ul>
+        <a class="sigue-link" href="https://vorka.mx/tienda/simuladores/">Ve todos los simuladores <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </article>
     </div>
   </div>
 </section>
