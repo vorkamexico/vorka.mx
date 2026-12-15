@@ -155,7 +155,7 @@ async function sugerencias(env, apps) {
   return [...porApp.values()].slice(0, 6).map(item);
 }
 
-export async function apiCarrito(env, url) {
+export async function apiCarrito(env, url, req = null) {
   const slugs = String(url.searchParams.get('s') || '').split(',').map(s => s.trim().toLowerCase()).filter(s => /^[a-z0-9-]{1,80}$/.test(s)).slice(0, CARRITO.max);
   const items = [], fuera = [], quitados = [], apps = new Set(), subs = [], prods = new Map();
   for (const s of slugs) {
@@ -173,25 +173,35 @@ export async function apiCarrito(env, url) {
   }
   const subtotal = items.reduce((t, x) => t + x.precio, 0), pct = pctCarrito(items.length);
   let descuento = Math.round(subtotal * pct / 100);
-  // Código o cupón de regalo (?c=): la misma cuenta que el checkout (no se suma con el % del carrito: gana el mayor en
-  // pesos y en empate el del carrito). Llega del campo «código» o del cupón guardado al abrir una liga ?cupon=.
-  let cupon = null;
-  const cod = String(url.searchParams.get('c') || '').trim().toUpperCase();
-  if (cod && items.length && /^[A-Z0-9_-]{1,40}$/.test(cod)) {
+  // Código de descuento o cupón de regalo (?c=) y código de referido (?r=, o la liga: cookie vorka_ref): la misma cuenta que
+  // el checkout. No se suman con el % del carrito: gana el mayor en pesos y en empate el del carrito. Quien recomendó guarda
+  // su bonificación con cualquier descuento. El ?c= llega del campo o del cupón guardado al abrir una liga ?cupon=.
+  let cupon = null, referido = null, codigoAviso = null;
+  const leer = k => { const v = String(url.searchParams.get(k) || '').trim().toUpperCase(); return /^[A-Z0-9_-]{1,40}$/.test(v) ? v : ''; };
+  const cod = leer('c'), refEsc = leer('r');
+  const liga = decodeURIComponent((req?.headers.get('cookie') || '').split(';').map(x => x.trim().split('=')).find(([k]) => k === 'vorka_ref')?.[1] || '');
+  if (items.length && (cod || refEsc || liga)) {
     const lineas = items.map(x => lineaCompra(prods.get(x.slug), 1));
-    const r = await resolverDescuento(env, { escrito: cod, lineas });
+    const r = await resolverDescuento(env, { escrito: cod, referido: refEsc, liga, lineas });
     const d = r.descuento;
+    referido = r.referido ? { codigo: r.referido.codigo, valido: r.referido.valido, de: r.referido.de, aviso: r.referido.aviso || null } : null;
+    // Un código de embajador escrito en «descuento»: la página lo pasa al campo de referido
+    if (cod && r.referido?.de === 'escrito' && r.referido.codigo === cod && d?.tipo !== 'codigo') referido = { ...referido, movido: true };
+    const otroAviso = r.avisos.find(a => a !== r.referido?.aviso) || null;
     if (d) {
       const cent = centavosDe(d, lineas), car = pct ? centavosDe(descuentoCarrito(items.map(x => prods.get(x.slug))), lineas) : 0;
-      const gana = cent > car;
-      cupon = { codigo: cod, valido: true, texto: d.texto, centavos: cent, gana,
-        aviso: gana ? null : `${d.regalo ? 'El cupón' : 'El código'} no se suma con el ${pct} % del carrito: se aplica el que te da más descuento.` };
+      const gana = cent > car, esRef = d.tipo === 'referido';
+      cupon = { codigo: esRef ? null : d.codigo, referido: esRef, etiqueta: esRef ? `${d.pct} % por recomendación` : `${d.regalo ? 'Cupón' : 'Código'} ${d.codigo}`, valido: true, texto: d.texto, centavos: cent, gana,
+        aviso: gana ? null : `${esRef ? `El ${d.pct} % por recomendación` : d.regalo ? 'El cupón' : 'El código'} no se suma con el ${pct} % del carrito: se aplica el que te da más descuento.` };
       if (gana) descuento = cent;
-    } else cupon = { codigo: cod, valido: false, aviso: r.avisos[0] || `No encontramos el código ${cod}. Revisa que esté bien escrito.` };
+    }
+    // Lo escrito en «descuento» no sirvió como descuento (y no era un código de referido): por qué
+    if (cod && d?.tipo !== 'codigo' && !referido?.movido) codigoAviso = otroAviso || `No encontramos el código ${cod}. Revisa que esté bien escrito.`;
+    else if (cod && d?.tipo === 'codigo' && otroAviso) codigoAviso = otroAviso;
   }
   const [susc, sug, ingles] = await Promise.all([resolverSuscripciones(env, subs), items.length ? sugerencias(env, apps) : [], items.length ? sugerirIngles(env, apps, items.length) : null]);
   const legales = [...new Map([...items.map(x => x.app), ...subs.flatMap(x => x.cubre)].filter(a => LEGAL[a]).map(a => [LEGAL[a][1], { nombre: LEGAL[a][0], url: LEGAL[a][1] }])).values()];
-  return json({ items, fuera, quitados, subtotal, pct: cupon?.gana ? 0 : pct, descuento, total: subtotal - descuento, cupon,
+  return json({ items, fuera, quitados, subtotal, pct: cupon?.gana ? 0 : pct, descuento, total: subtotal - descuento, cupon, referido, codigo_aviso: codigoAviso,
     siguiente: !items.length || items.length >= 3 || cupon?.gana ? null : { faltan: items.length >= 2 ? 1 : 2 - items.length, pct: items.length >= 2 ? CARRITO.tres : CARRITO.dos },
     sugerencias: ingles ? sug.filter(x => x.app !== 'simulador-ingles') : sug, ingles, suscripciones: susc, legales },
     200, { 'cache-control': 'no-store' });
@@ -200,7 +210,9 @@ export async function apiCarrito(env, url) {
 // ---------- página /tienda/carrito/ ----------
 // Lo de pago único y las suscripciones en cajas separadas; un solo formulario con los datos y un botón por cobro. Al pagar,
 // /tienda/gracias quita del carrito solo lo pagado (sessionStorage vorka_carrito_pago = los slugs) y ofrece seguir.
+const AYUDA_REFERIDO = 'Si alguien te recomendó, escribe su código: así recibe su bonificación aunque uses un descuento.';
 const SCRIPT_PAGINA = `(function(){
+var AYUDA_REF=${JSON.stringify(AYUDA_REFERIDO)};
 var K='vorka_carrito',D='vorka_carrito_datos',raiz=document.getElementById('car'),f=document.getElementById('car-form'),err=document.getElementById('car-error');
 function lee(){try{var v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
 function guarda(v){try{localStorage.setItem(K,JSON.stringify(v));}catch(e){}document.dispatchEvent(new Event('vorka:carrito'));}
@@ -213,17 +225,24 @@ try{var dd=JSON.parse(localStorage.getItem(D)||'null');if(dd){f.nombre.value=dd.
 // el cupón de la liga ?cupon= (guardado 30 días al abrirla en cualquier página de la tienda) ya viene puesto
 var guardado=false;try{var gu=JSON.parse(localStorage.getItem('vorka_cupon')||'null');if(gu&&gu.c&&Date.now()-gu.t<30*864e5){f.codigo.value=gu.c;guardado=true;}}catch(x){}
 var tc;f.codigo.addEventListener('input',function(){guardado=false;clearTimeout(tc);tc=setTimeout(pinta,450);});
+f.referido.addEventListener('input',function(){clearTimeout(tc);tc=setTimeout(pinta,450);});
 var datos=null;
 function pinta(){var v=lee();if(!v.length){raiz.className='car vacio';f.hidden=true;sug([]);return;}
- var cv=f.codigo.value.trim();
- fetch('/api/carrito?s='+encodeURIComponent(v.map(function(x){return x.s;}).join(','))+(cv?'&c='+encodeURIComponent(cv):'')).then(function(r){return r.json();}).then(function(d){
-  var K2=d.cupon;if(K2&&!K2.valido&&guardado){try{localStorage.removeItem('vorka_cupon');}catch(x){}guardado=false;f.codigo.value='';return pinta();}
+ var cv=f.codigo.value.trim(),rv=f.referido.value.trim();
+ fetch('/api/carrito?s='+encodeURIComponent(v.map(function(x){return x.s;}).join(','))+(cv?'&c='+encodeURIComponent(cv):'')+(rv?'&r='+encodeURIComponent(rv):''),{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){
+  var K2=d.cupon,R=d.referido;if(d.codigo_aviso&&cv&&guardado&&!(K2&&K2.codigo===cv.toUpperCase())){try{localStorage.removeItem('vorka_cupon');}catch(x){}guardado=false;f.codigo.value='';return pinta();}
+  // un código de referido escrito en «descuento» se pasa a su campo; el de la liga ya sale puesto
+  if(R&&R.movido&&!rv){f.referido.value=cv;f.codigo.value='';return pinta();}
+  if(R&&R.de==='liga'&&R.codigo&&!rv)f.referido.value=R.codigo;
   datos=d;var cm=$('car-cod-msj');cm.textContent='';cm.className='t-desc';
-  if(K2){if(K2.valido){var bb=document.createElement('b');bb.textContent=(K2.gana?'Descuento aplicado: ':'')+K2.texto+(K2.gana?' ✓':'');cm.appendChild(bb);if(K2.gana)cm.classList.add('t-desc-ok');}if(K2.aviso){cm.appendChild(document.createTextNode((K2.valido?' ':'')+K2.aviso));if(!K2.valido)cm.classList.add('t-desc-aviso');}}
+  if(K2&&(!K2.referido||!cv)){var bb=document.createElement('b');bb.textContent=(K2.gana?'Descuento aplicado: ':'')+K2.texto+(K2.gana?' ✓':'');cm.appendChild(bb);if(K2.gana)cm.classList.add('t-desc-ok');if(K2.aviso)cm.appendChild(document.createTextNode(' '+K2.aviso));}
+  if(d.codigo_aviso){cm.className='t-desc t-desc-aviso';cm.insertBefore(document.createTextNode(d.codigo_aviso+' '),cm.firstChild);}
+  var rm=$('car-ref-msj');rm.className='t-desc';rm.textContent='';
+  if(R&&R.aviso){rm.classList.add('t-desc-aviso');rm.textContent=R.aviso;}else if(R&&R.valido){var rb=document.createElement('b');rb.textContent='Código de referido aplicado ✓';rm.appendChild(rb);rm.classList.add('t-desc-ok');rm.appendChild(document.createTextNode(' Quien te recomendó recibe su bonificación.'));}else rm.textContent=AYUDA_REF;
   var fuera=(d.fuera||[]).concat(d.quitados||[]);if(fuera.length)guarda(v.filter(function(x){return fuera.indexOf(x.s)<0;}));
   var S=d.suscripciones,hay=d.items.length||S;raiz.className='car'+(hay?'':' vacio');f.hidden=!hay;
   $('car-unico').hidden=!d.items.length;$('car-lista').innerHTML=d.items.map(function(x){return fila(x,pesos(x.precio));}).join('');
-  var r='';if(d.items.length){if(K2&&K2.gana)r+='<div class="car-fila"><span>Subtotal</span><span class="num">'+pesos(d.subtotal)+'</span></div><div class="car-fila car-ok"><span>Cupón '+e(K2.codigo)+'</span><span class="num">−'+pesos(d.descuento)+'</span></div>';
+  var r='';if(d.items.length){if(K2&&K2.gana)r+='<div class="car-fila"><span>Subtotal</span><span class="num">'+pesos(d.subtotal)+'</span></div><div class="car-fila car-ok"><span>'+e(K2.etiqueta)+'</span><span class="num">−'+pesos(d.descuento)+'</span></div>';
    if(d.pct)r+='<div class="car-fila"><span>Subtotal</span><span class="num">'+pesos(d.subtotal)+'</span></div><div class="car-fila car-ok"><span>'+d.pct+' % menos por llevar '+d.items.length+'</span><span class="num">−'+pesos(d.descuento)+'</span></div>';
    r+='<div class="car-fila car-total"><span>Total</span><b class="num">'+pesos(d.total)+' <small>MXN</small></b></div>';
    if(d.siguiente)r+='<p class="car-tip">Suma '+(d.siguiente.faltan===1?'1 producto más':d.siguiente.faltan+' productos')+' y te descontamos '+d.siguiente.pct+' %.</p>';}
@@ -258,7 +277,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();err.hidden=true;if(
  if(!f.terminos.checked)return mal('Acepta los términos para seguir.');
  try{localStorage.setItem(D,JSON.stringify({n:f.nombre.value.trim(),e:f.email.value.trim()}));}catch(x){}
  var unico=b.dataset.pago==='unico',txt=b.innerHTML;b.disabled=true;b.textContent='Abriendo el pago…';
- var c=unico?{carrito:true,items:datos.items.map(function(x){return {slug:x.slug,cantidad:1};}),codigo:f.codigo.value||''}:{slug:b.dataset.pago};
+ var c=unico?{carrito:true,items:datos.items.map(function(x){return {slug:x.slug,cantidad:1};}),codigo:f.codigo.value||'',referido:f.referido.value||''}:{slug:b.dataset.pago,referido:f.referido.value||''};
  c.nombre=f.nombre.value.trim();c.email=f.email.value.trim();c.terminos=true;
  var pagados=unico?datos.items.map(function(x){return x.slug;}):b.dataset.paga.split(',');
  fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(c)})
@@ -292,6 +311,7 @@ const CSS_PAGINA = `<style>
 .car-sug li div{min-width:0;display:grid}.car-sug li a{color:inherit;text-decoration:none}.car-sug li b{font-size:14.5px;line-height:1.3}.car-sug li span{font-size:13.5px;color:var(--fg-2)}
 #car-form{background:none;border:0;padding:0;box-shadow:none;margin:0!important}
 #car-btns{display:grid;gap:10px;margin-top:4px}#car-btns .btn{width:100%;justify-content:center}
+#car-cod{display:grid;gap:16px}
 .car-varios{margin:10px 0 0;font-size:13.5px;color:var(--fg-2);text-align:center}
 </style>`;
 
@@ -315,7 +335,8 @@ export async function paginaCarrito(env) {
         <form class="t-form" id="car-form" novalidate hidden>
           <div class="t-campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></div>
           <div class="t-campo"><label for="email">Correo</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"><small class="t-ayuda">Aquí te llega todo. Si ya probaste una app, usa ese correo.</small></div>
-          <div class="t-campo" id="car-cod"><label for="codigo">Código de descuento <small>(opcional)</small></label><input id="codigo" name="codigo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="t-desc" id="car-cod-msj" role="status" aria-live="polite"></p></div>
+          <div id="car-cod"><div class="t-campo"><label for="codigo">Código de descuento <small>(opcional)</small></label><input id="codigo" name="codigo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej. NAVIDAD15"><p class="t-desc" id="car-cod-msj" role="status" aria-live="polite"></p></div>
+          <div class="t-campo"><label for="referido">Código de referido <small>(opcional)</small></label><input id="referido" name="referido" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="El código de quien te recomendó"><p class="t-desc" id="car-ref-msj" role="status" aria-live="polite">${AYUDA_REFERIDO}</p></div></div>
           <label class="t-casilla"><input type="checkbox" name="terminos" value="on" required><span>Acepto los <a href="/legal/terminos/" target="_blank">términos</a><span id="car-leg"></span> y el <a href="/privacidad/" target="_blank">aviso de privacidad</a>.</span></label>
           <p class="t-error" id="car-error" role="alert" hidden></p>
           <div id="car-btns"></div>

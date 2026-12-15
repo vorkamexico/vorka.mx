@@ -863,6 +863,17 @@ const e=document.querySelector('[data-espera]');if(e){let s=+e.dataset.espera;co
     const it = (k, href, txt, extra = '') => `<a href="${href}"${tab === k ? ' aria-current="page"' : ''}${extra}>${svgTab(soloLiga && k === 'estudiar' ? 'candado' : k)}<span>${txt}</span></a>`;
     return `<nav class="sim-tabs" aria-label="Secciones de tu simulador">${it('estudiar', soloLiga ? `${RUTA}/?plan=paquete#comprar` : `${RUTA}/`, 'Estudiar', soloLiga ? ' title="Los simulacros vienen con el simulador completo"' : '')}${it('jugar', `${RUTA}/liga/`, 'Jugar')}${it('comunidad', `${RUTA}/liga/comunidad/`, 'Comunidad')}</nav>`;
   }
+  // Estudiar, Jugar y Comunidad son páginas aparte: Chrome (Android) empieza a cargar la pestaña al poner el dedo encima, así
+  // que al soltar ya está lista. Safari lo ignora sin romper nada.
+  const precargaTabs = n => `<script type="speculationrules" nonce="${n}">{"prerender":[{"where":{"selector_matches":".sim-tabs a:not([aria-current])"},"eagerness":"conservative"}]}</script>`;
+  // Botones que se sienten botones: al poner el dedo se hunden ese mismo cuadro (clase .apretado), sin esperar al «click» ni
+  // a :active (que en iPhone casi no se nota). En la barra de abajo la pestaña tocada se marca de inmediato.
+  const TOQUE_JS = "(function(){var Q='button,a[href],summary,[role=button],label,.sim-opc,.lg-ops button',a=null;function suelta(){if(a){var x=a;a=null;setTimeout(function(){x.classList.remove('apretado')},90)}}" +
+    "document.addEventListener('pointerdown',function(e){if(e.button)return;var b=e.target.closest&&e.target.closest(Q);if(!b||b.disabled)return;suelta();a=b;b.classList.add('apretado');" +
+    "var t=b.closest('.sim-tabs a');if(t&&!t.hasAttribute('aria-current')){[].forEach.call(document.querySelectorAll('.sim-tabs a'),function(x){x.classList.toggle('yendo',x===t)})}},true);" +
+    "['pointerup','pointercancel','dragstart'].forEach(function(n){document.addEventListener(n,suelta,true)});document.addEventListener('scroll',suelta,{passive:true,capture:true});" +
+    "window.addEventListener('pageshow',function(){[].forEach.call(document.querySelectorAll('.sim-tabs a.yendo'),function(x){x.classList.remove('yendo')})})})();";
+  const toqueScript = n => `<script nonce="${n}">${TOQUE_JS}</script>`;
   // Pantallas de la app que no son los simulacros (Jugar y Comunidad): mismo encabezado, misma barra de abajo, instalable
   function paginaApp({ titulo, cuerpo, head = '', script = '', scriptSrc = '', tab, soloLiga = false }) {
     const n = nonce(), cab = seguridad(n);
@@ -894,12 +905,12 @@ ${head}
 </header>
 <main id="app" class="sim-main" tabindex="-1">${cuerpo}</main>
 <footer class="sim-pie"><a href="https://vorka.mx/" target="_blank" rel="noopener">Powered by <b>vorka.mx</b></a></footer>
-${navApp(tab, soloLiga)}
+${navApp(tab, soloLiga)}${precargaTabs(n)}${toqueScript(n)}
 ${script ? `<script nonce="${n}">${script}</script>` : ''}
 ${scriptSrc ? `<script src="${scriptSrc}" defer></script>` : ''}
 </body>
 </html>`;
-    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...cab } });
+    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-sim-app': '1', ...cab } });
   }
 
   function appShell(a, resena = false, siguiente = null) {
@@ -940,12 +951,12 @@ ${resena ? `<a class="sim-resena" href="${RUTA}/resena"><span>¿Te está sirvien
   <div class="sim-cargando"><span class="sim-giro" aria-hidden="true"></span>Preparando tu simulador…</div>
 </main>
 <footer class="sim-pie"><a href="https://vorka.mx/" target="_blank" rel="noopener">Powered by <b>vorka.mx</b></a></footer>
-${navApp('estudiar')}
+${navApp('estudiar')}${precargaTabs(n)}${toqueScript(n)}
 <script nonce="${n}">window.SIM = ${JSON.stringify({ nombre: a.orden.nombre.split(' ')[0], app: APP, ruta: RUTA, os: OS, bv: bancoRes().v, logo: LOGO, check: CHECK, flecha: FLECHA, icono: iconoDe(APP, 'icono-192'), color: colorDe(APP) }).replace(/</g, '\\u003c')};</script>
 <script src="${RUTA}/app.js?v=${V_JS}" defer></script>
 </body>
 </html>`;
-    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...cab } });
+    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-sim-app': '1', ...cab } });
   }
 
   return { APP, RUTA, COOKIE, BANCO, nombre: c.nombre, titulo: c.titulo, planes: c.planes, slugIntento: c.slugIntento, slugExamen: c.slugExamen,

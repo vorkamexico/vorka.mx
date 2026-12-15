@@ -286,7 +286,43 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     const e = await estado(cookies[0]);
     expect(e).toMatchObject({ division: 2, xp: 0, grupo: [] });   // semana nueva, desde cero
     await jugar(cookies[0]);
-    expect(await estado(cookies[0])).toMatchObject({ division: 2, divisionNombre: LIGA.divisiones[1], ambito: 'simulador-paa' });
+    // Con menos de LIGA.todosJuntos jugadores, todos siguen en el mismo grupo: cada quien con su división
+    const e2 = await estado(cookies[0]);
+    expect(e2).toMatchObject({ division: 2, divisionNombre: LIGA.divisiones[1], ambito: 'general' });
+    await jugar(cookies[1]);
+    const e3 = await estado(cookies[1]);
+    expect([1, 2]).toContain(e3.division);   // en un grupo de 10 suben 2: puede haber subido o no
+    expect(e3.grupo.map(f => f.yo)).toContain(true);
+    expect(e3.grupo.length).toBe(2);   // el de la división 2 y el de la 1, en el mismo grupo
+  });
+
+  it('todos juntos: en el grupo mixto nadie baja y cada quien sube desde su división', () => {
+    const g = cerrarGrupo([{ xp: 300, division: 2 }, { xp: 200, division: LIGA.divisiones.length }, { xp: 100, division: 1 }, { xp: 50, division: 3 }, { xp: 10, division: 1 }], 0);
+    expect(g.map(f => f.resultado)).toEqual(['sube', 'queda', 'queda', 'queda', 'queda']);
+    expect(g.map(f => f.siguiente)).toEqual([3, LIGA.divisiones.length, 1, 3, 1]);
+  });
+
+  it('quien tiene dos simuladores sale una vez en su grupo, con la XP sumada, y al cerrar cuenta como una persona', async () => {
+    const dos = async app => { const o = await crearOrden(env, { items: [{ slug: app === 'simulador-paa' ? app : `${app}-paquete` }], email: 'dos@mail.com', nombre: 'Dora Sanz' });
+      await aplicarPago(env, o.id, { resultado: 'aprobado', monto_centavos: o.monto_centavos ?? 24900, moneda: 'MXN', metodo_pago: 'card' });
+      return (await cookieAcceso(env, o.id, Date.now() + 30 * 864e5, app)).split(';')[0]; };
+    const paa = await dos('simulador-paa'), unam = await dos('simulador-unam'), otro = await comprar('Beto Ruiz'), otra = await comprar('Ceci Paz');
+    await jugar(paa); await jugar(unam, { app: 'simulador-unam' }); await jugar(otro, { bien: i => i % 2 === 0 }); await jugar(otra, { bien: i => i < 2 });
+    const e = await estado(unam, 'simulador-unam');
+    const yo = e.grupo.filter(f => f.yo);
+    expect(yo.length).toBe(1);
+    expect(e.grupo.filter(f => f.n === yo[0].n).length).toBe(1);
+    const filas = env.DB.raw.prepare("SELECT xp, grupo_id FROM liga_semanas WHERE app IN ('simulador-paa','simulador-unam') AND jugador_id = (SELECT jugador_id FROM liga_semanas GROUP BY jugador_id HAVING COUNT(*) = 2)").all();
+    expect(new Set(filas.map(f => f.grupo_id)).size).toBe(1);
+    expect(yo[0].xp).toBe(filas[0].xp + filas[1].xp);
+    expect(e.xp).toBe(yo[0].xp);
+    expect(yo[0].ex).toContain(',');
+    expect(e.grupo.length).toBe(3);
+    ahora = Date.parse('2026-12-14T06:30:00Z'); vi.setSystemTime(ahora);
+    await cerrarLigas(env, ahora);
+    const cierre = env.DB.raw.prepare("SELECT jugador_id, lugar, resultado FROM liga_semanas WHERE semana = '2026-12-07' ORDER BY lugar").all();
+    const lugares = [...new Set(cierre.map(f => f.lugar))];
+    expect(lugares).toEqual([1, 2, 3]);   // 4 filas, 3 personas
   });
 
   it('grupos de 10 y «Cerca de ti»: 10 filas alrededor de la tuya, sin decir cuántos son', async () => {
@@ -307,6 +343,12 @@ describe('la liga de punta a punta (solo con el simulador)', () => {
     const l = await (await pedir('/api/liga/lugar', { app: 'simulador-paa' }, cookies[13])).json();
     expect(l).toMatchObject({ lugar: yo.k, xp: yo.xp });
     expect(JSON.stringify(l)).not.toMatch(/total|de \d+/);
+    // …con quién va arriba (los 3 primeros), tu fila y quién viene detrás, para el ranking a la vista del inicio
+    expect(l.top.map(f => f.k)).toEqual([1, 2, 3]);
+    expect(l.yo).toMatchObject({ k: yo.k, xp: yo.xp, yo: true });
+    const detras = e.todos.find(x => x.k === yo.k + 1);
+    expect(l.abajo ? l.abajo.n : null).toBe(detras ? detras.n : null);
+    expect(Object.keys(l.top[0]).sort()).toEqual(['k', 'n', 'xp', 'yo']);   // sin correos ni ids
     // Al terminar una ronda te dice tu lugar nuevo
     const { fin } = await jugar(cookies[0], { cuantas: 10, seg: 8, terminar: true });
     expect(fin.manada.lugar).toBeGreaterThanOrEqual(1);

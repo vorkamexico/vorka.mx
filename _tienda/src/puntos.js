@@ -23,12 +23,13 @@ import { pagina, aviso, esc } from './paginas.js';
 import { FLECHA } from './marco.generado.js';
 import { enviar, marco, boton, P } from './correo.js';
 import { dentroDelLimite, VENDIBLE, productoPorSlug } from './modelo.js';
-import { resolverDescuento, afiliado, normalizar, duracionDe, PCT_REFERIDO, lineaCompra, enAlcance } from './descuentos.js';
+import { resolverDescuento, afiliado, normalizar, duracionDe, PCT_REFERIDO, lineaCompra, enAlcance, descuentoProtegido } from './descuentos.js';
 import { suscripcionDe, suscripcionDeOrden } from './suscripciones.js';
 import { avisar, rutasPush } from './puntos-push.js';
 import { COBRO_MINIMO, NIVELES, PCT_EXTRA, PCT_TOPE, FACTOR_EQUIPO, FACTURAS_SUSCRIPCION, PCT_RECURRENTE, MODOS_SUSCRIPCION, MINIMO_RETIRO, RETENCION_DIAS, nivelDe, pctPara, semestreMx, objetivoMeta, LOGROS, diaMx, inicioDiaMx, sumarDias, nombrePublico } from './puntos-reglas.js';
 import { paginaApp, paginaEntrarApp, paginaPrograma, SW, manifiesto, icono } from './puntos-app.js';
 import { pedirRetiro, datosRetiro } from './puntos-retiros.js';
+import { cambiarCodigo, DIAS_CAMBIO } from './codigo-publico.js';
 import { alGanarVenta, alGanarRenovacion, redAlReembolsar, fijarPatrocinadorAlta, datosEmbajador, invitadorDe } from './embajadores.js';
 import { paginaUnete, paginaEmbajadores, vistasEmbajador } from './embajadores-app.js';
 import { paginaCatalogo, itemsCatalogo, mensajeCatalogo, ligaCatalogo } from './catalogo-compartir.js';
@@ -202,14 +203,19 @@ export async function modoSuscripcion(env, email, nuevo = null) {
   return { ok: true, modo: c.modo_suscripcion, equipo: c.equipo === 1, pct_recurrente: PCT_RECURRENTE };
 }
 
-// Base de una orden: lo efectivamente cobrado de productos de Vorka (neto de descuentos, IVA incluido, antes de la
-// comisión de Stripe). Si la orden mezcla productos de creadores, se prorratea. Los de creadores no dan puntos.
+// Base de una orden: lo cobrado de productos de Vorka (IVA incluido, antes de la comisión de Stripe). Si el descuento es
+// de Vorka (descuentoProtegido: códigos, carrito, paquete, 5 % por recomendación) se suma de vuelta: quien recomendó gana
+// sobre el precio sin ese descuento (decisión del dueño, 14-dic-2026). Lo pagado con puntos y los cupones de regalo no se
+// suman. Si la orden mezcla productos de creadores, se prorratea. Los de creadores no dan puntos.
 export async function baseDeOrden(env, o) {
   const items = await all(env, 'SELECT precio_centavos, cantidad, creador_id FROM order_items WHERE order_id = ?', o.id);
   const total = items.reduce((t, i) => t + i.precio_centavos * i.cantidad, 0);
   const propia = items.filter(i => !i.creador_id).reduce((t, i) => t + i.precio_centavos * i.cantidad, 0);
   if (!propia || !total) return 0;
-  return propia === total ? o.monto_centavos : Math.round(o.monto_centavos * propia / total);
+  // El descuento de Vorka solo cae en lo de Vorka (los creadores no llevan descuento): se suma completo a la parte propia
+  const extra = descuentoProtegido(o) ? Math.max(0, o.descuento_codigo_centavos || 0) : 0;
+  const sinDesc = o.monto_centavos + extra;
+  return Math.min(propia, propia === total ? sinDesc : Math.round(sinDesc * propia / total));
 }
 
 // Inserta un 'ganado' de forma atómica: el número de ventas vigentes del semestre (y con él el %) se cuenta dentro del
@@ -243,15 +249,18 @@ export async function puntosFactura(env, f, sub) {
   if (f.billing_reason === 'subscription_create') return null;   // la factura 1 es la compra: ya dio puntos con la orden
   const orderId = sub?.metadata?.order_id;
   if (!orderId) return null;
-  const o = await one(env, "SELECT o.id, o.email, o.ref_modo, a.email ref_email, a.tipo ref_tipo, (SELECT nombre FROM order_items WHERE order_id = o.id ORDER BY id LIMIT 1) producto FROM orders o JOIN affiliates a ON a.code = o.ref_code WHERE o.id = ?", orderId);
+  const o = await one(env, "SELECT o.id, o.email, o.ref_modo, o.monto_centavos, o.descuento_centavos, o.descuento_codigo, o.descuento_codigo_centavos, a.email ref_email, a.tipo ref_tipo, (SELECT nombre FROM order_items WHERE order_id = o.id ORDER BY id LIMIT 1) producto FROM orders o JOIN affiliates a ON a.code = o.ref_code WHERE o.id = ?", orderId);
   if (!o || o.ref_tipo !== 'puntos' || !o.ref_email || mismoCorreo(o.ref_email, o.email)) return null;
+  // Renovación con un descuento de Vorka que sigue (FUNDADOR30 los primeros meses): la base es el precio de la factura
+  // antes del descuento (subtotal), igual que en el primer pago (baseDeOrden). Nunca más del doble de lo cobrado (tope 50 %).
+  const base = descuentoProtegido(o) && Number.isInteger(f.subtotal) && f.subtotal > f.amount_paid ? Math.min(f.subtotal, f.amount_paid * 2) : f.amount_paid;
   const previas = (await one(env, "SELECT COUNT(*) n FROM puntos_movimientos WHERE suscripcion_id = ? AND tipo = 'ganado' AND clave != ?", sub.id, `factura:${f.id}`)).n;
   const numero = 2 + previas;
   const pagadaF = f.status_transitions?.paid_at ? new Date(f.status_transitions.paid_at * 1000).toISOString() : new Date().toISOString();
   // % fijo en cada renovación: el acuerdo particular de la cuenta (puntos_cuentas.pct_renovacion, sin límite de facturas)
   // o el 5 % recurrente del equipo
   const fija = async (pctFijo, sufijo) => {
-    const rr = await insertarGanado(env, { email: o.ref_email, clave: `factura:${f.id}`, suscripcion_id: sub.id, base: f.amount_paid, pagada: pagadaF, pctFijo,
+    const rr = await insertarGanado(env, { email: o.ref_email, clave: `factura:${f.id}`, suscripcion_id: sub.id, base, pagada: pagadaF, pctFijo,
       nota: `${o.producto || 'Suscripción'} · pago ${numero} · ${pctFijo} % ${sufijo}` });
     const g = await one(env, 'SELECT * FROM puntos_movimientos WHERE clave = ?', `factura:${f.id}`);
     if (rr.meta.changes) await despuesDeGanar(env, o.ref_email, { puntos: g.puntos, pct: g.pct, mult: 1, producto: o.producto, orderId: `factura:${f.id}`, renovacion: true });
@@ -267,7 +276,7 @@ export async function puntosFactura(env, f, sub) {
   if (o.ref_modo === 'unico') return null;
   if (o.ref_modo === 'recurrente') return cta?.equipo === 1 ? fija(PCT_RECURRENTE, 'recurrente') : null;
   if (numero > FACTURAS_SUSCRIPCION) return null;
-  const r = await insertarGanado(env, { email: o.ref_email, clave: `factura:${f.id}`, suscripcion_id: sub.id, base: f.amount_paid, extra: false, pagada: pagadaF,
+  const r = await insertarGanado(env, { email: o.ref_email, clave: `factura:${f.id}`, suscripcion_id: sub.id, base, extra: false, pagada: pagadaF,
     nota: `${o.producto || 'Suscripción'} · pago ${numero} de ${FACTURAS_SUSCRIPCION}` });
   const g = await one(env, 'SELECT * FROM puntos_movimientos WHERE clave = ?', `factura:${f.id}`);
   if (r.meta.changes) await despuesDeGanar(env, o.ref_email, { puntos: g.puntos, pct: g.pct, mult: 1, producto: o.producto, orderId: `factura:${f.id}`, renovacion: true });
@@ -584,7 +593,7 @@ export async function datosApp(env, email) {
   const code = await codigoDe(env, email);
   await run(env, 'INSERT OR IGNORE INTO puntos_cuentas (email) VALUES (?)', email);
   const cuenta = await one(env, 'SELECT * FROM puntos_cuentas WHERE email = ?', email);
-  const af = await one(env, "SELECT nombre, publico FROM affiliates WHERE code = ?", code);
+  const af = await one(env, "SELECT nombre, publico, publico_cambiado_at FROM affiliates WHERE code = ?", code);
   const saldo = await saldoDe(env, email);
   const ventas = await ventasDe(env, email);   // de por vida (logros)
   const ahora = await nivelActual(env, email);  // del semestre (nivel y %)
@@ -616,7 +625,10 @@ export async function datosApp(env, email) {
   };
   const top = await topDelMes(env);
   return {
-    email, code: af?.publico || code, nombre: cuenta.nombre || af?.nombre || email.split('@')[0], nombre_ranking: cuenta.nombre || '', ranking: !!cuenta.ranking,
+    email, code: af?.publico || code, nombre: cuenta.nombre || af?.nombre || email.split('@')[0],
+    // Cambiar mi código: una vez cada DIAS_CAMBIO días (desde aquí o desde Vorka OS › Mi credencial); los anteriores siguen sirviendo
+    codigo_cambio: (() => { const prox = af?.publico_cambiado_at ? new Date(Date.parse(af.publico_cambiado_at) + DIAS_CAMBIO * 864e5) : null;
+      return { dias: DIAS_CAMBIO, desde: prox && prox > new Date() ? prox.toISOString().slice(0, 10) : null }; })(), nombre_ranking: cuenta.nombre || '', ranking: !!cuenta.ranking,
     saldo, ventas, ventas_semestre: ahora.ventas, nivel: ahora.nivel, pct: ahora.pct, semestre: ahora.semestre, semana, productos, compartir: compartibles(todos), dobles: await doblesDe(env, email),
     meta: meta && { id: meta.id, nombre: meta.nombre, precio_centavos: meta.precio_centavos, objetivo: objetivoMeta(meta.precio_centavos) },
     movimientos, notificaciones, no_leidas: notificaciones.filter(x => !x.leida_at).length, sugerencias, push,
@@ -649,6 +661,12 @@ async function accion(req, env, url, email) {
     if (ranking && !nom) return fail('Escribe tu nombre para aparecer en el Top del mes.');
     await run(env, 'INSERT INTO puntos_cuentas (email, nombre, ranking) VALUES (?, ?, ?) ON CONFLICT(email) DO UPDATE SET nombre = excluded.nombre, ranking = excluded.ranking', email, nom || null, ranking ? 1 : 0);
     return json({ ok: true, ranking, nombre_publico: nombrePublico(nom) });
+  }
+  // Cambiar mi código (el que comparto): una vez cada 30 días; los anteriores y sus ligas/QR siguen sirviendo
+  if (p === '/api/puntos/mi-codigo') {
+    if (!(await dentroDelLimite(env, `puntos:codigo-cambio:${await sha256(email)}`, 10, 3600))) return fail('Demasiados intentos. Espera unos minutos.', 429);
+    try { const r = await cambiarCodigo(env, email, String(b.codigo || '').slice(0, 20)); return json({ ok: true, code: r.code, antes: r.antes }); }
+    catch (e) { return fail(e.message || 'No se pudo cambiar el código.'); }
   }
   if (p === '/api/puntos/sugerir') {
     const idea = String(b.idea || '').trim().slice(0, 200), para = String(b.para_quien || '').trim().slice(0, 160), porque = String(b.por_que || '').trim().slice(0, 600);
@@ -767,30 +785,30 @@ export async function rutasPuntos(req, env, url) {
     const nl = await one(env, 'SELECT COUNT(*) n FROM puntos_notificaciones WHERE email = ? AND leida_at IS NULL', c.email);
     return json({ cuenta: true, ...(await saldoDe(env, c.email)), no_leidas: nl.n }, 200, NO_CACHE);
   }
-  // ¿Qué hace este código en esta compra? (formulario de compra; con límite por IP para que no se puedan adivinar)
-  // ?c= lo escrito (código de descuento o de quien recomendó) · ?slug= el producto o plan elegido (para saber si aplica).
-  // Sin ?c= responde con el de la liga (cookie vorka_ref), para mostrarlo ya aplicado. Nunca dice quién recomendó.
-  // { valido, codigo, tipo: 'codigo' | 'referido', texto: el descuento que se aplica y por qué, aviso: por qué no aplica }
+  // ¿Qué hacen los códigos en esta compra? (formulario de compra; con límite por IP para que no se puedan adivinar)
+  // ?c= el «Código de descuento» · ?r= el «Código de referido» · ?slug= el producto o plan elegido (para saber si aplica).
+  // Sin ?r= usa el de la liga (cookie vorka_ref) y lo devuelve en referido.codigo para prellenar el campo. Nunca dice quién
+  // recomendó. { valido, codigo, tipo, texto: el descuento que se aplica, aviso, descuento: para el «Pagas hoy»,
+  //   referido: { codigo, valido, de: 'escrito' | 'liga', propio, aviso } }
   if (p === '/api/puntos/liga' && M === 'GET') {
     const ipq = req.headers.get('cf-connecting-ip') || 'local';
     if (!(await dentroDelLimite(env, `puntos:liga:${await sha256(ipq)}`, 30, 600))) return fail('Demasiados intentos. Espera unos minutos.', 429);
     const deCookie = (req.headers.get('cookie') || '').split(';').map(s => s.trim().split('=')).find(([k]) => k === 'vorka_ref')?.[1] || '';
     const liga = decodeURIComponent(deCookie);
-    const escrito = url.searchParams.has('c') ? normalizar(url.searchParams.get('c')).slice(0, 40) : null;
+    const leer = k => { const v = url.searchParams.has(k) ? normalizar(url.searchParams.get(k)).slice(0, 40) : ''; return v || null; };
+    const escrito = leer('c'), referido = leer('r');
     const slug = String(url.searchParams.get('slug') || '').trim().toLowerCase();
     const prod = /^[a-z0-9-]{1,80}$/.test(slug) ? await productoPorSlug(env, slug) : null;
     const s = suscripcionDe(prod);
     const sus = s && !prod.contenido.complemento ? { intervalo: s.intervalo === 'year' ? 'year' : 'month', app: prod.contenido.acceso?.app || null } : null;
     // El producto elegido como renglón: un cupón de regalo revisa su alcance y el mayor se decide en pesos
     const lineas = prod ? [lineaCompra(prod)] : null;
-    const r = await resolverDescuento(env, { escrito: escrito ?? liga, liga: escrito ? liga : null, sus, lineas });
+    const r = await resolverDescuento(env, { escrito, referido, liga, sus, lineas });
     // Los productos de creadores no llevan descuento (crearOrden lo calcula solo sobre lo de Vorka)
     if (prod?.creador_id) r.descuento = null;
-    const codigo = escrito ?? normalizar(liga);
-    // ¿Lo escrito sirvió? Es un código de descuento que aplica, o es de una persona de referidos
-    const esDesc = r.descuento?.tipo === 'codigo' && r.descuento.codigo === codigo;
-    // lo escrito puede ser un código público (alias): cuenta si apunta al mismo de quien recomendó
-    const esRef = !!r.ref && (r.ref === codigo || (await afiliado(env, codigo))?.code === r.ref);
+    // ¿Lo escrito en «descuento» sirvió? Es un código que aplica (o, si lo escribió ahí, el de quien recomendó)
+    const esDesc = r.descuento?.tipo === 'codigo';
+    const esRef = !esDesc && !!escrito && r.referido?.de === 'escrito' && r.referido.codigo === escrito && !!r.ref;
     const valido = esDesc || esRef;
     // descuento: lo que la página usa para su «Pagas hoy» (con el mismo cálculo que el servidor, centavosDescuento)
     // Cupón de regalo: monto (si es por monto) y slugs a los que aplica (línea o producto; null = todo), para que la página
@@ -799,11 +817,12 @@ export async function rutasPuntos(req, env, url) {
     const slugs = rg && rg.alcance !== 'tienda' && !sus ? (await all(env, 'SELECT id, slug, categoria, creador_id FROM products')).map(x => ({ ...x, linea: lineaDe(x) })).filter(x => enAlcance(rg, x)).map(x => x.slug) : null;
     const calc = r.descuento ? { pct: r.descuento.pct, ...(rg ? { monto: rg.monto || null, slugs } : {}), duracion: sus ? duracionDe(r.descuento) : null, meses: r.descuento.meses ?? null,
       etiqueta: r.descuento.tipo === 'referido' ? `${r.descuento.pct} % por recomendación` : rg ? 'cupón de regalo' : `${r.descuento.codigo}: ${r.descuento.pct} %` } : null;
-    if (!valido && !r.avisos.length) return json({ valido: false, ...(r.descuento ? { texto: r.descuento.texto, descuento: calc } : {}) }, 200, NO_CACHE);
-    // Gana un código de descuento sobre el 5 %: se dice que no se acumulan
+    // Gana un código de descuento sobre el 5 %: se dice que no se acumulan (quien recomendó guarda su bonificación igual)
     const nota = esDesc && r.ref ? ' (no se acumula con el 5 % por recomendación)' : '';
-    return json({ valido, codigo, tipo: esDesc ? 'codigo' : esRef ? 'referido' : null, texto: r.descuento ? r.descuento.texto + nota : null,
-      aviso: r.avisos[0] || null, de_liga: !escrito, descuento: calc }, 200, NO_CACHE);
+    const avisoDesc = r.avisos.find(a => a !== r.referido?.aviso) || null;
+    return json({ valido, codigo: escrito || (r.referido?.de === 'liga' ? r.referido.codigo : null), tipo: esDesc ? 'codigo' : esRef ? 'referido' : null,
+      texto: r.descuento ? r.descuento.texto + nota : null, aviso: escrito ? avisoDesc : null, de_liga: !escrito, descuento: calc,
+      referido: r.referido ? { codigo: r.referido.codigo, valido: r.referido.valido, de: r.referido.de, propio: r.referido.propio, aviso: r.referido.aviso || null } : null }, 200, NO_CACHE);
   }
   if (p === '/api/puntos/push/clave' && M === 'GET') {
     const c = await cuentaActual(req, env);

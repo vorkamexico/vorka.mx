@@ -3,7 +3,7 @@
 // /tienda/sitemap.xml → sitemap dinámico de la tienda
 // ?ref=CODIGO en cualquier página de la tienda guarda la cookie vorka_ref (30 días) si el afiliado existe y está activo
 // (y, si es una cuenta de Puntos Vorka, cuenta la visita).
-import { MARCAS, lineaMarca, colorDe, CSS_MARCA } from './marca-producto.js';
+import { MARCAS, lineaMarca, colorDe, CSS_MARCA, iconoApp } from './marca-producto.js';
 import { pesos } from './util.js';
 import { listarProductos, productoPorSlug, productoPorSlugAnterior, afiliadoActivo, registrarAnalitica } from './modelo.js';
 import { pagina, aviso, esc, ICONOS, WHATSAPP } from './paginas.js';
@@ -365,7 +365,7 @@ section.t-hero.v-hero.v-temp.v-navidad::after{content:"";display:block;position:
 .v-catalogo .t-card-img{border-radius:22px;overflow:hidden;background:var(--bg-2);aspect-ratio:4/3;display:block}
 .v-catalogo .t-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease,ease)}.v-catalogo .t-card:hover .t-card-img img{transform:scale(1.025)}
 .v-catalogo .t-card-ver{display:none}
-.v-catalogo .t-card-img{position:relative}.v-catalogo .t-card-img .t-card-cinta{position:absolute;inset:12px auto auto 12px;width:auto;height:auto;z-index:2;line-height:1.2;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:5px 11px;border-radius:999px;background:var(--acento);color:var(--sobre-acento);font-size:12.5px;font-weight:750;letter-spacing:.01em}
+.v-catalogo .t-card-t h3:has(.t-app-ico){display:flex;align-items:center;gap:10px}.t-app-ico{width:30px;height:30px;border-radius:8px;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.18)}.v-catalogo .t-card-img{position:relative}.v-catalogo .t-card-img .t-card-cinta{position:absolute;inset:12px auto auto 12px;width:auto;height:auto;z-index:2;line-height:1.2;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:5px 11px;border-radius:999px;background:var(--acento);color:var(--sobre-acento);font-size:12.5px;font-weight:750;letter-spacing:.01em}
 section.t-hero.v-hero.v-temp{padding-top:92px}.t-hero.v-hero .t-deco.papel,.t-hero.v-hero .t-deco.luces{top:8px}
 .v-catalogo .t-card-t{padding:0;display:grid;gap:6px}
 .v-catalogo .t-card-t .t-cat{display:none}
@@ -481,7 +481,7 @@ export async function paginaCatalogo(env, req, url) {
       <a class="t-card-img" href="${esc(v.url)}" tabindex="-1" aria-hidden="true">${portada(v.img)}<span class="t-card-ver">Ver detalles</span>${esVuelveVista(v) ? '<span class="t-card-cinta">Recomendado</span>' : ''}</a>
       <div class="t-card-t">
         <span class="t-cat">${esc(g.linea)}</span>
-        <h3><a href="${esc(v.url)}">${esc(v.nombre)}</a></h3>
+        <h3>${iconoApp(v.p?.contenido?.acceso?.app) ? `<img class="t-app-ico" src="${iconoApp(v.p.contenido.acceso.app)}" alt="" width="30" height="30" loading="lazy">` : ''}<a href="${esc(v.url)}">${esc(v.nombre)}</a></h3>
         <p>${esc(v.texto)}</p>
         <div class="t-card-pie"><b class="num">${(g.id === 'servicios' || esNegocio(v.p)) && !/desde/i.test(String(v.precio)) ? `Desde ${v.precio}` : v.precio}</b></div>
         ${g.id === 'servicios' || esNegocio(v.p) ? `<a class="btn blanco chico t-card-agregar t-card-wa" href="${esc(waServicio(v.nombre))}" target="_blank" rel="noopener">${ICO_WA}Escríbenos por WhatsApp</a>` : `${!agregable(v) && opcionesDe(v) ? `<button type="button" class="btn blanco chico t-card-agregar"${attrElige(v)}>Agregar al carrito</button>` : ''}

@@ -19,11 +19,11 @@ export const MARCAS = {
   'simulador-prepa-ug': ['#2B8A3E', 'Simulador prepa UG', 'Prepárate para el EXANI-I [de la prepa de la UG.]', ['Preguntas **distintas** en cada intento', '**5** áreas', '**160** reactivos en 4.5 h']],
   brindi: ['#8A2E4A', 'Brindi', 'Tu invitación digital, [lista en minutos.]', ['**7** diseños de autor', 'Para **todo** tipo de evento', 'Álbum de fotos con **QR**']],
   cupo: ['#8A2E4A', 'Brindi eventos', 'Tu evento o posada, con registro [y entrada con QR.]', ['**Gratis** hasta 30 personas', 'Cover **sin comisión**', 'Check-in con **QR**']],
-  brillo: ['#A3245E', 'Brillo', 'Tu salón en orden, [aunque no estés.]', ['Registro en **segundos**', 'Corte de caja **diario**', 'Prueba **7 días** gratis']],
-  agenda: ['#05785A', 'Agenda', 'Tus clientes reservan solos, [a cualquier hora.]', ['Confirmación **al instante**', 'Recordatorios **automáticos**', 'Prueba **7 días** gratis']],
-  vuelve: ['#6B2A85', 'Vuelve', 'Que tus clientes [vuelvan solos.]', ['**Sin** descargar app', 'Avisos **automáticos**', 'Prueba **7 días** gratis']],
-  cuentas: ['#0E6F78', 'Cuentas', 'Lo que prestas, [claro y en orden.]', ['Intereses **claros**', '**PDF** y Excel', 'Prueba **7 días** gratis']],
-  vende: ['#C2256F', 'Vende', 'Clientas, pedidos y cobros, [en orden.]', ['Ganancia **real**', '**WhatsApp** listo', '**Gratis** para empezar']],
+  brillo: ['#B4235A', 'Brillo', 'Tu salón en orden, [aunque no estés.]', ['Registro en **segundos**', 'Corte de caja **diario**', 'Prueba **7 días** gratis']],
+  agenda: ['#1F5A44', 'Agenda', 'Tus clientes reservan solos, [a cualquier hora.]', ['Confirmación **al instante**', 'Recordatorios **automáticos**', 'Prueba **7 días** gratis']],
+  vuelve: ['#141114', 'Vuelve', 'Que tus clientes [vuelvan solos.]', ['**Sin** descargar app', 'Avisos **automáticos**', 'Prueba **7 días** gratis']],
+  cuentas: ['#6B2A85', 'Cuentas', 'Lo que prestas, [claro y en orden.]', ['Intereses **claros**', '**PDF** y Excel', 'Prueba **7 días** gratis']],
+  vende: ['#A8285F', 'Vende', 'Clientas, pedidos y cobros, [en orden.]', ['Ganancia **real**', '**WhatsApp** listo', '**Gratis** para empezar']],
   'ruta-de-impacto': ['#4338CA', 'Ruta de Impacto', 'Tu proyecto social, [de la idea a la comunidad.]', ['**6** niveles + final', '**Tutor** con pistas', 'Pago único · **1 año**']],
   'test-vocacional': ['#5B1F7A', 'Test vocacional', 'Descubre [qué carreras van contigo.]', ['**48** preguntas', 'Perfil básico **gratis**', '**20** carreras afines']],
   'que-proyecto-social': ['#A8501F', '¿Qué proyecto social hago?', 'Tu proyecto social, [a tu medida.]', ['**14** preguntas · 4 min', 'De **5 a 8** proyectos', 'Versión **corta**']],
@@ -38,7 +38,10 @@ const negritas = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const titularHtml = t => { const [a, r = ''] = t.split('['), [m, z = ''] = r.split(']'); return `${esc(a)}${m ? `<em>${esc(m)}</em>` : ''}${esc(z)}`; };
 
 // La línea de marca, para usarla también fuera del hero (encabezados de compra, correos…)
-export const lineaMarca = (k, { h = 'p' } = {}) => `<${h} class="pm-marca"><span class="pm-v">${V}</span><b>${esc(MARCAS[k]?.[1] || '')}</b><small>by Vorka México</small></${h}>`;
+// Ícono propio de cada app (el mismo que sale en la pantalla de inicio del celular, PROPUESTAS/iconos-apps); los demás llevan la V
+export const ICONOS_APP = { vuelve: 1, vende: 1, cuentas: 1, clara: 1, agenda: 1, brillo: 1, 'brillo-paquete': 'brillo' };
+export const iconoApp = k => ICONOS_APP[k] ? `/assets/tienda/iconos/${ICONOS_APP[k] === 1 ? k : ICONOS_APP[k]}.png?v=1` : '';
+export const lineaMarca = (k, { h = 'p' } = {}) => `<${h} class="pm-marca">${iconoApp(k) ? `<img class="pm-ico" src="${iconoApp(k)}" alt="" width="40" height="40">` : `<span class="pm-v">${V}</span>`}<b>${esc(MARCAS[k]?.[1] || '')}</b><small>by Vorka México</small></${h}>`;
 
 /**
  * heroMarca(k, { apoyo, botones, antes, despues, nav, titular, datos, h1 }) → <section> de arriba de la página
@@ -63,7 +66,7 @@ export const CSS_MARCA = `
 @media(min-width:960px){.pm-g{grid-template-columns:1.1fr .9fr;gap:56px;padding-top:20px;padding-bottom:34px}}
 .pm-marca{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .4em;margin:0;font:750 22px/1.2 var(--font,Inter,sans-serif);letter-spacing:-.02em;color:var(--fg)}
 .pm-marca small{font-size:.66em;font-weight:600;color:var(--fg-2);letter-spacing:0;white-space:nowrap}
-.pm-v{display:inline-block;width:1.05em;height:1em;vertical-align:-.12em;color:var(--fg)}.pm-v svg{width:100%;height:100%;display:block}
+.pm-ico{width:40px;height:40px;border-radius:10px;align-self:center;margin-right:.15em;box-shadow:0 1px 3px rgba(0,0,0,.18)}.pm-v{display:inline-block;width:1.05em;height:1em;vertical-align:-.12em;color:var(--fg)}.pm-v svg{width:100%;height:100%;display:block}
 .pm-h1{font:800 clamp(38px,6.4vw,64px)/1.03 var(--font,Inter,sans-serif);letter-spacing:-.045em;margin:22px 0 0;color:var(--fg)}
 .pm-h1 em{font-style:normal;color:var(--pm)}
 :root[data-tema=oscuro] .pm-h1 em{color:color-mix(in srgb,var(--pm) 55%,#fff)}
@@ -109,7 +112,10 @@ export const CSS_SECCIONES = `
 .pm-indice{position:relative;z-index:2;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .pm-indice .marco{display:flex;align-items:center;gap:24px;min-height:54px;overflow-x:auto;scrollbar-width:none}.pm-indice .marco::-webkit-scrollbar{display:none}
 .pm-indice a{flex:none;font-size:14.5px;font-weight:600;color:var(--fg-2);text-decoration:none;padding:16px 0}.pm-indice a:hover{color:var(--fg)}
-.pm-indice-btn{margin-left:auto;flex:none}.pm-indice .pm-btn,.pm-hero .pm-btn:not(.sec){color:#fff!important}.pm-indice-btn .pm-btn{min-height:40px;padding:0 18px;font-size:14.5px}
+.pm-indice-btn{margin-left:auto;flex:none}.pm-indice .pm-btn,.pm-hero .pm-btn:not(.sec){color:#fff!important}
+/* Apps de color negro (Vuelve, como su ícono): en tema oscuro su color pasa a claro y el botón lleva letra oscura */
+:root[data-tema=oscuro] [style*="--pm:#141114"]{--pm:#F3F1F4!important}:root[data-tema=oscuro] [style*="--pm:#141114"] .pm-btn:not(.sec),:root[data-tema=oscuro] [style*="--pm:#141114"] .btn.acento{color:#141114!important}
+@media(prefers-color-scheme:dark){:root:not([data-tema=claro]) [style*="--pm:#141114"]{--pm:#F3F1F4!important}:root:not([data-tema=claro]) [style*="--pm:#141114"] .pm-btn:not(.sec),:root:not([data-tema=claro]) [style*="--pm:#141114"] .btn.acento{color:#141114!important}}.pm-indice-btn .pm-btn{min-height:40px;padding:0 18px;font-size:14.5px}
 @media(max-width:720px){.pm-indice-btn{display:none}}
 .pm-sec{padding:76px 0 0;scroll-margin-top:64px}
 .pm-et{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pm);margin:0}.pm-et.gris{color:var(--fg-2)}

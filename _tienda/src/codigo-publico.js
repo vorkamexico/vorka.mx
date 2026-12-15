@@ -109,7 +109,7 @@ export async function ventasPorVendedor(env, f = {}) {
   const rango = `${desde ? ' AND m.created_at >= ?' : ''}${hasta ? ' AND m.created_at < ?' : ''}`, pr = [desde, hasta].filter(Boolean);
   const REV = "(m.order_id IS NOT NULL AND EXISTS (SELECT 1 FROM puntos_movimientos r WHERE r.order_id = m.order_id AND r.tipo = 'revertido'))";
   const filas = await all(env, `SELECT m.id, m.email, m.order_id, m.puntos, m.created_at, m.nota, m.excluida, m.suscripcion_id,
-      COALESCE(o.monto_centavos, m.base_centavos, 0) monto,
+      COALESCE(o.monto_centavos, m.base_centavos, 0) monto, COALESCE(m.base_centavos, o.monto_centavos, 0) base,
       (SELECT GROUP_CONCAT(COALESCE(p.nombre, i.nombre), '${SEP}') FROM order_items i LEFT JOIN products p ON p.id = i.product_id WHERE i.order_id = m.order_id) productos,
       ${REV} reembolsada,
       (SELECT COALESCE(SUM(x.puntos), 0) FROM puntos_movimientos x WHERE x.tipo = 'red' AND x.puntos > 0 AND x.venta = COALESCE(m.order_id, m.clave)) red_puntos
@@ -144,7 +144,9 @@ export async function ventasPorVendedor(env, f = {}) {
   const ventas = filas.map(x => ({
     id: x.id, email: x.email, ...vendedor(x.email), fecha: x.created_at,
     productos: x.productos ? String(x.productos).split(SEP).filter(Boolean) : [x.nota ? String(x.nota) : 'Compra en vorka.mx'],
-    renovacion: !x.order_id, monto_centavos: n(x.monto), puntos: n(x.puntos), reembolsada: !!x.reembolsada,
+    renovacion: !x.order_id, monto_centavos: n(x.monto),
+    // base de la bonificación: lo de Vorka sin sus descuentos (baseDeOrden); la comisión en efectivo debe usar esta, no monto
+    base_centavos: n(x.base), puntos: n(x.puntos), reembolsada: !!x.reembolsada,
     red_puntos: n(x.red_puntos), por_red: n(x.red_puntos) > 0, excluida_red: x.excluida === 1,
   }));
   const vig = vendedores.reduce((t, v) => ({ ventas: t.ventas + v.ventas, reembolsadas: t.reembolsadas + v.reembolsadas, monto_centavos: t.monto_centavos + v.monto_centavos, puntos: t.puntos + v.puntos, red_puntos: t.red_puntos + v.red_puntos }),

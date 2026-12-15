@@ -4,6 +4,9 @@
 export const LIGA = {
   grupo: 10,                 // personas por grupo semanal (de la misma división: juegas contra quienes van a tu nivel)
   minPorExamen: 20,          // jugadores de un examen la semana pasada para que tenga su propia liga (si no: liga general)
+  todosJuntos: 30,           // mientras la semana pasada jueguen menos que esto (sumando TODOS los simuladores), todos van en el
+                             // mismo grupo: sin separar por examen ni por división (dic 2026, Brandon: «que no sea PAA con PAA sino
+                             // todos con todos»). Cada quien conserva su división y sube o baja desde la suya.
   divisiones: ['Cachorro', 'Huella', 'Rastro', 'Aullido', 'Alfa'],
   preguntas: 10,             // preguntas por ronda del modo juego
   largoMax: 200,             // modo juego: solo preguntas cortas (letras del enunciado; cada opción, hasta la mitad)
@@ -11,7 +14,8 @@ export const LIGA = {
   meta: 50,                  // XP del día con la que el día cuenta en la racha del simulador (la del lobito)
   xpPorDificultad: { 1: 10, 2: 15, 3: 20 },
   combo: { desde: 3, bono: 5 }, // a partir del 3.er acierto seguido en la ronda, cada acierto da 5 XP más
-  segundosMin: 3,            // contestar más rápido que esto no da XP (nadie lee y piensa en menos)
+  segundosMin: 1.2,          // entre una respuesta y la siguiente (incluye picar «Siguiente»): menos que esto es picar sin leer, no da XP.
+                             // Era 3 s y castigaba a quien sí lee rápido (dic 2026); 1.2 s solo frena a quien pica al azar o a un bot.
   minXpParaSubir: 60,        // para subir de división hay que haber jugado de verdad
   rondasDia: 40,             // rondas por día por jugador (antiabuso; no bloquea el juego normal)
 };
@@ -67,12 +71,15 @@ export function movimientos(n, division) {
   const baja = division <= 1 || n < 10 ? 0 : Math.floor(n * 0.2);
   return { sube, baja };
 }
-// Resultado de cada quien en un grupo ya ordenado por XP (mayor a menor)
+// Resultado de cada quien en un grupo ya ordenado por XP (mayor a menor).
+// division 0 = grupo de todos juntos: cada fila trae su propia division (f.division); ahí nadie baja y sube quien no esté en la última.
 export function cerrarGrupo(filas, division) {
   const { sube, baja } = movimientos(filas.length, division);
+  const max = LIGA.divisiones.length;
   return filas.map((f, k) => {
-    const resultado = k < sube && f.xp >= LIGA.minXpParaSubir ? 'sube' : k >= filas.length - baja ? 'baja' : 'queda';
-    return { ...f, lugar: k + 1, resultado, siguiente: division + (resultado === 'sube' ? 1 : resultado === 'baja' ? -1 : 0) };
+    const d = division || Math.min(max, Math.max(1, f.division || 1));
+    const resultado = k < sube && d < max && f.xp >= LIGA.minXpParaSubir ? 'sube' : k >= filas.length - baja ? 'baja' : 'queda';
+    return { ...f, lugar: k + 1, resultado, siguiente: d + (resultado === 'sube' ? 1 : resultado === 'baja' ? -1 : 0) };
   });
 }
 
@@ -97,7 +104,7 @@ export const JUEGO = {
   modos: ['clasica', 'relampago', 'materia', 'escalera', 'aguante'],
   escalera: { porNivel: 4 },                   // 4 básicas, 4 intermedias y 4 avanzadas, en ese orden
   aguante: { max: 40 },                        // Hasta fallar: preguntas sin parar hasta el primer error (tope 40)
-  relampago: { segundos: 60, gracia: 5, preguntas: 30, segundosMin: 1.5 },
+  relampago: { segundos: 60, gracia: 5, preguntas: 30, segundosMin: 0.8 },
   perfecta: { bono: 10, maxDia: 3 },          // ronda sin fallas (clásica o materia): +10, hasta 3 al día
   horaLobo: { desde: 20, hasta: 21, factor: 2 }, // doble XP de 8 a 9 de la noche (centro de México)
   escudos: { cada: 7, max: 2 },               // cada 7 días de racha ganas un escudo; protege un día sin jugar

@@ -12,7 +12,9 @@
 //   como título en el ranking) y dominio por materia (5 huellas). Todo se gana jugando; nada se compra.
 // - Antitrampa: el servidor arma cada ronda y guarda la respuesta correcta; el navegador manda solo la opción elegida, una por
 //   pregunta. Muy rápido no da XP. El Relámpago se cierra a los 60 s (más una gracia). El jugador es el correo de la compra.
-// - Grupos: hasta 30 de la misma división. Un examen tiene liga propia cuando la semana pasada juntó LIGA.minPorExamen
+// - Mientras la base sea chica (LIGA.todosJuntos), todos juegan en el mismo grupo: todos los simuladores y todas las
+//   divisiones juntos (grupo con division 0); cada quien conserva su división y sube desde la suya.
+// - Después: grupos de la misma división. Un examen tiene liga propia cuando la semana pasada juntó LIGA.minPorExamen
 //   jugadores; mientras tanto se juega en la liga general (todos los exámenes). Nunca se rellena con jugadores falsos:
 //   con pocos jugadores, las tablas no dicen cuántos son («Cerca de ti» = 10 filas alrededor de la tuya; conteos solo desde 10).
 // - Los lunes a las 0:00 (centro de México) cierra la semana (cerrarLigas, en el cron de cada hora): suben y bajan.
@@ -144,18 +146,24 @@ export async function asegurarSemana(env, jugador, app, ahora = Date.now()) {
   const semana = semanaDe(ahora);
   const ya = await one(env, 'SELECT * FROM liga_semanas WHERE semana = ? AND jugador_id = ? AND app = ?', semana, jugador.id, app);
   if (ya) return ya;
-  const [antes, activos] = await Promise.all([
+  const [antes, activos, todos] = await Promise.all([
     one(env, 'SELECT division, siguiente FROM liga_semanas WHERE jugador_id = ? AND app = ? AND semana < ? ORDER BY semana DESC LIMIT 1', jugador.id, app, semana),
     one(env, 'SELECT COUNT(*) AS n FROM liga_semanas WHERE semana = ? AND app = ? AND xp > 0', semanaAnterior(semana), app),
+    one(env, 'SELECT COUNT(DISTINCT jugador_id) AS n FROM liga_semanas WHERE semana = ? AND xp > 0', semanaAnterior(semana)),
   ]);
   const division = Math.min(LIGA.divisiones.length, Math.max(1, antes?.siguiente ?? antes?.division ?? 1));
-  const ambito = (activos?.n || 0) >= LIGA.minPorExamen ? app : 'general';
-  let g = await one(env, 'SELECT id FROM liga_grupos WHERE semana = ? AND ambito = ? AND division = ? AND n < ? AND cerrado_at IS NULL ORDER BY id LIMIT 1', semana, ambito, division, LIGA.grupo);
-  if (!g) { await run(env, 'INSERT INTO liga_grupos (semana, ambito, division) VALUES (?,?,?)', semana, ambito, division); g = await one(env, 'SELECT MAX(id) AS id FROM liga_grupos WHERE semana = ? AND ambito = ? AND division = ?', semana, ambito, division); }
+  // Base chica: todos con todos (grupo de division 0). Si no, por división y, con suficientes, por examen.
+  const juntos = (todos?.n || 0) < LIGA.todosJuntos;
+  const ambito = !juntos && (activos?.n || 0) >= LIGA.minPorExamen ? app : 'general', divGrupo = juntos ? 0 : division;
+  // Con todos juntos, tu otro simulador de esta semana te lleva al mismo grupo (sales una vez, con la XP sumada)
+  const mio = juntos ? await one(env, `SELECT s.grupo_id AS id FROM liga_semanas s JOIN liga_grupos g ON g.id = s.grupo_id
+    WHERE s.semana = ? AND s.jugador_id = ? AND g.division = 0 AND g.cerrado_at IS NULL LIMIT 1`, semana, jugador.id) : null;
+  let g = mio || await one(env, 'SELECT id FROM liga_grupos WHERE semana = ? AND ambito = ? AND division = ? AND n < ? AND cerrado_at IS NULL ORDER BY id LIMIT 1', semana, ambito, divGrupo, LIGA.grupo);
+  if (!g) { await run(env, 'INSERT INTO liga_grupos (semana, ambito, division) VALUES (?,?,?)', semana, ambito, divGrupo); g = await one(env, 'SELECT MAX(id) AS id FROM liga_grupos WHERE semana = ? AND ambito = ? AND division = ?', semana, ambito, divGrupo); }
   try {
     await env.DB.batch([
       env.DB.prepare('INSERT INTO liga_semanas (semana, jugador_id, app, grupo_id, division) VALUES (?,?,?,?,?)').bind(semana, jugador.id, app, g.id, division),
-      env.DB.prepare('UPDATE liga_grupos SET n = n + 1 WHERE id = ?').bind(g.id),
+      ...(mio ? [] : [env.DB.prepare('UPDATE liga_grupos SET n = n + 1 WHERE id = ?').bind(g.id)]),
     ]);
   } catch (e) { if (!/UNIQUE|PRIMARY/i.test(e?.message || '')) throw e; }
   return one(env, 'SELECT * FROM liga_semanas WHERE semana = ? AND jugador_id = ? AND app = ?', semana, jugador.id, app);
@@ -202,7 +210,7 @@ export async function estadoLiga(req, env, sims, ahora = Date.now()) {
     jugador: { nombre: nombreVisible(jugador), nombrePila: jugador.nombre, inicial: jugador.inicial, oculto: !!jugador.oculto, titulo: jugador.titulo || '', mejorAguante: jugador.mejor_aguante || 0 },
     lobo,
     division, divisionNombre: nombreDivision(division), ambito: g?.ambito || null,
-    xp: s?.xp || 0, lugar: grupo.findIndex(x => x.yo) + 1 || null, grupo, todos: todos.cerca, manada: todos.tu, xpHoy: dia?.xp || 0,
+    xp: grupo.find(x => x.yo)?.xp ?? s?.xp ?? 0, lugar: grupo.findIndex(x => x.yo) + 1 || null, grupo, todos: todos.cerca, manada: todos.tu, xpHoy: dia?.xp || 0,
     nivel: { ...lv, xp: jugador.xp_total }, racha: { ...rachaHoy(jugador, hoy), max: jugador.racha_max, escudos: jugador.escudos },
     semana7: Array.from({ length: 7 }, (_, k) => { const dd = sumarDias(hoy, k - 6), x = dias.find(y => y.dia === dd); return { dia: dd, hecho: (x?.xp || 0) >= LIGA.meta }; }),
     misiones: misionesHoy(jugador.id, hoy, dia),
@@ -215,14 +223,16 @@ export async function estadoLiga(req, env, sims, ahora = Date.now()) {
     retosPendientes: (await one(env, "SELECT COUNT(*) n FROM liga_retos WHERE para_id = ? AND para_app = ? AND estado = 'pendiente' AND vence > ?", jugador.id, sim.APP, new Date(ahora).toISOString()))?.n || 0,
   });
 }
-// Tabla del grupo con la zona de cada quien (sube, queda o baja si la semana cerrara ahora)
+// Tabla del grupo con la zona de cada quien (sube, queda o baja si la semana cerrara ahora).
+// Quien juega con varios simuladores sale una sola vez, con la XP de todos sumada y sus exámenes juntos.
 async function tablaGrupo(env, grupoId, yo) {
   const g = await one(env, 'SELECT division FROM liga_grupos WHERE id = ?', grupoId);
-  const filas = await all(env, `SELECT s.jugador_id, s.xp, s.app, j.nombre, j.inicial, j.oculto, j.titulo, j.xp_total FROM liga_semanas s JOIN liga_jugadores j ON j.id = s.jugador_id
-    WHERE s.grupo_id = ? AND (s.xp > 0 OR s.jugador_id = ?) ORDER BY s.xp DESC, s.actualizado ASC LIMIT ?`, grupoId, yo, LIGA.grupo + 5);
+  const filas = (await all(env, `SELECT s.jugador_id, SUM(s.xp) xp, GROUP_CONCAT(s.app) apps, MAX(s.division) division, MIN(s.actualizado) act, j.nombre, j.inicial, j.oculto, j.titulo, j.xp_total
+    FROM liga_semanas s JOIN liga_jugadores j ON j.id = s.jugador_id WHERE s.grupo_id = ? AND (s.xp > 0 OR s.jugador_id = ?)
+    GROUP BY s.jugador_id ORDER BY xp DESC, act ASC LIMIT ?`, grupoId, yo, LIGA.grupo + 5)).map(f => ({ ...f, app: String(f.apps || '').split(',')[0] }));
   const visibles = filas.filter(f => !f.oculto || f.jugador_id === yo);
-  const zonas = cerrarGrupo(visibles.filter(f => f.xp > 0).map(f => ({ id: f.jugador_id, xp: f.xp })), g?.division || 1);
-  return visibles.map((f, k) => ({ k: k + 1, n: nombreVisible(f), xp: f.xp, ex: examenDe(f.app), yo: f.jugador_id === yo, t: textoTitulo(f.titulo), lv: nivelDe(f.xp_total).nivel,
+  const zonas = cerrarGrupo(visibles.filter(f => f.xp > 0).map(f => ({ id: f.jugador_id, xp: f.xp, division: f.division })), g?.division ?? 1);
+  return visibles.map((f, k) => ({ k: k + 1, n: nombreVisible(f), xp: f.xp, ex: [...new Set(String(f.apps || '').split(',').map(examenDe).filter(Boolean))].join(', '), yo: f.jugador_id === yo, t: textoTitulo(f.titulo), lv: nivelDe(f.xp_total).nivel,
     zona: f.xp > 0 ? zonas.find(z => z.id === f.jugador_id)?.resultado : 'queda' }));
 }
 // «Cerca de ti»: ranking de la semana de toda la manada (todos los simuladores; la XP de quien tiene varios se suma).
@@ -234,7 +244,8 @@ async function manadaSemana(env, semana, yo) {
   const visibles = filas.filter(f => !f.oculto || f.jugador_id === yo).map((f, k) => ({ k: k + 1, n: nombreVisible(f), xp: f.xp, div: nombreDivision(f.division), yo: f.jugador_id === yo, t: textoTitulo(f.titulo), lv: nivelDe(f.xp_total).nivel }));
   const i = visibles.findIndex(f => f.yo);
   const desde = i < 0 ? 0 : Math.max(0, Math.min(i - Math.floor(CERCA / 2), visibles.length - CERCA));
-  return { cerca: visibles.slice(desde, desde + CERCA), tu: tuLugar(visibles, i) };
+  const fila = f => f && { k: f.k, n: f.n, xp: f.xp, yo: f.yo };
+  return { cerca: visibles.slice(desde, desde + CERCA), tu: tuLugar(visibles, i), top: visibles.slice(0, 3).map(fila), yo: fila(visibles[i]), abajo: i < 0 ? null : fila(visibles[i + 1]) };
 }
 // Tu lugar en la manada y a quién alcanzas (sin decir cuántos son en total)
 function tuLugar(visibles, i) {
@@ -249,7 +260,8 @@ export async function lugarLiga(req, env, sims, ahora = Date.now()) {
   const c = await deLaCompra(req, env, sims, d.app);
   if (c.error) return c.error;
   const m = await manadaSemana(env, semanaDe(ahora), c.jugador.id);
-  return json({ ...m.tu, cierre: cierreDe(semanaDe(ahora)) });
+  // Para la tarjeta del inicio: los 3 de arriba, tu fila y quién viene detrás de ti (sin decir cuántos son en total)
+  return json({ ...m.tu, top: m.top, yo: m.yo, abajo: m.abajo, cierre: cierreDe(semanaDe(ahora)) });
 }
 
 // ---------- Comunidad (sin chat): quién estudia hoy, salas por materia y reacciones fijas ----------
@@ -660,15 +672,25 @@ export async function cerrarLigas(env, ahora = Date.now()) {
   const grupos = await all(env, 'SELECT id, division FROM liga_grupos WHERE semana < ? AND cerrado_at IS NULL ORDER BY id LIMIT 40', semanaDe(ahora));
   let cerrados = 0;
   for (const g of grupos) {
-    const filas = await all(env, 'SELECT jugador_id, app, semana, xp FROM liga_semanas WHERE grupo_id = ? ORDER BY xp DESC, actualizado ASC', g.id);
-    const conXp = cerrarGrupo(filas.filter(f => f.xp > 0), g.division);
-    const sinXp = filas.filter(f => f.xp <= 0).map(f => ({ ...f, lugar: null, resultado: 'queda', siguiente: g.division }));
+    const filas = await all(env, 'SELECT jugador_id, app, semana, xp, division, actualizado FROM liga_semanas WHERE grupo_id = ? ORDER BY xp DESC, actualizado ASC', g.id);
+    // Una persona = un lugar: quien jugó con varios simuladores compite con la XP sumada; el resultado vale para cada uno
+    const porJugador = new Map();
+    for (const f of filas) { const p = porJugador.get(f.jugador_id); if (p) { p.xp += f.xp; p.division = Math.max(p.division, f.division || 1); } else porJugador.set(f.jugador_id, { jugador_id: f.jugador_id, xp: f.xp, division: f.division || 1, act: f.actualizado }); }
+    const ranking = cerrarGrupo([...porJugador.values()].filter(p => p.xp > 0).sort((a, b) => b.xp - a.xp || String(a.act).localeCompare(String(b.act))), g.division);
+    const max = LIGA.divisiones.length;
+    const conXp = filas.filter(f => porJugador.get(f.jugador_id).xp > 0).map(f => {
+      const r = ranking.find(x => x.jugador_id === f.jugador_id), base = g.division || f.division || 1;
+      const siguiente = Math.min(max, Math.max(1, base + (r.resultado === 'sube' ? 1 : r.resultado === 'baja' ? -1 : 0)));
+      return { ...f, lugar: r.lugar, resultado: siguiente === base ? 'queda' : r.resultado, siguiente };
+    });
+    const sinXp = filas.filter(f => porJugador.get(f.jugador_id).xp <= 0).map(f => ({ ...f, lugar: null, resultado: 'queda', siguiente: g.division || f.division || 1 }));
     // El primer lugar cuenta como logro solo si compitió con al menos 2 personas más
-    const primero = conXp.length >= 3 ? conXp[0] : null;
+    const primero = ranking.length >= 3 ? ranking[0] : null;
+    const subieron = new Map(conXp.filter(f => f.resultado === 'sube').map(f => [f.jugador_id, f]));
     await env.DB.batch([
       ...[...conXp, ...sinXp].map(f => env.DB.prepare('UPDATE liga_semanas SET lugar = ?, resultado = ?, siguiente = ? WHERE semana = ? AND jugador_id = ? AND app = ?')
         .bind(f.lugar, f.resultado, f.siguiente, f.semana, f.jugador_id, f.app)),
-      ...conXp.filter(f => f.resultado === 'sube').map(f => env.DB.prepare('UPDATE liga_jugadores SET division_max = MAX(division_max, ?) WHERE id = ?').bind(f.siguiente, f.jugador_id)),
+      ...[...subieron.values()].map(f => env.DB.prepare('UPDATE liga_jugadores SET division_max = MAX(division_max, ?) WHERE id = ?').bind(f.siguiente, f.jugador_id)),
       ...(primero ? [env.DB.prepare('UPDATE liga_jugadores SET primeros = primeros + 1 WHERE id = ?').bind(primero.jugador_id)] : []),
       env.DB.prepare('UPDATE liga_grupos SET cerrado_at = ? WHERE id = ?').bind(new Date(ahora).toISOString(), g.id),
     ]);
@@ -744,7 +766,7 @@ export async function paginaLiga(env, sim, req, vista = 'jugar') {
       <li>Cada acierto da 10, 15 o 20 XP según su dificultad y lo que pesa esa materia en el ${esc(g.examen)}. Desde el ${LIGA.combo.desde}.er acierto seguido, ${LIGA.combo.bono} XP más. De 8 a 9 de la noche, doble XP.</li>
       <li>Junta ${LIGA.meta} XP al día para seguir tu racha. Cada ${JUEGO.escudos.cada} días ganas un escudo que la cuida si un día no puedes jugar.</li>
       <li>Misiones nuevas cada día, logros, tu nivel y huellas por materia: tu progreso no se reinicia.</li>
-      <li>Compites con un grupo de hasta ${LIGA.grupo} personas que también tienen el simulador. El lunes a las 0:00 se reinicia: los primeros suben de división y, en grupos grandes, los últimos bajan.</li>
+      <li>Compites con un grupo de hasta ${LIGA.grupo} personas de todos los simuladores de Vorka (PAA, UNAM, Inglés y los demás): gana quien junta más XP, sin importar su examen. El lunes a las 0:00 se reinicia: los primeros suben de división y, en grupos grandes, los últimos bajan.</li>
       <li>Sin vidas: juegas todo lo que quieras. El tope de ${LIGA.tope} XP al día es para que la tabla sea justa.</li>
     </ul></div>`;
   let cuerpoHtml, script = '', barraHtml = '', headExtra = '';
@@ -1003,7 +1025,8 @@ const CSS = `.lg{--pm:var(--pm0)}:root[data-tema="oscuro"] .lg{--pm:color-mix(in
 // Cliente de la liga (sin dependencias). Todo lo que escribe la gente entra con textContent.
 const JS = `(()=>{
 const D=window.LG,$=s=>document.querySelector(s);
-const api=(r,b)=>fetch('/api/liga/'+r,{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify(Object.assign({app:D.app},b||{}))}).then(async x=>{const j=await x.json().catch(()=>({}));if(!x.ok){const e=new Error(j.error||'Algo falló. Intenta de nuevo.');e.status=x.status;throw e}return j});
+const api=(r,b)=>fetch('/api/liga/'+r,{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify(Object.assign({app:D.app},b||{}))}).then(async x=>{const j=await x.json().catch(()=>({}));if(x.status===401&&!/fresco=/.test(location.search)){try{navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage('olvidar')}catch(z){}location.replace(location.pathname+'?fresco='+Date.now());return new Promise(()=>{})}
+ if(!x.ok){const e=new Error(j.error||'Algo falló. Intenta de nuevo.');e.status=x.status;throw e}return j});
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const P={escalera:'<path d="M3 21v-4.5h4.5V12H12V7.5h4.5V3H21v18z"/>',llama:'<path d="M12 2c.9 3.6 6 5.7 6 12a6 6 0 0 1-12 0c0-2.9 1.6-4.9 3-6 0 1.9.8 3.1 2 3.4C10.6 8.6 10.3 5 12 2z"/>',huella:'<ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10.4" r="2.3"/><circle cx="9.6" cy="6.4" r="2.3"/><circle cx="14.4" cy="6.4" r="2.3"/><circle cx="18.4" cy="10.4" r="2.3"/>',
 escudo:'<path d="M12 2.2l8 3v6.1c0 5-3.4 9.3-8 10.9-4.6-1.6-8-5.9-8-10.9V5.2z"/>',
@@ -1047,7 +1070,10 @@ const pinta=(...n)=>{caja.textContent='';caja.inert=false;caja.classList.remove(
 const subir=()=>{const y=caja.getBoundingClientRect().top+scrollY-84;if(Math.abs(scrollY-y)>40)window.scrollTo({top:y,behavior:quieto?'auto':'smooth'})};
 const barra=(va,de,clase)=>{const b=el('div','lg-barra '+(clase||''));const i=el('i');i.style.width=Math.min(100,de?va/de*100:0)+'%';b.append(i);return b};
 const tabla=(filas,ex)=>{const ol=el('ol','lg-tabla');filas.forEach(f=>{const li=el('li',(f.yo?'yo ':'')+(f.zona||''));li.append(el('span','k',String(f.k)));const n=el('span','n');n.append(el('span','nm',f.n));const sub=[ex?f.ex:f.div,f.lv?'Nivel '+f.lv:'',f.t].filter(Boolean).join(' · ');if(sub)n.append(el('small','',sub));li.append(n,el('span','x',f.xp+' XP'));ol.append(li)});return ol};
-function comunidad(){api('comunidad').then(C=>{pintaCom(C);foto()}).catch(x=>pinta(el('p','lg-err',x.message)))}
+// Datos de la última visita en esta pestaña: se pinta con ellos al instante (ya responde a los toques) y luego llega lo fresco
+const KD='lg_datos_'+D.app+'_'+D.vista,datosPrevios=()=>{try{return JSON.parse(sessionStorage.getItem(KD)||'null')}catch(e){return null}},guardaDatos=j=>{try{sessionStorage.setItem(KD,JSON.stringify(j))}catch(e){}};
+let primera=true;const conPrevios=(pintar)=>{const p=primera&&!location.search&&datosPrevios();primera=false;if(p){try{pintar(p)}catch(e){}}return p};
+function comunidad(){const p=conPrevios(pintaCom);api('comunidad').then(C=>{guardaDatos(C);if(!p||JSON.stringify(p)!==JSON.stringify(C)){const y=scrollY;pintaCom(C);if(p)window.scrollTo(0,y)}foto()}).catch(x=>{if(!p)pinta(el('p','lg-err',x.message))})}
 function pintaCom(C){const c=el('div','lg-panel lg-com');
 const tot=Object.values(C.recibidas).reduce((a,b)=>a+b,0);
 if(tot){const b=el('div','lg-banner lg-recib');b.append(el('span','lg-emo',Object.entries(C.recibidas).map(([k,n])=>C.reacciones[k]+' '+n).join('   ')),el('span','','Hoy te mandaron ánimo '+(tot===1?'1 vez':tot+' veces')+'.'));c.append(b)}
@@ -1091,7 +1117,7 @@ else c.append(el('p','lg-chico','Nadie ha jugado esta sala esta semana. Si entre
 if(j.tabla.some(f=>!f.yo))c.append(el('p','lg-chico','Toca «Retar» para un duelo de 10 preguntas de '+j.sala.nombre+'. Cada quien contesta con su simulador.'));
 c.append(el('p','lg-chico lg-tuyo','Entrenas con tu simulador '+D.examen+':'));
 j.secs.forEach(m=>{const b=el('a','btn acento lg-bt','Entrenar '+m.nombre);b.href=D.ruta+'/liga/?jugar=materia&sec='+encodeURIComponent(m.id);c.append(b)});hoja(c)}).catch(x=>{bt.disabled=false;aviso('x','No se pudo abrir la sala',x.message)})}
-function cargar(){api('estado').then(j=>{E=j;panel();foto();const q=new URLSearchParams(location.search);if(q.get('jugar')==='materia'&&q.get('sec')){history.replaceState(null,'',location.pathname);jugar('materia',q.get('sec'))}}).catch(x=>pinta(el('p','lg-err',x.message)))}
+function cargar(){const p=conPrevios(j=>{E=j;panel()});api('estado').then(j=>{guardaDatos(j);if(!p||JSON.stringify(p)!==JSON.stringify(j)){const y=scrollY;E=j;panel();if(p)window.scrollTo(0,y)}foto();const q=new URLSearchParams(location.search);if(q.get('jugar')==='materia'&&q.get('sec')){history.replaceState(null,'',location.pathname);jugar('materia',q.get('sec'))}}).catch(x=>{if(!p)pinta(el('p','lg-err',x.message))})}
 // ---------- panel ----------
 function chip(icono,valor,etiqueta,clase){const c=el('div','lg-chip '+(clase||''));c.title=etiqueta;c.append(ico(icono),el('b','',String(valor)));c.append(el('span','vh',etiqueta));return c}
 function panel(){const c=el('div','lg-panel'),R=E.racha;
@@ -1105,14 +1131,14 @@ if(E.retosPendientes){const b=el('a','lg-banner lg-retob');b.href=D.ruta+'/liga/
 if(E.horaLobo.activa){const b=el('div','lg-banner lobo-on');b.append(ico('luna'),el('span','','Hora del lobo: doble XP hasta las '+hora(E.horaLobo.termina)+'.'));c.append(b)}
 else if(ahora<E.horaLobo.empieza){const b=el('div','lg-banner');b.append(ico('luna'),el('span','','Hoy a las '+hora(E.horaLobo.empieza)+', Hora del lobo: doble XP por una hora.'));c.append(b)}
 // Cómo le fue la semana pasada (una vez)
-const kp='lg-pasada-'+D.app+'-'+E.semana;if(E.pasada&&!localStorage.getItem(kp)){const p=E.pasada,b=el('div','lg-semana '+p.resultado);b.append(img(p.resultado==='sube'?'festejo':p.resultado==='baja'?'uy':'tranquilo'));const t=el('div');t.append(el('b','','La semana pasada quedaste '+p.lugar+'.º'),el('p','',p.resultado==='sube'?'Subiste a '+p.siguiente+'.':p.resultado==='baja'?'Bajaste a '+p.siguiente+'. Esta semana la recuperas.':'Sigues en '+p.siguiente+'.'));b.append(t);const ok=el('button','lg-cerrar');ok.type='button';ok.append(ico('x'));ok.setAttribute('aria-label','Cerrar');ok.onclick=()=>{localStorage.setItem(kp,'1');b.remove()};b.append(ok);c.append(b);if(p.resultado==='sube'){setTimeout(confeti,300);S.premio()}}
+const kp='lg-pasada-'+D.app+'-'+E.semana;if(E.pasada&&!localStorage.getItem(kp)){const p=E.pasada,b=el('div','lg-semana '+p.resultado);b.append(img(p.resultado==='sube'?'festejo':p.resultado==='baja'?'uy':'tranquilo'));const t=el('div');t.append(el('b','','La semana pasada quedaste '+p.lugar+'.º'),el('p','',p.resultado==='sube'?'Subiste a '+p.siguiente+'.':p.resultado==='baja'?'Bajaste a '+p.siguiente+'. Esta semana la recuperas.':'Sigues en '+p.siguiente+'.'));b.append(t);const ok=el('button','lg-cerrar');ok.type='button';ok.append(ico('x'));ok.setAttribute('aria-label','Cerrar');ok.onclick=()=>{localStorage.setItem(kp,'1');b.remove()};b.append(ok);c.append(b);if(p.resultado==='sube'&&!window.lgSubio){window.lgSubio=1;setTimeout(confeti,300);S.premio()}}
 // Renovación
 if(E.vence&&E.vence-ahora<14*864e5){const dd=Math.max(0,Math.ceil((E.vence-ahora)/864e5)),b=el('div','lg-banner renueva');b.append(ico('escudo'));const s=el('span','',(D.soloLiga?'Tu Liga vence ':'Tu acceso vence ')+(dd?'en '+dd+(dd===1?' día':' días'):'hoy')+'. Renueva y tu racha, nivel y logros siguen contigo. ');const a=el('a','','Renovar');a.href='#renovar';a.onclick=e=>{e.preventDefault();renovar()};s.append(a);b.append(s);c.append(b)}
 // Tu lugar en la manada, arriba de todo
 const M=E.manada||{},lu=el('div','lg-caja lg-lugar'),lv=el('button','lg-ver');lv.type='button';
 const lt=el('div');lt.append(el('small','','Tu lugar de la semana'),el('span','',M.lugar?(M.rival?'Te faltan '+M.rival.faltan+' XP para pasar a '+M.rival.n+'.':'Vas en primer lugar. Que nadie te alcance.'):'Juega una ronda y entra al ranking.'));
 lv.append(el('b','lg-pos',M.lugar?M.lugar+'.º':'—'),lt);lv.setAttribute('aria-label','Ver el ranking');lu.append(lv);
-const pr=el('button','lg-presume');pr.type='button';pr.append(ico('compartir'),'Presumir');pr.onclick=()=>presumir({});lu.append(pr);
+const pr=el('button','lg-presume');pr.type='button';pr.append(ico('compartir'),'Compartir');pr.onclick=()=>presumir({});lu.append(pr);
 lv.onclick=()=>{const b=document.querySelector('.lg-tabs [data-v=todos]');if(b)b.click();const l=document.querySelector('.lg-liga');if(l){const d=l.closest('details');if(d)d.open=true;l.scrollIntoView({behavior:'smooth',block:'start'})}};c.append(lu);
 // Racha
 const rc=el('div','lg-caja lg-racha');const cab=el('div','lg-cab');cab.append(img(R.hecha?'festejo':R.racha?'feliz':'tranquilo'));const t=el('div');
@@ -1203,7 +1229,7 @@ async function dibujarPresume(o){const W=1080,H=1920,c=document.createElement('c
   x.fillStyle='#3d1650';x.font='800 92px '+F;x.fillText(v,px+w/2,y+118);x.fillStyle='#6b5a73';x.font='500 34px '+F;x.fillText(et,px+w/2,y+180)});
  x.fillStyle='#fff';x.font='700 54px '+F;x.fillText('Juega conmigo',W/2,1680);x.fillStyle='rgba(251,246,238,.8)';x.font='500 40px '+F;x.fillText('vorka.mx'+D.ruta,W/2,1750);
  return new Promise(ok=>c.toBlob(b=>ok(b&&{blob:b,url:c.toDataURL('image/png')}),'image/png'))}
-async function presumir(o){const c=el('div','lg-detalle');c.append(el('h2','','Presume tu avance'),el('p','lg-cargando','Armando tu imagen…'));const cerrar=hoja(c);
+async function presumir(o){const c=el('div','lg-detalle');c.append(el('h2','','Comparte tu avance'),el('p','lg-cargando','Armando tu imagen…'));const cerrar=hoja(c);
  let im=null;try{im=await dibujarPresume(o)}catch(e){}c.querySelector('.lg-cargando').remove();
  if(!im){c.append(el('p','lg-err','No pudimos armar la imagen. Intenta de nuevo.'));return}
  const blob=im.blob,url=im.url,pv=el('img','lg-tarjeta');pv.src=url;pv.alt='Tu tarjeta para compartir';c.append(pv);
@@ -1256,7 +1282,7 @@ const contestar=(k,ops,z)=>{if(acabo)return;const q=r.preguntas[i],n=q.o.length,
  const manda=()=>api('responder',{ronda:r.ronda,i:yo,opcion:k});
  cola=cola.then(()=>manda().catch(e=>e&&e.status?Promise.reject(e):new Promise(t=>setTimeout(t,700)).then(manda))).then(x=>{
   if(x.xp){ponXp(x.xp);xpTxt.textContent='+'+x.xp+' XP'+(x.doble?' (doble)':'');if(!quieto&&bk.isConnected){const f=el('span','lg-flota','+'+x.xp);bk.append(f);setTimeout(()=>f.remove(),900)}}
-  else if(x.correcta)xpTxt.textContent=x.motivo==='rapido'?'Muy rápido: esta no suma.':'Ya llegaste al tope de hoy.';
+  else if(x.correcta)xpTxt.textContent=x.motivo==='rapido'?'Picaste antes de leerla: esta no suma.':'Ya llegaste al tope de hoy.';
   if(x.huella){aviso('huella','Nueva huella en '+x.huella.nombre,x.huella.huellas+' de 5','fuego');S.premio()}
   premios.push(x.premios);avisarPremios(x.premios)}).catch(e=>{if(acabo&&rel)return;if(!(e&&e.status===409))aviso('reloj','Una respuesta no se guardó','Revisa tu conexión: las que siguen sí cuentan.')});
  if(rel){i++;setTimeout(()=>{if(acabo)return;if(i<N)una();else{acabo=true;clearInterval(timer);terminar()}},ok?220:600);return}
@@ -1283,13 +1309,14 @@ const resumen=t=>{pila.textContent='';const todo=premios.concat([t.premios]).fil
  b.append(el('span','',x.estado==='pendiente'?'Reto enviado a '+x.rival+': tiene 48 horas para superar tus '+x.mio+' aciertos.'
   :x.resultado==='ganaste'?'Le ganaste a '+x.rival+': '+x.mio+' a '+x.suyo+(x.mio===x.suyo?', por terminar más rápido.':'.')
   :x.resultado==='perdiste'?'Te ganó '+x.rival+': '+x.suyo+' a '+x.mio+(x.mio===x.suyo?', por terminar más rápido.':'. Puedes volver a retar desde la sala.'):'Empate con '+x.rival+': '+x.mio+' a '+x.suyo+'.'));z.append(b)}
-const pz2=el('button','lg-presume');pz2.type='button';pz2.append(ico('compartir'),'Presumir mi ronda');pz2.onclick=()=>presumir({ronda:t,modo:r.modo,mejor,niv,log,rac});if(t.perfecta||niv||log.length||rac||(agu&&t.aciertos>=3)||(rel&&t.aciertos>=5)||(!agu&&!rel&&t.aciertos>=t.preguntas*0.6))z.append(pz2);
-const v=el('button','btn '+(t.reto?'acento':'blanco')+' lg-bt',D.vista==='comunidad'?'Volver a la comunidad':'Volver a mi liga');v.onclick=volver;
+const pz2=el('button','lg-presume');pz2.type='button';pz2.append(ico('compartir'),'Compartir mi ronda');pz2.onclick=()=>presumir({ronda:t,modo:r.modo,mejor,niv,log,rac});if(t.perfecta||niv||log.length||rac||(agu&&t.aciertos>=3)||(rel&&t.aciertos>=5)||(!agu&&!rel&&t.aciertos>=t.preguntas*0.6))z.append(pz2);
+const v=el('button','btn '+(t.reto?'acento':'blanco')+' lg-bt',D.vista==='comunidad'?'Volver a la comunidad':'Ver mi lugar');v.onclick=volver;
 if(t.reto)z.append(v);else{const otra=el('button','btn acento lg-bt',agu?'Intentar otra vez':esc?'Otra Escalera':'Otra '+(rel?'ronda Relámpago':'ronda'));otra.onclick=()=>jugar(r.modo,sec,otra);z.append(otra,v)}
  pinta(z);subir();S.fin();if(grande)setTimeout(confeti,250)};
 una()}
 try{const f=!location.search&&sessionStorage.getItem(KF);if(f){caja.innerHTML=f;caja.inert=true;caja.classList.add('lg-previa')}}catch(e){}
-if(D.vista==='comunidad')comunidad();else cargar()})();`;
+if(D.vista==='comunidad')comunidad();else cargar();
+try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active&&r.active.postMessage('precargar'),1500))}catch(e){}})();`;
 
 // Código y estilos de Jugar/Comunidad como archivos aparte con caché larga (antes iban dentro de cada página: ~70 KB por visita)
 const huella = t => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h.toString(36); };

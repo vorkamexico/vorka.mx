@@ -163,8 +163,8 @@ ${await masTienda(env, 'finanzas')}
 
 const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('cu')}
 /* Estilo de marca (portadas v4): blanco, tinta y el color de Cuentas; sin fondos oscuros */
-.cu{--cu-c:#0E6F78;--cu-c2:#0E6F78;--morado:#0E6F78}
-[data-tema="oscuro"] .cu{--cu-c2:color-mix(in srgb,#0E6F78 55%,#fff);--morado:var(--cu-c2)}
+.cu{--cu-c:#6B2A85;--cu-c2:#6B2A85;--morado:#6B2A85}
+[data-tema="oscuro"] .cu{--cu-c2:color-mix(in srgb,#6B2A85 55%,#fff);--morado:var(--cu-c2)}
 /* en oscuro, los acentos de las secciones de marca se aclaran para leerse bien */
 [data-tema="oscuro"] .pm-et:not(.gris),[data-tema="oscuro"] .pm-grande b{color:color-mix(in srgb,var(--pm) 55%,#fff)}
 .pm-precio{margin:16px 0 0;font-size:15px;color:var(--fg-2)}.pm-precio b{font-size:22px;color:var(--fg);letter-spacing:-.02em}
@@ -178,14 +178,14 @@ const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('cu')}
 .cu-pant{border-radius:41px;overflow:hidden;background:#0c0a0d;padding:58px 14px 18px;color:#f4f1f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 .cu-app-top{display:flex;align-items:center;gap:8px;font-size:15px;margin:0 2px 12px}
 .cu-logo{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--cu-c);color:#fff}.cu-logo svg{width:15px;height:15px}
-.cu-tarj{position:relative;overflow:hidden;border-radius:22px;padding:16px;background:linear-gradient(135deg,#0A4E55,#0E6F78)}
+.cu-tarj{position:relative;overflow:hidden;border-radius:22px;padding:16px;background:linear-gradient(135deg,#4E1E62,#6B2A85)}
 .cu-q{display:flex;gap:10px;align-items:center}.cu-q b{display:block;font-size:14.5px}.cu-q small{display:block;font-size:11.5px;opacity:.75}
 .cu-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);font-size:12px;font-weight:800}
 .cu-rot{display:block;margin-top:16px;font-size:12px;opacity:.82}.cu-saldo{display:block;font-size:31px;letter-spacing:-.045em;font-weight:800;margin-top:2px}
 .cu-av-b{display:flex;gap:3px;margin-top:14px}.cu-av-b i{flex:1;height:6px;border-radius:2px;background:rgba(255,255,255,.2);transform:skewX(-28deg)}.cu-av-b i.on{background:#fff}
 .cu-ley{display:block;font-size:10.5px;opacity:.78;margin-top:7px}
 .cu-rap{display:flex;justify-content:space-around;margin:16px 0 12px;font-size:10.5px;font-weight:600;text-align:center}
-.cu-rap span{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px}.cu-rap i{width:42px;height:42px;border-radius:50%;background:#1e1a21}.cu-rap i.pri{background:#0E6F78}
+.cu-rap span{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px}.cu-rap i{width:42px;height:42px;border-radius:50%;background:#1e1a21}.cu-rap i.pri{background:#6B2A85}
 .cu-movs{border-radius:18px;background:#17141a;padding:2px 12px}.cu-movs div{display:flex;align-items:center;gap:10px;padding:10px 0}.cu-movs div+div{border-top:1px solid #26222a}
 .cu-movs i{width:30px;height:30px;border-radius:50%;background:#17291f;flex:none}.cu-movs span{flex:1;min-width:0}.cu-movs b{display:block;font-size:12.5px}.cu-movs small{display:block;font-size:10.5px;color:#a89fad}.cu-movs em{font-style:normal;font-size:12.5px;font-weight:700;color:#5cc18c}
 /* secciones */

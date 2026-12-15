@@ -57,6 +57,10 @@
 //    La de cómo estudiar para un examen (Dunlosky y colegas, 2013, en Psychological Science in the Public Interest, y su
 //    resumen en American Educator; infografía de higiene del sueño del IMSS; NINDS sobre sueño y memoria; Línea de la Vida
 //    de la CONASAMA) se revisó el 11 de diciembre de 2026. Los planes por días son consejo nuestro y la guía lo dice.
+//    La de cómo hablar en público sin nervios (Brooks, 2014, Journal of Experimental Psychology: General, en PubMed; NIMH,
+//    trastorno de ansiedad social en español; UNAM Global, consejos de la FES Iztacala del 1 de octubre de 2026; boletín
+//    104/2025 del IMSS sobre respiración diafragmática; Línea de la Vida de la CONASAMA) se revisó el 14 de diciembre de
+//    2026. El guion, los tiempos, el plan de ensayo y las frases de rescate son consejo nuestro y la guía lo dice.
 //    La de cómo pedir aumento de sueldo (Ley Federal del Trabajo, artículos 47, 51, 52, 57, 85, 86, 90, 133 y 399 Bis; boletín
 //    09/2026 de la CONASAMI sobre el salario mínimo 2027; boletín 788/26 del INEGI sobre la inflación de noviembre de 2026;
 //    Portal del Empleo; IMCO; PROFEDET) se revisó el 13 de diciembre de 2026. El método de cálculo y el guion son consejo nuestro.
@@ -197,6 +201,11 @@ const F = {
   imssSueno: { nombre: 'IMSS: infografía Higiene del sueño (horas de sueño recomendadas por edad)', url: 'https://www.imss.gob.mx/sites/all/statics/salud/infografiasl/Higiene-sueno.pdf' },
   nindsSueno: { nombre: 'NINDS, Institutos Nacionales de Salud de Estados Unidos: Brain Basics: Understanding Sleep', url: 'https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-understanding-sleep' },
   lineaVida: { nombre: 'CONASAMA (Secretaría de Salud): Línea de la Vida 800 911 2000 (23 de octubre de 2025)', url: 'https://www.gob.mx/conasama/articulos/linea-de-la-vida-800-911-2000' },
+  // Cómo hablar en público sin nervios (revisadas el 14 de diciembre de 2026)
+  brooks: { nombre: 'Brooks (2014): Get excited: reappraising pre-performance anxiety as excitement, Journal of Experimental Psychology: General, 143(3), 1144-58 (resumen en PubMed)', url: 'https://pubmed.ncbi.nlm.nih.gov/24364682/' },
+  nimhSocial: { nombre: 'NIMH, Institutos Nacionales de Salud de Estados Unidos: El trastorno de ansiedad social, más allá de la simple timidez (en español)', url: 'https://www.nimh.nih.gov/health/publications/espanol/trastorno-de-ansiedad-social-mas-alla-de-la-simple-timidez' },
+  unamHablar: { nombre: 'UNAM Global: Consejos de expertos para perder el miedo a hablar en público (FES Iztacala, 1 de octubre de 2026)', url: 'https://unamglobal.unam.mx/global_revista/consejos-de-expertos-para-perder-el-miedo-a-hablar-en-publico/' },
+  imssRelajacion: { nombre: 'IMSS: Boletín 104/2025, Promueve IMSS el uso de técnicas de relajación para mantener el bienestar físico y mental (27 de febrero de 2025)', url: 'https://www.imss.gob.mx/sites/all/statics/i2f_news/IMSS.%20Boletin.%20Promueve%20IMSS%20el%20uso%20de%20t%C3%A9cnicas%20de%20relajaci%C3%B3n%20para%20mantener%20el%20bienestar%20f%C3%ADsico%20y%20mental%5B1%5D.pdf' },
   // Cómo pedir aumento de sueldo (revisadas el 13 de diciembre de 2026)
   lftAumento: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 47, 51, fracción IV; 52, 57, 85, 86, 90, 133, fracción VII, y 399 Bis), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
   conasami2027: { nombre: 'CONASAMI: Boletín 09/2026, Salario mínimo aumenta 10.5 % en 2027 y alcanza 10,588 pesos mensuales (7 de diciembre de 2026)', url: 'https://www.gob.mx/conasami/prensa/salario-minimo-aumenta-10-5-en-2027-y-alcanza-10-588-pesos-mensuales-avanza-la-recuperacion-del-poder-adquisitivo-442558' },
@@ -204,7 +213,7 @@ const F = {
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', aumento: 'como-pedir-aumento-de-sueldo' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -352,6 +361,13 @@ const LLAMADO = {
     puntos: ['Para entrar a la prepa o a la universidad: ECOEMS, PAA, UNAM, IPN y más.', 'Práctica con tutor y exámenes completos con reloj.', 'Un plan de estudio con recordatorios.'],
     nota: 'Son simuladores de práctica: no son el examen oficial y no aseguran tu lugar.',
     href: '/tienda/simuladores/', boton: 'Ver los simuladores' }),
+  // Tú en Vorka para quien quiere practicar hablar frente a otros: equipo real y mentoría (mismos datos que «tuEnVorka»)
+  tuEnVorkaHablar: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
+    titulo: '¿Quieres practicar con un equipo de verdad?',
+    texto: 'Para jóvenes de 16 a 29 años que quieren aprender construyendo proyectos sociales reales, con mentoría.',
+    puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
+    nota: 'Tú en Vorka es un programa de voluntariado de Vorka México: no es un curso de oratoria ni da apoyo económico.',
+    href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
   // Clara para quien pide (o ya consiguió) un aumento: que el dinero extra tenga destino (mismos datos de su ficha, src/clara.js)
   claraAumento: llamadoProducto({ etiqueta: 'Dale destino a tu aumento con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
     titulo: '¿Quieres que el aumento sí se note a fin de mes?',
@@ -2099,7 +2115,121 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.dunlosky, F.dunloskyAft, F.imssSueno, F.nindsSueno, F.lineaVida],
     relacionadas: [S.unam, S.carrera, S.correo],
   },
-  // =============== 22. Cómo pedir aumento de sueldo (Clara) ===============
+  // =============== 22. Cómo hablar en público sin nervios (Tú en Vorka) ===============
+  // Revisada el 14 de diciembre de 2026: Brooks (2014), «Get excited: reappraising pre-performance anxiety as excitement»,
+  // Journal of Experimental Psychology: General 143(3): 1144-58 (resumen en PubMed: la mayoría cree que calmarse es lo
+  // mejor; en karaoke, discurso y matemáticas, quienes reinterpretan los nervios como emoción se sienten más emocionados y
+  // rinden mejor; basta decir en voz alta «estoy emocionado»); NIMH, «El trastorno de ansiedad social» en español
+  // (dar un discurso como situación de desempeño; enrojecer, sudar, temblar, «mente en blanco»; al menos seis meses e
+  // interferir en la vida cotidiana; terapia cognitivo-conductual); UNAM Global (1 de octubre de 2026): consejos de
+  // Alejandra Pamela Saldaña Badillo, FES Iztacala (es una habilidad que se adquiere con práctica; notas breves; ensayar
+  // en voz alta y ante una audiencia de prueba; lenguaje no verbal; conocer a la audiencia) y el curso gratuito
+  // «Exposición oral y presentaciones» en Aprendo+ (autogestivo, unas 20 horas, certificado digital); IMSS, boletín
+  // 104/2025 (respiración diafragmática y relajación progresiva; practicar 5 a 10 minutos al día; más de 1,500 UMF), y
+  // CONASAMA, Línea de la Vida. El guion, los tiempos, el plan de ensayo, la respiración paso a paso y las frases de
+  // rescate son consejo nuestro y se dicen así. Diego y sus cifras son inventados.
+  {
+    slug: S.hablar, llamado: 'tuEnVorkaHablar', actualizado: '2026-12-14', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo hablar en público sin nervios: guion y plan de ensayo',
+    descripcion: 'Prepara tu próxima exposición hoy: un guion para llenar, cómo ensayar en tres pasos, qué hacer si te quedas en blanco y cómo bajar los nervios.',
+    h1: 'Cómo hablar en público sin nervios: un guion para llenar, cómo ensayar y qué hacer si te quedas en blanco',
+    lead: 'Los nervios no se van del todo, y no hace falta: lo que te deja hablar tranquilo es <b>saber exactamente cómo empiezas, tener tres ideas claras y haberlo dicho en voz alta antes</b>. Aquí tienes un guion para llenar en 20 minutos, un plan de ensayo según el tiempo que te queda y las frases que te rescatan si te quedas en blanco. Sirve para una exposición en clase, una junta de trabajo o la presentación de un proyecto.',
+    secciones: [
+      { h2: '¿Cómo hablar en público sin nervios?', html: caja('Lo esencial', ul([
+          '<b>Apréndete de memoria solo las primeras dos frases.</b> Lo demás, en tarjetas con palabras clave.',
+          '<b>Tres ideas como máximo</b>, cada una con un ejemplo. Lo que no cabe, va a la sesión de preguntas.',
+          '<b>Ensaya en voz alta, de pie y con cronómetro.</b> Repasarlo en tu cabeza no cuenta.',
+          'Antes de pasar, en vez de decirte «cálmate», di <b>«estoy emocionado»</b>. Abajo te explicamos por qué.',
+        ]))
+        + p('Sudar, temblar, sentir el corazón rápido o que la mente se pone en blanco son reacciones que el Instituto Nacional de Salud Mental de Estados Unidos (NIMH) describe en situaciones como <b>dar un discurso</b>. Le pasa a muchísima gente y no significa que lo vayas a hacer mal.')
+        + p('Una profesora de la FES Iztacala de la UNAM lo resume así: hablar en público es una <b>habilidad que se adquiere con práctica</b>. Por eso esta guía es casi toda de preparación: lo que hagas antes es lo que baja los nervios durante.') },
+
+      { h2: '¿Cómo empezar una exposición?', html: p('Con un guion de tres partes. Llénalo antes de abrir PowerPoint o Canva: las diapositivas se hacen al final, para apoyar lo que vas a decir.')
+        + caja('Guion para llenar (consejo nuestro, para 5 minutos)', ol([
+          ['Apertura (30 segundos)', '«Buenos días, soy ___. Hoy les voy a hablar de ___.» Después, un gancho: una pregunta al público, un dato o una situación que todos conozcan. Cierra la apertura con el mapa: «Les voy a contar tres cosas: ___, ___ y ___.»'],
+          ['Desarrollo (3 minutos y medio)', 'Tus tres ideas, más o menos 1 minuto cada una. Para cada idea: la frase principal, un ejemplo o dato, y por qué le importa a quien te escucha. Entre idea e idea, una frase puente: «Eso es lo primero. Lo segundo es…».'],
+          ['Cierre (1 minuto)', 'Resume en una frase: «En resumen: ___, ___ y ___.» Luego lo que quieres que hagan o recuerden: «Si se llevan una sola cosa, que sea ___.» Termina con «Gracias. ¿Tienen alguna pregunta?».'],
+        ]))
+        + p('Si tu exposición dura 10 o 15 minutos, conserva la misma forma y estira el desarrollo: más ejemplos por idea, no más ideas.')
+        + ejemplo('Diego tiene 20 años, trabaja medio tiempo en una cafetería y tiene 5 minutos en la junta del lunes para proponer cómo bajar las filas de la mañana. Así llenó su guion:', ul([
+          '<b>Apertura:</b> «Buenos días, soy Diego, del turno de la mañana. ¿Alguien ha visto a un cliente irse de la fila sin comprar? Esta semana conté 9. Les voy a proponer tres cambios: una caja solo para pedidos para llevar, el menú en la fila y preparar la leche antes de abrir.»',
+          '<b>Desarrollo:</b> un minuto por cambio, con lo que vio en su turno: de 7:30 a 8:30 la fila llega a 12 minutos, la mitad de los pedidos son para llevar y cada café con leche espera 2 minutos la leche.',
+          '<b>Cierre:</b> «En resumen: caja para llevar, menú en la fila y leche lista. Si solo probamos uno, que sea la caja para llevar, una semana. Gracias. ¿Tienen alguna pregunta?»',
+        ]) + p('Diego se aprendió de memoria la apertura y el cierre. El desarrollo lo llevó en una tarjeta con nueve palabras.'))
+        + p('Para presentarte en una exposición escolar o de la universidad, basta con tu nombre y, si es en equipo, el de cada integrante y qué parte le toca. Evita empezar con «perdón, estoy muy nervioso» o «no me dio tiempo de preparar»: le avisas al público que se fije en eso.') },
+
+      { h2: '¿Cómo ensayar una exposición?', html: p('La profesora de la FES Iztacala recomienda ensayar el contenido y la forma <b>en voz alta</b> y, si se puede, <b>ante una audiencia de prueba</b>; si hay diapositivas, ensayar con ellas. Nosotros lo hacemos en tres ensayos:')
+        + ol([
+          ['Ensayo 1: con el guion en la mano', 'Dilo completo en voz alta, aunque te trabes. Marca dónde te atoras: ahí tu guion tiene una frase muy larga o una idea que no entiendes bien.'],
+          ['Ensayo 2: con cronómetro y grabándote', 'Usa la cámara del celular. Al verte, revisa solo tres cosas: si te pasaste de tiempo, si dices muletillas («este», «o sea», «básicamente») y qué haces con las manos.'],
+          ['Ensayo 3: de pie, frente a alguien', 'Tu mamá, tu hermano, un amigo por videollamada. Pídele que te diga una sola cosa: qué fue lo que más le quedó. Si no es tu idea principal, refuerza esa parte.'],
+        ])
+        + tabla(['Si te quedan…', 'Qué hacer'], [
+          ['Una semana', 'Guion el primer día. Un ensayo por día, alternando los tres tipos. Haz las diapositivas a la mitad de la semana, cuando ya sabes qué vas a decir.'],
+          ['Un día', 'Guion en 20 minutos, ensayo 1 y ensayo 2 hoy. Ensayo 3 en la noche, con quien esté en tu casa. Repite la apertura antes de dormir.'],
+          ['Una hora', 'Escribe apertura, tres ideas y cierre en una tarjeta. Dilo dos veces en voz baja en un pasillo o en el baño. Memoriza solo la primera frase.'],
+        ], 'Consejo nuestro.')
+        + p('Las tarjetas sirven más que leer. La misma profesora sugiere notas de apoyo con información <b>clara, precisa y breve</b>. Una tarjeta por idea, con tres o cuatro palabras clave en letra grande, se lee de un vistazo; un párrafo, no.') },
+
+      { h2: '¿Cómo quitar los nervios antes de exponer?', html: p('Lo primero que casi todos hacemos es decirnos «tranquilo, cálmate». Un estudio de Alison Wood Brooks, de la Escuela de Negocios de Harvard, publicado en 2014, encontró que la mayoría de la gente cree que calmarse es lo mejor, y probó otra cosa: <b>reinterpretar los nervios como emoción</b>.')
+        + p('En sus experimentos con karaoke, discursos y problemas de matemáticas, las personas que dijeron en voz alta frases como <b>«estoy emocionado»</b> se sintieron más emocionadas y <b>rindieron mejor</b> que las que intentaron calmarse. La idea: el cuerpo acelerado se parece mucho en los nervios y en la emoción, y es más fácil cambiar la etiqueta que frenar el cuerpo. Fueron experimentos con tareas cortas, así que tómalo como una herramienta más, no como una garantía.')
+        + p('La otra herramienta es la respiración. Psicólogos del IMSS recomiendan la <b>respiración diafragmática</b> para bajar el estrés y la ansiedad, y practicar una técnica <b>de 5 a 10 minutos al día</b>; con constancia, dicen, cada vez es más fácil y funciona mejor. Así la puedes hacer (los pasos y los tiempos son consejo nuestro):')
+        + ol([
+          ['Pon una mano en el abdomen', 'Siéntate o párate derecho, con los hombros sueltos.'],
+          ['Inhala por la nariz contando hasta 4', 'Siente cómo se infla el abdomen, no el pecho.'],
+          ['Saca el aire por la boca contando hasta 6', 'Despacio, como si apagaras una vela sin que se apague del todo.'],
+          ['Repite 5 o 6 veces', 'Es un minuto. Hazlo mientras pasa el equipo anterior.'],
+        ])
+        + caja('Lista de los 10 minutos antes (consejo nuestro)', ul([
+          '¿Llegaste temprano y ya probaste la computadora, el cable o el enlace de la videollamada?',
+          '¿Tienes agua cerca?',
+          '¿Leíste tu apertura una última vez?',
+          '¿Respiraste un minuto y te dijiste «estoy emocionado»?',
+          'Al empezar: busca dos o tres caras amables en distintas partes del salón y háblales a ellas.',
+        ])) },
+
+      { h2: '¿Qué hacer si te quedas en blanco al exponer?', html: p('Le pasa a casi todos alguna vez. El público casi nunca lo nota si haces una pausa con calma; lo que se nota es el pánico. Ten listas estas salidas (consejo nuestro):')
+        + tabla(['Si te pasa esto…', 'Haz o di esto'], [
+          ['Se te borró lo que seguía.', 'Calla dos segundos, respira y mira tu tarjeta. Una pausa se ve como seguridad.'],
+          ['No encuentras ni la tarjeta.', '«Para resumir lo que llevamos…» y repite tu última idea. Mientras la dices, casi siempre regresa la siguiente.'],
+          ['Te perdiste por completo.', 'Salta a tu cierre: «Lo más importante que quiero que se lleven es…». Mejor un final claro que un desarrollo completo.'],
+          ['Te hacen una pregunta y no sabes.', '«Buena pregunta. No tengo el dato exacto; lo reviso y se lo mando.» Y mándalo.'],
+          ['Te equivocas en un dato.', '«Perdón, corrijo: son 12, no 20», y sigues. Sin pedir más disculpas.'],
+        ])
+        + p('También ayuda lo que dice la profesora de la FES Iztacala sobre el cuerpo: los brazos cruzados o las manos escondidas transmiten timidez. Deja las manos a la vista, sosteniendo tus tarjetas, y mira al público, no a la pantalla.') },
+
+      { h2: '¿Cómo hacer una buena exposición en equipo?', html: ul([
+          '<b>Una persona abre y la misma cierra.</b> Así la exposición se siente como una sola.',
+          '<b>Pasen la palabra por nombre:</b> «Ahora Fer les va a contar cómo lo medimos.»',
+          '<b>Ensayen juntos al menos una vez completo</b>, con cronómetro. Cada quien se apura en su parte y el total se pasa.',
+          '<b>Cada quien conoce la parte de otro.</b> Si alguien falta o se queda en blanco, otro puede seguir.',
+          '<b>Una sola presentación compartida</b>, con la misma letra y los mismos colores en todas las diapositivas.',
+        ]) + p('Todo esto es consejo nuestro, de ver muchas exposiciones en equipo que se desarman en la transición de una persona a otra.') },
+
+      { h2: 'Errores comunes al hablar en público', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Leer las diapositivas en voz alta.', 'Pocas palabras en la diapositiva y la explicación la das tú. Si el público puede leerlo solo, no te necesita.'],
+          ['Memorizar todo palabra por palabra.', 'Si se te olvida una palabra, se cae todo. Memoriza apertura y cierre; lo demás, ideas clave.'],
+          ['Hablar muy rápido para acabar pronto.', 'Haz una pausa después de cada idea. En el ensayo 2, revisa si el tiempo te sobra.'],
+          ['Meter todo lo que investigaste.', 'Tres ideas. Lo demás queda para las preguntas.'],
+          ['No conocer a tu público.', 'Piensa antes quién te escucha y qué necesita saber. La FES Iztacala también lo recomienda: ajusta el mensaje a tu audiencia.'],
+        ], 'Consejo nuestro, salvo lo atribuido a la FES Iztacala.')
+        + p(`Si te toca hablar en una entrevista de trabajo, casi todo lo de aquí aplica. Tenemos una guía para eso: ${a(r(S.entrevista), 'entrevista de trabajo sin experiencia')}.`) },
+
+      { h2: '¿Y si el miedo a hablar en público es más fuerte que unos nervios?', html: p('Hay una diferencia entre ponerte nervioso antes de exponer y que el miedo te haga faltar a clase, dejar una materia o rechazar un trabajo. El NIMH explica que cuando ese miedo a ser juzgado dura <b>al menos seis meses</b> e <b>interfiere en la vida cotidiana</b> (la escuela, el trabajo, las relaciones), puede tratarse de un <b>trastorno de ansiedad social</b>, que tiene tratamiento. La terapia cognitivo-conductual es la más estudiada.')
+        + p('Esta guía no da diagnósticos. Si te reconoces ahí, habla con alguien de confianza o con el área de orientación de tu escuela. Si tienes IMSS, el Instituto invita a acudir a tu <b>Unidad de Medicina Familiar</b> por cualquier síntoma de salud mental. Y si sientes que ya no puedes, llama a la <b>Línea de la Vida, 800 911 2000</b>: es gratuita y atiende <b>las 24 horas, los 365 días</b>.')
+        + p('Si quieres seguir practicando por tu cuenta, UNAM Global informó en octubre de 2026 del curso gratuito <b>«Exposición oral y presentaciones»</b> en la plataforma Aprendo+ de la UNAM: a tu ritmo, de unas <b>20 horas</b> y con certificado digital. Confirma en la plataforma que siga abierto antes de registrarte.') },
+    ],
+    faq: [
+      { p: '¿Cómo perder el miedo a hablar en público?', r: 'Con práctica, en pasos pequeños: prepara un guion corto, ensáyalo en voz alta, grábate y luego dilo frente a una persona. Cada exposición que terminas te da evidencia de que sí puedes. Si el miedo dura meses y te hace evitar la escuela o el trabajo, busca ayuda profesional.' },
+      { p: '¿Cómo exponer sin nervios?', r: 'No hace falta llegar sin nervios. Memoriza tus primeras dos frases, lleva tarjetas con palabras clave, respira despacio un minuto antes y di en voz alta «estoy emocionado» en lugar de «cálmate». Un estudio de 2014 encontró que reinterpretar los nervios como emoción mejoró el desempeño.' },
+      { p: '¿Cómo presentarse en una exposición?', r: 'Saluda, di tu nombre y el tema en una frase: «Buenos días, soy Ana y hoy les voy a hablar de…». Si es en equipo, presenta a cada integrante y la parte que le toca. Evita empezar disculpándote por los nervios.' },
+      { p: '¿Cómo empezar una exposición?', r: 'Con tu nombre y el tema, luego un gancho (una pregunta al público, un dato o una situación conocida) y el mapa de lo que vas a decir: «Les voy a contar tres cosas…». Esa apertura cabe en 30 segundos y conviene saberla de memoria.' },
+      { p: '¿Qué hago si me quedo en blanco al exponer?', r: 'Haz una pausa de dos segundos, respira y mira tu tarjeta. Si no regresa, repite tu última idea con «para resumir lo que llevamos…». Si te perdiste por completo, salta a tu cierre.' },
+    ],
+    fuentes: [F.brooks, F.nimhSocial, F.unamHablar, F.imssRelajacion, F.lineaVida],
+    relacionadas: [S.entrevista, S.correo, S.estudiar],
+  },
+  // =============== 23. Cómo pedir aumento de sueldo (Clara) ===============
   // Revisada el 13 de diciembre de 2026: Ley Federal del Trabajo (texto vigente, reforma DOF 14-05-2026: artículos 47, 51,
   // fracción IV; 52, 57, 85, 86, 90, 133, fracción VII, y 399 Bis); CONASAMI, boletín 09/2026 del 7 de diciembre de 2026
   // (salario mínimo 2027: 348.12 pesos diarios en la zona general, +10.5 %, y 462.91 en la Zona Libre de la Frontera Norte,
@@ -2236,7 +2366,7 @@ export const ARTICULOS_CAMINO = [
   },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a los Institutos Nacionales de Salud de Estados Unidos, a la American Federation of Teachers ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la American Federation of Teachers ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,

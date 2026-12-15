@@ -25,9 +25,11 @@ export const EsquemaCheckout = z.object({
   slug: slug.optional(),
   items: z.array(z.object({ slug, cantidad: z.number().int().min(1).max(10).default(1) })).min(1).max(20).optional(),
   ref: z.string().trim().regex(/^[A-Za-z0-9_-]{1,40}$/).optional().or(z.literal('')),
-  // Código escrito en el formulario: de descuento (FUNDADOR30) o de quien te recomendó (gana sobre la liga y da 5 %).
-  // Si no existe, está inactivo o no aplica a esta compra, se ignora y la compra sigue sin ese descuento
+  // Dos campos: «Código de descuento» (FUNDADOR30, NAVIDAD15, cupones) y «Código de referido» (quien te recomendó: gana
+  // sobre la liga y guarda su bonificación aunque haya descuento). Si no existe, está inactivo o no aplica a esta compra,
+  // se ignora y la compra sigue sin él
   codigo: z.string().trim().max(40).optional().or(z.literal('')),
+  referido: z.string().trim().max(40).optional().or(z.literal('')),
   // Comprar para regalar (solo productos con contenido.regalable): una liga de un solo uso por unidad
   para_quien: z.enum(['yo', 'regalo']).optional(),   // formulario sin JavaScript
   regalo: z.preprocess(v => v === true || v === 'on' || v === 'true' || v === '1', z.boolean()).optional(),
@@ -192,12 +194,13 @@ export async function checkout(req, env, ctx) {
     for (const it of items) { const p = prod(it.slug); if (p?.creador_id) return error('Los puntos se canjean en productos de Vorka México, no en los de creadores.'); }
     puntos = { email: cta.email, disponibles: (await saldoDe(env, cta.email)).disponibles };
   }
-  // Quién recomendó (el código escrito gana sobre la liga: ?ref= en el formulario o la cookie de 30 días) y el descuento:
-  // un código de descuento o el 5 % por recomendación, el mayor (no se acumulan). Los puntos se suman en pagos únicos.
+  // Quién recomendó (el código de referido escrito gana sobre la liga: ?ref= en el formulario o la cookie de 30 días) y el
+  // descuento: un código de descuento o el 5 % por recomendación, el mayor (no se acumulan); quien recomendó guarda su
+  // bonificación aunque gane el código. Los puntos se suman en pagos únicos.
   // Los renglones de la compra: un cupón de regalo revisa su alcance (línea o producto) y el mayor se decide en pesos
   const lineas = [];
   for (const it of items) { const p = prod(it.slug); if (p) lineas.push(lineaCompra(p, it.cantidad || 1)); }
-  const desc = await resolverDescuento(env, { escrito: d.codigo, liga: d.ref || cookie(req, 'vorka_ref'), email: d.email, sus, lineas });
+  const desc = await resolverDescuento(env, { escrito: d.codigo, referido: d.referido, liga: d.ref || cookie(req, 'vorka_ref'), email: d.email, sus, lineas });
   let descuento = desc.descuento ? { ...desc.descuento, duracion: sus ? duracionDe(desc.descuento) : null } : null;
   if (paquete && centavosDe(paquete.descuento, lineas) >= centavosDe(descuento, lineas)) descuento = { ...paquete.descuento, duracion: null };
   // El descuento del carrito tampoco se suma con un código: gana el mayor en pesos
@@ -251,6 +254,6 @@ export async function checkout(req, env, ctx) {
     if (aviso) { if (ctx?.waitUntil) ctx.waitUntil(aviso); else await aviso; } }
 
   // descuento: qué se aplicó y por qué; aviso: por qué un código escrito no se aplicó (la compra sigue sin él)
-  return esJson ? json({ url: cobro.url, order: orden.id, descuento: orden.descuento_codigo_centavos > 0 ? descuento.texto : null, aviso: desc.avisos[0] || null })
+  return esJson ? json({ url: cobro.url, order: orden.id, descuento: orden.descuento_codigo_centavos > 0 ? descuento.texto : null, aviso: desc.avisos[0] || null, avisos: desc.avisos, referido: !!orden.ref_code })
     : Response.redirect(cobro.url, 303);
 }

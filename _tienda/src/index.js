@@ -354,7 +354,7 @@ export function ligaCorta(url) {
   return ir(p.startsWith('/cupo') ? `${APPS}/cupo/` : '/tienda/brindi/');
 }
 
-export default {
+const appWorker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (request.method === 'GET' && !url.pathname.startsWith('/api/')) await cargarTemporada(env);   // el tema de temporada (en memoria un minuto)
@@ -481,7 +481,7 @@ async function atender(request, env, ctx, url) {
         ({ id, slug, nombre, descripcion_corta, precio_centavos, moneda, imagen, categoria })));
     if (url.pathname === '/api/checkout' && request.method === 'POST') return await checkout(request, env, ctx);
     // Carrito (carrito.js): sus productos con el descuento automático, y su página
-    if (url.pathname === '/api/carrito' && request.method === 'GET') return await apiCarrito(env, url);
+    if (url.pathname === '/api/carrito' && request.method === 'GET') return await apiCarrito(env, url, request);
     if (url.pathname === '/api/simulador/prueba' && request.method === 'POST') return await registrarPrueba(request, env, simuladores());
     if (url.pathname === '/api/simulador/paso' && request.method === 'POST') return await registrarPaso(request, env, simuladores(), dentroDelLimite);
     if (url.pathname === '/api/simulador/prueba/codigo' && request.method === 'POST') return await codigoPrueba(request, env, simuladores(), dentroDelLimite);
@@ -609,3 +609,11 @@ async function atender(request, env, ctx, url) {
     return fail('Error interno', 500);
   }
 }
+
+// En iPhone, Safari hace zoom al tocar un campo con letra menor a 16 px y la pantalla queda desacomodada (14-dic-2026).
+// Con maximum-scale=1 solo en iOS se quita ese zoom automático; iOS sigue dejando hacer zoom con los dedos.
+function sinZoomIOS(req, res) {
+  if (typeof HTMLRewriter === 'undefined' || !/iPhone|iPad|iPod/.test(req.headers.get('user-agent') || '') || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+  return new HTMLRewriter().on('meta[name="viewport"]', { element(e) { const c = e.getAttribute('content') || ''; if (!/maximum-scale/.test(c)) e.setAttribute('content', c + ', maximum-scale=1'); } }).transform(res);
+}
+export default { ...appWorker, fetch: async (request, env, ctx) => sinZoomIOS(request, await appWorker.fetch(request, env, ctx)) };

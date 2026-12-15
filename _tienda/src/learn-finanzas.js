@@ -99,6 +99,15 @@ const F = {
   lrsicBuro: { nombre: 'Ley para Regular las Sociedades de Información Crediticia (artículos 23, 24, 39 a 45 y 48; última reforma DOF 24-01-2024)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LRSIC.pdf' },
   banxico27: { nombre: 'Banco de México: Circular 27/2008, texto compilado (reglas cuarta y quinta, Reporte de Crédito Especial; décima, reclamaciones; decimosegunda, eliminación de créditos menores a mil UDIS)', url: 'https://www.banxico.org.mx/marco-normativo/normativa-emitida-por-el-banco-de-mexico/circular-27-2008/%7BBC4333FE-070F-E727-199E-CA6BCF2CBA66%7D.pdf' },
   condusefTemida: { nombre: 'CONDUSEF, revista Proteja su Dinero: El Buró, la lista más temida (enero de 2023)', url: 'https://revista.condusef.gob.mx/usuario-inteligente/en-voz-de/2023/01/el-buro-la-lista-mas-temida/' },
+  // Recibo de nómina y descuentos de ISR e IMSS (revisadas el 15 de diciembre de 2026): tarifa mensual del artículo 96
+  // (Anexo 8 de la RMF 2026, DOF 28-12-2025), decreto del subsidio para el empleo 2026 (DOF 31-12-2025), LISR, LSS, LFT,
+  // UMA 2026 (INEGI, ya en F.uma) y salario mínimo 2027 (CONASAMI, 7 de diciembre de 2026).
+  satAnexo8: { nombre: 'SAT: Anexo 8 de la Resolución Miscelánea Fiscal para 2026, tarifas del ISR (DOF 28-12-2025; tarifa mensual del artículo 96, apartado V)', url: 'https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf' },
+  dofSubsidio2026: { nombre: 'Diario Oficial de la Federación: Decreto por el que se modifica el diverso que otorga el subsidio para el empleo (31-12-2025; 15.02 % de la UMA mensual, tope de 11,492.66 pesos)', url: 'https://sidof.segob.gob.mx/notas/docFuente/5777649' },
+  lisrNomina: { nombre: 'Ley del Impuesto sobre la Renta (artículos 93, fracción XIV; 96, retención y salario mínimo; 97, cálculo anual; 150, declaración anual; 99, fracción III, comprobante de nómina; última reforma DOF 13-11-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf' },
+  lssCuotas: { nombre: 'Ley del Seguro Social (artículos 25, 27, 36, 38, 106, 107, 147 y 168; última reforma DOF 15-01-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
+  lftDescuentos: { nombre: 'Ley Federal del Trabajo (artículos 76, 80, 87 y 110, descuentos permitidos; última reforma DOF 14-05-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+  conasami2027: { nombre: 'CONASAMI: Salario mínimo aumenta 10.5 % en 2027 y alcanza 10,588 pesos mensuales (7 de diciembre de 2026)', url: 'https://www.gob.mx/conasami/prensa/salario-minimo-aumenta-10-5-en-2027-y-alcanza-10-588-pesos-mensuales-avanza-la-recuperacion-del-poder-adquisitivo-442558' },
 };
 
 // ---------- piezas ----------
@@ -106,7 +115,7 @@ const F = {
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
 <p class="gu-ej-p">${titulo}</p>${html}</div>`;
 const r = slug => `${RUTA_FINANZAS}${slug}/`;
-const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal', fraude: 'fraude-por-whatsapp', buro: 'como-saber-si-estoy-en-buro-de-credito' };
+const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal', fraude: 'fraude-por-whatsapp', buro: 'como-saber-si-estoy-en-buro-de-credito', nomina: 'cuanto-me-descuentan-de-isr' };
 
 // Llamados finales (uno por artículo). Cuentas se describe con lo que de verdad hace (src/cuentas.js y /legal/cuentas/).
 const final = (etiqueta, t, d, href, boton) => `<aside class="lr-final" aria-label="${esc(etiqueta)}"><p><b class="lr-final-t">${t}</b>${d}</p>
@@ -162,6 +171,14 @@ const LLAMADO = {
     puntos: ['Si tienes tarjeta de crédito, te recuerda el corte y el pago para no atrasarte.', 'El resumen de tu mes, para ver si te alcanza para pagar lo que debes.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
     nota: 'Clara no es un banco, no consulta ni cambia tu Buró de Crédito, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
+  // Clara para llevar el sueldo neto: ya que sabes cuánto te llega de verdad, el presupuesto se arma con ese número
+  // (mismos datos de la ficha que «clara»; no calcula impuestos ni revisa recibos de nómina)
+  claraNomina: llamadoProducto({ etiqueta: 'Organiza tu sueldo neto con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Ya sabes cuánto te llega? Ahora haz que te alcance',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['El resumen de tu mes, para ver a dónde se va tu sueldo neto.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago para no generar intereses.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no calcula impuestos ni revisa tu recibo de nómina, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   // Cuentas no tiene que ver con tarjetas: el siguiente paso útil es la guía de deudas
   deudas: llamadoGuia({ titulo: '¿Ya traes un saldo que no alcanzas a liquidar?',
     texto: 'Si tu tarjeta ya se volvió una deuda, te explicamos cómo ordenarla, negociar con tu banco y cuidar tu historial, paso a paso.',
@@ -178,6 +195,129 @@ const LLAMADO = {
 
 // ---------- los artículos ----------
 export const ARTICULOS_FINANZAS = [
+  // =============== 11. Cuánto me descuentan de ISR e IMSS: recibo de nómina (guía; Clara) ===============
+  // Revisada el 15 de diciembre de 2026: tarifa mensual del artículo 96 (Anexo 8 RMF 2026, apartado V), decreto del
+  // subsidio para el empleo 2026 (DOF 31-12-2025: 15.02 % de la UMA mensual, tope de 11,492.66 pesos, ÷ 30.4 para
+  // periodos menores a un mes), UMA 2026 (INEGI: 117.31 diarios, 3,566.22 mensuales), LISR (arts. 93-XIV, 96, 97 y 99-III),
+  // LSS (cuotas del trabajador: 0.375 % art. 25, 0.25 % art. 107, 0.625 % art. 147 y 1.125 % art. 168; art. 36, salario
+  // mínimo; art. 27, salario base de cotización), LFT (arts. 76, 80, 87 y 110) y CONASAMI (salario mínimo 2027).
+  // La cuota obrera del excedente de 3 UMA (art. 106 y transitorios) no se cuantifica: la página del IMSS estaba en
+  // mantenimiento y no la pudimos confirmar; los ejemplos de IMSS quedan por debajo de 3 UMA. El factor de integración
+  // 1.0493 se presenta como aproximación para prestaciones mínimas del primer año. Sin cifras de 2027 que no estén publicadas.
+  {
+    slug: S.nomina, llamado: 'claraNomina', actualizado: '2026-12-15', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cuánto me descuentan de ISR e IMSS: lee tu recibo de nómina',
+    descripcion: 'Calcula cuánto te descuentan de ISR e IMSS, lee cada renglón de tu recibo de nómina y reclama un descuento que no te corresponde.',
+    h1: 'Cuánto me descuentan de ISR e IMSS: cómo leer tu recibo de nómina y calcular tu sueldo neto',
+    lead: 'Si ganas el salario mínimo, no te deben descontar ISR ni IMSS. Si ganas más, el ISR sale de una tabla oficial del SAT, se le resta el subsidio para el empleo si ganas poco, y el IMSS se lleva alrededor del 2.4 % de tu salario. Aquí tienes cuánto te retienen si ganas de 10 a 25 mil al mes, cómo leer tu recibo y qué hacer si algo no cuadra.',
+    secciones: [
+      { h2: '¿Cuánto me descuentan de ISR si gano 10, 15 o 20 mil?', html: caja('Lo esencial', ul([
+          'Tu recibo tiene dos columnas: <b>percepciones</b> (lo que ganas) y <b>deducciones</b> (lo que te quitan). La resta es tu <b>neto</b>, lo que te llega.',
+          'Si en el mes solo ganas el salario mínimo, la ley dice que <b>no te retienen ISR</b> y que tu patrón paga tu parte del IMSS.',
+          'Si ganas hasta 11,492.66 pesos al mes, el <b>subsidio para el empleo</b> baja tu ISR. Si pasas ese tope por poco, lo pierdes completo.',
+          'Solo te pueden descontar lo que permite el artículo 110 de la Ley Federal del Trabajo. Un descuento que no reconoces se reclama por escrito.',
+        ]))
+        + p('El ISR de tu sueldo se calcula con la <b>tarifa del artículo 96</b> de la Ley del ISR, que el SAT publica en el Anexo 8 de la Resolución Miscelánea. Funciona por escalones: a tu ingreso del mes le restas el límite inferior de tu escalón, al resultado le aplicas el porcentaje y le sumas una cuota fija.')
+        + tabla(['Si ganas al mes (bruto, sin deducciones)', 'Cuota fija', 'Porcentaje sobre lo que pase del límite inferior'], [
+          ['De 844.60 a 7,168.51 pesos', '16.22', '6.40 %'],
+          ['De 7,168.52 a 12,598.02 pesos', '420.95', '10.88 %'],
+          ['De 12,598.03 a 14,644.64 pesos', '1,011.68', '16.00 %'],
+          ['De 14,644.65 a 17,533.64 pesos', '1,339.14', '17.92 %'],
+          ['De 17,533.65 a 35,362.83 pesos', '1,856.84', '21.36 %'],
+          ['De 35,362.84 a 55,736.68 pesos', '5,665.16', '23.52 %'],
+        ], 'Renglones de la tarifa mensual 2026 que más aplican a sueldos de jóvenes. La tabla completa tiene 11 renglones y llega hasta 35 %. Si te pagan por quincena o por semana, tu empresa usa la tarifa de ese periodo, que viene en el mismo Anexo 8.')
+        + ejemplo('¿Cuánto ISR te retienen al mes con la tarifa 2026, según tu sueldo bruto?', tabla(['Sueldo bruto al mes', 'Cuenta', 'ISR retenido al mes'], [
+          ['$10,000', '$420.95 + ($10,000 − $7,168.52) × 10.88 % = $729.02, menos subsidio de $535.65', '<b>$193.37</b>'],
+          ['$12,000', '$420.95 + ($12,000 − $7,168.52) × 10.88 %', '<b>$946.62</b>'],
+          ['$15,000', '$1,339.14 + ($15,000 − $14,644.65) × 17.92 %', '<b>$1,402.82</b>'],
+          ['$18,000', '$1,856.84 + ($18,000 − $17,533.65) × 21.36 %', '<b>$1,956.45</b>'],
+          ['$20,000', '$1,856.84 + ($20,000 − $17,533.65) × 21.36 %', '<b>$2,383.65</b>'],
+          ['$25,000', '$1,856.84 + ($25,000 − $17,533.65) × 21.36 %', '<b>$3,451.65</b>'],
+        ], 'Solo sueldo fijo, sin bonos, horas extra ni aguinaldo en ese mes. Tu recibo puede variar unos pesos por redondeos o por cómo cuenta los días tu empresa.')) },
+
+      { h2: '¿Cómo leer mi recibo de nómina?', html: p('Tu recibo de nómina es una factura electrónica (CFDI) que tu patrón está obligado a darte cada vez que te paga (artículo 99, fracción III, de la Ley del ISR). También sirve como prueba de pago ante la ley laboral, así que guárdalos todos. Estos son los renglones que importan:')
+        + tabla(['Lo que dice', 'Qué significa', 'Qué revisar'], [
+          ['Sueldo o salario', 'Lo que ganas por los días pagados, antes de descuentos.', 'Que los días pagados sean los que trabajaste (15 en una quincena, 7 en una semana).'],
+          ['Otras percepciones', 'Horas extra, bonos, prima vacacional, aguinaldo, premios de puntualidad o asistencia.', 'Que aparezcan las que te prometieron. Cada una suma para el ISR, salvo las partes exentas.'],
+          ['ISR', 'El impuesto que tu patrón te retiene y paga al SAT por ti.', 'Que cuadre con la tabla de arriba, más o menos.'],
+          ['Subsidio para el empleo', 'Lo que se resta de tu ISR si ganas poco. A veces aparece como renglón aparte.', 'Si ganas menos de 11,492.66 pesos al mes y no aparece, pregunta.'],
+          ['IMSS o cuota obrera', 'Tu parte de las cuotas del Seguro Social.', 'Que exista: si te descuentan IMSS, deberías estar dado de alta. Si no aparece nada y ganas más del mínimo, pregunta si estás asegurado.'],
+          ['SBC o SDI', 'Salario base de cotización: tu salario diario más la parte proporcional de aguinaldo, prima vacacional y otras prestaciones.', 'Que sea un poco mayor que tu salario diario. Con él se calcula tu IMSS y, después, tu pensión.'],
+          ['Folio fiscal (UUID)', 'El número único del recibo ante el SAT.', 'Con él puedes verificar que el recibo es real y se registró.'],
+          ['RFC, CURP y NSS', 'Tus datos fiscales y tu número de seguridad social.', 'Que estén bien escritos. Un error aquí puede hacer que tus semanas cotizadas no se registren a tu nombre.'],
+        ], 'Los nombres exactos cambian según el sistema de nómina de tu empresa.')
+        + p(`Consejo nuestro: descarga tus recibos del SAT cada mes o, al menos, cada que cambies de trabajo. En ${ext('https://verificacfdi.facturaelectronica.sat.gob.mx/', 'el verificador de facturas del SAT')} puedes comprobar con el folio fiscal que tu recibo existe.`) },
+
+      { h2: '¿Cómo calcular mi sueldo neto mensual?', html: p('Sigue estos pasos con tu sueldo bruto mensual. Si te pagan por quincena, haz la cuenta del mes y divide el resultado entre dos para tener una idea; tu recibo real usará la tarifa quincenal.')
+        + ol([
+          ['Ubica tu escalón', 'Busca en la tabla en qué renglón cae tu sueldo bruto mensual.'],
+          ['Calcula el ISR', 'Resta el límite inferior, multiplica por el porcentaje y suma la cuota fija.'],
+          ['Resta el subsidio, si te toca', 'Si tu ingreso del mes es de hasta 11,492.66 pesos, el subsidio de 2026 es el 15.02 % de la UMA mensual (la UMA mensual vale 3,566.22 pesos). Se resta del ISR y, si el subsidio es mayor, tu ISR queda en cero.'],
+          ['Calcula tu IMSS', 'Saca tu salario base de cotización y multiplícalo por 2.375 %, que es la suma de las cuotas del trabajador en la Ley del Seguro Social (0.25 % + 0.375 % + 0.625 % + 1.125 %). Si tu salario base pasa de 3 UMA diarias, hay una cuota extra pequeña sobre lo que pase de ese tope.'],
+          ['Resta todo de tu bruto', 'Bruto menos ISR menos IMSS menos otros descuentos (crédito INFONAVIT, FONACOT, pensión alimenticia) es tu neto.'],
+        ])
+        + ejemplo('Mariana tiene 22 años, es su primer año en una empresa con prestaciones de ley y gana $10,000 al mes. ¿Cuánto le llega?', ul([
+          'Salario diario: $10,000 ÷ 30.4 = <b>$328.95</b>.',
+          'ISR antes del subsidio: $420.95 + ($10,000 − $7,168.52) × 10.88 % = <b>$729.02</b>.',
+          'Subsidio para el empleo 2026: $3,566.22 × 15.02 % = <b>$535.65</b>.',
+          'ISR que le retienen: $729.02 − $535.65 = <b>$193.37</b>.',
+          'Salario base de cotización aproximado: $328.95 × 1.0493 = <b>$345.17</b> al día (el 1.0493 suma 15 días de aguinaldo y la prima vacacional de 25 % sobre 12 días de vacaciones, repartidos en el año).',
+          'IMSS: $345.17 × 2.375 % = $8.20 al día; en un mes de 30 días, 30 × $8.20 = <b>$246.00</b>.',
+          'Neto: $10,000 − $193.37 − $246.00 = <b>$9,560.63</b>.',
+        ]))
+        + p('El 1.0493 es una aproximación nuestra con las prestaciones mínimas del primer año (artículos 76, 80 y 87 de la Ley Federal del Trabajo). Si tu empresa te da más, tu IMSS será un poco mayor.') },
+
+      { h2: '¿Qué es el subsidio al empleo y cuándo lo pierdes?', html: p('Es un apoyo del gobierno que se resta de tu ISR. Es una cantidad fija al mes: para 2026 el decreto publicado en el DOF el 31 de diciembre de 2025 la fijó en el <b>15.02 % del valor mensual de la UMA</b>, para quien gana <b>hasta 11,492.66 pesos al mes</b>. Si te pagan por quincena o semana, se divide entre 30.4 y se multiplica por los días pagados.')
+        + p('El detalle que casi nadie te explica: el subsidio no baja poco a poco. Si tu ingreso del mes pasa el tope aunque sea por un peso, <b>lo pierdes completo</b>. Por eso un aumento pequeño puede dejarte con menos dinero.')
+        + ejemplo('Luis gana $11,400 al mes y le ofrecen subir a $11,600. ¿Le conviene? (Solo ISR, sin contar el IMSS.)', ul([
+          'Con $11,400: ISR de $420.95 + ($11,400 − $7,168.52) × 10.88 % = $881.34, menos subsidio de $535.65 = <b>$345.69</b>. Le quedan $11,400 − $345.69 = <b>$11,054.31</b>.',
+          'Con $11,600: ISR de $420.95 + ($11,600 − $7,168.52) × 10.88 % = <b>$903.10</b>, ya sin subsidio. Le quedan $11,600 − $903.10 = <b>$10,696.90</b>.',
+          'Con el «aumento» recibe $11,054.31 − $10,696.90 = <b>$357.41 menos</b> al mes.',
+          'Para quedar igual que antes necesitaría unos $12,000: $12,000 − $946.62 = <b>$11,053.38</b>.',
+        ]))
+        + p(`Consejo nuestro: si te ofrecen un aumento y hoy ganas cerca del tope, haz esta cuenta antes de aceptar y negocia que el nuevo sueldo lo pase con holgura. Lo explicamos con más calma en ${a(r(S.presupuesto), 'cómo hacer un presupuesto personal')}, porque tu presupuesto se arma con el neto, no con el bruto.`) },
+
+      { h2: '¿Por qué me descuentan tanto de ISR?', html: p('Si un recibo trae mucho más ISR que otros, casi siempre es por una de estas razones:')
+        + ul([
+          '<b>Ese periodo cobraste algo extra.</b> Horas extra, bonos, comisiones o la parte gravada del aguinaldo se suman a tu sueldo y pueden subirte de escalón. El aguinaldo está exento solo hasta 30 UMA (artículo 93 de la Ley del ISR); lo que pase de ahí paga impuesto. Lo explicamos en la guía del aguinaldo.',
+          '<b>Pasaste el tope del subsidio.</b> Con un aumento, un bono o un mes con más días pagados, tu ingreso pudo rebasar los 11,492.66 pesos y perdiste el subsidio completo.',
+          '<b>Te pagaron días de más o de menos.</b> Revisa los días pagados y las faltas: un error ahí cambia todo el cálculo.',
+        ])
+        + p('La buena noticia: al cerrar el año, tu patrón hace tu <b>cálculo anual</b> (artículo 97 de la Ley del ISR). Si te retuvieron de más, la diferencia se te compensa en la retención de diciembre y las siguientes. Ojo: si entraste a trabajar después del 1 de enero, saliste antes del 1 de diciembre o ganaste más de 400 mil pesos en el año, tu patrón no hace ese cálculo y, si quieres recuperar un saldo a favor, te toca presentar tu declaración anual ante el SAT en abril.') },
+
+      { h2: '¿Qué descuentos me pueden hacer en la nómina?', html: p('La Ley Federal del Trabajo dice que <b>los descuentos al salario están prohibidos</b>, salvo los que enlista el artículo 110. Además del ISR y del IMSS, que mandan otras leyes, estos son los únicos permitidos:')
+        + tabla(['Descuento', 'Límite que pone la ley'], [
+          ['Deudas con tu patrón: anticipos de sueldo, pagos que te dieron de más, errores, pérdidas o compras de productos de la empresa', 'Lo que acuerden, sin pasar del 30 % de lo que ganas arriba del salario mínimo. La deuda no puede ser mayor a un mes de salario y <b>no puede cobrarte intereses</b> (artículo 111).'],
+          ['Renta de una vivienda que te da la empresa', 'Hasta 15 % del salario.'],
+          ['Crédito INFONAVIT', 'Lo que te toque pagar, aceptado por ti.'],
+          ['Caja de ahorro o cooperativa', 'Solo si aceptaste por escrito, y sin pasar del 30 % de lo que ganas arriba del mínimo.'],
+          ['Pensión alimenticia', 'Solo si la ordenó un juez.'],
+          ['Cuota sindical', 'Si estás en un sindicato. Puedes pedir por escrito que no te la descuenten.'],
+          ['Crédito FONACOT', 'Aceptado por ti, hasta 20 % del salario.'],
+        ])
+        + p('Las «multas» internas, por ejemplo, no están en la lista, y aun los descuentos permitidos tienen tope. Si te descuentan algo que no reconoces, haz esto:')
+        + ol([
+          ['Junta tus recibos', 'El del descuento y uno anterior para comparar.'],
+          ['Pide la explicación por escrito', 'Un correo o mensaje a recursos humanos, con fecha. Así queda constancia.'],
+          ['Si no te resuelven, acude a PROFEDET', 'La Procuraduría Federal de la Defensa del Trabajo orienta y representa gratis: 800 911 7877 o 800 717 2942.'],
+        ])
+        + caja('Mensaje para recursos humanos, para copiar', p('«Hola, [nombre]. En mi recibo de nómina del [periodo], con folio fiscal [primeros 8 caracteres del UUID], aparece un descuento de [concepto] por [monto] que no reconozco. ¿Me pueden explicar a qué corresponde y en qué documento lo autoricé? Si fue un error, les pido que se corrija en el siguiente pago. Gracias, [tu nombre, puesto y número de empleado].»')) },
+
+      { h2: '¿Qué cambia en 2027?', html: p('La CONASAMI aprobó que el salario mínimo general suba de 315.04 a <b>348.12 pesos diarios</b> desde el 1 de enero de 2027 (en la Zona Libre de la Frontera Norte, a 462.91). Si ganas el mínimo, sigues sin retención de ISR y tu patrón sigue pagando tu IMSS.')
+        + p('La UMA de 2027 y el subsidio para el empleo de 2027 todavía no se publicaban al revisar esta guía (el de 2026 salió el 31 de diciembre de 2025). Cuando salgan, actualizamos las cifras; mientras, compara tu primer recibo de enero con el último de diciembre.')
+        + p('Guarda esta guía y revisa tu próximo recibo con la tabla de arriba. Si tienes un amigo que acaba de entrar a su primer trabajo, mándasela: entender el recibo desde el primer mes evita sorpresas.') },
+    ],
+    faq: [
+      { p: '¿Cuánto me descuentan de ISR si gano el mínimo?', r: 'Nada. La Ley del ISR dice que no se retiene ISR a quien en el mes solo gana un salario mínimo, y la Ley del Seguro Social dice que en ese caso el patrón paga la cuota del trabajador.' },
+      { p: '¿Cuánto me descuentan de ISR si gano 15000?', r: 'Con la tarifa mensual 2026, si ganas 15 mil pesos brutos al mes de sueldo fijo, te retienen alrededor de 1,402.82 pesos de ISR. Ya no te toca subsidio para el empleo porque pasas el tope de 11,492.66 pesos.' },
+      { p: '¿Qué es el subsidio al empleo?', r: 'Un apoyo que se resta de tu ISR si ganas hasta 11,492.66 pesos al mes. En 2026 equivale al 15.02 % de la UMA mensual. Si tu ingreso pasa el tope, lo pierdes completo.' },
+      { p: '¿Cuánto es el descuento del IMSS en la nómina?', r: 'Si tu salario base de cotización no pasa de 3 UMA diarias, es el 2.375 % de ese salario, que es la suma de las cuotas del trabajador en la Ley del Seguro Social. Si ganas el mínimo, lo paga tu patrón.' },
+      { p: '¿Por qué me descuentan tanto de ISR?', r: 'Casi siempre porque ese periodo cobraste algo extra (bono, horas extra, aguinaldo), porque perdiste el subsidio al pasar el tope o por un error en los días pagados. Si te retuvieron de más, se corrige en el cálculo anual o en tu declaración anual.' },
+    ],
+    fuentes: [F.satAnexo8, F.dofSubsidio2026, F.uma, F.lisrNomina, F.lssCuotas, F.lftDescuentos, F.profedet, F.conasami2027],
+    relacionadas: [S.presupuesto, S.aguinaldo, S.ahorro],
+  },
+
   // =============== 10. Cómo saber si estoy en buró de crédito (guía; Clara) ===============
   // Revisada el 12 de diciembre de 2026: Ley para Regular las Sociedades de Información Crediticia (texto vigente, última
   // reforma DOF 24-01-2024; artículos 23, 24, 39 a 45 y 48), texto compilado de la Circular 27/2008 de Banxico (reglas

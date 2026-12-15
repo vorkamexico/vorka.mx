@@ -151,17 +151,39 @@ var SIM_LOGICA = (function () {
         .map(function (k) { return { id: k, nombre: B.temas[k].nombre, total: cuenta[k].total, vistos: cuenta[k].vistos }; }) };
     }).filter(function (s) { return s.temas.length; });
   }
+  // Ruta por niveles (Inglés, dic 2026): si el banco trae config.niveles, la ruta va un nivel a la vez (A1 → B2) y dentro
+  // de cada nivel los temas van por sección (cada sección es un tramo). Sin niveles devuelve null y la ruta va por sección.
+  function temasPorNivel(B, visto) {
+    var nv = B.config && B.config.niveles;
+    if (!nv || !nv.length) return null;
+    visto = visto || {};
+    var cuenta = {}, orden = B.secciones.map(function (s) { return s.id; });
+    B.reactivos.forEach(function (r) { var c = cuenta[r.tema] || (cuenta[r.tema] = { total: 0, vistos: 0 }); c.total++; if (visto[r.id]) c.vistos++; });
+    return nv.map(function (n) {
+      var ks = Object.keys(B.temas).filter(function (k) { return B.temas[k].nivel === n.id && cuenta[k]; });
+      ks.sort(function (a, b) { return orden.indexOf(B.temas[a].seccion) - orden.indexOf(B.temas[b].seccion); });
+      return { id: 'n' + n.id, nombre: n.nombre + ' · ' + n.corto, nivel: n, porSeccion: true,
+        temas: ks.map(function (k) { return { id: k, nombre: B.temas[k].base || B.temas[k].nombre, sec: B.temas[k].seccion, total: cuenta[k].total, vistos: cuenta[k].vistos }; }) };
+    }).filter(function (g) { return g.temas.length; });
+  }
   // Camino por partes (estilo lecciones): los temas de una sección en partes de «tam», cada uno con su estado
   // (dominado = 70 % o más a la primera con 3+ respuestas; practicado; nuevo) y cuál sigue (el primero sin dominar).
   function caminoSeccion(grupo, agg, tam) {
     tam = tam || 4; agg = agg || {};
     var temas = grupo.temas.map(function (t) {
       var a = agg[t.id] || { ok: 0, total: 0 }, dom = a.total >= 3 && a.ok / a.total >= 0.7;
-      return { id: t.id, nombre: t.nombre, total: t.total, ok: a.ok, hechas: a.total, estado: dom ? 'dominado' : a.total ? 'practicado' : 'nuevo',
+      return { id: t.id, nombre: t.nombre, sec: t.sec, total: t.total, ok: a.ok, hechas: a.total, estado: dom ? 'dominado' : a.total ? 'practicado' : 'nuevo',
         huellas: dom ? 5 : a.total ? Math.min(4, Math.max(1, Math.round(5 * a.ok / Math.max(a.total, 3)))) : 0 };
     });
     var sig = temas.filter(function (t) { return t.estado !== 'dominado'; })[0] || null, partes = [];
-    for (var i = 0; i < temas.length; i += tam) {
+    if (grupo.porSeccion) {
+      // Un tramo por sección (Gramática, Vocabulario…), en el orden en que vienen los temas
+      temas.forEach(function (t) {
+        var p = partes[partes.length - 1];
+        if (!p || p.sec !== t.sec) partes.push(p = { n: partes.length + 1, sec: t.sec, temas: [], dominados: 0 });
+        p.temas.push(t); if (t.estado === 'dominado') p.dominados++;
+      });
+    } else for (var i = 0; i < temas.length; i += tam) {
       var ts = temas.slice(i, i + tam);
       partes.push({ n: partes.length + 1, temas: ts, dominados: ts.filter(function (t) { return t.estado === 'dominado'; }).length });
     }
@@ -336,6 +358,9 @@ var SIM_LOGICA = (function () {
     }
     return probados >= 3;
   }
+  // Respuesta escrita (palabras: true, como el inglés de «completa escribiendo»): sin importar mayúsculas, espacios de
+  // más, apóstrofos curvos ni el punto final
+  function textoPlano(v) { return String(v == null ? '' : v).toLowerCase().replace(/[\u2018\u2019\u00b4`]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '').trim(); }
   function mismoNumero(r, v, a) {
     var n = numero(v), x = numero(a); if (isNaN(n) || isNaN(x)) return false;
     return Math.abs(n - x) <= Math.max(1e-6, Number(r.tolerancia) || 0) + 1e-9;
@@ -348,7 +373,7 @@ var SIM_LOGICA = (function () {
       if (v == null || String(v).trim() === '') return 0;
       // sinParentesis: «desarrolla» o «simplifica»; copiar la expresión del enunciado no cuenta
       if (r.expresion && r.sinParentesis && /[()]/.test(String(v))) return 0;
-      return (r.respuestas || []).some(function (a) { return r.expresion ? mismaExpresion(v, a) : mismoNumero(r, v, a); }) ? 1 : 0;
+      return (r.respuestas || []).some(function (a) { return r.palabras ? textoPlano(v) === textoPlano(a) : r.expresion ? mismaExpresion(v, a) : mismoNumero(r, v, a); }) ? 1 : 0;
     }
     if (r.tipo === 'multiple') {
       if (!Array.isArray(v)) return 0;
@@ -482,6 +507,6 @@ var SIM_LOGICA = (function () {
     fechaCorta: fechaCorta, hora: hora, fechaLarga: fechaLarga, tipoDe: tipoDe, miles: miles, pasoRedondo: pasoRedondo, rangoEje: rangoEje, datosGrafica: datosGrafica,
     partesPAA: partesPAA, puntajeUni: puntajeUni, TABLA_LR: TABLA_LR, TABLA_M: TABLA_M, puntajeTabla: puntajeTabla, parteDeSeccion: parteDeSeccion,
     aciertosEquivalentes: aciertosEquivalentes, minimoLR: minimoLR, combinacionesMeta: combinacionesMeta, faltanParaMeta: faltanParaMeta, metaEnEscala: metaEnEscala, cumpleMinimos: cumpleMinimos,
-    temasPorSeccion: temasPorSeccion, caminoSeccion: caminoSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica,
+    textoPlano: textoPlano, temasPorSeccion: temasPorSeccion, temasPorNivel: temasPorNivel, caminoSeccion: caminoSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica,
     racha: racha, mejorRacha: mejorRacha, diasSemana: diasSemana, logros: logros, LOGROS: LOGROS, preguntasDe: preguntasDe, animoInicio: animoInicio, animoMedidor: animoMedidor, preparacion: preparacion, factorTiempo: factorTiempo };
 })();

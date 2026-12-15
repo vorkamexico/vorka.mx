@@ -249,8 +249,8 @@ ${await masTienda(env, 'negocios')}
 
 const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('ag')}
 /* Estilo de marca (portadas v4): blanco, tinta y el verde de Agenda; sin fondos oscuros */
-.ag{--ag-c:#05785A;--ag-c2:#05785A;--morado:#05785A;font-family:'Inter Tight','Inter',system-ui,-apple-system,sans-serif}
-[data-tema="oscuro"] .ag{--ag-c2:color-mix(in srgb,#05785A 55%,#fff);--morado:var(--ag-c2)}
+.ag{--ag-c:#1F5A44;--ag-c2:#1F5A44;--morado:#1F5A44;font-family:'Inter Tight','Inter',system-ui,-apple-system,sans-serif}
+[data-tema="oscuro"] .ag{--ag-c2:color-mix(in srgb,#1F5A44 55%,#fff);--morado:var(--ag-c2)}
 /* en oscuro, los acentos de las secciones de marca se aclaran para leerse bien */
 [data-tema="oscuro"] .pm-et:not(.gris),[data-tema="oscuro"] .pm-grande b{color:color-mix(in srgb,var(--pm) 55%,#fff)}
 .pm-precio{margin:16px 0 0;font-size:15px;color:var(--fg-2)}.pm-precio b{font-size:22px;color:var(--fg);letter-spacing:-.02em}
