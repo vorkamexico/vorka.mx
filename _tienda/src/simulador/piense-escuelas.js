@@ -3,7 +3,7 @@
 // consejo nuestro se presenta como tal. Sin logos ni escudos.
 import { esc, pagina } from '../paginas.js';
 import { FLECHA, CHECK } from '../marco.generado.js';
-import { RUTA, EXAMEN_REACTIVOS, HORAS, PRUEBA, IMAGENES_PIENSE } from './piense-ii.js';
+import { RUTA, EXAMEN_REACTIVOS, HORAS, PRUEBA, IMAGENES_PIENSE, bloqueRetoPiense, CSS_RETO_PIENSE } from './piense-ii.js';
 import { seccionDentro, CSS_DENTRO, CSS_MANADA } from './venta.js';
 import { loboSVG } from './lobo.js';
 import { compraSimulador, CSS_COMPRA } from './compra-arriba.js';
@@ -16,9 +16,9 @@ export const ESCUELAS_PIENSE = {
   prepatec: {
     nombre: 'PrepaTec', completo: 'Tec de Monterrey (PrepaTec)', art: '', al: 'al Tec de Monterrey', con: 'con el Tec de Monterrey',
     puntos: 'Para la Beca al Talento Académico, al menos 134 puntos; para la beca socioeconómica, al menos 107.',
-    titulo: 'PIENSE II PrepaTec 2027: 134 puntos, qué viene y simulador | Vorka México',
-    descripcion: `PrepaTec pide la prueba PIENSE II: ${EXAMEN_REACTIVOS} ejercicios en ${HORAS}. La Beca al Talento Académico pide 134 puntos y la socioeconómica 107. Qué viene y cómo practicar.`,
-    h1: 'PIENSE II para PrepaTec: qué viene y cuántos puntos piden',
+    titulo: 'Examen de admisión PrepaTec 2027: PIENSE II y puntaje de beca | Vorka México',
+    descripcion: `El examen de admisión de PrepaTec es la prueba PIENSE II: ${EXAMEN_REACTIVOS} ejercicios en ${HORAS}. Puntaje para beca: 134 (Talento Académico) y 107 (socioeconómica). Temario, fechas y simulador.`,
+    h1: 'Examen de admisión PrepaTec: el PIENSE II, qué viene y cuántos puntos piden',
     lead: 'El Tec de Monterrey usa la prueba PIENSE II del College Board para entrar a PrepaTec. El examen es el mismo para todos; los puntos cuentan sobre todo para las becas.',
     resp: 'PrepaTec pide la prueba PIENSE II. Para la Beca al Talento Académico necesitas al menos <b>134 puntos</b>; para la beca socioeconómica, al menos <b>107</b>.',
     fuentes: [
@@ -38,7 +38,7 @@ export const ESCUELAS_PIENSE = {
   },
   cetys: {
     nombre: 'CETYS', completo: 'CETYS Universidad', al: 'a CETYS Universidad', con: 'con CETYS Universidad',
-    titulo: 'PIENSE II CETYS 2027: puntos para beca, qué viene y simulador | Vorka México',
+    titulo: 'Examen de admisión prepa CETYS 2027: PIENSE II y becas | Vorka México',
     descripcion: `La prepa de CETYS pide el examen PIENSE II: ${EXAMEN_REACTIVOS} ejercicios en ${HORAS}. Con 53 puntos en habilidad cognitiva ya puedes pedir beca. Qué viene y cómo practicar.`,
     h1: 'PIENSE II para la prepa de CETYS: qué viene y cuántos puntos piden',
     lead: 'CETYS Universidad usa el examen PIENSE II del College Board para entrar a su preparatoria en Mexicali, Tijuana y Ensenada. Tus puntos también deciden de qué tamaño puede ser tu beca.',
@@ -61,9 +61,9 @@ export const ESCUELAS_PIENSE = {
   },
   udeg: {
     nombre: 'la prepa de la UdeG', corto: 'UdeG', completo: 'Universidad de Guadalajara', al: 'a la Universidad de Guadalajara', con: 'con la Universidad de Guadalajara',
-    titulo: 'PIENSE II UdeG 2027: examen de admisión a prepa y simulador | Vorka México',
-    descripcion: `Las prepas de la UdeG piden el examen PIENSE II: vale el 50 % de tu puntaje y el promedio de secundaria el otro 50 %. Qué viene, fechas y cómo practicar.`,
-    h1: 'Examen PIENSE II para la prepa de la UdeG: qué viene y cómo cuenta',
+    titulo: 'Examen prepa UdeG 2027: simulador y guía del PIENSE II | Vorka México',
+    descripcion: `El examen para entrar a la prepa de la UdeG es el PIENSE II: vale el 50 % de tu puntaje y tu promedio de secundaria el otro 50 %. Qué viene, fechas 2027 y simulador.`,
+    h1: 'Examen para la prepa de la UdeG: el PIENSE II, qué viene y cómo cuenta',
     lead: 'Para entrar a las preparatorias de la Universidad de Guadalajara (SEMS) presentas el examen PIENSE II, una sola vez al año. En 2026 lo presentaron 37,642 aspirantes.',
     resp: 'En la UdeG el examen PIENSE II vale el <b>50 % de tu puntaje de admisión</b>; el otro <b>50 % es tu promedio de secundaria</b>. Cada punto del examen cuenta.',
     puntos: 'La UdeG no publica un mínimo: tu puntaje de admisión es 50 % el examen PIENSE II y 50 % el promedio de tu certificado de secundaria, y los lugares se dan según ese puntaje.',
@@ -106,7 +106,7 @@ export async function paginaPienseEscuela(env, clave) {
   ];
   const filas = PRUEBA.map(([, nombre, , desc, n, min, op]) => `<tr><th scope="row">${esc(nombre)}</th><td data-c="Ejercicios">${n}</td><td data-c="Opciones">${op}</td><td data-c="Qué evalúa">${esc(desc)}</td></tr>`).join('');
   return pagina({ titulo: u.titulo, ruta, descripcion: u.descripcion, imagen: `${SITIO}/assets/tienda/v3/simulador-piense-ii-og.jpg`,
-    head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>${CSS}${CSS_COMPRA}<style>${CSS_MANADA}${CSS_DENTRO}</style>`,
+    head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>${CSS}${CSS_COMPRA}<style>${CSS_MANADA}${CSS_DENTRO}${CSS_RETO_PIENSE}</style>`,
     cuerpo: `
 <section class="pu-hero"><div class="marco">
   <nav class="t-volver" aria-label="Ruta"><a href="${RUTA}/">Simulador PIENSE II</a> / ${esc(u.corto || u.nombre)}</nav>
@@ -131,8 +131,10 @@ ${seccionDentro('Simulador PIENSE II', IMAGENES_PIENSE)}
   <div class="cab"><h2 class="h2">Qué viene en el PIENSE II</h2>
   <p class="lead">${EXAMEN_REACTIVOS} ejercicios de opción múltiple en ${HORAS}, según la guía de estudio oficial del College Board.</p></div>
   <table class="pu-tabla"><thead><tr><th scope="col">Prueba</th><th scope="col">Ejercicios</th><th scope="col">Opciones</th><th scope="col">Qué evalúa</th></tr></thead><tbody>${filas}</tbody></table>
-  <div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador PIENSE II ${FLECHA}</a><a class="btn blanco" href="${RUTA}/gratis/">Simulacro gratis de 10 preguntas</a></div>
+  <div class="pu-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Comprar el simulador PIENSE II ${FLECHA}</a><a class="btn blanco" href="${RUTA}/guia/">Guía con ejemplos resueltos</a></div>
 </div></section>
+
+${bloqueRetoPiense()}
 
 <section class="t-sec suave"><div class="marco">
   <h2 class="h2">PIENSE II y ${esc(u.nombre)}</h2>

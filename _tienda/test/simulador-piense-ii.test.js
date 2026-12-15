@@ -42,7 +42,9 @@ describe('simulador PIENSE II', () => {
     const r = await pedir('/simulador-piense-ii/');
     expect(r.status).toBe(200);
     const html = await r.text();
-    expect(html).toContain('<title>Simulador PIENSE II 2027 para PrepaTec');
+    expect(html).toContain('<title>Simulador PIENSE II 2027: examen de admisión PrepaTec');
+    expect(html).toContain('href="/simulador-piense-ii/guia/"');
+    expect(html).toContain('¿Quién de tu salón saca más en el PIENSE II?');
     expect(html).toContain('rel="canonical" href="https://vorka.mx/simulador-piense-ii/"');
     for (const p of ['$149', '$199', '$299']) expect(html).toContain(p);
     expect(html).toContain('name="slug" value="simulador-piense-ii-paquete"');
@@ -51,6 +53,33 @@ describe('simulador PIENSE II', () => {
     for (const d of ['154', '2 horas y 35 minutos', '134 puntos', '107']) expect(html).toContain(d);
     expect(html).toContain('href="/simulador-piense-ii/prepatec/"');
     expect(html).not.toMatch(/<img[^>]+(tec\.mx|escudo|collegeboard)/i);
+  });
+
+  it('guía de estudio: ejemplos resueltos de los 8 tipos, plan, PDF oficiales, compra arriba, reto y sitemap', async () => {
+    const r = await pedir('/simulador-piense-ii/guia/');
+    expect(r.status).toBe(200);
+    const html = await r.text();
+    expect(html).toContain('<title>Guía PIENSE II 2027: ejemplos resueltos y plan de estudio');
+    expect(html).toContain('rel="canonical" href="https://vorka.mx/simulador-piense-ii/guia/"');
+    expect((html.match(/class="pg-ej"/g) || []).length).toBe(11);
+    for (const t of ['Transformaciones lógicas', 'Metáforas', 'Analogías', 'Secuencias', 'Matrices', 'Diagramas', 'Razonamiento condicional', 'Razonamiento práctico']) expect(html, t).toContain(t);
+    expect(html).toContain('guia-piense-2.pdf');
+    expect(html).toContain('class="ca-caja"');
+    expect(html).toContain('href="/simulador-piense-ii/gratis/"');
+    expect(html).toContain('"@type":"FAQPage"');
+    expect(html.slice(html.indexOf('class="pg-hero"'), html.indexOf('class="t-nota"'))).not.toMatch(/[«»]/);
+    expect((await pedir('/simulador-piense-ii/guia')).status).toBe(301);
+    const xml = await (await sitemapTienda(env)).text();
+    expect(xml).toContain('https://vorka.mx/simulador-piense-ii/guia/');
+  });
+
+  it('páginas por escuela con títulos de "examen de admisión" y el reto entre amigos', async () => {
+    const tec = await (await pedir('/simulador-piense-ii/prepatec/')).text();
+    expect(tec).toContain('<title>Examen de admisión PrepaTec 2027');
+    expect(tec).toContain('¿Quién de tu salón saca más en el PIENSE II?');
+    const udeg = await (await pedir('/simulador-piense-ii/udeg/')).text();
+    expect(udeg).toContain('<title>Examen prepa UdeG 2027');
+    expect(udeg).toContain('href="/simulador-piense-ii/guia/"');
   });
 
   it('el banco trae las 4 pruebas con sus opciones y el examen de 154 en 155 minutos', async () => {
@@ -83,7 +112,7 @@ describe('simulador PIENSE II', () => {
     const r = await pedir('/simulador-piense-ii/prepatec/');
     expect(r.status).toBe(200);
     const html = await r.text();
-    expect(html).toContain('<title>PIENSE II PrepaTec 2027');
+    expect(html).toContain('<title>Examen de admisión PrepaTec 2027');
     expect(html).toContain('rel="canonical" href="https://vorka.mx/simulador-piense-ii/prepatec/"');
     for (const d of ['134 puntos', '107', 'tec.mx/es/prepatec/becas', 'reglamento-admisiones', '"@type":"BreadcrumbList"']) expect(html).toContain(d);
     expect((await pedir('/simulador-piense-ii/prepatec')).status).toBe(301);
