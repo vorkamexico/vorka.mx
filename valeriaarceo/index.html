@@ -137,7 +137,7 @@
 .ctl.dinero{border:1px solid var(--line-2);border-radius:999px;padding:0 16px;height:46px}
 .ctl.dinero span{color:var(--fg-2);font-weight:650}
 .ctl.dinero input{width:110px;text-align:right}
-.ctl button:focus-visible,.ctl input:focus-visible{outline:3px solid var(--morado);outline-offset:2px;border-radius:12px}
+.ctl button:focus-visible{outline:3px solid var(--morado);outline-offset:3px}.ctl input:focus-visible{outline:3px solid var(--morado);outline-offset:2px;border-radius:12px}
 .calc-out{background:var(--noche);color:var(--claro);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:4px}
 .calc-out>small{color:var(--claro-3);font-weight:650;font-size:14px;margin-bottom:8px}
 .calc-out .o{padding:14px 0;border-top:1px solid var(--linea-o);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 12px}
@@ -145,6 +145,14 @@
 .calc-out .o b{font-size:26px;letter-spacing:-.035em;text-align:right}
 .calc-out .o em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--claro-3)}
 .calc-out .total{margin-top:auto}
+.pts{margin-top:10px;padding:18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--linea-o)}
+.pts-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pts-t span{font-size:15px;color:var(--claro-2)}
+.pts-t b{font-size:26px;letter-spacing:-.035em;color:#d9b6ea}
+.niv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0 10px}
+.niv i{height:8px;border-radius:99px;background:rgba(255,255,255,.12)}
+.niv i.si{background:#b06ad1}
+.pts em{font-style:normal;font-size:13.5px;color:var(--claro-2)}
 .calc-out .total b{font-size:clamp(38px,4.4vw,52px);background:var(--metal-osc);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:980px){.ruta,.calc{grid-template-columns:minmax(0,1fr)}}
 .dias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -384,10 +392,15 @@
         <div class="o"><span>Al cerrarlos</span><b id="o-alta">$1,227</b><em>30 % del primer pago</em></div>
         <div class="o"><span>Cada mes después</span><b id="o-mes">$409</b><em>10 % mientras renueven</em></div>
         <div class="o"><span>Proyectos</span><b id="o-proy">$0</b><em>30 % de la ganancia</em></div>
-        <div class="o total"><span>En tu primer año</span><b id="o-anio">$5,726</b><em>Más tus puntos aparte</em></div>
+        <div class="o total"><span>Comisión en tu primer año</span><b id="o-anio">$5,726</b><em>Primer pago, 11 meses de renovaciones y proyectos</em></div>
+        <div class="pts">
+          <div class="pts-t"><span>Además, tus puntos</span><b id="o-pts">830</b></div>
+          <div class="niv" id="o-niv" aria-hidden="true"><i data-m="0"></i><i data-m="3"></i><i data-m="10"></i><i data-m="25"></i><i data-m="50"></i></div>
+          <em id="o-niv-t">Llegas a Plata: tu siguiente venta da 30 % en puntos</em>
+        </div>
       </div>
     </div>
-    <p class="nota">Cálculo con los precios de la tienda: tu comisión en el primer pago más 11 meses de renovaciones, si tus clientes siguen y tú mantienes al menos una venta cada 30 días. Las metas son solo una guía; las ajustamos a tu tiempo y a tus proyectos.</p>
+    <p class="nota">Cálculo con los precios de la tienda: tu comisión en el primer pago más 11 meses de renovaciones, si tus clientes siguen y tú mantienes al menos una venta cada 30 días. Los puntos son por el primer pago, con el nivel del semestre; en suscripciones también puedes elegir 5 % en cada pago. Las metas son solo una guía; las ajustamos a tu tiempo y a tus proyectos.</p>
   </div>
 </section>
 
@@ -474,6 +487,19 @@
     document.getElementById('o-mes').textContent = m(mes);
     document.getElementById('o-proy').textContent = m(proy);
     document.getElementById('o-anio').textContent = m(alta + mes * 11 + proy);
+    // Puntos del equipo: % del nivel (por ventas previas del semestre) ×1.5, tope 40 %, sobre el primer pago
+    var niveles = [[0, 10, 'Inicial'], [3, 15, 'Bronce'], [10, 20, 'Plata'], [25, 25, 'Oro'], [50, 30, 'Diamante']];
+    var pctDe = function (k) { var v = niveles[0]; niveles.forEach(function (x) { if (k >= x[0]) v = x; }); return v; };
+    var pts = 0, k = 0;
+    calc.querySelectorAll('.fila[data-p]').forEach(function (r) {
+      var c = num(r.querySelector('input')), pr = Number(r.dataset.p);
+      for (var j = 0; j < c; j++, k++) pts += pr * Math.min(40, pctDe(k)[1] * 1.5) / 100;
+    });
+    var nv = pctDe(n);
+    document.getElementById('o-pts').textContent = f.format(Math.round(pts));
+    document.querySelectorAll('#o-niv i').forEach(function (i) { i.classList.toggle('si', n >= Number(i.dataset.m)); });
+    document.getElementById('o-niv-t').textContent = n === 0 ? 'Empiezas en Inicial: 15 % en puntos desde tu primera venta'
+      : 'Llegas a ' + nv[2] + ': tu siguiente venta da ' + String(Math.min(40, nv[1] * 1.5)).replace('.', '.') + ' % en puntos';
   }
   calc.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-d]'); if (!b) return;
