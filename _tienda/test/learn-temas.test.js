@@ -47,8 +47,8 @@ const TEMAS = [
     dice: { '/tienda/vuelve/': [/Apple Wallet/, /No manda WhatsApp/], '/tienda/agenda/': [/todavía no manda WhatsApp automáticos/, /lo mandas tú/],
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 21,
-    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|cms\/uploads\/attachment\/file\/(1047249|1041076)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov)\//,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 22,
+    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|cms\/uploads\/attachment\/file\/(1047249|1041076)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|unamglobal\.unam\.mx)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/learn/camino/como-elegir-carrera/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
       'como-hacer-tu-cv-sin-experiencia': '/voluntariado/', 'como-hacer-una-carta-de-motivos-para-una-beca': 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta',
@@ -59,7 +59,7 @@ const TEMAS = [
       'curp-biometrica': '/learn/herramientas/reducir-peso/',
       'seguro-imss-para-estudiantes': '/learn/herramientas/foto-tramites/', 'renovar-ine-2026': '/voluntariado/',
       'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
-      'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/' },
+      'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/', 'como-hablar-en-publico-sin-nervios': '/voluntariado/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/tienda/simuladores/': [/no son el examen oficial/, /no aseguran tu lugar/],
@@ -331,5 +331,28 @@ describe('Vorka Learn › Elegir tu camino: la guía de cómo estudiar para un e
   });
   it('lo que es consejo nuestro se dice como consejo', () => {
     expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(4);
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: la guía de cómo hablar en público sin nervios', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'como-hablar-en-publico-sin-nervios');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('los tiempos del guion suman 5 minutos (30 s + 3 min 30 s + 1 min) y el ejemplo de Diego está marcado', () => {
+    expect(30 + 210 + 60).toBe(5 * 60);
+    expect(t).toContain('Apertura (30 segundos)');
+    expect(t).toContain('Desarrollo (3 minutos y medio)');
+    expect(t).toContain('Cierre (1 minuto)');
+    expect(t).toContain('Ejemplo propio de Vorka Learn, con cifras inventadas');
+  });
+  it('cita el estudio de Brooks, el NIMH, el IMSS y la Línea de la Vida tal como lo publican', () => {
+    expect(t).toContain('<b>«estoy emocionado»</b>');
+    expect(t).toContain('<b>al menos seis meses</b>');
+    expect(t).toContain('<b>de 5 a 10 minutos al día</b>');
+    expect(t).toContain('800 911 2000');
+    expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://pubmed.ncbi.nlm.nih.gov/24364682/', 'https://www.gob.mx/conasama/articulos/linea-de-la-vida-800-911-2000']));
+  });
+  it('no da diagnósticos y lo que es consejo nuestro se dice como consejo', () => {
+    expect(t).toContain('Esta guía no da diagnósticos');
+    expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(5);
   });
 });
