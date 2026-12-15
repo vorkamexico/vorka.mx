@@ -1372,6 +1372,36 @@
   @media (max-width: 760px) {
     .sigue-grid { grid-template-columns: 1fr; }
   }
+  .sigue-card.c-test {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 14px 40px;
+    align-items: center;
+    background: linear-gradient(155deg, color-mix(in srgb, var(--c-purple) 15%, var(--paper)) 0%, var(--paper) 75%);
+    border-color: color-mix(in srgb, var(--c-purple) 30%, transparent);
+  }
+  .sigue-card.c-test:hover { border-color: var(--c-purple); }
+  .sigue-card.c-test::after { background: radial-gradient(circle, var(--c-purple) 0%, transparent 70%); }
+  .c-test .sigue-ico { background: var(--c-purple); }
+  .c-test .sigue-col { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
+  .c-test .sigue-h { font-size: clamp(1.45rem, 2.4vw, 1.9rem); }
+  .sigue-pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1; }
+  .sigue-pasos li {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    font-size: 14.5px; line-height: 1.45; color: var(--ink-soft);
+  }
+  .sigue-pasos li strong { color: var(--ink); }
+  .sigue-pasos .pt { width: 10px; height: 10px; border-radius: 50%; background: var(--c-purple); margin-top: 6px; flex-shrink: 0; }
+  .c-test .sigue-link { background: var(--c-purple); margin-top: 4px; }
+  .sigue-mini { font-size: 13px; color: var(--muted); margin: 0; }
+  @media (max-width: 760px) {
+    .sigue-card.c-test { grid-template-columns: 1fr; }
+  }
 
   /* ============ FAQ ============ */
   .faq {
@@ -2326,6 +2356,22 @@
       </div>
     </div>
     <div class="sigue-grid">
+      <article class="sigue-card c-test">
+        <div class="sigue-col">
+          <div class="sigue-top">
+            <span class="sigue-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg></span>
+            <span class="sigue-donde">¿Qué proyecto social hago?</span>
+          </div>
+          <h3 class="sigue-h">¿No sabes por dónde empezar? Descubre el proyecto social que va contigo.</h3>
+          <p class="sigue-p">Contesta un cuestionario corto sobre lo que te mueve, tu tiempo, tu presupuesto y tu comunidad. Al terminar ves tus primeras ideas y por qué te salieron.</p>
+          <a class="sigue-link" href="https://vorka.mx/que-proyecto-social/">Descubre tu proyecto ideal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+        <ul class="sigue-pasos" role="list">
+          <li><span class="pt" aria-hidden="true"></span><div><strong>Ideas a tu medida</strong>, para el tiempo y el dinero que de verdad tienes.</div></li>
+          <li><span class="pt" aria-hidden="true"></span><div><strong>Versiones cortas</strong> que puedes arrancar en pocas semanas.</div></li>
+          <li><span class="pt" aria-hidden="true"></span><div><strong>Reporte completo</strong> con más proyectos, indicadores y ODS, por si lo quieres llevar más lejos.</div></li>
+        </ul>
+      </article>
       <article class="sigue-card c-learn">
         <div class="sigue-top">
           <span class="sigue-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5C4.5 5 8 5 12 7c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 7v12.5"/></svg></span>
