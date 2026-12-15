@@ -32,14 +32,14 @@ const DOMINIOS_GOOGLE = /googlesyndication|doubleclick|adtrafficquality|adservic
 const AD_ENV = { ADSENSE_CLIENT: 'ca-pub-1234567890123456', ADSENSE_SLOTS: 'intro:1111111111,mitad:2222222222,final:3333333333,indice:4444444444' };
 // Fuentes oficiales permitidas en esta sección (tema de dinero: solo autoridades y leyes; en la guía de fraude por WhatsApp,
 // también las páginas de ayuda de la propia plataforma, que son la fuente reconocida para recuperar una cuenta)
-const OFICIALES = /^https:\/\/(comparador\.banxico\.org\.mx|www\.banxico\.org\.mx|www\.diputados\.gob\.mx|revista\.condusef\.gob\.mx|www\.condusef\.gob\.mx\/documentos|www\.gob\.mx\/(condusef|profedet|profeco|cms)|dof\.gob\.mx|sidof\.segob\.gob\.mx|www\.inegi\.org\.mx|gaceta\.diputados\.gob\.mx|faq\.whatsapp\.com|about\.fb\.com\/ltam\/news)\//;
+const OFICIALES = /^https:\/\/(comparador\.banxico\.org\.mx|www\.banxico\.org\.mx|www\.diputados\.gob\.mx|revista\.condusef\.gob\.mx|www\.condusef\.gob\.mx\/documentos|www\.gob\.mx\/(condusef|profedet|profeco|cms|conasami)|dof\.gob\.mx|www\.sat\.gob\.mx\/minisitio|sidof\.segob\.gob\.mx|www\.inegi\.org\.mx|gaceta\.diputados\.gob\.mx|faq\.whatsapp\.com|about\.fb\.com\/ltam\/news)\//;
 
 describe('Vorka Learn › Finanzas personales', () => {
-  it('diez artículos con URL única en /learn/finanzas/', () => {
-    expect(ARTICULOS_FINANZAS).toHaveLength(10);
-    expect(new Set(RUTAS).size).toBe(10);
+  it('once artículos con URL única en /learn/finanzas/', () => {
+    expect(ARTICULOS_FINANZAS).toHaveLength(11);
+    expect(new Set(RUTAS).size).toBe(11);
     for (const r of RUTAS) expect(r).toMatch(/^\/learn\/finanzas\/[a-z0-9-]+\/$/);
-    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(10);
+    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(11);
   });
 
   it('cada artículo responde 200 con title ≤ 60, description ≤ 155, canonical, OG de artículo y un solo H1', async () => {
@@ -102,7 +102,8 @@ describe('Vorka Learn › Finanzas personales', () => {
       'como-organizar-una-tanda': '/learn/finanzas/como-prestar-dinero-a-un-familiar-o-amigo/', 'como-salir-de-deudas': '/tienda/cuentas/',
       'como-ahorrar-si-eres-joven': '/tienda/clara/', 'aguinaldo-cuanto-te-toca': '/tienda/clara/',
       'buen-fin-como-comprar-sin-endeudarte': '/tienda/clara/', 'como-hacer-un-presupuesto-personal': '/tienda/clara/',
-      'fraude-por-whatsapp': '/learn/finanzas/como-funciona-una-tarjeta-de-credito/', 'como-saber-si-estoy-en-buro-de-credito': '/tienda/clara/' };
+      'fraude-por-whatsapp': '/learn/finanzas/como-funciona-una-tarjeta-de-credito/', 'como-saber-si-estoy-en-buro-de-credito': '/tienda/clara/',
+      'cuanto-me-descuentan-de-isr': '/tienda/clara/' };
     for (const x of ARTICULOS_FINANZAS) {
       const main = principal(await (await pedir(rutaArticuloFinanzas(x))).text());
       const finales = main.match(/<aside class="lr-final"[\s\S]*?<\/aside>/g) || [];
@@ -186,6 +187,24 @@ describe('Vorka Learn › Finanzas personales', () => {
     // Buró de crédito: 400 UDIS cae en el tramo de 24 meses (marzo 2025 → marzo 2027); 1,200 UDIS, en 72 (→ marzo 2031)
     expect(400 > 25 && 400 <= 500).toBe(true); expect(2025 + 24 / 12).toBe(2027); expect(1200 > 1000).toBe(true); expect(2025 + 72 / 12).toBe(2031);
     for (const txt of ['Marzo de 2025 + 24 meses = <b>marzo de 2027</b>', 'marzo de 2025 + 72 meses = <b>marzo de 2031</b>']) expect(t).toContain(txt);
+    // ISR 2026 (tarifa mensual del art. 96, Anexo 8 RMF 2026) y subsidio para el empleo (15.02 % × UMA mensual 3,566.22 = 535.65)
+    const TARIFA = [[0.01, 0, 1.92], [844.60, 16.22, 6.40], [7168.52, 420.95, 10.88], [12598.03, 1011.68, 16.00], [14644.65, 1339.14, 17.92], [17533.65, 1856.84, 21.36], [35362.84, 5665.16, 23.52]];
+    const isr = x => { const [li, c, tasa] = TARIFA.filter(f => x >= f[0]).pop(); return Math.round((c + (x - li) * tasa / 100) * 100) / 100; };
+    const sub = Math.round(3566.22 * 0.1502 * 100) / 100;
+    expect(sub).toBe(535.65);
+    expect(isr(10000)).toBe(729.02); expect((isr(10000) - sub).toFixed(2)).toBe('193.37');
+    for (const [x, v] of [[12000, '946.62'], [15000, '1402.82'], [18000, '1956.45'], [20000, '2383.65'], [25000, '3451.65']]) { expect(isr(x).toFixed(2)).toBe(v); expect(x).toBeGreaterThan(11492.66); }
+    for (const txt of ['<b>$193.37</b>', '<b>$946.62</b>', '<b>$1,402.82</b>', '<b>$1,956.45</b>', '<b>$2,383.65</b>', '<b>$3,451.65</b>']) expect(t).toContain(txt);
+    // Neto de Mariana: $10,000 ÷ 30.4 = $328.95; × 1.0493 = $345.17; × 2.375 % = $8.20; × 30 = $246.00; neto $9,560.63
+    expect((10000 / 30.4).toFixed(2)).toBe('328.95'); expect((328.95 * 1.0493).toFixed(2)).toBe('345.17'); expect(345.17).toBeLessThan(3 * 117.31);
+    expect((345.17 * 0.02375).toFixed(2)).toBe('8.20'); expect((30 * 8.20).toFixed(2)).toBe('246.00'); expect((10000 - 193.37 - 246).toFixed(2)).toBe('9560.63');
+    expect((0.25 + 0.375 + 0.625 + 1.125).toFixed(3)).toBe('2.375'); expect((383 / 365).toFixed(4)).toBe('1.0493');
+    for (const txt of ['= <b>$328.95</b>', '= <b>$729.02</b>', '= <b>$535.65</b>', '= <b>$345.17</b>', '30 × $8.20 = <b>$246.00</b>', '= <b>$9,560.63</b>']) expect(t).toContain(txt);
+    // Tope del subsidio: $11,400 → ISR $881.34 − $535.65 = $345.69, quedan $11,054.31; $11,600 → $903.10, quedan $10,696.90; diferencia $357.41
+    expect(isr(11400)).toBe(881.34); expect((881.34 - sub).toFixed(2)).toBe('345.69'); expect((11400 - 345.69).toFixed(2)).toBe('11054.31');
+    expect(isr(11600)).toBe(903.10); expect((11600 - 903.10).toFixed(2)).toBe('10696.90'); expect((11054.31 - 10696.90).toFixed(2)).toBe('357.41');
+    expect((12000 - 946.62).toFixed(2)).toBe('11053.38');
+    for (const txt of ['= <b>$345.69</b>', '= <b>$11,054.31</b>', '= <b>$903.10</b>', '= <b>$10,696.90</b>', '<b>$357.41 menos</b>', '= <b>$11,053.38</b>']) expect(t).toContain(txt);
     for (const txt of ['= <b>$400</b>', '= <b>$2,400</b>', '= <b>$600</b>', '= <b>$9,000</b>', '= <b>$18,000</b>']) expect(t).toContain(txt);
   });
 
