@@ -66,7 +66,8 @@ describe('cupón de regalo en el carrito (liga ?cupon= de IMPACTO, 8 dic 2026)',
     expect(uno.total).toBe(uno.subtotal - Math.round(uno.subtotal * 0.3));
     expect([uno.pct, uno.siguiente]).toEqual([0, null]);
     const mal = await (await get('/api/carrito?s=simulador-paa-paquete&c=NO-EXISTE-123')).json();
-    expect(mal.cupon.valido).toBe(false);
+    expect(mal.cupon).toBeNull();
+    expect(mal.codigo_aviso).toMatch(/No encontramos el código NO-EXISTE-123/);
     expect(mal.total).toBe(mal.subtotal);
     // 10 % de cupón contra 25 % del carrito: se queda el del carrito y lo dice
     cupon('REGALO-CCCC-DDDD', { pct: 10 });

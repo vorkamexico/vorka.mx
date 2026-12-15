@@ -355,7 +355,7 @@ describe('5 % por recomendación', () => {
     expect(v).toMatchObject({ valido: true, tipo: 'codigo', texto: 'FUNDADOR30: 30 % los primeros 3 meses (no se acumula con el 5 % por recomendación)' });
   });
 
-  it('la comisión (puntos) de quien recomendó se calcula sobre lo efectivamente cobrado', async () => {
+  it('la bonificación (puntos) de quien recomendó se calcula sobre el precio sin el descuento de Vorka (dueño, 14-dic-2026)', async () => {
     const code = await codigoDe(env, 'rosa@mail.com', 'Rosa');
     // Pago único con 5 %
     await comprar({ slug: 'de-idea-a-proyecto', codigo: code });
@@ -363,16 +363,16 @@ describe('5 % por recomendación', () => {
     await pagar(o);
     await puntosAlPagar(env, o.id);
     const g = env.DB.raw.prepare("SELECT * FROM puntos_movimientos WHERE order_id = ? AND tipo = 'ganado'").get(o.id);
-    expect(g.base_centavos).toBe(o.monto_centavos);
-    expect(g.base_centavos).toBe(precio('de-idea-a-proyecto') - Math.round(precio('de-idea-a-proyecto') * 0.05));
-    expect(g.puntos).toBe(Math.round(o.monto_centavos / 100 * g.pct / 100));
-    // Suscripción con FUNDADOR30 y la liga: los puntos van sobre el 70 % cobrado
+    expect(o.monto_centavos).toBe(precio('de-idea-a-proyecto') - Math.round(precio('de-idea-a-proyecto') * 0.05));
+    expect(g.base_centavos).toBe(precio('de-idea-a-proyecto'));
+    expect(g.puntos).toBe(Math.round(precio('de-idea-a-proyecto') / 100 * g.pct / 100));
+    // Suscripción con FUNDADOR30 y la liga: los puntos van sobre el precio completo (Vorka absorbe el 30 %)
     await comprar({ codigo: 'FUNDADOR30' }, { cookie: `vorka_ref=${code}` });
     const s = ultima();
     await pagar(s);
     await puntosAlPagar(env, s.id);
     expect(env.DB.raw.prepare("SELECT base_centavos FROM puntos_movimientos WHERE order_id = ? AND tipo = 'ganado'").get(s.id).base_centavos)
-      .toBe(precio('vuelve-mensual') - Math.round(precio('vuelve-mensual') * 0.3));
+      .toBe(precio('vuelve-mensual'));
   });
 });
 
@@ -436,7 +436,7 @@ describe('vista previa del campo «código» (/api/puntos/liga)', () => {
     expect(await v('c=FUNDADOR30&slug=de-idea-a-proyecto')).toMatchObject({ valido: false, aviso: expect.stringContaining('solo aplica en planes mensuales') });
     expect(await v('c=ana&slug=de-idea-a-proyecto')).toMatchObject({ valido: true, codigo: 'ANA', tipo: 'referido', texto: '5 % de descuento por recomendación' });
     expect(await v('c=ANA&slug=vuelve-mensual')).toMatchObject({ texto: '5 % en tu primer pago por recomendación' });
-    expect(await v('c=NOEXISTE')).toEqual({ valido: false });
+    expect(await v('c=NOEXISTE')).toMatchObject({ valido: false, aviso: expect.stringMatching(/No encontramos/) });
     // Nunca dice quién recomendó
     expect(JSON.stringify(await v('c=ANA'))).not.toMatch(/Ana|vorka\.mx/);
     // Anual con la liga: FUNDADOR30 no aplica, pero sí el 5 %

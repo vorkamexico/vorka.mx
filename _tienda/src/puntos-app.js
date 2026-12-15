@@ -193,6 +193,7 @@ h1,h2,h3,p{margin:0}button{font:inherit;color:inherit}a{color:inherit}img,svg{di
 .saldo-mxn{margin-top:6px;font-size:14.5px;color:rgba(255,255,255,.72)}.saldo-mxn b{color:#fff}
 .saldo-pie{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;font-size:12.5px;color:rgba(255,255,255,.55)}
 .saldo-nivel{display:block;margin-top:3px;font-size:16px;font-weight:800;letter-spacing:-.01em;text-transform:none}
+.saldo-cambiar{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:3px}
 .saldo-pie code{display:block;margin-top:3px;font:700 15px/1 "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#fff;text-transform:none}
 /* nivel */
 .nivel{margin-top:12px;display:grid;gap:10px}
@@ -258,7 +259,10 @@ h1,h2,h3,p{margin:0}button{font:inherit;color:inherit}a{color:inherit}img,svg{di
 .wallet-btn svg{width:20px;height:20px;flex:none}
 .wallet-btn.uno{grid-column:1/-1}
 /* compartir */
-.codigo-card{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.codigo-card{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.cod-cambiar{flex-basis:100%;border-top:1px solid var(--line,rgba(0,0,0,.08));padding-top:10px}.cod-cambiar summary{cursor:pointer;font-size:14px;font-weight:700;min-height:32px;display:flex;align-items:center}
+.cod-cambiar label{display:block;font-size:13px;font-weight:600;margin:8px 0 6px;color:var(--fg3)}.cod-fila{display:flex;gap:8px}.cod-fila input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.15));background:transparent;color:inherit;text-transform:uppercase;letter-spacing:.08em}
+.cod-nota{font-size:13px;line-height:1.45;color:var(--fg3);margin:8px 0 0}
 .codigo-card small{display:block;color:var(--fg3);font-size:13px;font-weight:600}
 .codigo-card>div{min-width:0}.codigo-card .pv-btn{flex:none}.codigo-card code{overflow-wrap:anywhere;display:block;font:800 clamp(17px,5vw,24px)/1.2 "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.1em;margin-top:2px}
 .prods{display:grid;gap:14px}
@@ -663,7 +667,7 @@ export function paginaApp(env, d) {
     <div class="saldo-cab"><span>Tu saldo</span><span class="saldo-cab-d">Puntos Vorka<button class="saldo-ojo" type="button" id="b-ocultar" aria-pressed="false" aria-label="Ocultar saldo"><span class="si">${I.ojo}</span><span class="no">${I.ojoNo}</span></button></span></div>
     <div class="saldo-num"><b data-sensible>${fmt(s.disponibles)}</b><span>${s.disponibles === 1 ? 'punto' : 'puntos'}</span></div>
     <p class="saldo-mxn">= <b data-sensible>$${fmt(s.disponibles)} MXN</b> para usar en la tienda${s.apartados ? ` · <a href="#actividad" data-ir="actividad" style="color:inherit">${fmt(s.apartados)} apartados</a> en una compra por pagar` : ''}</p>
-    <div class="saldo-pie"><span>Tu código<code>${esc(d.code)}</code></span><span style="text-align:right">${plural(d.ventas_semestre, 'venta', 'ventas')} este semestre<b class="saldo-nivel" style="color:${n.actual.color}">${esc(n.actual.nombre)}</b></span></div>
+    <div class="saldo-pie"><span>Tu código<code>${esc(d.code)}</code><a class="saldo-cambiar" href="#compartir" data-cambiar-codigo>Cambiar</a></span><span style="text-align:right">${plural(d.ventas_semestre, 'venta', 'ventas')} este semestre<b class="saldo-nivel" style="color:${n.actual.color}">${esc(n.actual.nombre)}</b></span></div>
   </div>
   <div class="card nivel" style="--i:2">
     <div class="nivel-fila"><span><b>${esc(n.actual.nombre)} · ${n.actual.pct}%</b>${n.siguiente ? ` → ${esc(n.siguiente.nombre)} · ${n.siguiente.pct}%` : ''}</span><span>${n.siguiente ? `${plural(n.faltan, 'venta más', 'ventas más')}` : 'Nivel máximo'}</span></div>
@@ -695,7 +699,12 @@ export function paginaApp(env, d) {
   <h1 class="titulo" style="--i:0">Comparte y <span class="pv-metal">gana</span></h1>
   <p class="subt" style="--i:1">Cada compra con tu liga te da ${d.pct}% en puntos (${Math.min(PCT_TOPE, d.pct + PCT_EXTRA)}% con puntos extra). Por ser parte del ecosistema Vorka, quien compra con tu liga o tu código tiene ${PCT_REFERIDO} % de descuento en su primer pago. La persona tiene 30 días para comprar.</p>
   <div class="col">
-  <div class="card codigo-card" style="--i:2"><div><small>Tu código</small><code>${esc(d.code)}</code></div><button class="pv-btn vidrio chico" type="button" data-copiar="${esc(ligaDe('/tienda/', d.code))}">${I.copiar}Copiar liga</button></div>
+  <div class="card codigo-card" style="--i:2"><div><small>Tu código</small><code>${esc(d.code)}</code></div><button class="pv-btn vidrio chico" type="button" data-copiar="${esc(ligaDe('/tienda/', d.code))}">${I.copiar}Copiar liga</button>
+    <details class="cod-cambiar" id="cod-cambiar"><summary>Cambiar mi código</summary>
+      ${d.codigo_cambio?.desde ? `<p class="cod-nota">Ya lo cambiaste hace poco. Lo puedes cambiar otra vez a partir del ${esc(d.codigo_cambio.desde.split('-').reverse().join('/'))}. Tus códigos anteriores siguen funcionando.</p>`
+        : `<form id="f-codigo" novalidate><label for="in-codigo">Tu nuevo código</label><div class="cod-fila"><input id="in-codigo" name="codigo" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej. ${esc((d.nombre || 'ANA').split(' ')[0].normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8) || 'ANA')}"><button class="pv-btn oro chico" type="submit">Guardar</button></div>
+        <p class="cod-nota">De 4 a 12 letras o números, fácil de dictar (por ejemplo, tu nombre). Lo puedes cambiar una vez cada ${d.codigo_cambio?.dias || 30} días. Tus códigos, ligas y QR anteriores siguen funcionando.</p><p class="pv-error" id="hc-err" role="alert" hidden></p></form>`}
+    </details></div>
   ${d.catalogo ? `<div class="card cat-card" style="--i:2"><img src="/assets/tienda/og/catalogo.jpg" alt="Portada del catálogo de Vorka México" width="1200" height="630" loading="lazy"><div><b>Comparte el catálogo</b><small>Para tus grupos de WhatsApp: sale la portada, los precios y tu código.</small></div>
     <div class="cat-btns"><a class="pv-btn oro" href="https://wa.me/?text=${esc(encodeURIComponent(d.catalogo.mensaje))}" target="_blank" rel="noopener">${I.wa}Mandar por WhatsApp</a><button class="pv-btn vidrio" type="button" data-copiar="${esc(d.catalogo.mensaje)}">${I.copiar}Copiar mensaje</button></div>
     <a class="cat-ver" href="${esc(d.catalogo.liga)}" target="_blank" rel="noopener">Ver cómo se ve el catálogo →</a></div>` : ''}
@@ -944,6 +953,15 @@ const SCRIPT_APP = String.raw`(function(){
       if(x.ok){ toast('Listo: te avisamos cuando la hagamos'); setTimeout(function(){ location.hash='#inicio'; location.reload(); },900); }
       else { er.textContent=x.j.error||'No se pudo enviar.'; er.hidden=false; } }); }; }
 
+  // ----- cambiar mi código -----
+  document.addEventListener('click',function(e){ if(e.target.closest('[data-cambiar-codigo]')){ setTimeout(function(){ var dc=$('#cod-cambiar'); if(dc){ dc.open=true; dc.scrollIntoView({block:'center'}); var ic=$('#in-codigo'); if(ic) ic.focus({preventScroll:true}); } },60); } });
+  var fc=$('#f-codigo'); if(fc){ fc.onsubmit=function(e){ e.preventDefault(); var er=$('#hc-err'); er.hidden=true; var v=fc.codigo.value.trim().toUpperCase();
+    if(!/^[A-Z0-9]{4,12}$/.test(v)){ er.textContent='Usa de 4 a 12 letras o números, sin espacios ni acentos.'; er.hidden=false; fc.codigo.focus(); return; }
+    var b=fc.querySelector('[type=submit]'), h=b.innerHTML; b.disabled=true; b.innerHTML='<span class="pv-giro"></span>Guardando…';
+    post('/api/puntos/mi-codigo',{codigo:v}).then(function(x){ b.disabled=false; b.innerHTML=h;
+      if(x.ok){ toast('Listo: tu código ahora es '+x.j.code); setTimeout(function(){ location.reload(); },900); }
+      else { er.textContent=x.j.error||'No se pudo cambiar.'; er.hidden=false; } }); }; }
+
   // ----- sugerir -----
   var fs=$('#f-sugerir'); fs.onsubmit=function(e){ e.preventDefault(); var er=$('#hs-err'); er.hidden=true;
     if(fs.idea.value.trim().length<3){ er.textContent='Cuéntanos qué producto te gustaría ver.'; er.hidden=false; fs.idea.focus(); return; }
@@ -1152,9 +1170,11 @@ const SCRIPT_COPIAR_PROG = `(function(){ var b=document.getElementById('pv-copia
 const FAQ_PUNTOS = [
   ['¿Qué es Puntos Vorka?', `El programa gratuito para recomendar la tienda de Vorka México. Por ser parte del ecosistema Vorka, ganan los dos: tú, puntos por cada compra que entra con tu liga; quien compra, ${PCT_REFERIDO} % de descuento en su primer pago.`],
   ['¿Cuántos puntos gano por compra?', `Un porcentaje de lo que se pagó por productos de Vorka México (después de descuentos y con IVA), según tu nivel del semestre: ${NIVELES.map(n => `${n.nombre} ${n.pct} % (${n.min ? `desde ${n.min} compras` : 'al empezar'})`).join(', ')}. Cada compra usa el porcentaje del nivel que tenías antes de ella. En productos con promoción o que tú sugeriste y agregamos, se suman ${PCT_EXTRA} puntos porcentuales, hasta ${PCT_TOPE} %. Cada punto vale $1 MXN en la tienda.`],
-  ['¿Qué gana quien compra con mi liga?', `${PCT_REFERIDO} % de descuento en su primer pago en productos de Vorka México. En suscripciones (Vuelve, Agenda, Vende Pro y Cuentas) es solo el primer cobro; las renovaciones van a precio normal. Se aplica automáticamente al pagar si llegó con tu liga, o si escribe tu código en «¿Tienes un código de descuento o de quien te recomendó?». No aplica en productos de creadores ni cuando alguien compra con su propio código.`],
+  ['¿Qué gana quien compra con mi liga?', `${PCT_REFERIDO} % de descuento en su primer pago en productos de Vorka México. En suscripciones (Vuelve, Agenda, Vende Pro y Cuentas) es solo el primer cobro; las renovaciones van a precio normal. Se aplica automáticamente al pagar si llegó con tu liga, o si escribe tu código en el campo «Código de referido». No se suma con otros descuentos (se queda el mayor), pero tus puntos siempre se guardan: si usa un descuento de Vorka, tú ganas sobre el precio sin ese descuento. No aplica en productos de creadores ni cuando alguien compra con su propio código.`],
+  ['¿Y si usa un código de descuento de Vorka?', 'Al pagar hay dos campos: «Código de descuento» (NAVIDAD15, cupones…) y «Código de referido» (el tuyo). Puede usar los dos: el cliente recibe su descuento y tú ganas tus puntos sobre el precio sin ese descuento, porque el descuento lo pone Vorka. Solo los cupones de regalo, los descuentos de más de la mitad del precio y lo que se paga con puntos no cuentan.'],
+  ['¿Dónde cambio mi código?', 'En la pestaña Compartir, debajo de tu código, toca «Cambiar mi código» (si eres del equipo, también en Vorka OS › Mi credencial). Usa algo fácil de dictar, como tu nombre: de 4 a 12 letras o números. Lo puedes cambiar una vez cada 30 días y tus códigos, ligas y QR anteriores siguen funcionando.'],
   ['¿Y si usa otro código, como FUNDADOR30?', 'Los descuentos no se acumulan: se aplica el mayor. Si llegó con tu liga, la compra sigue contando a tu nombre y ganas tus puntos sobre lo que pagó. Como el campo del código es uno solo, que abra tu liga antes de escribir el otro código.'],
-  ['¿Cuánto tiempo tiene para comprar?', '30 días desde que abre tu liga, en el mismo celular o navegador. Si compra desde otro, que escriba tu código al pagar.'],
+  ['¿Cuánto tiempo tiene para comprar?', '30 días desde que abre tu liga, en el mismo celular o navegador. Si compra desde otro, que escriba tu código en «Código de referido» al pagar.'],
   ['¿Las suscripciones me dan puntos?', 'Sí: ganas el porcentaje de tu nivel sobre el primer pago, igual que en cualquier compra, y cuenta para subir de nivel. Las renovaciones no dan puntos. Si alguien contrató con tu liga antes del 1 de noviembre de 2026, esa suscripción conserva la regla anterior.'],
   ['¿Cómo uso mis puntos?', `Al pagar en la tienda, con el mismo correo de tu cuenta, en productos de Vorka México de pago único (no en suscripciones ni en productos de creadores). Siempre se cobran al menos $10 por compra. Si compras con la liga de alguien más, puedes usar tus puntos además de su ${PCT_REFERIDO} %.`],
   ['¿Qué pasa si una compra se reembolsa?', 'Se descuentan los puntos que esa compra te dio. Si usaste puntos en una compra que se reembolsa, te los regresamos.'],

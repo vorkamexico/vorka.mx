@@ -180,7 +180,7 @@ describe('Socios Vorka integrado a Puntos Vorka', () => {
     const liga = await (await pedir(`/api/puntos/liga?c=${code}`)).json();
     expect(liga).toMatchObject({ valido: true, codigo: code, tipo: 'referido', texto: '5 % de descuento por recomendación' });
     expect(liga).not.toHaveProperty('nombre');
-    expect(await (await pedir('/api/puntos/liga?c=NOEXISTE')).json()).toEqual({ valido: false });
+    expect(await (await pedir('/api/puntos/liga?c=NOEXISTE')).json()).toMatchObject({ valido: false });
   });
 
   it('el código escrito en el checkout gana sobre la liga y da los puntos a esa cuenta', async () => {

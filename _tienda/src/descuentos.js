@@ -6,7 +6,8 @@
 // - Cupones de regalo (migración 0055, tabla cupones_regalo): los crea el equipo en Vorka OS › Tienda › Regalar. Son
 //   transferibles (no van ligados a un correo): % o monto fijo, para toda la tienda, una línea o un producto, con usos y
 //   vigencia. En suscripciones solo el primer cobro. Lo que sobra de un monto fijo se pierde (no queda saldo).
-// El mismo campo «código» acepta todo. No se acumulan: se aplica el mayor (en pesos, sobre esta compra). Los puntos de quien
+// Dos campos: «Código de descuento» y «Código de referido» (quien recomendó guarda su bonificación aunque haya descuento).
+// No se acumulan: se aplica el mayor (en pesos, sobre esta compra). Los puntos de quien
 // compra sí se suman en pagos únicos (las suscripciones no aceptan puntos). Siempre queda el cobro mínimo de la pasarela.
 import { SQL_CODIGO_REAL } from './codigo-publico.js';
 import { one, mismoCorreo } from './util.js';
@@ -143,37 +144,85 @@ export async function evaluarRegalo(env, c, { sus = null, ahora = new Date().toI
 
 // La persona de referidos de un código (activo), o null
 export const afiliado = (env, code) =>
-  pareceCodigo(code) ? one(env, `SELECT code, email, comision_pct FROM affiliates WHERE code = ${SQL_CODIGO_REAL} AND activo = 1`, normalizar(code)) : null;
+  pareceCodigo(code) ? one(env, `SELECT code, email, comision_pct, COALESCE(publico, code) publico FROM affiliates WHERE code = ${SQL_CODIGO_REAL} AND activo = 1`, normalizar(code)) : null;
 
 /**
- * Decide el descuento de una compra.
- * escrito: lo que se escribió en el campo «código» · liga: el código de ?ref= o de la cookie · email: de quien compra (o null en la vista previa)
- * Devuelve { ref, descuento, avisos }:
- *   ref: el código de quien recomendó (cuenta para sus puntos aunque gane otro descuento)
- *   descuento: { tipo: 'codigo' | 'referido', codigo, pct, meses, app, texto } o null
+ * Decide el descuento de una compra y quién la recomendó. Son dos campos separados en el formulario:
+ * escrito: «Código de descuento» · referido: «Código de referido» (quien te recomendó) · liga: el código de ?ref= o de la
+ * cookie · email: de quien compra (o null en la vista previa).
+ * Si alguien escribe un código en el campo que no es (un código de embajador en «descuento» o un cupón en «referido»), se
+ * acomoda solo. Quien recomendó: el escrito en «referido» > el escrito en «descuento» > la liga.
+ * Devuelve { ref, descuento, avisos, referido }:
+ *   ref: el código de quien recomendó (guarda su bonificación aunque gane otro descuento; null si es la misma persona que
+ *        compra o si el descuento es de un grupo del Reto, que sale de lo gratis)
+ *   descuento: { tipo: 'codigo' | 'referido', codigo, pct, meses, app, texto } o null. No se acumulan: el mayor.
  *   avisos: por qué un código escrito no se aplicó (la compra sigue sin ese descuento)
+ *   referido: { codigo, valido, propio, de: 'escrito' | 'liga' } para la vista previa (nunca dice quién es)
  */
-export async function resolverDescuento(env, { escrito, liga, email = null, sus = null, ahora, lineas = null } = {}) {
+export async function resolverDescuento(env, { escrito, referido = null, liga, email = null, sus = null, ahora, lineas = null } = {}) {
   const avisos = [];
-  let codigo = null, ref = null;
-  if (escrito && pareceCodigo(escrito)) {
-    const ev = await evaluarCodigo(env, escrito, { sus, ahora, lineas, email });
-    if (ev?.valido) codigo = ev;
-    else if (ev) avisos.push(ev.mensaje);
-    else ref = await afiliado(env, escrito);
+  let codigo = null, ref = null, refDe = null, refEscrito = null, refAviso = null;
+  const avisoRef = m => { avisos.push(m); refAviso = m; };
+  const evalua = async c => {
+    const ev = await evaluarCodigo(env, c, { sus, ahora, lineas, email });
+    if (ev?.valido) { codigo = ev; return true; }
+    if (ev) { avisos.push(ev.mensaje); return true; }
+    return false;
+  };
+  if (referido && pareceCodigo(referido)) {
+    refEscrito = normalizar(referido);
+    ref = await afiliado(env, referido);
+    if (ref) refDe = 'escrito';
+    // ¿Escribió un cupón en el campo de referido? Si el de descuento está vacío, se usa como descuento
+    else if (!(escrito && pareceCodigo(escrito)) && (await evalua(referido))) refEscrito = null;
+    else avisoRef(`No encontramos el código de referido ${refEscrito}. Revisa que esté bien escrito o pídeselo a quien te recomendó.`);
   }
-  if (!ref && liga && !(codigo && esCodigoReto(codigo.codigo))) ref = await afiliado(env, liga);
-  // Comprarse a sí mismo con su propio código no da el 5 % (tampoco da puntos)
-  const propio = ref && mismoCorreo(ref.email, email);   // también con alias de Gmail (+sufijo o puntos)
-  const porRef = ref && !propio ? { tipo: 'referido', codigo: REFERIDO, pct: PCT_REFERIDO, meses: null, app: null, texto: textoReferido(sus) } : null;
+  if (escrito && pareceCodigo(escrito) && !(await evalua(escrito))) {
+    // Un código de embajador escrito en «descuento»: cuenta como referido (si no escribió otro en su campo)
+    const a = await afiliado(env, escrito);
+    if (a && !ref) { ref = a; refDe = 'escrito'; refEscrito = normalizar(escrito); }
+    else if (!a) avisos.push(`No encontramos el código ${normalizar(escrito)}. Revisa que esté bien escrito.`);
+  }
+  if (!ref && liga) { ref = await afiliado(env, liga); if (ref) refDe = 'liga'; }
+  // Código de grupo del Reto: sale de lo gratis, no da bonificación de referido (decisión del dueño, 6-dic-2026)
+  if (ref && codigo && esCodigoReto(codigo.codigo)) {
+    if (refDe === 'escrito') avisoRef(`Los códigos de grupo del Reto no se combinan con un código de referido.`);
+    ref = null; refDe = null;
+  }
+  // Nadie se refiere a sí mismo: ni 5 % ni bonificación (también con alias de Gmail: +sufijo o puntos)
+  const propio = !!ref && mismoCorreo(ref.email, email);
+  if (propio) {
+    if (refDe === 'escrito') avisoRef('Ese es tu propio código de referido: no se puede usar en tus compras.');
+    ref = null;
+  }
+  const porRef = ref ? { tipo: 'referido', codigo: REFERIDO, pct: PCT_REFERIDO, meses: null, app: null, texto: textoReferido(sus) } : null;
   // No se acumulan: el mayor. Con los renglones de la compra se compara en pesos (un cupón por monto o con alcance no se
-  // puede comparar por %); sin ellos, por %. En empate gana el código escrito.
+  // puede comparar por %); sin ellos, por %. En empate gana el código escrito. Quien recomendó guarda su bonificación igual.
   const valor = d => lineas ? centavosDe(d, lineas, sus) : d.monto ? Infinity : d.pct;
   const descuento = [codigo, porRef].filter(Boolean).sort((a, b) => valor(b) - valor(a))[0] || null;
   if (codigo && descuento !== codigo)
     avisos.push(`${codigo.regalo ? 'El cupón' : 'El código'} ${codigo.codigo} no se acumula con el ${PCT_REFERIDO} % por recomendación: se aplica el que te da más descuento en esta compra.`);
-  return { ref: ref?.code || null, descuento, avisos };
+  const referidoInfo = refEscrito || refDe || propio ? { codigo: refDe === 'liga' ? ref?.publico || null : refEscrito, valido: !!ref, propio, de: refDe, aviso: refAviso } : null;
+  return { ref: ref?.code || null, descuento, avisos, referido: referidoInfo };
 }
+
+/**
+ * ¿La bonificación de quien recomendó se calcula sin este descuento? Decisión del dueño (14-dic-2026): los descuentos de
+ * Vorka (códigos como NAVIDAD15 o FUNDADOR30, el % del carrito, paquetes y el 5 % por recomendación) los absorbe Vorka y el
+ * embajador gana sobre el precio sin ellos, para que no se desmotive con descuentos grandes. No se protegen: los cupones de
+ * regalo (cortesías), los códigos del Reto (lo gratis), descuentos de más de TOPE_PROTEGIDO % y lo que se paga con puntos.
+ * o: la orden (descuento_codigo, descuento_pct, descuento_monto_centavos).
+ */
+export const TOPE_PROTEGIDO = 50;
+// El tope se mide en pesos sobre el precio de la orden (subtotal = monto + descuentos), así sirve igual para % y montos fijos.
+export function descuentoProtegido(o) {
+  const c = String(o?.descuento_codigo || ''), d = Number(o?.descuento_codigo_centavos) || 0;
+  if (!c || esCuponRegalo(c) || esCodigoReto(c) || d <= 0) return false;
+  return d * 100 <= TOPE_PROTEGIDO * ((Number(o.monto_centavos) || 0) + (Number(o.descuento_centavos) || 0));
+}
+// Lo mismo en SQL (alias de la tabla orders): reportes de comisión
+export const SQL_PROTEGIDO = a => `(${a}.descuento_codigo IS NOT NULL AND ${a}.descuento_codigo NOT LIKE '${PREFIJO_REGALO}-%' AND ${a}.descuento_codigo NOT LIKE '${PREFIJO_RETO}%'
+  AND ${a}.descuento_codigo_centavos > 0 AND ${a}.descuento_codigo_centavos * 100 <= ${TOPE_PROTEGIDO} * (${a}.monto_centavos + ${a}.descuento_centavos))`;
 
 // Duración del cupón de Stripe en suscripciones
 // Decisión del dueño: el 5 % por recomendación aplica solo al primer pago ('once'), también en suscripciones

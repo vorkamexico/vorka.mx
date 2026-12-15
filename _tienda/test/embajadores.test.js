@@ -108,14 +108,15 @@ describe('Cambio de patrocinador (admin) sin ciclos', () => {
 });
 
 describe('Ganancias de red', () => {
-  it('5 % al nivel 1 y 2 % al nivel 2 sobre lo cobrado (precio real de la base, con el 5 % al cliente); nota sin datos del cliente', async () => {
+  it('5 % al nivel 1 y 2 % al nivel 2 sobre el precio sin el 5 % al cliente (Vorka lo absorbe); nota sin datos del cliente', async () => {
     await redBase();
     const o = await venta('cliente@correo.com', 'tito@mail.com');
     const cobrado = precio('cupo-pro') - Math.round(precio('cupo-pro') * 5 / 100);
     expect(o.monto_centavos).toBe(cobrado);   // Cupo Pro $149 → $141.55
-    expect(q1("SELECT puntos, pct FROM puntos_movimientos WHERE email = 'tito@mail.com' AND tipo = 'ganado'")).toEqual({ puntos: puntosDe(cobrado, 10), pct: 10 });
-    expect(red('sara@mail.com')).toEqual([expect.objectContaining({ puntos: puntosDe(cobrado, 5), pct: 5, nivel_red: 1, vendedor: 'tito@mail.com', venta: o.id, nota: 'Venta de tu equipo · Tito D. (nivel 1)' })]);
-    expect(red('leo@mail.com')).toEqual([expect.objectContaining({ puntos: puntosDe(cobrado, 2), pct: 2, nivel_red: 2, nota: 'Venta de tu equipo · Tito D. (nivel 2)' })]);
+    const base = precio('cupo-pro');          // la bonificación va sobre $149: el 5 % lo pone Vorka
+    expect(q1("SELECT puntos, pct FROM puntos_movimientos WHERE email = 'tito@mail.com' AND tipo = 'ganado'")).toEqual({ puntos: puntosDe(base, 10), pct: 10 });
+    expect(red('sara@mail.com')).toEqual([expect.objectContaining({ puntos: puntosDe(base, 5), pct: 5, nivel_red: 1, vendedor: 'tito@mail.com', venta: o.id, nota: 'Venta de tu equipo · Tito D. (nivel 1)' })]);
+    expect(red('leo@mail.com')).toEqual([expect.objectContaining({ puntos: puntosDe(base, 2), pct: 2, nivel_red: 2, nota: 'Venta de tu equipo · Tito D. (nivel 2)' })]);
     expect([puntosDe(cobrado, 10), puntosDe(cobrado, 5), puntosDe(cobrado, 2)]).toEqual([14, 7, 3]);
     expect(JSON.stringify(q('SELECT * FROM puntos_movimientos'))).not.toContain('cliente@correo.com');
     expect(JSON.stringify(q('SELECT * FROM puntos_notificaciones'))).not.toContain('cliente@correo.com');
@@ -296,19 +297,19 @@ describe('Rangos del mes', () => {
 describe('RPC para Vorka OS', () => {
   it('resumenEmbajadores separa propias / red 1 / red 2 / bono y calcula el % de ventas propias', async () => {
     await redBase();
-    await venta('c1@correo.com', 'tito@mail.com');   // Tito 14 + bono 50 · Sara 7 · Leo 3
-    await venta('c2@correo.com', 'sara@mail.com');   // Sara 14 + bono 50 · Leo 7
+    await venta('c1@correo.com', 'tito@mail.com');   // Tito 15 + bono 50 · Sara 7 · Leo 3 (sobre $149: el 5 % lo pone Vorka)
+    await venta('c2@correo.com', 'sara@mail.com');   // Sara 15 + bono 50 · Leo 7
     const r = await A.resumenEmbajadores({ mes: mesMx().id });
     expect(r.embajadores).toMatchObject({ registrados: 3, activos: 2, nuevos: 3, nuevos_invitados: 2 });
-    expect(r.puntos).toEqual({ propias: 28, red_nivel1: 14, red_nivel2: 3, arranque: 100, total: 145 });
-    expect(r.pct_propias).toBe(Math.round(28 / 145 * 1000) / 10);
+    expect(r.puntos).toEqual({ propias: 30, red_nivel1: 14, red_nivel2: 3, arranque: 100, total: 147 });
+    expect(r.pct_propias).toBe(Math.round(30 / 147 * 1000) / 10);
     expect(r).toMatchObject({ meta_pct_propias: 80, cumple_meta: false, ventas: { validas: 2 } });
     expect(r.top_vendedores.map(x => x.email).sort()).toEqual(['sara@mail.com', 'tito@mail.com']);
     expect(JSON.stringify(r)).not.toContain('correo.com');   // nunca datos de clientes
     const e = await A.embajador('sara@mail.com');
     expect(e).toMatchObject({ patrocinador: { email: 'leo@mail.com' }, conteos: { directos: 1, nivel2: 0, activos_mes: 1 },
       equipo_directo: [expect.objectContaining({ email: 'tito@mail.com', ventas_mes: 1, activo: true })] });
-    expect(e.ganancias.mes).toMatchObject({ propias: 14, arranque: 50, red1: 7, red2: 0 });
+    expect(e.ganancias.mes).toMatchObject({ propias: 15, arranque: 50, red1: 7, red2: 0 });
     expect(JSON.stringify(e)).not.toContain('correo.com');
     expect(await A.embajador('nadie@mail.com')).toBe(null);
   });

@@ -65,44 +65,56 @@ const SCRIPT_PUNTOS = `(function(){
   }).catch(function(){});
 })();`;
 
-// "¿Tienes un código?" en cualquier formulario de compra: el mismo campo acepta un código de descuento (FUNDADOR30) o el
-// de quien te recomendó (5 % de descuento). Si llegaste con la liga de alguien ya sale aplicado. Antes de pagar dice qué
-// descuento se aplica y por qué, sin datos de quien recomendó. Se revisa al escribirlo y al cambiar de plan
-// (/api/puntos/liga, con límite por IP); el servidor lo vuelve a revisar al pagar.
-// Cupones de regalo: la liga ?cupon=CODIGO (o el que se guardó al abrir esa liga en otra página de la tienda, ver SCRIPT_CUPON)
-// prellena el campo y se revisa al momento. Si el guardado ya no sirve, se olvida sin avisar y queda lo de siempre.
+// «¿Tienes un código?» en cualquier formulario de compra: DOS campos.
+// - «Código de descuento» (FUNDADOR30, NAVIDAD15, cupones de regalo): la liga ?cupon=CODIGO (o el que se guardó al abrir esa
+//   liga en otra página, ver SCRIPT_CUPON) lo prellena. Si el guardado ya no sirve, se olvida sin avisar.
+// - «Código de referido» (quien te recomendó): si llegaste con su liga (?ref= → cookie vorka_ref) ya sale puesto. Así quien
+//   recomendó guarda su bonificación aunque uses un descuento de Vorka; el 5 % por recomendación no se suma con el código
+//   (gana el mayor).
+// Antes de pagar dice qué descuento se aplica y por qué, sin datos de quien recomendó. Se revisa al escribir y al cambiar de
+// plan (/api/puntos/liga ?c= ?r=, con límite por IP); el servidor lo vuelve a revisar al pagar.
 // #codigo-sobra: con un cupón por monto que no se usa completo, dice cuánto se pierde antes de pagar (lo escribe VD.hoy).
 const SCRIPT_SOCIO = `(function(){
   var f=document.getElementById('form-compra')||document.getElementById('form-brindi')||document.getElementById('form-cupo')||document.getElementById('form-vuelve')||document.getElementById('form-agenda')||document.getElementById('form-vende')||document.getElementById('form-portales')||document.getElementById('form-cuentas')||document.getElementById('form-clara')||document.getElementById('form-ac')||document.getElementById('form-mo'); if(!f||!window.fetch) return;
   var w=document.createElement('div'); w.className='t-campo t-socio';
-  w.innerHTML='<button type="button" class="t-socio-abrir" aria-expanded="false">¿Tienes un código de descuento o de quien te recomendó?</button><div class="t-socio-c" hidden><label for="codigo">Código de descuento o de quien te recomendó <small>(opcional)</small></label><input id="codigo" name="codigo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej. FUNDADOR30"><p class="t-desc" id="codigo-msj" role="status" aria-live="polite"></p><p class="t-desc t-desc-aviso" id="codigo-sobra" role="status" aria-live="polite" hidden></p></div>';
+  w.innerHTML='<button type="button" class="t-socio-abrir" aria-expanded="false">¿Tienes un código de descuento o de quien te recomendó?</button><div class="t-socio-c" hidden>'
+   +'<div class="t-socio-campo"><label for="codigo">Código de descuento <small>(opcional)</small></label><input id="codigo" name="codigo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej. NAVIDAD15"><p class="t-desc" id="codigo-msj" role="status" aria-live="polite"></p><p class="t-desc t-desc-aviso" id="codigo-sobra" role="status" aria-live="polite" hidden></p></div>'
+   +'<div class="t-socio-campo" style="margin-top:14px"><label for="referido">Código de referido <small>(opcional)</small></label><input id="referido" name="referido" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="El código de quien te recomendó"><p class="t-desc" id="referido-msj" role="status" aria-live="polite">Si alguien te recomendó, escribe su código: así recibe su bonificación aunque uses un descuento.</p></div></div>';
   var t=f.querySelector('input[name=terminos]'); (t?t.closest('label'):f.lastChild).before(w);
-  var b=w.querySelector('button'), c=w.querySelector('.t-socio-c'), i=w.querySelector('input'), m=w.querySelector('#codigo-msj'), tm;
+  var b=w.querySelector('button'), c=w.querySelector('.t-socio-c'), i=w.querySelector('#codigo'), ir=w.querySelector('#referido'), m=w.querySelector('#codigo-msj'), mr=w.querySelector('#referido-msj'), AYUDA=mr.textContent, tm, guardado=false, url=null;
   function abrir(){ c.hidden=false; b.hidden=true; b.setAttribute('aria-expanded','true'); }
   function plan(){ var s=f.querySelector('[name=slug]:checked')||f.querySelector('[name=slug]'); return s?s.value:''; }
-  function pinta(d,vacio){
-    m.textContent=''; m.className='t-desc'; if(vacio&&!d.texto) return;
-    if(d.aviso){ m.classList.add('t-desc-aviso'); m.appendChild(document.createTextNode(d.aviso+' ')); }
-    else if(!vacio&&!d.valido){ m.classList.add('t-desc-aviso'); m.appendChild(document.createTextNode('Ese código no existe o ya no está activo. ')); }
+  function pinta(d){
+    var v=i.value.trim(); m.textContent=''; m.className='t-desc';
+    if(v&&d.aviso){ m.classList.add('t-desc-aviso'); m.appendChild(document.createTextNode(d.aviso+' ')); }
+    else if(v&&!d.valido&&d.tipo!=='referido'){ m.classList.add('t-desc-aviso'); m.appendChild(document.createTextNode('Ese código no existe o ya no está activo. ')); }
     if(d.texto){ var x=document.createElement('b'); x.textContent='Descuento aplicado: '+d.texto+' ✓'; m.appendChild(x); m.classList.add('t-desc-ok'); }
-    else if(!vacio) m.appendChild(document.createTextNode('Puedes comprar sin descuento.'));
+    else if(v) m.appendChild(document.createTextNode('Puedes comprar sin descuento.'));
+    var r=d.referido; mr.className='t-desc'; mr.textContent='';
+    if(r&&r.de==='liga'&&r.codigo&&!ir.value.trim()){ ir.value=r.codigo; abrir(); }
+    if(r&&r.aviso){ mr.classList.add('t-desc-aviso'); mr.textContent=r.aviso; }
+    else if(r&&r.valido){ var y=document.createElement('b'); y.textContent='Código de referido aplicado ✓'; mr.appendChild(y); mr.classList.add('t-desc-ok'); mr.appendChild(document.createTextNode(' Quien te recomendó recibe su bonificación.')); }
+    else mr.textContent=AYUDA;
   }
   function fija(d){ if(window.VD) VD.fijar(d&&d.descuento||null); }
-  function revisa(){ var v=i.value.trim(); fetch('/api/puntos/liga?'+(v?'c='+encodeURIComponent(v)+'&':'')+'slug='+encodeURIComponent(plan()),{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){ if('valido' in d){ pinta(d,!v); fija(d); } }).catch(function(){}); }
+  function revisa(){ var v=i.value.trim(), vr=ir.value.trim();
+    fetch('/api/puntos/liga?'+(v?'c='+encodeURIComponent(v)+'&':'')+(vr?'r='+encodeURIComponent(vr)+'&':'')+'slug='+encodeURIComponent(plan()),{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){
+      if(!('valido' in d)) return;
+      // el cupón guardado de otra página ya no sirve: se olvida sin avisar
+      if(guardado&&!url&&v&&!d.valido){ guardado=false; try{ localStorage.removeItem('vorka_cupon'); }catch(e){} i.value=''; return revisa(); }
+      // escribió el código de quien lo recomendó en «descuento»: se pasa a su campo
+      if(d.tipo==='referido'&&v&&!vr){ ir.value=v; i.value=''; return revisa(); }
+      pinta(d); fija(d); if(i.value.trim()||ir.value.trim()) abrir(); }).catch(function(){}); }
   b.addEventListener('click',function(){ abrir(); i.focus(); });
-  i.addEventListener('input',function(){ clearTimeout(tm); tm=setTimeout(revisa,450); });
+  i.addEventListener('input',function(){ guardado=false; clearTimeout(tm); tm=setTimeout(revisa,450); });
+  ir.addEventListener('input',function(){ clearTimeout(tm); tm=setTimeout(revisa,450); });
   f.addEventListener('change',function(e){ if(e.target&&e.target.name==='slug') revisa(); });
   document.querySelectorAll('[data-plan]').forEach(function(a){ a.addEventListener('click',function(){ setTimeout(revisa,50); }); });
-  function deLiga(){ fetch('/api/puntos/liga?slug='+encodeURIComponent(plan()),{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){ if(d.valido){ abrir(); i.value=d.codigo; pinta(d); fija(d); } }).catch(function(){}); }
-  var url=null, guardado=null; try{ url=new URLSearchParams(location.search).get('cupon'); }catch(e){}
-  if(!url){ try{ var g=JSON.parse(localStorage.getItem('vorka_cupon')||'null'); if(g&&g.c&&Date.now()-g.t<30*864e5) guardado=g.c; }catch(e){} }
-  var cup=String(url||guardado||'').trim().toUpperCase();
-  if(!/^[A-Z0-9_-]{1,40}$/.test(cup)) return deLiga();
-  abrir(); i.value=cup;
-  fetch('/api/puntos/liga?c='+encodeURIComponent(cup)+'&slug='+encodeURIComponent(plan()),{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){
-    if(!('valido' in d)) return;
-    if(!d.valido&&!url){ try{ localStorage.removeItem('vorka_cupon'); }catch(e){} i.value=''; c.hidden=true; b.hidden=false; return deLiga(); }
-    pinta(d); fija(d); }).catch(function(){});
+  try{ url=new URLSearchParams(location.search).get('cupon'); }catch(e){}
+  var cup=String(url||'').trim().toUpperCase();
+  if(!cup){ try{ var g=JSON.parse(localStorage.getItem('vorka_cupon')||'null'); if(g&&g.c&&Date.now()-g.t<30*864e5){ cup=String(g.c).toUpperCase(); guardado=true; } }catch(e){} }
+  if(/^[A-Z0-9_-]{1,40}$/.test(cup)) i.value=cup;
+  revisa();
 })();`;
 
 // ?cupon=CODIGO en cualquier página de la tienda: se guarda en este navegador (30 días) para prellenar el campo «código»
