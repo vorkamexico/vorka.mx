@@ -64,6 +64,10 @@
 //    La de cómo pedir aumento de sueldo (Ley Federal del Trabajo, artículos 47, 51, 52, 57, 85, 86, 90, 133 y 399 Bis; boletín
 //    09/2026 de la CONASAMI sobre el salario mínimo 2027; boletín 788/26 del INEGI sobre la inflación de noviembre de 2026;
 //    Portal del Empleo; IMCO; PROFEDET) se revisó el 13 de diciembre de 2026. El método de cálculo y el guion son consejo nuestro.
+//    La de cómo manejar el estrés académico (OMS, preguntas y respuestas sobre el estrés y nota de actividad física; OPS, «En
+//    tiempos de estrés, haz lo que importa», versión para América Latina; IMSS, higiene del sueño y boletín 146/2026; NINDS;
+//    Línea de la Vida de la CONASAMA) se revisó el 16 de diciembre de 2026. El inventario de pendientes, las cuatro
+//    decisiones, el correo de prórroga y los planes son consejo nuestro y la guía lo dice. No da diagnósticos.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -210,10 +214,15 @@ const F = {
   lftAumento: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 47, 51, fracción IV; 52, 57, 85, 86, 90, 133, fracción VII, y 399 Bis), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
   conasami2027: { nombre: 'CONASAMI: Boletín 09/2026, Salario mínimo aumenta 10.5 % en 2027 y alcanza 10,588 pesos mensuales (7 de diciembre de 2026)', url: 'https://www.gob.mx/conasami/prensa/salario-minimo-aumenta-10-5-en-2027-y-alcanza-10-588-pesos-mensuales-avanza-la-recuperacion-del-poder-adquisitivo-442558' },
   inegiInpc: { nombre: 'INEGI: Boletín de indicador 788/26, Índice Nacional de Precios al Consumidor, noviembre de 2026 (9 de diciembre de 2026)', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf' },
+  // Cómo manejar el estrés académico (revisadas el 16 de diciembre de 2026)
+  omsEstres: { nombre: 'OMS: Estrés, preguntas y respuestas (30 de marzo de 2026)', url: 'https://www.who.int/es/news-room/questions-and-answers/item/stress' },
+  opsEstres: { nombre: 'OPS/OMS: En tiempos de estrés, haz lo que importa. Una guía ilustrada. Versión adaptada para América Latina (2022)', url: 'https://www.paho.org/es/documentos/tiempos-estres-haz-lo-que-importa-guia-ilustrada-version-adaptada-para-america-latina' },
+  omsActividad: { nombre: 'OMS: Actividad física, nota descriptiva (4 de noviembre de 2026)', url: 'https://www.who.int/es/news-room/fact-sheets/detail/physical-activity' },
+  imssAdolescentes: { nombre: 'IMSS: Boletín 146/2026, IMSS llama a acompañar a adolescentes en socialización, conformación de identidad e identificar factores de riesgo (19 de marzo de 2026)', url: 'https://www.imss.gob.mx/sites/all/statics/i2f_news/IMSS.%20Bolet%C3%ADn%20146..pdf' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -375,6 +384,10 @@ const LLAMADO = {
     puntos: ['El resumen de tu mes, para ver a dónde se va lo que ganas.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
     nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
+  // Estrés académico: la siguiente guía es la de estudiar mejor en las horas que sí hay
+  estudiarGuia: llamadoGuia({ titulo: '¿Ya ordenaste tus pendientes?',
+    texto: 'Ahora aprovecha las horas que sí tienes: las dos técnicas de estudio con más evidencia y un plan según los días que te quedan.',
+    href: r(S.estudiar), boton: 'Lee: cómo estudiar para un examen' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
     href: r(S.carrera), boton: 'Lee: cómo elegir carrera' }),
@@ -2364,9 +2377,141 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.lftAumento, F.conasami2027, F.inegiInpc, F.empleo, F.imco, F.profedet],
     relacionadas: [S.entrevista, S.correo, S.vacaciones],
   },
+  // =============== 24. Cómo manejar el estrés académico (siguiente guía: cómo estudiar para un examen) ===============
+  // Revisada el 16 de diciembre de 2026: OMS, preguntas y respuestas «Estrés» (30 de marzo de 2026: definición; dificultad
+  // para relajarse y concentrarse, ansiedad o irritabilidad, dolor de cabeza, malestar gástrico, problemas para dormir y
+  // cambios en el apetito; rutina diaria, higiene del sueño, hablar con personas de confianza, ejercicio, limitar noticias;
+  // acudir a un profesional cuando es difícil controlarlo); OPS, «En tiempos de estrés, haz lo que importa. Una guía
+  // ilustrada. Versión adaptada para América Latina» (2022): unos minutos cada día; poner los pies en la tierra (darte
+  // cuenta de lo que piensas y sientes, respirar más despacio vaciando los pulmones, presionar el suelo con los pies, cinco
+  // cosas que ves y tres o cuatro que oyes; practicar uno o dos minutos); darse cuenta y ponerle nombre («Me doy cuenta de
+  // que aquí hay…»); OMS, nota descriptiva de actividad física (4 de noviembre de 2026: en adultos reduce síntomas de
+  // depresión y ansiedad; en adolescentes mejora la capacidad cognitiva y la salud mental); IMSS, infografía de higiene
+  // del sueño (7 a 9 horas adultos, 10 adolescentes); IMSS, boletín 146/2026 (19 de marzo de 2026: cambios drásticos de
+  // humor, tristeza persistente, ansiedad, dificultad para dormir, pérdida de interés, ideas de autolesión, abandono de
+  // responsabilidades; la familia como puerto seguro, preguntar sin sarcasmo ni rechazo; UMF; orientación telefónica
+  // 800 2222 668 opción 4, de lunes a domingo de 8:00 a 20:00), y CONASAMA, Línea de la Vida. El inventario de
+  // pendientes, las cuatro decisiones, el correo y los planes son consejo nuestro y se dicen así. Mariana es inventada.
+  {
+    slug: S.estres, llamado: 'estudiarGuia', actualizado: '2026-12-16', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo manejar el estrés académico: plan para esta semana',
+    descripcion: 'Baja el estrés académico esta semana: ordena tus pendientes en 20 minutos, una técnica de 2 minutos de la OMS, qué decirle al profe y cuándo pedir ayuda.',
+    h1: 'Cómo manejar el estrés académico: ordena tus pendientes, calma la tensión en 2 minutos y sabe cuándo pedir ayuda',
+    lead: 'Si sientes que no llegas con exámenes, tareas y quizá trabajo, lo que más baja el estrés es <b>ver todos tus pendientes en una sola hoja y decidir qué haces, qué recortas y qué pides</b>. Aquí tienes cómo hacerlo en 20 minutos, una técnica de la OMS para cuando la tensión te gana, un correo para pedir más tiempo y las señales de que ya toca pedir ayuda.',
+    secciones: [
+      { h2: '¿Cómo manejar el estrés académico?', html: caja('Lo esencial', ul([
+          '<b>Saca todo de tu cabeza a una hoja</b>: cada examen, tarea y turno, con su fecha. Lo que está escrito pesa menos que lo que andas cargando en la mente.',
+          'A cada pendiente dale una de cuatro decisiones: <b>hacerlo completo, hacer una versión mínima, pedir más tiempo o soltarlo</b>.',
+          'Cuando la tensión te gane, usa <b>dos minutos para poner los pies en la tierra</b> (abajo están los pasos de la OMS) y regresa a una sola tarea.',
+          '<b>No recortes el sueño</b>: es lo primero que se sacrifica y lo que más te cobra en el examen.',
+        ]))
+        + p('La Organización Mundial de la Salud (OMS) define el estrés como <b>un estado de preocupación o tensión mental generado por una situación difícil</b>. Es una respuesta natural y todos lo sentimos; lo que cambia el resultado es qué haces con él.')
+        + p('Según la OMS, con estrés cuesta <b>relajarse y concentrarse</b>, puedes sentirte ansioso o irritable, y pueden aparecer <b>dolor de cabeza, malestar estomacal, problemas para dormir y cambios en el apetito</b>.') },
+
+      { h2: '¿Qué hacer cuando tienes muchas tareas y exámenes?', html: p('Hacer un inventario. Toma 20 minutos, una hoja y tu calendario (consejo nuestro):')
+        + ol([
+          ['Escribe todos tus pendientes', 'De las próximas dos semanas: exámenes, entregas, exposiciones, turnos de trabajo y compromisos de casa.'],
+          ['Ponle a cada uno su fecha y su peso', 'Cuánto vale en tu calificación final, si lo sabes. Un examen que vale 40 % no se trata igual que una tarea de 5 %.'],
+          ['Calcula cuánto tiempo tienes de verdad', 'Cuenta las horas libres que te quedan cada día, sin contar sueño, comidas ni traslados. Casi siempre son menos de las que creías.'],
+          ['Decide qué haces con cada uno', 'Usa la tabla de abajo. Si todo cabe, perfecto. Si no, recorta por los pendientes de menor peso, no por tus horas de sueño.'],
+          ['Pasa a tu calendario solo lo que decidiste hacer', 'Con día y hora. Lo que pediste o soltaste, táchalo de la hoja para que deje de rondarte.'],
+        ])
+        + tabla(['Decisión', 'Cuándo usarla', 'Ejemplo'], [
+          ['Hacerlo completo', 'Vale mucho en tu calificación o es requisito para pasar.', 'El examen final, el proyecto integrador.'],
+          ['Versión mínima', 'Cuenta, pero poco, y entregar algo vale más que no entregar.', 'Una tarea de 5 %: la haces bien hecha pero corta, sin extras.'],
+          ['Pedir más tiempo', 'Vale mucho, la fecha choca con otra cosa importante y tienes un avance que mostrar.', 'Un ensayo que vence el mismo día que dos exámenes.'],
+          ['Soltarlo', 'No cuenta para la calificación o puede esperar a vacaciones.', 'El curso extra en línea, reorganizar tus apuntes.'],
+        ], 'Consejo nuestro.')
+        + ejemplo('Mariana tiene 19 años, va en tercer semestre de Contaduría y trabaja 20 horas a la semana en una tienda. A ocho días del cierre del semestre, este fue su inventario:', tabla(['Pendiente', 'Fecha', 'Peso', 'Decisión'], [
+          ['Examen final de Estadística', 'Viernes', '40 %', 'Completo: una hora diaria, poniéndose a prueba con ejercicios.'],
+          ['Examen final de Contabilidad', 'Lunes', '50 %', 'Completo: lo estudia el fin de semana, después de su turno.'],
+          ['Ensayo de Derecho (5 cuartillas)', 'Viernes', '20 %', 'Pedir más tiempo: le escribe a la profesora con su esquema listo.'],
+          ['Proyecto en equipo', 'Miércoles', '30 %', 'Versión mínima de su parte, bien hecha, y avisa al equipo hoy.'],
+          ['Turno extra que le ofrecieron', 'Sábado', 'Pago extra', 'Soltarlo: lo dice en la tienda esta semana, para que puedan cubrirlo.'],
+        ]) + p('En su cabeza eran «mil cosas». En la hoja eran cinco.'))
+        + p(`Para estudiar mejor en las horas que sí tienes, usa las técnicas de nuestra guía de ${a(r(S.estudiar), 'cómo estudiar para un examen')}: ponerte a prueba y repartir el estudio en varios días rinde más que releer toda la noche.`) },
+
+      { h2: '¿Cómo calmar los nervios antes de un examen?', html: p('La OPS, la oficina de la OMS para las Américas, publicó una guía con técnicas para el estrés que se aprenden rápido y se practican <b>unos minutos cada día</b>. La más útil antes de un examen, o a media madrugada cuando no puedes dejar de pensar, es <b>poner los pies en la tierra</b>:')
+        + ol([
+          ['Date cuenta de lo que estás pensando y sintiendo', 'Por ejemplo: «voy a reprobar», un nudo en el estómago, las manos frías.'],
+          ['Respira más despacio', 'Vacía por completo los pulmones y deja que se llenen otra vez lo más lentamente que puedas.'],
+          ['Conéctate con tu cuerpo', 'Presiona despacio el suelo con los pies, estira los brazos o presiona una mano contra la otra.'],
+          ['Vuelve al lugar donde estás', 'Busca cinco cosas que puedas ver y tres o cuatro que puedas oír. Fíjate en dónde estás y qué estás haciendo.'],
+        ])
+        + p('La guía aclara que la técnica no hace desaparecer lo que sientes: <b>te mantiene a salvo hasta que pase la tormenta</b>. Recomienda practicarla aunque sea <b>uno o dos minutos</b> en cualquier momento del día, para que te salga sola cuando la necesites.')
+        + p('Si un pensamiento se repite sin parar, la misma guía propone <b>darte cuenta y ponerle nombre</b>: dite en silencio «me doy cuenta de que aquí hay un pensamiento: que voy a reprobar», y regresa a tu ejercicio.')
+        + p(`Si los nervios te dan al exponer, mira la guía de ${a(r(S.hablar), 'cómo hablar en público sin nervios')}.`) },
+
+      { h2: '¿Cómo pedirle a un profesor más tiempo para una entrega?', html: p('Pídelo antes de la fecha, con un avance y una fecha nueva concreta. Este correo lo puedes copiar (consejo nuestro):')
+        + correo('Correo para pedir una prórroga', 'Solicitud de prórroga para el ensayo de Derecho Civil — Mariana López, grupo 3B', [
+          'Buenas tardes, profesora Ramírez:',
+          'Le escribo para pedirle una prórroga de dos días para entregar el ensayo sobre contratos, que vence este viernes.',
+          'Esta semana presento dos exámenes finales y trabajo 20 horas; quiero entregarle un trabajo completo y no uno hecho con prisa. Ya tengo el esquema y la introducción, que le adjunto.',
+          'Si me lo permite, se lo entrego el domingo antes de las 20:00 por la plataforma. Si no es posible, lo entiendo y lo entrego en la fecha original.',
+          'Muchas gracias por su tiempo.',
+          'Saludos,<br>Mariana López Hernández · Matrícula 2025-0000 · Grupo 3B',
+        ])
+        + p('Cambia los datos por los tuyos y di el motivo real en una frase. Si te dicen que no, vuelve a tu inventario con esa respuesta.')
+        + p(`Para el tono y la estructura, tenemos una guía de ${a(r(S.correo), 'cómo escribir un correo formal')}. Si es un problema de salud o familiar, pregunta en tu escuela qué documento te piden para justificarlo.`) },
+
+      { h2: '¿Cómo dormir bien en semana de exámenes?', html: p('El IMSS recomienda <b>de 7 a 9 horas de sueño para personas adultas</b> y <b>10 horas para adolescentes</b>. En semana de exámenes es justo lo primero que recortamos, y es un mal negocio: el Instituto Nacional de Trastornos Neurológicos de Estados Unidos (NINDS) explica que sin sueño no se forman ni se mantienen las conexiones del cerebro que te permiten aprender.')
+        + p('Estas son las recomendaciones de higiene del sueño de la OMS para manejar el estrés:')
+        + ul([
+          '<b>Acuéstate y levántate a la misma hora todos los días</b>, incluidos los fines de semana.',
+          'Duerme en un lugar <b>tranquilo, oscuro</b> y con temperatura agradable.',
+          '<b>Limita las pantallas</b> (tele, computadora, celular) antes de dormir.',
+          'Evita comidas abundantes, alcohol y <b>cafeína antes de acostarte</b>.',
+          'Haz ejercicio durante el día: ayuda a dormir mejor.',
+        ])
+        + caja('Plan de noche para semana de finales (consejo nuestro)', ul([
+          '<b>Pon una hora de cierre</b>, por ejemplo, 23:00. A esa hora dejas de estudiar aunque falte algo; lo que falte va a la lista de mañana.',
+          '<b>Último café a mediodía.</b> En la tarde, agua.',
+          '<b>Celular cargando lejos de la cama.</b> Si te despiertas pensando en el examen, anota el pendiente en un papel y vuelve a la técnica de los pies en la tierra.',
+        ])) },
+
+      { h2: 'Errores comunes cuando estás estresado por la escuela', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Desvelarte varios días seguidos para «adelantar».', 'Protege tus horas de sueño y recorta por los pendientes de menor peso.'],
+          ['Dejar de comer o comer a deshoras.', 'La OMS recomienda comer a intervalos regulares y tomar suficiente agua. Ten a la mano algo sencillo: fruta, un sándwich.'],
+          ['Quitar el ejercicio «porque no hay tiempo».', 'Una caminata de 20 minutos cuenta. La OMS dice que la actividad física mejora la salud mental en adolescentes y reduce síntomas de ansiedad en adultos.'],
+          ['Aislarte y no decirle a nadie.', 'La OMS recomienda hablar de lo que te preocupa con familia o amistades de confianza.'],
+        ], 'Consejo nuestro, salvo lo atribuido a la OMS.') },
+
+      { h2: '¿Cuándo el estrés académico necesita ayuda profesional?', html: p('Un poco de estrés en finales es normal y se va cuando terminan. La OMS recomienda acudir con un profesional de la salud <b>cuando resulta difícil controlar el estrés</b> y empieza a afectar tu vida. Esta guía no da diagnósticos; esta tabla te ayuda a distinguir:')
+        + tabla(['Estrés que se va', 'Señales para pedir ayuda'], [
+          ['Te sientes tenso antes de un examen y se te pasa después.', 'Llevas semanas sintiéndote mal aunque ya pasaron los exámenes.'],
+          ['Duermes peor algunas noches de la semana de finales.', 'No puedes dormir casi ninguna noche, o duermes todo el día.'],
+          ['Te preocupa una materia en particular.', '<b>Tristeza persistente</b>, cambios drásticos de humor o perdiste el interés por lo que antes disfrutabas.'],
+          ['Te cuesta concentrarte cuando estás cansado.', 'Dejaste de ir a clases, de comer o de cumplir con tus responsabilidades.'],
+          ['Te desahogas y te sientes mejor.', 'Piensas en hacerte daño o sientes que la vida no tiene sentido.'],
+        ], 'Las señales de la columna derecha las menciona el IMSS (boletín 146/2026) como posibles problemas de salud mental en adolescentes.')
+        + p('Si te reconoces en la columna derecha, díselo hoy a alguien de confianza y busca apoyo:')
+        + ul([
+          '<b>El área de orientación o el servicio psicológico de tu escuela</b>, si lo tiene.',
+          'Si tienes IMSS, tu <b>Unidad de Medicina Familiar</b>. El IMSS también da orientación telefónica de salud mental en el <b>800 2222 668, opción 4</b>, de lunes a domingo de <b>8:00 a 20:00</b>.',
+          'La <b>Línea de la Vida, 800 911 2000</b>: gratuita, <b>las 24 horas, los 365 días</b>.',
+        ])
+        + p('Si piensas en hacerte daño, no esperes: llama ahora a la Línea de la Vida o pide a alguien que te acompañe a urgencias.') },
+
+      { h2: 'Si eres mamá, papá o tutor: cómo ayudar sin presionar', html: p('El IMSS pide que la familia sea <b>un puerto seguro</b> y que se pregunte <b>sin sarcasmo ni rechazo</b>. En semana de exámenes, eso se ve así (consejo nuestro):')
+        + ul([
+          'Pregunta «¿qué tienes esta semana y en qué te ayudo?» en vez de «¿ya estudiaste?».',
+          'Ofrece algo concreto: cubrirle una tarea de la casa o llevarle de comer.',
+          'Fíjate en las señales de la tabla de arriba. Si aparecen, acompáñale a pedir ayuda; no le toca resolverlo solo.',
+        ]) },
+    ],
+    faq: [
+      { p: '¿Cómo manejar el estrés académico?', r: 'Escribe todos tus pendientes con su fecha y su peso en la calificación, y decide para cada uno si lo haces completo, haces una versión mínima, pides más tiempo o lo sueltas. Protege tus horas de sueño y, cuando la tensión te gane, usa dos minutos para poner los pies en la tierra.' },
+      { p: '¿Qué es el estrés académico?', r: 'Es el estrés que viene de la escuela: exámenes, entregas, calificaciones y la carga de tareas. La OMS define el estrés como un estado de preocupación o tensión mental generado por una situación difícil.' },
+      { p: '¿Cuáles son los síntomas del estrés académico?', r: 'La OMS menciona dificultad para relajarte y concentrarte, sentirte ansioso o irritable, dolor de cabeza, malestar estomacal, problemas para dormir y cambios en el apetito. Si duran semanas o te impiden cumplir con tus actividades, busca ayuda.' },
+      { p: '¿Cómo calmar los nervios antes de un examen?', r: 'Date cuenta de lo que piensas y sientes, respira más despacio vaciando bien los pulmones, presiona el suelo con los pies y busca cinco cosas que puedas ver y tres o cuatro que puedas oír. Es la técnica de poner los pies en la tierra de la guía de la OMS y la OPS.' },
+      { p: '¿Dónde pedir ayuda por estrés o ansiedad en México?', r: 'En el área de orientación de tu escuela, en tu Unidad de Medicina Familiar del IMSS, en la orientación telefónica del IMSS (800 2222 668, opción 4) o en la Línea de la Vida, 800 911 2000, gratuita y las 24 horas.' },
+    ],
+    fuentes: [F.omsEstres, F.opsEstres, F.omsActividad, F.imssSueno, F.nindsSueno, F.imssAdolescentes, F.lineaVida],
+    relacionadas: [S.estudiar, S.hablar, S.correo],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la American Federation of Teachers ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a la OMS, a la OPS, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la American Federation of Teachers ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
