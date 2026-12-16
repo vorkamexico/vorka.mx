@@ -17,21 +17,21 @@ OUT = AQUI.parent.parent / 'assets' / 'tienda' / 'v3'
 TINTA, GRIS, PANEL = '#141114', '#5F5A63', '#F1F0F2'
 # Por producto: color (oscuro, legible sobre blanco), titular (la parte entre [] va en color), apoyo y 3 datos (**negritas**)
 V4 = {
-  'simulador-paa': ('#1E5BB8', 'Simulador PAA', 'Practica como el día del examen y [sube tu puntaje.]', 'Lectura, redacción, matemáticas e inglés, con un tutor que te da pistas.', ['**642** reactivos', '**Tutor** con pistas', 'Puntaje **200–800**']),
-  'simulador-unam': ('#9A6B00', 'Simulador UNAM', 'Practica [con el peso de tu área.]', 'Simulacros con cronómetro y práctica por materia para las 4 áreas.', ['**476** reactivos', '**4** áreas', '**120** reactivos en 3 h']),
-  'simulador-ecoems': ('#D9480F', 'Simulador ECOEMS', 'Llega a la prepa UNAM o al IPN [bien preparado.]', 'Un tutor que te guía desde la secundaria, materia por materia.', ['**320** reactivos', '**10** materias', '**128** reactivos en 3 h']),
-  'simulador-ipn': ('#9A2050', 'Simulador IPN', 'Practica para el IPN [con el peso de tu área.]', 'Las 8 materias del examen de nivel superior, con un tutor que te da pistas.', ['**1,012** reactivos', '**3** áreas', '**140** reactivos en 3 h']),
-  'simulador-exani-ii': ('#3F38B5', 'Simulador EXANI-II', 'Un solo simulador [para tu universidad.]', 'Las 3 áreas, el Inglés y los 2 módulos de tu carrera, con un tutor que te da pistas.', ['**800** reactivos', '**10** módulos', '**168** reactivos en 4.5 h']),
-  'simulador-excoba': ('#0B7285', 'Simulador EXCOBA', 'Para la UAQ y la UG, [con las asignaturas de tu carrera.]', 'Primaria, secundaria y tus 3 asignaturas de bachillerato, con preguntas de clasificar, elegir varias y escribir.', ['**750** preguntas', '**9** asignaturas', '**180** preguntas por examen']),
-  'simulador-piense-ii': ('#9A5B00', 'Simulador PIENSE II', 'Para PrepaTec y otras prepas, [las 4 pruebas.]', 'Habilidad cognoscitiva, Español, Matemáticas e Inglés, con un tutor que te guía cuando fallas.', ['**405** ejercicios', '**4** pruebas', '**154** ejercicios en 2 h 35 min']),
-  'simulador-ingles': ('#C92A2A', 'Simulador de Inglés', 'Puro inglés, [con un tutor que te explica.]', 'Gramática, vocabulario, conversación, lectura y redacción, de A2 a B2, en español cuando fallas.', ['**745** ejercicios', '**5** secciones', 'Modo **juego** con racha']),
-  'simuladores': ('#6B2A85', 'Simuladores de examen', 'Para varias universidades, [un solo paquete.]', 'El plan Completo de 2 o 3 simuladores: PAA, UNAM e IPN, con tutor en cada uno.', ['**2** simuladores desde $499', '**3** por $699', '**6** meses de acceso']),
-  'simulador-prepa-ug': ('#2B8A3E', 'Simulador prepa UG', 'Prepárate para el EXANI-I [de la prepa de la UG.]', 'Simulacros completos y práctica por área con tutor.', ['**400** reactivos', '**5** áreas', '**160** reactivos en 4.5 h']),
-  'brindi': ('#8A2E4A', 'Brindi', 'Tu invitación digital, [lista en minutos.]', 'Confirmaciones al momento y acceso con QR para bodas, XV años y toda celebración.', ['**6** diseños premium', 'Confirmaciones **al momento**', 'Pase con **QR**']),
+  'simulador-paa': ('#1E5BB8', 'Simulador PAA', 'Sube tu puntaje PAA y [entra a la universidad que quieres.]', 'Lectura, Redacción, Matemáticas e Inglés, con cronómetro como en el examen real.', ['Preguntas **distintas** cada vez', '**Tutor** con pistas', 'Puntaje **200–800**']),
+  'simulador-unam': ('#9A6B00', 'Simulador UNAM', 'Junta los aciertos [que pide tu carrera en la UNAM.]', 'Elige tu área y practica con el peso de cada materia, con un tutor que te da pistas.', ['Preguntas **distintas** cada vez', '**4** áreas', '**120** reactivos en 3 h']),
+  'simulador-ecoems': ('#D9480F', 'Simulador ECOEMS', 'Quédate en la prepa [que elegiste.]', 'Un examen como el real con las 10 materias, cronómetro y un tutor que te da pistas.', ['Preguntas **distintas** cada vez', '**10** materias', '**128** reactivos en 3 h']),
+  'simulador-ipn': ('#7A1C42', 'Simulador IPN', 'Junta los aciertos [que pide tu carrera en el IPN.]', 'Elige tu área y practica con el peso de cada materia, con un tutor que te da pistas.', ['Preguntas **distintas** cada vez', '**3** áreas', '**140** reactivos en 3 h']),
+  'simulador-exani-ii': ('#3F38B5', 'Simulador EXANI-II', 'Llega al EXANI-II listo para [quedarte en tu carrera.]', 'Elige los módulos que pide tu universidad, con un tutor que te da pistas.', ['Preguntas **distintas** cada vez', '**10** módulos', '**168** reactivos en 4.5 h']),
+  'simulador-excoba': ('#0B7285', 'Simulador EXCOBA', 'Llega al EXCOBA listo para [quedarte en la UAQ o la UG.]', 'Elige las asignaturas de tu carrera y practica al ritmo de un minuto por pregunta.', ['Preguntas **distintas** cada vez', '**9** asignaturas', '**180** preguntas']),
+  'simulador-piense-ii': ('#B7791F', 'Simulador PIENSE II', 'Llega al PIENSE II listo para [entrar a PrepaTec.]', 'Las 4 pruebas del PIENSE II con cronómetro y un tutor que te guía cuando fallas.', ['Preguntas **distintas** cada vez', '**4** pruebas', '**154** ejercicios en 2 h 35 min']),
+  'simulador-ingles': ('#C92A2A', 'Simulador de Inglés', 'Mejora tu inglés [con un tutor que te explica en español.]', 'Gramática, vocabulario, conversación, lectura y redacción, con modo juego y racha.', ['**925** ejercicios con tutor', '**5** secciones', 'De **A1** a **B2**']),
+  'simuladores': ('#6B2A85', 'Simuladores de examen', 'Practica para tu examen de admisión, [como el día del examen.]', '¿Presentas en varias universidades? Arma tu paquete y paga menos.', ['**9** simuladores', '**15 %** menos en 2', '**25 %** menos en 3 o más']),
+  'simulador-prepa-ug': ('#2B8A3E', 'Simulador prepa UG', 'Llega al EXANI-I listo para [quedarte en la prepa de la UG.]', 'Las 5 áreas del EXANI-I con cronómetro y un tutor que te da pistas.', ['Preguntas **distintas** cada vez', '**5** áreas', '**160** reactivos en 4.5 h']),
+  'brindi': ('#8A2E4A', 'Brindi', 'Invitaciones digitales para [cualquier evento.]', 'La armas en minutos desde tu celular, la mandas por WhatsApp y ves quién va.', ['**7** diseños de autor', '**Gratis** hasta 30 invitados', 'Álbum de fotos con **QR**']),
   'cupo': ('#6D28D9', 'Cupo', 'Tu evento, con registro [y entrada con QR.]', 'Cobra el cover sin comisión por boleto y controla la entrada con QR.', ['**Gratis** hasta 30 personas', 'Cover **sin comisión**', 'Check-in con **QR**']),
-  'brillo': ('#B4235A', 'Brillo', 'Tu salón en orden [aunque no estés.]', 'Cada técnica registra sus servicios en su celular; tú ves ventas, caja, incidencias y a tu equipo.', ['Registro en **segundos**', 'Corte de caja **diario**', 'Prueba **7 días** gratis']),
+  'brillo': ('#B4235A', 'Brillo', 'Tu salón en orden, [aunque no estés.]', 'Cada técnica registra sus servicios en su celular; tú ves ventas, caja y lo que necesita tu atención.', ['Registro en **segundos**', 'Corte de caja **diario**', 'Prueba **7 días** gratis']),
   'agenda': ('#1F5A44', 'Agenda', 'Tus clientes reservan solos, [a cualquier hora.]', 'Confirmación al instante y recordatorios para que nadie falte.', ['Confirmación **al instante**', '**Recordatorios**', 'Prueba **7 días** gratis']),
-  'vuelve': ('#141114', 'Vuelve', 'Que tus clientes [vuelvan solos.]', 'Tarjeta de sellos o puntos en Apple y Google Wallet, con avisos automáticos.', ['**Sin** descargar app', 'Avisos **automáticos**', 'Prueba **7 días** gratis']),
+  'vuelve': ('#141114', 'Vuelve', 'Tu [tarjeta de lealtad digital,] en el celular de tus clientes.', 'Sellos o puntos en su Apple Wallet o Google Wallet, sin app y sin cartón.', ['**$399** al mes, todo incluido', '**Sin** descargar app', 'Prueba **7 días** gratis']),
   'cuentas': ('#6B2A85', 'Cuentas', 'Lo que prestas, [claro y en orden.]', 'Cada abono, intereses claros y el saldo al día de tus préstamos personales.', ['Intereses **claros**', '**PDF** y Excel', 'Prueba **7 días** gratis']),
   'vende': ('#A8285F', 'Vende', 'Clientas, pedidos y cobros, [en orden.]', 'Para venta por catálogo o encargo: tu ganancia real y mensajes listos para WhatsApp.', ['Ganancia **real**', '**WhatsApp** listo', '**Gratis** para empezar']),
   'ruta-de-impacto': ('#4338CA', 'Ruta de Impacto', 'Tu proyecto social, [de la idea a la comunidad.]', 'Un curso por niveles con tutor, para jóvenes de 15 a 29 años.', ['**6** niveles + final', '**Tutor** con pistas', 'Pago único · **1 año**']),
@@ -41,9 +41,9 @@ V4 = {
   'que-proyecto-social': ('#A8501F', '¿Qué proyecto social hago?', 'Tu proyecto social, [a tu medida.]', 'Para personas, colectivos, escuelas y negocios: ideas variadas que arrancan en semanas.', ['**14** preguntas · 4 min', 'De **5 a 8** proyectos', 'Versión **corta**']),
   'evaluacion-liderazgo': ('#5B2A63', 'Evaluación de liderazgo', 'Lo que crees de ti, [contra lo que has hecho.]', 'Desde 12 años: 12 dimensiones y 3 acciones para 30 días.', ['**80** preguntas · 25 min', '**12** dimensiones', '**2** aplicaciones']),
   'portales': ('#0F5A8A', 'Portal', 'Tus propiedades, [en tu propio portal.]', 'Publica tus inmuebles con fotos y recibe a los interesados por WhatsApp.', ['Tu **portal** propio', 'Fotos y **ficha** por inmueble', 'Interesados por **WhatsApp**']),
-  'pagina-web': ('#9A5220', 'Tu página web', 'Tu negocio en internet, [listo y cuidado.]', 'La diseñamos, la publicamos y la mantenemos por ti. Tú pagas $499 al mes y tu dominio.', ['Diseño **sin costo**', 'Hospedaje y **SSL**', '**3** cambios al mes']),
-  'negocio-completo': ('#1F6F54', 'Negocio Completo', 'Página, agenda y lealtad, [en un solo lugar.]', 'Que te encuentren, te reserven solos y regresen. Tú pagas $749 al mes y tu dominio.', ['Página **web**', '**Agenda** en línea', 'Tarjeta de **sellos**']),
-  'clara': ('#1F5FD6', 'Clara', 'Tu dinero, claro. Anota todo [en segundos.]', 'Gastos, ingresos y tarjetas en un solo lugar. Clara te dice cuánto te alcanza al día.', ['**Efectivo**, débito y crédito', '**Sin** conectar tu banco', 'Desde **15** años']),
+  'pagina-web': ('#9A5220', 'Tu página web', 'Tu página web desde [$499 al mes.]', 'La diseñamos, la publicamos y la mantenemos por ti, con tu logo, fotos y colores.', ['Hospedaje con **HTTPS**', '**3** cambios al mes', 'Botón de **WhatsApp**']),
+  'negocio-completo': ('#1F6F54', 'Negocio Completo', 'Tu negocio completo desde [$749 al mes.]', 'Página web, agenda de citas y tarjeta de lealtad, con la misma cuenta.', ['Página **web**', '**Agenda** en línea', 'Tarjeta de **sellos**']),
+  'clara': ('#1F5FD6', 'Clara', 'La app para controlar tus gastos y [tu tarjeta.]', 'Te avisa el corte y hasta cuándo pagar tu tarjeta para no pagar intereses.', ['**Gratis** con 1 tarjeta', '**Sin** conectar tu banco', 'Desde **15** años']),
 }
 
 def ui_portales():
@@ -285,9 +285,18 @@ def visual(k):
 
 def titular(t, color):
     a, _, r = t.partition('['); m, _, z = r.partition(']')
-    return f'{a}<span style="color:{color}">{m}</span>{z}'
-def dato(d): return d.replace('**', '<b>', 1).replace('**', '</b>', 1)
-LOGO_V = lambda color: f'<span style="display:inline-block;width:1.05em;height:1em;color:{TINTA};vertical-align:-.1em">{V}</span>'
+    import re
+    sin_corte = lambda x: re.sub(r'(\S+-\S+)', r'<span style="white-space:nowrap;color:inherit">\1</span>', x)   # EXANI-I no se parte en el guion
+    return f'{sin_corte(a)}<span style="color:{color}">{sin_corte(m)}</span>{sin_corte(z)}'
+def dato(d):
+    import re
+    return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', d)
+ICONOS = AQUI.parent.parent / 'assets' / 'tienda' / 'iconos'   # ícono propio de cada app (el mismo que sale en su página)
+def LOGO_V(k):
+    ico = ICONOS / f'{k}.png'
+    if ico.exists():
+        return f'<img src="data:image/png;base64,{base64.b64encode(ico.read_bytes()).decode()}" style="width:1.3em;height:1.3em;border-radius:.3em;vertical-align:-.28em;margin-right:.08em">'
+    return f'<span style="display:inline-block;width:1.05em;height:1em;color:{TINTA};vertical-align:-.1em">{V}</span>'
 
 CLARA_PANEL = None
 def panel_clara():
@@ -315,20 +324,21 @@ def lienzo(k, w, h):
     else:
         der = f'<div style="position:absolute;left:{w - pw - 640}px;top:{-40 if og else 0}px;transform:scale({.6 if og else 1});transform-origin:top left">{hojas(*extra)}</div>'
     t1, t2, tl, td, pad = (96, 40, 30, 25, 110) if not og else (60, 27, 21, 18, 64)
+    if len(tit) > 48: t1 = int(t1 * .86)
     return f"""<style>{CSS}{EXTRA}
 .v4{{font-family:Inter,system-ui,sans-serif;color:{TINTA}}}
-.v4 h1{{font-size:{t1}px;line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:0;color:{TINTA}}}
+.v4 h1{{font-size:{t1}px;line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:0;color:{TINTA};text-wrap:balance}}
 .v4 .marca4{{font-size:{t2}px;font-weight:750;letter-spacing:-.02em;display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .35em}}
 .v4 .marca4 small{{white-space:nowrap}}
 .v4 .marca4 small{{font-size:.62em;font-weight:600;color:{GRIS};letter-spacing:0}}
-.v4 .apoyo{{font-size:{tl}px;line-height:1.4;color:{GRIS};margin:{int(34*s/ (1 if not og else .75))}px 0 0;font-weight:500}}
+.v4 .apoyo{{font-size:{tl}px;line-height:1.4;color:{GRIS};margin:{int(34*s/ (1 if not og else .75))}px 0 0;font-weight:500;text-wrap:pretty}}
 .v4 .datos{{display:flex;gap:{30 if not og else 20}px;flex-wrap:wrap;font-size:{td}px;color:{GRIS};margin-top:{40 if not og else 22}px}}
 .v4 .datos b{{color:{TINTA};font-weight:750}}
 </style><div class="lienzo v4" style="width:{w}px;height:{h}px;background:#fff;overflow:hidden">
 <div style="position:absolute;right:0;top:0;bottom:0;width:{pw}px;background:{PANEL}"></div>
 {der}
 <div style="position:absolute;left:{pad}px;top:0;bottom:0;width:{w - pw - pad - (60 if not og else 40)}px;display:flex;flex-direction:column;justify-content:center">
-  <div class="marca4">{LOGO_V(color)}<span>{nombre}</span><small>by Vorka México</small></div>
+  <div class="marca4">{LOGO_V(k)}<span>{nombre}</span><small>by Vorka México</small></div>
   <h1 style="margin-top:{56 if not og else 26}px">{titular(tit, color)}</h1>
   <p class="apoyo">{apoyo}</p>
   <div class="datos">{''.join(f'<span>{dato(d)}</span>' for d in datos)}</div>

@@ -95,7 +95,7 @@ describe('ficha /tienda/ruta-de-impacto/', () => {
     expect(h).toMatch(/<title>Ruta de Impacto: curso para tu proyecto social \(15 a 29 años\)<\/title>/);
     expect(h).toMatch(/<meta name="description" content="Curso para jóvenes de 15 a 29 años[^"]+Lo recibido va para IMPACTO\.">/);
     expect(h).toContain('<link rel="canonical" href="https://vorka.mx/tienda/ruta-de-impacto/">');
-    expect(h).toContain('<meta property="og:image" content="https://vorka.mx/assets/tienda/v3/ruta-de-impacto-og.jpg">');
+    expect(h).toContain('<meta property="og:image" content="https://vorka.mx/assets/tienda/v3/ruta-de-impacto-og.jpg?v=20261216">');
     expect(h).not.toContain('noindex');
     const ld = [...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1])).flat();
     const curso = ld.find(x => x['@type'] === 'Course');

@@ -9,7 +9,7 @@
 // índice, guía) y extra (búsqueda, acerca, RSS, dibujos). Los datos de las guías siguen en src/simulador/guias.js.
 // Anuncios: solo aquí y apagados por defecto (src/anuncios.js). Con ADSENSE_CLIENT, la CSP de estas páginas se abre a Google.
 import { PIE, VERSION } from './marco.generado.js';
-import { esc, nonce, seguridad, ESTILOS } from './paginas.js';
+import { esc, nonce, seguridad, ESTILOS, ogConVersion } from './paginas.js';
 import { TEMA_HEAD } from './tema.js';
 import { scriptAnuncios } from './anuncios.js';
 // Piezas compartidas por las secciones (van primero: los archivos de datos las usan al cargar)
@@ -61,7 +61,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canon
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(descripcion)}">
 <meta property="og:url" content="https://vorka.mx${esc(ruta)}">
-<meta property="og:image" content="${esc(og)}">
+<meta property="og:image" content="${esc(ogConVersion(og))}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(imagenAlt || titulo)}">
