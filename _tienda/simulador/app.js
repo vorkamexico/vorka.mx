@@ -1407,7 +1407,7 @@
   // Por qué no la opción que eligió (r.porque, alineado con r.opciones; null en la correcta). Cambia según su error.
   function porqueHTML(r, sel, orden, clase) {
     var t = r.porque && typeof sel === 'number' && sel !== r.correcta ? r.porque[sel] : null;
-    return t ? '<div class="sim-porque' + (clase ? ' ' + clase : '') + '"><span>Elegiste «' + rico(r.opciones[sel]) + '»</span><p>' + letras(t, orden) + '</p></div>' : '';
+    return t ? '<div class="sim-porque' + (clase ? ' ' + clase : '') + '"><span>Elegiste "' + rico(r.opciones[sel]) + '"</span><p>' + letras(t, orden) + '</p></div>' : '';
   }
   function tutor(r, st, orden) {
     if (st.fase === 'r1') return '';
