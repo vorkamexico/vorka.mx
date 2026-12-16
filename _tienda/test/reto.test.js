@@ -133,6 +133,8 @@ describe('Reto Vorka', () => {
     expect(r.status).toBe(200);
     const html = await r.text();
     expect(html).toContain('/simulador-paa/gratis/');
+    // cada simulador también se puede comprar directo, sin pasar por el simulacro gratis
+    expect(html).toContain('href="/simulador-paa/?plan=paquete#comprar">Comprar</a>');
     expect(html).toContain(`${RETO.pct} %`);
     expect(await (await sitemapTienda(env)).text()).toContain('https://vorka.mx/reto/');
   });

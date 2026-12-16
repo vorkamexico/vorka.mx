@@ -329,7 +329,7 @@ export async function paginaRetoInicio(env, sims) {
 
 <section class="t-sec" id="examen"><div class="marco">
   <h2 class="h2">Elige tu examen y empieza</h2>
-  <div class="ri-ex">${lista.map(({ s, p }) => `<a class="ri-e" href="${s.RUTA}/gratis/" style="--pm:${colorDe(s.RUTA.slice(1))}"><i></i><span class="ri-e-t"><b>${esc(GRATIS[s.APP].examen)}</b><small>Simulacro gratis · completo $${Math.round(p.precio_centavos / 100).toLocaleString('es-MX')}</small></span><span class="ri-e-f">${FLECHA}</span></a>`).join('')}</div>
+  <div class="ri-ex">${lista.map(({ s, p }) => `<div class="ri-e" style="--pm:${colorDe(s.RUTA.slice(1))}"><i></i><span class="ri-e-t"><b>${esc(GRATIS[s.APP].examen)}</b><small>Simulador completo $${Math.round(p.precio_centavos / 100).toLocaleString('es-MX')}</small></span><span class="ri-e-a"><a class="ri-e-g" href="${s.RUTA}/gratis/">Retar gratis</a><a class="ri-e-c" href="${s.RUTA}/?plan=paquete#comprar">Comprar</a></span></div>`).join('')}</div>
 </div></section>
 
 <section class="ri-banda"><div class="marco ri-banda-g">
@@ -384,10 +384,13 @@ const CSS = `
 .ri-como h3,.ri-gana h3{margin:0 0 6px;font-size:19px;letter-spacing:-.015em}.ri-como p,.ri-gana p{margin:0;color:var(--fg-2);font-size:15.5px}.ri-gana b{color:var(--fg)}
 .ri-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--morado-suave,#efe6f3);color:var(--morado);margin-bottom:14px}.ri-ic svg{width:22px;height:22px}
 .ri-ex{margin-top:20px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.ri-e{display:grid;grid-template-columns:10px 1fr auto;gap:14px;align-items:center;padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);color:var(--fg);text-decoration:none;transition:border-color .15s,transform .15s}
+.ri-e{display:grid;grid-template-columns:10px 1fr;gap:14px;align-items:center;padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);color:var(--fg);text-decoration:none;transition:border-color .15s,transform .15s}
 .ri-e>i{width:10px;height:10px;border-radius:50%;background:var(--pm)}
 .ri-e-t{display:grid;gap:2px}.ri-e b{font-size:18px;letter-spacing:-.01em}.ri-e small{color:var(--fg-2);font-size:13.5px}
-.ri-e-f{color:var(--fg-2);display:flex}.ri-e:hover{border-color:var(--pm);transform:translateY(-1px)}.ri-e:hover .ri-e-f{color:var(--fg)}
+.ri-e:hover{border-color:var(--pm)}
+.ri-e-a{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ri-e-a a{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:99px;font-weight:650;font-size:15px;text-decoration:none}
+.ri-e-g{background:var(--pm);color:#fff}.ri-e-c{border:1.5px solid var(--line-2,var(--line));color:var(--fg)}.ri-e-c:hover{border-color:var(--fg)}
 .ri-banda{background:#3D1A4D;color:#fff;padding:clamp(32px,5vw,56px) 0}
 .ri-banda-g{display:grid;gap:18px;align-items:center}@media(min-width:820px){.ri-banda-g{grid-template-columns:1fr auto;gap:40px}}
 .ri-banda h2{margin:0;font-size:clamp(24px,3.2vw,34px);letter-spacing:-.025em;color:#fff}.ri-banda p{margin:8px 0 0;color:rgba(255,255,255,.78);max-width:560px}
