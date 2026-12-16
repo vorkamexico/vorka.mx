@@ -186,9 +186,13 @@ const CSS_COMUNIDAD = `<style>.t-comunidad{padding:clamp(40px,6vw,72px) 0 clamp(
 .t-com-b svg{width:20px;height:20px;flex:none}
 .t-com-wa{background:#1FA855;color:#fff}.t-com-wa:hover{background:#178f47}
 .t-com-ig{border:1.5px solid var(--line-2,var(--line));color:var(--fg)}.t-com-ig:hover{border-color:var(--fg)}</style>`;
+// Versión de las imágenes para compartir (-og.jpg): al regenerarlas con portadas_v4.py se sube este número, así Facebook,
+// WhatsApp y LinkedIn ven una dirección nueva y vuelven a bajar la imagen en lugar de mostrar la vieja que tienen guardada.
+export const OG_V = '20261216';
+export const ogConVersion = u => /\/assets\/tienda\/v3\/[a-z0-9-]+-og\.jpg$/.test(u || '') ? `${u}?v=${OG_V}` : u;
 export function pagina({ titulo, navActual = '', descripcion = '', ruta, cuerpo, head = '', script = '', modulo = '', noindex = false, comunidad = null, status = 200, headers = {}, imagen, stripe = false, frames = [], whatsapp = false, navOscuro = false, entrar = null, whatsappTexto = '', ogTipo = 'website' }) {
   const n = nonce(), temporada = temporadaActual();
-  const og = imagen || 'https://vorka.mx/img/ciudades/cdmx-reforma-1600.webp';
+  const og = ogConVersion(imagen) || 'https://vorka.mx/img/ciudades/cdmx-reforma-1600.webp';
   const html = `<!doctype html>
 <html lang="es-MX" data-app="tienda"${temporada ? ` data-temporada="${temporada.id}"` : ''}>
 <head>

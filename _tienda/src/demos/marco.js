@@ -5,7 +5,7 @@
 // Cada demo es un módulo en src/demos/<clave>.js que exporta por defecto:
 //   { titulo, texto, prueba: ['qué puedes probar', …], cta, css, html, js }   ó   { titulo, texto, prueba, url } (demo externa)
 // css/html/js se pintan dentro de <div id="dm">; el js corre al final de la página (sin módulos, sin red).
-import { esc, seguridad, nonce } from '../paginas.js';
+import { esc, seguridad, nonce, OG_V } from '../paginas.js';
 import { MARCAS, colorDe } from '../marca-producto.js';
 
 const SITIO = 'https://vorka.mx';
@@ -53,7 +53,7 @@ export function paginaDemo(k, demo, url) {
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Vorka México"><meta property="og:locale" content="es_MX">
 <meta property="og:title" content="${esc(`Prueba ${nombre} aquí mismo`)}"><meta property="og:description" content="${esc(demo.texto)}">
-<meta property="og:url" content="${SITIO}/tienda/demo/${k}/"><meta property="og:image" content="${SITIO}/assets/tienda/v3/${k}-og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="${SITIO}/tienda/demo/${k}/"><meta property="og:image" content="${SITIO}/assets/tienda/v3/${k}-og.jpg?v=${OG_V}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/v3/icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
