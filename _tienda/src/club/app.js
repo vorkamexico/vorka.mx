@@ -347,7 +347,7 @@ const CSS = `
 .cb-yo b{color:var(--morado)}
 .cb-guardado{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:#E8F4EE;color:#1F5C41;font-weight:600}
 .cb-ganas{font-size:18px;color:var(--fg-2);max-width:680px;margin:10px 0 0}
-.cb-pasos{display:grid;gap:10px;padding-left:22px;margin:0;font-size:16.5px}
+.cb-pasos{display:grid;gap:10px;padding-left:24px;margin:0;font-size:16.5px;list-style:decimal}.cb-pasos li{padding-left:4px}.cb-pasos li::marker{color:var(--morado);font-weight:800}
 .cb-copia{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .cb-copia pre{white-space:pre-wrap;font-family:inherit;font-size:15.5px;margin:0 0 10px}
 `;
