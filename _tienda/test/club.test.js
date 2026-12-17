@@ -1,0 +1,52 @@
+// Club Negocio Lleno (vorka.mx/learn/club/): suscripción de $99 al mes con Stripe; al pagar, correo con la liga del grupo y la misión 1 (migración 0125).
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { d1 } from './d1.js';
+import worker from '../src/index.js';
+import { correoClub, grupoClub } from '../src/club.js';
+
+let env, llamadas;
+const pedir = (ruta, { metodo = 'GET', body, ip = '1.1.1.1' } = {}) => worker.fetch(new Request(`https://vorka.mx${ruta}`, {
+  method: metodo, headers: { 'cf-connecting-ip': ip, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, redirect: 'manual',
+}), env);
+
+beforeEach(() => {
+  env = { DB: d1(), SITE_URL: 'https://vorka.mx', STRIPE_SECRET_KEY: 'sk_test_x', DOWNLOAD_TOKEN_SECRET: 'x'.repeat(64), CORREO: { async enviar() { return { id: 'em' }; } } };
+  llamadas = [];
+  vi.stubGlobal('fetch', vi.fn(async (url, init = {}) => {
+    llamadas.push({ url, params: new URLSearchParams(init.body) });
+    const ok = b => new Response(JSON.stringify(b));
+    if (url.endsWith('/customers')) return ok({ id: 'cus_1' });
+    if (url.endsWith('/checkout/sessions')) return ok({ id: 'cs_1', url: 'https://checkout.stripe.com/c/pay/cs_1' });
+    return new Response('{}', { status: 404 });
+  }));
+});
+afterEach(() => vi.unstubAllGlobals());
+
+describe('Club Negocio Lleno', () => {
+  it('la página vende el club a $99 al mes con el formulario arriba, sin "agencia" ni llamadas; oculto del catálogo y en el sitemap de Learn', async () => {
+    const h = await (await pedir('/learn/club/')).text();
+    for (const x of ['Club Negocio Lleno', '$99', 'Precio de fundador', 'id="form-club"', 'Ordena', 'Atrae', 'Vende', 'Que regresen', 'lunes 11 de enero', 'Apple Pay']) expect(h).toContain(x);
+    expect(h.indexOf('id="form-club"')).toBeLessThan(h.indexOf('En un mes vas a tener'));
+    const cuerpo = h.slice(h.indexOf('<section class="cl-hero"'), h.indexOf('<footer'));   // lo propio del club, sin el marco del sitio
+    expect(cuerpo).not.toMatch(/tel:|Llamar|agencia|consultora|«|»/i);
+    expect((await pedir('/learn/club')).status).toBe(301);
+    expect(await (await pedir('/tienda/')).text()).not.toContain('Club Negocio Lleno');
+    expect(await (await pedir('/learn/sitemap.xml')).text()).toContain('/learn/club/');
+  });
+  it('abre Stripe en suscripción mensual de $99', async () => {
+    const r = await pedir('/api/checkout', { metodo: 'POST', body: { nombre: 'Laura Pérez', email: 'laura@correo.mx', terminos: true, slug: 'club-negocio-lleno' } });
+    expect(r.status, await r.clone().text()).toBe(200);
+    const s = llamadas.find(l => l.url.endsWith('/checkout/sessions')).params;
+    expect(s.get('mode')).toBe('subscription');
+    expect([...s.values()]).toContain('9900');
+  });
+  it('el correo lleva la liga del grupo y la misión 1; sin liga configurada, pide la liga por WhatsApp', () => {
+    const orden = { id: 'ord_1', nombre: 'Laura Pérez', email: 'laura@correo.mx' };
+    const c = correoClub({ SITE_URL: 'https://vorka.mx', CLUB_GRUPO_WA: 'https://chat.whatsapp.com/AbC123' }, orden);
+    expect(c.html).toContain('https://chat.whatsapp.com/AbC123');
+    expect(c.texto).toContain('Misión 1');
+    expect(c.html).toContain('Hola, Laura');
+    expect(grupoClub({})).toMatch(/^https:\/\/wa\.me\/528117804869\?text=/);
+    expect(grupoClub({ CLUB_GRUPO_WA: 'https://malo.com/x' })).toMatch(/^https:\/\/wa\.me\//);
+  });
+});

@@ -650,7 +650,8 @@ export const LEARN_PORTADA = {
 // Sitemap propio de Learn (vorka.mx/learn/sitemap.xml, declarado en el robots.txt de la raíz)
 export function sitemapLearn() {
   // Fecha real de cada página (primer commit que la agregó; ver scripts/fechas-learn.mjs). Si falta, ACTUALIZADO.
-  const urls = urlsGuias().map(r => `<url><loc>${SITIO}${r}</loc><lastmod>${FECHAS_LEARN[r] || ACTUALIZADO}</lastmod></url>`);
+  // + el Club Negocio Lleno (src/club.js), que no es guía pero vive en /learn/
+  const urls = [...urlsGuias(), '/learn/club/'].map(r => `<url><loc>${SITIO}${r}</loc><lastmod>${FECHAS_LEARN[r] || ACTUALIZADO}</lastmod></url>`);
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${urls.join('\n  ')}\n</urlset>\n`,
     { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
 }
