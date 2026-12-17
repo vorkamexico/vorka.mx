@@ -42,6 +42,7 @@ import { paginaCuentas } from './cuentas.js';
 import { paginaPaginaWeb } from './paginaweb.js';
 import { paginaAppMedida } from './appmedida.js';
 import { paginaDisenoPymes } from './disenopymes.js';
+import { paginaClub } from './club.js';
 import { paginaNegocioCompleto } from './negociocompleto.js';
 import { paginaMiraTuNegocio, prospectoMira } from './miratunegocio.js';
 import { paginaVende } from './vende.js';
@@ -459,6 +460,9 @@ async function atender(request, env, ctx, url) {
     if (/^\/(tienda\/(puntos|cuenta|catalogo)|api\/puntos)(\/|$)/.test(url.pathname)) { const r = await rutasPuntos(request, env, url); if (r) return r; }
     // Vorka Learn (/learn/…) y las URL viejas de las guías (/<simulador>/guias/… → 301 a /learn/…)
     // Herramientas gratis de Learn (/learn/herramientas/…): van antes que las guías
+    // Club Negocio Lleno (src/club.js): va antes que las guías de Learn
+    if ((url.pathname === '/learn/club' || url.pathname === '/learn/club/') && (request.method === 'GET' || request.method === 'HEAD'))
+      return url.pathname.endsWith('/') ? await paginaClub(env, request, url) : Response.redirect(`${url.origin}/learn/club/${url.search}`, 301);
     const her = rutasHerramientas(request, env, url);
     if (her) return await her;
     const lr = rutasLearnExtra(request, env, url) || rutasLearn(request, env, url);   // búsqueda, acerca, RSS y dibujos; luego guías
