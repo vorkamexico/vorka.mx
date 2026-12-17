@@ -45,7 +45,7 @@ const COMPARA = [
 const faq = () => [
   ['¿Puedo probar antes de pagar?', `Sí. Das de alta tu salón en <a href="${APP}/">brillo.vorka.mx</a> en unos minutos y lo usas completo 7 días, sin tarjeta. Si te sirve, te suscribes con el mismo correo y todo sigue igual.`],
   ['¿Mi equipo tiene que descargar una app?', 'No. Les mandas la liga del salón por WhatsApp, la guardan en su pantalla de inicio con el logo de tu salón y entran con su PIN. No necesitan correo ni contraseña.'],
-  ['¿Qué diferencia hay entre Básico y Profesional?', 'Los dos traen todo Brillo. Básico es para salones chicos: una sucursal y hasta 3 personas del equipo además de ti. Profesional es para hasta 8 personas. Si tienes más de una sucursal, cada sucursal adicional se suma a tu plan.'],
+  ['¿Qué diferencia hay entre Básico y Profesional?', 'Los dos traen todo Brillo. Básico es para salones chicos: una sucursal y hasta 3 personas del equipo además de ti. Profesional es para hasta 8 personas por sucursal. Si tienes más de una sucursal, cada sucursal adicional se suma a tu plan con su propio equipo de hasta 8 personas, su corte y su agenda de citas.'],
   ['¿Brillo cobra a mis clientas?', 'No. Brillo registra lo que se cobra en tu salón (efectivo, tarjeta, transferencia y anticipos) para que el corte cuadre. El dinero lo recibes tú, como siempre.'],
   ['¿Sirve si no estoy en el salón?', 'Para eso está hecho. Ves en tu celular lo que se vendió, lo que entró, si cuadró la caja, quién abrió y a qué hora, y lo que necesita tu atención. La bitácora guarda quién hizo qué.'],
   ['¿Se conecta con Google Calendar?', 'Sí. Desde la agenda conectas el calendario del salón: cada cita se crea, se mueve o se cancela sola ahí, y lo que ya tenías se ve en Brillo.'],
@@ -130,7 +130,7 @@ ${barraCompra({ titulo: 'Brillo', detalle: `Desde ${bM ? precio(bM.prod) : '$349
   <div class="bl-cab"><span class="bl-et">Precios</span><h2>Pruébalo 7 días. Después, elige tu plan.</h2><p>En pesos mexicanos con IVA incluido. Sin comisiones por servicio. Cancela cuando quieras.</p></div>
   <div class="bl-planes">
     ${tarjeta(bM, bA, { titulo: 'Básico', para: '1 sucursal · hasta 3 personas', lista: ['Todo Brillo', 'Registro, corte, incidencias y agenda', 'Para salones que empiezan a crecer'] })}
-    ${tarjeta(pM, pA, { titulo: 'Profesional', para: 'Hasta 8 personas', rec: true, lista: ['Todo Brillo', 'Comisiones, evaluaciones e inventario', `Sucursal adicional: ${pM?.sucursal ? `${precio(pM.sucursal)} al mes` : '$399 MXN al mes'}`] })}
+    ${tarjeta(pM, pA, { titulo: 'Profesional', para: 'Hasta 8 personas por sucursal', rec: true, lista: ['Todo Brillo', 'Comisiones, evaluaciones e inventario', 'Agenda de citas por sucursal', `Sucursal adicional: ${pM?.sucursal ? `${precio(pM.sucursal)} al mes` : '$399 MXN al mes'}`] })}
     ${tarjeta(qM, qA, { titulo: 'Brillo + Vuelve + Agenda', para: 'Las tres apps, una cuenta', lista: ['Brillo Profesional', 'Tarjeta de lealtad y citas en línea', separado && qM ? `Por separado: ${precio({ precio_centavos: separado })} al mes` : 'Una sola suscripción'] })}
   </div>
   <p class="bl-nota" style="text-align:center">¿Más de una sucursal? Elige Profesional y suma cada sucursal adicional al comprar. <a href="${esc(nuevo)}">O empieza tu prueba gratis</a>, sin tarjeta.</p>

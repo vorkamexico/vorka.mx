@@ -203,6 +203,22 @@
 .plat .pr-t{color:var(--latón-claro)}
 @media (max-width:900px){.giro{grid-template-columns:1fr 1fr}.giro div:nth-child(3){padding-left:0;border-left:0}}
 @media (max-width:620px){.giro{grid-template-columns:1fr}.giro div,.giro div + div{padding:18px 0 4px;border-left:0}.no-coach{grid-template-columns:1fr}}
+
+/* Plataformas: cuánto cuestan */
+.lic{margin-top:28px;border:1px solid var(--linea);background:#fff}
+.lic-cab{padding:22px clamp(22px,3vw,32px) 6px}
+.lic-cab h3{font-size:21px;font-weight:500}
+.lic-cab p{color:var(--suave);font-size:15.5px;margin-top:4px}
+.lic table{width:100%;border-collapse:collapse;font-size:15.5px}
+.lic th,.lic td{text-align:left;padding:14px clamp(22px,3vw,32px);border-top:1px solid var(--linea);vertical-align:top}
+.lic th{font-weight:400;color:var(--suave);font-size:14px}
+.lic td.n,.lic th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lic td b{color:var(--tinta);font-weight:500}
+.lic td small{display:block;color:var(--suave);font-size:14px;margin-top:2px}
+.lic tr.tot td{background:var(--noche);color:#fff;border-top:0}
+.lic tr.tot td small{color:var(--latón-claro)}
+.lic-nota{padding:16px clamp(22px,3vw,32px);font-size:14.5px;color:var(--suave);border-top:1px solid var(--linea)}
+@media (max-width:620px){.lic th.oc,.lic td.oc{display:none}}
 @media (max-width:900px){
   .p-hero .marco{grid-template-columns:1fr}
   .p-foto{display:none}
@@ -411,11 +427,13 @@
               <div class="m-brillo" aria-hidden="true">
                 <p class="t">Las tres sucursales en un solo panel</p>
                 <div class="r"><span>Sucursal 1 · corte del día</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Cerrado</span></div>
-                <div class="r"><span>Sucursal 2 · comisiones</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Calculadas</span></div>
-                <div class="r"><span>Sucursal 3 · ceras y pomadas</span><span class="al">Por surtir</span></div>
+                <div class="r"><span>Sucursal 2 · citas de hoy</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Confirmadas</span></div>
+                <div class="r"><span>Sucursal 3 · comisiones</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Calculadas</span></div>
+                <div class="r"><span>Sucursal 1 · ceras y pomadas</span><span class="al">Por surtir</span></div>
               </div>
               <ul>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="#B4235A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Las tres sucursales en una sola cuenta, cada una con su equipo, su corte y su inventario.</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="#B4235A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Agenda de citas de cada sucursal, con hasta 8 personas del equipo por sucursal.</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="#B4235A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Comparativo entre sucursales para la Dirección.</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="#B4235A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Administración y seguimiento de comisiones.</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="#B4235A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Control de almacén e inventarios.</li>
@@ -427,7 +445,7 @@
               <a class="app-ver" href="https://vorka.mx/tienda/brillo/" target="_blank" rel="noopener">Conocer Brillo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
             </div>
           </div>
-          <div class="practica"><p class="pr-t">Así se hace en la práctica</p><ol><li>Registro de cada cliente en Vuelve desde recepción, para que la base de datos crezca con cada visita.</li><li>Recompensa clara por visitas y mensajes para que el cliente regrese.</li><li>Comisiones de cada semana calculadas en Brillo, sin hojas sueltas.</li><li>Alta de las tres sucursales en Brillo y en Vuelve, para ver cada una por separado y todas juntas.</li><li>Inventario por sucursal en Brillo, para saber qué se vende y qué hay que surtir.</li></ol></div>
+          <div class="practica"><p class="pr-t">Así se hace en la práctica</p><ol><li>Registro de cada cliente en Vuelve desde recepción, para que la base de datos crezca con cada visita.</li><li>Recompensa clara por visitas y mensajes para que el cliente regrese.</li><li>Comisiones de cada semana calculadas en Brillo, sin hojas sueltas.</li><li>Alta de las tres sucursales en Brillo y en Vuelve, para ver cada una por separado y todas juntas.</li><li>Agenda de citas de cada sucursal dentro de Brillo, como la usamos en Oleynick Center: sin contratar otra app.</li><li>Inventario por sucursal en Brillo, para saber qué se vende y qué hay que surtir.</li></ol></div>
           <p class="aparte"><b>Importante:</b> las licencias, suscripciones, costos de configuración, implementación técnica, capacitación especializada, soporte y cualquier servicio adicional de Vuelve y Brillo se cotizan por separado y no están incluidos en los honorarios mensuales de consultoría. La propuesta contempla la coordinación estratégica de su incorporación y el acompañamiento organizacional para favorecer su adopción por parte del equipo, de acuerdo con el alcance contratado.</p>
         </article>
 
@@ -546,7 +564,7 @@
         <div class="precio">
           <small>Honorarios mensuales de consultoría y Dirección Externa</small>
           <p class="monto">$40,000<span>MXN al mes</span></p>
-          <p class="cond">Contempla el acompañamiento estratégico y operativo descrito para las tres sucursales de Guadalajara, bajo el esquema de presencia y seguimiento propuesto.</p>
+          <p class="cond">Contempla la dirección estratégica y operativa descrita para las tres sucursales de Guadalajara, bajo el esquema de presencia y seguimiento propuesto.</p>
                     <a class="boton" href="https://wa.me/524613535315?text=Hola%20Ana%20Laura%2C%20vi%20la%20propuesta%20para%20Poltrone%20y%20me%20gustar%C3%ADa%20platicarla." target="_blank" rel="noopener">Platicarla con Ana Laura</a>
         </div>
         <div class="cols">
@@ -566,8 +584,7 @@
           <div>
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="var(--suave)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>Se cotiza por separado</h3>
             <ul>
-              <li>Licencias y suscripciones de Vuelve.</li>
-              <li>Licencias y suscripciones de Brillo.</li>
+              <li>Licencias de Vuelve y Brillo (detalle abajo).</li>
               <li>Configuración, implementación técnica y servicios especializados de las plataformas.</li>
               <li>Soporte técnico, desarrollos o módulos adicionales.</li>
               <li>Viáticos y gastos de viajes fuera de Guadalajara.</li>
@@ -577,6 +594,18 @@
             </ul>
           </div>
         </div>
+      </div>
+      <div class="lic">
+        <div class="lic-cab"><h3>Plataformas para las tres sucursales</h3><p>Aparte de los honorarios. Precios al mes, en pesos con IVA incluido.</p></div>
+        <table>
+          <thead><tr><th>Plataforma</th><th class="oc">Cómo se forma</th><th class="n">Al mes</th></tr></thead>
+          <tbody>
+            <tr><td><b>Brillo Profesional</b><small>3 sucursales, hasta 8 personas por sucursal, con agenda de citas en cada una</small></td><td class="oc">$649 + 2 sucursales de $399</td><td class="n">$1,447</td></tr>
+            <tr><td><b>Vuelve</b><small>Una sola tarjeta de puntos válida en las 3 sucursales</small></td><td class="oc">$399 + 2 sucursales de $199</td><td class="n">$797</td></tr>
+            <tr class="tot"><td><b style="color:#fff">Total de plataformas</b><small>En plan anual: $22,440 al año, con 2 meses gratis</small></td><td class="oc"></td><td class="n"><b style="color:#fff">$2,244</b></td></tr>
+          </tbody>
+        </table>
+        <p class="lic-nota">La agenda de citas ya viene dentro de Brillo, por sucursal, como la usamos en Oleynick Center; no hace falta contratar otra app. Si alguna sucursal pasa de 8 personas, se ajusta el plan.</p>
       </div>
     </div>
   </section>
