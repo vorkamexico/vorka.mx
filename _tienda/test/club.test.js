@@ -3,6 +3,8 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { d1 } from './d1.js';
 import worker from '../src/index.js';
 import { correoClub, grupoClub } from '../src/club.js';
+import { MISIONES } from '../src/club/misiones.js';
+import { esc } from '../src/paginas.js';
 
 let env, llamadas;
 const pedir = (ruta, { metodo = 'GET', body, ip = '1.1.1.1' } = {}) => worker.fetch(new Request(`https://vorka.mx${ruta}`, {
@@ -26,12 +28,23 @@ describe('Club Negocio Lleno', () => {
   it('la página vende el club a $99 al mes con el formulario arriba, sin "agencia" ni llamadas; oculto del catálogo y en el sitemap de Learn', async () => {
     const h = await (await pedir('/learn/club/')).text();
     for (const x of ['Club Negocio Lleno', '$99', 'Precio de fundador', 'id="form-club"', 'Ordena', 'Atrae', 'Vende', 'Que regresen', 'lunes 11 de enero', 'Apple Pay']) expect(h).toContain(x);
-    expect(h.indexOf('id="form-club"')).toBeLessThan(h.indexOf('En un mes vas a tener'));
+    expect(h.indexOf('id="form-club"')).toBeLessThan(h.indexOf('id="como-funciona"'));
+    for (const m of MISIONES) expect(h).toContain(esc(m.titulo));   // las 12 misiones a la vista (y para Google)
+    for (const x of ['"@type":"Course"', '"@type":"FAQPage"', '"@type":"BreadcrumbList"', 'Así es</span> <b>una misión por dentro', '/learn/club/entrar/', '/learn/negocio/']) expect(h).toContain(x);
     const cuerpo = h.slice(h.indexOf('<section class="cl-hero"'), h.indexOf('<footer'));   // lo propio del club, sin el marco del sitio
     expect(cuerpo).not.toMatch(/tel:|Llamar|agencia|consultora|«|»/i);
     expect((await pedir('/learn/club')).status).toBe(301);
-    expect(await (await pedir('/tienda/')).text()).not.toContain('Club Negocio Lleno');
+    expect(await (await pedir('/tienda/')).text()).not.toContain('club-negocio-lleno');   // fuera del catálogo (el pie sí lo enlaza)
     expect(await (await pedir('/learn/sitemap.xml')).text()).toContain('/learn/club/');
+  });
+  it('se enlaza desde la portada de Learn, la sección de negocio y el pie del sitio', async () => {
+    for (const r of ['/learn/', '/learn/negocio/']) {
+      const h = await (await pedir(r)).text();
+      expect(h, r).toContain('class="lr-club"');
+      expect(h, r).toContain('href="/learn/club/"');
+    }
+    expect(await (await pedir('/learn/finanzas/')).text()).not.toContain('class="lr-club"');
+    expect(await (await pedir('/tienda/')).text()).toContain('<a href="/learn/club/">Club Negocio Lleno</a>');
   });
   it('abre Stripe en suscripción mensual de $99', async () => {
     const r = await pedir('/api/checkout', { metodo: 'POST', body: { nombre: 'Laura Pérez', email: 'laura@correo.mx', terminos: true, slug: 'club-negocio-lleno' } });
