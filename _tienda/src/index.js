@@ -43,6 +43,7 @@ import { paginaPaginaWeb } from './paginaweb.js';
 import { paginaAppMedida } from './appmedida.js';
 import { paginaDisenoPymes } from './disenopymes.js';
 import { paginaClub } from './club.js';
+import { rutasClubApp } from './club/app.js';
 import { paginaNegocioCompleto } from './negociocompleto.js';
 import { paginaMiraTuNegocio, prospectoMira } from './miratunegocio.js';
 import { paginaVende } from './vende.js';
@@ -463,6 +464,7 @@ async function atender(request, env, ctx, url) {
     // Club Negocio Lleno (src/club.js): va antes que las guías de Learn
     if ((url.pathname === '/learn/club' || url.pathname === '/learn/club/') && (request.method === 'GET' || request.method === 'HEAD'))
       return url.pathname.endsWith('/') ? await paginaClub(env, request, url) : Response.redirect(`${url.origin}/learn/club/${url.search}`, 301);
+    if (url.pathname.startsWith('/learn/club/')) { const r = await rutasClubApp(request, env, url); if (r) return r; }
     const her = rutasHerramientas(request, env, url);
     if (her) return await her;
     const lr = rutasLearnExtra(request, env, url) || rutasLearn(request, env, url);   // búsqueda, acerca, RSS y dibujos; luego guías

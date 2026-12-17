@@ -41,7 +41,7 @@ const ADENTRO = [
 ];
 const FAQ = [
   ['¿Para quién es?', 'Para dueñas y dueños de negocio pequeño, con local o desde casa, que venden por WhatsApp y redes y quieren más clientes antes de pagar anuncios.'],
-  ['¿Cuándo empiezo?', `Hoy mismo. Al pagar entras al grupo del club y te llega tu primera misión: tu WhatsApp listo para vender en una tarde. La ruta completa, con sus lecciones y plantillas, abre el ${CLUB_ABRE} en vorka.mx/learn/club.`],
+  ['¿Cuándo empiezo?', `Hoy mismo. Al pagar entras al grupo del club y te llega tu primera misión: tu WhatsApp listo para vender en una tarde. Tu ruta ya está abierta en vorka.mx/learn/club con la misión 1; desde el ${CLUB_ABRE} se abre una misión nueva cada lunes.`],
   ['¿Qué es el precio de fundador?', 'Quien entra ahora paga $99 al mes mientras siga en el club, aunque el precio suba después.'],
   ['¿Necesito saber de tecnología?', 'No. Todo se hace desde tu celular, con WhatsApp, Google Maps y la IA gratuita, paso a paso.'],
   ['¿Cuánto tiempo me toma?', 'Una misión por semana de menos de una hora, más la clase en vivo una vez al mes si puedes llegar. Si no, queda grabada.'],
@@ -82,6 +82,7 @@ export async function paginaClub(env, req, url) {
     <h1 class="t-h1">Tu negocio con más clientes, desde tu WhatsApp.</h1>
     <p class="t-lead">Cada semana una misión con su plantilla para que te encuentren en Google Maps, te escriban, te compren y regresen. Con mensajes listos para tu giro y la IA de tu lado.</p>
     <p class="cl-quien">Lo arma Brandon Oleynick con lo que aplicamos en Vorka México con negocios de verdad: estéticas, florerías, cocinas y tiendas.</p>
+    <p class="cl-quien">¿Ya eres miembro? <a href="${RUTA_CLUB}entrar/">Entra a tu ruta</a></p>
   </div>
 ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes` : '', href: '#comprar', boton: 'Unirme' })}
   <aside id="comprar" aria-label="Unirme al club">${form}</aside>
@@ -92,7 +93,7 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
 </div></section>
 <section class="cl-ruta"><div class="marco">
   <h2 class="t-h2">La ruta</h2>
-  <p class="cl-intro">Cuatro etapas, en orden. Abre completa el ${esc(CLUB_ABRE)}; la primera misión te llega el día que te unes.</p>
+  <p class="cl-intro">Cuatro etapas, en orden. Doce misiones, una por semana desde el ${esc(CLUB_ABRE)}. La primera la haces el día que te unes.</p>
   <div class="cl-etapas">${ETAPAS.map(([t, d]) => `<article><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>
 </div></section>
 <section class="cl-adentro"><div class="marco">
@@ -121,10 +122,11 @@ export function correoClub(env, orden) {
 ${boton(grupo, 'Entrar al grupo del club')}
 <p style="${P}"><b>Misión 1: tu WhatsApp listo para vender en una tarde</b></p>
 ${lista(mision.map(escCorreo))}
-<p style="${P}">La ruta completa, con sus lecciones y plantillas, abre el ${CLUB_ABRE} en <a href="${env.SITE_URL}${RUTA_CLUB}" style="color:#6b2a85;text-decoration:underline">vorka.mx/learn/club</a>. Te avisamos por aquí.</p>
+<p style="${P}">Cada misión tiene su paso a paso, una plantilla para copiar y la instrucción para la IA. Entra a tu ruta con este mismo correo (te mandamos un código, sin contraseña), marca la misión 1 como hecha y suma tus primeros puntos. Desde el ${CLUB_ABRE} se abre una misión nueva cada lunes.</p>
+${boton(`${env.SITE_URL}${RUTA_CLUB}entrar/`, 'Entrar a mi ruta')}
 <p style="${P}">Para cambiar tu tarjeta o cancelar, entra a <a href="${env.SITE_URL}/tienda/suscripcion" style="color:#6b2a85;text-decoration:underline">vorka.mx/tienda/suscripcion</a> con este mismo correo.</p>
 <p style="${P};color:#8b8790;font-size:13px">Orden ${escCorreo(orden.id)}</p>`, { etiqueta: 'Club Negocio Lleno' });
-  const texto = `Hola, ${nombre}:\n\n¡Te damos la bienvenida al Club Negocio Lleno! Ya eres parte de los fundadores: pagas $99 al mes mientras sigas en el club.\n\nEntra al grupo del club: ${grupo}\n\nMisión 1: tu WhatsApp listo para vender en una tarde\n${mision.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\nLa ruta completa abre el ${CLUB_ABRE} en ${env.SITE_URL}${RUTA_CLUB}\n\nPara cambiar tu tarjeta o cancelar: ${env.SITE_URL}/tienda/suscripcion\n\nOrden ${orden.id}\nVorka México`;
+  const texto = `Hola, ${nombre}:\n\n¡Te damos la bienvenida al Club Negocio Lleno! Ya eres parte de los fundadores: pagas $99 al mes mientras sigas en el club.\n\nEntra al grupo del club: ${grupo}\n\nMisión 1: tu WhatsApp listo para vender en una tarde\n${mision.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\nEntra a tu ruta con este mismo correo: ${env.SITE_URL}${RUTA_CLUB}entrar/ (desde el ${CLUB_ABRE} se abre una misión nueva cada lunes)\n\nPara cambiar tu tarjeta o cancelar: ${env.SITE_URL}/tienda/suscripcion\n\nOrden ${orden.id}\nVorka México`;
   return { asunto, html, texto };
 }
 
