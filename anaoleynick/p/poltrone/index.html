@@ -175,6 +175,34 @@
 .firma b{color:#fff;font-weight:400;font-size:24px;letter-spacing:.01em}
 .firma span{font-size:14.5px;color:var(--latón-claro);line-height:1.6}
 
+
+/* Experiencia en el giro */
+.giro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--tinta)}
+.giro div{padding:22px 22px 4px 0}
+.giro div + div{padding-left:22px;border-left:1px solid var(--linea)}
+.giro h3{font-size:19px;font-weight:500;margin-bottom:10px}
+.giro ul{list-style:none;margin:0;padding:0}
+.giro li{font-size:15.5px;line-height:1.5;padding:6px 0;border-top:1px solid var(--linea)}
+.giro li:first-child{border-top:0}
+.giro time{font-weight:500;color:var(--tinta);margin-right:6px}
+.no-coach{margin-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;background:var(--noche);color:#CFC8C3;padding:24px 28px}
+.no-coach svg{width:30px;height:30px;color:var(--latón);margin-top:2px}
+.no-coach p{font-size:clamp(17px,1.7vw,19px);line-height:1.55}
+.no-coach b{color:#fff;font-weight:500}
+/* En la práctica */
+.practica{background:#FAF7F2;border:1px solid #EAE1D3;padding:18px 20px 12px}
+.pr-t{font-size:15px;font-weight:500;color:#8A6A3A;margin-bottom:6px}
+.practica ol{margin:0;padding:0;list-style:none;counter-reset:pr}
+.practica li{counter-increment:pr;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid #EFE7DA;font-size:15.5px;line-height:1.5;color:var(--tinta);font-weight:400}
+.practica li:first-child{border-top:0}
+.area .practica li{padding:8px 0;border-bottom:0}
+.area .practica li::before{content:"";position:static;width:8px;height:8px;border-radius:50%;background:var(--latón);margin:8px 0 0 4px}
+.alc{font-size:14px;color:var(--suave);margin-top:6px}
+.plat .practica{background:rgba(255,255,255,.04);border-color:rgba(184,151,102,.35)}
+.plat .practica li{color:#E8E2DC;border-top-color:rgba(255,255,255,.08)}
+.plat .pr-t{color:var(--latón-claro)}
+@media (max-width:900px){.giro{grid-template-columns:1fr 1fr}.giro div:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:620px){.giro{grid-template-columns:1fr}.giro div,.giro div + div{padding:18px 0 4px;border-left:0}.no-coach{grid-template-columns:1fr}}
 @media (max-width:900px){
   .p-hero .marco{grid-template-columns:1fr}
   .p-foto{display:none}
@@ -233,7 +261,7 @@
         <h2 class="p-tit">Visión <b>estratégica</b></h2>
         <p class="p-lead">Poltrone ha construido una marca de barbería premium con prestigio, presencia en Guadalajara y una infraestructura que representa una oportunidad importante de crecimiento.</p>
         <p>El siguiente paso consiste en consolidar un modelo de operación profesional, comercialmente rentable y replicable, que permita fortalecer sus tres sucursales actuales y preparar a la empresa para su expansión a nuevos mercados.</p>
-        <p>Mi propuesta es integrarme como aliada estratégica externa de la Dirección, aportando experiencia en desarrollo comercial, imagen, capacitación, organización de equipos, experiencia del cliente y crecimiento empresarial.</p>
+        <p>Mi propuesta es integrarme a la Dirección como especialista del giro: alguien que ya hizo este trabajo en sus propios negocios, desde la administración hasta el oficio, y que aporta experiencia en desarrollo comercial, imagen, capacitación, organización de equipos, experiencia del cliente y crecimiento empresarial.</p>
       </div>
       <div>
         <div class="salto" aria-label="El objetivo">
@@ -245,6 +273,23 @@
     </div>
   </section>
 
+
+  <section class="p-sec" style="padding-top:0">
+    <div class="marco">
+      <h2 class="p-tit">Experiencia <b>en el giro</b></h2>
+      <p class="p-lead">17 años practicando, corrigiendo y midiendo cada una de estas actividades en mis propios negocios de belleza: desde la silla hasta la caja, desde abrir el primer local hasta crecer a varias sucursales.</p>
+      <div class="giro">
+        <div><h3>El oficio</h3><ul><li>Estilismo profesional</li><li>Cosmetología clínica</li><li>Maquillaje profesional</li><li>Consultoría en imagen pública</li></ul></div>
+        <div><h3>Negocio propio</h3><ul><li><time>2010</time>Primera clínica de belleza</li><li><time>2012</time>Escuela de belleza y segunda sucursal</li><li><time>2014</time>Tercera clínica como propietaria</li><li>Hoy: centro de belleza con marca propia de maquillaje profesional</li></ul></div>
+        <div><h3>Equipos</h3><ul><li>Directora académica de un centro de capacitación</li><li>Capacitadora e instructora por competencias</li><li>Capacitación en empresas como Bosch, GKN y CFE</li></ul></div>
+        <div><h3>Ventas</h3><ul><li>Red de 178 vendedoras como distribuidora regional</li><li>Desarrollo de marca y expansión comercial en ALTAMESA</li><li>Directora consultora de BNI Guanajuato</li></ul></div>
+      </div>
+      <div class="no-coach">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        <p><b>No me ofrezco como coach ni como acompañante.</b> Llego como una persona experta en el giro, que conoce el negocio desde la administración hasta el oficio y desde el comienzo hasta el crecimiento, con logros comprobables en sus propios negocios.</p>
+      </div>
+    </div>
+  </section>
   <section class="p-sec crema">
     <div class="marco">
       <h2 class="p-tit">Objetivo <b>general</b></h2>
@@ -265,11 +310,13 @@
   <section class="p-sec" id="areas">
     <div class="marco">
       <h2 class="p-tit">Áreas de <b>intervención</b></h2>
-      <p class="intro">Seis frentes de trabajo que se atienden en paralelo, con prioridades acordadas con la Dirección.</p>
+      <p class="intro">Para lograr cada objetivo hay decenas de tareas pequeñas y muy específicas; ponerlas todas sería interminable. Aquí van las principales de cada frente, las que ya he hecho, ajustado y medido en mis negocios.</p>
       <div class="areas">
         <article class="area">
           <header><span class="letra">A</span><h3>Desarrollo comercial y rentabilidad</h3></header>
           <p>Implementación de estrategias para convertir cada sucursal en una unidad comercial más productiva.</p>
+          <div class="practica"><p class="pr-t">Así se hace en la práctica</p><ol><li>Visita como cliente incógnito a cada sucursal para revisar atención, tiempos, ticket y producto ofrecido.</li><li>Medición del ticket y de la venta de producto por barbero, para saber dónde está el dinero que se escapa.</li><li>Producto a la vista en cada estación y en recepción, con precio y uso claros.</li><li>Guion corto de recomendación al cerrar el servicio: qué se le aplicó al cliente y cómo usarlo en casa.</li><li>Paquetes y servicios complementarios (barba, tratamiento, lavado) para subir el ticket.</li><li>Meta semanal de producto por colaborador, con tablero visible y reconocimiento.</li></ol></div>
+          <p class="alc">Alcance</p>
           <ul>
             <li>Diagnóstico comercial de las tres sucursales.</li>
             <li>Estrategias de venta y recomendación de productos profesionales.</li>
@@ -284,6 +331,8 @@
         <article class="area">
           <header><span class="letra">B</span><h3>Experiencia premium e imagen masculina</h3></header>
           <p>Integración de la asesoría de imagen masculina como elemento diferenciador de Poltrone.</p>
+          <div class="practica"><p class="pr-t">Así se hace en la práctica</p><ol><li>Ficha de diagnóstico de cada cliente: tipo de cabello, forma de rostro, estilo y productos que usa.</li><li>Ritual de servicio paso a paso: recepción, diagnóstico, servicio, recomendación y despedida.</li><li>Estándar de imagen del barbero y de su estación.</li><li>Activación mensual de asesoría de imagen masculina en sucursal, con demostración de producto.</li></ol></div>
+          <p class="alc">Alcance</p>
           <ul>
             <li>Desarrollo de un protocolo de diagnóstico de imagen masculina.</li>
             <li>Capacitación en identificación de necesidades capilares y estilo personal.</li>
@@ -296,6 +345,8 @@
         <article class="area">
           <header><span class="letra">C</span><h3>Capacitación y desarrollo del talento</h3></header>
           <p>Diseño de un programa continuo para elevar el desempeño profesional y comercial del equipo.</p>
+          <div class="practica"><p class="pr-t">Así se hace en la práctica</p><ol><li>Calendario mensual de capacitación por sucursal.</li><li>Práctica de la recomendación con clientes reales y corrección en el momento.</li><li>Juego de roles con las objeciones de todos los días: "está caro", "luego lo compro".</li><li>Evaluación por competencias de cada colaborador al inicio y al cierre del trimestre.</li></ol></div>
+          <p class="alc">Alcance</p>
           <ul>
             <li>Imagen profesional y presentación personal.</li>
             <li>Diagnóstico capilar y asesoría al cliente.</li>
@@ -311,6 +362,8 @@
         <article class="area">
           <header><span class="letra">D</span><h3>Recursos Humanos y profesionalización de equipos</h3></header>
           <p>Una estructura de gestión del talento que dé mayor orden, claridad y tranquilidad a la Dirección.</p>
+          <div class="practica"><p class="pr-t">Así se hace en la práctica</p><ol><li>Perfil por puesto: barbero, recepción y encargado de sucursal.</li><li>Entrevista y prueba práctica de oficio para cada candidato.</li><li>Inducción de la primera semana con lista de verificación.</li><li>Reglamento interno y política de comisiones por escrito y firmados.</li><li>Revisión mensual de desempeño, uno a uno.</li></ol></div>
+          <p class="alc">Alcance</p>
           <ul>
             <li>Definición de perfiles y funciones.</li>
             <li>Apoyo en procesos de reclutamiento y selección.</li>
@@ -372,12 +425,15 @@
               <a class="app-ver" href="https://vorka.mx/tienda/brillo/" target="_blank" rel="noopener">Conocer Brillo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
             </div>
           </div>
+          <div class="practica"><p class="pr-t">Así se hace en la práctica</p><ol><li>Registro de cada cliente en Vuelve desde recepción, para que la base de datos crezca con cada visita.</li><li>Recompensa clara por visitas y mensajes para que el cliente regrese.</li><li>Comisiones de cada semana calculadas en Brillo, sin hojas sueltas.</li><li>Inventario por sucursal en Brillo, para saber qué se vende y qué hay que surtir.</li></ol></div>
           <p class="aparte"><b>Importante:</b> las licencias, suscripciones, costos de configuración, implementación técnica, capacitación especializada, soporte y cualquier servicio adicional de Vuelve y Brillo se cotizan por separado y no están incluidos en los honorarios mensuales de consultoría. La propuesta contempla la coordinación estratégica de su incorporación y el acompañamiento organizacional para favorecer su adopción por parte del equipo, de acuerdo con el alcance contratado.</p>
         </article>
 
         <article class="area ancha">
           <header><span class="letra">F</span><h3>Estandarización y expansión</h3></header>
           <p>Un modelo operativo que consolide las tres sucursales actuales y facilite la apertura de nuevas unidades.</p>
+          <div class="practica"><p class="pr-t">Así se hace en la práctica</p><ol><li>Manual de operación por sucursal: apertura, cierre, limpieza y caja.</li><li>Lista diaria de verificación de la experiencia premium.</li><li>Tablero mensual que compara las tres sucursales con los mismos indicadores.</li><li>Guía de apertura de nueva sucursal: zona, equipo, inventario inicial y lanzamiento.</li></ol></div>
+          <p class="alc">Alcance</p>
           <div class="dos">
             <ul>
               <li>Homologación de protocolos de servicio.</li>
@@ -400,7 +456,7 @@
   <section class="p-sec crema">
     <div class="marco dos">
       <div class="ancho-txt">
-        <h2 class="p-tit">Modelo de <b>acompañamiento</b></h2>
+        <h2 class="p-tit">Modelo de <b>trabajo</b></h2>
         <p class="p-lead">Dirección Externa y Consultoría Estratégica, con presencia programada y seguimiento continuo.</p>
         <p>Este esquema permite contar con una intervención directiva especializada sin necesidad de incorporar inicialmente una posición de tiempo completo.</p>
       </div>
@@ -496,7 +552,7 @@
           <div>
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="#1F5A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Incluye</h3>
             <ul>
-              <li>Dirección externa y acompañamiento estratégico.</li>
+              <li>Dirección externa y operación estratégica.</li>
               <li>Desarrollo comercial.</li>
               <li>Capacitación y desarrollo del talento.</li>
               <li>Asesoría en experiencia premium e imagen masculina.</li>
@@ -530,7 +586,7 @@
         <h2 class="p-tit">Valor estratégico <b>para Poltrone</b></h2>
         <p>Esta propuesta representa la posibilidad de integrar una visión externa, especializada y orientada a resultados, que contribuya a que la Dirección se concentre en el crecimiento del negocio con mayor orden, información y confianza en sus equipos.</p>
         <p>Poltrone cuenta con una marca premium y una infraestructura establecida. El siguiente paso es fortalecer su sistema comercial, organizacional y administrativo para transformar esa base en un modelo de crecimiento sostenible.</p>
-        <p class="comp">Mi compromiso es aportar experiencia, estructura, visión comercial y desarrollo humano para acompañar esa evolución.</p>
+        <p class="comp">Mi compromiso es aportar experiencia, estructura, visión comercial y desarrollo humano para dirigir esa evolución desde dentro.</p>
       </div>
       <div class="firma">
         <small>Atentamente,</small>
