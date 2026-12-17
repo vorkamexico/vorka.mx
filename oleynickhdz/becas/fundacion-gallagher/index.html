@@ -673,6 +673,7 @@
   .ldm-rec .ir svg { width: 14px; height: 14px; }
   .ldm-rec.sim .ico { background: var(--c-red); } .ldm-rec.grupo .ico { background: var(--c-green); } .ldm-rec.canal .ico { background: #E8478C; }
   .ldm-rec .chip { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c-red) 12%, transparent); color: var(--c-red); font-size: 12px; font-weight: 800; }
+  .ldm-rec.proyecto { grid-column: 1 / -1; } .ldm-rec.proyecto .ico { background: var(--c-green); } .ldm-rec.proyecto .chip { background: color-mix(in srgb, var(--c-green) 14%, transparent); color: var(--c-green); }
   .ldm-sim-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
   /* Dudas */
   .ldm-dudas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(28px, 4vw, 44px); border-radius: 28px; background: var(--paper-2); border: 1px solid var(--rule); }
@@ -1094,6 +1095,16 @@
           <p>Becas, convocatorias y oportunidades para estar al día. Es abierto para cualquier persona.</p>
           <span class="ir">Seguir el canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
         </a>
+        <div class="ldm-rec proyecto">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span>
+          <span class="chip">Si todavía no tienes idea</span>
+          <h3>¿Qué proyecto social hago?</h3>
+          <p>La beca pide un proyecto que demuestre tu impacto. Contestas 14 preguntas y recibes ideas a tu medida, según tu tiempo, tu presupuesto y lo que te importa.</p>
+          <div class="ldm-sim-links">
+            <a class="ir" href="https://vorka.mx/que-proyecto-social/">Encontrar mi idea · $149 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <a class="ir" href="/oleynickhdz/proyecto-social/#guia">Guía gratis para armarlo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
       </div>
     </section>
   </div>
