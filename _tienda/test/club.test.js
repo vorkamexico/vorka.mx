@@ -31,6 +31,9 @@ describe('Club Negocio Lleno', () => {
     expect(h.indexOf('id="form-club"')).toBeLessThan(h.indexOf('id="como-funciona"'));
     for (const m of MISIONES) expect(h).toContain(esc(m.titulo));   // las 12 misiones a la vista (y para Google)
     for (const x of ['"@type":"Course"', '"@type":"FAQPage"', '"@type":"BreadcrumbList"', 'Así es</span> <b>una misión por dentro', '/learn/club/entrar/', '/learn/negocio/']) expect(h).toContain(x);
+    // datos oficiales con su fuente y capturas reales de la app
+    for (const x of ['104.9', '84.6 %', '95.4 %', '1,444,950', '41.1 %', '20.2 %', 'ENDUTIH_25.pdf', 'CE2024_def.pdf', 'datos de ejemplo']) expect(h).toContain(x);
+    for (const f of ['ruta', 'mision', 'tabla']) expect(h).toContain(`/assets/learn/club/${f}.webp`);
     const cuerpo = h.slice(h.indexOf('<section class="cl-hero"'), h.indexOf('<footer'));   // lo propio del club, sin el marco del sitio
     expect(cuerpo).not.toMatch(/tel:|Llamar|agencia|consultora|«|»/i);
     expect((await pedir('/learn/club')).status).toBe(301);

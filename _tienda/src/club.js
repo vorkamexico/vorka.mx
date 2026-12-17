@@ -55,6 +55,24 @@ const FAQ = [
   ['¿Puedo cancelar?', 'Cuando quieras, sin plazo forzoso, en vorka.mx/tienda/suscripcion con el correo con el que te uniste.'],
   ['¿Y si prefiero que me lo hagan?', 'Dentro del club te decimos cómo te podemos ayudar en Vorka México con tu tarjeta de lealtad, tus citas en línea, tu página o tus diseños.'],
 ];
+// Datos oficiales (INEGI) para "Tus clientes ya están en su celular". Revisados el 17 de diciembre de 2026.
+const FUENTES = [
+  ['INEGI, ENDUTIH 2025, comunicado de prensa 32/26 (16 de junio de 2026)', 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/endutih/ENDUTIH_25.pdf'],
+  ['INEGI, Censos Económicos 2024, comunicado de prensa 79/25 (24 de julio de 2025)', 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/ce/CE2024_def.pdf'],
+];
+const CIFRAS = [
+  ['84.6 %', 'de las personas de 6 años y más en México usó celular en 2025.', 0],
+  ['95.4 %', 'de los negocios del país son microempresas, de 10 personas o menos (2023).', 1],
+  ['1,444,950', 'negocios usaron internet para su trabajo en 2023, el primer año que el INEGI lo preguntó.', 1],
+];
+const CLUB_NUM = [['12', 'misiones'], ['4', 'etapas'], ['1 hora', 'o menos por semana'], ['1 clase', 'en vivo al mes']];
+// Capturas reales de la ruta de miembros (datos de ejemplo), 780 × 1400
+const CAPTURAS = [
+  ['ruta', 'Tu ruta', 'Tu nivel, tus puntos, tu racha y la siguiente misión.'],
+  ['mision', 'Cada misión', 'El paso a paso, la plantilla y la instrucción para la IA.'],
+  ['tabla', 'La tabla de la semana', 'Quienes más avanzan, con su nombre y su negocio.'],
+];
+
 // Guías gratis de Learn que van con el club
 const GUIAS = [
   ['/learn/negocio/como-hacer-que-tus-clientes-regresen/', 'Cómo hacer que tus clientes regresen'],
@@ -112,9 +130,36 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
   <aside id="comprar" aria-label="Unirme al club">${form}</aside>
 </div></section>
 
+<section class="cl-sec cl-datos" id="datos" aria-labelledby="datos-t"><div class="marco">
+  <h2 class="cl-h2" id="datos-t"><span>Tus clientes ya están</span> <b>en su celular</b></h2>
+  <div class="cl-datos-g">
+    <div class="cl-dato-grande">
+      <p class="cl-dato-n">104.9 <small>millones</small></p>
+      <p class="cl-dato-t">de personas usaron internet en México en 2025: el 86.1 % de la población de 6 años y más.</p>
+      <div class="cl-barras" role="img" aria-label="Personas usuarias de internet que compraron productos o servicios por internet en 2025: 41.1 % en zonas urbanas y 20.2 % en zonas rurales">
+        <p class="cl-barras-t">Compraron productos o servicios por internet en 2025</p>
+        <div class="cl-barra"><span>Ciudades</span><i style="--p:41.1%"></i><b>41.1 %</b></div>
+        <div class="cl-barra"><span>Zonas rurales</span><i style="--p:20.2%"></i><b>20.2 %</b></div>
+        <p class="cl-barras-n">Porcentaje de las personas que usan internet.</p>
+      </div>
+    </div>
+    <div class="cl-datos-l">${CIFRAS.map(([n, t]) => `<div class="cl-dato"><p class="cl-dato-n">${esc(n)}</p><p class="cl-dato-t">${esc(t)}</p></div>`).join('')}</div>
+  </div>
+  <p class="cl-fuentes">Fuentes: ${FUENTES.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}.</p>
+</div></section>
+
+<section class="cl-numeros" aria-label="El club en números"><div class="marco"><ul>${CLUB_NUM.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ul></div></section>
+
 <section class="cl-sec" id="como-funciona" aria-labelledby="como-t"><div class="marco">
   <h2 class="cl-h2" id="como-t"><span>Así</span> <b>funciona</b></h2>
   <div class="cl-como">${COMO.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+</div></section>
+
+<section class="cl-sec cl-cel" id="en-tu-celular" aria-labelledby="cel-t"><div class="marco">
+  <h2 class="cl-h2" id="cel-t"><span>Todo el club</span> <b>en tu celular</b></h2>
+  <p class="cl-intro">Entras desde el navegador de tu celular con tu correo y un código. Así se ve por dentro.</p>
+  <div class="cl-cels">${CAPTURAS.map(([f, t, d]) => `<figure><div class="cl-tel"><img src="/assets/learn/club/${f}.webp" width="780" height="1400" alt="${esc(`${t} en el Club Negocio Lleno: ${d}`)}" loading="lazy" decoding="async"></div><figcaption><b>${esc(t)}</b>${esc(d)}</figcaption></figure>`).join('')}</div>
+  <p class="cl-fuentes">Capturas de la app del club con datos de ejemplo.</p>
 </div></section>
 
 <section class="cl-sec cl-banda" id="misiones" aria-labelledby="mis-t"><div class="marco">
@@ -261,6 +306,31 @@ const CSS = `
 .cl-final{background:#6B2A85;color:#fff;padding:clamp(44px,6vw,80px) 0;text-align:center}
 .cl-final .cl-h2{margin:0 auto;color:#fff}.cl-final .cl-h2 b{color:#fff}.cl-final p{margin:12px auto 24px;max-width:560px;font-size:17.5px;opacity:.9}
 .cl-btn-claro{background:#fff;color:#3E1550;font-weight:700}.cl-btn-claro:hover{background:#F4F2EF}
+.cl-datos{background:#1E0F26;color:#fff}.cl-datos .cl-h2{color:#fff}.cl-datos .cl-h2 b{color:#E7C9F4}
+.cl-datos-g{display:grid;gap:16px;margin-top:30px}@media(min-width:960px){.cl-datos-g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.cl-dato-grande,.cl-dato{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:clamp(20px,3vw,30px)}
+.cl-dato-n{margin:0;font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;color:#E7C9F4}.cl-dato-n small{font-size:.45em;font-weight:600;letter-spacing:-.01em}
+.cl-dato .cl-dato-n{font-size:clamp(32px,3.6vw,42px)}
+.cl-dato-t{margin:10px 0 0;font-size:16.5px;line-height:1.5;color:rgba(255,255,255,.85)}
+.cl-datos-l{display:grid;gap:16px}
+.cl-barras{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.cl-barras-t{margin:0 0 12px;font-weight:700;font-size:15.5px}
+.cl-barra{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center;margin-top:10px;font-size:14.5px}
+.cl-barra i{display:block;height:14px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.cl-barra i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:linear-gradient(90deg,#9B4FC0,#E7C9F4);border-radius:99px}
+.cl-barra b{text-align:right}.cl-barras-n{margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.6)}
+.cl-fuentes{margin:18px 0 0;font-size:13px;color:var(--fg-2);max-width:900px}.cl-fuentes a{color:inherit}
+.cl-datos .cl-fuentes{color:rgba(255,255,255,.6)}
+.cl-numeros{background:#6B2A85;color:#fff;padding:22px 0}
+.cl-numeros ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}@media(min-width:760px){.cl-numeros ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cl-numeros li{display:flex;align-items:baseline;gap:8px;justify-content:center}.cl-numeros b{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.03em}.cl-numeros span{opacity:.88;font-size:15px}
+.cl-cels{display:grid;gap:28px;margin-top:32px;grid-template-columns:repeat(3,minmax(220px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+@media(max-width:759px){.cl-cels{grid-template-columns:repeat(3,78%)}}
+.cl-cels figure{margin:0;scroll-snap-align:center}
+.cl-tel{border:10px solid #1E0F26;border-radius:38px;overflow:hidden;background:#F8F7F5;aspect-ratio:390/700;box-shadow:0 24px 48px -20px rgba(62,21,80,.45);max-width:320px;margin:0 auto}
+.cl-tel img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.cl-cels figcaption{margin:14px auto 0;max-width:320px;text-align:center;color:var(--fg-2);font-size:15px}.cl-cels figcaption b{display:block;color:var(--fg);font-size:17px}
+
 .t-faq,.cl-faq{scroll-margin-top:80px}`;
 
 
