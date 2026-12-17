@@ -1,3 +1,12 @@
+# Manuales internos: ahora viven en os.vorka.mx con contraseña (equipo y becarios). El de historias sigue aquí: lo abren quienes cuentan su historia.
+/manual/contenido/* https://os.vorka.mx/#/manuales 301
+/manual/contenido https://os.vorka.mx/#/manuales 301
+/manual/actividades/* https://os.vorka.mx/#/manuales 301
+/manual/actividades https://os.vorka.mx/#/manuales 301
+/manual/sparkscontent/* https://os.vorka.mx/#/manuales 301
+/manual/sparkscontent https://os.vorka.mx/#/manuales 301
+/manual/sparks/* https://os.vorka.mx/#/manuales 301
+/manual/sparks https://os.vorka.mx/#/manuales 301
 # IMPACTO ya vive en soyimpacto.org: todo lo de vorka.mx/impacto lleva a su nueva dirección.
 # (impacto/estructura se queda en el repo porque el bot del directorio lo regenera ahí; se ve en soyimpacto.org/directorio)
 /impacto                     https://soyimpacto.org/                 301
