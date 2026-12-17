@@ -1,4 +1,4 @@
-// Club Negocio Lleno (vorka.mx/learn/club/): suscripción de $99 al mes con Stripe; al pagar, correo con la liga del grupo y la misión 1 (migración 0125).
+// Club Negocio Lleno (vorka.mx/learn/club/): suscripción de $99 al mes con Stripe; al pagar, correo con la liga del grupo y la misión 1 (migración 0126).
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { d1 } from './d1.js';
 import worker from '../src/index.js';

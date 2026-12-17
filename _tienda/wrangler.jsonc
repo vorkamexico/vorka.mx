@@ -64,7 +64,9 @@
     "ADSENSE_SLOTS": "",
     // Píxel de Meta + API de conversiones (src/meta.js). Vacío = apagado. Encender: el ID del píxel aquí y el secreto
     // META_CAPI_TOKEN (npx wrangler secret put META_CAPI_TOKEN). META_TEST_CODE opcional: "TEST…" de Probar eventos.
-    "META_PIXEL_ID": "1690893212827815"
+    "META_PIXEL_ID": "1690893212827815",
+    // Grupo de WhatsApp del Club Negocio Lleno (src/club.js): va en el correo al pagar
+    "CLUB_GRUPO_WA": "https://chat.whatsapp.com/GwioNXF4YZmIpEmc5ysn7q"
   },
   // Cada hora: transferencias a creadores (marketplace)
   "triggers": { "crons": ["17 * * * *"] },

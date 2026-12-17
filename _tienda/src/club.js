@@ -1,4 +1,4 @@
-// Vorka Learn › Club Negocio Lleno (vorka.mx/learn/club/): comunidad de $99 al mes para dueños de negocio pequeño (migración 0125).
+// Vorka Learn › Club Negocio Lleno (vorka.mx/learn/club/): comunidad de $99 al mes para dueños de negocio pequeño (migración 0126).
 // Preventa (dic 2026): se cobra con Stripe Billing desde ya; al pagar entra al grupo de WhatsApp del club (variable CLUB_GRUPO_WA;
 // sin ella, el botón escribe a Vorka para pedir la liga) y recibe la misión 1 por correo. La ruta completa abre el 11 de enero.
 // Precio de fundador: la suscripción de Stripe guarda el precio con el que entró, aunque el producto suba después.
