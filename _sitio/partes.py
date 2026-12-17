@@ -198,6 +198,7 @@ def pie(publico='general'):
         <li><a href="/tienda/">Tienda</a></li>
         <li><a href="/learn/">Vorka Learn</a></li>{simulador}
         <li><a href="/learn/herramientas/">Herramientas gratis</a></li>
+        <li><a href="/learn/club/">Club Negocio Lleno</a></li>
         <li><a href="/tienda/#negocios">Apps para tu negocio</a></li>
         <li><a href="/tienda/#eventos">Eventos e invitaciones</a></li>
         <li><a href="/tienda/#finanzas">Finanzas personales</a></li></ul></div>

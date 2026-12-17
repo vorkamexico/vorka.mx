@@ -50,6 +50,22 @@ export function paginaGuia(sim, slug, anuncios = null) {
   });
 }
 
+
+// ---------- Club Negocio Lleno (vorka.mx/learn/club/) ----------
+// Bloque a la mitad de la portada y debajo de las guías de Negocio pequeño (nunca arriba: regla de AdSense en Learn).
+const CSS_CLUB = `<style>.lr-club{display:grid;gap:18px 40px;align-items:center;background:#6B2A85;color:#fff;border-radius:22px;padding:clamp(22px,4vw,40px);margin:clamp(28px,4vw,48px) 0}
+@media(min-width:860px){.lr-club{grid-template-columns:minmax(0,1.4fr) auto}}
+.lr-club h2{margin:0;font-size:clamp(26px,3.2vw,36px);line-height:1.1;letter-spacing:-.035em;color:#fff}.lr-club h2 span{font-weight:300}.lr-club h2 b{font-weight:800}
+.lr-club p{margin:10px 0 0;font-size:17px;line-height:1.5;opacity:.92;max-width:640px}
+.lr-club ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}.lr-club li{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 11px;font-size:14.5px;font-weight:600}
+.lr-club .btn{background:#fff;color:#3E1550;font-weight:700;white-space:nowrap}.lr-club .btn svg{width:18px;height:18px}</style>`;
+export const bloqueClub = () => `<section class="lr-club" aria-labelledby="club-t">
+    <div><h2 id="club-t"><span>¿Tienes un negocio pequeño?</span> <b>Únete al Club Negocio Lleno</b></h2>
+    <p>Una misión por semana para vender más por WhatsApp, salir en Google Maps, conseguir reseñas y que tus clientes regresen, con plantillas e instrucciones para la IA.</p>
+    <ul><li>12 misiones</li><li>Clase en vivo cada mes</li><li>Grupo en WhatsApp</li><li>Cancelas cuando quieras</li></ul></div>
+    <a class="btn" href="/learn/club/">Conoce el club ${FLECHA}</a>
+  </section>`;
+
 // ---------- índice de una sección (cualquiera: examen o tema) ----------
 export function paginaIndiceSeccion(clave, anuncios = null) {
   const s = seccionDe(clave);
@@ -62,7 +78,7 @@ export function paginaIndiceSeccion(clave, anuncios = null) {
   ];
   const otros = secciones().filter(o => o.clave !== clave);
   return paginaLearn({ titulo: s.titulo, ruta: s.ruta, descripcion: s.indice.descripcion, imagen: `${SITIO}${ogSeccion(clave)}`, imagenAlt: s.indice.h1, actual: clave, anuncios,
-    head: ld(datos),
+    head: ld(datos) + (clave === 'negocio' ? CSS_CLUB : ''),
     cuerpo: `<div class="marco"><div class="lr-col lr-ancha">
   ${migas(lugares)}
   <section class="lr-banner">
@@ -75,6 +91,7 @@ export function paginaIndiceSeccion(clave, anuncios = null) {
   <div class="gu-grid">${lista.map(tarjetaArticulo).join('')}</div>
   ${clave === 'paa' ? `<section class="lr-grupo"><h2 class="lr-h2">La PAA en cada universidad</h2><p class="lr-grupo-lead">Cómo usa la PAA cada universidad, con la fuente oficial de cada una.</p>
   <div class="gu-grid">${Object.entries(UNIVERSIDADES).map(([u, d]) => tarjeta(`/simulador-paa/${u}/`, `PAA ${d.nombre}`, d.completo, 'paa', { semilla: u })).join('')}</div></section>` : ''}
+  ${clave === 'negocio' ? bloqueClub() : ''}
   ${espacioAnuncio(anuncios, 'indice')}
   ${otros.length ? `<section class="lr-grupo"><h2 class="lr-h2">Otras secciones de Vorka Learn</h2>
   <div class="gu-grid">${otros.map(o => tarjeta(o.ruta, o.indice.h1, o.indice.descripcion, o.clave, { etq: o.nombre })).join('')}</div></section>` : ''}
@@ -103,7 +120,7 @@ export function paginaLearnPortada(anuncios = null) {
   const sims = lista.filter(s => s.simulador), examenes = lista.filter(s => s.grupo === 'examen'), temas = lista.filter(s => s.grupo !== 'examen');
   // Las más nuevas primero en «Todas las guías» (las últimas de cada archivo de datos son las más recientes)
   const orden = [...todos].reverse();
-  return paginaLearn({ titulo: p0.titulo, ruta: RUTA_LEARN, descripcion: p0.descripcion, imagen: `${SITIO}${OG_LEARN}`, imagenAlt: p0.h1, anuncios, head: ld(datos),
+  return paginaLearn({ titulo: p0.titulo, ruta: RUTA_LEARN, descripcion: p0.descripcion, imagen: `${SITIO}${OG_LEARN}`, imagenAlt: p0.h1, anuncios, head: ld(datos) + CSS_CLUB,
     cuerpo: `<div class="marco"><div class="lr-col lr-ancha">
   <section class="lr-portada">
     <div class="lr-portada-txt">
@@ -129,6 +146,7 @@ export function paginaLearnPortada(anuncios = null) {
     <div class="lr-herr">${HERRAMIENTAS.map(h => `<a href="${h.ruta}"><span class="lr-herr-ico">${ICONOS_LR.herramienta}</span><span><b>${esc(h.corto)}</b><small>${esc(h.usos ? h.usos.join(' · ') : h.nombre)}</small></span><span class="lr-m-fl" aria-hidden="true">›</span></a>`).join('')}</div>
     <p class="lr-herr-mas"><a href="${RUTA_HERRAMIENTAS}">Ver todas las herramientas ${FLECHA}</a></p>
   </section>
+  ${bloqueClub()}
   ${espacioAnuncio(anuncios, 'indice')}
 
   <section class="lr-bloque lr-sigue-sec" data-av-sigue hidden aria-labelledby="sigue-t">

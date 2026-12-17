@@ -62,6 +62,7 @@ Contacto: hola@vorka.mx · +52 81 1780 4869 · https://vorka.mx/contacto/
 ## Vorka Learn
 
 - [Vorka Learn](https://vorka.mx/learn/): guías con fuentes oficiales sobre exámenes de admisión, becas y cómo elegir carrera, finanzas personales, negocio pequeño y cómo crear y vender tu app.
+- [Club Negocio Lleno](https://vorka.mx/learn/club/): club de $99 al mes para dueños de negocio pequeño en México: 12 misiones (una por semana) para vender por WhatsApp Business, salir en Google Maps, conseguir reseñas, que los clientes regresen y usar la IA, con plantillas, instrucciones para la IA, clase en vivo cada mes y grupo en WhatsApp. Se cancela cuando quieras.
 - [Dividir una imagen en partes](https://vorka.mx/learn/herramientas/dividir-imagen/): herramienta gratis que corta una foto en cuadrícula (carrusel, mosaico 3 × 3 de Instagram o póster en varias hojas) dentro del navegador, sin subir la imagen.
 - [Reducir el peso de una foto o PDF](https://vorka.mx/learn/herramientas/reducir-peso/): comprime un PDF o foto a menos de 1 MB, 2 MB o 500 KB en el navegador.
 - [Dividir y unir PDF](https://vorka.mx/learn/herramientas/dividir-pdf/): separa un PDF en varios archivos, saca solo algunas páginas o junta varios PDF y fotos en uno, sin perder calidad.

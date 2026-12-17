@@ -1,53 +1,66 @@
 // Vorka Learn › Club Negocio Lleno (vorka.mx/learn/club/): comunidad de $99 al mes para dueños de negocio pequeño (migración 0126).
-// Preventa (dic 2026): se cobra con Stripe Billing desde ya; al pagar entra al grupo de WhatsApp del club (variable CLUB_GRUPO_WA;
-// sin ella, el botón escribe a Vorka para pedir la liga) y recibe la misión 1 por correo. La ruta completa abre el 11 de enero.
+// Se cobra con Stripe Billing; al pagar entra al grupo de WhatsApp del club (variable CLUB_GRUPO_WA; sin ella, el botón escribe
+// a Vorka para pedir la liga), recibe la misión 1 por correo y entra a su ruta (src/club/app.js) con correo y código.
 // Precio de fundador: la suscripción de Stripe guarda el precio con el que entró, aunque el producto suba después.
+// La landing explica todo con el contenido real de la ruta (src/club/misiones.js): las 12 misiones y la misión 1 por dentro.
 import { pagina, esc } from './paginas.js';
 import { productoPorSlug, registrarAnalitica } from './modelo.js';
 import { refDeVisita, precio, seccionFaq } from './tienda.js';
 import { FLECHA, CHECK } from './marco.generado.js';
 import { barraCompra } from './barra-compra.js';
 import { marco, boton, lista, esc as escCorreo, P, SOPORTE } from './correo.js';
+import { ETAPAS as ETAPAS_RUTA, MISIONES, NIVELES, PUNTOS_MISION, PUNTOS_A_TIEMPO } from './club/misiones.js';
 
 export const RUTA_CLUB = '/learn/club/';
 export const SLUG_CLUB = 'club-negocio-lleno';
 export const CLUB_ABRE = 'lunes 11 de enero';
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i;
+const SITIO = 'https://vorka.mx';
 
 // Liga del grupo de WhatsApp del club; mientras no exista, el botón le escribe a Vorka para pedirla
 export const grupoClub = env => /^https:\/\/chat\.whatsapp\.com\//.test(env?.CLUB_GRUPO_WA || '') ? env.CLUB_GRUPO_WA
   : `${SOPORTE.whatsapp}?text=${encodeURIComponent('Hola Vorka, ya me uní al Club Negocio Lleno. ¿Me pasan la liga del grupo?')}`;
 
-const LOGRAS = [
-  'Tu WhatsApp Business armado para vender: catálogo, respuestas rápidas y estados que dan antojo',
-  'Mensajes listos para contestar "¿precio?", cerrar la venta y cobrar',
-  'Tu negocio bien puesto en Google Maps, con reseñas que llegan solas',
-  'Un mensaje para que tus clientes regresen, en el momento justo',
-  'La IA de tu lado para escribir respuestas, promociones y textos en minutos',
+// Lo que se lleva quien se une (va también en el resumen del hero)
+const INCLUYE = [
+  'Una misión por semana, de menos de una hora',
+  'Plantillas para copiar e instrucciones para la IA',
+  'Clase en vivo cada mes con Brandon Oleynick',
+  'El grupo del club en WhatsApp',
 ];
-const ETAPAS = [
-  ['Ordena', 'Tu WhatsApp Business, tu catálogo y tus respuestas rápidas, listos en una tarde.'],
-  ['Atrae', 'Google Maps, reseñas y estados de WhatsApp para que te encuentren y te escriban.'],
-  ['Vende', 'Qué contestar cuando preguntan precio, cómo cerrar la venta y cómo cobrar sin pena.'],
-  ['Que regresen', 'El mensaje justo para que tu cliente vuelva y te recomiende.'],
+const COMO = [
+  ['Hoy', 'Te unes, entras al grupo del club y haces la misión 1: tu WhatsApp Business listo para vender.'],
+  ['Cada lunes', `Desde el ${CLUB_ABRE} se abre una misión nueva en tu ruta. La haces desde tu celular a tu ritmo.`],
+  ['Cada mes', 'Clase en vivo de una hora para resolver dudas con tu caso. Si no llegas, queda grabada en el grupo.'],
+  ['Cuando quieras', 'Cancelas desde tu suscripción en un minuto, con el mismo correo.'],
 ];
-const ADENTRO = [
-  ['Una misión por semana', 'Cada lunes, una tarea concreta con su plantilla. La haces en menos de una hora.'],
-  ['Mensajes para tu giro', 'Listos para copiar: uñas, pestañas, ropa, postres, comida, florería y estética.'],
-  ['Instrucciones para la IA', 'Pégalas en ChatGPT, Gemini o Claude y cambia lo de tu negocio.'],
-  ['Clase en vivo cada mes', 'Una hora con Brandon Oleynick para resolver tus dudas con tu caso.'],
-  ['Reto de 30 días', 'Cada mes, con la comunidad, para que lo que aprendes sí se haga.'],
-  ['El grupo del club', 'Dueñas y dueños de negocio que también están creciendo, en WhatsApp.'],
+const GIROS = ['Uñas y pestañas', 'Barbería y estética', 'Postres y pasteles', 'Comida y antojitos', 'Florería', 'Ropa y accesorios', 'Regalos y detalles', 'Servicios a domicilio'];
+const PARA_TI = [
+  'Vendes por WhatsApp, Instagram o Facebook y quieres que te escriban más personas.',
+  'Te preguntan "¿precio?" y luego ya no contestan.',
+  'Todavía no sales en Google Maps o tienes pocas reseñas.',
+  'Tienes clientes que te compraron una vez y no han regresado.',
+  'Quieres usar la IA para tu negocio y no sabes por dónde empezar.',
 ];
 const FAQ = [
-  ['¿Para quién es?', 'Para dueñas y dueños de negocio pequeño, con local o desde casa, que venden por WhatsApp y redes y quieren más clientes antes de pagar anuncios.'],
-  ['¿Cuándo empiezo?', `Hoy mismo. Al pagar entras al grupo del club y te llega tu primera misión: tu WhatsApp listo para vender en una tarde. Tu ruta ya está abierta en vorka.mx/learn/club con la misión 1; desde el ${CLUB_ABRE} se abre una misión nueva cada lunes.`],
+  ['¿Qué es el Club Negocio Lleno?', 'Una ruta de 12 misiones para que tu negocio pequeño consiga más clientes con WhatsApp Business, Google Maps, reseñas y la IA. Cada misión trae su paso a paso, una plantilla para copiar y una instrucción para la IA. Incluye el grupo del club en WhatsApp y una clase en vivo cada mes.'],
+  ['¿Para quién es?', 'Para dueñas y dueños de negocio pequeño en México, con local o desde casa, que venden por WhatsApp y redes y quieren más clientes antes de pagar anuncios. Es para personas adultas.'],
+  ['¿Cuándo empiezo?', `Hoy mismo. Al pagar te llega un correo con la liga del grupo y la misión 1, y entras a tu ruta en vorka.mx/learn/club con tu correo. Desde el ${CLUB_ABRE} se abre una misión nueva cada lunes.`],
+  ['¿Es un curso grabado?', 'Es una ruta de misiones para hacer en tu negocio, no videos largos. Cada semana haces una tarea concreta, la marcas como hecha y sumas puntos. Una vez al mes hay clase en vivo, y queda grabada.'],
+  ['¿Qué pasa si me atraso?', 'Nada. Las misiones que ya se abrieron se quedan abiertas y las haces a tu ritmo. Si la haces en su semana ganas puntos extra para la tabla.'],
+  ['¿Necesito saber de tecnología?', 'No. Todo se hace desde tu celular con WhatsApp Business, tu perfil de Google y la IA gratuita (ChatGPT, Gemini o Claude), paso a paso.'],
+  ['¿Sirve si vendo por Instagram o Facebook?', 'Sí. La ruta empieza por WhatsApp porque ahí se cierra la venta, y los mensajes, las promociones y lo de que tus clientes regresen te sirven igual en Instagram y Facebook.'],
   ['¿Qué es el precio de fundador?', 'Quien entra ahora paga $99 al mes mientras siga en el club, aunque el precio suba después.'],
-  ['¿Necesito saber de tecnología?', 'No. Todo se hace desde tu celular, con WhatsApp, Google Maps y la IA gratuita, paso a paso.'],
-  ['¿Cuánto tiempo me toma?', 'Una misión por semana de menos de una hora, más la clase en vivo una vez al mes si puedes llegar. Si no, queda grabada.'],
   ['¿Cómo se paga?', 'Con tarjeta de crédito o débito, Apple Pay o Google Pay. Se cobra solo cada mes y te llega tu recibo por correo.'],
   ['¿Puedo cancelar?', 'Cuando quieras, sin plazo forzoso, en vorka.mx/tienda/suscripcion con el correo con el que te uniste.'],
-  ['¿Y si prefiero que me lo hagan?', 'Dentro del club te decimos cómo te podemos ayudar en Vorka México con tu tarjeta de lealtad, tu página o tus diseños.'],
+  ['¿Y si prefiero que me lo hagan?', 'Dentro del club te decimos cómo te podemos ayudar en Vorka México con tu tarjeta de lealtad, tus citas en línea, tu página o tus diseños.'],
+];
+// Guías gratis de Learn que van con el club
+const GUIAS = [
+  ['/learn/negocio/como-hacer-que-tus-clientes-regresen/', 'Cómo hacer que tus clientes regresen'],
+  ['/learn/negocio/como-vender-por-catalogo/', 'Cómo vender por catálogo con cuentas claras'],
+  ['/learn/negocio/como-dejar-de-perder-citas/', 'Cómo dejar de perder citas'],
+  ['/learn/negocio/como-darse-de-alta-en-el-sat-por-primera-vez/', 'Cómo darte de alta en el SAT por primera vez'],
 ];
 
 export async function paginaClub(env, req, url) {
@@ -66,41 +79,111 @@ export async function paginaClub(env, req, url) {
     <button class="btn acento" type="submit" id="btn-compra">Unirme al club ${FLECHA}</button>
     <p class="cl-nota">Pagas con tarjeta, Apple Pay o Google Pay. Cancelas cuando quieras.</p>
   </form>` : '<div class="t-aviso"><p>El club abre muy pronto.</p></div>';
-  const ld = [{ '@context': 'https://schema.org', '@type': 'Course', name: 'Club Negocio Lleno', inLanguage: 'es-MX',
-    description: 'Ruta para dueños de negocio pequeño: vender más por WhatsApp, aparecer en Google Maps, conseguir reseñas, que los clientes regresen y usar la IA.',
-    provider: { '@type': 'Organization', name: 'Vorka México', url: 'https://vorka.mx/' }, url: `https://vorka.mx${RUTA_CLUB}`,
-    ...(p ? { offers: { '@type': 'Offer', price: (p.precio_centavos / 100).toFixed(2), priceCurrency: 'MXN', category: 'Subscription', url: `https://vorka.mx${RUTA_CLUB}` } } : {}),
-    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT1H' } }];
+  const m1 = MISIONES[0];
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'Course', name: 'Club Negocio Lleno', inLanguage: 'es-MX',
+      description: 'Ruta de 12 misiones para dueños de negocio pequeño en México: vender por WhatsApp Business, aparecer en Google Maps, conseguir reseñas, que los clientes regresen y usar la IA.',
+      provider: { '@type': 'Organization', name: 'Vorka México', url: `${SITIO}/` }, url: `${SITIO}${RUTA_CLUB}`, isAccessibleForFree: false,
+      teaches: MISIONES.map(m => m.titulo),
+      syllabusSections: ETAPAS_RUTA.map(e => ({ '@type': 'Syllabus', name: e.nombre, description: `${e.frase}: ${MISIONES.filter(m => m.etapa === e.id).map(m => m.titulo).join(', ')}.` })),
+      ...(p ? { offers: { '@type': 'Offer', price: (p.precio_centavos / 100).toFixed(2), priceCurrency: 'MXN', category: 'Subscription', availability: 'https://schema.org/InStock', url: `${SITIO}${RUTA_CLUB}` } } : {}),
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT1H', courseSchedule: { '@type': 'Schedule', repeatFrequency: 'P1W', startDate: '2027-01-11' } } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Vorka Learn', '/learn/'], ['Club Negocio Lleno', RUTA_CLUB]].map(([n, r], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${SITIO}${r}` })) },
+  ];
+  const etapas = ETAPAS_RUTA.map(e => `<article class="cl-etapa">
+      <h3>${esc(e.nombre)}</h3><p class="cl-etapa-f">${esc(e.frase)}</p>
+      <ol>${MISIONES.filter(m => m.etapa === e.id).map(m => `<li><b>${esc(m.titulo)}</b><span>${esc(m.ganas)}</span></li>`).join('')}</ol>
+    </article>`).join('');
   return pagina({ navActual: 'catalogo',
-    titulo: 'Club Negocio Lleno: vende más por WhatsApp y Google Maps | Vorka Learn', ruta: RUTA_CLUB,
-    descripcion: 'Para dueños de negocio pequeño: una misión por semana, mensajes listos para tu giro, instrucciones para la IA y clase en vivo cada mes. $99 al mes.',
+    titulo: 'Club Negocio Lleno: aprende a vender por WhatsApp y Google Maps | Vorka Learn', ruta: RUTA_CLUB,
+    descripcion: 'Para dueños de negocio pequeño: 12 misiones para vender por WhatsApp Business, salir en Google Maps, conseguir reseñas y que tus clientes regresen, con plantillas e IA. $99 al mes.',
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
     headers: cookie ? { 'set-cookie': cookie } : {}, script: SCRIPT,
     cuerpo: `<section class="cl-hero"><div class="marco cl-g">
   <div>
-    <nav class="t-volver" aria-label="Ruta"><a href="/learn/">Vorka Learn</a> / Club</nav>
-    <h1 class="t-h1">Tu negocio con más clientes, desde tu WhatsApp.</h1>
-    <p class="t-lead">Cada semana una misión con su plantilla para que te encuentren en Google Maps, te escriban, te compren y regresen. Con mensajes listos para tu giro y la IA de tu lado.</p>
-    <p class="cl-quien">Lo arma Brandon Oleynick con lo que aplicamos en Vorka México con negocios de verdad: estéticas, florerías, cocinas y tiendas.</p>
-    <p class="cl-quien">¿Ya eres miembro? <a href="${RUTA_CLUB}entrar/">Entra a tu ruta</a></p>
+    <nav class="t-volver" aria-label="Ruta"><a href="/learn/">Vorka Learn</a> / Club Negocio Lleno</nav>
+    <h1 class="cl-h1"><span>Más clientes para tu negocio,</span> <b>desde tu <em>WhatsApp</em></b></h1>
+    <p class="cl-lead">Cada semana una misión con su plantilla para que te encuentren en Google Maps, te escriban, te compren y regresen. Con la IA de tu lado y un grupo de dueñas y dueños de negocio que también están creciendo.</p>
+    <ul class="cl-incluye">${INCLUYE.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
+    <p class="cl-miembro">¿Ya eres miembro? <a href="${RUTA_CLUB}entrar/">Entra a tu ruta</a></p>
   </div>
 ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes` : '', href: '#comprar', boton: 'Unirme' })}
   <aside id="comprar" aria-label="Unirme al club">${form}</aside>
 </div></section>
-<section class="cl-logras"><div class="marco">
-  <h2 class="t-h2">En un mes vas a tener</h2>
-  <ul class="cl-lista">${LOGRAS.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
+
+<section class="cl-sec" id="como-funciona" aria-labelledby="como-t"><div class="marco">
+  <h2 class="cl-h2" id="como-t"><span>Así</span> <b>funciona</b></h2>
+  <div class="cl-como">${COMO.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
 </div></section>
-<section class="cl-ruta"><div class="marco">
-  <h2 class="t-h2">La ruta</h2>
-  <p class="cl-intro">Cuatro etapas, en orden. Doce misiones, una por semana desde el ${esc(CLUB_ABRE)}. La primera la haces el día que te unes.</p>
-  <div class="cl-etapas">${ETAPAS.map(([t, d]) => `<article><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>
+
+<section class="cl-sec cl-banda" id="misiones" aria-labelledby="mis-t"><div class="marco">
+  <h2 class="cl-h2" id="mis-t"><span>Las 12 misiones</span> <b>de tu ruta</b></h2>
+  <p class="cl-intro">Cuatro etapas, en orden. Cada misión es algo que haces en tu negocio esa semana y se nota en tus ventas.</p>
+  <div class="cl-etapas">${etapas}</div>
 </div></section>
-<section class="cl-adentro"><div class="marco">
-  <h2 class="t-h2">Adentro del club</h2>
-  <dl class="cl-adentro-g">${ADENTRO.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+
+<section class="cl-sec" id="por-dentro" aria-labelledby="dentro-t"><div class="marco cl-dos">
+  <div>
+    <h2 class="cl-h2" id="dentro-t"><span>Así es</span> <b>una misión por dentro</b></h2>
+    <p class="cl-intro">Esta es la misión 1 tal como la ves en tu ruta. Copias la plantilla, le pides a la IA que la adapte a tu negocio y escribes cómo quedó para marcarla como hecha.</p>
+    <ul class="cl-lista">
+      <li>${CHECK}<span><b>${PUNTOS_MISION} puntos</b> por misión, y ${PUNTOS_A_TIEMPO} más si la haces en su semana.</span></li>
+      <li>${CHECK}<span><b>Cinco niveles:</b> ${NIVELES.map(n => esc(n.nombre)).join(', ').replace(/, ([^,]*)$/, ' y $1')}.</span></li>
+      <li>${CHECK}<span><b>Tabla de la semana</b> con quienes más avanzan, si quieres salir en ella.</span></li>
+      <li>${CHECK}<span><b>Tu racha</b> de semanas seguidas con una misión hecha.</span></li>
+    </ul>
+  </div>
+  <div class="cl-mision" aria-label="Ejemplo: misión 1">
+    <p class="cl-m-migas">Ordena · Misión 1 de 12</p>
+    <h3>${esc(m1.titulo)}</h3>
+    <p class="cl-m-ganas">${esc(m1.ganas)}</p>
+    <ol class="cl-m-pasos">${m1.pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <p class="cl-m-et">Plantilla para copiar</p>
+    <pre class="cl-m-caja">${esc(m1.plantilla)}</pre>
+    <p class="cl-m-et">Pídeselo a la IA</p>
+    <pre class="cl-m-caja">${esc(m1.ia)}</pre>
+  </div>
 </div></section>
-${seccionFaq({ titulo: 'Preguntas', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('') })}`,
+
+<section class="cl-sec cl-banda" id="para-quien" aria-labelledby="quien-t"><div class="marco cl-dos">
+  <div>
+    <h2 class="cl-h2" id="quien-t"><span>Es para ti</span> <b>si tienes un negocio pequeño</b></h2>
+    <ul class="cl-lista">${PARA_TI.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
+  </div>
+  <div>
+    <h3 class="cl-h3">Sirve para giros como</h3>
+    <ul class="cl-giros">${GIROS.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
+    <p class="cl-nota-izq">Las plantillas traen lo que cambias entre corchetes y la instrucción para la IA te ayuda a adaptarlas a lo que vendes.</p>
+  </div>
+</div></section>
+
+<section class="cl-sec" id="quien-lo-arma" aria-labelledby="arma-t"><div class="marco cl-dos">
+  <div>
+    <h2 class="cl-h2" id="arma-t"><span>Quién</span> <b>lo arma</b></h2>
+    <p class="cl-intro">Brandon Oleynick dirige <a href="/nosotros/">Vorka México</a>, donde hacemos herramientas para negocios pequeños: tarjetas de lealtad, citas en línea, venta por catálogo y páginas. El club junta lo que les funciona a esos negocios en una ruta que puedes seguir desde tu celular.</p>
+    <p class="cl-intro"><a href="/oleynickhdz/">Conoce a Brandon</a></p>
+  </div>
+  <div class="cl-precio-c">
+    <p class="cl-precio-t"><b>${p ? precio(p) : '$99'}</b> al mes</p>
+    <p class="cl-fundador">Precio de fundador: lo conservas mientras sigas en el club.</p>
+    <ul class="cl-lista">${[...INCLUYE, 'Tu ruta con puntos, niveles y tabla de la semana', 'Cancelas cuando quieras'].map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
+    <a class="btn acento" href="#comprar">Unirme al club ${FLECHA}</a>
+  </div>
+</div></section>
+
+${seccionFaq({ titulo: 'Preguntas frecuentes', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('') })}
+
+<section class="cl-sec" id="guias" aria-labelledby="guias-t"><div class="marco">
+  <h2 class="cl-h2" id="guias-t"><span>Guías gratis</span> <b>para tu negocio</b></h2>
+  <ul class="cl-guias">${GUIAS.map(([h, t]) => `<li><a href="${h}">${esc(t)} ${FLECHA}</a></li>`).join('')}<li><a href="/learn/negocio/">Todas las guías de negocio ${FLECHA}</a></li></ul>
+</div></section>
+
+<section class="cl-final"><div class="marco">
+  <h2 class="cl-h2"><span>Empieza hoy</span> <b>con la misión 1</b></h2>
+  <p>En una tarde dejas tu WhatsApp Business listo para vender. Las demás misiones te esperan cada lunes.</p>
+  <a class="btn cl-btn-claro" href="#comprar">Unirme al club ${FLECHA}</a>
+</div></section>`,
   });
 }
 
@@ -131,22 +214,55 @@ ${boton(`${env.SITE_URL}${RUTA_CLUB}entrar/`, 'Entrar a mi ruta')}
 }
 
 const CSS = `
-.cl-hero{padding:clamp(12px,3vw,40px) 0 clamp(28px,4vw,48px)}
+.cl-hero{padding:clamp(12px,3vw,40px) 0 clamp(36px,5vw,64px)}
 .cl-g{display:grid;gap:28px 56px;align-items:start}@media(min-width:980px){.cl-g{grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr)}}
-.cl-g>*{min-width:0}
-.cl-hero h1{margin-top:14px;max-width:640px}.cl-hero .t-lead{margin-top:14px;max-width:580px}
-.cl-quien{margin:18px 0 0;max-width:560px;color:var(--fg-2);font-size:15.5px}
+.cl-g>*,.cl-dos>*{min-width:0}
+.cl-h1{font-size:clamp(38px,5.6vw,64px);line-height:1.02;letter-spacing:-.045em;margin:16px 0 0;max-width:680px}
+.cl-h1 span,.cl-h2 span{font-weight:300}.cl-h1 b,.cl-h2 b{font-weight:800}.cl-h1 em,.cl-h2 em{font-style:normal;color:var(--morado)}
+.cl-lead{font-size:clamp(17px,1.6vw,19.5px);color:var(--fg-2);margin:18px 0 0;max-width:600px;line-height:1.5}
+.cl-incluye{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}@media(min-width:620px){.cl-incluye{grid-template-columns:1fr 1fr;max-width:640px}}
+.cl-incluye li,.cl-lista li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45}
+.cl-incluye svg,.cl-lista svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--morado)}
+.cl-miembro{margin:22px 0 0;color:var(--fg-2);font-size:15px}.cl-miembro a{color:var(--morado);font-weight:650}
 #comprar .t-form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px);box-shadow:var(--sombra-2)}
 .cl-precio{margin:0;color:var(--fg-2)}.cl-precio b{font-size:44px;letter-spacing:-.04em;color:var(--fg)}
 .cl-fundador{margin:2px 0 16px;font-size:14.5px;font-weight:600;color:var(--morado)}
 .cl-nota{font-size:13.5px;color:var(--fg-2);margin:12px 0 0;text-align:center}
-.cl-logras,.cl-ruta,.cl-adentro{padding:clamp(24px,4vw,48px) 0}
-.cl-lista{display:grid;gap:12px;margin:20px 0 0;max-width:760px}.cl-lista li{display:flex;gap:12px;align-items:flex-start;font-size:17px}.cl-lista li svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--verde)}
-.cl-intro{margin-top:10px;color:var(--fg-2);font-size:17px;max-width:720px}
-.cl-etapas{display:grid;gap:14px;margin-top:22px}@media(min-width:760px){.cl-etapas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.cl-etapas{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.cl-etapas article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}.cl-etapas h3{margin:0;font-size:20px;letter-spacing:-.02em}.cl-etapas p{margin:6px 0 0;color:var(--fg-2);font-size:15.5px}
-.cl-adentro-g{display:grid;gap:14px;margin:22px 0 0}@media(min-width:760px){.cl-adentro-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.cl-adentro-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cl-adentro-g>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}.cl-adentro-g dt{font-weight:750;font-size:16px}.cl-adentro-g dd{margin:4px 0 0;color:var(--fg-2);font-size:15.5px}`;
+.cl-sec{padding:clamp(40px,6vw,80px) 0}
+.cl-banda{background:var(--bg-2);border-block:1px solid var(--line)}
+.cl-h2{font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spacing:-.035em;margin:0;max-width:760px}
+.cl-h3{font-size:19px;letter-spacing:-.02em;margin:6px 0 14px}
+.cl-intro{margin:14px 0 0;color:var(--fg-2);font-size:17.5px;line-height:1.55;max-width:680px}.cl-intro a{color:var(--morado);font-weight:650}
+.cl-como{display:grid;gap:24px;margin-top:32px;position:relative}@media(min-width:860px){.cl-como{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}}
+.cl-como>div{border-top:3px solid var(--morado);padding-top:16px}
+.cl-como h3{margin:0;font-size:21px;letter-spacing:-.02em;color:var(--morado)}.cl-como p{margin:8px 0 0;color:var(--fg-2);font-size:16px;line-height:1.5}
+.cl-etapas{display:grid;gap:16px;margin-top:28px}@media(min-width:760px){.cl-etapas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1180px){.cl-etapas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cl-etapa{background:var(--card);border-radius:var(--r);padding:22px 22px 18px}
+.cl-etapa h3{margin:0;font-size:24px;letter-spacing:-.03em}.cl-etapa-f{margin:2px 0 14px;color:var(--morado);font-weight:600;font-size:15px}
+.cl-etapa ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cl-etapa li{display:grid;gap:3px;padding-top:12px;border-top:1px solid var(--line)}.cl-etapa li b{font-size:16px;letter-spacing:-.01em}.cl-etapa li span{color:var(--fg-2);font-size:14.5px;line-height:1.45}
+.cl-dos{display:grid;gap:32px 64px;align-items:start}@media(min-width:960px){.cl-dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cl-lista{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.cl-mision{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,28px);box-shadow:var(--sombra-2)}
+.cl-m-migas{margin:0;font-size:13.5px;color:var(--fg-2)}.cl-mision h3{margin:6px 0 0;font-size:24px;letter-spacing:-.03em}
+.cl-m-ganas{margin:8px 0 0;color:var(--fg-2)}
+.cl-m-pasos{margin:16px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.cl-m-et{margin:18px 0 6px;font-weight:700;font-size:15px}
+.cl-m-caja{white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.5;margin:0;background:var(--bg-2);border-radius:12px;padding:12px 14px}
+.cl-giros{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.cl-giros li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;font-weight:550}
+.cl-nota-izq{margin:16px 0 0;color:var(--fg-2);font-size:15px}
+.cl-precio-c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,30px);box-shadow:var(--sombra-2)}
+.cl-precio-t{margin:0;color:var(--fg-2)}.cl-precio-t b{font-size:48px;letter-spacing:-.04em;color:var(--fg)}
+.cl-precio-c .cl-lista{margin:8px 0 22px}.cl-precio-c .btn{width:100%;justify-content:center}
+.cl-guias{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}@media(min-width:760px){.cl-guias{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.cl-guias{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cl-guias a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--fg);font-weight:600;text-decoration:none;height:100%}
+.cl-guias a:hover{border-color:var(--morado)}.cl-guias svg,.cl-final svg,.cl-precio-c svg.fl{width:18px;height:18px;flex:none}
+.cl-final{background:#6B2A85;color:#fff;padding:clamp(44px,6vw,80px) 0;text-align:center}
+.cl-final .cl-h2{margin:0 auto;color:#fff}.cl-final .cl-h2 b{color:#fff}.cl-final p{margin:12px auto 24px;max-width:560px;font-size:17.5px;opacity:.9}
+.cl-btn-claro{background:#fff;color:#3E1550;font-weight:700}.cl-btn-claro:hover{background:#F4F2EF}
+.t-faq,.cl-faq{scroll-margin-top:80px}`;
+
 
 const SCRIPT = `(function(){
   var f=document.getElementById('form-club'); if(!f||!window.fetch) return;
