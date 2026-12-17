@@ -3,7 +3,7 @@
 //     Uno por producto: dos planes del mismo producto cuentan como uno (el último manda).
 //   · Suscripciones (Agenda, Vuelve, Brillo, Mostrador, Vende, Clara, Cuentas, Portales, Academias, página web, Negocio
 //     Completo, app a la medida; mensual o anual): cada una es su propio cobro en Stripe. Si las apps mensuales que juntas son
-//     justo las de un paquete más barato (Agenda + Vuelve, Mostrador + Vuelve, Brillo + Vuelve + Agenda, página + Agenda +
+//     justo las de un paquete más barato (Agenda + Vuelve, Mostrador + Vuelve, Brillo + Vuelve, página + Agenda +
 //     Vuelve = Negocio Completo), se contrata el paquete. Si te falta una app para un paquete que conviene, se sugiere.
 //     Un plan que cubre una app ya en el carrito la reemplaza (Agenda + Vuelve reemplaza a Agenda sola).
 //   · Lo de pago único y cada suscripción se pagan por separado (botón por cobro); al volver de pagar, /tienda/gracias quita

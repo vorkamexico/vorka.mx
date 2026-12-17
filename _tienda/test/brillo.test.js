@@ -75,9 +75,9 @@ describe('ficha de Brillo', () => {
     expect(r.status).toBe(200);
     const h = await r.text();
     expect(h).toContain('Tu salón en orden, <em>aunque no estés.</em>');
-    for (const t of ['$349 MXN', '$3,490 MXN', '$649 MXN', '$6,490 MXN', '$899 MXN', '$399 MXN al mes']) expect(h).toContain(t);
+    for (const t of ['$349 MXN', '$3,490 MXN', '$649 MXN', '$6,490 MXN', '$999 MXN', '$399 MXN al mes', '$49 MXN al mes', 'Así crece tu precio', 'name="personas"']) expect(h).toContain(t);
     expect(h).toContain('<th scope="row">Booksy</th><td>$499</td>');
-    expect(h).toContain('Por separado: $1,147 MXN al mes'); expect(h).toContain('$248 menos que por separado');   // Profesional $649 + Vuelve $399 + Agenda $99
+    expect(h).toContain('$999 MXN al mes por sucursal'); expect(h).not.toContain('menos que por separado');
     expect(h).toContain('id="form-brillo"'); expect(h).toContain('name="sucursales"');
     expect(h).toContain('href="/legal/brillo/"'); expect(h).toContain('href="/legal/brillo/privacidad/"');
     expect(h).toContain('https://brillo.vorka.mx/#/nuevo');
@@ -90,7 +90,7 @@ describe('ficha de Brillo', () => {
     expect(h).toContain('<meta property="og:image" content="https://vorka.mx/assets/tienda/v3/brillo-og.jpg?v=20261216">');
     const ld = JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
     const prod = ld.find(x => x['@type'] === 'Product');
-    expect(prod.offers).toMatchObject({ '@type': 'AggregateOffer', priceCurrency: 'MXN', lowPrice: '349.00', highPrice: '8990.00', offerCount: 6 });
+    expect(prod.offers).toMatchObject({ '@type': 'AggregateOffer', priceCurrency: 'MXN', lowPrice: '349.00', highPrice: '9990.00', offerCount: 6 });
     expect(JSON.stringify(ld.find(x => x['@type'] === 'FAQPage'))).not.toContain('<a ');
   });
   it('llena correo, plan y sucursales que manda la app, y no refleja código', async () => {
@@ -105,15 +105,18 @@ describe('ficha de Brillo', () => {
     const h = await (await pedir('/tienda/brillo/')).text();
     expect(h).not.toContain('id="form-brillo"'); expect(h).not.toContain('AggregateOffer'); expect(h).toContain('Pruébalo 7 días gratis');
   });
-  it('la migración deja los 8 productos a la venta, solo el Básico mensual en el catálogo', async () => {
+  it('las migraciones dejan los 12 productos a la venta, solo el Básico mensual en el catálogo', async () => {
     const ps = d1().raw.prepare("SELECT slug, precio_centavos, activo, contenido FROM products WHERE slug LIKE 'brillo-%' ORDER BY orden").all();
     expect(ps.map(p => [p.slug, p.precio_centavos, p.activo])).toEqual([['brillo-basico-mensual', 34900, 1], ['brillo-basico-anual', 349000, 1], ['brillo-profesional-mensual', 64900, 1],
-      ['brillo-profesional-anual', 649000, 1], ['brillo-sucursal-mensual', 39900, 1], ['brillo-sucursal-anual', 399000, 1], ['brillo-paquete-mensual', 89900, 1], ['brillo-paquete-anual', 899000, 1]]);
+      ['brillo-profesional-anual', 649000, 1], ['brillo-sucursal-mensual', 39900, 1], ['brillo-sucursal-anual', 399000, 1], ['brillo-paquete-mensual', 99900, 1], ['brillo-paquete-anual', 999000, 1],
+      ['brillo-persona-mensual', 4900, 1], ['brillo-persona-anual', 49000, 1], ['brillo-paquete-sucursal-mensual', 99900, 1], ['brillo-paquete-sucursal-anual', 999000, 1]]);
     const c = Object.fromEntries(ps.map(p => [p.slug, JSON.parse(p.contenido)]));
     expect(c['brillo-basico-mensual'].oculto).toBeUndefined();
     expect(ps.filter(p => p.slug !== 'brillo-basico-mensual').every(p => JSON.parse(p.contenido).oculto)).toBe(true);
-    expect(c['brillo-profesional-anual'].suscripcion).toEqual({ intervalo: 'year', extras: { sucursal: 'prod_brillo_sucursal_anual' } });
-    expect(c['brillo-paquete-mensual'].acceso).toMatchObject({ app: 'brillo-paquete', apps: ['brillo', 'vuelve', 'agenda'], plan: 'profesional' });
+    expect(c['brillo-profesional-anual'].suscripcion).toEqual({ intervalo: 'year', extras: { sucursal: 'prod_brillo_sucursal_anual', profesional: 'prod_brillo_persona_anual' } });
+    expect(c['brillo-basico-mensual'].suscripcion.extras).toBeUndefined();
+    expect(c['brillo-paquete-mensual'].acceso).toMatchObject({ app: 'brillo-paquete', apps: ['brillo', 'vuelve'], plan: 'profesional' });
+    expect(c['brillo-paquete-mensual'].suscripcion.extras).toEqual({ sucursal: 'prod_brillo_paquete_sucursal_mensual', profesional: 'prod_brillo_persona_mensual' });
   });
   it('catálogo y página de cada plan llevan a la ficha', async () => {
     const cat = await (await pedir('/tienda/')).text();
@@ -132,24 +135,32 @@ describe('checkout de Brillo', () => {
     expect(p.get('line_items[1][price_data][product_data][metadata][product_id]')).toBe('prod_brillo_sucursal_mensual');
     expect(p.get('line_items[1][quantity]')).toBe('2');
     expect(p.get('subscription_data[metadata][app]')).toBe('brillo');
-    await comprarBrillo({ slug: 'brillo-basico-anual', sucursales: 1, email: 'b@salon.mx' });
+    await comprarBrillo({ slug: 'brillo-profesional-anual', sucursales: 1, email: 'b@salon.mx' });
     p = llamada('/checkout/sessions')[1].params;
-    expect([p.get('line_items[0][price_data][unit_amount]'), p.get('line_items[1][price_data][unit_amount]')]).toEqual(['349000', '399000']);
+    expect([p.get('line_items[0][price_data][unit_amount]'), p.get('line_items[1][price_data][unit_amount]')]).toEqual(['649000', '399000']);
     expect(p.get('line_items[0][price_data][recurring][interval]')).toBe('year');
   });
-  it('el paquete no lleva sucursales y no se paga dos veces', async () => {
-    const s = await comprarBrillo({ slug: 'brillo-paquete-mensual', sucursales: 1 });
-    expect(s.status).toBe(400); expect((await s.json()).error).toMatch(/no lleva sucursales adicionales/);
+  it('personas adicionales a $49 en Profesional; Básico no lleva complementos', async () => {
+    expect((await comprarBrillo({ sucursales: 1, profesionales: 3 })).status).toBe(200);
+    const p = llamada('/checkout/sessions')[0].params;
+    expect(p.get('line_items[1][price_data][product_data][metadata][product_id]')).toBe('prod_brillo_persona_mensual');
+    expect([p.get('line_items[1][price_data][unit_amount]'), p.get('line_items[1][quantity]')]).toEqual(['4900', '2']);
+    expect(p.get('line_items[2][price_data][product_data][metadata][product_id]')).toBe('prod_brillo_sucursal_mensual');
+    const b = await comprarBrillo({ slug: 'brillo-basico-mensual', sucursales: 1, email: 'b@salon.mx' });
+    expect(b.status).toBe(400);
+  });
+  it('el paquete Brillo + Vuelve es por sucursal ($999 cada una) y no se paga dos veces', async () => {
+    expect((await comprarBrillo({ slug: 'brillo-paquete-mensual', sucursales: 2, email: 'poltrone@x.mx' })).status).toBe(200);
+    const p = llamada('/checkout/sessions')[0].params;
+    expect([p.get('line_items[0][price_data][unit_amount]'), p.get('line_items[1][price_data][unit_amount]'), p.get('line_items[1][quantity]')]).toEqual(['99900', '99900', '2']);
     expect((await comprarBrillo({ slug: 'brillo-sucursal-mensual' })).status).toBe(400);
     env.DB.raw.exec("INSERT INTO suscripciones (id, email, app, product_id, estado) VALUES ('s1', 'ana@consultorio.mx', 'brillo-paquete', 'prod_brillo_paquete_mensual', 'active')");
     let r = await comprarBrillo();
-    expect(r.status).toBe(409); expect((await r.json()).error).toMatch(/ya pagas el paquete Brillo \+ Vuelve \+ Agenda/);
+    expect(r.status).toBe(409); expect((await r.json()).error).toMatch(/ya pagas el paquete Brillo \+ Vuelve/);
     r = await comprar({ slug: 'vuelve-mensual' });
     expect(r.status).toBe(409);
     env.DB.raw.exec("INSERT INTO suscripciones (id, email, app, product_id, estado) VALUES ('s2', 'cafe@x.mx', 'agenda', 'prod_agenda_mensual', 'active')");
-    r = await comprarBrillo({ slug: 'brillo-paquete-mensual', email: 'cafe@x.mx' });
-    expect(r.status).toBe(409); expect((await r.json()).error).toMatch(/ya pagas Agenda/);
-    expect((await comprarBrillo({ email: 'cafe@x.mx' })).status).toBe(200);   // con Agenda sí puede sumar Brillo
+    expect((await comprarBrillo({ slug: 'brillo-paquete-mensual', email: 'cafe@x.mx' })).status).toBe(200);   // la agenda va dentro de Brillo: no choca con Agenda
   });
 });
 
@@ -171,17 +182,18 @@ describe('Brillo: webhooks y RPC para Vorka OS', () => {
     await A.lugaresApp('ana@consultorio.mx', 'brillo', 3);
     expect(llamada('/subscription_items/si_suc').at(-1).params.get('quantity')).toBe('3');
   });
-  it('paquete: una suscripción abre Brillo, Vuelve y Agenda, con un botón para cada una', async () => {
+  it('paquete: una suscripción abre Brillo y Vuelve, con un botón para cada una', async () => {
     await pagar({ slug: 'brillo-paquete-mensual' }, subPaqBrillo);
     const A = new Admin({}, env);
-    for (const app of ['brillo', 'vuelve', 'agenda']) expect(await A.suscripcionApp('ana@consultorio.mx', app)).toMatchObject({ vigente: true, paquete: 'brillo-paquete' });
+    for (const app of ['brillo', 'vuelve']) expect(await A.suscripcionApp('ana@consultorio.mx', app)).toMatchObject({ vigente: true, paquete: 'brillo-paquete' });
+    expect((await A.suscripcionApp('ana@consultorio.mx', 'agenda'))?.vigente).toBeFalsy();
     const t = correos[0].texto;
     expect(t).toMatch(/https:\/\/brillo\.vorka\.mx\/\n/);
     expect(t).toMatch(/Entrar a Vuelve:\nhttps:\/\/os\.vorka\.mx\/vuelve\/\n/);
-    expect(t).toMatch(/Entrar a Agenda:\nhttps:\/\/agenda\.vorka\.mx\/\n/);
-    for (const app of ['brillo', 'vuelve', 'agenda']) expect((await A.suscripcionApp('ana@consultorio.mx', app))?.vigente, app).toBe(true);
+    expect(t).not.toMatch(/Entrar a Agenda/);
+    for (const app of ['brillo', 'vuelve']) expect((await A.suscripcionApp('ana@consultorio.mx', app))?.vigente, app).toBe(true);
     stripe.sub = subPaqBrillo({ status: 'canceled' });
     await evento('customer.subscription.deleted', 'sub_bp');
-    expect((await A.suscripcionApp('ana@consultorio.mx', 'agenda')).vigente).toBe(false);
+    expect((await A.suscripcionApp('ana@consultorio.mx', 'vuelve')).vigente).toBe(false);
   });
 });

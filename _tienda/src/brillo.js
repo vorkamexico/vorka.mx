@@ -1,6 +1,6 @@
 // Brillo (control diario para estéticas, salones, barberías, uñas y spas; quinta app de Diversificación de Vorka México).
 // /tienda/brillo/ → ficha comercial única: prueba de 7 días, planes Básico y Profesional (mensual o anual), sucursales
-// adicionales (Business), el paquete con Vuelve y Agenda, comparación, preguntas y compra. Se cobra por suscripción (ver
+// adicionales, personas adicionales ($49), el paquete Brillo + Vuelve por sucursal, comparación, preguntas y compra. Se cobra por suscripción (ver
 // suscripciones.js). La app vive en brillo.vorka.mx (Vorka OS). Aquí solo se vende. Precios: migrations/0089_brillo.sql.
 import { heroMarca, seccionQueEs, indiceProducto, colorDe, CSS_MARCA, CSS_SECCIONES, planesParejos } from './marca-producto.js';
 import { productoPorSlug, registrarAnalitica } from './modelo.js';
@@ -16,14 +16,15 @@ const APP = 'https://brillo.vorka.mx';
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i;
 export const RUTA_BRILLO = '/tienda/brillo/';
 export const OG_BRILLO = 'https://vorka.mx/assets/tienda/v3/brillo-og.jpg';
-const MAX_SUCURSALES = 20;
+const MAX_SUCURSALES = 20, MAX_PERSONAS = 50;
 const PLANES = [
-  { slug: 'brillo-basico-mensual', suc: 'brillo-sucursal-mensual', nombre: 'Básico', periodo: 'Mensual', cada: 'al mes' },
-  { slug: 'brillo-profesional-mensual', suc: 'brillo-sucursal-mensual', nombre: 'Profesional', periodo: 'Mensual', cada: 'al mes' },
-  { slug: 'brillo-basico-anual', suc: 'brillo-sucursal-anual', nombre: 'Básico', periodo: 'Anual', cada: 'al año', nota: '2 meses gratis' },
-  { slug: 'brillo-profesional-anual', suc: 'brillo-sucursal-anual', nombre: 'Profesional', periodo: 'Anual', cada: 'al año', nota: '2 meses gratis' },
-  { slug: 'brillo-paquete-mensual', nombre: 'Brillo + Vuelve + Agenda', periodo: 'Mensual', cada: 'al mes', paquete: true },
-  { slug: 'brillo-paquete-anual', nombre: 'Brillo + Vuelve + Agenda', periodo: 'Anual', cada: 'al año', nota: '2 meses gratis', paquete: true },
+  // Básico: 1 sucursal y 3 personas, sin complementos. Profesional y el paquete: sucursales y personas adicionales.
+  { slug: 'brillo-basico-mensual', nombre: 'Básico', periodo: 'Mensual', cada: 'al mes' },
+  { slug: 'brillo-profesional-mensual', suc: 'brillo-sucursal-mensual', per: 'brillo-persona-mensual', nombre: 'Profesional', periodo: 'Mensual', cada: 'al mes' },
+  { slug: 'brillo-basico-anual', nombre: 'Básico', periodo: 'Anual', cada: 'al año', nota: '2 meses gratis' },
+  { slug: 'brillo-profesional-anual', suc: 'brillo-sucursal-anual', per: 'brillo-persona-anual', nombre: 'Profesional', periodo: 'Anual', cada: 'al año', nota: '2 meses gratis' },
+  { slug: 'brillo-paquete-mensual', suc: 'brillo-paquete-sucursal-mensual', per: 'brillo-persona-mensual', nombre: 'Brillo + Vuelve', periodo: 'Mensual', cada: 'al mes', paquete: true },
+  { slug: 'brillo-paquete-anual', suc: 'brillo-paquete-sucursal-anual', per: 'brillo-persona-anual', nombre: 'Brillo + Vuelve', periodo: 'Anual', cada: 'al año', nota: '2 meses gratis', paquete: true },
 ];
 
 // Lo que hoy hace Brillo (en producción). Nada de lo que viene después va aquí.
@@ -34,7 +35,7 @@ const INCLUYE = [
   ['Apertura y cierre', 'Una vez al día, con la hora y quién lo hizo. En el cierre, la evaluación rápida de cada técnica.'],
   ['Incidencias y garantías', 'Qué pasó, quién hizo el trabajo, quién autorizó la solución y cuánto le costó al salón, con fotos.'],
   ['Tareas del equipo', 'La limpieza y lo que le toca a cada quien cada día; lo palomean desde su celular.'],
-  ['Agenda con Google Calendar', 'Citas por técnica, recordatorios por WhatsApp con un toque y tu calendario de Google unido.'],
+  ['Agenda de citas por sucursal', 'Citas por técnica en cada sucursal, recordatorios por WhatsApp con un toque y tu calendario de Google unido.'],
   ['Comisiones y evaluaciones', 'Por servicio o semanales con tope. Evaluación quincenal con lo que dicen los registros.'],
   ['Inventario y gastos', 'Insumos y productos con su mínimo, y la utilidad del mes: lo vendido menos lo gastado.'],
 ];
@@ -46,11 +47,12 @@ const faq = () => [
   ['¿Puedo probar antes de pagar?', `Sí. Das de alta tu salón en <a href="${APP}/">brillo.vorka.mx</a> en unos minutos y lo usas completo 7 días, sin tarjeta. Si te sirve, te suscribes con el mismo correo y todo sigue igual.`],
   ['¿Mi equipo tiene que descargar una app?', 'No. Les mandas la liga del salón por WhatsApp, la guardan en su pantalla de inicio con el logo de tu salón y entran con su PIN. No necesitan correo ni contraseña.'],
   ['¿Qué diferencia hay entre Básico y Profesional?', 'Los dos traen todo Brillo. Básico es para salones chicos: una sucursal y hasta 3 personas del equipo además de ti. Profesional es para hasta 8 personas por sucursal. Si tienes más de una sucursal, cada sucursal adicional se suma a tu plan con su propio equipo de hasta 8 personas, su corte y su agenda de citas.'],
+  ['¿Y si mi equipo crece?', 'En Profesional y en el paquete, cada sucursal trae 8 personas. Si tu equipo pasa de ahí, cada persona adicional cuesta $49 al mes ($490 al año). La agregas desde Brillo › Cuenta y Stripe cobra solo la parte proporcional. Es lo mismo que sale cada persona dentro de una sucursal adicional, así que creces parejo.'],
   ['¿Brillo cobra a mis clientas?', 'No. Brillo registra lo que se cobra en tu salón (efectivo, tarjeta, transferencia y anticipos) para que el corte cuadre. El dinero lo recibes tú, como siempre.'],
   ['¿Sirve si no estoy en el salón?', 'Para eso está hecho. Ves en tu celular lo que se vendió, lo que entró, si cuadró la caja, quién abrió y a qué hora, y lo que necesita tu atención. La bitácora guarda quién hizo qué.'],
   ['¿Se conecta con Google Calendar?', 'Sí. Desde la agenda conectas el calendario del salón: cada cita se crea, se mueve o se cancela sola ahí, y lo que ya tenías se ve en Brillo.'],
-  ['¿Y con Vuelve?', 'Si tienes Vuelve con el mismo correo, cada servicio que se registra con el WhatsApp de la clienta le suma su sello solo. Con el paquete tienes Brillo, Vuelve y Agenda en una sola suscripción.'],
-  ['¿Cuánto cuesta y cómo pago?', 'Básico $349 y Profesional $649 al mes, o el plan anual con 2 meses gratis. Cada sucursal adicional, $399 al mes. En pesos mexicanos con IVA incluido. Pagas con tarjeta de crédito o débito, procesado por Stripe, y se renueva solo. Si necesitas factura (CFDI), pídela a <a href="mailto:hola@vorka.mx">hola@vorka.mx</a>.'],
+  ['¿Y con Vuelve?', 'Si tienes Vuelve con el mismo correo, cada servicio que se registra con el WhatsApp de la clienta le suma su sello solo. Con el paquete Brillo + Vuelve tienes las dos en una sola suscripción, por sucursal.'],
+  ['¿Cuánto cuesta y cómo pago?', 'Básico $349 y Profesional $649 al mes, o el plan anual con 2 meses gratis. En Profesional, cada sucursal adicional cuesta $399 al mes y cada persona adicional (arriba de 8 por sucursal) $49. El paquete Brillo + Vuelve cuesta $999 al mes por sucursal. En pesos mexicanos con IVA incluido. Pagas con tarjeta de crédito o débito, procesado por Stripe, y se renueva solo. Si necesitas factura (CFDI), pídela a <a href="mailto:hola@vorka.mx">hola@vorka.mx</a>.'],
   ['¿Qué pasa con los datos de mis clientas y mi equipo?', 'Son tuyos. Vorka solo los guarda por tu cuenta para darte el servicio: no los vende ni los usa para publicidad. Las fotos de los trabajos no se guardan en Brillo: se mandan al grupo de WhatsApp del salón.'],
   ['¿Puedo cancelar cuando quiera?', 'Sí, desde Brillo › Cuenta, sin llamadas. Brillo sigue activo hasta el final del periodo que pagaste. Después queda en pausa: puedes consultar todo, pero no registrar.'],
 ];
@@ -62,18 +64,16 @@ const ICONOS = [ico('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><pat
 
 export async function paginaBrillo(env, req, url) {
   const { code, cookie } = await refDeVisita(env, req, url);
-  const planes = (await Promise.all(PLANES.map(async x => ({ ...x, prod: await productoPorSlug(env, x.slug), sucursal: x.suc ? await productoPorSlug(env, x.suc) : null })))).filter(x => x.prod);
+  const planes = (await Promise.all(PLANES.map(async x => ({ ...x, prod: await productoPorSlug(env, x.slug), sucursal: x.suc ? await productoPorSlug(env, x.suc) : null, persona: x.per ? await productoPorSlug(env, x.per) : null })))).filter(x => x.prod);
   if (planes[0] && !BOT.test(req.headers.get('user-agent') || '')) await registrarAnalitica(env, 'view_product', { product_id: planes[0].prod.id, ref_code: code }, req);
   const elegido = planes.some(x => x.slug === url.searchParams.get('plan')) ? url.searchParams.get('plan') : (planes.find(x => x.slug === 'brillo-profesional-mensual') || planes[0])?.slug;
   const error = url.searchParams.get('error') || '';
   const correo = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[^\s@<>"]{2,}$/.test(url.searchParams.get('email') || '') ? url.searchParams.get('email') : '';
   const sucursales = Math.min(MAX_SUCURSALES, Math.max(0, parseInt(url.searchParams.get('sucursales') || '0', 10) || 0));
+  const personas = Math.min(MAX_PERSONAS, Math.max(0, parseInt(url.searchParams.get('personas') || '0', 10) || 0));
   const de = slug => planes.find(x => x.slug === slug);
   const bM = de('brillo-basico-mensual'), bA = de('brillo-basico-anual'), pM = de('brillo-profesional-mensual'), pA = de('brillo-profesional-anual'), qM = de('brillo-paquete-mensual'), qA = de('brillo-paquete-anual');
-  // El ahorro del paquete contra las tres apps por separado (con los precios de la tienda)
-  const [vuelveM, agendaM] = qM && pM ? await Promise.all([productoPorSlug(env, 'vuelve-mensual'), productoPorSlug(env, 'agenda-mensual')]) : [null, null];
-  const separado = vuelveM && agendaM ? pM.prod.precio_centavos + vuelveM.precio_centavos + agendaM.precio_centavos : null;
-  const ahorro = separado && separado > qM.prod.precio_centavos ? separado - qM.prod.precio_centavos : null;
+  const per = pM?.persona ? precio(pM.persona) : '$49 MXN';
   const nuevo = `${APP}/#/nuevo`;
   const FAQ = faq();
   const rs = planes.length ? await resenasDe(env, RUTA_BRILLO) : null;
@@ -83,7 +83,7 @@ export async function paginaBrillo(env, req, url) {
     ...(planes.length ? { offers: ofertas({ ruta: RUTA_BRILLO, centavos: planes.map(x => x.prod.precio_centavos), detalle: planes.map(x => ({ centavos: x.prod.precio_centavos, name: `${x.nombre} · plan ${x.periodo.toLowerCase()}` })) }), ...ldResenas(rs) } : {}) },
   migas('Brillo', RUTA_BRILLO),
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }];
-  const datos = Object.fromEntries(planes.map(x => [x.slug, { p: x.prod.precio_centavos, s: x.sucursal?.precio_centavos ?? null, cada: x.cada, paquete: !!x.paquete }]));
+  const datos = Object.fromEntries(planes.map(x => [x.slug, { p: x.prod.precio_centavos, s: x.sucursal?.precio_centavos ?? null, e: x.persona?.precio_centavos ?? null, cada: x.cada, paquete: !!x.paquete }]));
   const tarjeta = (m, a, { titulo, para, lista, rec = false }) => m || a ? `<article class="bl-plan${rec ? ' rec' : ''}">${rec ? '<span class="bl-sello">El más elegido</span>' : ''}<h3>${titulo}</h3><p class="bl-para">${para}</p>
       <p class="bl-precio"><b>${precio((m || a).prod)}</b> <small>${(m || a).cada}</small></p>${m && a ? `<p class="bl-anual">o ${precio(a.prod)} al año, 2 meses gratis</p>` : ''}
       <ul>${lista.map(i => `<li>${CHECK}<span>${i}</span></li>`).join('')}</ul>
@@ -119,10 +119,10 @@ ${seccionQueEs('brillo', { titulo: 'Tu salón en orden, aunque no estés.',
 </div></section>
 
 <section class="bl-sec suave" id="paquete"><div class="marco bl-dos">
-  <div class="bl-cab izq"><span class="bl-et">Brillo + Vuelve + Agenda</span><h2>Que te reserven, que vuelvan y que todo cuadre.</h2>
-    <p>Con el paquete tienes las tres apps con la misma cuenta y el mismo correo: Brillo para el control del salón, Vuelve para la tarjeta de lealtad de tus clientas y Agenda para tus citas en línea.${qM ? ` Por ${precio(qM.prod)} al mes${ahorro ? `, ${(ahorro / 100).toLocaleString('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 })} menos que por separado` : ''}.` : ''}</p>
+  <div class="bl-cab izq"><span class="bl-et">Brillo + Vuelve</span><h2>Que todo cuadre y que tus clientas vuelvan.</h2>
+    <p>Así lo usa Oleynick Center: Brillo Profesional para el control del salón, con su agenda de citas, y Vuelve para la tarjeta de lealtad, con la misma cuenta y el mismo correo.${qM ? ` Por ${precio(qM.prod)} al mes por sucursal, con un solo cobro.` : ''}</p>
     <div class="bl-ctas">${qM || qA ? `<a class="bl-btn" href="?plan=${(qM || qA).slug}#comprar" data-plan="${(qM || qA).slug}">Quiero el paquete ${FLECHA}</a>` : ''}<a class="bl-btn ghost" href="/tienda/vuelve/">Conoce Vuelve</a></div></div>
-  <ul class="bl-paq">${['Brillo Profesional, hasta 8 personas', 'Vuelve con 1 sucursal: cada servicio registrado le suma el sello a la clienta', 'Agenda con 1 profesional y tu página de citas', 'Una sola suscripción y un solo cobro'].map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul>
+  <ul class="bl-paq">${['Brillo Profesional con agenda de citas, hasta 8 personas por sucursal', 'Vuelve en cada sucursal: cada servicio registrado le suma el sello a la clienta', `Cada sucursal más, ${qM?.sucursal ? precio(qM.sucursal) : '$999 MXN'} al mes; cada persona arriba de 8, ${per}`, 'Una sola suscripción y un solo cobro'].map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul>
 </div></section>
 
 ${barraCompra({ titulo: 'Brillo', detalle: `Desde ${bM ? precio(bM.prod) : '$349 MXN'} al mes · prueba 7 días gratis`, href: '#planes', boton: 'Ver planes' })}
@@ -130,19 +130,25 @@ ${barraCompra({ titulo: 'Brillo', detalle: `Desde ${bM ? precio(bM.prod) : '$349
   <div class="bl-cab"><span class="bl-et">Precios</span><h2>Pruébalo 7 días. Después, elige tu plan.</h2><p>En pesos mexicanos con IVA incluido. Sin comisiones por servicio. Cancela cuando quieras.</p></div>
   <div class="bl-planes">
     ${tarjeta(bM, bA, { titulo: 'Básico', para: '1 sucursal · hasta 3 personas', lista: ['Todo Brillo', 'Registro, corte, incidencias y agenda', 'Para salones que empiezan a crecer'] })}
-    ${tarjeta(pM, pA, { titulo: 'Profesional', para: 'Hasta 8 personas por sucursal', rec: true, lista: ['Todo Brillo', 'Comisiones, evaluaciones e inventario', 'Agenda de citas por sucursal', `Sucursal adicional: ${pM?.sucursal ? `${precio(pM.sucursal)} al mes` : '$399 MXN al mes'}`] })}
-    ${tarjeta(qM, qA, { titulo: 'Brillo + Vuelve + Agenda', para: 'Las tres apps, una cuenta', lista: ['Brillo Profesional', 'Tarjeta de lealtad y citas en línea', separado && qM ? `Por separado: ${precio({ precio_centavos: separado })} al mes` : 'Una sola suscripción'] })}
+    ${tarjeta(pM, pA, { titulo: 'Profesional', para: 'Hasta 8 personas por sucursal', rec: true, lista: ['Todo Brillo', 'Comisiones, evaluaciones e inventario', 'Agenda de citas por sucursal', `Sucursal adicional: ${pM?.sucursal ? `${precio(pM.sucursal)} al mes` : '$399 MXN al mes'}`, `Persona adicional (arriba de 8 por sucursal): ${per} al mes`] })}
+    ${tarjeta(qM, qA, { titulo: 'Brillo + Vuelve', para: 'Por sucursal · como Oleynick Center', lista: ['Brillo Profesional con agenda de citas', 'Tarjeta de lealtad Vuelve', 'Hasta 8 personas por sucursal', 'Una sola suscripción y un solo cobro'] })}
   </div>
-  <p class="bl-nota" style="text-align:center">¿Más de una sucursal? Elige Profesional y suma cada sucursal adicional al comprar. <a href="${esc(nuevo)}">O empieza tu prueba gratis</a>, sin tarjeta.</p>
+  <div class="bl-crece"><h3>Así crece tu precio</h3><ul>
+    <li><b>Más sucursales</b><span>Profesional: ${pM?.sucursal ? precio(pM.sucursal) : '$399 MXN'} al mes por cada una, con su propio equipo de 8. Paquete Brillo + Vuelve: ${qM ? precio(qM.prod) : '$999 MXN'} por sucursal.</span></li>
+    <li><b>Más personas</b><span>Cada sucursal trae 8. Si tu equipo pasa de ahí, ${per} al mes por persona, en Profesional y en el paquete.</span></li>
+    <li><b>Básico</b><span>1 sucursal y 3 personas. Para crecer, te pasas a Profesional y todo sigue igual.</span></li>
+  </ul></div>
+  <p class="bl-nota" style="text-align:center">Lo eliges al comprar y lo cambias cuando quieras desde Brillo › Cuenta. <a href="${esc(nuevo)}">O empieza tu prueba gratis</a>, sin tarjeta.</p>
 </div></section>
 
 ${planes.length ? seccionCompra({ titulo: 'Suscríbete a Brillo', intro: `¿Aún no lo pruebas? <a href="${esc(nuevo)}">Empieza gratis 7 días</a>, sin tarjeta. Si ya lo estás probando, suscríbete con el mismo correo y tu salón sigue tal cual.`,
-  pasos: [['Eliges tu plan', 'Básico, Profesional o el paquete, mensual o anual, y tus sucursales.'], ['Pagas con tarjeta', 'Se renueva solo; lo cancelas cuando quieras.'], ['Te llega tu acceso por correo', 'Con el mismo correo de tu prueba, todo sigue igual.']],
+  pasos: [['Eliges tu plan', 'Básico, Profesional o el paquete, mensual o anual, tus sucursales y tus personas.'], ['Pagas con tarjeta', 'Se renueva solo; lo cancelas cuando quieras.'], ['Te llega tu acceso por correo', 'Con el mismo correo de tu prueba, todo sigue igual.']],
   garantias: ['Pago seguro con Stripe: nunca vemos tu tarjeta', 'Sin contratos ni permanencia', 'Soporte de personas por correo y WhatsApp'],
   form: `<form class="t-form t-compra" id="form-brillo" method="post" action="/api/checkout" novalidate${attrPlanesCarrito(planes.map(x => x.prod))}>
     ${code ? `<input type="hidden" name="ref" value="${esc(code)}">` : ''}
     <div class="t-campo"><label for="slug">Plan</label><select id="slug" name="slug">${planes.map(x => `<option value="${esc(x.slug)}"${elegido === x.slug ? ' selected' : ''}>${x.nombre} · ${x.periodo} · ${precio(x.prod)} ${x.cada}${x.nota ? ` (${x.nota})` : ''}</option>`).join('')}</select></div>
-    <div class="t-campo" id="campo-sucursales"><label for="sucursales">Sucursales adicionales</label><input id="sucursales" name="sucursales" type="number" inputmode="numeric" min="0" max="${MAX_SUCURSALES}" value="${sucursales}"><small class="t-ayuda">Tu plan incluye 1 sucursal. Cada una de más se suma a tu plan; puedes cambiarlo después desde Brillo › Cuenta.</small></div>
+    <div class="t-campo" id="campo-sucursales"><label for="sucursales">Sucursales adicionales</label><input id="sucursales" name="sucursales" type="number" inputmode="numeric" min="0" max="${MAX_SUCURSALES}" value="${sucursales}"><small class="t-ayuda">Tu plan incluye 1 sucursal. Cada una de más se suma a tu plan con su propio equipo de 8; puedes cambiarlo después desde Brillo › Cuenta.</small></div>
+    <div class="t-campo" id="campo-personas"><label for="personas">Personas adicionales</label><input id="personas" name="personas" type="number" inputmode="numeric" min="0" max="${MAX_PERSONAS}" value="${personas}"><small class="t-ayuda">Solo si tu equipo pasa de 8 personas por sucursal (sin contarte a ti). ${per} al mes cada una.</small></div>
     <div class="t-campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></div>
     <div class="t-campo"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" value="${esc(correo)}"><small class="t-ayuda">Usa el mismo correo de tu salón en Brillo para que todo siga igual.</small></div>
     <p class="bl-total">Pagas hoy <b id="bl-total">${precio(de(elegido)?.prod || planes[0].prod)}</b> <span id="bl-cada"></span></p>
@@ -190,25 +196,28 @@ const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('bl')}
 .bl-precio{margin:6px 0 0}.bl-precio b{font-size:34px;letter-spacing:-.04em}.bl-precio small{color:var(--fg-2)}.bl-anual{margin:0;font-size:14px;color:var(--fg-2)}
 .bl-plan ul{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:8px}
 .bl-total{font-size:16px;margin:4px 0 12px}.bl-total b{font-size:22px}
+.bl-crece{max-width:760px;margin:28px auto 0;background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:22px 24px}.bl-crece h3{margin:0 0 10px;font-size:18px}
+.bl-crece ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.bl-crece li{display:grid;grid-template-columns:130px 1fr;gap:12px;font-size:15px;line-height:1.5;padding-top:10px;border-top:1px solid var(--line)}.bl-crece li:first-child{border-top:0;padding-top:0}.bl-crece li span{color:var(--fg-2)}
+@media(max-width:560px){.bl-crece li{grid-template-columns:1fr;gap:2px}}
 `;
 
 const SCRIPT = `(function(){
   var f=document.getElementById('form-brillo'); if(!f||!window.fetch) return;
   var P={}; try{ P=JSON.parse(document.getElementById('bl-precios').textContent); }catch(e){}
-  var tot=document.getElementById('bl-total'), cada=document.getElementById('bl-cada'), cs=document.getElementById('campo-sucursales');
+  var tot=document.getElementById('bl-total'), cada=document.getElementById('bl-cada'), cs=document.getElementById('campo-sucursales'), cp=document.getElementById('campo-personas');
   function num(el,min,max){ return Math.min(max,Math.max(min,parseInt(el.value,10)||min)); }
   function fmt(c){ return '$'+(c/100).toLocaleString('es-MX',{maximumFractionDigits:2})+' MXN'; }
-  function pinta(){ var x=P[f.slug.value]; if(!x) return; cs.hidden=!!x.paquete||!x.s;
-    var t=x.p+(x.paquete?0:(x.s||0)*num(f.sucursales,0,20));
+  function pinta(){ var x=P[f.slug.value]; if(!x) return; cs.hidden=!x.s; cp.hidden=!x.e;
+    var t=x.p+(x.s||0)*num(f.sucursales,0,20)+(x.e||0)*num(f.personas,0,50);
     if(window.VD&&VD.frase){ var fr=VD.frase(t,x.cada); tot.textContent=fr.hoy; cada.textContent=fr.luego; } else { tot.textContent=fmt(t); cada.textContent=x.cada; } }
-  document.addEventListener('vorka:descuento',pinta); f.slug.addEventListener('change',pinta); f.sucursales.addEventListener('input',pinta); pinta();
+  document.addEventListener('vorka:descuento',pinta); f.slug.addEventListener('change',pinta); f.sucursales.addEventListener('input',pinta); f.personas.addEventListener('input',pinta); pinta();
   document.querySelectorAll('[data-plan]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); f.slug.value=a.dataset.plan; pinta(); document.getElementById('comprar').scrollIntoView({behavior:'smooth'}); setTimeout(function(){ f.nombre.focus({preventScroll:true}); },500); }); });
   var err=document.getElementById('error-compra'), btn=document.getElementById('btn-compra'), txt=btn.innerHTML;
   function mostrar(m){ err.textContent=m; err.hidden=false; btn.disabled=false; btn.innerHTML=txt; }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var x=P[f.slug.value]||{};
-    var d={ slug:f.slug.value, sucursales:x.paquete?0:num(f.sucursales,0,20), nombre:f.nombre.value, email:f.email.value.trim(), terminos:!!f.terminos.checked }; if(f.ref) d.ref=f.ref.value; if(f.codigo&&f.codigo.value) d.codigo=f.codigo.value.trim();
+    var d={ slug:f.slug.value, sucursales:x.s?num(f.sucursales,0,20):0, profesionales:1+(x.e?num(f.personas,0,50):0), nombre:f.nombre.value, email:f.email.value.trim(), terminos:!!f.terminos.checked }; if(f.ref) d.ref=f.ref.value; if(f.codigo&&f.codigo.value) d.codigo=f.codigo.value.trim();
     if(!d.nombre||d.nombre.trim().length<2){ f.nombre.focus(); return mostrar('Escribe tu nombre.'); }
     if(!f.email.checkValidity()||!d.email){ f.email.focus(); return mostrar('Escribe un correo válido.'); }
     if(!d.terminos) return mostrar('Debes aceptar los términos, las condiciones y el aviso de privacidad.');

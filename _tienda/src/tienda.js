@@ -695,7 +695,7 @@ export async function paginaProducto(env, req, url, slug) {
   }
   // Negocio Completo (se guarda como paquete Agenda + Vuelve) tiene su propia página
   if (p?.contenido?.acceso?.pagina) return new Response(null, { status: 301, headers: { location: p.contenido.acceso.ruta || '/tienda/', 'cache-control': 'public, max-age=3600' } });
-  // Brillo y su paquete con Vuelve y Agenda: planes y sucursales en su página única
+  // Brillo y su paquete con Vuelve: planes y sucursales en su página única
   if (['brillo', 'brillo-paquete'].includes(p?.contenido?.acceso?.app)) {
     const q = new URLSearchParams(url.search); q.set('plan', p.slug);
     return new Response(null, { status: 301, headers: { location: `/tienda/brillo/?${q}#comprar`, 'cache-control': 'public, max-age=3600' } });
