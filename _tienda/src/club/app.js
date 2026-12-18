@@ -25,6 +25,13 @@ import { TEMPORADA_INICIO, temporadaPorId, temporadaAbiertas, siguienteTemporada
 import { BASE, I, documento, manifiesto, serviceWorker, iniciales } from './vista.js';
 
 export const PUNTOS_NUMEROS = 20;
+// Cada número como pregunta sencilla (para quien no se lleva con la tecnología)
+const PREGUNTAS = {
+  mensajes: ['¿Cuántas personas nuevas te escribieron?', 'Gente que nunca te había escrito, por WhatsApp, Instagram o Facebook.'],
+  ventas: ['¿Cuántas ventas hiciste?', 'Cada pedido o cliente que te pagó cuenta como una.'],
+  regresaron: ['¿Cuántos clientes volvieron a comprarte?', 'Personas que ya te habían comprado antes.'],
+  resenas: ['¿Cuántas reseñas nuevas te dejaron en Google?', 'Las ves en tu perfil de Google Maps. Si no tienes perfil, deja 0.'],
+};
 const METRICAS = [['mensajes', 'Mensajes nuevos', 'Personas que te escribieron por primera vez'], ['ventas', 'Ventas', 'Cuántas ventas cerraste'], ['regresaron', 'Regresaron', 'Clientes que ya te habían comprado'], ['resenas', 'Reseñas', 'Reseñas nuevas en Google']];
 
 const APP = 'club', COOKIE = 'vk_club', DIAS = 30, CODIGO_MIN = 15, CODIGO_INTENTOS = 5, MAX_FOTO = 8e6, MAX_PUSH = 5;
@@ -363,7 +370,7 @@ async function paginaRuta(env, email, ahora) {
   const basicas = ETAPAS.map(et => {
     const ms = MISIONES.map((m, i) => [m, i]).filter(([m]) => m.etapa === et.id);
     const listas = ms.filter(([m]) => e.hechas.has(m.id)).length;
-    return `<section class="etapa"><div class="etapa-c"><div><h2>${esc(et.nombre)}</h2><p>${esc(et.frase)}</p></div><span class="etapa-barra" role="img" aria-label="${listas} de ${ms.length}"><i style="width:${pct(listas, ms.length)}%"></i></span></div>
+    return `<section class="etapa"><div class="etapa-c"><div><h2>${esc(et.nombre)}</h2><p>${esc(et.frase)}</p></div><span class="etapa-av"><b>${listas}/${ms.length}</b><span class="etapa-barra" role="img" aria-label="${listas} de ${ms.length}"><i style="width:${pct(listas, ms.length)}%"></i></span></span></div>
       <div class="camino">${ms.map(([m, i]) => paso(m, m.id, e.abierta(i), e.abreEn(i), m === e.sigFund ? 'Te toca' : '')).join('')}</div></section>`;
   }).join('');
   const tituloBasico = `<div class="sec-t" style="margin-top:30px"><h2>Lo básico</h2></div><p class="nota" style="margin:-6px 2px 0">Doce misiones que todo negocio necesita, una cada lunes desde que entraste.</p>`;
@@ -372,13 +379,16 @@ async function paginaRuta(env, email, ahora) {
   const total = MISIONES.length + e.temporada.length, hechas = e.misionesHechas;
   const cuerpo = `<div class="entra">
   <div><h1 class="pag-t">Tu <b>ruta</b></h1><p class="pag-s">Una misión semanal de menos de una hora. Cada una te deja algo que vende: no se acumulan, se abren contando desde que entraste.</p></div>
-  <div class="card" style="margin-top:18px">
-    <div class="card-t"><span class="ico">${I.ruta}</span>Así funciona cada misión</div>
-    ${flujo(-1)}
-    <p class="nota">Sin foto no hay puntos. Vorka revisa las pruebas: si una no corresponde a la misión, se queda en cero y no cuenta para el negocio del mes.</p>
-    <div class="kpis"><div class="kpi"><b>${hechas}</b><span>misiones hechas</span></div><div class="kpi"><b>${pct(hechas, total)}%</b><span>de lo abierto hasta hoy</span></div></div>
+  <div class="g2 ruta-g">
+    <div class="col">${tempo}${tituloBasico}${basicas}</div>
+    <div class="col pega"><div class="card" style="margin-top:26px">
+      <div class="card-t"><span class="ico">${I.ruta}</span>Así funciona cada misión</div>
+      ${flujo(-1)}
+      <p class="nota">Sin foto no hay puntos. Vorka revisa las pruebas: si una no corresponde a la misión, se queda en cero y no cuenta para el negocio del mes.</p>
+      <div class="kpis"><div class="kpi"><b>${hechas}</b><span>misiones hechas</span></div><div class="kpi"><b>${pct(hechas, total)}%</b><span>de lo abierto hasta hoy</span></div></div>
+      ${e.sig ? `<a class="btn ancho" style="margin-top:14px;width:100%" href="${BASE}/mision/${e.sig.id}/">Ir a mi misión ${I.flecha}</a>` : ''}
+    </div></div>
   </div>
-  <div class="g2" style="margin-top:6px"><div class="col">${tempo}${tituloBasico}${basicas}</div></div>
 </div>`;
   return app(env, email, { titulo: 'Tu ruta', tab: 'ruta', nombre: e.perfil?.nombre, cuerpo });
 }
@@ -417,6 +427,7 @@ async function paginaMision(env, email, d, url) {
         <button class="btn ${hecha ? '' : 'btn-ok '}ancho" type="submit" style="margin-top:14px">${hecha ? 'Guardar cambios' : `${I.check}Marcar como hecha`}</button>
         <p class="nota" style="margin-top:10px;text-align:center">${hecha ? `${hecha.puntos} puntos · ${esc(diaMes(Date.parse(hecha.hecho_at)))}` : `${PUNTOS_MISION} puntos${d.aTiempo ? ` · +${PUNTOS_A_TIEMPO} si la terminas antes del ${esc(fecha(d.hastaATiempo))}` : ''}`}</p>
       </form>
+      ${/catalogo/.test(mi.id) ? tarjetaVende() : ''}
       <div class="card"><div class="card-t"><span class="ico">${I.revisar}</span>Cómo revisamos</div><p class="nota" style="margin-top:8px">Vorka mira cada prueba. Si la foto no tiene que ver con la misión, los puntos se quitan y no cuenta para la tabla ni para el negocio del mes. Solo tú y Vorka ven tu foto.</p></div>
       ${d.sig ? `<a class="card liga" style="justify-content:space-between;width:100%" href="${BASE}/mision/${d.sig.id}/">Siguiente: ${esc(d.sig.titulo)} ${I.flecha}</a>` : ''}
     </div>
@@ -424,6 +435,14 @@ async function paginaMision(env, email, d, url) {
 </div>`;
   return app(env, email, { titulo: mi.titulo, tab: 'ruta', nombre: perfil?.nombre, cuerpo });
 }
+
+// Vende con 50 % para miembros (código CLUB50: solo vale con el correo de un miembro vigente, migración 0130)
+export const CODIGO_VENDE = 'CLUB50';
+const tarjetaVende = () => `<div class="card beneficio"><div class="card-t"><span class="ico">${I.regalo}</span>¿No tienes catálogo? Usa Vende</div>
+  <p class="nota" style="margin:8px 0 12px">Vende es la app de Vorka para tener tus productos con foto y precio en una liga que mandas por WhatsApp, recibir pedidos y llevar tus piezas. Puedes empezar gratis.</p>
+  <div class="beneficio-p"><b>50 %</b><span>en Vende Pro (sin límites) los primeros 12 meses del plan mensual, por ser del club</span></div>
+  <p class="nota" style="margin:10px 0 14px">Se valida con tu cuenta: usa en Vende y al pagar el mismo correo con el que entras al club. El código ${CODIGO_VENDE} ya va puesto.</p>
+  <a class="btn ancho" style="width:100%" href="/tienda/vende/?plan=vende-mensual&amp;cupon=${CODIGO_VENDE}#comprar">Ver Vende con 50 % ${I.flecha}</a></div>`;
 
 // Foto de prueba → R2 (privada). Devuelve { key } o { error }
 async function subirFoto(env, email, f, clave) {
@@ -501,27 +520,37 @@ async function paginaNumeros(env, email, url, ahora) {
     return `<div class="card graf"><h3>${esc(t)}</h3><p class="n">${fmt(act[k])} <small>en ${esc(nombreMes(act.mes))}</small></p><p class="nota">${esc(cambio(act, ant, k) || d)}</p>
       <div class="barras" role="img" aria-label="${esc(`${t} por mes: ${meses.map(m => `${nombreMes(m.mes)} ${m[k]}`).join(', ')}`)}">${meses.map(m => `<div><i style="height:${Math.max(3, Math.round(100 * m[k] / max))}%"${m === act ? ' class="hoy"' : ''}></i><span>${esc(nombreMes(m.mes).slice(0, 3))}</span></div>`).join('')}</div></div>`;
   }).join('');
+  // El mes en una frase: lo primero que entiende cualquiera
+  const frase = act.semanas ? `En ${esc(nombreMes(act.mes))} llevas <b>${fmt(act.mensajes)}</b> ${act.mensajes === 1 ? 'persona nueva' : 'personas nuevas'} que te escribieron y <b>${fmt(act.ventas)}</b> ${act.ventas === 1 ? 'venta' : 'ventas'}${(() => { const c = cambioN(act, ant, 'ventas'); return c == null ? '.' : c >= 0 ? `: <b class="sube">${c} % más</b> por semana que el mes pasado.` : `: <b class="baja">${Math.abs(c)} % menos</b> por semana que el mes pasado.`; })()}`
+    : 'Todavía no anotas ningún número. Empieza con esta semana: es un minuto.';
   const msj = { puntos: `Guardamos tus números y sumaste ${PUNTOS_NUMEROS} puntos.`, guardado: 'Guardamos tus números.', sinfoto: `Guardamos tus números. Para sumar los ${PUNTOS_NUMEROS} puntos, sube una foto de prueba.`, ceros: 'Guardamos tus números. Una semana en ceros no suma puntos.' }[url.searchParams.get('ok')];
   const err = { grande: 'La foto pesa más de 8 MB. Toma una captura más ligera.', tipo: 'Ese archivo no es una foto.' }[url.searchParams.get('error')];
+  const lun = msDeSemana(pedida);
   const cuerpo = `<div class="entra">
-  <div><h1 class="pag-t">Tus <b>números</b></h1><p class="pag-s">Un minuto cada semana. Así ves, mes contra mes, cuánto está creciendo tu negocio.</p></div>
+  <div><h1 class="pag-t">Tus <b>números</b></h1><p class="pag-s">Cuatro preguntas cada semana. Así sabes si tu negocio está creciendo y qué misión te funcionó.</p></div>
   ${msj ? `<p class="ok-msg" role="status" style="margin-top:16px">${I.check}${esc(msj)}</p>` : ''}
-  <div class="g2" style="margin-top:18px">
+  <div class="card" style="margin-top:18px">
+    <ol class="flujo"><li class="hecho"><i>${I.numeros}</i>Contestas 4 preguntas</li><li class="hecho"><i>${I.camara}</i>Subes una foto</li><li class="hecho"><i>${I.estrella}</i>Sumas ${PUNTOS_NUMEROS} puntos</li><li class="ahora"><i>${I.ojo}</i>Ves si creces</li></ol>
+    <p class="frase">${frase}</p>
+  </div>
+  <div class="g2" style="margin-top:12px">
     <form class="card" id="anotar" method="post" enctype="multipart/form-data">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <nav class="seg" aria-label="Semana">${semanas.map((x, i) => `<a href="?semana=${x}#anotar"${x === pedida ? ' aria-current="true"' : ''}>${i ? 'La pasada' : 'Esta semana'}</a>`).join('')}</nav>
         ${sumo ? chipRevision(sumo) : `<span class="chip gris">+${PUNTOS_NUMEROS} con foto</span>`}
       </div>
-      <p class="nota" style="margin:12px 0 14px">Semana del ${esc(diaMes(msDeSemana(pedida)))}</p><input type="hidden" name="semana" value="${pedida}">
-      <div class="metricas">${METRICAS.map(([k, t, d]) => `<div class="contador"><div><label for="n-${k}">${esc(t)}</label><small>${esc(d)}</small></div>
-        <div class="mm"><button type="button" data-mm="n-${k}" data-menos aria-label="Uno menos">${I.menos}</button><input class="in" id="n-${k}" name="${k}" type="number" inputmode="numeric" min="0" max="100000" value="${fila[k] ?? 0}"><button type="button" data-mm="n-${k}" aria-label="Uno más">${I.mas}</button></div></div>`).join('')}</div>
-      <div class="campo" style="margin-top:16px"><span class="lab">Foto de prueba</span><span class="ayuda">Captura de tus chats, tu libreta de ventas o tus reseñas. Solo tú y Vorka la ven.</span>
-        <label class="foto${fila.foto ? ' lista' : ''}"><input type="file" name="foto" accept="image/*" data-foto>
-          <span class="vista">${fila.foto ? `<img alt="Tu foto de prueba" src="${BASE}/foto/?k=${encodeURIComponent(fila.foto)}"><small>Toca para cambiarla.</small>` : `<span class="ico">${I.camara}</span><b>Sube tu foto o captura</b><small>Sin foto se guardan, pero no suman puntos</small>`}</span></label></div>
+      <p class="nota" style="margin:12px 2px 14px">Del lunes ${esc(diaMes(lun))} al domingo ${esc(diaMes(lun + 6 * 864e5))}</p><input type="hidden" name="semana" value="${pedida}">
+      <ol class="preguntas">${METRICAS.map(([k]) => `<li class="pregunta"><div class="pregunta-t"><i aria-hidden="true"></i><div><label for="n-${k}">${esc(PREGUNTAS[k][0])}</label><small>${esc(PREGUNTAS[k][1])}</small></div></div>
+        <div class="mm grande"><button type="button" data-mm="n-${k}" data-menos aria-label="Uno menos">${I.menos}</button><input class="in" id="n-${k}" name="${k}" type="number" inputmode="numeric" min="0" max="100000" value="${fila[k] ?? 0}"><button type="button" data-mm="n-${k}" aria-label="Uno más">${I.mas}</button></div></li>`).join('')}
+        <li class="pregunta"><div class="pregunta-t"><i aria-hidden="true"></i><div><span class="lab">Sube una foto que lo compruebe</span><small>Una captura de tus chats, tu libreta de ventas o tus reseñas. Solo tú y Vorka la ven.</small></div></div>
+          <label class="foto${fila.foto ? ' lista' : ''}" style="margin-top:12px"><input type="file" name="foto" accept="image/*" data-foto>
+            <span class="vista">${fila.foto ? `<img alt="Tu foto de prueba" src="${BASE}/foto/?k=${encodeURIComponent(fila.foto)}"><small>Toca para cambiarla.</small>` : `<span class="ico">${I.camara}</span><b>Toca para subir tu foto</b><small>Sin foto se guardan, pero no suman puntos</small>`}</span></label></li>
+      </ol>
       ${err ? `<p class="err" role="alert" style="margin-top:12px">${esc(err)}</p>` : ''}
-      <button class="btn ancho" type="submit" style="margin-top:16px">Guardar mis números</button>
+      <button class="btn ancho" type="submit" style="margin-top:16px">${I.check}Guardar mis números</button>
     </form>
     <div class="col">
+      <div class="sec-t" style="margin-top:4px"><h2>Cómo vas, mes por mes</h2></div>
       <div class="grafs">${graficas}</div>
       <p class="nota">Solo tú ves tus números. Entre más exactos, más te dicen.</p>
     </div>
@@ -568,6 +597,7 @@ async function paginaTabla(env, email, url, ahora) {
   const top = tabla.slice(0, 3), resto = tabla.slice(3);
   const podio = top.length ? `<div class="podio">${[1, 0, 2].map(i => top[i] ? `<div class="p${i + 1}"><span class="av">${esc(iniciales(top[i].nombre))}</span><b>${esc(top[i].nombre)}</b><small>${esc(top[i].negocio || '')}</small><span class="base">${fmt(top[i].puntos)}</span></div>` : '<div></div>').join('')}</div>` : '';
   const yoDentro = tabla.some(t => t.email === email);
+  const mis1 = (await primerosLugares(env, ahora)).get(email) || 0;
   const cuerpo = `<div class="entra">
   <div><h1 class="pag-t">La <b>tabla</b></h1><p class="pag-s">${mes ? `Se cierra el último día de ${esc(nombreMes(desde))}. El primer lugar elige su premio.` : 'Se reinicia cada lunes. Cualquiera puede ganar la semana.'}</p></div>
   <nav class="seg" aria-label="Periodo" style="margin-top:16px"><a href="?ver=semana"${mes ? '' : ' aria-current="true"'}>Esta semana</a><a href="?ver=mes"${mes ? ' aria-current="true"' : ''}>${esc(nombreMes(inicioMes(ahora)).replace(/^./, c => c.toUpperCase()))}</a></nav>
@@ -579,7 +609,10 @@ async function paginaTabla(env, email, url, ahora) {
     <div class="col">
       <div class="card"><div class="card-t"><span class="ico">${I.tabla}</span>Cómo se gana el negocio del mes</div>
         <ol class="flujo" style="margin-bottom:6px"><li class="hecho"><i>${I.estrella}</i>Sumas puntos</li><li class="hecho"><i>${I.camara}</i>Con tu foto</li><li class="hecho"><i>${I.revisar}</i>Vorka revisa</li><li class="ahora"><i>${I.regalo}</i>Eliges premio</li></ol>
-        <p class="nota">Solo cuentan las pruebas revisadas. El primer lugar del mes elige: una revisión en vivo de su negocio con Brandon o un mes gratis de Vuelve.</p></div>
+        <p class="nota">Solo cuentan las pruebas revisadas. El primer lugar del mes elige: una revisión en vivo de su negocio en la clase del mes o un mes gratis de Vuelve.</p></div>
+      <div class="card"><div class="card-t"><span class="ico">${I.libro}</span>Tu negocio en la revista</div>
+        <p class="nota" style="margin:8px 0 12px">Con tres meses en primer lugar, seguidos o no, publicamos una nota sobre tu negocio en la revista de Vorka.</p>
+        <div class="revista" role="img" aria-label="${Math.min(3, mis1)} de 3 meses en primer lugar">${[0, 1, 2].map(i => `<i class="${i < mis1 ? 'si' : ''}">${I.estrella}</i>`).join('')}<span>${mis1 >= 3 ? '¡Ya ganaste tu nota! Te escribimos para hacerla.' : `Llevas ${mis1} de 3`}</span></div></div>
       ${ganadores.length ? `<div class="card"><div class="card-t"><span class="ico">${I.regalo}</span>Ganaron ${esc(nombreMes(inicioMes(ahora, -1)))}</div><ol class="lista" style="margin-top:8px">${ganadores.map((g, i) => filaLista(g, i, email)).join('')}</ol></div>` : ''}
     </div>
   </div>
@@ -587,6 +620,26 @@ async function paginaTabla(env, email, url, ahora) {
   <div class="premios">${premiosHtml()}</div>
 </div>`;
   return app(env, email, { titulo: 'La tabla', tab: 'tabla', nombre: perfil?.nombre, cuerpo });
+}
+
+// Cuántos meses cerrados ganó cada quien (primer lugar de la tabla del mes; empate: quien llegó primero)
+export async function primerosLugares(env, ahora = Date.now()) {
+  const filas = await all(env, `SELECT a.email, a.puntos, a.hecho_at FROM club_avance a JOIN club_perfiles p ON p.email = a.email
+    WHERE a.puntos > 0 AND a.hecho_at < ? AND p.en_tabla = 1 AND COALESCE(p.nombre, '') <> ''`, new Date(inicioMes(ahora)).toISOString());
+  const meses = new Map();
+  for (const f of filas) {
+    const m = inicioMes(Date.parse(f.hecho_at));
+    if (!meses.has(m)) meses.set(m, new Map());
+    const x = meses.get(m).get(f.email) || { p: 0, primero: f.hecho_at };
+    x.p += f.puntos; if (f.hecho_at < x.primero) x.primero = f.hecho_at;
+    meses.get(m).set(f.email, x);
+  }
+  const ganados = new Map();
+  for (const tabla of meses.values()) {
+    const [g] = [...tabla.entries()].sort((a, b) => b[1].p - a[1].p || (a[1].primero < b[1].primero ? -1 : 1));
+    if (g) ganados.set(g[0], (ganados.get(g[0]) || 0) + 1);
+  }
+  return ganados;
 }
 
 // ---------- perfil ----------
@@ -619,6 +672,7 @@ async function paginaPerfil(env, email, url) {
       <div class="card"><div class="card-t"><span class="ico">${I.campana}</span>Avisos y app</div>
         <div data-avisos-caja style="margin-top:14px"><label class="interruptor"><span><b>Avisos en este celular</b><small data-avisos-texto>Te avisamos cuando abra tu misión semanal.</small></span><input type="checkbox" data-avisos></label></div>
         <div data-instalar-caja style="margin-top:10px"><div class="config"><span class="ico">${I.instalar}</span><div><b>Tenla como app</b><span data-ios hidden>En Safari toca Compartir y luego "Agregar a inicio".</span><span>Con su ícono en tu pantalla de inicio.</span></div><button class="btn2" type="button" data-instalar>Instalar</button></div></div></div>
+      ${tarjetaVende()}
       <div class="card"><div class="card-t"><span class="ico">${I.tarjeta}</span>Tu suscripción</div><p class="nota" style="margin:8px 0 14px">Tu tarjeta, tus cobros o cancelar.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn2" href="/tienda/suscripcion">Ver mi suscripción</a><a class="btn2" href="${BASE}/salir/">${I.salir}Salir</a></div></div>
     </div>
@@ -664,8 +718,9 @@ async function paginaRevisar(env, email, url) {
             ${f.revision !== 1 ? `<button class="btn2" name="accion" value="bien">${I.check}Está bien</button>` : ''}${f.revision !== -1 ? '<button class="btn2" name="accion" value="no">No corresponde</button>' : ''}</form></div></div></div>`).join('') || '<p class="nota">Todavía no hay pruebas.</p>'}</div>`;
   } else {
     const ms = await all(env, 'SELECT email, nombre, negocio, giro, telefono, en_grupo, creado_at FROM club_perfiles ORDER BY (telefono IS NOT NULL AND en_grupo = 0) DESC, creado_at DESC LIMIT 300');
+    const ganados = await primerosLugares(env);
     cuerpoV = `<p class="nota" style="margin:12px 0">${ms.filter(m => m.telefono && !m.en_grupo).length} por agregar al grupo.</p><ol class="lista">${ms.map(m => `<li><span class="pos">${m.en_grupo ? `<span style="color:var(--ok)">${I.check}</span>` : ''}</span><span class="av">${esc(iniciales(m.nombre || m.email))}</span>
-      <span><b>${esc(m.nombre || correoOculto(m.email))}</b><small>${esc([m.negocio, m.giro].filter(Boolean).join(' · ') || 'Sin perfil')}${m.telefono ? ` · <a class="liga" href="https://wa.me/52${esc(m.telefono)}" target="_blank" rel="noopener">${esc(telBonito(m.telefono))}</a>` : ' · sin WhatsApp'}</small></span>
+      <span><b>${esc(m.nombre || correoOculto(m.email))}</b><small>${esc([m.negocio, m.giro].filter(Boolean).join(' · ') || 'Sin perfil')}${m.telefono ? ` · <a class="liga" href="https://wa.me/52${esc(m.telefono)}" target="_blank" rel="noopener">${esc(telBonito(m.telefono))}</a>` : ' · sin WhatsApp'}${ganados.get(m.email) ? ` · <span class="marca-alerta">1.er lugar ${ganados.get(m.email)} ${ganados.get(m.email) === 1 ? 'mes' : 'meses'}${ganados.get(m.email) >= 3 ? ': le toca su nota en la revista' : ''}</span>` : ''}</small></span>
       ${m.telefono ? `<form method="post"><input type="hidden" name="email" value="${esc(m.email)}"><button class="btn2" style="min-height:36px;font-size:13.5px" name="accion" value="${m.en_grupo ? 'fuera' : 'grupo'}">${m.en_grupo ? 'Quitar' : 'Ya lo agregué'}</button></form>` : '<span></span>'}</li>`).join('')}</ol>`;
   }
   const cuerpo = `<div class="entra"><div><h1 class="pag-t"><b>Revisar</b></h1><p class="pag-s">Solo lo ve Vorka.</p></div>

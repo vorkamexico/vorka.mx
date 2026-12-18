@@ -93,6 +93,12 @@ export async function evaluarCodigo(env, codigo, { sus = null, ahora = new Date(
   if (!f.activo || (f.hasta && ahora >= fin(f.hasta)) || (f.max_usos != null && f.usos >= f.max_usos))
     return no(`El código ${c} ya no está vigente.`);
   if (f.desde && ahora < inicio(f.desde)) return no(`El código ${c} todavía no está vigente.`);
+  // solo_club (migración 0130): solo para quien tiene el Club Negocio Lleno vigente con ese correo (se revisa al pagar, con su correo)
+  if (f.solo_club && email) {
+    const { suscripcionApp } = await import('./suscripciones.js');
+    if (!(await suscripcionApp(env, String(email).trim().toLowerCase(), 'club'))?.vigente)
+      return no(`${c} es solo para miembros del Club Negocio Lleno. Usa el mismo correo con el que entras al club.`);
+  }
   if (f.solo_mensual && sus?.intervalo !== 'month')
     return no(`${c} solo aplica en planes mensuales (Vuelve, Agenda, Agenda + Vuelve, Vende Pro y Cuentas)${sus ? ', no en el anual' : ''}.`);
   // sus_apps (migración 0090): en suscripciones solo en esas apps; los pagos únicos no cambian

@@ -50,7 +50,7 @@ const FAQ = [
   ['¿Y si entro a mitad de año?', 'Empiezas desde el principio, a tu ritmo: tu ruta cuenta desde el día que entras, no importa el mes. Además ves la misión de la temporada que esté corriendo, y la tabla del mes empieza en cero cada mes, así que puedes ser negocio del mes desde tu primer mes.'],
   ['¿Es un curso grabado?', 'Es una ruta de misiones para hacer en tu negocio, no videos largos. Cada semana haces una tarea concreta, la marcas como hecha y sumas puntos. Una vez al mes hay clase en vivo, y queda grabada.'],
   ['¿Se acaba en algún momento?', 'No. Cada lunes hay misión semanal, todo el año. Después de lo básico, las misiones van con el calendario de ventas de México, como el 10 de mayo, el regreso a clases, el Buen Fin y Navidad, para que llegues preparado a cada fecha fuerte.'],
-  ['¿Para qué sirven los puntos?', 'Lo que de verdad ganas es la tarea hecha: cada misión deja algo funcionando en tu negocio. Los puntos te dicen si vas al día, te suben de nivel y deciden al negocio del mes, que elige su premio: una revisión en vivo de su negocio con Brandon en la clase del mes o un mes gratis de Vuelve, la tarjeta de lealtad digital de Vorka. Además lo presentamos en el grupo y en las redes de Vorka Learn, si quiere.'],
+  ['¿Para qué sirven los puntos?', 'Lo que de verdad ganas es la tarea hecha: cada misión deja algo funcionando en tu negocio. Los puntos te dicen si vas al día, te suben de nivel y deciden al negocio del mes, que elige su premio: una revisión en vivo de su negocio en la clase del mes o un mes gratis de Vuelve, la tarjeta de lealtad digital de Vorka. Quien gana el primer lugar tres meses (seguidos o no) sale en una nota de la revista de Vorka. Además lo presentamos en el grupo y en las redes de Vorka Learn, si quiere.'],
   ['¿Cómo sé si me está funcionando?', 'Cada semana anotas en "Tus números" cuántos mensajes nuevos, ventas, clientes que regresaron y reseñas tuviste. La app te muestra la gráfica mes contra mes. Solo tú los ves.'],
   ['¿Qué pasa si me atraso?', 'Nada. Las misiones que ya se abrieron se quedan abiertas y las haces a tu ritmo. Si la haces en su semana ganas puntos extra para la tabla.'],
   ['¿Necesito saber de tecnología?', 'No. Todo se hace desde tu celular con WhatsApp Business, tu perfil de Google y la IA gratuita (ChatGPT, Gemini o Claude), paso a paso.'],
@@ -79,7 +79,7 @@ const FECHAS = [
 ];
 // Para qué sirven los puntos (landing y ruta)
 export const PREMIOS = [
-  ['Negocio del mes', 'Quien sume más puntos en el mes elige su premio: una revisión en vivo de su negocio con Brandon en la clase del mes (su WhatsApp, su perfil de Google y su catálogo) o un mes gratis de Vuelve, la tarjeta de lealtad digital de Vorka.'],
+  ['Negocio del mes', 'Quien sume más puntos en el mes elige su premio: una revisión en vivo de su negocio en la clase del mes (su WhatsApp, su perfil de Google y su catálogo) o un mes gratis de Vuelve, la tarjeta de lealtad digital de Vorka. Con tres meses en primer lugar, seguidos o no, una nota sobre su negocio en la revista de Vorka.'],
   ['Te damos a conocer', 'Presentamos al negocio del mes en el grupo del club y en las redes de Vorka Learn, si quiere, para que más gente lo conozca.'],
   ['Tu nivel', 'Te dice qué tanto ha cambiado tu negocio: de Arrancando a Ordenado, Te encuentran, Vendes más y Negocio Lleno. No tiene tope.'],
   ['Tu racha', 'Las semanas seguidas con tu misión hecha. Hacer un poco cada semana es lo que más se nota en tus ventas.'],
