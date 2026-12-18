@@ -389,6 +389,10 @@ const CSS = `
 .cl-m-pasos{margin:16px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 .cl-m-et{margin:18px 0 6px;font-weight:700;font-size:15px}
 .cl-mas{display:none}
+/* Modo oscuro: marco del celular visible, barras de ejemplo con contraste y ligas del formulario legibles */
+:root[data-tema="oscuro"] .cl-tel{box-shadow:0 0 0 1px rgba(195,208,236,.22),0 30px 60px -30px rgba(0,0,0,.9)}
+:root[data-tema="oscuro"] .cl-num-b i{background:rgba(157,178,220,.22)}:root[data-tema="oscuro"] .cl-num-b i.cl-hoy{background:#C8A45C}
+:root[data-tema="oscuro"] #form-club a,:root[data-tema="oscuro"] .cl-hero a{color:#E6CF96}
 /* Celular: lo largo se pliega detrás de «Ver…» (el texto sigue en la página para Google) */
 @media(max-width:719px){
   .cl-mas{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--cl-t);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
