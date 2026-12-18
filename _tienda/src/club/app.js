@@ -15,7 +15,7 @@ import { enviar, marco, P } from '../correo.js';
 import { FLECHA, CHECK } from '../marco.generado.js';
 import { suscripcionApp } from '../suscripciones.js';
 import { grupoClub, PREMIOS } from '../club.js';
-import { ETAPAS, MISIONES, ABRE, misionPorId, indiceDe, abreEn, abierta, aTiempo, PUNTOS_MISION, PUNTOS_A_TIEMPO, nivelDe } from './misiones.js';
+import { ETAPAS, MISIONES, ABRE, misionPorId, indiceDe, abreEn as abreEnBase, abierta as abiertaBase, aTiempo as aTiempoBase, inicioRuta, PUNTOS_MISION, PUNTOS_A_TIEMPO, nivelDe } from './misiones.js';
 import { TEMPORADA_INICIO, temporadaPorId, temporadaAbiertas, siguienteTemporada, abreTemporada, cicloDe, temporadaATiempo } from './temporada.js';
 
 export const PUNTOS_NUMEROS = 20;
@@ -68,7 +68,8 @@ export async function rutasClubApp(req, env, url) {
   if (m[1] === 'numeros' && metodo === 'GET') return paginaNumeros(env, email, url);
   if (m[1] === 'numeros' && metodo === 'POST') return guardarNumeros(req, env, email);
   if (m[2]) {
-    const d = misionDe(m[2]);
+    const { inicio } = await perfilConInicio(env, email);
+    const d = misionDe(m[2], Date.now(), inicio);
     if (!d) return null;
     if (metodo === 'POST') return marcarMision(req, env, email, d);
     if (metodo === 'GET') return paginaMision(env, email, d, url);
@@ -167,6 +168,12 @@ function sinSuscripcion(email) {
 // ---------- datos ----------
 const avanceDe = (env, email) => all(env, 'SELECT mision, prueba, puntos, a_tiempo, hecho_at FROM club_avance WHERE email = ?', email);
 const perfilDe = (env, email) => one(env, 'SELECT * FROM club_perfiles WHERE email = ?', email);
+// La primera vez que entra se guarda su perfil vacío: su creado_at es el día en que empieza su ruta
+async function perfilConInicio(env, email, ahora = Date.now()) {
+  await run(env, 'INSERT OR IGNORE INTO club_perfiles (email, creado_at) VALUES (?, ?)', email, new Date(ahora).toISOString());
+  const p = await perfilDe(env, email);
+  return { perfil: p, entro: Date.parse(p.creado_at), inicio: inicioRuta(Date.parse(p.creado_at)) };
+}
 
 // Lunes 00:00 de la semana de `ms` en la Ciudad de México (UTC−6, sin horario de verano desde 2022)
 export function lunesDe(ms) {
@@ -197,7 +204,8 @@ const tablaMes = (env, ahora = Date.now(), delta = 0, n = 10) => tablaEntre(env,
 const nombreMes = ms => fecha(ms + 864e5, { month: 'long' });
 
 // ---------- misiones: fundamentos (12, con fecha fija) y de temporada (una cada lunes, se repiten cada año) ----------
-function misionDe(id, ahora = Date.now()) {
+function misionDe(id, ahora = Date.now(), inicio = ABRE) {
+  const abreEn = i => abreEnBase(i, inicio), abierta = (i, a) => abiertaBase(i, a, inicio), aTiempo = (i, a) => aTiempoBase(i, a, inicio);
   const f = misionPorId(id);
   if (f) {
     const i = indiceDe(id), etapa = ETAPAS.find(e => e.id === f.etapa), sig = MISIONES[i + 1];
@@ -215,13 +223,15 @@ function misionDe(id, ahora = Date.now()) {
 
 // ---------- tu ruta ----------
 async function ruta(env, email, url, ahora = Date.now()) {
-  const [avance, perfil, tabla, tablaM, ganadores, nums] = await Promise.all([avanceDe(env, email), perfilDe(env, email), tablaSemana(env, ahora),
+  const { perfil, entro, inicio } = await perfilConInicio(env, email, ahora);
+  const abreEn = i => abreEnBase(i, inicio), abierta = (i, a) => abiertaBase(i, a, inicio);
+  const [avance, tabla, tablaM, ganadores, nums] = await Promise.all([avanceDe(env, email), tablaSemana(env, ahora),
     tablaMes(env, ahora), tablaMes(env, ahora, -1, 3), numerosDe(env, email)]);
   const hechas = new Map(avance.map(a => [a.mision, a]));
   const puntos = avance.reduce((s, a) => s + a.puntos, 0);
   const nivel = nivelDe(puntos), racha = rachaDe(avance.map(a => a.hecho_at), ahora);
   const hechasN = avance.filter(a => !a.mision.startsWith('numeros@')).length;
-  const temporada = temporadaAbiertas(ahora), semanaT = temporada[0] || null;
+  const temporada = temporadaAbiertas(ahora).filter(t => t.abre + 7 * 864e5 > entro), semanaT = temporada[0] || null;   // las de antes de que entrara no le tocan
   const sigFund = MISIONES.find((m, i) => !hechas.has(m.id) && abierta(i, ahora));
   const sig = (semanaT && !hechas.has(semanaT.clave) ? semanaT : null) || sigFund || temporada.find(t => !hechas.has(t.clave)) || null;
   const proxima = MISIONES.find((m, i) => !abierta(i, ahora));

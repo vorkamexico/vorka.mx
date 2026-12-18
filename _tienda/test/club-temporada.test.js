@@ -133,3 +133,30 @@ describe('Club: tus números y tabla del mes', () => {
     expect(h).toContain('Este mes empieza en cero');
   });
 });
+
+describe('Club: cada quien lleva su ruta', () => {
+  it('quien entra en junio empieza desde lo básico, una por semana desde su lunes, sin las misiones de temporada de antes', async () => {
+    const { inicioRuta, abierta, ABRE } = await import('../src/club/misiones.js');
+    expect(inicioRuta(Date.parse('2026-12-17T18:00:00Z'))).toBe(ABRE);                     // preventa: arranca el 11 de enero
+    expect(new Date(inicioRuta(Date.parse('2027-06-09T18:00:00Z'))).toISOString()).toBe('2027-06-07T06:00:00.000Z');
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(Date.parse('2027-06-09T18:00:00Z'));
+    APROBADAS.add('cuanto-ganas');   // temporada aprobada (para la prueba): abre el 7 de junio de 2027
+    const c = await entrar();
+    const ruta = await (await pedir('/learn/club/ruta/', { cookie: c })).text();
+    expect(ruta).toContain(`/learn/club/mision/${MISIONES[0].id}/`);
+    expect(ruta).toContain('Abre el 14 de junio');                                           // su segunda misión
+    expect(ruta).not.toContain('/learn/club/mision/dia-del-nino/');                          // abril ya no le toca
+    expect(ruta).toContain('/learn/club/mision/cuanto-ganas/');                             // la de esta semana sí
+    expect(await (await pedir(`/learn/club/mision/${MISIONES[1].id}/`, { cookie: c })).text()).toContain('Esta misión abre el');
+    vi.setSystemTime(Date.parse('2027-06-14T12:00:00Z'));
+    expect(await (await pedir(`/learn/club/mision/${MISIONES[1].id}/`, { cookie: c })).text()).toContain('Marcar como hecha');
+    expect(abierta(1, Date.parse('2027-06-14T12:00:00Z'))).toBe(true);                        // en la ruta general ya estaba abierta desde enero
+  });
+  it('el negocio del mes elige su premio, con un mes gratis de Vuelve', async () => {
+    const h = await (await pedir('/learn/club/')).text();
+    expect(h).toContain('elige su premio');
+    expect(h).toContain('un mes gratis de Vuelve');
+    expect(h).toContain('¿Y si entro a mitad de año?');
+  });
+});

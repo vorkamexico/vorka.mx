@@ -9,7 +9,7 @@ import { refDeVisita, precio, seccionFaq } from './tienda.js';
 import { FLECHA, CHECK } from './marco.generado.js';
 import { barraCompra } from './barra-compra.js';
 import { marco, boton, lista, esc as escCorreo, P, SOPORTE } from './correo.js';
-import { ETAPAS as ETAPAS_RUTA, MISIONES, NIVELES, PUNTOS_MISION, PUNTOS_A_TIEMPO } from './club/misiones.js';
+import { ETAPAS as ETAPAS_RUTA, MISIONES, NIVELES, PUNTOS_MISION, PUNTOS_A_TIEMPO, ABRE as ABRE_CLUB } from './club/misiones.js';
 
 export const RUTA_CLUB = '/learn/club/';
 export const SLUG_CLUB = 'club-negocio-lleno';
@@ -30,7 +30,7 @@ const INCLUYE = [
 ];
 const COMO = [
   ['Hoy', 'Te unes, entras al grupo del club y haces tu primera misión semanal: tu WhatsApp Business listo para vender.'],
-  ['Cada lunes', `Desde el ${CLUB_ABRE} se abre tu misión semanal. Primero lo básico para vender y después, todo el año, misiones que van con la época: 10 de mayo, regreso a clases, Buen Fin, Navidad.`],
+  ['Cada lunes', `Se abre tu siguiente misión semanal. Tu ruta cuenta desde que entras, así que puedes unirte cuando quieras (si entras antes del ${CLUB_ABRE}, arranca ese día). Primero lo básico para vender y después, todo el año, misiones que van con la época: 10 de mayo, regreso a clases, Buen Fin, Navidad.`],
   ['Cada semana', 'Anotas tus números en un minuto: mensajes, ventas, clientes que regresaron y reseñas. Ves tu negocio crecer mes contra mes.'],
   ['Cada mes', 'Clase en vivo de una hora para resolver dudas con tu caso. Si no llegas, queda grabada en el grupo.'],
   ['Cuando quieras', 'Cancelas desde tu suscripción en un minuto, con el mismo correo.'],
@@ -46,10 +46,11 @@ const PARA_TI = [
 const FAQ = [
   ['¿Qué es el Club Negocio Lleno?', 'Un club para que tu negocio pequeño consiga más clientes cada semana con WhatsApp Business, Google Maps, reseñas y la IA. Cada lunes se abre tu misión semanal: primero lo básico para vender y después misiones que van con la época del año. Cada misión trae su paso a paso, una plantilla para copiar y una instrucción para la IA. Incluye el grupo del club en WhatsApp y una clase en vivo cada mes.'],
   ['¿Para quién es?', 'Para dueñas y dueños de negocio pequeño en México, con local o desde casa, que venden por WhatsApp y redes y quieren más clientes antes de pagar anuncios. Es para personas adultas.'],
-  ['¿Cuándo empiezo?', `Hoy mismo. Al pagar te llega un correo con la liga del grupo y tu primera misión, y entras a tu ruta en vorka.mx/learn/club con tu correo. Desde el ${CLUB_ABRE} se abre una misión nueva cada lunes.`],
+  ['¿Cuándo empiezo?', `Hoy mismo. Al pagar te llega un correo con la liga del grupo y tu primera misión, y entras a tu ruta en vorka.mx/learn/club con tu correo. Cada lunes se abre tu siguiente misión, contando desde que entras.`],
+  ['¿Y si entro a mitad de año?', 'Empiezas desde el principio, a tu ritmo: tu ruta cuenta desde el día que entras, no importa el mes. Además ves la misión de la temporada que esté corriendo, y la tabla del mes empieza en cero cada mes, así que puedes ser negocio del mes desde tu primer mes.'],
   ['¿Es un curso grabado?', 'Es una ruta de misiones para hacer en tu negocio, no videos largos. Cada semana haces una tarea concreta, la marcas como hecha y sumas puntos. Una vez al mes hay clase en vivo, y queda grabada.'],
   ['¿Se acaba en algún momento?', 'No. Cada lunes hay misión semanal, todo el año. Después de lo básico, las misiones van con el calendario de ventas de México, como el 10 de mayo, el regreso a clases, el Buen Fin y Navidad, para que llegues preparado a cada fecha fuerte.'],
-  ['¿Para qué sirven los puntos?', 'Lo que de verdad ganas es la tarea hecha: cada misión deja algo funcionando en tu negocio. Los puntos te dicen si vas al día, te suben de nivel y deciden al negocio del mes, que recibe una revisión en vivo de su negocio con Brandon en la clase del mes y lo presentamos en el grupo y en las redes de Vorka Learn, si quiere.'],
+  ['¿Para qué sirven los puntos?', 'Lo que de verdad ganas es la tarea hecha: cada misión deja algo funcionando en tu negocio. Los puntos te dicen si vas al día, te suben de nivel y deciden al negocio del mes, que elige su premio: una revisión en vivo de su negocio con Brandon en la clase del mes o un mes gratis de Vuelve, la tarjeta de lealtad digital de Vorka. Además lo presentamos en el grupo y en las redes de Vorka Learn, si quiere.'],
   ['¿Cómo sé si me está funcionando?', 'Cada semana anotas en "Tus números" cuántos mensajes nuevos, ventas, clientes que regresaron y reseñas tuviste. La app te muestra la gráfica mes contra mes. Solo tú los ves.'],
   ['¿Qué pasa si me atraso?', 'Nada. Las misiones que ya se abrieron se quedan abiertas y las haces a tu ritmo. Si la haces en su semana ganas puntos extra para la tabla.'],
   ['¿Necesito saber de tecnología?', 'No. Todo se hace desde tu celular con WhatsApp Business, tu perfil de Google y la IA gratuita (ChatGPT, Gemini o Claude), paso a paso.'],
@@ -78,7 +79,7 @@ const FECHAS = [
 ];
 // Para qué sirven los puntos (landing y ruta)
 export const PREMIOS = [
-  ['Negocio del mes', 'Quien sume más puntos en el mes recibe una revisión en vivo de su negocio con Brandon en la clase del mes: su WhatsApp, su perfil de Google y su catálogo, con cambios concretos.'],
+  ['Negocio del mes', 'Quien sume más puntos en el mes elige su premio: una revisión en vivo de su negocio con Brandon en la clase del mes (su WhatsApp, su perfil de Google y su catálogo) o un mes gratis de Vuelve, la tarjeta de lealtad digital de Vorka.'],
   ['Te damos a conocer', 'Presentamos al negocio del mes en el grupo del club y en las redes de Vorka Learn, si quiere, para que más gente lo conozca.'],
   ['Tu nivel', 'Te dice qué tanto ha cambiado tu negocio: de Arrancando a Ordenado, Te encuentran, Vendes más y Negocio Lleno. No tiene tope.'],
   ['Tu racha', 'Las semanas seguidas con tu misión hecha. Hacer un poco cada semana es lo que más se nota en tus ventas.'],
@@ -288,11 +289,11 @@ export function correoClub(env, orden) {
 ${boton(grupo, 'Entrar al grupo del club')}
 <p style="${P}"><b>Tu primera misión semanal: tu WhatsApp listo para vender en una tarde</b></p>
 ${lista(mision.map(escCorreo))}
-<p style="${P}">Cada misión tiene su paso a paso, una plantilla para copiar y la instrucción para la IA. Entra a tu ruta con este mismo correo (te mandamos un código, sin contraseña), márcala como hecha y suma tus primeros puntos. Desde el ${CLUB_ABRE}, cada lunes se abre tu misión semanal.</p>
+<p style="${P}">Cada misión tiene su paso a paso, una plantilla para copiar y la instrucción para la IA. Entra a tu ruta con este mismo correo (te mandamos un código, sin contraseña), márcala como hecha y suma tus primeros puntos. Cada lunes se abre tu siguiente misión semanal, contando desde que entras${Date.now() < ABRE_CLUB ? ` (la segunda abre el lunes 18 de enero)` : ''}.</p>
 ${boton(`${env.SITE_URL}${RUTA_CLUB}entrar/`, 'Entrar a mi ruta')}
 <p style="${P}">Para cambiar tu tarjeta o cancelar, entra a <a href="${env.SITE_URL}/tienda/suscripcion" style="color:#6b2a85;text-decoration:underline">vorka.mx/tienda/suscripcion</a> con este mismo correo.</p>
 <p style="${P};color:#8b8790;font-size:13px">Orden ${escCorreo(orden.id)}</p>`, { etiqueta: 'Club Negocio Lleno' });
-  const texto = `Hola, ${nombre}:\n\n¡Te damos la bienvenida al Club Negocio Lleno! Ya eres parte de los fundadores: pagas $99 al mes mientras sigas en el club.\n\nEntra al grupo del club: ${grupo}\n\nTu primera misión semanal: tu WhatsApp listo para vender en una tarde\n${mision.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\nEntra a tu ruta con este mismo correo: ${env.SITE_URL}${RUTA_CLUB}entrar/ (desde el ${CLUB_ABRE}, cada lunes se abre tu misión semanal)\n\nPara cambiar tu tarjeta o cancelar: ${env.SITE_URL}/tienda/suscripcion\n\nOrden ${orden.id}\nVorka México`;
+  const texto = `Hola, ${nombre}:\n\n¡Te damos la bienvenida al Club Negocio Lleno! Ya eres parte de los fundadores: pagas $99 al mes mientras sigas en el club.\n\nEntra al grupo del club: ${grupo}\n\nTu primera misión semanal: tu WhatsApp listo para vender en una tarde\n${mision.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\nEntra a tu ruta con este mismo correo: ${env.SITE_URL}${RUTA_CLUB}entrar/ (cada lunes se abre tu siguiente misión semanal)\n\nPara cambiar tu tarjeta o cancelar: ${env.SITE_URL}/tienda/suscripcion\n\nOrden ${orden.id}\nVorka México`;
   return { asunto, html, texto };
 }
 
