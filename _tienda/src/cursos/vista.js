@@ -225,6 +225,13 @@ svg{flex:none}
 .in.codigo{font-size:28px;font-weight:800;letter-spacing:.3em;text-align:center;font-family:"SF Mono",Menlo,Consolas,monospace}
 .err{padding:10px 14px;border-radius:12px;background:#FBE7E4;color:#C0392B;font-size:14px;font-weight:600}
 .solo-pie{font-size:14px;color:var(--fg2)}
+/* pagar */
+.formas{border:0;margin:0;padding:0;display:grid;gap:10px}
+.forma{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:16px;border-radius:18px;border:1.5px solid var(--line2);cursor:pointer;transition:border-color .2s,background .2s}
+.forma:has(input:checked){border-color:var(--mo2);background:var(--mo-s)}
+.forma input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--mo)}
+.forma b{display:block;font-size:15.5px;line-height:1.3}.forma small{display:block;font-size:13px;color:var(--fg2);margin-top:4px;line-height:1.45}
+.acepto{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:14px;align-items:start}.acepto input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--mo)}
 /* cuenta */
 .fila{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.fila:first-child{border-top:0;padding-top:0}
 .fila b{display:block;font-size:15px}.fila span{font-size:13.5px;color:var(--fg2)}

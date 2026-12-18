@@ -2,7 +2,7 @@
 // nada de la tienda. Lo primero que se entiende en cada pantalla: la clase 1 es gratis, sin tarjeta, solo con tu correo.
 import { esc } from '../paginas.js';
 import { pesos } from '../util.js';
-import { listaCursos, leccionGratis, minutosDe } from './catalogo.js';
+import { listaCursos, leccionGratis, minutosDe, precioMeses, ORDEN_NIVELES } from './catalogo.js';
 import { mapaCurso, unidadesDeNivel, diaDeUnidad } from './acceso.js';
 import { BASE, I, documento } from './vista.js';
 
@@ -39,12 +39,13 @@ const tarjetaCurso = (c, insc, hoy) => {
 };
 
 // ---------- inicio ----------
-export function paginaInicio({ sesion, inscripcion, hoy, vista } = {}) {
+export function paginaInicio({ sesion, inscripcion, inscripcionDe, hoy, vista } = {}) {
   const cursos = listaCursos(), c0 = cursos[0];
+  const de = inscripcionDe || (() => inscripcion);
   const cuerpo = inscripcion
     ? `<div class="entra">
   ${et('Vorka Learn')}<h1 class="pag-t">Sigue <b>aprendiendo</b></h1>
-  <div class="lista" style="margin-top:20px">${cursos.map(c => tarjetaCurso(c, inscripcion, hoy)).join('')}</div>
+  <div class="lista" style="margin-top:20px">${cursos.map(c => tarjetaCurso(c, de(c), hoy)).join('')}</div>
   <section class="sec">${et('Cursos')}<h2 class="sec-t">Todos los <b>cursos</b></h2>
   <div class="lista dos">${cursos.map(c => tarjetaCurso(c, null, hoy)).join('')}<div class="pronto"><b>Más cursos en camino</b>Cada curso lo da una persona experta, con la misma app y el mismo certificado.</div></div></section>
 </div>`
@@ -62,7 +63,7 @@ export function paginaInicio({ sesion, inscripcion, hoy, vista } = {}) {
   <div class="pasos">
     <div class="paso"><h3>Crea tu cuenta gratis</h3><p>Solo tu correo: te mandamos un código de 6 dígitos. Sin contraseña y sin tarjeta.</p></div>
     <div class="paso"><h3>Ve la clase 1 completa</h3><p>La primera clase de cada curso es tuya, sin pagar nada.</p></div>
-    <div class="paso"><h3>Si te gusta, elige tu nivel</h3><p>Solo entonces pagas, con tarjeta, OXXO, SPEI o a meses sin intereses.</p></div>
+    <div class="paso"><h3>Si te gusta, elige tu nivel</h3><p>Solo entonces pagas: de contado con tarjeta u OXXO, o a 3 o 6 meses con tarjeta de crédito.</p></div>
   </div></section>
   <section class="sec">${et('Cursos')}<h2 class="sec-t">Elige tu <b>curso</b></h2>
   <div class="lista dos">${cursos.map(c => tarjetaCurso(c, null, hoy)).join('')}<div class="pronto"><b>Más cursos en camino</b>Cada curso lo da una persona experta, con la misma app y el mismo certificado.</div></div></section>
@@ -75,13 +76,14 @@ const FAQ = c => [
   ['¿La primera clase de verdad es gratis?', 'Sí. Creas tu cuenta solo con tu correo (te llega un código de 6 dígitos) y la ves completa. No te pedimos tarjeta ni ningún pago. Desde la misma cuenta desbloqueas el curso cuando quieras.'],
   ['¿Cómo funciona el nivel Esencial?', `Al inscribirte se abren la Bienvenida y la unidad 1. Cada ${diaDeUnidad(2)} días se libera la siguiente, hasta completar las ${unidadesDeNivel(c, 'esencial')}. En Profesional y Certificación todas las unidades están abiertas desde el primer día.`],
   ['¿Cuánto tiempo tengo acceso?', `${c.acceso_meses} meses desde tu inscripción, en tu celular o computadora. Puedes instalar Vorka Learn como app.`],
-  ['¿Puedo pagar a meses sin intereses?', 'Sí, en Profesional y Certificación, a 3 y 6 meses con tarjeta de crédito mexicana. También puedes pagar con tarjeta de débito, OXXO o transferencia SPEI.'],
+  ['¿Puedo pagar a meses?', `Sí, en cualquier nivel, a 3 o 6 meses con tarjeta de crédito mexicana. El precio a meses incluye el costo que cobra el banco por diferir el pago (por ejemplo, Profesional: ${sinMXN(c.niveles.profesional.precio)} de contado o ${sinMXN(precioMeses(c.niveles.profesional.precio))} a meses: 6 pagos de ${sinMXN(precioMeses(c.niveles.profesional.precio) / 6)}). De contado puedes pagar con tarjeta de crédito o débito, u OXXO.`],
   ['¿Qué incluye Certificación?', `Todo lo de Profesional, las ${unidadesDeNivel(c, 'certificacion')} unidades (las 8 del curso y 8 avanzadas) y la preparación para la evaluación de SDES 479. <b>El precio no incluye el costo de la certificación</b>: ese pago se hace aparte, directo a la entidad que certifica.`],
   ['¿Puedo cambiar de nivel después?', 'Sí. Pagas solo la diferencia y conservas tu avance.'],
   ['¿Cómo se comprueba mi certificado?', 'Cada constancia y diploma tiene un folio único y una página donde cualquiera puede comprobarlo. Lo puedes agregar a LinkedIn en «Licencias y certificaciones».'],
 ];
 
-export function paginaCurso(c, { sesion, inscripcion, hoy, vista } = {}) {
+export function paginaCurso(c, { sesion, inscripcion, hoy, vista, venta = false } = {}) {
+  const actual = ORDEN_NIVELES.indexOf(inscripcion?.nivel);
   const g = leccionGratis(c);
   const base = c.unidades.filter(u => !u.avanzada), avz = c.unidades.filter(u => u.avanzada);
   const unidad = u => `<details class="u${u.lecciones.some(l => l.gratis) ? ' gratis' : ''}">
@@ -129,13 +131,15 @@ export function paginaCurso(c, { sesion, inscripcion, hoy, vista } = {}) {
 <div class="nvs">${nv.map(([k, n]) => `<div class="nv${n.destacado ? ' dest' : ''}">
   <span class="nom">${esc(n.nombre)}</span>
   <span class="pr">${sinMXN(n.precio)}<small> MXN</small></span>
-  <span class="sub">${n.nota ? `<b>${esc(n.nota)}</b>` : n.msi.length ? `Hasta ${Math.max(...n.msi)} meses sin intereses` : 'Pago único'} · ${unidadesDeNivel(c, k)} unidades</span>
+  <span class="sub">${n.nota ? `<b>${esc(n.nota)}</b>` : `o 6 pagos de ${sinMXN(precioMeses(n.precio) / 6)} a meses`} · ${unidadesDeNivel(c, k)} unidades</span>
   <ul>${n.incluye.map(t => `<li>${I.check}<span>${esc(t)}</span></li>`).join('')}</ul>
   <span class="para">${esc(n.para)}</span>
-  ${inscripcion?.nivel === k ? `<span class="chip ok" style="align-self:flex-start;margin-top:10px">${I.check} Tu nivel</span>` : `<a class="${n.destacado ? 'btn claro' : 'btn2'}" href="${rutaClase(c, g.leccion.id)}">Empieza gratis</a>`}
+  ${inscripcion?.nivel === k ? `<span class="chip ok" style="align-self:flex-start;margin-top:10px">${I.check} Tu nivel</span>` : venta && ORDEN_NIVELES.indexOf(k) < actual ? `<span class="chip gris" style="align-self:flex-start;margin-top:10px">Incluido en tu nivel</span>`
+    : venta ? `<a class="${n.destacado ? 'btn claro' : 'btn2'}" href="${rutaCurso(c)}pagar/?nivel=${k}">${actual >= 0 ? `Subir a ${esc(n.nombre)}` : 'Inscribirme'}</a>`
+    : `<a class="${n.destacado ? 'btn claro' : 'btn2'}" href="${rutaClase(c, g.leccion.id)}">Empieza gratis</a>`}
 </div>`).join('')}</div>
-<div class="letra"><span>Precios con IVA incluido.</span><span><b>Fundadoras:</b> ${c.fundadoras.descuento} % de descuento para las primeras ${c.fundadoras.lugares}.</span><span><b>Meses sin intereses</b> a 3 y 6 en Profesional y Certificación.</span></div>
-<p class="nota" style="margin-top:8px">La inscripción abre con la generación de fundadoras. La clase 1 ya se puede ver gratis.</p></section>
+<div class="letra"><span>Precios con IVA incluido.</span><span><b>Fundadoras:</b> ${c.fundadoras.descuento} % de descuento para las primeras ${c.fundadoras.lugares}.</span><span><b>A meses:</b> 3 o 6 pagos con tarjeta de crédito; el precio a meses incluye el costo del banco.</span></div>
+<p class="nota" style="margin-top:8px">${venta ? 'Antes de inscribirte puedes ver la clase 1 gratis. El pago es con Stripe y regresas aquí con tu curso abierto.' : 'La inscripción abre con la generación de fundadoras. La clase 1 ya se puede ver gratis.'}</p></section>
 
 <section class="sec">${et('Certificación')}<h2 class="sec-t">Tres escalones, <b>cada uno verificable</b></h2>
 <div class="cert">
@@ -190,7 +194,7 @@ function lado(c, a, actual, insc) {
     ${u.lecciones.map(l => `<a href="${rutaClase(c, l.id)}"${l.id === actual ? ' aria-current="page"' : ''}${l.ok ? '' : ' class="cerrada"'}>${l.ok ? '<span class="bola"></span>' : I.candado}<span>${esc(l.titulo)}</span><small>${l.gratis ? 'Gratis' : `${l.min} min`}</small></a>`).join('')}
   </div>`).join('')}
   ${insc?.nivel === 'esencial' && a.m.siguiente ? `<div class="subir"><b>Siguiente unidad: ${fechaLarga(a.m.siguiente.libera)}</b>${esc(a.m.siguiente.titulo)}. Con Profesional se abre todo hoy.<a class="btn2" href="${rutaCurso(c)}#niveles">Subir de nivel</a></div>` : ''}
-  ${!insc?.nivel ? `<div class="subir"><b>${insc ? 'Desbloquea el curso' : 'La clase 1 es gratis'}</b>${insc ? `Desde ${sinMXN(c.niveles.esencial.precio)}, o a meses sin intereses en Profesional.` : 'Entra con tu correo, sin tarjeta, y vela completa.'}<a class="btn2" href="${insc ? `${rutaCurso(c)}#niveles` : `${BASE}/entrar/?sigue=${encodeURIComponent(rutaGratis(c))}`}">${insc ? 'Ver niveles' : 'Entrar gratis'}</a></div>` : ''}
+  ${!insc?.nivel ? `<div class="subir"><b>${insc ? 'Desbloquea el curso' : 'La clase 1 es gratis'}</b>${insc ? `Desde ${sinMXN(c.niveles.esencial.precio)}, o a 3 o 6 meses con tarjeta de crédito.` : 'Entra con tu correo, sin tarjeta, y vela completa.'}<a class="btn2" href="${insc ? `${rutaCurso(c)}#niveles` : `${BASE}/entrar/?sigue=${encodeURIComponent(rutaGratis(c))}`}">${insc ? 'Ver niveles' : 'Entrar gratis'}</a></div>` : ''}
 </aside>`;
 }
 

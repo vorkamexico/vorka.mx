@@ -40,7 +40,7 @@ export const CURSOS = {
         nombre: 'Esencial', precio: 149000,
         para: 'Para quien quiere aprender para sí misma.',
         incluye: ['Las 8 unidades en video, 12 meses de acceso', 'Se libera una unidad nueva cada 15 días', 'Ejercicios y examen por unidad', 'Constancia de finalización con folio'],
-        goteo: true, avanzadas: false, msi: [],
+        goteo: true, avanzadas: false, msi: [3, 6],
       },
       profesional: {
         nombre: 'Profesional', precio: 269000, destacado: true,
@@ -103,6 +103,22 @@ export const CURSOS = {
     ],
   },
 };
+
+// ---------- pagar a meses ----------
+// Stripe México (stripe.com/en-mx/pricing/local-payment-methods, dic-2026): tarjeta nacional 3.6 % + $3 por cobro, y a meses
+// un cargo extra de 5 % (3 meses) o 7.5 % (6 meses) sobre el total. Todo más IVA. Decisión: lo paga quien elige meses.
+// Un solo «precio a meses» calculado con el cargo de 6 meses, redondeado hacia arriba a múltiplo de $6 (se divide exacto en 3
+// y en 6 pagos). Con él Vorka recibe lo mismo que de contado; si la persona elige 3 meses, el cargo es menor y la diferencia
+// (≈2.5 %) se queda en Vorka. En el Dashboard de Stripe solo deben estar activos los planes de 3 y 6 meses.
+export const MESES = [3, 6];
+const IVA = 1.16, TARJETA = 0.036, EXTRA_6 = 0.075;
+export const precioMeses = centavos => Math.ceil(centavos * (1 - TARJETA * IVA) / (1 - TARJETA * IVA - EXTRA_6 * IVA) / 600) * 600;
+
+// Producto de la tienda para cada nivel: el cobro, los reembolsos y los reportes usan las órdenes de siempre
+// (migración 0133). contado: tarjeta u OXXO, sin meses · meses: solo tarjeta de crédito, a 3 o 6 meses.
+export const productoId = (curso, nivel, aMeses = false) => `prod_curso_${curso.slug}_${nivel}${aMeses ? '_meses' : ''}`;
+export const productoSlug = (curso, nivel, aMeses = false) => `curso-${curso.slug}-${nivel}${aMeses ? '-meses' : ''}`;
+export const ORDEN_NIVELES = ['esencial', 'profesional', 'certificacion'];
 
 export const cursoPorSlug = slug => Object.prototype.hasOwnProperty.call(CURSOS, slug) ? CURSOS[slug] : null;
 export const listaCursos = () => Object.values(CURSOS);

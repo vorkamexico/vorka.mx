@@ -8,9 +8,10 @@ Primer curso: **Asesoría de Imagen Personal** con Ana Laura Hernández (Oleynic
 | Tema | Decisión |
 |---|---|
 | Modelo de cobro | Pago único por nivel (no por clase), 12 meses de acceso. La clase 1 es gratis con cuenta. |
-| Esencial · $1,490 | 8 unidades. **Se libera una unidad cada 15 días** (se graba por partes). Sin MSI (el mínimo de Stripe para 3 meses es $300, pero dejamos MSI para niveles altos). |
-| Profesional · $2,690 | 8 unidades abiertas desde el día 1, diploma Oleynick, 2 sesiones de dudas. MSI 3 y 6. |
-| Certificación · $3,890 | **16 unidades** (8 del curso + 8 avanzadas). Preparación para SDES 479. **No incluye el costo de la certificación**, que se paga aparte a la entidad. MSI 3 y 6. |
+| Esencial · $1,490 | 8 unidades. **Se libera una unidad cada 15 días** (se graba por partes). A meses: $1,644 (3×$548 o 6×$274). |
+| Profesional · $2,690 | 8 unidades abiertas desde el día 1, diploma Oleynick, 2 sesiones de dudas. A meses: $2,964 (3×$988 o 6×$494). |
+| Certificación · $3,890 | **16 unidades** (8 del curso + 8 avanzadas). Preparación para SDES 479. **No incluye el costo de la certificación**, que se paga aparte a la entidad. A meses: $4,284 (3×$1,428 o 6×$714). |
+| Pago a meses | **Lo paga quien elige meses.** Un solo precio «a meses» por nivel = precio de contado + el cargo de Stripe a 6 meses (7.5 % + IVA), redondeado a múltiplo de $6. Vale para 3 o 6 pagos. Se dice «a meses», no «sin intereses», y se muestra el total. |
 | Fundadoras | 30 lugares con 30 % de descuento. |
 
 Precios con IVA incluido. Unidades sin grabar se muestran como «Próximamente» aunque el nivel ya las incluya.
@@ -39,17 +40,27 @@ Con `CURSOS_VISTA=1` (activo en `--env pruebas` y en `wrangler dev --var CURSOS_
 cada caso: `?vista=visita|cuenta|esencial|profesional|certificacion&dia=N&todo=1`.
 Sin `vista` se usa la sesión real. `todo=1` simula que ya se grabaron todas las unidades, para revisar el goteo. En producción la barra no existe y los parámetros se ignoran.
 
-## Entrega 2 (pendiente)
+## Entrega 2: pagar dentro de la app (esta rama)
 
-1. Tablas D1: `cursos_inscripciones` (nivel pagado), `cursos_progreso`, `cursos_constancias`.
-2. Pantalla de pago dentro de la app (Stripe Checkout y regreso a la app).
-3. Stripe Checkout por nivel con `payment_method_options.card.installments.enabled` (MSI) en Profesional y Certificación; OXXO y SPEI sin MSI.
-4. Video con Cloudflare Stream y URLs firmadas.
-5. Constancias con folio verificable y PDF.
-6. Reparto con Ana Laura vía Stripe Connect (porcentaje por definir).
+- La venta se abre con `CURSOS_VENTA=1` (hoy solo en `--env pruebas`). Sin ella los niveles llevan a la clase gratis y `pagar/` dice que abre pronto.
+- `<slug>/pagar/?nivel=k`: contado (tarjeta u OXXO) o a meses (solo tarjeta de crédito), nombre y términos → `crearOrden` de la tienda → Stripe Checkout → `<slug>/listo/?order=…` (confirmado · OXXO pendiente · confirmando · reembolsado).
+- Productos ocultos `prod_curso_imagen_<nivel>[_meses]` (migración 0133, `contenido.oculto`, `acceso.app = 'cursos'`); su ficha de la tienda redirige a la app.
+- El nivel sale de las órdenes pagadas (`inscripciones.js`), sin tabla aparte: un reembolso quita el acceso solo. 12 meses desde la compra.
+- Stripe (`pagos/stripe.js`): curso de contado con `card.installments.enabled=false`; a meses con `enabled=true` y sin OXXO. El resto de la tienda no cambia.
+- Correo de compra (`cursos/correo.js`): botón a la app; se entra con el mismo correo.
+- Subir de nivel: por WhatsApp pagando la diferencia (por ahora).
+
+**Antes de abrir la venta en producción:** en el Dashboard de Stripe, Settings → Payment methods → Cards → Installments, dejar solo 3 y 6 meses (si no, alguien podría elegir 12 al precio de 6 y la diferencia la pagaría Vorka). Probar una compra real de cada forma en pruebas.
+
+## Entrega 3 (pendiente)
+
+1. `cursos_progreso` y `cursos_constancias`.
+2. Video con Cloudflare Stream y URLs firmadas.
+3. Constancias con folio verificable y PDF.
+4. Reparto con Ana Laura vía Stripe Connect (porcentaje por definir).
+5. Cupón de fundadoras (30 lugares, 30 %) y subir de nivel en línea.
 
 ## Pendientes de decisión
 
-- Quién absorbe la comisión de MSI (Vorka, Ana Laura o se traslada al precio).
 - Confirmar con Ana Laura los temas de las 8 unidades avanzadas y la evaluación en línea de SDES 479 y su costo.
 - Coordinar con la rama del rediseño de Learn (README-TIENDA lo menciona).

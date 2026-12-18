@@ -9,6 +9,8 @@ import { REFERIDO, esCuponRegalo, pesosTexto } from '../descuentos.js';
 const API = 'https://api.stripe.com/v1';
 // Aviso junto al botón de pagar de Stripe en pagos únicos: OXXO no es inmediato, para que quien lo necesita hoy elija otro método
 export const TEXTO_OXXO = 'Si pagas en OXXO, Stripe confirma tu pago hasta 1 día hábil después y entonces te llega tu acceso. ¿Lo necesitas hoy? Paga con tarjeta: es al instante.';
+// Cursos a meses: el plan se elige en la página de pago de Stripe, después de escribir la tarjeta
+export const TEXTO_MESES = 'Escribe tu tarjeta de crédito y elige 3 o 6 meses. El total ya incluye el costo de pagar a meses. Si tu tarjeta no ofrece meses, vuelve y elige pagar de contado.';
 export const STRIPE_VERSION = '2026-09-30.endive';
 const TOLERANCIA_S = 300; // firmas con más de 5 min se rechazan (evita repetir un webhook viejo)
 
@@ -55,6 +57,10 @@ export async function clienteStripe(env, orden) {
 // Métodos de pago dinámicos: cuáles aparecen (tarjeta, OXXO, SPEI…) se decide en Dashboard → Settings → Payment methods.
 // Nunca se manda payment_method_types (en 2026-09-30.endive ya no existe para Checkout).
 export function sesionCheckout(env, orden, { exito, cancelar }, customer, cupon = null) {
+  // Cursos de Vorka Learn (src/cursos/): de contado sin meses (para que nadie elija meses al precio de contado y el cargo lo
+  // pague Vorka); «a meses» solo con tarjeta (sin OXXO), con su precio que ya incluye el cargo de Stripe por meses.
+  const curso = orden.items.some(i => String(i.product_id).startsWith('prod_curso_'));
+  const aMeses = curso && orden.items.some(i => /^prod_curso_.+_meses$/.test(String(i.product_id)));
   return {
     ...(cupon ? { discounts: [{ coupon: cupon }] } : {}),
     mode: 'payment',
@@ -64,13 +70,13 @@ export function sesionCheckout(env, orden, { exito, cancelar }, customer, cupon 
     integration_identifier: INTEGRACION,
     // Solo tarjeta (y sus billeteras) y OXXO: la configuración Default del Dashboard también la usan las facturas, así que
     // SPEI se quita aquí y no allá
-    excluded_payment_method_types: ['customer_balance'],
-    payment_method_options: { oxxo: { expires_after_days: 3 } },
+    excluded_payment_method_types: aMeses ? ['customer_balance', 'oxxo'] : ['customer_balance'],
+    payment_method_options: { ...(aMeses ? {} : { oxxo: { expires_after_days: 3 } }), ...(curso ? { card: { installments: { enabled: aMeses } } } : {}) },
     line_items: orden.items.map(i => ({
       quantity: i.cantidad,
       price_data: { currency: orden.moneda.toLowerCase(), unit_amount: i.precio_centavos, product_data: { name: i.nombre, metadata: { product_id: i.product_id } } },
     })),
-    custom_text: { submit: { message: TEXTO_OXXO } },
+    custom_text: { submit: { message: aMeses ? TEXTO_MESES : TEXTO_OXXO } },
     metadata: { order_id: orden.id },
     // También en el PaymentIntent: los reembolsos y contracargos llegan con él, no con la sesión
     payment_intent_data: { metadata: { order_id: orden.id } },
