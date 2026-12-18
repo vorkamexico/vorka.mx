@@ -92,6 +92,8 @@
         { "binding": "WALLET", "service": "vorka-os", "entrypoint": "Wallet" }
       ],
       "vars": {
+        // Vista previa de Vorka Learn · Cursos (?vista=…&dia=…): solo en pruebas
+        "CURSOS_VISTA": "1",
         "SITE_URL": "https://vorka-tienda-pruebas.oleynickhdz.workers.dev",
         "MARKETPLACE": "1",
         // Llave publicable del "Entorno de prueba de Vorka México" (sandbox de Connect, acct_1UQtCGFv4vp449UW). No es secreta.
