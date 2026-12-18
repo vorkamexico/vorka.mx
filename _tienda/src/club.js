@@ -10,7 +10,6 @@ import { FLECHA, CHECK } from './marco.generado.js';
 import { barraCompra } from './barra-compra.js';
 import { marco, boton, lista, esc as escCorreo, P, SOPORTE } from './correo.js';
 import { ETAPAS as ETAPAS_RUTA, MISIONES, NIVELES, PUNTOS_MISION, PUNTOS_A_TIEMPO } from './club/misiones.js';
-import { TEMPORADA } from './club/temporada.js';
 
 export const RUTA_CLUB = '/learn/club/';
 export const SLUG_CLUB = 'club-negocio-lleno';
@@ -24,14 +23,14 @@ export const grupoClub = env => /^https:\/\/chat\.whatsapp\.com\//.test(env?.CLU
 
 // Lo que se lleva quien se une (va también en el resumen del hero)
 const INCLUYE = [
-  'Una misión por semana todo el año, de menos de una hora',
+  'Una misión semanal todo el año, de menos de una hora',
   'Plantillas para copiar e instrucciones para la IA',
   'Clase en vivo cada mes con Brandon Oleynick',
   'El grupo del club en WhatsApp',
 ];
 const COMO = [
-  ['Hoy', 'Te unes, entras al grupo del club y haces la misión 1: tu WhatsApp Business listo para vender.'],
-  ['Cada lunes', `Desde el ${CLUB_ABRE} se abre una misión nueva. Primero los 12 fundamentos y después, todo el año, la misión de la temporada.`],
+  ['Hoy', 'Te unes, entras al grupo del club y haces tu primera misión semanal: tu WhatsApp Business listo para vender.'],
+  ['Cada lunes', `Desde el ${CLUB_ABRE} se abre tu misión semanal. Primero lo básico para vender y después, todo el año, misiones que van con la época: 10 de mayo, regreso a clases, Buen Fin, Navidad.`],
   ['Cada semana', 'Anotas tus números en un minuto: mensajes, ventas, clientes que regresaron y reseñas. Ves tu negocio crecer mes contra mes.'],
   ['Cada mes', 'Clase en vivo de una hora para resolver dudas con tu caso. Si no llegas, queda grabada en el grupo.'],
   ['Cuando quieras', 'Cancelas desde tu suscripción en un minuto, con el mismo correo.'],
@@ -45,11 +44,12 @@ const PARA_TI = [
   'Quieres usar la IA para tu negocio y no sabes por dónde empezar.',
 ];
 const FAQ = [
-  ['¿Qué es el Club Negocio Lleno?', 'Un club para que tu negocio pequeño consiga más clientes cada semana con WhatsApp Business, Google Maps, reseñas y la IA. Empiezas con 12 misiones de fundamentos y después sigue una misión nueva cada lunes según la época del año. Cada misión trae su paso a paso, una plantilla para copiar y una instrucción para la IA. Incluye el grupo del club en WhatsApp y una clase en vivo cada mes.'],
+  ['¿Qué es el Club Negocio Lleno?', 'Un club para que tu negocio pequeño consiga más clientes cada semana con WhatsApp Business, Google Maps, reseñas y la IA. Cada lunes se abre tu misión semanal: primero lo básico para vender y después misiones que van con la época del año. Cada misión trae su paso a paso, una plantilla para copiar y una instrucción para la IA. Incluye el grupo del club en WhatsApp y una clase en vivo cada mes.'],
   ['¿Para quién es?', 'Para dueñas y dueños de negocio pequeño en México, con local o desde casa, que venden por WhatsApp y redes y quieren más clientes antes de pagar anuncios. Es para personas adultas.'],
-  ['¿Cuándo empiezo?', `Hoy mismo. Al pagar te llega un correo con la liga del grupo y la misión 1, y entras a tu ruta en vorka.mx/learn/club con tu correo. Desde el ${CLUB_ABRE} se abre una misión nueva cada lunes.`],
+  ['¿Cuándo empiezo?', `Hoy mismo. Al pagar te llega un correo con la liga del grupo y tu primera misión, y entras a tu ruta en vorka.mx/learn/club con tu correo. Desde el ${CLUB_ABRE} se abre una misión nueva cada lunes.`],
   ['¿Es un curso grabado?', 'Es una ruta de misiones para hacer en tu negocio, no videos largos. Cada semana haces una tarea concreta, la marcas como hecha y sumas puntos. Una vez al mes hay clase en vivo, y queda grabada.'],
-  ['¿Qué pasa cuando termino las 12 misiones?', 'Sigues con la temporada: una misión nueva cada lunes amarrada al calendario de ventas de México, como el 10 de mayo, el regreso a clases, el Buen Fin y Navidad. Son 52 al año, sigues sumando puntos y subiendo de nivel, y cada mes hay tabla nueva.'],
+  ['¿Se acaba en algún momento?', 'No. Cada lunes hay misión semanal, todo el año. Después de lo básico, las misiones van con el calendario de ventas de México, como el 10 de mayo, el regreso a clases, el Buen Fin y Navidad, para que llegues preparado a cada fecha fuerte.'],
+  ['¿Para qué sirven los puntos?', 'Lo que de verdad ganas es la tarea hecha: cada misión deja algo funcionando en tu negocio. Los puntos te dicen si vas al día, te suben de nivel y deciden al negocio del mes, que recibe una revisión en vivo de su negocio con Brandon en la clase del mes y lo presentamos en el grupo y en las redes de Vorka Learn, si quiere.'],
   ['¿Cómo sé si me está funcionando?', 'Cada semana anotas en "Tus números" cuántos mensajes nuevos, ventas, clientes que regresaron y reseñas tuviste. La app te muestra la gráfica mes contra mes. Solo tú los ves.'],
   ['¿Qué pasa si me atraso?', 'Nada. Las misiones que ya se abrieron se quedan abiertas y las haces a tu ritmo. Si la haces en su semana ganas puntos extra para la tabla.'],
   ['¿Necesito saber de tecnología?', 'No. Todo se hace desde tu celular con WhatsApp Business, tu perfil de Google y la IA gratuita (ChatGPT, Gemini o Claude), paso a paso.'],
@@ -69,14 +69,21 @@ const CIFRAS = [
   ['95.4 %', 'de los negocios del país son microempresas, de 10 personas o menos (2023).', 1],
   ['1,444,950', 'negocios usaron internet para su trabajo en 2023, el primer año que el INEGI lo preguntó.', 1],
 ];
-// La temporada por mes (de src/club/temporada.js), para la sección "Y después"
-const MESES_T = (() => {
-  const nom = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-  const g = new Map();
-  for (const t of TEMPORADA) { const k = Number(t.md.slice(0, 2)); if (!g.has(k)) g.set(k, []); g.get(k).push(t.titulo); }
-  return [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3].map(k => [nom[k - 1], g.get(k).slice(0, 3)]);
-})();
-const CLUB_NUM = [['12', 'fundamentos'], ['52', 'misiones de temporada al año'], ['1 hora', 'o menos por semana'], ['1 clase', 'en vivo al mes']];
+// Las fechas fuertes del año que van marcando la misión semanal (sección "Después, tu misión semanal va con la época del año")
+const FECHAS = [
+  ['Abril', ['Día del Niño', 'Fotos que venden']], ['Mayo', ['10 de mayo', 'Día del Maestro']], ['Junio', ['Día del Padre', 'Graduaciones']],
+  ['Julio', ['Vacaciones de verano', 'Clientes que vuelven']], ['Agosto', ['Regreso a clases']], ['Septiembre', ['Fiestas patrias']],
+  ['Octubre', ['Día de Muertos', 'Buen Fin con tiempo']], ['Noviembre', ['Buen Fin', 'Posadas']], ['Diciembre', ['Navidad', 'Intercambios']],
+  ['Enero', ['Día de Reyes', 'Cuesta de enero']], ['Febrero', ['Candelaria', '14 de febrero']], ['Marzo', ['Vacaciones de primavera', 'Tu año en números']],
+];
+// Para qué sirven los puntos (landing y ruta)
+export const PREMIOS = [
+  ['Negocio del mes', 'Quien sume más puntos en el mes recibe una revisión en vivo de su negocio con Brandon en la clase del mes: su WhatsApp, su perfil de Google y su catálogo, con cambios concretos.'],
+  ['Te damos a conocer', 'Presentamos al negocio del mes en el grupo del club y en las redes de Vorka Learn, si quiere, para que más gente lo conozca.'],
+  ['Tu nivel', 'Te dice qué tanto ha cambiado tu negocio: de Arrancando a Ordenado, Te encuentran, Vendes más y Negocio Lleno. No tiene tope.'],
+  ['Tu racha', 'Las semanas seguidas con tu misión hecha. Hacer un poco cada semana es lo que más se nota en tus ventas.'],
+];
+const CLUB_NUM = [['1', 'misión semanal'], ['$99', 'al mes'], ['1 hora', 'o menos por semana'], ['1 clase', 'en vivo al mes']];
 // Capturas reales de la ruta de miembros (datos de ejemplo), 780 × 1400
 const CAPTURAS = [
   ['ruta', 'Tu ruta', 'Tu nivel, tus puntos, tu racha y la siguiente misión.'],
@@ -111,7 +118,7 @@ export async function paginaClub(env, req, url) {
   const m1 = MISIONES[0];
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Course', name: 'Club Negocio Lleno', inLanguage: 'es-MX',
-      description: '12 misiones de fundamentos y una misión nueva cada semana todo el año para dueños de negocio pequeño en México: vender por WhatsApp Business, aparecer en Google Maps, conseguir reseñas, que los clientes regresen y usar la IA.',
+      description: 'Una misión semanal todo el año para dueños de negocio pequeño en México: vender por WhatsApp Business, aparecer en Google Maps, conseguir reseñas, que los clientes regresen y usar la IA.',
       provider: { '@type': 'Organization', name: 'Vorka México', url: `${SITIO}/` }, url: `${SITIO}${RUTA_CLUB}`, isAccessibleForFree: false,
       teaches: MISIONES.map(m => m.titulo),
       syllabusSections: ETAPAS_RUTA.map(e => ({ '@type': 'Syllabus', name: e.nombre, description: `${e.frase}: ${MISIONES.filter(m => m.etapa === e.id).map(m => m.titulo).join(', ')}.` })),
@@ -174,15 +181,15 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
 </div></section>
 
 <section class="cl-sec cl-banda" id="misiones" aria-labelledby="mis-t"><div class="marco">
-  <h2 class="cl-h2" id="mis-t"><span>Empiezas con</span> <b>12 fundamentos</b></h2>
-  <p class="cl-intro">Cuatro etapas, en orden. Cada misión es algo que haces en tu negocio esa semana y se nota en tus ventas.</p>
+  <h2 class="cl-h2" id="mis-t"><span>Las primeras semanas:</span> <b>lo básico que vende</b></h2>
+  <p class="cl-intro">Tu misión semanal empieza por aquí, en orden. Cada misión es algo que haces en tu negocio esa semana y se nota en tus ventas.</p>
   <div class="cl-etapas">${etapas}</div>
 </div></section>
 
 <section class="cl-sec" id="todo-el-ano" aria-labelledby="ano-t"><div class="marco">
-  <h2 class="cl-h2" id="ano-t"><span>Y después,</span> <b>una misión nueva cada lunes</b></h2>
-  <p class="cl-intro">Cuando terminas los fundamentos sigue la temporada: misiones amarradas al calendario de ventas de México, para que llegues preparado a cada fecha fuerte. Son 52 al año.</p>
-  <div class="cl-meses">${MESES_T.map(([mes, ts]) => `<div class="cl-mes"><b>${esc(mes)}</b><ul>${ts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>
+  <h2 class="cl-h2" id="ano-t"><span>Después, tu misión semanal</span> <b>va con la época del año</b></h2>
+  <p class="cl-intro">Cuando ya tienes lo básico, cada misión te prepara para la siguiente fecha fuerte de ventas en México, con tiempo para que no te agarre corriendo.</p>
+  <div class="cl-meses">${FECHAS.map(([mes, ts]) => `<div class="cl-mes"><b>${esc(mes)}</b><ul>${ts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>
 </div></section>
 
 <section class="cl-sec cl-banda" id="tus-numeros" aria-labelledby="num-t"><div class="marco cl-dos">
@@ -201,16 +208,11 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
 <section class="cl-sec" id="por-dentro" aria-labelledby="dentro-t"><div class="marco cl-dos">
   <div>
     <h2 class="cl-h2" id="dentro-t"><span>Así es</span> <b>una misión por dentro</b></h2>
-    <p class="cl-intro">Esta es la misión 1 tal como la ves en tu ruta. Copias la plantilla, le pides a la IA que la adapte a tu negocio y escribes cómo quedó para marcarla como hecha.</p>
-    <ul class="cl-lista">
-      <li>${CHECK}<span><b>${PUNTOS_MISION} puntos</b> por misión, y ${PUNTOS_A_TIEMPO} más si la haces en su semana.</span></li>
-      <li>${CHECK}<span><b>Niveles sin tope:</b> ${NIVELES.map(n => esc(n.nombre)).join(', ')} y más.</span></li>
-      <li>${CHECK}<span><b>Tabla de la semana y del mes</b> con quienes más avanzan, si quieres salir en ella. Cada mes empieza en cero.</span></li>
-      <li>${CHECK}<span><b>Tu racha</b> de semanas seguidas con una misión hecha.</span></li>
-    </ul>
+    <p class="cl-intro">Esta es la primera misión semanal tal como la ves en tu ruta. Copias la plantilla, le pides a la IA que la adapte a tu negocio y escribes cómo quedó para marcarla como hecha.</p>
+    <p class="cl-intro">Al marcarla como hecha sumas ${PUNTOS_MISION} puntos, y ${PUNTOS_A_TIEMPO} más si la haces en su semana. <a href="#puntos">¿Para qué sirven?</a></p>
   </div>
-  <div class="cl-mision" aria-label="Ejemplo: misión 1">
-    <p class="cl-m-migas">Ordena · Misión 1 de 12</p>
+  <div class="cl-mision" aria-label="Ejemplo: tu primera misión semanal">
+    <p class="cl-m-migas">Misión semanal · Ordena</p>
     <h3>${esc(m1.titulo)}</h3>
     <p class="cl-m-ganas">${esc(m1.ganas)}</p>
     <ol class="cl-m-pasos">${m1.pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
@@ -219,6 +221,12 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
     <p class="cl-m-et">Pídeselo a la IA</p>
     <pre class="cl-m-caja">${esc(m1.ia)}</pre>
   </div>
+</div></section>
+
+<section class="cl-sec cl-puntos" id="puntos" aria-labelledby="puntos-t"><div class="marco">
+  <h2 class="cl-h2" id="puntos-t"><span>¿Para qué sirve</span> <b>hacer tu misión?</b></h2>
+  <p class="cl-intro">Lo que de verdad ganas es la tarea hecha: cada misión deja algo funcionando en tu negocio y se nota en tus ventas. Los puntos te ayudan a no soltarlo y te dan premios.</p>
+  <div class="cl-premios">${PREMIOS.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
 </div></section>
 
 <section class="cl-sec cl-banda" id="para-quien" aria-labelledby="quien-t"><div class="marco cl-dos">
@@ -242,7 +250,7 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
   <div class="cl-precio-c">
     <p class="cl-precio-t"><b>${p ? precio(p) : '$99'}</b> al mes</p>
     <p class="cl-fundador">Precio de fundador: lo conservas mientras sigas en el club.</p>
-    <ul class="cl-lista">${[...INCLUYE, 'Tu ruta con puntos, niveles y tabla de la semana', 'Cancelas cuando quieras'].map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
+    <ul class="cl-lista">${[...INCLUYE, 'Puntos, niveles y premio al negocio del mes', 'Cancelas cuando quieras'].map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
     <a class="btn acento" href="#comprar">Unirme al club ${FLECHA}</a>
   </div>
 </div></section>
@@ -255,8 +263,8 @@ ${seccionFaq({ titulo: 'Preguntas frecuentes', items: FAQ.map(([q, a]) => `<deta
 </div></section>
 
 <section class="cl-final"><div class="marco">
-  <h2 class="cl-h2"><span>Empieza hoy</span> <b>con la misión 1</b></h2>
-  <p>En una tarde dejas tu WhatsApp Business listo para vender. Las demás misiones te esperan cada lunes.</p>
+  <h2 class="cl-h2"><span>Empieza hoy</span> <b>con tu primera misión</b></h2>
+  <p>En una tarde dejas tu WhatsApp Business listo para vender. Después, cada lunes te espera tu misión semanal.</p>
   <a class="btn cl-btn-claro" href="#comprar">Unirme al club ${FLECHA}</a>
 </div></section>`,
   });
@@ -278,13 +286,13 @@ export function correoClub(env, orden) {
 <p style="${P}">Hola, ${escCorreo(nombre)}:</p>
 <p style="${P}">¡Te damos la bienvenida al <b>Club Negocio Lleno</b>! Ya eres parte de los fundadores: pagas $99 al mes mientras sigas en el club. Primero entra al grupo, ahí avisamos las misiones y las clases en vivo.</p>
 ${boton(grupo, 'Entrar al grupo del club')}
-<p style="${P}"><b>Misión 1: tu WhatsApp listo para vender en una tarde</b></p>
+<p style="${P}"><b>Tu primera misión semanal: tu WhatsApp listo para vender en una tarde</b></p>
 ${lista(mision.map(escCorreo))}
-<p style="${P}">Cada misión tiene su paso a paso, una plantilla para copiar y la instrucción para la IA. Entra a tu ruta con este mismo correo (te mandamos un código, sin contraseña), marca la misión 1 como hecha y suma tus primeros puntos. Desde el ${CLUB_ABRE} se abre una misión nueva cada lunes.</p>
+<p style="${P}">Cada misión tiene su paso a paso, una plantilla para copiar y la instrucción para la IA. Entra a tu ruta con este mismo correo (te mandamos un código, sin contraseña), márcala como hecha y suma tus primeros puntos. Desde el ${CLUB_ABRE}, cada lunes se abre tu misión semanal.</p>
 ${boton(`${env.SITE_URL}${RUTA_CLUB}entrar/`, 'Entrar a mi ruta')}
 <p style="${P}">Para cambiar tu tarjeta o cancelar, entra a <a href="${env.SITE_URL}/tienda/suscripcion" style="color:#6b2a85;text-decoration:underline">vorka.mx/tienda/suscripcion</a> con este mismo correo.</p>
 <p style="${P};color:#8b8790;font-size:13px">Orden ${escCorreo(orden.id)}</p>`, { etiqueta: 'Club Negocio Lleno' });
-  const texto = `Hola, ${nombre}:\n\n¡Te damos la bienvenida al Club Negocio Lleno! Ya eres parte de los fundadores: pagas $99 al mes mientras sigas en el club.\n\nEntra al grupo del club: ${grupo}\n\nMisión 1: tu WhatsApp listo para vender en una tarde\n${mision.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\nEntra a tu ruta con este mismo correo: ${env.SITE_URL}${RUTA_CLUB}entrar/ (desde el ${CLUB_ABRE} se abre una misión nueva cada lunes)\n\nPara cambiar tu tarjeta o cancelar: ${env.SITE_URL}/tienda/suscripcion\n\nOrden ${orden.id}\nVorka México`;
+  const texto = `Hola, ${nombre}:\n\n¡Te damos la bienvenida al Club Negocio Lleno! Ya eres parte de los fundadores: pagas $99 al mes mientras sigas en el club.\n\nEntra al grupo del club: ${grupo}\n\nTu primera misión semanal: tu WhatsApp listo para vender en una tarde\n${mision.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\nEntra a tu ruta con este mismo correo: ${env.SITE_URL}${RUTA_CLUB}entrar/ (desde el ${CLUB_ABRE}, cada lunes se abre tu misión semanal)\n\nPara cambiar tu tarjeta o cancelar: ${env.SITE_URL}/tienda/suscripcion\n\nOrden ${orden.id}\nVorka México`;
   return { asunto, html, texto };
 }
 
@@ -369,6 +377,10 @@ const CSS = `
 .cl-num-b{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:150px;margin-top:16px;align-items:end}
 .cl-num-b div{height:100%;display:grid;grid-template-rows:1fr auto;gap:6px;align-items:end;text-align:center}
 .cl-num-b i{display:block;background:#E3D2EC;border-radius:8px 8px 3px 3px}.cl-num-b i.cl-hoy{background:#6B2A85}.cl-num-b span{font-size:13px;color:var(--fg-2)}
+.cl-puntos{background:#6B2A85;color:#fff}.cl-puntos .cl-h2{color:#fff}.cl-puntos .cl-h2 b{color:#F1DDF9}.cl-puntos .cl-intro{color:rgba(255,255,255,.88)}
+.cl-premios{display:grid;gap:14px;margin-top:26px}@media(min-width:760px){.cl-premios{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.cl-premios{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cl-premios>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:20px 22px}
+.cl-premios h3{margin:0;font-size:19px;letter-spacing:-.02em}.cl-premios p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:15.5px;line-height:1.5}
 .t-faq,.cl-faq{scroll-margin-top:80px}`;
 
 

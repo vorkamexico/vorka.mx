@@ -83,7 +83,7 @@ function bloques(o, v) {
       texto: `Tu plan de Diseño para PyMEs ya está activo. Escríbenos por WhatsApp y mándanos tus fotos, lo que quieres vender y lo que viene en el mes: en 5 días tienes tus primeros diseños. También te lo mandamos a <b>${esc(correoOculto(o.email))}</b>.`,
       extra: `<div class="botones t-centro"><a class="btn tinta" href="${WA_DISENO_PYMES}" target="_blank" rel="noopener">Escribir por WhatsApp ${FLECHA}</a></div>` }
     : acc?.app === 'club' ? { clase: 'exito', icono: ICONOS.ok, titulo: '¡Ya estás en el club!',
-      texto: `Te mandamos la liga del grupo y tu primera misión a <b>${esc(correoOculto(o.email))}</b>. Ábrelo y entra al grupo, y luego a tu ruta con ese mismo correo: la misión 1 ya está abierta. Si no lo ves en unos minutos, revisa spam o promociones.`,
+      texto: `Te mandamos la liga del grupo y tu primera misión a <b>${esc(correoOculto(o.email))}</b>. Ábrelo y entra al grupo, y luego a tu ruta con ese mismo correo: tu primera misión ya está abierta. Si no lo ves en unos minutos, revisa spam o promociones.`,
       extra: `<p><a class="btn acento" href="/learn/club/entrar/">Entrar a mi ruta</a></p><p class="t-nota">¿No te llegó? <a href="/descargas/reenviar">Pide que te lo reenviemos</a>.${SIN_CORREO}</p>` }
     : acc ? { clase: 'exito', icono: ICONOS.ok, titulo: '¡Listo! Revisa tu correo',
       texto: `Enviamos tu acceso a <b>${esc(correoOculto(o.email))}</b>. Ábrelo y toca <b>${esc(acc.boton || 'Entrar')}</b>. Si no lo ves en unos minutos, revisa la carpeta de spam o promociones.`,

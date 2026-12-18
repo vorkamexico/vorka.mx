@@ -14,7 +14,7 @@ import { dentroDelLimite } from '../modelo.js';
 import { enviar, marco, P } from '../correo.js';
 import { FLECHA, CHECK } from '../marco.generado.js';
 import { suscripcionApp } from '../suscripciones.js';
-import { grupoClub } from '../club.js';
+import { grupoClub, PREMIOS } from '../club.js';
 import { ETAPAS, MISIONES, ABRE, misionPorId, indiceDe, abreEn, abierta, aTiempo, PUNTOS_MISION, PUNTOS_A_TIEMPO, nivelDe } from './misiones.js';
 import { TEMPORADA_INICIO, temporadaPorId, temporadaAbiertas, siguienteTemporada, abreTemporada, cicloDe, temporadaATiempo } from './temporada.js';
 
@@ -202,7 +202,7 @@ function misionDe(id, ahora = Date.now()) {
   if (f) {
     const i = indiceDe(id), etapa = ETAPAS.find(e => e.id === f.etapa), sig = MISIONES[i + 1];
     return { m: f, clave: f.id, abierta: abierta(i, ahora), abre: abreEn(i), aTiempo: aTiempo(i, ahora),
-      migas: `${etapa.nombre} / Misión ${i + 1} de ${MISIONES.length}`, sig: sig && abierta(i + 1, ahora) ? sig : null };
+      migas: `Misión semanal / ${etapa.nombre}`, sig: sig && abierta(i + 1, ahora) ? sig : null };
   }
   const t = temporadaPorId(id);
   if (!t) return null;
@@ -210,7 +210,7 @@ function misionDe(id, ahora = Date.now()) {
   const c = cicloDe(Math.max(ahora, TEMPORADA_INICIO));
   const abre = ab ? ab.abre : [abreTemporada(t, c), abreTemporada(t, c + 1)].find(x => x > ahora);
   return { m: t, clave: ab?.clave || null, abierta: !!ab, abre: ab ? abre : null, aTiempo: ab ? temporadaATiempo(ab, ahora) : false,
-    migas: ab ? `Temporada / Semana del ${fecha(ab.abre, { day: 'numeric', month: 'long' })}` : 'Temporada', sig: null };
+    migas: ab ? `Misión semanal / Semana del ${fecha(ab.abre, { day: 'numeric', month: 'long' })}` : 'Misión semanal', sig: null };
 }
 
 // ---------- tu ruta ----------
@@ -220,7 +220,7 @@ async function ruta(env, email, url, ahora = Date.now()) {
   const hechas = new Map(avance.map(a => [a.mision, a]));
   const puntos = avance.reduce((s, a) => s + a.puntos, 0);
   const nivel = nivelDe(puntos), racha = rachaDe(avance.map(a => a.hecho_at), ahora);
-  const fundHechas = MISIONES.filter(m => hechas.has(m.id)).length;
+  const hechasN = avance.filter(a => !a.mision.startsWith('numeros@')).length;
   const temporada = temporadaAbiertas(ahora), semanaT = temporada[0] || null;
   const sigFund = MISIONES.find((m, i) => !hechas.has(m.id) && abierta(i, ahora));
   const sig = (semanaT && !hechas.has(semanaT.clave) ? semanaT : null) || sigFund || temporada.find(t => !hechas.has(t.clave)) || null;
@@ -232,7 +232,7 @@ async function ruta(env, email, url, ahora = Date.now()) {
     : abierta(i, ahora) ? '<span class="cb-abierta">Abierta</span>' : `<span class="cb-cerrada">Abre el ${esc(fecha(abreEn(i), { day: 'numeric', month: 'long' }))}</span>`;
   const etapas = ETAPAS.map(e => `<section class="cb-etapa"><h3>${esc(e.nombre)} <span>${esc(e.frase)}</span></h3><ul>${MISIONES.map((m, i) => [m, i]).filter(([m]) => m.etapa === e.id).map(([m, i]) =>
     `<li>${abierta(i, ahora) ? `<a href="${BASE}/mision/${m.id}/">${esc(m.titulo)}</a>` : `<span class="cb-gris">${esc(m.titulo)}</span>`}${estado(m, i)}</li>`).join('')}</ul></section>`).join('');
-  const antes = ahora < ABRE ? `<p class="cb-aviso">La ruta completa abre el <b>${esc(fecha(ABRE))}</b>. Mientras, empieza con la misión 1: queda contada.</p>` : '';
+  const antes = ahora < ABRE ? `<p class="cb-aviso">La ruta completa abre el <b>${esc(fecha(ABRE))}</b>. Mientras, empieza con tu primera misión: queda contada.</p>` : '';
   const filaTabla = (t, i) => `<li${t.email === email ? ' class="cb-yo"' : ''}><span>${i + 1}</span><b>${esc(t.nombre)}</b><em>${esc(t.negocio || '')}</em><strong>${t.puntos}</strong></li>`;
   const guardado = url.searchParams.get('perfil') === '1' ? '<p class="cb-guardado" role="status">Listo, guardamos tu perfil.</p>' : '';
   const cuerpo = `<section class="cb-ruta"><div class="marco">
@@ -246,16 +246,16 @@ async function ruta(env, email, url, ahora = Date.now()) {
   </div>
   <div class="cb-resumen">
     <div><span>Nivel</span><b>${esc(nivel.nombre)}</b><small>Te faltan ${nivel.faltan} puntos para ${esc(nivel.siguiente.nombre)}</small><i class="cb-barra"><i style="width:${desdeNivel}%"></i></i></div>
-    <div><span>Puntos</span><b>${puntos}</b><small>${fundHechas} de ${MISIONES.length} fundamentos${temporada.length ? ` · ${temporada.filter(t => hechas.has(t.clave)).length} de temporada` : ''}</small></div>
+    <div><span>Puntos</span><b>${puntos}</b><small>${hechasN} ${hechasN === 1 ? 'misión hecha' : 'misiones hechas'} · <a href="#para-que">¿para qué sirven?</a></small></div>
     <div><span>Racha</span><b>${racha} ${racha === 1 ? 'semana' : 'semanas'}</b><small>Semanas seguidas con una misión o tus números</small></div>
   </div>
-  ${sig ? `<a class="cb-siguiente" href="${BASE}/mision/${sig.id}/"><span>${sig === semanaT ? 'La misión de esta semana' : 'Tu siguiente misión'}</span><b>${esc(sig.titulo)}</b><small>${esc(sig.ganas)}</small><em>Empezar ${FLECHA}</em></a>`
+  ${sig ? `<a class="cb-siguiente" href="${BASE}/mision/${sig.id}/"><span>${sig === semanaT || sig === sigFund ? 'Tu misión semanal' : 'Te quedó pendiente'}</span><b>${esc(sig.titulo)}</b><small>${esc(sig.ganas)}</small><em>Empezar ${FLECHA}</em></a>`
     : `<div class="cb-siguiente cb-al-dia"><span>Vas al día</span><b>${proxima ? `La siguiente misión abre el ${esc(fecha(abreEn(indiceDe(proxima.id))))}` : proximaT ? `La siguiente misión abre el ${esc(fecha(proximaT.abre))}` : 'Vas al día'}</b><small>Mientras, anota tus números de la semana y cuéntanos en el grupo cómo te fue.</small></div>`}
   <div class="cb-g">
     <div>
-      ${temporada.length ? `<h2 class="cb-h2">Temporada</h2><section class="cb-etapa"><h3>Una misión nueva cada lunes <span>según la época del año</span></h3><ul>${temporada.map(t => `<li><a href="${BASE}/mision/${t.id}/">${esc(t.titulo)}</a>${hechas.has(t.clave) ? `<span class="cb-ok">${CHECK}Hecha</span>` : `<span class="cb-abierta">${t === semanaT ? 'Esta semana' : 'Abierta'}</span>`}</li>`).join('')}</ul></section>` : ''}
-      <h2 class="cb-h2">Fundamentos</h2>${etapas}
-      ${!temporada.length && proximaT ? `<p class="cb-nota cb-despues">Después de los fundamentos sigue la temporada: una misión nueva cada lunes según la época del año. La primera, "${esc(proximaT.titulo)}", abre el ${esc(fecha(proximaT.abre))}.</p>` : ''}
+      ${temporada.length ? `<h2 class="cb-h2">De la temporada</h2><section class="cb-etapa"><h3>Tu misión semanal <span>va con la época del año</span></h3><ul>${temporada.map(t => `<li><a href="${BASE}/mision/${t.id}/">${esc(t.titulo)}</a>${hechas.has(t.clave) ? `<span class="cb-ok">${CHECK}Hecha</span>` : `<span class="cb-abierta">${t === semanaT ? 'Esta semana' : 'Abierta'}</span>`}</li>`).join('')}</ul></section>` : ''}
+      <h2 class="cb-h2">Lo básico</h2>${etapas}
+      ${!temporada.length && proximaT ? `<p class="cb-nota cb-despues">Después de lo básico, tu misión semanal va con la época del año. La siguiente, "${esc(proximaT.titulo)}", abre el ${esc(fecha(proximaT.abre))}.</p>` : ''}
     </div>
     <aside>
       <section class="cb-panel"><h2 class="cb-h2">Tabla de la semana</h2>
@@ -265,6 +265,8 @@ async function ruta(env, email, url, ahora = Date.now()) {
         ${tablaM.length ? `<ol class="cb-tabla">${tablaM.map(filaTabla).join('')}</ol>` : '<p class="cb-gris">Este mes empieza en cero para todos: cualquiera puede ganarlo.</p>'}
         ${ganadores.length ? `<p class="cb-nota">Ganaron ${esc(nombreMes(inicioMes(ahora, -1)))}: ${ganadores.map((g, i) => `${i + 1}. ${esc(g.nombre)}${g.negocio ? ` (${esc(g.negocio)})` : ''}`).join(' · ')}</p>` : ''}</section>
       ${panelNumeros(nums, ahora)}
+      <section class="cb-panel" id="para-que"><h2 class="cb-h2">¿Para qué sirven tus puntos?</h2>
+        <ul class="cb-premios">${PREMIOS.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ul></section>
       <section class="cb-panel"><h2 class="cb-h2">El grupo del club</h2><p class="cb-gris">Ahí avisamos las misiones y las clases en vivo.</p><a class="btn cb-btn2" href="${esc(grupoClub(env))}" target="_blank" rel="noopener">Abrir el grupo</a></section>
       <section class="cb-panel"><h2 class="cb-h2">Tu perfil</h2>${guardado}
         <form method="post" action="${BASE}/perfil/" class="t-form">
@@ -484,6 +486,7 @@ const CSS = `
 .cb-barras div{height:100%;display:grid;grid-template-rows:1fr auto;gap:4px;align-items:end;text-align:center}
 .cb-barras i{display:block;width:100%;min-height:3px;background:#E3D2EC;border-radius:6px 6px 2px 2px}.cb-barras i.cb-hoy{background:var(--morado)}
 .cb-barras span{font-size:12px;color:var(--fg-2)}
+.cb-premios{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:14.5px;color:var(--fg-2)}.cb-premios b{display:block;color:var(--fg);font-size:15.5px}
 .cb-semanas{display:flex;gap:6px;margin:0}.cb-semanas a{padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:14px}.cb-semanas a[aria-current]{background:var(--morado);border-color:var(--morado);color:#fff}
 `;
 

@@ -31,6 +31,10 @@ describe('Club Negocio Lleno', () => {
     expect(h.indexOf('id="form-club"')).toBeLessThan(h.indexOf('id="como-funciona"'));
     for (const m of MISIONES) expect(h).toContain(esc(m.titulo));   // las 12 misiones a la vista (y para Google)
     for (const x of ['"@type":"Course"', '"@type":"FAQPage"', '"@type":"BreadcrumbList"', 'Así es</span> <b>una misión por dentro', '/learn/club/entrar/', '/learn/negocio/']) expect(h).toContain(x);
+    // sin numerar las misiones: "misión semanal" y para qué sirven los puntos
+    for (const x of ['Tu misión semanal', '¿Para qué sirve', 'Negocio del mes', 'id="puntos"', '¿Para qué sirven los puntos?']) expect(h).toContain(x);
+    const propio = h.slice(h.indexOf('<main'), h.indexOf('<footer'));
+    expect(propio).not.toMatch(/Misión 1|misión 1|de 12|12 fundamentos|12 misiones|52 misiones/);
     // datos oficiales con su fuente y capturas reales de la app
     for (const x of ['104.9', '84.6 %', '95.4 %', '1,444,950', '41.1 %', '20.2 %', 'ENDUTIH_25.pdf', 'CE2024_def.pdf', 'datos de ejemplo']) expect(h).toContain(x);
     for (const f of ['ruta', 'mision', 'tabla']) expect(h).toContain(`/assets/learn/club/${f}.webp`);
@@ -60,7 +64,7 @@ describe('Club Negocio Lleno', () => {
     const orden = { id: 'ord_1', nombre: 'Laura Pérez', email: 'laura@correo.mx' };
     const c = correoClub({ SITE_URL: 'https://vorka.mx', CLUB_GRUPO_WA: 'https://chat.whatsapp.com/AbC123' }, orden);
     expect(c.html).toContain('https://chat.whatsapp.com/AbC123');
-    expect(c.texto).toContain('Misión 1');
+    expect(c.texto).toContain('Tu primera misión semanal');
     expect(c.html).toContain('Hola, Laura');
     expect(grupoClub({})).toMatch(/^https:\/\/wa\.me\/528117804869\?text=/);
     expect(grupoClub({ CLUB_GRUPO_WA: 'https://malo.com/x' })).toMatch(/^https:\/\/wa\.me\//);

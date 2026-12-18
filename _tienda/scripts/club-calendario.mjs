@@ -18,8 +18,9 @@ const md = `# Club Negocio Lleno · Calendario de temporada (52 misiones)
 Después de los 12 fundamentos (11 de enero al 29 de marzo de 2027) el club sigue con una misión nueva cada lunes, amarrada al
 calendario de ventas de México. El ciclo va de abril a marzo y se repite cada año (las fechas se recorren a lo más 6 días).
 
-**Cómo aprobar:** marca con una X o escribe tus cambios junto a cada misión. Las que apruebes se abren solas en su lunes;
-las que no, no aparecen. Lo ideal es aprobar abril y mayo antes del 22 de marzo de 2027.
+**Cómo se trabaja (decisión del 17-dic-2026):** el calendario completo está aprobado como plan, pero se pule y se abre un mes
+a la vez, aplicando lo aprendido del mes anterior. Antes de que empiece cada mes se revisan sus misiones y se agregan a
+APROBADAS (src/club/temporada.js). Las que dicen "por aprobar" todavía no aparecen.
 
 ${filas}`;
 writeFileSync(process.argv[2], md);

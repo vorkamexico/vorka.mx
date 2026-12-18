@@ -83,7 +83,7 @@ describe('Club: entrar y avanzar', () => {
     expect(mal).toContain('no es correcto');
     const c = await entrar();
     const h = await (await pedir('/learn/club/ruta/', { cookie: c })).text();
-    for (const x of ['Tu ruta', 'Tu siguiente misión', MISIONES[0].titulo, 'Tabla de la semana', 'Abrir el grupo', 'Arrancando']) expect(h).toContain(x);
+    for (const x of ['Tu ruta', 'Tu misión semanal', MISIONES[0].titulo, 'Tabla de la semana', 'Abrir el grupo', 'Arrancando']) expect(h).toContain(x);
     expect(h.slice(h.indexOf('<section class="cb-ruta"'), h.indexOf('<footer'))).not.toMatch(/«|»|tel:/);   // lo propio del club
     expect((await pedir('/learn/club/entrar/', { cookie: c })).headers.get('location')).toBe('/learn/club/ruta/');
   });
