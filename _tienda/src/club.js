@@ -337,8 +337,12 @@ ${boton(`${env.SITE_URL}${RUTA_CLUB}entrar/`, 'Entrar a mi ruta')}
 }
 
 const CSS = `
-:root[data-app][data-app]{--cl:#6B2A85;--cl-t:#6B2A85;--cl-s:#F3EAF7;--cl-osc:#1E0F26;--cl-claro:#E7C9F4;--cl-barra:linear-gradient(90deg,#9B4FC0,#E7C9F4);--cl-marco:#1E0F26}
-:root[data-app][data-app][data-tema="oscuro"]{--cl:#B57FD2;--cl-t:#D3AAEA;--cl-s:rgba(181,127,210,.12);--cl-osc:#160B1C}
+/* Paleta del club (elegida por Brandon, 17-dic-2026): azul marino de confianza + dorado; el botón de compra siempre dorado */
+:root[data-app][data-app]{--cl:#1B2A4A;--cl-t:#1B2A4A;--cl-s:#E9EDF5;--cl-osc:#111C33;--cl-claro:#E6CF96;--cl-barra:linear-gradient(90deg,#B8924A,#E6CF96);--cl-marco:#111C33;--acento:#C8A45C;--acento-2:#D9BA74;--sobre-acento:#1B1408}
+:root[data-app][data-app][data-tema="oscuro"]{--cl:#9DB2DC;--cl-t:#C3D0EC;--cl-s:rgba(157,178,220,.12);--cl-osc:#0C1426}
+.btn.acento{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(200,164,92,.7)}
+.cl-h1 em,.cl-h2 em{color:var(--cl-t)}
+.cl-fundador{background:#FBF5E8;color:#7A5A1E}
 .cl-hero{padding:clamp(12px,3vw,40px) 0 clamp(36px,5vw,64px)}
 .cl-g{display:grid;gap:28px 56px;align-items:start}@media(min-width:980px){.cl-g{grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr)}}
 .cl-g>*,.cl-dos>*{min-width:0}
@@ -407,7 +411,7 @@ const CSS = `
 .cl-cels{display:grid;gap:24px;margin-top:32px;grid-template-columns:repeat(4,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 @media(max-width:759px){.cl-cels{grid-template-columns:repeat(4,78%)}}
 .cl-cels figure{margin:0;scroll-snap-align:center}
-.cl-tel{padding:9px;border-radius:44px;background:var(--cl-marco);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 26px 50px -22px rgba(30,15,38,.55);max-width:300px;margin:0 auto}
+.cl-tel{padding:9px;border-radius:44px;background:var(--cl-marco);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 26px 50px -22px rgba(17,28,51,.55);max-width:300px;margin:0 auto}
 .cl-tel img{display:block;width:100%;height:auto;aspect-ratio:390/800;border-radius:35px;background:#F6F3EF}
 .cl-cels figcaption{margin:14px auto 0;max-width:320px;text-align:center;color:var(--fg-2);font-size:15px}.cl-cels figcaption b{display:block;color:var(--fg);font-size:17px}
 
@@ -442,7 +446,7 @@ const CSS = `
 
 const SCRIPT = `(function(){
   var ns=document.querySelectorAll('[data-contar]'), quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function contar(el){ var fin=+el.dataset.contar||0; if(quieto||fin<1) return; var t0=null, dur=Math.min(1600,500+fin*40); el.textContent='0';
+  function contar(el){ var fin=+el.dataset.contar||0; if(quieto||fin<5) return; var t0=null, dur=Math.min(1600,500+fin*40); el.textContent='0';
     function paso(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/dur); el.textContent=Math.round(fin*(1-Math.pow(1-p,3))).toLocaleString('es-MX'); if(p<1) requestAnimationFrame(paso); } requestAnimationFrame(paso); }
   if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); contar(e.target); } }); },{threshold:.6}); ns.forEach(function(el){ io.observe(el); }); }
   var f=document.getElementById('form-club'); if(!f||!window.fetch) return;
