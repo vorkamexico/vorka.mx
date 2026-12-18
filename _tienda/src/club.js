@@ -231,13 +231,15 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
 <section class="cl-sec cl-banda" id="misiones" aria-labelledby="mis-t"><div class="marco">
   <h2 class="cl-h2" id="mis-t"><span>Las primeras semanas:</span> <b>lo básico que vende</b></h2>
   <p class="cl-intro">Tu misión semanal empieza por aquí, en orden. Cada misión es algo que haces en tu negocio esa semana y se nota en tus ventas.</p>
-  <div class="cl-etapas">${etapas}</div>
+  <div class="cl-etapas cl-plega">${etapas}</div>
+  <button type="button" class="cl-mas" aria-expanded="false">Ver las 12 misiones</button>
 </div></section>
 
 <section class="cl-sec" id="todo-el-ano" aria-labelledby="ano-t"><div class="marco">
   <h2 class="cl-h2" id="ano-t"><span>Después, tu misión semanal</span> <b>va con la época del año</b></h2>
   <p class="cl-intro">Cuando ya tienes lo básico, cada misión te prepara para la siguiente fecha fuerte de ventas en México, con tiempo para que no te agarre corriendo.</p>
-  <div class="cl-meses">${FECHAS.map(([mes, ts]) => `<div class="cl-mes"><b>${esc(mes)}</b><ul>${ts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>
+  <div class="cl-meses cl-plega">${FECHAS.map(([mes, ts]) => `<div class="cl-mes"><b>${esc(mes)}</b><ul>${ts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>
+  <button type="button" class="cl-mas" aria-expanded="false">Ver todo el año</button>
 </div></section>
 
 <section class="cl-sec cl-banda" id="tus-numeros" aria-labelledby="num-t"><div class="marco cl-dos">
@@ -259,7 +261,7 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
     <p class="cl-intro">Esta es la primera misión semanal tal como la ves en tu ruta. Copias la plantilla, le pides a la IA que la adapte a tu negocio y escribes cómo quedó para marcarla como hecha.</p>
     <p class="cl-intro">Al marcarla como hecha sumas ${PUNTOS_MISION} puntos, y ${PUNTOS_A_TIEMPO} más si la haces en su semana. <a href="#puntos">¿Para qué sirven?</a></p>
   </div>
-  <div class="cl-mision" aria-label="Ejemplo: tu primera misión semanal">
+  <div class="cl-mision cl-plega" aria-label="Ejemplo: tu primera misión semanal">
     <p class="cl-m-migas">Misión semanal · Ordena</p>
     <h3>${esc(m1.titulo)}</h3>
     <p class="cl-m-ganas">${esc(m1.ganas)}</p>
@@ -269,6 +271,7 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
     <p class="cl-m-et">Pídeselo a la IA</p>
     <pre class="cl-m-caja">${esc(m1.ia)}</pre>
   </div>
+  <button type="button" class="cl-mas" aria-expanded="false">Ver la misión completa</button>
 </div></section>
 
 <section class="cl-sec cl-puntos" id="puntos" aria-labelledby="puntos-t"><div class="marco">
@@ -385,6 +388,21 @@ const CSS = `
 .cl-m-ganas{margin:8px 0 0;color:var(--fg-2)}
 .cl-m-pasos{margin:16px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 .cl-m-et{margin:18px 0 6px;font-weight:700;font-size:15px}
+.cl-mas{display:none}
+/* Celular: lo largo se pliega detrás de «Ver…» (el texto sigue en la página para Google) */
+@media(max-width:719px){
+  .cl-mas{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--cl-t);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+  .cl-mas::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+  .cl-plega:not(.abierto) .cl-etapa ol{display:none}
+  .cl-plega:not(.abierto) .cl-etapa-f{margin-bottom:0}
+  .cl-etapas.cl-plega:not(.abierto){gap:10px}
+  .cl-meses.cl-plega:not(.abierto) .cl-mes:nth-child(n+5){display:none}
+  .cl-mision.cl-plega:not(.abierto) .cl-m-pasos~*{display:none}
+  .cl-mision.cl-plega:not(.abierto) .cl-m-pasos li:nth-child(n+3){display:none}
+  .cl-faq-p:not(.abierto)>details:nth-child(n+7){display:none}
+  .abierto+.cl-mas{display:none}
+  #por-dentro .cl-intro+.cl-intro{display:none}
+}
 .cl-m-caja{white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.5;margin:0;background:var(--bg-2);border-radius:12px;padding:12px 14px}
 .cl-giros{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .cl-giros li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;font-weight:550}
@@ -470,6 +488,8 @@ const CSS = `
 
 
 const SCRIPT = `(function(){
+  var fq=document.querySelector('.t-faq'); if(fq&&fq.children.length>6){ fq.classList.add('cl-plega','cl-faq-p'); var bb=document.createElement('button'); bb.type='button'; bb.className='cl-mas'; bb.setAttribute('aria-expanded','false'); bb.textContent='Ver todas las preguntas'; fq.after(bb); }
+  document.querySelectorAll('.cl-mas').forEach(function(b){ b.addEventListener('click',function(){ var c=b.previousElementSibling; c.classList.add('abierto'); b.setAttribute('aria-expanded','true'); }); });
   var ns=document.querySelectorAll('[data-contar]'), quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function contar(el){ var fin=+el.dataset.contar||0; if(quieto||fin<5) return; var t0=null, dur=Math.min(1600,500+fin*40); el.textContent='0';
     function paso(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/dur); el.textContent=Math.round(fin*(1-Math.pow(1-p,3))).toLocaleString('es-MX'); if(p<1) requestAnimationFrame(paso); } requestAnimationFrame(paso); }
