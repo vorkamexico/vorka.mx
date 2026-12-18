@@ -42,7 +42,7 @@ import { paginaCuentas } from './cuentas.js';
 import { paginaPaginaWeb } from './paginaweb.js';
 import { paginaAppMedida } from './appmedida.js';
 import { paginaDisenoPymes } from './disenopymes.js';
-import { paginaClub } from './club.js';
+import { paginaClub, apiMiembrosClub } from './club.js';
 import { rutasClubApp, avisosClub } from './club/app.js';
 import { quitarDescuentosClub } from './club/vende.js';
 import { paginaNegocioCompleto } from './negociocompleto.js';
@@ -467,6 +467,7 @@ async function atender(request, env, ctx, url) {
     // Vorka Learn (/learn/…) y las URL viejas de las guías (/<simulador>/guias/… → 301 a /learn/…)
     // Herramientas gratis de Learn (/learn/herramientas/…): van antes que las guías
     // Club Negocio Lleno (src/club.js): va antes que las guías de Learn
+    if (url.pathname === '/api/club/miembros' && request.method === 'GET') return apiMiembrosClub(env);
     if ((url.pathname === '/learn/club' || url.pathname === '/learn/club/') && (request.method === 'GET' || request.method === 'HEAD'))
       return url.pathname.endsWith('/') ? await paginaClub(env, request, url) : Response.redirect(`${url.origin}/learn/club/${url.search}`, 301);
     if (url.pathname.startsWith('/learn/club/')) { const r = await rutasClubApp(request, env, url); if (r) return r; }
