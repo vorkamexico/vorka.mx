@@ -168,3 +168,38 @@ describe('Club: cada quien lleva su ruta', () => {
     expect(h).toContain('¿Y si entro a mitad de año?');
   });
 });
+
+describe('Club: beneficios y premios', () => {
+  it('CLUB50 en Vende solo vale con el correo de un miembro vigente, 12 meses del plan mensual', async () => {
+    const { evaluarCodigo } = await import('../src/descuentos.js');
+    const sus = { intervalo: 'month', app: 'vende' };
+    expect(await evaluarCodigo(env, 'club50', { sus, email: 'ana@negocio.mx' })).toMatchObject({ valido: true, pct: 50, meses: 12 });
+    expect((await evaluarCodigo(env, 'CLUB50', { sus, email: 'otra@x.mx' })).mensaje).toContain('solo para miembros del Club Negocio Lleno');
+    expect((await evaluarCodigo(env, 'CLUB50', { sus: { intervalo: 'month', app: 'vuelve' }, email: 'ana@negocio.mx' })).valido).toBe(false);
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(Date.parse('2027-03-01T18:00:00Z'));   // la misión del catálogo ya abrió
+    const c = await entrar();
+    await pedir('/learn/club/hoy/', { cookie: c });   // su primera visita fija el inicio de su ruta
+    vi.setSystemTime(Date.parse('2027-03-09T18:00:00Z'));   // su ruta: la segunda misión (catálogo) abre una semana después de entrar
+    const m = await (await pedir('/learn/club/mision/catalogo/', { cookie: c })).text();
+    for (const x of ['¿No tienes catálogo? Usa Vende', '/tienda/vende/?plan=vende-mensual&amp;cupon=CLUB50#comprar', 'Se valida con tu cuenta']) expect(m).toContain(x);
+  });
+  it('el premio ya no dice "con Brandon" y tres meses en primer lugar dan nota en la revista', async () => {
+    const { PREMIOS } = await import('../src/club.js');
+    expect(JSON.stringify(PREMIOS)).not.toContain('con Brandon');
+    expect(PREMIOS[0][1]).toContain('revista');
+    const { primerosLugares } = await import('../src/club/app.js');
+    env.DB.raw.exec(`INSERT INTO club_perfiles (email, nombre, en_tabla) VALUES ('ana@negocio.mx', 'Ana', 1), ('mar@x.mx', 'Mariana', 1);
+      INSERT INTO club_avance (email, mision, prueba, puntos, a_tiempo, hecho_at) VALUES
+      ('ana@negocio.mx', 'a1', 'x', 150, 1, '2027-01-12T18:00:00Z'), ('mar@x.mx', 'b1', 'x', 100, 0, '2027-01-12T18:00:00Z'),
+      ('ana@negocio.mx', 'a2', 'x', 150, 1, '2027-02-12T18:00:00Z'), ('ana@negocio.mx', 'a3', 'x', 150, 1, '2027-04-12T18:00:00Z'),
+      ('mar@x.mx', 'b2', 'x', 300, 0, '2027-03-12T18:00:00Z'), ('ana@negocio.mx', 'a4', 'x', 500, 0, '2027-05-12T18:00:00Z')`);
+    const g = await primerosLugares(env, Date.parse('2027-05-20T18:00:00Z'));   // mayo aún no cierra
+    expect(g.get('ana@negocio.mx')).toBe(3);
+    expect(g.get('mar@x.mx')).toBe(1);
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(Date.parse('2027-05-20T18:00:00Z'));
+    const t = await (await pedir('/learn/club/tabla/', { cookie: await entrar() })).text();
+    expect(t).toContain('¡Ya ganaste tu nota!');
+  });
+});
