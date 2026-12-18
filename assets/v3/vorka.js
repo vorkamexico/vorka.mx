@@ -286,7 +286,7 @@
       p.innerHTML = '<i aria-hidden="true"></i><b>' + n + '</b> ' + (n === 1 ? 'persona ya está en la comunidad' : 'personas ya están en la comunidad');
       c.querySelector('.pie-club-tx').appendChild(p);
       var b = p.querySelector('b');
-      if (quieto || !('IntersectionObserver' in window)) return;
+      if (quieto || n < 5 || !('IntersectionObserver' in window)) return;
       var io = new IntersectionObserver(function (es) {
         if (!es[0].isIntersecting) return; io.disconnect(); var t0 = null, dur = Math.min(1600, 500 + n * 40);
         (function paso(t) { if (!t0) t0 = t; var q = Math.min(1, (t - t0) / dur); b.textContent = Math.round(n * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(paso); })(performance.now());
