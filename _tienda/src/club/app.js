@@ -2,6 +2,7 @@
 //   /learn/club/entrar/        correo → código de 6 dígitos (tabla simulador_codigos, app 'club') → cookie vk_club (30 días)
 //   /learn/club/ruta/          tu avance: nivel, puntos, racha, siguiente misión, las 4 etapas, tabla de la semana y tu perfil
 //   /learn/club/mision/<id>/   la misión: qué ganas, pasos, plantilla e instrucción para la IA (con botón de copiar) y la prueba
+//   /learn/club/numeros/       "Tus números": anotar la semana (mensajes, ventas, clientes que regresaron, reseñas) y verlos mes contra mes
 //   /learn/club/perfil/        (POST) nombre, negocio, giro y si sales en la tabla
 //   /learn/club/salir/         cierra la sesión
 // Acceso: suscripción vigente a la app 'club' (Stripe o cortesía de Vorka OS), revisada en cada visita. Sin JavaScript todo
@@ -14,7 +15,11 @@ import { enviar, marco, P } from '../correo.js';
 import { FLECHA, CHECK } from '../marco.generado.js';
 import { suscripcionApp } from '../suscripciones.js';
 import { grupoClub } from '../club.js';
-import { ETAPAS, MISIONES, ABRE, misionPorId, indiceDe, abreEn, abierta, aTiempo, PUNTOS_MISION, PUNTOS_A_TIEMPO, NIVELES, nivelDe } from './misiones.js';
+import { ETAPAS, MISIONES, ABRE, misionPorId, indiceDe, abreEn, abierta, aTiempo, PUNTOS_MISION, PUNTOS_A_TIEMPO, nivelDe } from './misiones.js';
+import { TEMPORADA_INICIO, temporadaPorId, temporadaAbiertas, siguienteTemporada, abreTemporada, cicloDe, temporadaATiempo } from './temporada.js';
+
+export const PUNTOS_NUMEROS = 20;
+const METRICAS = [['mensajes', 'Mensajes nuevos', 'Personas que te escribieron por primera vez'], ['ventas', 'Ventas', 'Cuántas ventas cerraste'], ['regresaron', 'Regresaron', 'Clientes que ya te habían comprado'], ['resenas', 'Reseñas', 'Reseñas nuevas en Google']];
 
 const APP = 'club', COOKIE = 'vk_club', DIAS = 30, CODIGO_MIN = 15, CODIGO_INTENTOS = 5;
 const BASE = '/learn/club';
@@ -51,7 +56,7 @@ export async function rutasClubApp(req, env, url) {
   const metodo = req.method === 'HEAD' ? 'GET' : req.method;
   if (p === `${BASE}/entrar/` || p === `${BASE}/entrar`) return p.endsWith('/') ? entrar(req, env, metodo) : redirige(`${BASE}/entrar/`);
   if (p === `${BASE}/salir/`) return redirige(`${BASE}/`, { 'set-cookie': cookieFuera });
-  const m = p.match(/^\/learn\/club\/(ruta|perfil|mision\/([a-z0-9-]+))\/?$/);
+  const m = p.match(/^\/learn\/club\/(ruta|perfil|numeros|mision\/([a-z0-9-]+))\/?$/);
   if (!m) return null;
   if (!p.endsWith('/')) return redirige(`${p}/`);
   const email = await correoDeSesion(env, req);
@@ -60,11 +65,13 @@ export async function rutasClubApp(req, env, url) {
   if (metodo === 'POST' && !mismoOrigen(req, env)) return new Response('Solicitud inválida', { status: 403 });
   if (m[1] === 'ruta' && metodo === 'GET') return ruta(env, email, url);
   if (m[1] === 'perfil' && metodo === 'POST') return guardarPerfil(req, env, email);
+  if (m[1] === 'numeros' && metodo === 'GET') return paginaNumeros(env, email, url);
+  if (m[1] === 'numeros' && metodo === 'POST') return guardarNumeros(req, env, email);
   if (m[2]) {
-    const mi = misionPorId(m[2]);
-    if (!mi) return null;
-    if (metodo === 'POST') return marcarMision(req, env, email, mi);
-    if (metodo === 'GET') return paginaMision(env, email, mi, url);
+    const d = misionDe(m[2]);
+    if (!d) return null;
+    if (metodo === 'POST') return marcarMision(req, env, email, d);
+    if (metodo === 'GET') return paginaMision(env, email, d, url);
   }
   return new Response('Método no permitido', { status: 405 });
 }
@@ -177,23 +184,50 @@ export function rachaDe(fechas, ahora = Date.now()) {
   return n;
 }
 
-async function tablaSemana(env, ahora = Date.now()) {
-  const desde = new Date(lunesDe(ahora)).toISOString();
-  return all(env, `SELECT a.email, SUM(a.puntos) puntos, p.nombre, p.negocio FROM club_avance a JOIN club_perfiles p ON p.email = a.email
-    WHERE a.hecho_at >= ? AND p.en_tabla = 1 AND COALESCE(p.nombre, '') <> '' GROUP BY a.email ORDER BY puntos DESC, MIN(a.hecho_at) LIMIT 10`, desde);
+// Día 1 del mes de `ms` (más `delta` meses) a las 00:00 de la Ciudad de México
+export function inicioMes(ms, delta = 0) {
+  const mx = new Date(ms - 6 * 3600e3);
+  return Date.UTC(mx.getUTCFullYear(), mx.getUTCMonth() + delta, 1) + 6 * 3600e3;
+}
+const tablaEntre = (env, desde, hasta, n = 10) => all(env, `SELECT a.email, SUM(a.puntos) puntos, p.nombre, p.negocio FROM club_avance a JOIN club_perfiles p ON p.email = a.email
+    WHERE a.hecho_at >= ? AND a.hecho_at < ? AND p.en_tabla = 1 AND COALESCE(p.nombre, '') <> '' GROUP BY a.email ORDER BY puntos DESC, MIN(a.hecho_at) LIMIT ${n}`,
+  new Date(desde).toISOString(), new Date(hasta).toISOString());
+const tablaSemana = (env, ahora = Date.now()) => tablaEntre(env, lunesDe(ahora), lunesDe(ahora) + 7 * 864e5);
+const tablaMes = (env, ahora = Date.now(), delta = 0, n = 10) => tablaEntre(env, inicioMes(ahora, delta), inicioMes(ahora, delta + 1), n);
+const nombreMes = ms => fecha(ms + 864e5, { month: 'long' });
+
+// ---------- misiones: fundamentos (12, con fecha fija) y de temporada (una cada lunes, se repiten cada año) ----------
+function misionDe(id, ahora = Date.now()) {
+  const f = misionPorId(id);
+  if (f) {
+    const i = indiceDe(id), etapa = ETAPAS.find(e => e.id === f.etapa), sig = MISIONES[i + 1];
+    return { m: f, clave: f.id, abierta: abierta(i, ahora), abre: abreEn(i), aTiempo: aTiempo(i, ahora),
+      migas: `${etapa.nombre} / Misión ${i + 1} de ${MISIONES.length}`, sig: sig && abierta(i + 1, ahora) ? sig : null };
+  }
+  const t = temporadaPorId(id);
+  if (!t) return null;
+  const ab = temporadaAbiertas(ahora).find(x => x.id === id);
+  const c = cicloDe(Math.max(ahora, TEMPORADA_INICIO));
+  const abre = ab ? ab.abre : [abreTemporada(t, c), abreTemporada(t, c + 1)].find(x => x > ahora);
+  return { m: t, clave: ab?.clave || null, abierta: !!ab, abre: ab ? abre : null, aTiempo: ab ? temporadaATiempo(ab, ahora) : false,
+    migas: ab ? `Temporada / Semana del ${fecha(ab.abre, { day: 'numeric', month: 'long' })}` : 'Temporada', sig: null };
 }
 
 // ---------- tu ruta ----------
 async function ruta(env, email, url, ahora = Date.now()) {
-  const [avance, perfil, tabla] = await Promise.all([avanceDe(env, email), perfilDe(env, email), tablaSemana(env, ahora)]);
+  const [avance, perfil, tabla, tablaM, ganadores, nums] = await Promise.all([avanceDe(env, email), perfilDe(env, email), tablaSemana(env, ahora),
+    tablaMes(env, ahora), tablaMes(env, ahora, -1, 3), numerosDe(env, email)]);
   const hechas = new Map(avance.map(a => [a.mision, a]));
   const puntos = avance.reduce((s, a) => s + a.puntos, 0);
   const nivel = nivelDe(puntos), racha = rachaDe(avance.map(a => a.hecho_at), ahora);
-  const sig = MISIONES.find((m, i) => !hechas.has(m.id) && abierta(i, ahora));
+  const fundHechas = MISIONES.filter(m => hechas.has(m.id)).length;
+  const temporada = temporadaAbiertas(ahora), semanaT = temporada[0] || null;
+  const sigFund = MISIONES.find((m, i) => !hechas.has(m.id) && abierta(i, ahora));
+  const sig = (semanaT && !hechas.has(semanaT.clave) ? semanaT : null) || sigFund || temporada.find(t => !hechas.has(t.clave)) || null;
   const proxima = MISIONES.find((m, i) => !abierta(i, ahora));
+  const proximaT = siguienteTemporada(ahora);
   const nombre = perfil?.nombre || '';
-  const piso = NIVELES[nivel.i].min;
-  const desdeNivel = nivel.siguiente ? Math.min(100, Math.round(100 * (puntos - piso) / (nivel.siguiente.min - piso))) : 100;
+  const desdeNivel = Math.min(100, Math.round(100 * (puntos - nivel.min) / (nivel.siguiente.min - nivel.min)));
   const estado = (m, i) => hechas.has(m.id) ? `<span class="cb-ok">${CHECK}Hecha</span>`
     : abierta(i, ahora) ? '<span class="cb-abierta">Abierta</span>' : `<span class="cb-cerrada">Abre el ${esc(fecha(abreEn(i), { day: 'numeric', month: 'long' }))}</span>`;
   const etapas = ETAPAS.map(e => `<section class="cb-etapa"><h3>${esc(e.nombre)} <span>${esc(e.frase)}</span></h3><ul>${MISIONES.map((m, i) => [m, i]).filter(([m]) => m.etapa === e.id).map(([m, i]) =>
@@ -208,21 +242,29 @@ async function ruta(env, email, url, ahora = Date.now()) {
       <h1 class="cb-h1">${nombre ? `Hola, ${esc(nombre)}` : 'Tu ruta'}</h1>
       ${antes}
     </div>
-    <a class="cb-liga" href="${BASE}/salir/">Salir</a>
+    <nav class="cb-nav"><a href="${BASE}/numeros/">Tus números</a><a href="${BASE}/salir/">Salir</a></nav>
   </div>
   <div class="cb-resumen">
-    <div><span>Nivel</span><b>${esc(nivel.nombre)}</b><small>${nivel.siguiente ? `Te faltan ${nivel.faltan} puntos para ${esc(nivel.siguiente.nombre)}` : 'Llegaste al último nivel'}</small><i class="cb-barra"><i style="width:${desdeNivel}%"></i></i></div>
-    <div><span>Puntos</span><b>${puntos}</b><small>${hechas.size} de ${MISIONES.length} misiones</small></div>
-    <div><span>Racha</span><b>${racha} ${racha === 1 ? 'semana' : 'semanas'}</b><small>Semanas seguidas con una misión hecha</small></div>
+    <div><span>Nivel</span><b>${esc(nivel.nombre)}</b><small>Te faltan ${nivel.faltan} puntos para ${esc(nivel.siguiente.nombre)}</small><i class="cb-barra"><i style="width:${desdeNivel}%"></i></i></div>
+    <div><span>Puntos</span><b>${puntos}</b><small>${fundHechas} de ${MISIONES.length} fundamentos${temporada.length ? ` · ${temporada.filter(t => hechas.has(t.clave)).length} de temporada` : ''}</small></div>
+    <div><span>Racha</span><b>${racha} ${racha === 1 ? 'semana' : 'semanas'}</b><small>Semanas seguidas con una misión o tus números</small></div>
   </div>
-  ${sig ? `<a class="cb-siguiente" href="${BASE}/mision/${sig.id}/"><span>Tu siguiente misión</span><b>${esc(sig.titulo)}</b><small>${esc(sig.ganas)}</small><em>Empezar ${FLECHA}</em></a>`
-    : `<div class="cb-siguiente cb-al-dia"><span>Vas al día</span><b>${proxima ? `La siguiente misión abre el ${esc(fecha(abreEn(indiceDe(proxima.id))))}` : 'Terminaste la ruta'}</b><small>${proxima ? 'Mientras, comparte en el grupo cómo te fue.' : 'Sigue con tu sistema de cada semana y cuéntanos en el grupo cómo vas.'}</small></div>`}
+  ${sig ? `<a class="cb-siguiente" href="${BASE}/mision/${sig.id}/"><span>${sig === semanaT ? 'La misión de esta semana' : 'Tu siguiente misión'}</span><b>${esc(sig.titulo)}</b><small>${esc(sig.ganas)}</small><em>Empezar ${FLECHA}</em></a>`
+    : `<div class="cb-siguiente cb-al-dia"><span>Vas al día</span><b>${proxima ? `La siguiente misión abre el ${esc(fecha(abreEn(indiceDe(proxima.id))))}` : proximaT ? `La siguiente misión abre el ${esc(fecha(proximaT.abre))}` : 'Vas al día'}</b><small>Mientras, anota tus números de la semana y cuéntanos en el grupo cómo te fue.</small></div>`}
   <div class="cb-g">
-    <div><h2 class="cb-h2">La ruta</h2>${etapas}</div>
+    <div>
+      ${temporada.length ? `<h2 class="cb-h2">Temporada</h2><section class="cb-etapa"><h3>Una misión nueva cada lunes <span>según la época del año</span></h3><ul>${temporada.map(t => `<li><a href="${BASE}/mision/${t.id}/">${esc(t.titulo)}</a>${hechas.has(t.clave) ? `<span class="cb-ok">${CHECK}Hecha</span>` : `<span class="cb-abierta">${t === semanaT ? 'Esta semana' : 'Abierta'}</span>`}</li>`).join('')}</ul></section>` : ''}
+      <h2 class="cb-h2">Fundamentos</h2>${etapas}
+      ${!temporada.length && proximaT ? `<p class="cb-nota cb-despues">Después de los fundamentos sigue la temporada: una misión nueva cada lunes según la época del año. La primera, "${esc(proximaT.titulo)}", abre el ${esc(fecha(proximaT.abre))}.</p>` : ''}
+    </div>
     <aside>
       <section class="cb-panel"><h2 class="cb-h2">Tabla de la semana</h2>
         ${tabla.length ? `<ol class="cb-tabla">${tabla.map(filaTabla).join('')}</ol>` : '<p class="cb-gris">Todavía nadie suma puntos esta semana. La primera misión que hagas te pone aquí.</p>'}
         <p class="cb-nota">Se reinicia cada lunes. Salen quienes pusieron su nombre en su perfil.</p></section>
+      <section class="cb-panel"><h2 class="cb-h2">Tabla de ${esc(nombreMes(inicioMes(ahora)))}</h2>
+        ${tablaM.length ? `<ol class="cb-tabla">${tablaM.map(filaTabla).join('')}</ol>` : '<p class="cb-gris">Este mes empieza en cero para todos: cualquiera puede ganarlo.</p>'}
+        ${ganadores.length ? `<p class="cb-nota">Ganaron ${esc(nombreMes(inicioMes(ahora, -1)))}: ${ganadores.map((g, i) => `${i + 1}. ${esc(g.nombre)}${g.negocio ? ` (${esc(g.negocio)})` : ''}`).join(' · ')}</p>` : ''}</section>
+      ${panelNumeros(nums, ahora)}
       <section class="cb-panel"><h2 class="cb-h2">El grupo del club</h2><p class="cb-gris">Ahí avisamos las misiones y las clases en vivo.</p><a class="btn cb-btn2" href="${esc(grupoClub(env))}" target="_blank" rel="noopener">Abrir el grupo</a></section>
       <section class="cb-panel"><h2 class="cb-h2">Tu perfil</h2>${guardado}
         <form method="post" action="${BASE}/perfil/" class="t-form">
@@ -248,18 +290,18 @@ async function guardarPerfil(req, env, email) {
 }
 
 // ---------- una misión ----------
-async function paginaMision(env, email, mi, url, ahora = Date.now()) {
-  const i = indiceDe(mi.id), etapa = ETAPAS.find(e => e.id === mi.etapa);
+async function paginaMision(env, email, d, url, ahora = Date.now()) {
+  const mi = d.m;
   const titulo = `${mi.titulo} · Club Negocio Lleno`, ruta_ = `${BASE}/mision/${mi.id}/`;
-  if (!abierta(i, ahora)) return pagina({ titulo, ruta: ruta_, noindex: true, comunidad: false, head: `<style>${CSS}</style>`, headers: { 'cache-control': 'no-store' },
-    cuerpo: `<section class="cb-entrar"><div class="marco"><div class="t-form cb-caja"><h1 class="cb-h1">${esc(mi.titulo)}</h1><p class="cb-sub">Esta misión abre el ${esc(fecha(abreEn(i)))}. Te avisamos en el grupo.</p><a class="btn cb-btn2" href="${BASE}/ruta/">Volver a mi ruta</a></div></div></section>` });
-  const hecha = await one(env, 'SELECT * FROM club_avance WHERE email = ? AND mision = ?', email, mi.id);
-  const sig = MISIONES[i + 1] && abierta(i + 1, ahora) ? MISIONES[i + 1] : null;
+  if (!d.abierta) return pagina({ titulo, ruta: ruta_, noindex: true, comunidad: false, head: `<style>${CSS}</style>`, headers: { 'cache-control': 'no-store' },
+    cuerpo: `<section class="cb-entrar"><div class="marco"><div class="t-form cb-caja"><h1 class="cb-h1">${esc(mi.titulo)}</h1><p class="cb-sub">${d.abre ? `Esta misión abre el ${esc(fecha(d.abre))}.` : 'Esta misión todavía no abre.'} Te avisamos en el grupo.</p><a class="btn cb-btn2" href="${BASE}/ruta/">Volver a mi ruta</a></div></div></section>` });
+  const hecha = await one(env, 'SELECT * FROM club_avance WHERE email = ? AND mision = ?', email, d.clave);
+  const sig = d.sig;
   const error = url.searchParams.get('error') || '';
   const recien = url.searchParams.get('hecha') === '1' && hecha;
   const copiable = (id, t) => `<div class="cb-copia"><pre id="${id}">${esc(t)}</pre><button type="button" class="btn cb-btn2 cb-copiar" data-copia="${id}">Copiar</button></div>`;
   const cuerpo = `<section class="cb-mision"><div class="marco">
-  <p class="cb-migas"><a href="${BASE}/ruta/">Tu ruta</a> / ${esc(etapa.nombre)} / Misión ${i + 1} de ${MISIONES.length}</p>
+  <p class="cb-migas"><a href="${BASE}/ruta/">Tu ruta</a> / ${esc(d.migas)}</p>
   <h1 class="cb-h1">${esc(mi.titulo)}</h1>
   <p class="cb-ganas">${esc(mi.ganas)}</p>
   ${recien ? `<p class="cb-guardado" role="status">¡Misión hecha! Sumaste ${hecha.puntos} puntos${hecha.a_tiempo ? ', con el extra por hacerla en su semana' : ''}.</p>` : ''}
@@ -277,7 +319,7 @@ async function paginaMision(env, email, mi, url, ahora = Date.now()) {
     <aside class="cb-panel" id="prueba">
       <h2 class="cb-h2">${hecha ? 'Hecha' : 'Márcala como hecha'}</h2>
       <p class="cb-gris">${esc(mi.prueba)}</p>
-      ${hecha ? `<p class="cb-ok">${CHECK}${hecha.puntos} puntos · ${esc(fecha(Date.parse(hecha.hecho_at), { day: 'numeric', month: 'long' }))}</p>` : `<p class="cb-nota">${PUNTOS_MISION} puntos${aTiempo(i, ahora) ? `, +${PUNTOS_A_TIEMPO} si la haces esta semana` : ''}.</p>`}
+      ${hecha ? `<p class="cb-ok">${CHECK}${hecha.puntos} puntos · ${esc(fecha(Date.parse(hecha.hecho_at), { day: 'numeric', month: 'long' }))}</p>` : `<p class="cb-nota">${PUNTOS_MISION} puntos${d.aTiempo ? `, +${PUNTOS_A_TIEMPO} si la haces esta semana` : ''}.</p>`}
       <form method="post" class="t-form">
         <div class="t-campo"><label for="prueba-txt">Tu prueba</label><textarea id="prueba-txt" name="prueba" rows="6" minlength="15" maxlength="1500" required>${esc(hecha?.prueba || '')}</textarea></div>
         ${error ? `<p class="t-error" role="alert">${esc(error)}</p>` : ''}
@@ -290,20 +332,101 @@ async function paginaMision(env, email, mi, url, ahora = Date.now()) {
   return pagina({ titulo, ruta: ruta_, noindex: true, comunidad: false, head: `<style>${CSS}</style>`, headers: { 'cache-control': 'no-store' }, cuerpo, script: SCRIPT });
 }
 
-async function marcarMision(req, env, email, mi, ahora = Date.now()) {
-  const i = indiceDe(mi.id), ruta_ = `${BASE}/mision/${mi.id}/`;
-  if (!abierta(i, ahora)) return redirige(ruta_);
+async function marcarMision(req, env, email, d, ahora = Date.now()) {
+  const mi = d.m, ruta_ = `${BASE}/mision/${mi.id}/`;
+  if (!d.abierta) return redirige(ruta_);
   const f = await req.formData().catch(() => null);
   const prueba = String(f?.get('prueba') || '').trim().slice(0, 1500);
   if (prueba.length < 15) return redirige(`${ruta_}?error=${encodeURIComponent('Cuéntanos un poco más de cómo quedó (mínimo 15 letras).')}#prueba`);
-  const ya = await one(env, 'SELECT 1 FROM club_avance WHERE email = ? AND mision = ?', email, mi.id);
-  if (ya) await run(env, 'UPDATE club_avance SET prueba = ? WHERE email = ? AND mision = ?', prueba, email, mi.id);   // los puntos no cambian
+  const ya = await one(env, 'SELECT 1 FROM club_avance WHERE email = ? AND mision = ?', email, d.clave);
+  if (ya) await run(env, 'UPDATE club_avance SET prueba = ? WHERE email = ? AND mision = ?', prueba, email, d.clave);   // los puntos no cambian
   else {
-    const t = aTiempo(i, ahora);
+    const t = d.aTiempo;
     await run(env, 'INSERT OR IGNORE INTO club_avance (email, mision, prueba, puntos, a_tiempo, hecho_at) VALUES (?,?,?,?,?,?)',
-      email, mi.id, prueba, PUNTOS_MISION + (t ? PUNTOS_A_TIEMPO : 0), t ? 1 : 0, new Date(ahora).toISOString());
+      email, d.clave, prueba, PUNTOS_MISION + (t ? PUNTOS_A_TIEMPO : 0), t ? 1 : 0, new Date(ahora).toISOString());
   }
   return redirige(`${ruta_}?hecha=1#prueba`);
+}
+
+// ---------- tus números ----------
+const semanaISO = ms => new Date(lunesDe(ms) - 6 * 3600e3).toISOString().slice(0, 10);   // AAAA-MM-DD del lunes (fecha de CDMX)
+const msDeSemana = s => Date.parse(`${s}T06:00:00Z`);
+const numerosDe = (env, email) => all(env, 'SELECT * FROM club_numeros WHERE email = ? ORDER BY semana DESC LIMIT 60', email);
+const fmt = n => Number(n || 0).toLocaleString('es-MX');
+
+// Totales por mes (los últimos `n`, del más viejo al más nuevo); la semana cuenta en el mes de su lunes
+export function porMes(filas, ahora = Date.now(), n = 6) {
+  const meses = Array.from({ length: n }, (_, k) => inicioMes(ahora, k - n + 1));
+  const tot = meses.map(m => ({ mes: m, semanas: 0, ...Object.fromEntries(METRICAS.map(([k]) => [k, 0])) }));
+  for (const f of filas) {
+    const i = meses.findIndex((m, j) => { const ms = msDeSemana(f.semana); return ms >= m && ms < (meses[j + 1] || inicioMes(ahora, 1)); });
+    if (i < 0) continue;
+    tot[i].semanas++;
+    for (const [k] of METRICAS) tot[i][k] += Number(f[k] || 0);
+  }
+  return tot;
+}
+// Compara el promedio por semana anotada (un mes a medias no se ve como baja)
+const cambio = (act, ant, k) => {
+  const a = act.semanas ? act[k] / act.semanas : 0, b = ant.semanas ? ant[k] / ant.semanas : 0;
+  if (!b) return a ? 'Primer mes con números' : '';
+  return `${a >= b ? '+' : '−'}${Math.abs(Math.round(100 * (a - b) / b))} % por semana contra el mes pasado`;
+};
+
+function panelNumeros(nums, ahora) {
+  const esta = nums.find(f => f.semana === semanaISO(ahora));
+  const [ant, act] = porMes(nums, ahora, 2);
+  return `<section class="cb-panel"><h2 class="cb-h2">Tus números</h2>
+    ${nums.length ? `<ul class="cb-mini">${METRICAS.slice(0, 2).map(([k, t]) => `<li><b>${fmt(act[k])}</b><span>${esc(t.toLowerCase())} en ${esc(nombreMes(act.mes))}</span><small>${esc(cambio(act, ant, k))}</small></li>`).join('')}</ul>`
+      : '<p class="cb-gris">Anota cada semana cuántos mensajes, ventas y reseñas tuviste. En un mes ves cuánto creció tu negocio.</p>'}
+    <a class="btn ${esta ? 'cb-btn2' : 'acento'}" href="${BASE}/numeros/">${esta ? 'Ver mis números' : `Anotar esta semana (+${PUNTOS_NUMEROS} puntos)`}</a></section>`;
+}
+
+async function paginaNumeros(env, email, url, ahora = Date.now()) {
+  const nums = await numerosDe(env, email);
+  const semanas = [semanaISO(ahora), semanaISO(ahora - 7 * 864e5)];
+  const pedida = semanas.includes(url.searchParams.get('semana')) ? url.searchParams.get('semana') : semanas[0];
+  const fila = nums.find(f => f.semana === pedida) || {};
+  const meses = porMes(nums, ahora, 6), act = meses[5], ant = meses[4];
+  const graficas = METRICAS.map(([k, t, d]) => {
+    const max = Math.max(1, ...meses.map(m => m[k]));
+    return `<section class="cb-graf"><h3>${esc(t)}</h3><p class="cb-graf-n">${fmt(act[k])} <small>en ${esc(nombreMes(act.mes))}</small></p><p class="cb-nota">${esc(cambio(act, ant, k) || d)}</p>
+      <div class="cb-barras" role="img" aria-label="${esc(`${t} por mes: ${meses.map(m => `${nombreMes(m.mes)} ${m[k]}`).join(', ')}`)}">${meses.map(m => `<div><i style="height:${Math.round(100 * m[k] / max)}%"${m === act ? ' class="cb-hoy"' : ''}></i><span>${esc(nombreMes(m.mes).slice(0, 3))}</span></div>`).join('')}</div></section>`;
+  }).join('');
+  const guardado = url.searchParams.get('ok') === '1' ? `<p class="cb-guardado" role="status">Listo, guardamos tus números${url.searchParams.get('puntos') ? ` y sumaste ${PUNTOS_NUMEROS} puntos` : ''}.</p>` : '';
+  const cuerpo = `<section class="cb-ruta"><div class="marco">
+  <div class="cb-top"><div><p class="cb-migas"><a href="${BASE}/ruta/">Tu ruta</a> / Tus números</p><h1 class="cb-h1">Tus números</h1>
+    <p class="cb-ganas">Un minuto cada semana. Así ves, mes contra mes, cuánto está creciendo tu negocio.</p></div>
+    <nav class="cb-nav"><a href="${BASE}/ruta/">Tu ruta</a><a href="${BASE}/salir/">Salir</a></nav></div>
+  ${guardado}
+  <div class="cb-g">
+    <div><div class="cb-grafs">${graficas}</div>
+      <p class="cb-nota">Solo tú ves tus números. Los anotas tú: entre más exactos, más te dicen.</p></div>
+    <aside class="cb-panel" id="anotar"><h2 class="cb-h2">Anotar</h2>
+      <form method="post" class="t-form">
+        <p class="cb-semanas">${semanas.map((x, i) => `<a href="?semana=${x}#anotar"${x === pedida ? ' aria-current="true"' : ''}>${i ? 'La semana pasada' : 'Esta semana'}</a>`).join('')}</p>
+        <p class="cb-nota">Semana del ${esc(fecha(msDeSemana(pedida), { day: 'numeric', month: 'long' }))}</p><input type="hidden" name="semana" value="${pedida}">
+        ${METRICAS.map(([k, t, d]) => `<div class="t-campo"><label for="n-${k}">${esc(t)}</label><input id="n-${k}" name="${k}" type="number" inputmode="numeric" min="0" max="100000" value="${fila[k] ?? ''}" placeholder="0"><small class="cb-nota">${esc(d)}</small></div>`).join('')}
+        <button class="btn acento" type="submit">Guardar</button>
+      </form>
+      <p class="cb-nota">La primera vez que anotas una semana sumas ${PUNTOS_NUMEROS} puntos y cuenta para tu racha.</p></aside>
+  </div>
+</div></section>`;
+  return pagina({ titulo: 'Tus números · Club Negocio Lleno', ruta: `${BASE}/numeros/`, noindex: true, comunidad: false, head: `<style>${CSS}</style>`, headers: { 'cache-control': 'no-store' }, cuerpo });
+}
+
+async function guardarNumeros(req, env, email, ahora = Date.now()) {
+  const f = await req.formData().catch(() => null);
+  const semanas = [semanaISO(ahora), semanaISO(ahora - 7 * 864e5)];
+  const semana = semanas.includes(f?.get('semana')) ? f.get('semana') : semanas[0];
+  const v = Object.fromEntries(METRICAS.map(([k]) => [k, Math.max(0, Math.min(100000, Math.floor(Number(f?.get(k)) || 0)))]));
+  await run(env, `INSERT INTO club_numeros (email, semana, mensajes, ventas, regresaron, resenas, actualizado_at) VALUES (?,?,?,?,?,?,?)
+    ON CONFLICT(email, semana) DO UPDATE SET mensajes = excluded.mensajes, ventas = excluded.ventas, regresaron = excluded.regresaron, resenas = excluded.resenas, actualizado_at = excluded.actualizado_at`,
+    email, semana, v.mensajes, v.ventas, v.regresaron, v.resenas, new Date(ahora).toISOString());
+  const r = await run(env, 'INSERT OR IGNORE INTO club_avance (email, mision, prueba, puntos, a_tiempo, hecho_at) VALUES (?,?,?,?,0,?)',
+    email, `numeros@${semana}`, 'Anotó sus números', PUNTOS_NUMEROS, new Date(ahora).toISOString());
+  const nuevos = (r?.meta?.changes ?? r?.changes ?? 0) > 0;
+  return redirige(`${BASE}/numeros/?semana=${semana}&ok=1${nuevos ? '&puntos=1' : ''}`);
 }
 
 const CSS = `
@@ -350,6 +473,18 @@ const CSS = `
 .cb-pasos{display:grid;gap:10px;padding-left:24px;margin:0;font-size:16.5px;list-style:decimal}.cb-pasos li{padding-left:4px}.cb-pasos li::marker{color:var(--morado);font-weight:800}
 .cb-copia{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .cb-copia pre{white-space:pre-wrap;font-family:inherit;font-size:15.5px;margin:0 0 10px}
+.cb-nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}.cb-nav a{color:var(--morado);font-weight:600;white-space:nowrap}@media(max-width:600px){.cb-top{flex-direction:column;gap:10px}.cb-nav{justify-content:flex-start}}
+.cb-despues{background:var(--morado-suave);padding:12px 16px;border-radius:12px;color:var(--fg)}
+.cb-mini{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}.cb-mini li{display:grid}.cb-mini b{font-size:26px;letter-spacing:-.02em}.cb-mini span{color:var(--fg-2);font-size:14px}.cb-mini small{color:var(--morado);font-weight:650;font-size:13px}
+.cb-grafs{display:grid;gap:12px;margin-top:20px}@media(min-width:640px){.cb-grafs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cb-graf{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.cb-graf h3{margin:0;font-size:15px;color:var(--fg-2);font-weight:600}.cb-graf-n{margin:4px 0 0;font-size:32px;font-weight:800;letter-spacing:-.03em}.cb-graf-n small{font-size:14px;font-weight:500;color:var(--fg-2);letter-spacing:0}
+.cb-graf .cb-nota{margin-top:2px}
+.cb-barras{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:110px;margin-top:14px;align-items:end}
+.cb-barras div{height:100%;display:grid;grid-template-rows:1fr auto;gap:4px;align-items:end;text-align:center}
+.cb-barras i{display:block;width:100%;min-height:3px;background:#E3D2EC;border-radius:6px 6px 2px 2px}.cb-barras i.cb-hoy{background:var(--morado)}
+.cb-barras span{font-size:12px;color:var(--fg-2)}
+.cb-semanas{display:flex;gap:6px;margin:0}.cb-semanas a{padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:14px}.cb-semanas a[aria-current]{background:var(--morado);border-color:var(--morado);color:#fff}
 `;
 
 const SCRIPT = `(function(){

@@ -168,10 +168,20 @@ export const NIVELES = [
   { min: 700, nombre: 'Te encuentran' },
   { min: 1100, nombre: 'Vendes más' },
   { min: 1500, nombre: 'Negocio Lleno' },
+  { min: 2500, nombre: 'Referente' },
+  { min: 4000, nombre: 'Leyenda del barrio' },
 ];
+// Sin tope: después del último nivel, uno nuevo cada PASO_EXTRA puntos (Leyenda del barrio 2, 3…)
+export const PASO_EXTRA = 2000;
 export function nivelDe(puntos) {
+  const ult = NIVELES[NIVELES.length - 1];
+  if (puntos >= ult.min) {
+    const k = Math.floor((puntos - ult.min) / PASO_EXTRA), min = ult.min + k * PASO_EXTRA;
+    const sig = { min: min + PASO_EXTRA, nombre: `${ult.nombre} ${k + 2}` };
+    return { i: NIVELES.length - 1 + k, nombre: k ? `${ult.nombre} ${k + 1}` : ult.nombre, min, siguiente: sig, faltan: sig.min - puntos };
+  }
   let i = 0;
   NIVELES.forEach((n, k) => { if (puntos >= n.min) i = k; });
-  const sig = NIVELES[i + 1] || null;
-  return { i, nombre: NIVELES[i].nombre, siguiente: sig, faltan: sig ? sig.min - puntos : 0 };
+  const sig = NIVELES[i + 1];
+  return { i, nombre: NIVELES[i].nombre, min: NIVELES[i].min, siguiente: sig, faltan: sig.min - puntos };
 }
