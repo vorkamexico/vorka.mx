@@ -8,13 +8,14 @@ import { pesos, sha256, correoOculto } from '../util.js';
 import { crearOrden, aplicarPago, guardarSesion, registrarAnalitica, dentroDelLimite } from '../modelo.js';
 import { proveedor } from '../pagos/index.js';
 import { precioMeses, productoSlug, ORDEN_NIVELES, MESES, leccionGratis } from './catalogo.js';
-import { BASE, I, documento } from './vista.js';
+import { BASE, APP, I, documento } from './vista.js';
 import { mismoOrigen, redirige } from './cuenta.js';
 import { ordenDeCurso } from './inscripciones.js';
 
 export const ventaAbierta = env => env?.CURSOS_VENTA === '1';
 const sinMXN = cent => pesos(cent).replace(' MXN', '');
-const rutaCurso = c => `${BASE}/${c.slug}/`;
+const rutaCurso = c => `${APP}/${c.slug}/`;            // el curso dentro de la app
+const rutaLanding = c => `${BASE}/${c.slug}/`;        // la landing pública (niveles y precios)
 const WHATSAPP = 'https://wa.me/528117804869';
 
 // Opciones de pago de un nivel (también las usa la ficha del curso)
@@ -27,16 +28,16 @@ export function opcionesPago(c, nivel) {
 }
 
 const pantalla = (c, titulo, cuerpo, { sesion, vista } = {}) => documento({ titulo, tab: 'inicio', sesion, vista,
-  cuerpo: `<div class="solo entra" style="max-width:560px;text-align:left"><a class="volver" href="${rutaCurso(c)}#niveles">${I.atras} ${esc(c.titulo)}</a>${cuerpo}</div>` });
+  cuerpo: `<div class="solo entra" style="max-width:560px;text-align:left"><a class="volver" href="${rutaCurso(c)}">${I.atras} ${esc(c.titulo)}</a>${cuerpo}</div>` });
 
 export function paginaPagar(env, c, url, { sesion, nivelActual, vista, error = '', datos = {} }) {
   const nivel = c.niveles[url.searchParams.get('nivel')] ? url.searchParams.get('nivel') : datos.nivel;
-  if (!c.niveles[nivel]) return redirige(`${rutaCurso(c)}#niveles`);
+  if (!c.niveles[nivel]) return redirige(`${rutaLanding(c)}#niveles`);
   const n = c.niveles[nivel];
   if (!ventaAbierta(env)) return pantalla(c, 'Inscripción', `<p class="et">Inscripción</p><h1 class="pag-t">La inscripción <b>abre pronto</b></h1>
-    <p class="pag-s">Abrimos con la generación de fundadoras (${c.fundadoras.descuento} % de descuento para las primeras ${c.fundadoras.lugares}). Te avisamos a tu correo. Mientras, la clase 1 ya es tuya gratis.</p>
-    <a class="btn mo" href="${BASE}/${c.slug}/clase/${leccionGratis(c).leccion.id}/">Ver la clase 1 gratis ${I.flecha}</a>`, { sesion, vista });
-  if (!sesion) return redirige(`${BASE}/entrar/?sigue=${encodeURIComponent(`${url.pathname}${url.search}`)}`);
+    <p class="pag-s">Abrimos con la generación de fundadores (${c.fundadoras.descuento} % de descuento para los primeros ${c.fundadoras.lugares} lugares). Te avisamos a tu correo. Mientras, la clase 1 ya es tuya gratis.</p>
+    <a class="btn mo" href="${APP}/${c.slug}/clase/${leccionGratis(c).leccion.id}/">Ver la clase 1 gratis ${I.flecha}</a>`, { sesion, vista });
+  if (!sesion) return redirige(`${APP}/entrar/?sigue=${encodeURIComponent(`${url.pathname}${url.search}`)}`);
   const ya = ORDEN_NIVELES.indexOf(nivelActual), quiere = ORDEN_NIVELES.indexOf(nivel);
   if (nivelActual && ya >= quiere) return pantalla(c, 'Ya tienes este nivel', `<h1 class="pag-t">Ya tienes <b>${esc(c.niveles[nivelActual].nombre)}</b></h1>
     <p class="pag-s">${ya > quiere ? `Tu nivel ya incluye todo lo de ${esc(n.nombre)}.` : 'Tu acceso ya está activo con este correo.'}</p><a class="btn mo" href="${rutaCurso(c)}">Ir a mi curso ${I.flecha}</a>`, { sesion, vista });
@@ -73,12 +74,12 @@ export function paginaPagar(env, c, url, { sesion, nivelActual, vista, error = '
 const unidadesTexto = (c, nivel) => `${c.unidades.filter(u => !u.avanzada || c.niveles[nivel].avanzadas).length} unidades${c.niveles[nivel].goteo ? ', una nueva cada 15 días' : ', abiertas desde el primer día'}`;
 
 export async function pagar(req, env, c, url, { sesion, nivelActual, vista }) {
-  if (!sesion || sesion === 'vista-previa') return redirige(`${BASE}/entrar/?sigue=${encodeURIComponent(`${rutaCurso(c)}#niveles`)}`);
+  if (!sesion || sesion === 'vista-previa') return redirige(`${APP}/entrar/?sigue=${encodeURIComponent(rutaCurso(c))}`);
   if (!ventaAbierta(env) || !mismoOrigen(req, env)) return paginaPagar(env, c, url, { sesion, nivelActual, vista });
   const f = await req.formData().catch(() => null);
   const datos = { nivel: String(f?.get('nivel') || ''), forma: String(f?.get('forma') || ''), nombre: String(f?.get('nombre') || '').replace(/\s+/g, ' ').trim().slice(0, 120) };
   const otraVez = error => paginaPagar(env, c, url, { sesion, nivelActual, vista, error, datos });
-  if (!c.niveles[datos.nivel]) return redirige(`${rutaCurso(c)}#niveles`);
+  if (!c.niveles[datos.nivel]) return redirige(`${rutaLanding(c)}#niveles`);
   if (nivelActual) return paginaPagar(env, c, new URL(`${url.pathname}?nivel=${datos.nivel}`, url), { sesion, nivelActual, vista });
   if (!['contado', 'meses'].includes(datos.forma)) return otraVez('Elige cómo quieres pagar.');
   if (datos.nombre.length < 2) return otraVez('Escribe tu nombre completo.');
@@ -108,7 +109,7 @@ export async function pagar(req, env, c, url, { sesion, nivelActual, vista }) {
 }
 
 export async function paginaListo(env, c, url, { sesion, vista }) {
-  if (!sesion) return redirige(`${BASE}/entrar/?sigue=${encodeURIComponent(`${rutaCurso(c)}listo/${url.search}`)}`);
+  if (!sesion) return redirige(`${APP}/entrar/?sigue=${encodeURIComponent(`${rutaCurso(c)}listo/${url.search}`)}`);
   const o = await ordenDeCurso(env, url.searchParams.get('order'), sesion);
   if (!o) return redirige(rutaCurso(c));
   const n = c.niveles[o.acceso.nivel] || { nombre: '' };

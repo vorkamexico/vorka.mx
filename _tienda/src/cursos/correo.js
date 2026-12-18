@@ -8,7 +8,7 @@ export function correoCursos(env, orden, acceso) {
   const n = c?.niveles[acceso.nivel];
   const nombre = String(orden.nombre || '').split(' ')[0];
   const titulo = c ? c.titulo : 'tu curso';
-  const url = `${env.SITE_URL}${acceso.ruta || '/learn/cursos/'}`;
+  const url = `${env.SITE_URL}/learn/cursos/app/${c ? `${c.slug}/` : ''}`;   // directo a la app (acceso.ruta es la landing)
   const asunto = `Tu inscripción está lista: ${titulo}${n ? ` · ${n.nombre}` : ''}`;
   const pasos = [
     'Abre Vorka Learn con el botón de abajo.',

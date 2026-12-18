@@ -1,9 +1,12 @@
-// Vorka Learn · Cursos: la app (no una página de la tienda). Documento propio, como la app del Club: pestañas abajo en el
-// celular y menú lateral en la computadora, claro/oscuro según el sistema, instalable (manifiesto + service worker) y un solo
-// script con nonce. Nada del menú ni del pie de la tienda: quien entra se queda en la app.
+// Vorka Learn · Cursos: dos documentos, como el Club.
+// - landing(): la página pública de cada curso (/learn/cursos/…): se indexa, trae toda la información y los precios.
+// - documento(): la app (/learn/cursos/app/…): pestañas abajo en el celular y menú lateral en la computadora, claro/oscuro
+//   según el sistema, instalable (manifiesto + service worker). Adentro solo hay cosas del curso: clases, avance y perfil.
+// Ninguno lleva el menú ni el pie de la tienda, y cada uno tiene un solo script con nonce.
 import { nonce, seguridad, esc } from '../paginas.js';
 
 export const BASE = '/learn/cursos';
+export const APP = `${BASE}/app`;
 export const ICONO = '/assets/learn/cursos/app';
 
 const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -235,6 +238,32 @@ svg{flex:none}
 /* cuenta */
 .fila{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.fila:first-child{border-top:0;padding-top:0}
 .fila b{display:block;font-size:15px}.fila span{font-size:13.5px;color:var(--fg2)}
+/* portada de cada curso (sin foto: color del curso + título) */
+.port{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;border-radius:20px;color:#fff;overflow:hidden;background:linear-gradient(140deg,var(--a),var(--b));isolation:isolate;min-height:120px}
+.port::before{content:"";position:absolute;inset:auto -30% -55% auto;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);z-index:-1}
+.port::after{content:"";position:absolute;inset:0;background:url("/anaoleynick/img/ana-laura-recorte.webp") right bottom/auto 92% no-repeat;opacity:.95;z-index:-1;mask-image:linear-gradient(90deg,transparent 30%,#000 70%);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 70%)}
+.port small{font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.port b{font-size:22px;font-weight:820;letter-spacing:-.035em;line-height:1.05;max-width:62%}
+.port.g{min-height:220px;padding:22px}.port.g b{font-size:clamp(28px,4vw,40px)}
+.curso .port{min-height:100%;border-radius:16px;padding:0}.curso .port small,.curso .port b{display:none}.curso .port::after{background-size:auto 96%;background-position:center bottom;mask-image:none;-webkit-mask-image:none}
+/* landing pública */
+.lnd .cab{position:sticky;top:0;z-index:30;background:var(--tabs);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--line)}
+.lnd .cab{display:flex}.lnd .main{max-width:1120px;margin:0 auto;padding:18px 18px 60px}
+@media (min-width:1000px){.lnd .cab{display:flex;padding:14px max(24px,calc(50% - 540px))}.lnd .main{padding:30px 24px 80px}}
+.lnd .cab nav{display:flex;gap:6px;align-items:center}
+.lnd .cab nav a.ln{display:none;font-size:14px;font-weight:650;color:var(--fg2);text-decoration:none;padding:8px 10px;border-radius:10px}
+@media (min-width:760px){.lnd .cab nav a.ln{display:inline-block}}
+.pie-l{border-top:1px solid var(--line);padding:26px 18px calc(30px + env(safe-area-inset-bottom));font-size:13px;color:var(--fg3);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center}
+.pie-l a{color:var(--fg2);text-decoration:none}
+.fija{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 10px 10px 16px;border-radius:20px;background:#141114;color:#fff;box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
+.fija small{display:block;font-size:12px;color:rgba(255,255,255,.65)}.fija b{font-size:14.5px}
+@media (min-width:900px){.fija{display:none}}
+.lnd .main{padding-bottom:110px}
+.dos-c{display:grid;gap:14px}@media (min-width:800px){.dos-c{grid-template-columns:1fr 1fr}}
+.dos-c a{text-decoration:none;color:inherit}
+.dos-c .card{display:grid;gap:12px;padding:12px 12px 18px}.dos-c .card .port{min-height:200px}
+.dos-c h3{font-size:20px;font-weight:800;letter-spacing:-.03em;padding:0 6px}.dos-c p{font-size:14.5px;color:var(--fg2);padding:0 6px}
+.dos-c .pie{display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:14px;font-weight:700}.dos-c .pie svg{width:18px;height:18px}
 /* vista previa (solo pruebas) */
 .vista{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));translate:-50% 0;z-index:60;display:flex;gap:6px;align-items:center;background:var(--tabs);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px dashed var(--mo2);border-radius:16px;padding:6px 8px;box-shadow:var(--sombra);font-size:12.5px;max-width:calc(100% - 16px)}
 .vista b{color:var(--mo-t)}
@@ -249,7 +278,7 @@ svg{flex:none}
 `;
 
 const SCRIPT = `(function(){
-if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register(${JSON.stringify(`${BASE}/sw.js`)},{scope:${JSON.stringify(`${BASE}/`)}}).catch(function(){});});
+if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register(${JSON.stringify(`${APP}/sw.js`)},{scope:${JSON.stringify(`${APP}/`)}}).catch(function(){});});
 document.addEventListener('submit',function(e){var b=e.target.querySelector('button[type=submit]');if(b&&!e.defaultPrevented){setTimeout(function(){b.disabled=true;},0);}});
 var c=document.getElementById('codigo');if(c){c.addEventListener('input',function(){c.value=c.value.replace(/\\D/g,'').slice(0,6);if(c.value.length===6)c.form.requestSubmit();});}
 var v=document.querySelector('.vista');if(v){v.querySelectorAll('select,input[type=checkbox]').forEach(function(x){x.addEventListener('change',function(){v.submit();});});
@@ -258,7 +287,7 @@ var ins=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault
 document.addEventListener('click',function(e){var b=e.target.closest('[data-instalar]');if(b&&ins){ins.prompt();ins=null;b.hidden=true;}});
 })();`;
 
-const TABS = [['inicio', 'Inicio', `${BASE}/`], ['cursos', 'Mis cursos', `${BASE}/mis-cursos/`], ['cuenta', 'Cuenta', `${BASE}/cuenta/`]];
+const TABS = [['inicio', 'Inicio', `${APP}/`], ['cursos', 'Cursos', `${APP}/cursos/`], ['cuenta', 'Perfil', `${APP}/perfil/`]];
 
 // Barra para revisar cada caso sin cuentas ni pagos. Solo existe con CURSOS_VISTA=1 (entorno de pruebas o wrangler dev).
 export function barraVista(v) {
@@ -276,8 +305,8 @@ export function barraVista(v) {
 // tab: 'inicio' | 'cursos' | 'cuenta' | '' (sin pestañas: entrar)
 export function documento({ titulo, tab = 'inicio', cuerpo, sesion = null, vista = null, ancho = false, descripcion = '', status = 200, headers = {} }) {
   const n = nonce();
-  const marca = `<a class="marca" href="${BASE}/"><img src="${ICONO}/icono-192.png" alt="" width="34" height="34"><span><b>Vorka Learn</b><small>Cursos en video</small></span></a>`;
-  const tabs = TABS.map(([k, t, href]) => k === 'cuenta' && !sesion ? [k, 'Entrar', `${BASE}/entrar/`] : [k, t, href]);
+  const marca = `<a class="marca" href="${APP}/"><img src="${ICONO}/icono-192.png" alt="" width="34" height="34"><span><b>Vorka Learn</b><small>Cursos en video</small></span></a>`;
+  const tabs = TABS.map(([k, t, href]) => k === 'cuenta' && !sesion ? [k, 'Entrar', `${APP}/entrar/`] : [k, t, href]);
   const html = `<!doctype html>
 <html lang="es-MX">
 <head>
@@ -292,7 +321,7 @@ ${descripcion ? `<meta name="description" content="${esc(descripcion)}">` : ''}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vorka Learn">
-<link rel="manifest" href="${BASE}/manifest.webmanifest">
+<link rel="manifest" href="${APP}/manifest.webmanifest">
 <link rel="icon" href="${ICONO}/icono-192.png" type="image/png">
 <link rel="apple-touch-icon" href="${ICONO}/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -309,7 +338,7 @@ ${tab ? `<nav class="tabs" aria-label="Secciones">
   <div class="lado-pie"><b>Primera clase gratis</b>Sin tarjeta: solo tu correo.</div>
 </nav>` : ''}
 <div>
-<header class="cab">${marca}${tab && !sesion ? `<a class="cab-btn" href="${BASE}/entrar/">Entrar</a>` : ''}</header>
+<header class="cab">${marca}${tab && !sesion ? `<a class="cab-btn" href="${APP}/entrar/">Entrar</a>` : ''}</header>
 <main class="main${ancho ? ' ancho' : ''}" id="contenido">
 ${cuerpo}
 </main>
@@ -322,15 +351,57 @@ ${cuerpo}
   return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...seguridad(n), ...headers } });
 }
 
+// La landing pública de un curso o del catálogo: se indexa, sin pestañas, con un botón a la app arriba.
+export function landing({ titulo, cuerpo, descripcion = '', canonico = '', imagen = '', sesion = null, fija = '', status = 200, vista = null }) {
+  const n = nonce();
+  const html = `<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(titulo)}</title>
+${descripcion ? `<meta name="description" content="${esc(descripcion)}">` : ''}
+${vista ? '<meta name="robots" content="noindex, nofollow">' : ''}
+${canonico ? `<link rel="canonical" href="https://vorka.mx${canonico}">` : ''}
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(titulo)}">
+${descripcion ? `<meta property="og:description" content="${esc(descripcion)}">` : ''}
+${canonico ? `<meta property="og:url" content="https://vorka.mx${canonico}">` : ''}
+<meta property="og:image" content="https://vorka.mx${imagen || '/anaoleynick/img/og-ana-laura.jpg'}">
+<meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0B10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="${ICONO}/icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="${ICONO}/icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>${CSS}</style>
+</head>
+<body class="lnd${vista ? ' con-vista' : ''}">
+${barraVista(vista)}
+<header class="cab"><a class="marca" href="${BASE}/"><img src="${ICONO}/icono-192.png" alt="" width="34" height="34"><span><b>Vorka Learn</b><small>Cursos en video</small></span></a>
+<nav><a class="ln" href="${BASE}/">Cursos</a><a class="cab-btn" href="${APP}/">${sesion ? 'Mis cursos' : 'Entrar'}</a></nav></header>
+<main class="main" id="contenido">
+${cuerpo}
+</main>
+${fija}
+<footer class="pie-l"><span>© ${new Date().getFullYear()} Vorka México</span><a href="/legal/terminos/">Términos</a><a href="/privacidad/">Privacidad</a><a href="/learn/">Vorka Learn</a><a href="https://wa.me/528117804869">WhatsApp</a></footer>
+<script nonce="${n}">${SCRIPT}</script>
+</body>
+</html>`;
+  return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...seguridad(n) } });
+}
+
 export function manifiesto() {
   return {
-    id: `${BASE}/`,
+    id: `${APP}/`,
     name: 'Vorka Learn · Cursos',
     short_name: 'Vorka Learn',
     description: 'Cursos en video con certificado verificable. La primera clase es gratis.',
     lang: 'es-MX',
-    start_url: `${BASE}/?app=1`,
-    scope: `${BASE}/`,
+    start_url: `${APP}/?app=1`,
+    scope: `${APP}/`,
     display: 'standalone',
     background_color: '#0E0B10',
     theme_color: '#0E0B10',

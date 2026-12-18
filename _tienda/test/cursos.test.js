@@ -61,6 +61,38 @@ describe('catálogo del curso de imagen', () => {
   });
 });
 
+describe('curso de Imagen Masculina', () => {
+  const h = CURSOS['imagen-masculina'];
+  it('existe con su propio título, público y diploma', () => {
+    expect(h.titulo).toBe('Imagen Masculina');
+    expect(h.para).toMatch(/hombres/i);
+    expect(c.titulo).toBe('Imagen Personal');
+    expect(c.para).toMatch(/mujeres/i);
+    expect(h.diploma).toMatch(/Asesor de Imagen Masculina/);
+  });
+  it('misma estructura: 8 unidades base, 16 en Certificación, una clase gratis y los mismos precios', () => {
+    expect(unidadesDeNivel(h, 'esencial')).toBe(8);
+    expect(unidadesDeNivel(h, 'certificacion')).toBe(16);
+    const todas = h.unidades.flatMap(x => x.lecciones);
+    expect(todas.filter(l => l.gratis)).toHaveLength(1);
+    expect(new Set(todas.map(l => l.id)).size).toBe(todas.length);
+    expect(leccionGratis(h).leccion.id).toBe('0-1');
+    for (const k of ['esencial', 'profesional', 'certificacion']) expect(h.niveles[k].precio).toBe(c.niveles[k].precio);
+    expect(h.niveles.certificacion.nota).toMatch(/no incluye el costo de la certificación/i);
+  });
+  it('la migración 0134 da de alta sus 6 productos y renombra los de Imagen Personal', () => {
+    const sql = readFileSync(new URL('../migrations/0134_cursos_imagen_masculina.sql', import.meta.url), 'utf8');
+    for (const k of ['esencial', 'profesional', 'certificacion']) {
+      for (const m of [false, true]) {
+        const id = productoId(h, k, m), precio = m ? precioMeses(h.niveles[k].precio) : h.niveles[k].precio;
+        expect(sql).toMatch(new RegExp(`'${id}',\\s*'${productoSlug(h, k, m)}'[^\\n]*\\b${precio}\\b`));
+        expect(sql).toContain(`WHERE id = '${productoId(c, k, m)}'`);
+      }
+    }
+    expect(sql).toContain('"curso":"imagen-masculina"');
+  });
+});
+
 describe('goteo de Esencial: una unidad cada 15 días', () => {
   it('días de apertura', () => {
     expect([0, 1, 2, 3, 7].map(diaDeUnidad)).toEqual([0, 0, 15, 30, 90]);
@@ -108,73 +140,114 @@ describe('quién ve qué', () => {
   });
 });
 
-describe('rutas /learn/cursos', () => {
-  const pedir = (path, env = {}) => rutasCursos(new Request(`https://vorka.mx${path}`), env, new URL(`https://vorka.mx${path}`));
-  it('catálogo, ficha y clase responden 200 y sin índice', async () => {
-    for (const p of ['/learn/cursos/', '/learn/cursos/imagen/', '/learn/cursos/imagen/clase/0-1/', '/learn/cursos/mis-cursos/']) {
+describe('rutas /learn/cursos: landing pública y app aparte, como el Club', () => {
+  const pedir = (path, env = {}, init) => rutasCursos(new Request(`https://vorka.mx${path}`, init), env, new URL(`https://vorka.mx${path}`));
+  it('la landing se indexa; la app no', async () => {
+    for (const p of ['/learn/cursos/', '/learn/cursos/imagen/', '/learn/cursos/imagen-masculina/']) {
       const r = await pedir(p);
       expect(r.status, p).toBe(200);
-      expect(await r.text()).toContain('noindex');
+      const h = await r.text();
+      expect(h, p).not.toContain('noindex');
+      expect(h, p).toContain('rel="canonical"');
+    }
+    for (const p of ['/learn/cursos/app/', '/learn/cursos/app/cursos/', '/learn/cursos/app/imagen/', '/learn/cursos/app/imagen-masculina/', '/learn/cursos/app/imagen/clase/0-1/', '/learn/cursos/app/imagen-masculina/clase/0-1/', '/learn/cursos/app/entrar/']) {
+      const r = await pedir(p);
+      expect(r.status, p).toBe(200);
+      expect(await r.text(), p).toContain('noindex');
     }
   });
-  it('la ficha muestra los tres precios y la nota de Certificación', async () => {
+  it('el catálogo muestra los dos cursos: mujeres y hombres', async () => {
+    const h = await (await pedir('/learn/cursos/')).text();
+    for (const t of ['Imagen Personal', 'Imagen Masculina', 'Para mujeres', 'Para hombres', 'href="/learn/cursos/imagen/"', 'href="/learn/cursos/imagen-masculina/"']) expect(h).toContain(t);
+  });
+  it('la landing de cada curso muestra los tres precios, la nota de Certificación y su diploma', async () => {
+    for (const [slug, dip] of [['imagen', 'Asesora de Imagen Personal'], ['imagen-masculina', 'Asesor de Imagen Masculina']]) {
+      const h = await (await pedir(`/learn/cursos/${slug}/`)).text();
+      for (const t of ['$1,490', '$2,690', '$3,890', 'No incluye el costo de la certificación', 'a meses', '6 pagos de $494', dip, `/learn/cursos/app/${slug}/clase/0-1/`]) expect(h, `${slug}: ${t}`).toContain(t);
+      expect(h).not.toContain('sin intereses');
+    }
+  });
+  it('la landing no es la app: sin pestañas ni manifiesto, con botón a la app', async () => {
     const h = await (await pedir('/learn/cursos/imagen/')).text();
-    for (const t of ['$1,490', '$2,690', '$3,890', 'No incluye el costo de la certificación', 'a meses', '6 pagos de $494']) expect(h).toContain(t);
-    expect(h).not.toContain('sin intereses');
+    expect(h).not.toContain('class="tabs"');
+    expect(h).not.toContain('manifest.webmanifest');
+    expect(h).toContain('href="/learn/cursos/app/');
   });
   it('sin barra diagonal redirige; un curso o clase que no existe sigue de largo', async () => {
     expect((await pedir('/learn/cursos/imagen')).status).toBe(301);
-    expect((await pedir('/learn/cursos/imagen/clase/0-1')).status).toBe(301);
+    expect((await pedir('/learn/cursos/app')).status).toBe(301);
+    expect((await pedir('/learn/cursos/app/imagen/clase/0-1')).status).toBe(301);
     expect(await pedir('/learn/cursos/nada/')).toBeNull();
-    expect(await pedir('/learn/cursos/imagen/clase/9-9/')).toBeNull();
+    expect(await pedir('/learn/cursos/app/nada/')).toBeNull();
+    expect(await pedir('/learn/cursos/app/imagen/clase/9-9/')).toBeNull();
     expect(await pedir('/learn/club/')).toBeNull();
   });
+  it('las rutas viejas de la app redirigen a su lugar en app/', async () => {
+    const casos = { '/learn/cursos/entrar/': '/learn/cursos/app/entrar/', '/learn/cursos/mis-cursos/': '/learn/cursos/app/', '/learn/cursos/cuenta/': '/learn/cursos/app/perfil/',
+      '/learn/cursos/imagen/clase/0-1/': '/learn/cursos/app/imagen/clase/0-1/', '/learn/cursos/imagen/pagar/?nivel=esencial': '/learn/cursos/app/imagen/pagar/?nivel=esencial' };
+    for (const [de, a] of Object.entries(casos)) {
+      const r = await pedir(de);
+      expect(r.status, de).toBe(301);
+      expect(r.headers.get('location'), de).toBe(`https://vorka.mx${a}`);
+    }
+    expect((await pedir('/learn/cursos/entrar/', {}, { method: 'POST' })).status).toBe(308);
+  });
   it('la vista previa solo existe con CURSOS_VISTA=1', () => {
-    const url = new URL('https://vorka.mx/learn/cursos/imagen/?vista=esencial&dia=20');
+    const url = new URL('https://vorka.mx/learn/cursos/app/imagen/?vista=esencial&dia=20');
     expect(leerVista({}, url, HOY)).toBeNull();
     expect(leerVista({ CURSOS_VISTA: '1' }, url, HOY)).toEqual({ vista: 'esencial', dia: 20, todo: false, simula: true, inscripcion: { nivel: 'esencial', desde: sumarDias(HOY, -20) } });
     expect(leerVista({ CURSOS_VISTA: '1' }, new URL('https://vorka.mx/learn/cursos/'), HOY).simula).toBe(false);
   });
   it('«todo grabado» muestra la fecha de liberación en Esencial', async () => {
-    const h = await (await pedir('/learn/cursos/imagen/clase/3-1/?vista=esencial&dia=20&todo=1', { CURSOS_VISTA: '1' })).text();
+    const h = await (await pedir('/learn/cursos/app/imagen/clase/3-1/?vista=esencial&dia=20&todo=1', { CURSOS_VISTA: '1' })).text();
     expect(h).toMatch(/Se libera el/i);
   });
-  it('es una app propia: sin menú ni pie de la tienda, con pestañas e instalable', async () => {
-    const h = await (await pedir('/learn/cursos/imagen/')).text();
+  it('la app es propia: sin menú ni pie de la tienda, con pestañas Inicio · Cursos · Perfil e instalable', async () => {
+    const h = await (await pedir('/learn/cursos/app/imagen/')).text();
     expect(h).not.toContain('Vorka Tienda');
     expect(h).not.toContain('Club Negocio Lleno');
     expect(h).toContain('class="tabs"');
-    expect(h).toContain('/learn/cursos/manifest.webmanifest');
-    const m = await (await pedir('/learn/cursos/manifest.webmanifest')).json();
-    expect(m.scope).toBe('/learn/cursos/');
-    expect((await pedir('/learn/cursos/sw.js')).headers.get('content-type')).toMatch(/javascript/);
+    for (const t of ['href="/learn/cursos/app/"', 'href="/learn/cursos/app/cursos/"', 'href="/learn/cursos/app/entrar/"']) expect(h).toContain(t);   // sin sesión, Perfil es «Entrar»
+    const con = await (await pedir('/learn/cursos/app/imagen/?vista=esencial', { CURSOS_VISTA: '1' })).text();
+    expect(con).toContain('href="/learn/cursos/app/perfil/"');
+    expect(h).toContain('/learn/cursos/app/manifest.webmanifest');
+    const m = await (await pedir('/learn/cursos/app/manifest.webmanifest')).json();
+    expect(m.scope).toBe('/learn/cursos/app/');
+    expect(m.start_url).toMatch(/^\/learn\/cursos\/app\//);
+    expect((await pedir('/learn/cursos/app/sw.js')).headers.get('content-type')).toMatch(/javascript/);
+  });
+  it('dentro de la app no hay precios: solo cosas del curso', async () => {
+    const h = await (await pedir('/learn/cursos/app/cursos/')).text();
+    expect(h).not.toContain('$1,490');
+    expect(h).toContain('Imagen Masculina');
   });
   it('deja claro que la clase 1 es gratis y sin tarjeta', async () => {
-    for (const p of ['/learn/cursos/', '/learn/cursos/imagen/', '/learn/cursos/imagen/clase/0-1/', '/learn/cursos/entrar/']) {
+    for (const p of ['/learn/cursos/', '/learn/cursos/imagen/', '/learn/cursos/imagen-masculina/', '/learn/cursos/app/', '/learn/cursos/app/imagen/clase/0-1/', '/learn/cursos/app/entrar/']) {
       const h = await (await pedir(p)).text();
-      expect(h, p).toContain('Sin tarjeta');
+      expect(h, p).toMatch(/Sin tarjeta/i);
     }
-    const clase = await (await pedir('/learn/cursos/imagen/clase/0-1/')).text();
-    expect(clase).toContain('action="/learn/cursos/entrar/"');
-    expect(clase).toContain('name="sigue" value="/learn/cursos/imagen/clase/0-1/"');
+    const clase = await (await pedir('/learn/cursos/app/imagen-masculina/clase/0-1/')).text();
+    expect(clase).toContain('action="/learn/cursos/app/entrar/"');
+    expect(clase).toContain('name="sigue" value="/learn/cursos/app/imagen-masculina/clase/0-1/"');
   });
-  it('cuenta pide entrar; salir borra la sesión', async () => {
-    const r = await pedir('/learn/cursos/cuenta/');
+  it('perfil pide entrar; salir borra la sesión y regresa a la landing', async () => {
+    const r = await pedir('/learn/cursos/app/perfil/');
     expect(r.status).toBe(303);
-    expect(r.headers.get('location')).toBe('/learn/cursos/entrar/?sigue=%2Flearn%2Fcursos%2Fcuenta%2F');
-    const s = await pedir('/learn/cursos/salir/');
+    expect(r.headers.get('location')).toBe('/learn/cursos/app/entrar/?sigue=%2Flearn%2Fcursos%2Fapp%2Fperfil%2F');
+    const s = await pedir('/learn/cursos/app/salir/');
     expect(s.headers.get('set-cookie')).toMatch(/vk_cursos=;.*Max-Age=0/);
+    expect(s.headers.get('location')).toBe('/learn/cursos/');
   });
-  it('solo regresa a rutas de la app después de entrar', () => {
-    expect(sigueSeguro('/learn/cursos/imagen/clase/0-1/')).toBe('/learn/cursos/imagen/clase/0-1/');
-    for (const malo of ['https://otro.com/', '//otro.com/learn/cursos/', '/learn/cursos//otro.com', '/tienda/', '', null]) expect(sigueSeguro(malo)).toBe('/learn/cursos/mis-cursos/');
+  it('solo regresa a rutas de cursos después de entrar', () => {
+    expect(sigueSeguro('/learn/cursos/app/imagen/clase/0-1/')).toBe('/learn/cursos/app/imagen/clase/0-1/');
+    for (const malo of ['https://otro.com/', '//otro.com/learn/cursos/', '/learn/cursos//otro.com', '/tienda/', '', null]) expect(sigueSeguro(malo)).toBe('/learn/cursos/app/');
   });
-  it('POST solo en entrar', async () => {
-    const r = await rutasCursos(new Request('https://vorka.mx/learn/cursos/imagen/', { method: 'POST' }), {}, new URL('https://vorka.mx/learn/cursos/imagen/'));
-    expect(r.status).toBe(405);
+  it('POST solo en entrar y pagar; la landing y la app responden 405', async () => {
+    expect((await pedir('/learn/cursos/imagen/', {}, { method: 'POST' })).status).toBe(405);
+    expect((await pedir('/learn/cursos/app/imagen/', {}, { method: 'POST' })).status).toBe(405);
   });
   it('en producción la clase gratis pide cuenta aunque venga ?vista=', async () => {
-    const h = await (await pedir('/learn/cursos/imagen/clase/0-1/?vista=certificacion')).text();
+    const h = await (await pedir('/learn/cursos/app/imagen/clase/0-1/?vista=certificacion')).text();
     expect(h).toContain('Esta clase es gratis');
     expect(h).not.toContain('class="vista"');
   });
@@ -216,45 +289,48 @@ describe('pagar un nivel dentro de la app', () => {
   it('con la venta cerrada, los niveles invitan a la clase gratis y pagar dice que abre pronto', async () => {
     const h = await (await pedir('/learn/cursos/imagen/')).text();
     expect(h).not.toContain('/pagar/?nivel=');
-    expect(h).toContain('generación de fundadoras');
-    const r = await pedir('/learn/cursos/imagen/pagar/?nivel=profesional');
+    expect(h).toContain('generación de fundadores');
+    const r = await pedir('/learn/cursos/app/imagen/pagar/?nivel=profesional');
     expect(await r.text()).toContain('abre pronto');
   });
-  it('con la venta abierta, cada nivel lleva a pagar dentro de la app', async () => {
-    const h = await (await pedir('/learn/cursos/imagen/', { CURSOS_VENTA: '1' })).text();
-    for (const k of ['esencial', 'profesional', 'certificacion']) expect(h).toContain(`/learn/cursos/imagen/pagar/?nivel=${k}`);
-    expect(h).toContain('Inscribirme');
-    expect(h).not.toContain('/tienda/');
+  it('con la venta abierta, cada nivel de la landing lleva a pagar dentro de la app', async () => {
+    for (const slug of ['imagen', 'imagen-masculina']) {
+      const h = await (await pedir(`/learn/cursos/${slug}/`, { CURSOS_VENTA: '1' })).text();
+      for (const k of ['esencial', 'profesional', 'certificacion']) expect(h).toContain(`/learn/cursos/app/${slug}/pagar/?nivel=${k}`);
+      expect(h).toContain('Inscribirme');
+      expect(h).not.toContain('/tienda/');
+    }
   });
   it('pagar sin sesión pide entrar y regresa a pagar', async () => {
-    const r = await pedir('/learn/cursos/imagen/pagar/?nivel=esencial', { CURSOS_VENTA: '1' });
+    const r = await pedir('/learn/cursos/app/imagen/pagar/?nivel=esencial', { CURSOS_VENTA: '1' });
     expect(r.status).toBe(303);
-    expect(r.headers.get('location')).toContain('/learn/cursos/entrar/?sigue=' + encodeURIComponent('/learn/cursos/imagen/pagar/?nivel=esencial'));
+    expect(r.headers.get('location')).toContain('/learn/cursos/app/entrar/?sigue=' + encodeURIComponent('/learn/cursos/app/imagen/pagar/?nivel=esencial'));
   });
   it('vista previa: la pantalla de pago muestra contado y a meses con el total', async () => {
-    const h = await (await pedir('/learn/cursos/imagen/pagar/?nivel=certificacion&vista=cuenta', { CURSOS_VENTA: '1', CURSOS_VISTA: '1' })).text();
+    const h = await (await pedir('/learn/cursos/app/imagen-masculina/pagar/?nivel=certificacion&vista=cuenta', { CURSOS_VENTA: '1', CURSOS_VISTA: '1' })).text();
     for (const t of ['De contado · $3,890', '3 pagos de $1,428', '6 pagos de $714', 'Total $4,284', 'name="terminos"', 'Ir a pagar']) expect(h).toContain(t);
   });
   it('vista previa con Esencial: subir de nivel es por la diferencia; el mismo nivel ya está activo', async () => {
     const env = { CURSOS_VENTA: '1', CURSOS_VISTA: '1' };
-    expect(await (await pedir('/learn/cursos/imagen/pagar/?nivel=profesional&vista=esencial', env)).text()).toContain('$1,200');
-    expect(await (await pedir('/learn/cursos/imagen/pagar/?nivel=esencial&vista=esencial', env)).text()).toContain('Ya tienes');
+    expect(await (await pedir('/learn/cursos/app/imagen/pagar/?nivel=profesional&vista=esencial', env)).text()).toContain('$1,200');
+    expect(await (await pedir('/learn/cursos/app/imagen/pagar/?nivel=esencial&vista=esencial', env)).text()).toContain('Ya tienes');
     expect(await (await pedir('/learn/cursos/imagen/?vista=esencial', env)).text()).toContain('Subir a Profesional');
+    expect(await (await pedir('/learn/cursos/app/imagen/?vista=esencial', env)).text()).toContain('Subir a Profesional');
   });
   it('POST solo en pagar; en otras rutas sigue siendo 405', async () => {
-    expect((await pedir('/learn/cursos/imagen/', {}, { method: 'POST' })).status).toBe(405);
-    const r = await pedir('/learn/cursos/imagen/pagar/', { CURSOS_VENTA: '1' }, { method: 'POST', body: new URLSearchParams({ nivel: 'esencial' }) });
+    expect((await pedir('/learn/cursos/app/imagen/clase/0-1/', {}, { method: 'POST' })).status).toBe(405);
+    const r = await pedir('/learn/cursos/app/imagen/pagar/', { CURSOS_VENTA: '1' }, { method: 'POST', body: new URLSearchParams({ nivel: 'esencial' }) });
     expect(r.status).toBe(303);                                    // sin sesión: a entrar
-    expect(r.headers.get('location')).toContain('/learn/cursos/entrar/');
+    expect(r.headers.get('location')).toContain('/learn/cursos/app/entrar/');
   });
   it('listo sin sesión pide entrar', async () => {
-    const r = await pedir('/learn/cursos/imagen/listo/?order=x');
+    const r = await pedir('/learn/cursos/app/imagen/listo/?order=x');
     expect(r.status).toBe(303);
-    expect(r.headers.get('location')).toContain('/learn/cursos/entrar/');
+    expect(r.headers.get('location')).toContain('/learn/cursos/app/entrar/');
   });
   it('el correo de compra lleva a la app, no a un enlace de un solo uso', () => {
     const m = correoCursos({ SITE_URL: 'https://vorka.mx' }, { id: 'o1', nombre: 'Ana Pérez' }, { app: 'cursos', curso: 'imagen', nivel: 'esencial', ruta: '/learn/cursos/imagen/' });
-    expect(m.html).toContain('https://vorka.mx/learn/cursos/imagen/');
+    expect(m.html).toContain('https://vorka.mx/learn/cursos/app/imagen/');
     expect(m.texto).toContain('cada 15 días'.replace('cada', 'Cada'));
     expect(m.html).not.toContain('/entrar/');
   });

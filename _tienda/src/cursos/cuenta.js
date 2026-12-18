@@ -1,14 +1,14 @@
-// Vorka Learn · Cursos: cuenta de alumna. Correo → código de 6 dígitos (simulador_codigos, app 'cursos') → cookie vk_cursos.
-// Cualquiera puede crear su cuenta (no se pide tarjeta ni pago): con ella ve la clase gratis de cada curso. Los niveles pagados
-// llegan en la entrega 2 (cursos_inscripciones + Stripe).
+// Vorka Learn · Cursos: la cuenta. Correo → código de 6 dígitos (simulador_codigos, app 'cursos') → cookie vk_cursos
+// (Path=/learn/cursos: la ven la landing y la app). Cualquiera puede crear su cuenta (sin tarjeta ni pago): con ella ve la
+// clase gratis de cada curso. Los niveles pagados salen de las órdenes pagadas (inscripciones.js).
 import { one, run, iguales, sha256, correoOculto } from '../util.js';
 import { hashToken } from '../entrega.js';
 import { esc } from '../paginas.js';
 import { dentroDelLimite } from '../modelo.js';
 import { enviar, marco, P } from '../correo.js';
-import { BASE, ICONO, I, documento } from './vista.js';
+import { BASE, APP, ICONO, I, documento } from './vista.js';
 
-const APP = 'cursos', COOKIE = 'vk_cursos', DIAS = 90, CODIGO_MIN = 15, CODIGO_INTENTOS = 5;
+const APP_ID = 'cursos', COOKIE = 'vk_cursos', DIAS = 90, CODIGO_MIN = 15, CODIGO_INTENTOS = 5;
 const codigo6 = () => { const b = new Uint32Array(1); do crypto.getRandomValues(b); while (b[0] >= 4294000000); return String(b[0] % 1e6).padStart(6, '0'); };
 const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const deB64 = s => { try { return decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))); } catch { return ''; } };
@@ -16,7 +16,7 @@ const correoValido = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 export const redirige = (a, headers = {}) => new Response(null, { status: 303, headers: { location: a, 'cache-control': 'no-store', ...headers } });
 
 // Solo rutas de la app: nada de dominios externos ni «//».
-export const sigueSeguro = s => typeof s === 'string' && s.startsWith(`${BASE}/`) && !s.includes('//') && !s.includes('\\') && s.length < 300 ? s : `${BASE}/mis-cursos/`;
+export const sigueSeguro = s => typeof s === 'string' && s.startsWith(`${BASE}/`) && !s.includes('//') && !s.includes('\\') && s.length < 300 ? s : `${APP}/`;
 
 async function cookieCursos(env, email, ahora = Date.now()) {
   const exp = ahora + DIAS * 864e5;
@@ -59,7 +59,7 @@ export async function entrar(req, env, url, { vista } = {}) {
   if (f.get('accion') === 'codigo') {
     if (!(await dentroDelLimite(env, `cursos-cod-ip:${ip}`, 30, 600))) return pantallaEntrar({ sigue, vista, email, codigo: true, error: 'Demasiados intentos. Espera unos minutos.' });
     const cod = String(f.get('codigo') || '').replace(/\D/g, '');
-    const fila = await one(env, "SELECT * FROM simulador_codigos WHERE email = ? AND app = ? AND token_hash = 'correo' AND usado_at IS NULL ORDER BY id DESC LIMIT 1", email, APP);
+    const fila = await one(env, "SELECT * FROM simulador_codigos WHERE email = ? AND app = ? AND token_hash = 'correo' AND usado_at IS NULL ORDER BY id DESC LIMIT 1", email, APP_ID);
     if (!fila || Date.parse(fila.expira_at) < Date.now()) return pantallaEntrar({ sigue, vista, email, error: 'Ese código ya venció. Pide uno nuevo.' });
     if (fila.intentos >= CODIGO_INTENTOS) return pantallaEntrar({ sigue, vista, email, error: 'Demasiados intentos con ese código. Pide uno nuevo.' });
     if (!iguales(fila.codigo_hash, await hashToken(env, `cursos:cod:${email}:${cod}`))) {
@@ -76,9 +76,9 @@ export async function entrar(req, env, url, { vista } = {}) {
   if (!(await dentroDelLimite(env, `cursos-env-ip:${ip}`, 10, 600)) || !(await dentroDelLimite(env, `cursos-env:${await sha256(email)}`, 3, 600)))
     return pantallaEntrar({ sigue, vista, email, codigo: true, error: 'Ya te mandamos varios códigos. Espera unos minutos y revisa tu correo (también spam).' });
   const cod = codigo6(), ahora = new Date().toISOString();
-  await run(env, "UPDATE simulador_codigos SET usado_at = ? WHERE email = ? AND app = ? AND token_hash = 'correo' AND usado_at IS NULL", ahora, email, APP);
+  await run(env, "UPDATE simulador_codigos SET usado_at = ? WHERE email = ? AND app = ? AND token_hash = 'correo' AND usado_at IS NULL", ahora, email, APP_ID);
   await run(env, "INSERT INTO simulador_codigos (email, app, token_hash, codigo_hash, expira_at) VALUES (?,?,'correo',?,?)",
-    email, APP, await hashToken(env, `cursos:cod:${email}:${cod}`), new Date(Date.now() + CODIGO_MIN * 60e3).toISOString());
+    email, APP_ID, await hashToken(env, `cursos:cod:${email}:${cod}`), new Date(Date.now() + CODIGO_MIN * 60e3).toISOString());
   let codigoLocal = null;
   try {
     await enviar(env, { para: email, asunto: `${cod} es tu código para entrar a Vorka Learn`, idempotencia: `cursos-cod-${await sha256(email + ahora)}`,
@@ -117,21 +117,29 @@ function pantallaEntrar({ sigue, vista, email = '', codigo = false, enviado = fa
       ${err}<button class="btn mo ancho" type="submit">Mandarme el código ${I.flecha}</button>
       <p class="nota">Si ya tienes cuenta, es el mismo paso: escribe tu correo y entras.</p>
     </form>
-    <p class="solo-pie"><a class="liga" href="${BASE}/">${I.atras} Volver a los cursos</a></p>`;
+    <p class="solo-pie"><a class="liga" href="${BASE}/">${I.atras} Ver los cursos</a></p>`;
   return documento({ titulo: codigo ? 'Tu código' : 'Crea tu cuenta gratis', tab: '', vista,
     cuerpo: `<div class="solo entra"><img class="solo-logo" src="${ICONO}/icono-192.png" alt="" width="72" height="72">${cuerpo}</div>` });
 }
 
-export function paginaCuenta({ email, alta, vista }) {
+// Perfil: tu correo, tu nivel en cada curso, instalar la app y salir
+export function paginaPerfil({ email, alta, cursos = [], vista }) {
   const desde = alta?.creado_at ? new Date(alta.creado_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Mexico_City' }) : '';
-  return documento({ titulo: 'Tu cuenta', tab: 'cuenta', sesion: email, vista, cuerpo: `<div class="entra">
-  <p class="et">Vorka Learn</p><h1 class="pag-t">Tu <b>cuenta</b></h1>
+  const fecha = d => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return documento({ titulo: 'Perfil', tab: 'cuenta', sesion: email, vista, cuerpo: `<div class="entra">
+  <p class="et">Vorka Learn</p><h1 class="pag-t">Tu <b>perfil</b></h1>
   <div class="card" style="margin-top:20px">
-    <div class="fila"><div><b>${esc(email)}</b><span>Cuenta gratis${desde ? ` desde el ${desde}` : ''}</span></div><span class="chip ok">${I.check} Activa</span></div>
-    <div class="fila"><div><b>Tarjeta</b><span>No tienes ninguna guardada. Solo se pide cuando eliges un nivel.</span></div></div>
-    <div class="fila"><div><b>Instala la app</b><span>Ábrela desde tu pantalla de inicio, como cualquier app.</span></div><button class="btn2" type="button" data-instalar hidden>${I.instalar} Instalar</button></div>
-    <div class="fila"><div><b>Salir</b><span>Para entrar de nuevo solo necesitas tu correo.</span></div><a class="btn2" href="${BASE}/salir/">${I.salir} Salir</a></div>
+    <div class="fila"><div><b>${esc(email)}</b><span>Cuenta${desde ? ` desde el ${desde}` : ''}. Entras con un código a este correo, sin contraseña.</span></div><span class="chip ok">${I.check} Activa</span></div>
   </div>
+  <section class="sec"><p class="et">Tus cursos</p><div class="card">
+    ${cursos.map(({ curso, inscripcion }) => `<div class="fila"><div><b>${esc(curso.titulo)}</b><span>${inscripcion?.nivel ? `Nivel ${esc(curso.niveles[inscripcion.nivel].nombre)}${inscripcion.hasta ? ` · acceso hasta el ${fecha(inscripcion.hasta)}` : ''}` : 'Cuenta gratis: clase 1'}</span></div><a class="btn2" href="${APP}/${curso.slug}/">Abrir</a></div>`).join('')}
+  </div></section>
+  <section class="sec"><p class="et">App</p><div class="card">
+    <div class="fila"><div><b>Instala la app</b><span>Ábrela desde tu pantalla de inicio, como cualquier app.</span></div><button class="btn2" type="button" data-instalar hidden>${I.instalar} Instalar</button></div>
+    <div class="fila"><div><b>Pagos</b><span>No guardamos tu tarjeta. Tus comprobantes te llegan por correo.</span></div></div>
+    <div class="fila"><div><b>Ayuda</b><span>Escríbenos por WhatsApp.</span></div><a class="btn2" href="https://wa.me/528117804869">WhatsApp</a></div>
+    <div class="fila"><div><b>Salir</b><span>Para entrar de nuevo solo necesitas tu correo.</span></div><a class="btn2" href="${APP}/salir/">${I.salir} Salir</a></div>
+  </div></section>
   <p class="nota" style="margin-top:14px">En iPhone: abre el menú Compartir de Safari y elige «Agregar a inicio».</p>
 </div>` });
 }

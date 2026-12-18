@@ -52,6 +52,15 @@ Sin `vista` se usa la sesión real. `todo=1` simula que ya se grabaron todas las
 
 **Antes de abrir la venta en producción:** en el Dashboard de Stripe, Settings → Payment methods → Cards → Installments, dejar solo 3 y 6 meses (si no, alguien podría elegir 12 al precio de 6 y la diferencia la pagaría Vorka). Probar una compra real de cada forma en pruebas.
 
+## Entrega 2b: dos cursos y landing aparte de la app (esta rama)
+
+- Dos cursos con Ana Laura: **Imagen Personal** (mujeres, `imagen`) e **Imagen Masculina** (hombres, `imagen-masculina`). Mismos niveles y precios.
+- Como el Club: la **landing pública** (`/learn/cursos/` y `/learn/cursos/<slug>/`, se indexa) explica y vende: temario, instructora, niveles, certificación, preguntas.
+- La **app** vive en `/learn/cursos/app/` (noindex, instalable): Inicio · Cursos · Perfil, el curso por dentro, clases, pagar y listo. Adentro no hay precios, salvo «Sube de nivel».
+- Las rutas viejas (`/learn/cursos/entrar/`, `mis-cursos/`, `cuenta/`, `<slug>/clase/…`, `<slug>/pagar/…`) redirigen 301 a la app.
+- Migración 0134: 6 productos de Imagen Masculina y el nombre nuevo «Imagen Personal» en los del curso de mujeres.
+- **Por confirmar con Ana Laura:** el temario del curso de hombres (borrador), si la certificación SDES 479 aplica igual, y fotos propias para la portada del curso de hombres (hoy usa la de Ana Laura).
+
 ## Entrega 3 (pendiente)
 
 1. `cursos_progreso` y `cursos_constancias`.
