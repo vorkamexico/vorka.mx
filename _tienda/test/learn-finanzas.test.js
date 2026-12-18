@@ -35,11 +35,11 @@ const AD_ENV = { ADSENSE_CLIENT: 'ca-pub-1234567890123456', ADSENSE_SLOTS: 'intr
 const OFICIALES = /^https:\/\/(comparador\.banxico\.org\.mx|www\.banxico\.org\.mx|www\.diputados\.gob\.mx|revista\.condusef\.gob\.mx|www\.condusef\.gob\.mx\/documentos|www\.gob\.mx\/(condusef|profedet|profeco|cms|conasami)|dof\.gob\.mx|www\.sat\.gob\.mx\/minisitio|sidof\.segob\.gob\.mx|www\.inegi\.org\.mx|gaceta\.diputados\.gob\.mx|faq\.whatsapp\.com|about\.fb\.com\/ltam\/news)\//;
 
 describe('Vorka Learn › Finanzas personales', () => {
-  it('once artículos con URL única en /learn/finanzas/', () => {
-    expect(ARTICULOS_FINANZAS).toHaveLength(11);
-    expect(new Set(RUTAS).size).toBe(11);
+  it('doce artículos con URL única en /learn/finanzas/', () => {
+    expect(ARTICULOS_FINANZAS).toHaveLength(12);
+    expect(new Set(RUTAS).size).toBe(12);
     for (const r of RUTAS) expect(r).toMatch(/^\/learn\/finanzas\/[a-z0-9-]+\/$/);
-    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(11);
+    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(12);
   });
 
   it('cada artículo responde 200 con title ≤ 60, description ≤ 155, canonical, OG de artículo y un solo H1', async () => {
@@ -103,7 +103,7 @@ describe('Vorka Learn › Finanzas personales', () => {
       'como-ahorrar-si-eres-joven': '/tienda/clara/', 'aguinaldo-cuanto-te-toca': '/tienda/clara/',
       'buen-fin-como-comprar-sin-endeudarte': '/tienda/clara/', 'como-hacer-un-presupuesto-personal': '/tienda/clara/',
       'fraude-por-whatsapp': '/learn/finanzas/como-funciona-una-tarjeta-de-credito/', 'como-saber-si-estoy-en-buro-de-credito': '/tienda/clara/',
-      'cuanto-me-descuentan-de-isr': '/tienda/clara/' };
+      'cuanto-me-descuentan-de-isr': '/tienda/clara/', 'fondo-de-emergencia': '/tienda/clara/' };
     for (const x of ARTICULOS_FINANZAS) {
       const main = principal(await (await pedir(rutaArticuloFinanzas(x))).text());
       const finales = main.match(/<aside class="lr-final"[\s\S]*?<\/aside>/g) || [];
@@ -205,6 +205,16 @@ describe('Vorka Learn › Finanzas personales', () => {
     expect(isr(11600)).toBe(903.10); expect((11600 - 903.10).toFixed(2)).toBe('10696.90'); expect((11054.31 - 10696.90).toFixed(2)).toBe('357.41');
     expect((12000 - 946.62).toFixed(2)).toBe('11053.38');
     for (const txt of ['= <b>$345.69</b>', '= <b>$11,054.31</b>', '= <b>$903.10</b>', '= <b>$10,696.90</b>', '<b>$357.41 menos</b>', '= <b>$11,053.38</b>']) expect(t).toContain(txt);
+    // Fondo de emergencia (Dani): gastos 2,400 + 2,000 + 900 + 400 + 300 = 6,000; 3 y 6 meses; aguinaldo 9,000 ÷ 30 × 15 = 4,500;
+    // 2 × 750 = 1,500 al mes; (6,000 − 3,000) ÷ 1,500 = 2 meses; (18,000 − 3,000) ÷ 1,500 = 10; reparto 3,000 / 15,000; 2,400 ÷ 1,500 = 1.6
+    expect(2400 + 2000 + 900 + 400 + 300).toBe(6000); expect(3 * 6000).toBe(18000); expect(6 * 6000).toBe(36000);
+    expect(9000 / 30 * 15).toBe(4500); expect(4500 - 3000).toBe(1500); expect(2 * 750).toBe(1500);
+    expect((6000 - 3000) / 1500).toBe(2); expect((18000 - 3000) / 1500).toBe(10); expect(6000 / 2).toBe(3000); expect(18000 - 3000).toBe(15000); expect(2400 / 1500).toBe(1.6);
+    // Protección en pesos con la UDI del DOF al 18-12-2026 (8.985071): 25 mil UDIS ≈ 224 mil; 400 mil UDIS ≈ 3.59 millones
+    expect(Math.floor(25000 * 8.985071 / 1000)).toBe(224); expect((400000 * 8.985071 / 1e6).toFixed(2)).toBe('3.59');
+    for (const txt of ['$300 = <b>$6,000</b>', '3 × $6,000 = <b>$18,000</b>', '6 × $6,000 = <b>$36,000</b>', '$9,000 ÷ 30 × 15 = <b>$4,500</b>', '2 × $750 = <b>$1,500</b>',
+      '($6,000 − $3,000) ÷ $1,500 = <b>2 meses</b>', '($18,000 − $3,000) ÷ $1,500 = <b>10 meses</b>', '$6,000 ÷ 2 = <b>$3,000</b>', '$18,000 − $3,000 = <b>$15,000</b>', '$2,400 ÷ $1,500 = <b>1.6 meses</b>',
+      'unos 224 mil pesos', 'unos 3.59 millones de pesos']) expect(t).toContain(txt);
     for (const txt of ['= <b>$400</b>', '= <b>$2,400</b>', '= <b>$600</b>', '= <b>$9,000</b>', '= <b>$18,000</b>']) expect(t).toContain(txt);
   });
 
