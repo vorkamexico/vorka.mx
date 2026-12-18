@@ -17,9 +17,19 @@ Precios con IVA incluido. Unidades sin grabar se muestran como «Próximamente»
 
 ## Entrega 1 (esta rama)
 
+**Es una app propia, como la del Club** (no páginas de la tienda): documento propio sin menú ni pie de la tienda, pestañas abajo
+en el celular (Inicio · Mis cursos · Cuenta) y menú lateral en la computadora, claro/oscuro según el sistema e instalable
+(manifiesto + service worker, íconos en `assets/learn/cursos/app/`).
+
+**La clase 1 es gratis y no pide tarjeta.** Se entra con correo y código de 6 dígitos (`simulador_codigos`, app `cursos`,
+cookie `vk_cursos` de 90 días). La cuenta se guarda en `cursos_alumnos` (migración 0132) y regresa a la clase desde la que
+se pidió (`?sigue=`, solo rutas de la app). En cada pantalla se repite: *Clase 1 gratis · Sin tarjeta · Solo tu correo*.
+
+- `src/cursos/vista.js`: armazón de la app (estilos, pestañas, manifiesto, service worker).
+- `src/cursos/cuenta.js`: entrar, sesión, tu cuenta y salir.
 - `src/cursos/catalogo.js`: curso, niveles, temario. Fuente única de verdad.
 - `src/cursos/acceso.js`: reglas puras: goteo de 15 días, candados por nivel, avanzadas solo en Certificación, clase gratis.
-- `src/cursos/paginas.js`: catálogo, ficha del curso, reproductor con temario lateral, Mis cursos. Diseño v3, claro y oscuro. Todo con `noindex`.
+- `src/cursos/paginas.js`: inicio, curso, clase con temario lateral y Mis cursos. Todo con `noindex`.
 - `src/cursos/index.js`: rutas `/learn/cursos/…`.
 - `test/cursos.test.js`.
 
@@ -27,12 +37,12 @@ Precios con IVA incluido. Unidades sin grabar se muestran como «Próximamente»
 
 Con `CURSOS_VISTA=1` (activo en `--env pruebas` y en `wrangler dev --var CURSOS_VISTA:1`) aparece una barra para simular
 cada caso: `?vista=visita|cuenta|esencial|profesional|certificacion&dia=N&todo=1`.
-`todo=1` simula que ya se grabaron todas las unidades, para revisar el goteo. En producción la barra no existe y los parámetros se ignoran.
+Sin `vista` se usa la sesión real. `todo=1` simula que ya se grabaron todas las unidades, para revisar el goteo. En producción la barra no existe y los parámetros se ignoran.
 
 ## Entrega 2 (pendiente)
 
-1. Cuentas con código de 6 dígitos por correo (reusar el motor de Ruta de Impacto o cuentas de la tienda).
-2. Tablas D1: `cursos_inscripciones`, `cursos_progreso`, `cursos_constancias`.
+1. Tablas D1: `cursos_inscripciones` (nivel pagado), `cursos_progreso`, `cursos_constancias`.
+2. Pantalla de pago dentro de la app (Stripe Checkout y regreso a la app).
 3. Stripe Checkout por nivel con `payment_method_options.card.installments.enabled` (MSI) en Profesional y Certificación; OXXO y SPEI sin MSI.
 4. Video con Cloudflare Stream y URLs firmadas.
 5. Constancias con folio verificable y PDF.

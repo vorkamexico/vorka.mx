@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { CURSOS, leccionGratis, leccionPorId } from '../src/cursos/catalogo.js';
 import { estadoUnidad, puedeVer, mapaCurso, diaDeUnidad, unidadesDeNivel, sumarDias } from '../src/cursos/acceso.js';
 import { rutasCursos, leerVista } from '../src/cursos/index.js';
+import { sigueSeguro } from '../src/cursos/cuenta.js';
 
 const c = CURSOS.imagen;
 const HOY = '2027-01-20';
@@ -108,15 +109,50 @@ describe('rutas /learn/cursos', () => {
   it('la vista previa solo existe con CURSOS_VISTA=1', () => {
     const url = new URL('https://vorka.mx/learn/cursos/imagen/?vista=esencial&dia=20');
     expect(leerVista({}, url, HOY)).toBeNull();
-    expect(leerVista({ CURSOS_VISTA: '1' }, url, HOY)).toEqual({ vista: 'esencial', dia: 20, todo: false, inscripcion: { nivel: 'esencial', desde: sumarDias(HOY, -20) } });
+    expect(leerVista({ CURSOS_VISTA: '1' }, url, HOY)).toEqual({ vista: 'esencial', dia: 20, todo: false, simula: true, inscripcion: { nivel: 'esencial', desde: sumarDias(HOY, -20) } });
+    expect(leerVista({ CURSOS_VISTA: '1' }, new URL('https://vorka.mx/learn/cursos/'), HOY).simula).toBe(false);
   });
   it('«todo grabado» muestra la fecha de liberación en Esencial', async () => {
     const h = await (await pedir('/learn/cursos/imagen/clase/3-1/?vista=esencial&dia=20&todo=1', { CURSOS_VISTA: '1' })).text();
     expect(h).toMatch(/Se libera el/i);
   });
+  it('es una app propia: sin menú ni pie de la tienda, con pestañas e instalable', async () => {
+    const h = await (await pedir('/learn/cursos/imagen/')).text();
+    expect(h).not.toContain('Vorka Tienda');
+    expect(h).not.toContain('Club Negocio Lleno');
+    expect(h).toContain('class="tabs"');
+    expect(h).toContain('/learn/cursos/manifest.webmanifest');
+    const m = await (await pedir('/learn/cursos/manifest.webmanifest')).json();
+    expect(m.scope).toBe('/learn/cursos/');
+    expect((await pedir('/learn/cursos/sw.js')).headers.get('content-type')).toMatch(/javascript/);
+  });
+  it('deja claro que la clase 1 es gratis y sin tarjeta', async () => {
+    for (const p of ['/learn/cursos/', '/learn/cursos/imagen/', '/learn/cursos/imagen/clase/0-1/', '/learn/cursos/entrar/']) {
+      const h = await (await pedir(p)).text();
+      expect(h, p).toContain('Sin tarjeta');
+    }
+    const clase = await (await pedir('/learn/cursos/imagen/clase/0-1/')).text();
+    expect(clase).toContain('action="/learn/cursos/entrar/"');
+    expect(clase).toContain('name="sigue" value="/learn/cursos/imagen/clase/0-1/"');
+  });
+  it('cuenta pide entrar; salir borra la sesión', async () => {
+    const r = await pedir('/learn/cursos/cuenta/');
+    expect(r.status).toBe(303);
+    expect(r.headers.get('location')).toBe('/learn/cursos/entrar/?sigue=%2Flearn%2Fcursos%2Fcuenta%2F');
+    const s = await pedir('/learn/cursos/salir/');
+    expect(s.headers.get('set-cookie')).toMatch(/vk_cursos=;.*Max-Age=0/);
+  });
+  it('solo regresa a rutas de la app después de entrar', () => {
+    expect(sigueSeguro('/learn/cursos/imagen/clase/0-1/')).toBe('/learn/cursos/imagen/clase/0-1/');
+    for (const malo of ['https://otro.com/', '//otro.com/learn/cursos/', '/learn/cursos//otro.com', '/tienda/', '', null]) expect(sigueSeguro(malo)).toBe('/learn/cursos/mis-cursos/');
+  });
+  it('POST solo en entrar', async () => {
+    const r = await rutasCursos(new Request('https://vorka.mx/learn/cursos/imagen/', { method: 'POST' }), {}, new URL('https://vorka.mx/learn/cursos/imagen/'));
+    expect(r.status).toBe(405);
+  });
   it('en producción la clase gratis pide cuenta aunque venga ?vista=', async () => {
     const h = await (await pedir('/learn/cursos/imagen/clase/0-1/?vista=certificacion')).text();
     expect(h).toContain('Esta clase es gratis');
-    expect(h).not.toContain('class="cu-vista"');
+    expect(h).not.toContain('class="vista"');
   });
 });
