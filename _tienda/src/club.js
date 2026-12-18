@@ -232,7 +232,7 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
   <h2 class="cl-h2" id="mis-t"><span>Las primeras semanas:</span> <b>lo básico que vende</b></h2>
   <p class="cl-intro">Tu misión semanal empieza por aquí, en orden. Cada misión es algo que haces en tu negocio esa semana y se nota en tus ventas.</p>
   <div class="cl-etapas cl-plega">${etapas}</div>
-  <button type="button" class="cl-mas" aria-expanded="false">Ver las 12 misiones</button>
+  <button type="button" class="cl-mas" aria-expanded="false">Ver todas las misiones</button>
 </div></section>
 
 <section class="cl-sec" id="todo-el-ano" aria-labelledby="ano-t"><div class="marco">
