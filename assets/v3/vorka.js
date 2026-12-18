@@ -278,6 +278,21 @@
       + '<span>Una misión cada semana para tener más clientes, el grupo de dueños que se ayudan a crecer, tu app del club y beneficios solo para miembros. $99 al mes.</span></span>'
       + '<span class="pie-club-btn">Conocer el club <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
     pie.insertBefore(c, pie.firstChild);
+    // Cuántos somos: el número va subiendo cuando la tarjeta se ve
+    if (!window.fetch) return;
+    fetch('/api/club/miembros').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var n = j && +j.miembros; if (!n) return;
+      var p = d.createElement('em'); p.className = 'pie-club-n';
+      p.innerHTML = '<i aria-hidden="true"></i><b>' + n + '</b> ' + (n === 1 ? 'persona ya está en la comunidad' : 'personas ya están en la comunidad');
+      c.querySelector('.pie-club-tx').appendChild(p);
+      var b = p.querySelector('b');
+      if (quieto || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io.disconnect(); var t0 = null, dur = Math.min(1600, 500 + n * 40);
+        (function paso(t) { if (!t0) t0 = t; var q = Math.min(1, (t - t0) / dur); b.textContent = Math.round(n * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(paso); })(performance.now());
+      }, { threshold: .6 });
+      b.textContent = '0'; io.observe(p);
+    }).catch(function () {});
   })();
 
   var anio = d.getElementById('anio'); if (anio) anio.textContent = new Date().getFullYear();

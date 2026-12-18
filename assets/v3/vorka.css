@@ -774,15 +774,18 @@ a.capacidad { display: block; text-decoration: none; color: inherit; }
 .pf-mix .h1, .pf-mix .h2 { font-weight: 300; letter-spacing: -.045em; }
 .pf-mix .h1 .metal, .pf-mix .h2 .metal, .pf-mix .h1 b, .pf-mix .h2 b { font-weight: 800; }
 
-/* Club Negocio Lleno al inicio del pie (lo pone vorka.js en todas las páginas): verde de confianza y botón coral de acción */
-.pie-club { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px 22px; align-items: center; margin: 0 0 clamp(36px, 5vw, 56px); padding: clamp(20px, 3vw, 28px); border-radius: 26px; background: #0B2B21; color: #fff; text-decoration: none; box-shadow: 0 22px 44px -28px rgba(11, 43, 33, .8); transition: transform .2s ease; }
+/* Club Negocio Lleno al inicio del pie (lo pone vorka.js en todas las páginas): noche morada de Vorka, botón dorado de la tienda */
+.pie-club { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px 22px; align-items: center; margin: 0 0 clamp(36px, 5vw, 56px); padding: clamp(20px, 3vw, 28px); border-radius: 26px; background: #1E0F26; color: #fff; text-decoration: none; box-shadow: 0 22px 44px -28px rgba(30, 15, 38, .8); transition: transform .2s ease; }
 .pie-club:hover { transform: translateY(-2px); }
-.pie-club-ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: #E0532A; color: #fff; }
+.pie-club-ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: #6B2A85; color: #fff; }
 .pie-club-ico svg { width: 28px; height: 28px; }
 .pie-club-tx { display: grid; gap: 4px; }
-.pie-club-tx small { font-size: 13px; font-weight: 600; color: #BFE8D2; letter-spacing: 0; }
+.pie-club-tx small { font-size: 13px; font-weight: 600; color: #E7C9F4; letter-spacing: 0; }
 .pie-club-tx b { font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; letter-spacing: -.025em; line-height: 1.1; color: #fff; }
 .pie-club-tx > span { font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .82); max-width: 640px; }
-.pie-club-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #E0532A; color: #fff; font-weight: 700; font-size: 15.5px; white-space: nowrap; box-shadow: 0 10px 24px -10px rgba(224, 83, 42, .7); }
+.pie-club-n { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-style: normal; font-size: 14.5px; font-weight: 600; color: #E7C9F4; }
+.pie-club-n b { font-size: 17px; color: #fff; font-variant-numeric: tabular-nums; }
+.pie-club-n i { width: 9px; height: 9px; border-radius: 50%; background: #3DC488; box-shadow: 0 0 0 3px rgba(61, 196, 136, .25); }
+.pie-club-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #C8A45C; color: #1B1408; font-weight: 700; font-size: 15.5px; white-space: nowrap; box-shadow: 0 10px 24px -10px rgba(200, 164, 92, .7); }
 .pie-club-btn svg { width: 18px; height: 18px; }
 @media (max-width: 720px) { .pie-club { grid-template-columns: auto minmax(0, 1fr); } .pie-club-btn { grid-column: 1 / -1; justify-content: center; } }

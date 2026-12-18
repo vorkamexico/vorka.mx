@@ -27,7 +27,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('Club Negocio Lleno', () => {
   it('la página vende el club a $99 al mes con el formulario arriba, sin "agencia" ni llamadas; oculto del catálogo y en el sitemap de Learn', async () => {
     const h = await (await pedir('/learn/club/')).text();
-    for (const x of ['Club Negocio Lleno', '$99', 'Precio de fundador', 'id="form-club"', 'Ordena', 'Atrae', 'Vende', 'Que regresen', 'lunes 11 de enero', 'Apple Pay']) expect(h).toContain(x);
+    for (const x of ['Club Negocio Lleno', '$99', 'Precio de fundador', 'id="form-club"', 'Ordena', 'Atrae', 'Vende', 'Que regresen', 'data-contar=', 'en la comunidad', 'Apple Pay']) expect(h).toContain(x);
     expect(h.indexOf('id="form-club"')).toBeLessThan(h.indexOf('id="como-funciona"'));
     for (const m of MISIONES) expect(h).toContain(esc(m.titulo));   // las 12 misiones a la vista (y para Google)
     for (const x of ['"@type":"Course"', '"@type":"FAQPage"', '"@type":"BreadcrumbList"', 'Así es</span> <b>una misión por dentro', '/learn/club/entrar/', '/learn/negocio/']) expect(h).toContain(x);
@@ -69,5 +69,16 @@ describe('Club Negocio Lleno', () => {
     expect(c.html).toContain('Hola, Laura');
     expect(grupoClub({})).toMatch(/^https:\/\/wa\.me\/528117804869\?text=/);
     expect(grupoClub({ CLUB_GRUPO_WA: 'https://malo.com/x' })).toMatch(/^https:\/\/wa\.me\//);
+  });
+});
+
+describe('Club: cuántos somos', () => {
+  it('cuenta a los miembros vigentes (pagando o con cortesía) y lo da en /api/club/miembros', async () => {
+    const { miembrosClub } = await import('../src/club.js');
+    expect(typeof await miembrosClub(env)).toBe('number');
+    const r = await pedir('/api/club/miembros');
+    expect(r.status).toBe(200);
+    const j = await r.json();
+    expect(j.miembros).toBe(await miembrosClub(env));
   });
 });

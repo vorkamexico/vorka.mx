@@ -9,6 +9,8 @@ import { refDeVisita, precio, seccionFaq } from './tienda.js';
 import { FLECHA, CHECK } from './marco.generado.js';
 import { barraCompra } from './barra-compra.js';
 import { marco, boton, lista, esc as escCorreo, P, SOPORTE } from './correo.js';
+import { all } from './util.js';
+import { filasCortesia, appsQueCubren, VIGENTES } from './suscripciones.js';
 import { ETAPAS as ETAPAS_RUTA, MISIONES, NIVELES, PUNTOS_MISION, PUNTOS_A_TIEMPO, ABRE as ABRE_CLUB } from './club/misiones.js';
 
 export const RUTA_CLUB = '/learn/club/';
@@ -16,6 +18,19 @@ export const SLUG_CLUB = 'club-negocio-lleno';
 export const CLUB_ABRE = 'lunes 11 de enero';
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i;
 const SITIO = 'https://vorka.mx';
+
+// Cuántas personas hay hoy en la comunidad: correos distintos con el club vigente, pagando o con cortesía (cuenta a Brandon)
+export async function miembrosClub(env) {
+  const apps = appsQueCubren('club');
+  const subs = await all(env, `SELECT DISTINCT lower(email) email FROM suscripciones WHERE app IN (${apps.map(() => '?').join(',')}) AND estado IN (${VIGENTES.map(() => '?').join(',')})`, ...apps, ...VIGENTES);
+  const cort = (await filasCortesia(env, apps)).filter(f => f.vigente).map(f => String(f.email || '').toLowerCase());
+  return new Set([...subs.map(s => s.email), ...cort].filter(Boolean)).size;
+}
+// /api/club/miembros: el número para la tarjeta del pie de todo vorka.mx (se guarda 10 minutos)
+export async function apiMiembrosClub(env) {
+  return new Response(JSON.stringify({ miembros: await miembrosClub(env) }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=600' } });
+}
+const frasesMiembros = n => n === 1 ? 'persona ya está en la comunidad' : 'personas ya están en la comunidad';
 
 // Liga del grupo de WhatsApp del club; mientras no exista, el botón le escribe a Vorka para pedirla
 export const grupoClub = env => /^https:\/\/chat\.whatsapp\.com\//.test(env?.CLUB_GRUPO_WA || '') ? env.CLUB_GRUPO_WA
@@ -42,7 +57,7 @@ const BENEFICIOS = [
 ];
 const COMO = [
   ['Hoy', 'Te unes, entras al grupo del club y haces tu primera misión semanal: tu WhatsApp Business listo para vender.'],
-  ['Cada lunes', `Se abre tu siguiente misión semanal. Tu ruta cuenta desde que entras, así que puedes unirte cuando quieras (si entras antes del ${CLUB_ABRE}, arranca ese día). Primero lo básico para vender y después, todo el año, misiones que van con la época: 10 de mayo, regreso a clases, Buen Fin, Navidad.`],
+  ['Cada lunes', 'Se abre tu siguiente misión semanal y tu app te avisa. Primero lo básico para vender; después, misiones que van con la época: 10 de mayo, regreso a clases, Buen Fin, Navidad.'],
   ['Cada semana', 'Tu app te muestra tus pendientes: tu misión y cuatro preguntas sencillas sobre tus ventas, con una foto que lo compruebe. Ves tu negocio crecer mes contra mes.'],
   ['Cada mes', 'Clase en vivo de una hora para resolver dudas con tu caso. Si no llegas, queda grabada en el grupo.'],
   ['Cuando quieras', 'Cancelas desde tu suscripción en un minuto, con el mismo correo.'],
@@ -99,7 +114,7 @@ export const PREMIOS = [
   ['Tu racha', 'Las semanas seguidas con tu misión hecha. Hacer un poco cada semana es lo que más se nota en tus ventas.'],
 ];
 const CLUB_NUM = [['1', 'misión semanal'], ['$99', 'al mes'], ['1 hora', 'o menos por semana'], ['1 clase', 'en vivo al mes']];
-// Capturas reales de la ruta de miembros (datos de ejemplo), 780 × 1400
+// Capturas reales de la app de miembros (datos de ejemplo), 780 × 1600 con barra de celular
 const CAPTURAS = [
   ['pendientes', 'Tus pendientes', 'Lo que te toca esta semana, con palomita.'],
   ['ruta', 'Tu ruta', 'Tus misiones en orden y tu avance por etapa.'],
@@ -120,6 +135,7 @@ export async function paginaClub(env, req, url) {
   const p = await productoPorSlug(env, SLUG_CLUB);
   if (p && !BOT.test(req.headers.get('user-agent') || '')) await registrarAnalitica(env, 'view_product', { product_id: p.id, ref_code: code }, req);
   const error = url.searchParams.get('error') || '';
+  const n = await miembrosClub(env).catch(() => 0);
   const form = p ? `<form class="t-form t-compra" id="form-club" method="post" action="/api/checkout" novalidate>
     ${code ? `<input type="hidden" name="ref" value="${esc(code)}">` : ''}
     <p class="cl-precio"><b>${precio(p)}</b> al mes</p>
@@ -158,6 +174,7 @@ export async function paginaClub(env, req, url) {
     <h1 class="cl-h1"><span>Más clientes para tu negocio,</span> <b>desde tu <em>WhatsApp</em></b></h1>
     <p class="cl-lead">La comunidad de Vorka para dueñas y dueños de negocio pequeño. Cada semana una misión con su plantilla para que te encuentren en Google Maps, te escriban, te compren y regresen, con la IA de tu lado y un grupo que también está creciendo.</p>
     <ul class="cl-incluye">${INCLUYE.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
+    <p class="cl-cuantos"><span class="cl-vivo" aria-hidden="true"></span><b data-contar="${n}">${n}</b> ${frasesMiembros(n)}</p>
     <p class="cl-miembro">¿Ya eres miembro? <a href="${RUTA_CLUB}entrar/">Entra a tu ruta</a></p>
   </div>
 ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes` : '', href: '#comprar', boton: 'Unirme' })}
@@ -192,13 +209,13 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
 <section class="cl-sec cl-cel" id="en-tu-celular" aria-labelledby="cel-t"><div class="marco">
   <h2 class="cl-h2" id="cel-t"><span>Tu app del club,</span> <b>en tu celular</b></h2>
   <p class="cl-intro">Entras con tu correo y un código, y la instalas como cualquier app. Cada lunes te avisa tu misión. Así se ve por dentro.</p>
-  <div class="cl-cels">${CAPTURAS.map(([f, t, d]) => `<figure><div class="cl-tel"><img src="/assets/learn/club/${f}.webp" width="780" height="1400" alt="${esc(`${t} en el Club Negocio Lleno: ${d}`)}" loading="lazy" decoding="async"></div><figcaption><b>${esc(t)}</b>${esc(d)}</figcaption></figure>`).join('')}</div>
+  <div class="cl-cels">${CAPTURAS.map(([f, t, d]) => `<figure><div class="cl-tel"><img src="/assets/learn/club/${f}.webp" width="780" height="1600" alt="${esc(`${t} en el Club Negocio Lleno: ${d}`)}" loading="lazy" decoding="async"></div><figcaption><b>${esc(t)}</b>${esc(d)}</figcaption></figure>`).join('')}</div>
   <p class="cl-fuentes">Capturas de la app del club con datos de ejemplo.</p>
 </div></section>
 
 <section class="cl-sec cl-comu" id="comunidad" aria-labelledby="comu-t"><div class="marco">
   <h2 class="cl-h2" id="comu-t"><span>Por ser</span> <b>del club</b></h2>
-  <p class="cl-intro">No es un curso que compras y se queda guardado. Es la comunidad de Vorka para negocios pequeños, con beneficios que solo tienen los miembros.</p>
+  <p class="cl-intro">No es un curso que compras y se queda guardado. Es la comunidad de Vorka para negocios pequeños, con beneficios que solo tienen los miembros. Hoy <b data-contar="${n}">${n}</b> ${frasesMiembros(n)}.</p>
   <div class="cl-benef">${BENEFICIOS.map(([t, d], i) => `<div><span class="cl-benef-i">${ICONOS_B[i]}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
   <a class="btn acento cl-benef-btn" href="#comprar">Unirme a la comunidad ${FLECHA}</a>
 </div></section>
@@ -320,9 +337,8 @@ ${boton(`${env.SITE_URL}${RUTA_CLUB}entrar/`, 'Entrar a mi ruta')}
 }
 
 const CSS = `
-:root[data-app][data-app]{--cl:#0F6B47;--cl-t:#0F6B47;--cl-s:#E6F2EC;--cl-osc:#0B2B21;--cl-claro:#BFE8D2;--acento:#E0532A;--acento-2:#C9441D;--sobre-acento:#fff}
-:root[data-app][data-app][data-tema="oscuro"]{--cl:#3FBF85;--cl-t:#6FD8A6;--cl-s:rgba(63,191,133,.12);--cl-osc:#0A231B;--acento:#F0643A;--acento-2:#FF7A52}
-.btn.acento{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 24px -10px rgba(224,83,42,.65)}
+:root[data-app][data-app]{--cl:#6B2A85;--cl-t:#6B2A85;--cl-s:#F3EAF7;--cl-osc:#1E0F26;--cl-claro:#E7C9F4;--cl-barra:linear-gradient(90deg,#9B4FC0,#E7C9F4);--cl-marco:#1E0F26}
+:root[data-app][data-app][data-tema="oscuro"]{--cl:#B57FD2;--cl-t:#D3AAEA;--cl-s:rgba(181,127,210,.12);--cl-osc:#160B1C}
 .cl-hero{padding:clamp(12px,3vw,40px) 0 clamp(36px,5vw,64px)}
 .cl-g{display:grid;gap:28px 56px;align-items:start}@media(min-width:980px){.cl-g{grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr)}}
 .cl-g>*,.cl-dos>*{min-width:0}
@@ -342,7 +358,7 @@ const CSS = `
 .cl-h2{font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spacing:-.035em;margin:0;max-width:760px}
 .cl-h3{font-size:19px;letter-spacing:-.02em;margin:6px 0 14px}
 .cl-intro{margin:14px 0 0;color:var(--fg-2);font-size:17.5px;line-height:1.55;max-width:680px}.cl-intro a{color:var(--cl-t);font-weight:650}
-.cl-como{display:grid;gap:24px;margin-top:32px;position:relative}@media(min-width:860px){.cl-como{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}}
+.cl-como{display:grid;gap:24px;margin-top:32px;position:relative}@media(min-width:760px){.cl-como{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}@media(min-width:1100px){.cl-como{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}}
 .cl-como>div{border-top:3px solid var(--acento);padding-top:16px}
 .cl-como h3{margin:0;font-size:21px;letter-spacing:-.02em;color:var(--cl-t)}.cl-como p{margin:8px 0 0;color:var(--fg-2);font-size:16px;line-height:1.5}
 .cl-etapas{display:grid;gap:16px;margin-top:28px}@media(min-width:760px){.cl-etapas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1180px){.cl-etapas{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -381,7 +397,7 @@ const CSS = `
 .cl-barras-t{margin:0 0 12px;font-weight:700;font-size:15.5px}
 .cl-barra{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center;margin-top:10px;font-size:14.5px}
 .cl-barra i{display:block;height:14px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
-.cl-barra i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:linear-gradient(90deg,#2FA36B,#BFE8D2);border-radius:99px}
+.cl-barra i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--cl-barra);border-radius:99px}
 .cl-barra b{text-align:right}.cl-barras-n{margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.6)}
 .cl-fuentes{margin:18px 0 0;font-size:13px;color:var(--fg-2);max-width:900px}.cl-fuentes a{color:inherit}
 .cl-datos .cl-fuentes{color:rgba(255,255,255,.6)}
@@ -391,8 +407,8 @@ const CSS = `
 .cl-cels{display:grid;gap:24px;margin-top:32px;grid-template-columns:repeat(4,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 @media(max-width:759px){.cl-cels{grid-template-columns:repeat(4,78%)}}
 .cl-cels figure{margin:0;scroll-snap-align:center}
-.cl-tel{border:10px solid #10261F;border-radius:38px;overflow:hidden;background:#F8F7F5;aspect-ratio:390/700;box-shadow:0 24px 48px -20px rgba(11,43,33,.45);max-width:320px;margin:0 auto}
-.cl-tel img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.cl-tel{padding:9px;border-radius:44px;background:var(--cl-marco);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 26px 50px -22px rgba(30,15,38,.55);max-width:300px;margin:0 auto}
+.cl-tel img{display:block;width:100%;height:auto;aspect-ratio:390/800;border-radius:35px;background:#F6F3EF}
 .cl-cels figcaption{margin:14px auto 0;max-width:320px;text-align:center;color:var(--fg-2);font-size:15px}.cl-cels figcaption b{display:block;color:var(--fg);font-size:17px}
 
 .cl-meses{display:grid;gap:12px;margin-top:28px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:760px){.cl-meses{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1100px){.cl-meses{grid-template-columns:repeat(6,minmax(0,1fr))}}
@@ -408,6 +424,11 @@ const CSS = `
 .cl-premios>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:20px 22px}
 .cl-premios h3{margin:0;font-size:19px;letter-spacing:-.02em}.cl-premios p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:15.5px;line-height:1.5}
 .t-faq,.cl-faq{scroll-margin-top:80px}
+.cl-cuantos{display:inline-flex;align-items:center;gap:10px;margin:22px 0 0;padding:9px 16px 9px 12px;border-radius:99px;background:var(--cl-s);color:var(--cl-t);font-size:15.5px;font-weight:600}
+.cl-cuantos b{font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cl-vivo{width:10px;height:10px;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 0 rgba(47,163,107,.5);animation:cl-pulso 2s infinite}
+@keyframes cl-pulso{70%{box-shadow:0 0 0 9px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+@media(prefers-reduced-motion:reduce){.cl-vivo{animation:none}}
 .cl-incluye svg,.cl-lista svg{color:var(--cl)}
 .cl-comu{background:var(--cl-s)}
 .cl-benef{display:grid;gap:16px;margin-top:30px}@media(min-width:720px){.cl-benef{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1080px){.cl-benef{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -420,6 +441,10 @@ const CSS = `
 
 
 const SCRIPT = `(function(){
+  var ns=document.querySelectorAll('[data-contar]'), quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function contar(el){ var fin=+el.dataset.contar||0; if(quieto||fin<1) return; var t0=null, dur=Math.min(1600,500+fin*40); el.textContent='0';
+    function paso(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/dur); el.textContent=Math.round(fin*(1-Math.pow(1-p,3))).toLocaleString('es-MX'); if(p<1) requestAnimationFrame(paso); } requestAnimationFrame(paso); }
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); contar(e.target); } }); },{threshold:.6}); ns.forEach(function(el){ io.observe(el); }); }
   var f=document.getElementById('form-club'); if(!f||!window.fetch) return;
   var err=document.getElementById('error-compra'), btn=document.getElementById('btn-compra'), txt=btn.innerHTML;
   function mostrar(m){ err.textContent=m; err.hidden=false; btn.disabled=false; btn.innerHTML=txt; }

@@ -103,7 +103,7 @@ const fechaMx = iso => new Date(iso).toLocaleDateString('es-MX', { timeZone: 'Am
 // Órdenes de cortesía pagadas (no quitadas) de planes de suscripción de esas apps; sin correo, las de todos (para el resumen).
 // Cuentan las enviadas directo a un correo y los canjes de ligas de cortesía (las suscripciones no se pueden comprar para regalar,
 // así que un canje de un plan de suscripción siempre viene de una cortesía; igual se revisa).
-async function filasCortesia(env, apps, email = null) {
+export async function filasCortesia(env, apps, email = null) {
   // Las quitadas (estado 'refunded') también vienen, ya vencidas desde que se quitaron: así la app deja de dar acceso aunque
   // haya guardado la fecha de la cortesía (cortesia_hasta)
   // extras: los complementos que vienen en la misma orden (las vendedoras incluidas en una cortesía de Vende)
