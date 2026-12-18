@@ -154,13 +154,20 @@ export const MISIONES = [
 
 export const misionPorId = id => MISIONES.find(m => m.id === id) || null;
 export const indiceDe = id => MISIONES.findIndex(m => m.id === id);
-// Cuándo abre la misión i (0 = la primera)
-export const abreEn = i => ABRE + i * SEMANA;
-export const abierta = (i, ahora = Date.now()) => i === 0 || ahora >= abreEn(i);
+// Cada quien lleva su ruta: empieza el lunes de la semana en que entró al club (nunca antes del 11 de enero de 2027, así
+// quien entró en la preventa arranca ese día). `inicio` sale de inicioRuta(fecha en que entró).
+export function inicioRuta(entro) {
+  const mx = new Date(entro - 6 * 3600e3);
+  const lunes = Date.UTC(mx.getUTCFullYear(), mx.getUTCMonth(), mx.getUTCDate() - (mx.getUTCDay() + 6) % 7) + 6 * 3600e3;
+  return Math.max(lunes, ABRE);
+}
+// Cuándo abre la misión i (0 = la primera, siempre abierta) en la ruta de quien empezó en `inicio`
+export const abreEn = (i, inicio = ABRE) => inicio + i * SEMANA;
+export const abierta = (i, ahora = Date.now(), inicio = ABRE) => i === 0 || ahora >= abreEn(i, inicio);
 
 // Puntos: 100 por misión; +50 si la hace en su semana (antes de que abra la siguiente)
 export const PUNTOS_MISION = 100, PUNTOS_A_TIEMPO = 50;
-export const aTiempo = (i, ahora = Date.now()) => ahora < abreEn(i + 1);
+export const aTiempo = (i, ahora = Date.now(), inicio = ABRE) => ahora < abreEn(i + 1, inicio);
 
 export const NIVELES = [
   { min: 0, nombre: 'Arrancando' },
