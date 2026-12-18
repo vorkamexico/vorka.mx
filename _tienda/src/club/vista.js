@@ -9,7 +9,7 @@ const ICONO = '/assets/learn/club/app';
 // Íconos de trazo (24×24, currentColor)
 const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const I = {
-  hoy: ic('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>'),
+  hoy: ic('<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="m8 9 1.6 1.6L12.5 7.7"/><path d="M14.5 9.5H17"/><path d="m8 15 1.6 1.6 2.9-2.9"/><path d="M14.5 15.5H17"/>'),
   ruta: ic('<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>'),
   numeros: ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
   tabla: ic('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),
@@ -38,7 +38,7 @@ export const I = {
   menos: ic('<path d="M5 12h14"/>'),
 };
 
-const TABS = [['hoy', 'Hoy'], ['ruta', 'Tu ruta'], ['numeros', 'Números'], ['tabla', 'Tabla'], ['perfil', 'Perfil']];
+const TABS = [['hoy', 'Pendientes'], ['ruta', 'Tu ruta'], ['numeros', 'Números'], ['tabla', 'Tabla'], ['perfil', 'Perfil']];
 
 const CSS = `
 :root{--bg:#F6F3EF;--card:#fff;--s2:#F1ECE6;--s3:#E9E2DA;--fg:#16121A;--fg2:#5F5965;--fg3:#948D99;--line:#E9E2DA;--line2:#DCD3C9;
@@ -139,6 +139,19 @@ svg{flex:none}
 /* configurar (avisos, instalar) */
 .config{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--mo-s);border:1px solid color-mix(in srgb,var(--mo2) 25%,transparent)}
 .config+.config{margin-top:10px}
+/* pendientes de la semana */
+.pend{display:grid;gap:10px;margin-top:14px}
+.pend-i{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;color:inherit}
+.pend-i .marca{width:30px;height:30px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;flex:none;color:#fff}
+.pend-i .marca svg{width:17px;height:17px}
+.pend-i.listo .marca{background:var(--ok,#1F7A4A);border-color:transparent}
+.pend-i.listo b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);color:var(--fg2,inherit);opacity:.75}
+.pend-i div{flex:1;min-width:0}.pend-i b{display:block;font-weight:800;font-size:16px}.pend-i span.d{display:block;font-size:14px;line-height:1.45;opacity:.78;margin-top:2px}
+.pend-i .pts{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;background:var(--mo-s);font-weight:800;font-size:13px;color:var(--mo-t)}
+.pend-i .ir{color:var(--fg3);flex:none}.pend-i .ir svg{width:18px;height:18px}.pend-i.listo .ir{display:none}
+@media (max-width:600px){.pend-i{padding:14px 12px;gap:12px}}
+.pend-i:not(.listo){border-color:color-mix(in srgb,var(--mo2) 35%,var(--line))}
+.pend-barra{height:8px;border-radius:9px;background:var(--line2);overflow:hidden;margin-top:10px}.pend-barra i{display:block;height:100%;background:var(--mo2);border-radius:9px}
 .config .ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--card);color:var(--mo-t);flex:none}.config .ico svg{width:21px;height:21px}
 .config div{flex:1;min-width:0}.config b{display:block;font-size:15px;letter-spacing:-.01em}.config span{display:block;font-size:13.5px;color:var(--fg2)}
 .config .btn2{min-height:40px;padding:0 16px;font-size:14px;flex:none}

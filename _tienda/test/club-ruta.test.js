@@ -90,7 +90,7 @@ describe('Club: entrar y avanzar', () => {
     expect(mal).toContain('no es correcto');
     const c = await entrar();
     const h = await (await pedir('/learn/club/hoy/', { cookie: c })).text();
-    for (const x of ['Tu misión semanal', MISIONES[0].titulo, 'Tabla de la semana', 'Arrancando', 'Completa tu perfil', 'Registra tu WhatsApp', 'aria-label="Secciones del club"']) expect(h).toContain(x);
+    for (const x of ['Tu misión semanal', MISIONES[0].titulo, 'Tabla de la semana', 'Arrancando', 'Tus pendientes de esta semana', 'Llevas 0 de 3', 'Anota tus números de la semana', 'Completa tu perfil', 'Registra tu WhatsApp', 'aria-label="Secciones del club"']) expect(h).toContain(x);
     expect(h).not.toContain('Abrir el grupo');   // el grupo aparece cuando registra su WhatsApp
     expect(h.slice(h.indexOf('<main'), h.indexOf('</main>'))).not.toMatch(/«|»|tel:/);
     const ruta = await (await pedir('/learn/club/ruta/', { cookie: c })).text();

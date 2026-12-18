@@ -1,4 +1,4 @@
-// Club Negocio Lleno › 50 % en Vende Pro (CLUB50) mientras siga en el club. Corre cada hora (cron :17): a cada suscripción de
+// Club Negocio Lleno › 50 % en Vende Pro (CLUB50) mientras siga en el club. Corre una vez al día (9:17, Ciudad de México): a cada suscripción de
 // Vende pagada con CLUB50 cuya persona ya no tiene el club vigente le quita el descuento en Stripe (desde su siguiente cobro
 // paga el precio normal), lo marca en suscripciones.club_descuento_quitado_at y le avisa por correo. Si vuelve al club, el
 // descuento no regresa solo (lo ve Vorka a mano).
