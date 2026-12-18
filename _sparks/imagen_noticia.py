@@ -12,8 +12,8 @@ Uso:
 de la nota (la ilustración va SIN letras; las letras las pone este script para que salgan bien escritas). globos.json es una lista:
   {"texto": "¡Mejor llamo al **800 TECUIDO**!", "x": 0.06, "y": 0.06, "ancho": 0.36, "cola": [0.22, 0.42], "tipo": "globo"}
   x, y = esquina de arriba a la izquierda; ancho = ancho máximo; cola = a dónde apunta (quien habla). Todo en fracciones de la imagen.
-  tipo: «globo» (blanco, lo que dice alguien), «voz» (negro, la voz del teléfono o de alguien que no sale), «dato» (etiqueta de color
-  con una cifra o fecha de la nota, sin cola). Si un globo se sale de la zona segura (lo que se ve en redes menos el margen de 84 px del título), el script lo mete solo.
+  tipo: «globo» (blanco, lo que dice alguien), «voz» (negro, la voz del teléfono o de alguien que no sale), «dato» (tarjeta blanca
+  con una barra del color de la nota, con una cifra o fecha de la nota, sin cola; dic 2026: ya no es píldora de color). Si un globo se sale de la zona segura (lo que se ve en redes menos el margen de 84 px del título), el script lo mete solo.
 Regla de títulos: la cabeza (hasta los dos puntos o hasta «|») va sola, grande y en negritas; el resto abajo, un poco más chico,
 con lo importante entre **…** en negritas y lo demás en peso normal (sin asteriscos, todo en negritas).
 Escribe portada.jpg y redes.jpg en la carpeta de salida.
@@ -31,9 +31,13 @@ FOTOS = ['celaya-arcos-900.webp', 'celaya-guitarra-1200.webp', 'celaya-jardin-12
 # Los tonos de la revista (sparks.css): fondo del panel y un acento claro
 TONOS = [('#6B2A85', '#F3ECF6'), ('#B83C78', '#FBEAF2'), ('#2B7A4B', '#E7F4EC'), ('#B8432F', '#FBEBE8'), ('#B5601C', '#FCEFE3'), ('#9A6B10', '#FBF2E1')]
 FUENTE = '/System/Library/Fonts/SFNS.ttf'
+# Fuera de una Mac (o si falta SF), Inter Display del repo: así el script corre igual en la nube
+INTER = {'Heavy': 'Black', 'Black': 'Black', 'Bold': 'Bold', 'Semibold': 'SemiBold', 'Medium': 'SemiBold', 'Regular': 'SemiBold'}
 
 
 def fuente(tam, peso='Bold'):
+    if not Path(FUENTE).exists():
+        return ImageFont.truetype(str(AQUI / 'assets' / 'fuentes' / f"InterDisplay-{INTER.get(peso, 'Bold')}.otf"), tam)
     f = ImageFont.truetype(FUENTE, tam)
     try:
         f.set_variation_by_name(peso)
@@ -113,12 +117,12 @@ def globos(img, lista, acento):
     for g in lista:
         tipo = g.get('tipo', 'globo')
         tam = int(g.get('tam', 50 if tipo != 'dato' else 44))
-        fb, fr = fuente(tam * S, 'Heavy' if tipo == 'dato' else 'Bold'), fuente(tam * S, 'Medium')
+        fb, fr = fuente(tam * S, 'Heavy' if tipo == 'dato' else 'Bold'), fuente(tam * S, 'Semibold' if tipo == 'dato' else 'Medium')
         capa = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0))
         d = ImageDraw.Draw(capa)
         pals = palabras(g['texto'])
-        if tipo == 'dato':
-            pals = [(p, True) for p, _ in pals]
+        if tipo == 'dato' and '**' not in g['texto']:
+            pals = [(p, False) for p, _ in pals]          # sin resaltado: todo en el peso normal del dato
         relleno = int(tam * (0.62 if tipo != 'dato' else 0.5)) * S
         lineas = partir(d, pals, fb, fr, min(g.get('ancho', 0.36) * W, zx1 - zx0) * S - 2 * relleno)
         salto = int(tam * 1.2) * S
@@ -129,7 +133,9 @@ def globos(img, lista, acento):
         dx = max(0, zx0 * S - x0) - max(0, x1 - zx1 * S)   # si se sale de la zona segura, se mete
         dy = max(0, zy0 * S - y0) - max(0, y1 - zy1 * S)
         x0, x1, y0, y1 = x0 + dx, x1 + dx, y0 + dy, y1 + dy
-        radio = min((y1 - y0) / 2, 46 * S) if tipo != 'dato' else (y1 - y0) / 2
+        if tipo == 'dato':                    # espacio para la barra de color a la izquierda
+            x1 += 14 * S
+        radio = min((y1 - y0) / 2, 46 * S) if tipo != 'dato' else 22 * S
         forma = Image.new('L', capa.size, 0)
         fd = ImageDraw.Draw(forma)
         fd.rounded_rectangle([x0, y0, x1, y1], radius=radio, fill=255)
@@ -145,7 +151,7 @@ def globos(img, lista, acento):
                 lx = x1 - 10 * S if cx > x1 else x0 + 10 * S
                 fd.polygon([(lx, my - 30 * S), (lx, my + 30 * S), (cx, cy)], fill=255)
         if tipo == 'dato':
-            tinta, papel, borde = (255, 255, 255), acento, None
+            tinta, papel, borde = (20, 17, 24), (255, 255, 255), None
         elif tipo == 'voz':
             tinta, papel, borde = (255, 255, 255), (20, 20, 22), (255, 255, 255)
         else:
@@ -156,12 +162,18 @@ def globos(img, lista, acento):
             grueso = forma.filter(ImageFilter.MaxFilter(9 * S + 1))
             capa.paste(borde + (255,), (0, 0), grueso)
         capa.paste(papel + (255,) if isinstance(papel, tuple) else papel, (0, 0), forma)
+        if tipo == 'dato':                    # barra del color de la nota, recortada a la forma de la tarjeta
+            barra = Image.new('L', capa.size, 0)
+            ImageDraw.Draw(barra).rectangle([x0, y0, x0 + 12 * S, y1], fill=255)
+            barra = Image.composite(barra, Image.new('L', capa.size, 0), forma)
+            capa.paste(acento + (255,), (0, 0), barra)
+            x0 += 14 * S
         y = y0 + relleno - int(tam * 0.12) * S
         for linea in lineas:
             w_l = sum(wp for _, _, wp in linea) + esp * (len(linea) - 1)
-            x = x0 + relleno + (ancho_txt - w_l) / 2
+            x = x0 + relleno + (0 if tipo == 'dato' else (ancho_txt - w_l) / 2)   # el dato va alineado a la izquierda
             for p, b, wp in linea:
-                d.text((x, y), p, font=fb if b else fr, fill=tinta)
+                d.text((x, y), p, font=fb if b else fr, fill=acento if tipo == 'dato' and b else tinta)   # la cifra, del color de la nota
                 x += wp + esp
             y += salto
         capa = capa.resize((W, H), Image.LANCZOS)
