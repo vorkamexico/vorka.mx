@@ -420,7 +420,6 @@ const CSS = `
 .cl-numeros li{display:flex;align-items:center;gap:12px;justify-content:center}
 .cl-logro-i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(230,207,150,.14);color:#E6CF96;flex:none}.cl-logro-i svg{width:22px;height:22px}
 .cl-numeros li b{display:block;font-size:clamp(18px,1.9vw,22px);font-weight:800;letter-spacing:-.02em;line-height:1.15}.cl-numeros li small{display:block;font-size:14px;color:rgba(255,255,255,.72)}
-@media(max-width:520px){.cl-numeros li{justify-content:flex-start}}
 .cl-cels{display:grid;gap:24px;margin-top:32px;grid-template-columns:repeat(4,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 @media(max-width:759px){.cl-cels{grid-template-columns:repeat(4,78%)}}
 .cl-cels figure{margin:0;scroll-snap-align:center}
@@ -456,7 +455,18 @@ const CSS = `
 .cl-benef>div:nth-child(3) .cl-benef-i,.cl-benef>div:nth-child(5) .cl-benef-i{background:var(--acento)}
 .cl-benef h3{margin:14px 0 0;font-size:19px;letter-spacing:-.02em}.cl-benef p{margin:6px 0 0;color:var(--fg-2);font-size:15.5px;line-height:1.5}
 .cl-benef-btn{margin-top:26px}
-.cl-fundador{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--cl-s);color:var(--cl-t)}`;
+/* Celular: tarjetas compactas (ícono a la izquierda del título) y tira de logros en 2×2 con ícono arriba */
+@media(max-width:719px){
+  .cl-benef>div,.cl-premios>div{display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center;padding:16px 18px}
+  .cl-benef-i,.cl-premio-i{width:40px;height:40px;border-radius:12px}.cl-benef-i svg,.cl-premio-i svg{width:20px;height:20px}
+  .cl-benef h3,.cl-premios h3{margin:0;font-size:17px}
+  .cl-benef p,.cl-premios p{grid-column:1/-1;margin-top:10px;font-size:15px}
+  .cl-benef,.cl-premios{gap:12px;margin-top:22px}
+  .cl-numeros li{flex-direction:column;justify-content:flex-start;text-align:center;gap:8px}
+  .cl-numeros li b{font-size:17px}.cl-numeros li small{font-size:13px}
+  .cl-numeros ul{gap:20px 12px}
+}
+.cl-fundador{display:inline-block;padding:5px 12px;border-radius:99px;background:#FBF5E8;color:#7A5A1E}:root[data-tema="oscuro"] .cl-fundador{background:rgba(200,164,92,.16);color:#E6CF96}`;
 
 
 const SCRIPT = `(function(){
