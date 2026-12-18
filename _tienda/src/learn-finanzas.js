@@ -108,6 +108,11 @@ const F = {
   lssCuotas: { nombre: 'Ley del Seguro Social (artículos 25, 27, 36, 38, 106, 107, 147 y 168; última reforma DOF 15-01-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
   lftDescuentos: { nombre: 'Ley Federal del Trabajo (artículos 76, 80, 87 y 110, descuentos permitidos; última reforma DOF 14-05-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
   conasami2027: { nombre: 'CONASAMI: Salario mínimo aumenta 10.5 % en 2027 y alcanza 10,588 pesos mensuales (7 de diciembre de 2026)', url: 'https://www.gob.mx/conasami/prensa/salario-minimo-aumenta-10-5-en-2027-y-alcanza-10-588-pesos-mensuales-avanza-la-recuperacion-del-poder-adquisitivo-442558' },
+  // Fondo de emergencia (revisadas el 18 de diciembre de 2026): CONDUSEF (ya en F.condusefEmergencia), LPAB art. 11 (ya en
+  // F.lpab), Ley de Ahorro y Crédito Popular art. 105 (Sofipos), valor de la UDI publicado en el DOF y la guía oficial de cetesdirecto.
+  lacp: { nombre: 'Ley de Ahorro y Crédito Popular (artículo 105, Fondo de Protección de las Sociedades Financieras Populares; última reforma DOF 14-11-2025)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LACP.pdf' },
+  dofUdi: { nombre: 'Diario Oficial de la Federación: indicadores, valor de la UDI al 18 de diciembre de 2026 (8.985071 pesos)', url: 'https://dof.gob.mx/indicadores.php' },
+  cetesAprende: { nombre: 'Gobierno de México (SHCP y Nacional Financiera): Aprende a invertir en cetesdirecto', url: 'https://www.gob.mx/cms/uploads/attachment/file/755268/Aprende_a_Invertir_cetesdirecto.pdf' },
 };
 
 // ---------- piezas ----------
@@ -115,7 +120,7 @@ const F = {
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
 <p class="gu-ej-p">${titulo}</p>${html}</div>`;
 const r = slug => `${RUTA_FINANZAS}${slug}/`;
-const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal', fraude: 'fraude-por-whatsapp', buro: 'como-saber-si-estoy-en-buro-de-credito', nomina: 'cuanto-me-descuentan-de-isr' };
+const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal', fraude: 'fraude-por-whatsapp', buro: 'como-saber-si-estoy-en-buro-de-credito', nomina: 'cuanto-me-descuentan-de-isr', fondo: 'fondo-de-emergencia' };
 
 // Llamados finales (uno por artículo). Cuentas se describe con lo que de verdad hace (src/cuentas.js y /legal/cuentas/).
 const final = (etiqueta, t, d, href, boton) => `<aside class="lr-final" aria-label="${esc(etiqueta)}"><p><b class="lr-final-t">${t}</b>${d}</p>
@@ -179,6 +184,14 @@ const LLAMADO = {
     puntos: ['El resumen de tu mes, para ver a dónde se va tu sueldo neto.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago para no generar intereses.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
     nota: 'Clara no es un banco, no calcula impuestos ni revisa tu recibo de nómina, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
+  // Clara para juntar el fondo: las metas de ahorro con fecha (Clara Pro) son el plan por escalones que pide la guía
+  // (mismos datos de la ficha que «clara»; Clara no guarda ni mueve el dinero del fondo)
+  claraFondo: llamadoProducto({ etiqueta: 'Junta tu fondo con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Quieres ver cuánto te falta para tu fondo de emergencia?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['El resumen de tu mes, para saber cuánto gastas de verdad y calcular tu fondo con ese número.', 'Con Clara Pro: metas de ahorro con fecha, para seguir cada escalón de tu fondo; pruébalo 7 días sin poner tarjeta.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago para no generar intereses.'],
+    nota: 'Clara no es un banco, no guarda ni mueve tu dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   // Cuentas no tiene que ver con tarjetas: el siguiente paso útil es la guía de deudas
   deudas: llamadoGuia({ titulo: '¿Ya traes un saldo que no alcanzas a liquidar?',
     texto: 'Si tu tarjeta ya se volvió una deuda, te explicamos cómo ordenarla, negociar con tu banco y cuidar tu historial, paso a paso.',
@@ -195,6 +208,132 @@ const LLAMADO = {
 
 // ---------- los artículos ----------
 export const ARTICULOS_FINANZAS = [
+  // =============== 12. Fondo de emergencia: cuánto debe ser y dónde guardarlo (guía; Clara) ===============
+  // Revisada el 18 de diciembre de 2026: CONDUSEF (Proteja su Dinero, fondo de emergencia, sep 2024: 3 a 6 meses de gastos,
+  // más si hay dependientes o ingreso variable; qué sí y qué no; cuenta separada, de fácil acceso, baja volatilidad y bajas
+  // comisiones; depósitos automáticos; retomar la meta si lo usas), LPAB art. 11 (IPAB, 400 mil UDIS por persona por banco),
+  // Ley de Ahorro y Crédito Popular art. 105 (Sofipos, 25 mil UDIS por persona por sociedad), valor de la UDI del DOF al
+  // 18-12-2026 (8.985071) y la guía oficial de cetesdirecto (desde 100 pesos, sin comisiones, cuenta bancaria propia,
+  // BONDDIA con disponibilidad diaria y tasa variable). Sin tasas actuales ni nombres de bancos o Sofipos. No encontramos en
+  // fuente oficial en cuánto tiempo llega un retiro de BONDDIA: se dice así. Los escalones, la tabla de meses según tu
+  // situación, el reparto entre dos lugares y el orden frente a las deudas son consejo nuestro y se presentan como tal.
+  {
+    slug: S.fondo, llamado: 'claraFondo', actualizado: '2026-12-18', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Fondo de emergencia: cuánto debe ser y dónde guardarlo',
+    descripcion: 'Calcula de cuánto debe ser tu fondo de emergencia, elige dónde guardarlo con protección oficial y arma un plan para juntarlo aunque ganes poco.',
+    h1: 'Fondo de emergencia: de cuánto debe ser, dónde guardarlo y cómo juntarlo aunque ganes poco',
+    lead: 'Tu fondo de emergencia debe cubrir de tres a seis meses de tus gastos básicos, según CONDUSEF, y tiene que estar en un lugar regulado, aparte de tu dinero diario y del que puedas sacarlo rápido. Si hoy no tienes nada, empieza con la meta de un mes. Aquí lo calculas con tus números, comparas dónde guardarlo y armas el plan, con tu aguinaldo como primer depósito.',
+    secciones: [
+      { h2: '¿Qué es un fondo de emergencia y para qué sirve?', html: caja('Lo esencial', ul([
+          'Es dinero apartado <b>solo para imprevistos necesarios</b>: perder el trabajo, una consulta o medicina urgente, una reparación que no puede esperar.',
+          'CONDUSEF recomienda que equivalga a <b>tres a seis meses de tus gastos mensuales</b>, y más si alguien depende de ti o tu ingreso cambia cada mes.',
+          'Guárdalo en una <b>institución regulada</b>, en una cuenta aparte, sin comisiones altas y de la que puedas sacarlo pronto.',
+          'Si lo usas, <b>vuelve a llenarlo</b> antes de ahorrar para otra cosa.',
+        ]))
+        + p('CONDUSEF lo define como un ahorro específico para cubrir gastos imprevistos, y explica para qué existe: para que una emergencia no te obligue a usar tu ahorro de largo plazo, endeudarte con la tarjeta o pedir prestado. Su encuesta ENSAFI 2023 encontró que el <b>34.6 %</b> de las personas se sentía poco o nada preparado para un gasto imprevisto.')
+        + p('Consejo nuestro para saber si algo es emergencia: tiene que ser <b>inesperado, necesario y urgente</b> a la vez. Si le falta una de las tres, se paga con otro ahorro.')
+        + tabla(['Sí es emergencia', 'No es emergencia'], [
+          ['Te quedas sin trabajo o te bajan las horas.', 'Una oferta que «solo dura hoy».'],
+          ['Consulta, estudios o medicinas que no puedes posponer.', 'Regalos, posadas o el viaje de fin de año: tienen fecha y se planean.'],
+          ['Se descompone lo que usas para trabajar o estudiar: el celular, la bici, la laptop.', 'Cambiar de celular porque salió uno nuevo.'],
+          ['Una fuga o una reparación urgente donde vives.', 'Ropa, una consola o un concierto (CONDUSEF los pone como ejemplo de lo que no va).'],
+          ['Un viaje urgente por un familiar enfermo.', 'Prestarle a alguien o entrar a una tanda.'],
+        ]) },
+
+      { h2: '¿De cuánto debe ser un fondo de emergencia?', html: p('Se calcula con tus <b>gastos básicos</b> del mes, no con lo que ganas. Suma solo lo que tendrías que seguir pagando aunque mañana te quedaras sin ingreso: renta o lo que aportas en casa, comida, transporte, servicios, celular y el pago mínimo de tus deudas. Deja fuera salidas, suscripciones y antojos.')
+        + p('CONDUSEF recomienda de tres a seis meses de esos gastos y aclara que no es una regla fija. Esta tabla es consejo nuestro para elegir tu meta:')
+        + tabla(['Tu situación', 'Meta de tu fondo'], [
+          ['Vives con tu familia, estudias y casi no tienes gastos fijos', '<b>Un mes</b> de tus gastos propios, para empezar.'],
+          ['Tienes sueldo fijo y nadie depende de ti', '<b>Tres meses</b>.'],
+          ['Rentas sola o solo, o pagas la mayor parte de la casa', '<b>De tres a seis meses</b>.'],
+          ['Trabajas por tu cuenta, por comisión o tu ingreso cambia cada mes', '<b>Seis meses o más</b>; CONDUSEF pone de ejemplo a quien trabaja como freelance.'],
+          ['Alguien depende de ti (hijos, papás)', '<b>Seis meses o más</b>, con los gastos de toda la casa.'],
+        ])
+        + ejemplo('Dani tiene 21 años, renta un cuarto y gana $9,000 al mes. ¿De cuánto debe ser su fondo?', ul([
+          'Gastos básicos: renta $2,400 + comida $2,000 + transporte $900 + servicios $400 + celular $300 = <b>$6,000</b> al mes.',
+          'Primer escalón, un mes: <b>$6,000</b>.',
+          'Meta completa, tres meses: 3 × $6,000 = <b>$18,000</b>.',
+          'Si algún día trabaja por su cuenta, seis meses: 6 × $6,000 = <b>$36,000</b>.',
+        ])) },
+
+      { h2: '¿Cómo ahorrar para un fondo de emergencia si gano poco?', html: p('La meta completa asusta, así que pártela en escalones. Este plan sigue los pasos que propone CONDUSEF (monto, plazo, depósitos automáticos y revisión); los escalones son consejo nuestro:')
+        + ol([
+          ['Abre un lugar solo para el fondo', 'Una cuenta o subcuenta aparte, sin tarjeta en tu cartera si se puede. Lo que no ves, no se gasta.'],
+          ['Haz el primer depósito con un ingreso extra', 'Aguinaldo, prima vacacional, un bono, lo que te regalan en diciembre. Es el empujón que más se nota.'],
+          ['Programa un depósito fijo el día de pago', 'Una transferencia automática cada quincena, aunque sea poco. CONDUSEF recomienda depósitos automáticos o recordatorios.'],
+          ['Primer escalón: un mes de gastos', 'Cuando lo tengas, ya puedes con la mayoría de los imprevistos chicos sin tarjeta.'],
+          ['Segundo escalón: tres meses', 'Sigue con el mismo depósito. Si te suben el sueldo, sube el depósito antes de subir tus gastos.'],
+          ['Revisa cada seis meses', 'Si tus gastos cambiaron (te mudaste, ahora pagas más), recalcula la meta.'],
+        ])
+        + ejemplo('Dani recibe en diciembre su aguinaldo de 15 días. ¿Cuánto tarda en juntar su fondo?', ul([
+          'Aguinaldo: $9,000 ÷ 30 × 15 = <b>$4,500</b>. Pone $3,000 en el fondo y deja $1,500 para regalos y enero.',
+          'Desde enero aparta $750 cada quincena: 2 × $750 = <b>$1,500</b> al mes.',
+          'Primer escalón: ($6,000 − $3,000) ÷ $1,500 = <b>2 meses</b>. Lo completa a fines de febrero.',
+          'Meta de tres meses: ($18,000 − $3,000) ÷ $1,500 = <b>10 meses</b>. La completa a fines de octubre.',
+        ]))
+        + p(`Si no sabes de dónde sacar el depósito de cada quincena, empieza por ${a(r(S.presupuesto), 'hacer tu presupuesto')}: ahí aparece el dinero que se va en gastos hormiga. Y si apenas vas a cobrar el aguinaldo, revisa ${a(r(S.aguinaldo), 'cuánto te toca')} antes de repartirlo.`) },
+
+      { h2: '¿Dónde guardar mi fondo de emergencia?', html: p('CONDUSEF pide cuatro cosas: que esté en una <b>institución financiera</b>, que sea de <b>fácil acceso</b>, que esté <b>separado</b> de tus cuentas de diario y que tenga <b>baja volatilidad</b> (nada de acciones ni instrumentos que suben y bajan) con <b>pocas o ninguna comisión</b>. Así se comparan las opciones:')
+        + tabla(['Dónde', 'Protección oficial', 'Qué tan rápido lo sacas', '¿Sirve para el fondo?'], [
+          ['Cuenta de ahorro o de débito en un banco', 'El IPAB garantiza hasta <b>400 mil UDIS</b> por persona en cada banco (Ley de Protección al Ahorro Bancario, artículo 11), unos 3.59 millones de pesos.', 'Al momento, con tarjeta o transferencia.', 'Sí. Revisa que no cobre comisión por saldo mínimo.'],
+          ['Cuenta de ahorro en una Sofipo autorizada', 'Su Fondo de Protección cubre hasta <b>25 mil UDIS</b> por persona en cada sociedad (Ley de Ahorro y Crédito Popular, artículo 105), unos 224 mil pesos.', 'Depende de la cuenta: unas son a la vista y otras a plazo.', 'Sí, si es a la vista y tu saldo no pasa esa protección.'],
+          ['BONDDIA en cetesdirecto', 'Es un fondo de inversión en instrumentos del gobierno, del programa de Hacienda y Nacional Financiera. No es un depósito bancario, así que el IPAB no aplica.', 'Disponibilidad diaria; el dinero regresa a tu cuenta bancaria.', 'Sí, para la parte que no necesitas al instante.'],
+          ['Efectivo en casa', 'Ninguna.', 'Al momento.', 'Solo un poco. Se pierde, se roba y se gasta sin darte cuenta.'],
+          ['Inversión a plazo fijo', 'Depende de dónde.', 'Hasta que vence.', 'No, si no la puedes sacar antes.'],
+          ['Tanda, Afore, criptomonedas o acciones', 'Ninguna pensada para emergencias.', 'La tanda, hasta tu turno; la Afore es para tu retiro; cripto y acciones suben y bajan de precio.', 'No.'],
+        ], 'Pesos calculados con el valor de la UDI del 18 de diciembre de 2026 (8.985071 pesos, publicado en el DOF). La UDI sube con la inflación, así que la protección en pesos también.')
+        + p('De cetesdirecto, la guía oficial del programa dice que puedes invertir <b>desde 100 pesos</b>, que no cobra comisiones por abrir la cuenta, invertir ni retirar, y que necesitas una <b>cuenta bancaria a tu nombre</b> (CLABE o débito), que es a donde regresa tu dinero. El rendimiento de BONDDIA cambia, no es fijo. No encontramos en fuente oficial en cuántas horas llega un retiro, así que revísalo en cetesdirecto antes de meter ahí todo tu fondo.')
+        + p('Consejo nuestro: reparte el fondo en <b>dos lugares</b>. Una parte, la que cubriría las primeras dos semanas, en una cuenta de débito aparte que puedas usar de inmediato. El resto, donde te dé un rendimiento sin perder liquidez. Compara siempre la <b>GAT Real</b>, que según Banco de México es el rendimiento descontando la inflación: si es negativa, tu fondo pierde valor.')
+        + ejemplo('Dani ya juntó sus $18,000. ¿Cómo los reparte?', ul([
+          'En una cuenta de débito aparte, medio mes de gastos: $6,000 ÷ 2 = <b>$3,000</b>.',
+          'En la opción con rendimiento: $18,000 − $3,000 = <b>$15,000</b>.',
+          'Los dos montos quedan muy por debajo de la protección de un banco o de una Sofipo autorizada.',
+        ])) },
+
+      { h2: '¿Cómo saber si una Sofipo o una app es segura para mi fondo?', html: p('Antes de depositar, revisa esto (la lista es consejo nuestro, con lo que dicen las leyes citadas):')
+        + ol([
+          ['Que exista y esté autorizada', 'Búscala por su nombre legal en el Registro de Prestadores de Servicios Financieros (SIPRES) de CONDUSEF. Una app bonita no es una institución: fíjate quién está detrás.'],
+          ['Qué tipo de institución es', 'Si es banco, la protege el IPAB; si es Sociedad Financiera Popular autorizada por la CNBV, su Fondo de Protección. Si no es ninguna de las dos, tu dinero no tiene esa protección.'],
+          ['Que la cuenta sea a la vista', 'Que puedas retirar cuando quieras, sin esperar un plazo ni pagar penalización.'],
+          ['Que no prometa de más', `Un rendimiento muy alto «garantizado» es una alerta. Si te contactan por redes o WhatsApp para invertir, lee ${a(r(S.fraude), 'cómo detectar un fraude por WhatsApp')} antes de mandar un peso.`],
+        ]) },
+
+      { h2: '¿Cuándo usar el fondo de emergencia y cómo volver a llenarlo?', html: p('Úsalo sin culpa cuando la emergencia pasa la prueba de inesperado, necesario y urgente: para eso lo juntaste. Pagar una emergencia con tarjeta y dejar el fondo intacto sale más caro, porque la tarjeta cobra intereses y tu fondo casi no rinde.')
+        + p('Después, CONDUSEF recomienda <b>retomar la meta</b> en cuanto puedas. Consejo nuestro: pausa los otros ahorros (el viaje, el celular nuevo) y manda ese dinero al fondo hasta que regrese a donde estaba.')
+        + ejemplo('A Dani se le rompe el celular que usa para trabajar y la reparación cuesta $2,400. ¿En cuánto recupera el fondo?', ul([
+          'Saca $2,400 de los $3,000 de su cuenta de débito y repone esa cuenta desde la parte con rendimiento.',
+          'Con su depósito de $1,500 al mes: $2,400 ÷ $1,500 = <b>1.6 meses</b>. En dos meses su fondo vuelve a estar completo.',
+        ])) },
+
+      { h2: '¿Primero el fondo de emergencia o pagar mis deudas?', html: p('Consejo nuestro: las dos cosas, en este orden. Sin un colchón, cualquier imprevisto termina otra vez en la tarjeta y la deuda no baja nunca.')
+        + ol([
+          ['Junta un fondo inicial', 'Un mes de gastos básicos, o lo que puedas en dos o tres meses. Mientras, paga al menos el mínimo de todo para no caer en atraso.'],
+          ['Ataca la deuda más cara', 'Todo lo extra va a la deuda con la tasa más alta, casi siempre la tarjeta de crédito.'],
+          ['Termina tu fondo', 'Cuando la deuda cara esté pagada, manda ese mismo monto al fondo hasta llegar a tres meses.'],
+        ])
+        + p(`Si ya no alcanzas ni el mínimo, empieza por ${a(r(S.deudas), 'nuestra guía para salir de deudas')}.`) },
+
+      { h2: 'Errores comunes con el fondo de emergencia', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Guardarlo en la misma cuenta donde te pagan', 'Una cuenta aparte. Si está a la mano, se va en antojos.'],
+          ['Esperar a «tener de dónde» para empezar', 'Empieza con un depósito chico fijo cada quincena. Lo que importa al principio es el hábito.'],
+          ['Invertirlo en algo que sube y baja', 'El fondo es para tenerlo completo el día que lo necesites. Lo que busca rendimiento alto va en otro ahorro.'],
+          ['Usarlo para algo planeado', 'Regalos, inscripciones o vacaciones tienen fecha: ahórralos aparte, con su propia meta.'],
+          ['Prestarlo', 'Si alguien de tu familia tiene una emergencia, decide cuánto podrías perder sin quedarte tú sin colchón.'],
+          ['No recalcular', 'Si te mudas o cambian tus gastos, tu meta cambia. Revísala cada seis meses.'],
+        ])
+        + p('Haz tu cuenta hoy: suma tus gastos básicos, multiplica por tres y decide cuánto apartas esta quincena. Si tienes un amigo que acaba de cobrar su aguinaldo, mándale esta guía.') },
+    ],
+    faq: [
+      { p: '¿De cuánto debe ser un fondo de emergencia?', r: 'CONDUSEF recomienda que equivalga a tres a seis meses de tus gastos mensuales, y más si alguien depende de ti o tu ingreso es variable. Si hoy no tienes nada, empieza con la meta de un mes.' },
+      { p: '¿Cuántos meses debe tener un fondo de emergencia?', r: 'Entre tres y seis meses de tus gastos básicos, según CONDUSEF. Tres suelen bastar si tienes sueldo fijo y nadie depende de ti; seis o más si trabajas por tu cuenta o mantienes a alguien.' },
+      { p: '¿Dónde guardar mi fondo de emergencia?', r: 'En una institución regulada, en una cuenta aparte, de fácil acceso y sin comisiones altas. Los depósitos en bancos los protege el IPAB hasta 400 mil UDIS por persona; en una Sofipo autorizada, su Fondo de Protección cubre hasta 25 mil UDIS.' },
+      { p: '¿Conviene tener el fondo de emergencia en Cetes?', r: 'BONDDIA, el fondo con disponibilidad diaria de cetesdirecto, puede servir para la parte que no necesitas al instante, porque se puede retirar y su rendimiento es variable. En los Cetes a plazo recibes tu dinero completo con intereses al vencimiento, así que no conviene tener ahí todo el fondo.' },
+      { p: '¿Qué es un fondo de emergencia familiar?', r: 'Es el mismo fondo, pero calculado con los gastos básicos de toda la casa. CONDUSEF señala que si hay dependientes económicos conviene juntar más de tres a seis meses de gastos.' },
+    ],
+    fuentes: [F.condusefEmergencia, F.lpab, F.lacp, F.dofUdi, F.cetesAprende, F.banxicoGat],
+    relacionadas: [S.ahorro, S.aguinaldo, S.deudas],
+  },
+
   // =============== 11. Cuánto me descuentan de ISR e IMSS: recibo de nómina (guía; Clara) ===============
   // Revisada el 15 de diciembre de 2026: tarifa mensual del artículo 96 (Anexo 8 RMF 2026, apartado V), decreto del
   // subsidio para el empleo 2026 (DOF 31-12-2025: 15.02 % de la UMA mensual, tope de 11,492.66 pesos, ÷ 30.4 para
@@ -829,7 +968,7 @@ export const ARTICULOS_FINANZAS = [
           'Con seis meses: 6 × $3,000 = <b>$18,000</b>.',
           'Si hoy te parece mucho, empieza con la meta de un mes ($3,000) y súbela poco a poco.',
         ]))
-        + nota('Consejo nuestro: guarda el fondo de emergencia aparte de tu dinero de todos los días, para que no se te vaya en antojos.') },
+        + nota(`Consejo nuestro: guarda el fondo de emergencia aparte de tu dinero de todos los días, para que no se te vaya en antojos. En ${a(r(S.fondo), 'fondo de emergencia: cuánto debe ser y dónde guardarlo')} lo calculas paso a paso y comparas dónde ponerlo.`) },
       { h2: 'Que no se te vaya en gastos hormiga', html: p('Esto es consejo nuestro. Durante dos semanas, anota <b>todo</b> lo que gastas, hasta los dulces y las recargas. Al final, separa en tres:')
         + tabla(['Tipo de gasto', 'Ejemplos', 'Qué hacer'], [
           ['Necesario', 'Transporte, comida, escuela', 'Mantenlo, pero busca opciones más baratas.'],
