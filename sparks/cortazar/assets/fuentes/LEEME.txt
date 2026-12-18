@@ -1,0 +1,3 @@
+Inter Display (subconjunto latino). Copyright 2016-2023 The Inter Project Authors (https://github.com/rsms/inter).
+Licencia SIL Open Font License 1.1: https://openfontlicense.org
+Se usa para dibujar las tarjetas para compartir (tarjeta.py).
