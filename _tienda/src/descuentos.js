@@ -43,7 +43,7 @@ export const fin = f => { if (f.length !== 10) return f; const t = new Date(`${f
 
 // Texto que ve quien compra, p. ej. «FUNDADOR30: 30 % los primeros 3 meses»
 export function textoCodigo(c, sus) {
-  const cuando = sus ? (c.meses ? (c.meses === 1 ? ' en tu primer mes' : ` los primeros ${c.meses} meses`) : ' en tu primer pago') : ' de descuento';
+  const cuando = sus ? (c.club ? ' mientras sigas en el Club Negocio Lleno' : c.meses ? (c.meses === 1 ? ' en tu primer mes' : ` los primeros ${c.meses} meses`) : ' en tu primer pago') : ' de descuento';
   return `${c.codigo}: ${c.pct} %${cuando}`;
 }
 export const textoReferido = sus => `${PCT_REFERIDO} % ${sus ? 'en tu primer pago ' : 'de descuento '}por recomendación`;
@@ -115,7 +115,7 @@ export async function evaluarCodigo(env, codigo, { sus = null, ahora = new Date(
     if ((u?.usos || 0) >= f.max_por_app)
       return no(`Los ${f.max_por_app} lugares ${f.nombre ? `de ${f.nombre} ` : `con ${c} `}de ${NOMBRE_APP[app] || 'esta compra'} ya se ocuparon.`);
   }
-  const d = { codigo: c, valido: true, tipo: 'codigo', pct: f.pct, meses: f.meses ?? null, app: f.max_por_app != null || sus ? app : null };
+  const d = { codigo: c, valido: true, tipo: 'codigo', pct: f.pct, meses: f.meses ?? null, app: f.max_por_app != null || sus ? app : null, ...(f.solo_club ? { club: true } : {}) };
   return { ...d, texto: textoCodigo(d, sus) };
 }
 
@@ -232,7 +232,8 @@ export const SQL_PROTEGIDO = a => `(${a}.descuento_codigo IS NOT NULL AND ${a}.d
 
 // Duración del cupón de Stripe en suscripciones
 // Decisión del dueño: el 5 % por recomendación aplica solo al primer pago ('once'), también en suscripciones
-export const duracionDe = d => (d.tipo !== 'referido' && d.meses ? 'repeating' : 'once');
+// Códigos solo para el club (solo_club): 'forever' mientras siga en el club; si sale, src/club/vende.js quita el descuento en Stripe
+export const duracionDe = d => (d.club ? 'forever' : d.tipo !== 'referido' && d.meses ? 'repeating' : 'once');
 
 // Centavos de descuento de un código o del 5 %: el % de lo de Vorka (base), redondeado al centavo, dejando siempre el cobro
 // mínimo de la pasarela. Es LA cuenta: la usan crearOrden y, copiada tal cual (toString), la página de compra para el

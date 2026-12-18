@@ -436,11 +436,11 @@ async function paginaMision(env, email, d, url) {
   return app(env, email, { titulo: mi.titulo, tab: 'ruta', nombre: perfil?.nombre, cuerpo });
 }
 
-// Vende con 50 % para miembros (código CLUB50: solo vale con el correo de un miembro vigente, migración 0130)
+// Vende con 50 % para miembros mientras sigan en el club (CLUB50: solo vale con el correo de un miembro vigente, migraciones 0130–0131)
 export const CODIGO_VENDE = 'CLUB50';
 const tarjetaVende = () => `<div class="card beneficio"><div class="card-t"><span class="ico">${I.regalo}</span>¿No tienes catálogo? Usa Vende</div>
   <p class="nota" style="margin:8px 0 12px">Vende es la app de Vorka para tener tus productos con foto y precio en una liga que mandas por WhatsApp, recibir pedidos y llevar tus piezas. Puedes empezar gratis.</p>
-  <div class="beneficio-p"><b>50 %</b><span>en Vende Pro (sin límites) los primeros 12 meses del plan mensual, por ser del club</span></div>
+  <div class="beneficio-p"><b>50 %</b><span>en Vende Pro (sin límites), plan mensual, mientras sigas en el club</span></div>
   <p class="nota" style="margin:10px 0 14px">Se valida con tu cuenta: usa en Vende y al pagar el mismo correo con el que entras al club. El código ${CODIGO_VENDE} ya va puesto.</p>
   <a class="btn ancho" style="width:100%" href="/tienda/vende/?plan=vende-mensual&amp;cupon=${CODIGO_VENDE}#comprar">Ver Vende con 50 % ${I.flecha}</a></div>`;
 

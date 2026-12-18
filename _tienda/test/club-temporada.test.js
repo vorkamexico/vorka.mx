@@ -170,10 +170,14 @@ describe('Club: cada quien lleva su ruta', () => {
 });
 
 describe('Club: beneficios y premios', () => {
-  it('CLUB50 en Vende solo vale con el correo de un miembro vigente, 12 meses del plan mensual', async () => {
+  it('CLUB50 en Vende solo vale con el correo de un miembro vigente, mientras siga en el club', async () => {
     const { evaluarCodigo } = await import('../src/descuentos.js');
     const sus = { intervalo: 'month', app: 'vende' };
-    expect(await evaluarCodigo(env, 'club50', { sus, email: 'ana@negocio.mx' })).toMatchObject({ valido: true, pct: 50, meses: 12 });
+    expect(await evaluarCodigo(env, 'club50', { sus, email: 'ana@negocio.mx' })).toMatchObject({ valido: true, pct: 50, meses: null, club: true });
+    const { duracionDe, textoCodigo } = await import('../src/descuentos.js');
+    const d = await evaluarCodigo(env, 'CLUB50', { sus, email: 'ana@negocio.mx' });
+    expect(duracionDe(d)).toBe('forever');
+    expect(textoCodigo(d, sus)).toContain('mientras sigas en el Club Negocio Lleno');
     expect((await evaluarCodigo(env, 'CLUB50', { sus, email: 'otra@x.mx' })).mensaje).toContain('solo para miembros del Club Negocio Lleno');
     expect((await evaluarCodigo(env, 'CLUB50', { sus: { intervalo: 'month', app: 'vuelve' }, email: 'ana@negocio.mx' })).valido).toBe(false);
     vi.useFakeTimers({ toFake: ['Date'] });
@@ -203,3 +207,22 @@ describe('Club: beneficios y premios', () => {
     expect(t).toContain('¡Ya ganaste tu nota!');
   });
 });
+
+describe('Club: el 50 % de Vende se quita al salir del club', () => {
+  it('quita el descuento en Stripe solo a quien ya no tiene el club, una vez, y le avisa', async () => {
+    const { quitarDescuentosClub } = await import('../src/club/vende.js');
+    env.STRIPE_SECRET_KEY = 'sk_test_x';
+    env.DB.raw.exec(`INSERT INTO orders (id, email, nombre, estado, proveedor, monto_centavos, descuento_codigo) VALUES ('o_a', 'ana@negocio.mx', 'Ana', 'paid', 'stripe', 4950, 'CLUB50'), ('o_b', 'beto@x.mx', 'Beto', 'paid', 'stripe', 4950, 'CLUB50');
+      INSERT INTO suscripciones (id, email, app, product_id, order_id, estado) VALUES ('sub_va', 'ana@negocio.mx', 'vende', 'prod_vende_mensual', 'o_a', 'active'), ('sub_vb', 'beto@x.mx', 'vende', 'prod_vende_mensual', 'o_b', 'active')`);
+    const llamadas = [];
+    const f0 = globalThis.fetch;
+    globalThis.fetch = async (u, o) => { llamadas.push([o?.method, String(u)]); return new Response('{"deleted":true}', { status: 200 }); };
+    try {
+      expect(await quitarDescuentosClub(env)).toEqual({ revisadas: 2, quitados: 1 });   // Ana sigue en el club; Beto no
+      expect(llamadas).toEqual([['DELETE', 'https://api.stripe.com/v1/subscriptions/sub_vb/discount']]);
+      expect(correos.at(-1).asunto).toBe('Tu 50 % en Vende Pro terminó');
+      expect(await quitarDescuentosClub(env)).toEqual({ revisadas: 1, quitados: 0 });   // a Beto ya no se le vuelve a quitar
+    } finally { globalThis.fetch = f0; }
+  });
+});
+
