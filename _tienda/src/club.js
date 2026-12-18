@@ -113,7 +113,15 @@ export const PREMIOS = [
   ['Tu nivel', 'Te dice qué tanto ha cambiado tu negocio: de Arrancando a Ordenado, Te encuentran, Vendes más y Negocio Lleno. No tiene tope.'],
   ['Tu racha', 'Las semanas seguidas con tu misión hecha. Hacer un poco cada semana es lo que más se nota en tus ventas.'],
 ];
-const CLUB_NUM = [['1', 'misión semanal'], ['$99', 'al mes'], ['1 hora', 'o menos por semana'], ['1 clase', 'en vivo al mes']];
+// Lo que van a lograr (tira debajo de los datos): una por etapa de la ruta, sin cifras prometidas
+const LOGROS = [['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>', 'Te encuentran', 'en Google Maps'], ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7Z"/><path d="M9 10h6M9 13.5h4"/></svg>', 'Te escriben', 'por WhatsApp'], ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>', 'Te compran', 'sin perseguir a nadie'], ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>', 'Regresan', 'y te recomiendan']];
+// Para qué sirven los puntos, en corto (landing). El texto largo sigue en PREMIOS (app y preguntas)
+const GANAS = [
+  ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8C10 4 6.5 5 8 8M12 8c2-4 5.5-3 4 0"/></svg>', 'Negocio del mes', 'Elige su premio: una revisión en vivo de su negocio o un mes gratis de Vuelve.'],
+  ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11v15H6.5A1.5 1.5 0 0 1 5 18Z"/><path d="M16 8.5h3v9.5a1.5 1.5 0 0 1-3 0"/><path d="M8 8.5h5M8 12h5M8 15.5h3"/></svg>', 'Sal en la revista', 'Tres meses en primer lugar, seguidos o no, y publicamos una nota sobre tu negocio.'],
+  ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h3l7 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M18 8a5 5 0 0 1 0 8"/></svg>', 'Te damos a conocer', 'Presentamos al negocio del mes en el grupo y en las redes de Vorka Learn.'],
+  ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 10 12l4 4 6-7"/><path d="M15 9h5v5"/></svg>', 'Tu nivel y tu racha', 'De Arrancando a Negocio Lleno: ves semana a semana cuánto avanzas.'],
+];
 // Capturas reales de la app de miembros (datos de ejemplo), 780 × 1600 con barra de celular
 const CAPTURAS = [
   ['pendientes', 'Tus pendientes', 'Lo que te toca esta semana, con palomita.'],
@@ -199,7 +207,7 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
   <p class="cl-fuentes">Fuentes: ${FUENTES.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}.</p>
 </div></section>
 
-<section class="cl-numeros" aria-label="El club en números"><div class="marco"><ul>${CLUB_NUM.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ul></div></section>
+<section class="cl-numeros" aria-label="Lo que vas a lograr"><div class="marco"><p class="cl-logros-t">Lo que vas a lograr</p><ul>${LOGROS.map(([ic, t, d]) => `<li><span class="cl-logro-i">${ic}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></li>`).join('')}</ul></div></section>
 
 <section class="cl-sec" id="como-funciona" aria-labelledby="como-t"><div class="marco">
   <h2 class="cl-h2" id="como-t"><span>Así</span> <b>funciona</b></h2>
@@ -264,9 +272,9 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
 </div></section>
 
 <section class="cl-sec cl-puntos" id="puntos" aria-labelledby="puntos-t"><div class="marco">
-  <h2 class="cl-h2" id="puntos-t"><span>¿Para qué sirve</span> <b>hacer tu misión?</b></h2>
-  <p class="cl-intro">Lo que de verdad ganas es la tarea hecha: cada misión deja algo funcionando en tu negocio y se nota en tus ventas. Los puntos te ayudan a no soltarlo y te dan premios.</p>
-  <div class="cl-premios">${PREMIOS.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  <h2 class="cl-h2" id="puntos-t"><span>Lo que ganas</span> <b>con cada misión</b></h2>
+  <p class="cl-intro">Cada misión deja algo funcionando en tu negocio. Los puntos te mantienen constante y te dan premios.</p>
+  <div class="cl-premios">${GANAS.map(([ic, t, d]) => `<div><span class="cl-premio-i">${ic}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
 </div></section>
 
 <section class="cl-sec cl-banda" id="para-quien" aria-labelledby="quien-t"><div class="marco cl-dos">
@@ -338,8 +346,8 @@ ${boton(`${env.SITE_URL}${RUTA_CLUB}entrar/`, 'Entrar a mi ruta')}
 
 const CSS = `
 /* Paleta del club (elegida por Brandon, 17-dic-2026): azul marino de confianza + dorado; el botón de compra siempre dorado */
-:root[data-app][data-app]{--cl:#1B2A4A;--cl-t:#1B2A4A;--cl-s:#E9EDF5;--cl-osc:#111C33;--cl-claro:#E6CF96;--cl-barra:linear-gradient(90deg,#B8924A,#E6CF96);--cl-marco:#111C33;--acento:#C8A45C;--acento-2:#D9BA74;--sobre-acento:#1B1408}
-:root[data-app][data-app][data-tema="oscuro"]{--cl:#9DB2DC;--cl-t:#C3D0EC;--cl-s:rgba(157,178,220,.12);--cl-osc:#0C1426}
+:root[data-app][data-app]{--cl:#1B2A4A;--cl-t:#1B2A4A;--cl-s:#E9EDF5;--cl-osc:#111C33;--cl-claro:#E6CF96;--cl-barra:linear-gradient(90deg,#B8924A,#E6CF96);--cl-marco:#111C33;--cl-f:#1B2A4A;--acento:#C8A45C;--acento-2:#D9BA74;--sobre-acento:#1B1408}
+:root[data-app][data-app][data-tema="oscuro"]{--cl-f:#2E4372;--cl:#9DB2DC;--cl-t:#C3D0EC;--cl-s:rgba(157,178,220,.12);--cl-osc:#0C1426}
 .btn.acento{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(200,164,92,.7)}
 .cl-h1 em,.cl-h2 em{color:var(--cl-t)}
 .cl-fundador{background:#FBF5E8;color:#7A5A1E}
@@ -405,9 +413,14 @@ const CSS = `
 .cl-barra b{text-align:right}.cl-barras-n{margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.6)}
 .cl-fuentes{margin:18px 0 0;font-size:13px;color:var(--fg-2);max-width:900px}.cl-fuentes a{color:inherit}
 .cl-datos .cl-fuentes{color:rgba(255,255,255,.6)}
-.cl-numeros{background:var(--cl);color:#fff;padding:22px 0}
-.cl-numeros ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}@media(min-width:760px){.cl-numeros ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.cl-numeros li{display:flex;align-items:baseline;gap:8px;justify-content:center}.cl-numeros b{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.03em}.cl-numeros span{opacity:.88;font-size:15px}
+.cl-numeros{background:var(--cl-osc);color:#fff;padding:0 0 clamp(36px,5vw,56px)}
+.cl-numeros .marco{border-top:1px solid rgba(230,207,150,.22);padding-top:clamp(26px,4vw,36px)}
+.cl-logros-t{margin:0 0 18px;text-align:center;font-size:14px;font-weight:700;color:#E6CF96}
+.cl-numeros ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}@media(min-width:860px){.cl-numeros ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cl-numeros li{display:flex;align-items:center;gap:12px;justify-content:center}
+.cl-logro-i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(230,207,150,.14);color:#E6CF96;flex:none}.cl-logro-i svg{width:22px;height:22px}
+.cl-numeros li b{display:block;font-size:clamp(18px,1.9vw,22px);font-weight:800;letter-spacing:-.02em;line-height:1.15}.cl-numeros li small{display:block;font-size:14px;color:rgba(255,255,255,.72)}
+@media(max-width:520px){.cl-numeros li{justify-content:flex-start}}
 .cl-cels{display:grid;gap:24px;margin-top:32px;grid-template-columns:repeat(4,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 @media(max-width:759px){.cl-cels{grid-template-columns:repeat(4,78%)}}
 .cl-cels figure{margin:0;scroll-snap-align:center}
@@ -422,11 +435,13 @@ const CSS = `
 .cl-num-n{margin:6px 0 0;font-size:44px;font-weight:800;letter-spacing:-.04em}.cl-num-n small{font-size:16px;font-weight:500;color:var(--fg-2);letter-spacing:0}
 .cl-num-b{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:150px;margin-top:16px;align-items:end}
 .cl-num-b div{height:100%;display:grid;grid-template-rows:1fr auto;gap:6px;align-items:end;text-align:center}
-.cl-num-b i{display:block;background:var(--cl-s);border-radius:8px 8px 3px 3px}.cl-num-b i.cl-hoy{background:var(--cl)}.cl-num-b span{font-size:13px;color:var(--fg-2)}
+.cl-num-b i{display:block;background:var(--cl-s);border-radius:8px 8px 3px 3px}.cl-num-b i.cl-hoy{background:var(--cl-f)}.cl-num-b span{font-size:13px;color:var(--fg-2)}
 .cl-puntos{background:var(--cl-osc);color:#fff}.cl-puntos .cl-h2{color:#fff}.cl-puntos .cl-h2 b{color:var(--cl-claro)}.cl-puntos .cl-intro{color:rgba(255,255,255,.88)}
-.cl-premios{display:grid;gap:14px;margin-top:26px}@media(min-width:760px){.cl-premios{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.cl-premios{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.cl-premios>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:20px 22px}
-.cl-premios h3{margin:0;font-size:19px;letter-spacing:-.02em}.cl-premios p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:15.5px;line-height:1.5}
+.cl-puntos .marco{text-align:center}.cl-puntos .cl-h2,.cl-puntos .cl-intro{margin-left:auto;margin-right:auto}
+.cl-premios{display:grid;gap:16px;margin-top:30px;text-align:left}@media(min-width:640px){.cl-premios{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.cl-premios{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cl-premios>div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:24px 22px}
+.cl-premio-i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#C8A45C;color:#1B1408}.cl-premio-i svg{width:23px;height:23px}
+.cl-premios h3{margin:16px 0 0;font-size:19px;letter-spacing:-.02em}.cl-premios p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:15.5px;line-height:1.5}
 .t-faq,.cl-faq{scroll-margin-top:80px}
 .cl-cuantos{display:inline-flex;align-items:center;gap:10px;margin:22px 0 0;padding:9px 16px 9px 12px;border-radius:99px;background:var(--cl-s);color:var(--cl-t);font-size:15.5px;font-weight:600}
 .cl-cuantos b{font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -437,7 +452,7 @@ const CSS = `
 .cl-comu{background:var(--cl-s)}
 .cl-benef{display:grid;gap:16px;margin-top:30px}@media(min-width:720px){.cl-benef{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1080px){.cl-benef{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cl-benef>div{background:var(--card);border-radius:var(--r);padding:22px;border:1px solid var(--line)}
-.cl-benef-i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--cl);color:#fff}.cl-benef-i svg{width:24px;height:24px}
+.cl-benef-i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--cl-f);color:#fff}.cl-benef-i svg{width:24px;height:24px}
 .cl-benef>div:nth-child(3) .cl-benef-i,.cl-benef>div:nth-child(5) .cl-benef-i{background:var(--acento)}
 .cl-benef h3{margin:14px 0 0;font-size:19px;letter-spacing:-.02em}.cl-benef p{margin:6px 0 0;color:var(--fg-2);font-size:15.5px;line-height:1.5}
 .cl-benef-btn{margin-top:26px}
