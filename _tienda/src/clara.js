@@ -24,15 +24,15 @@ export const OG_CLARA = 'https://vorka.mx/assets/tienda/v3/clara-og.jpg';
 const pesosRedondo = c => '$' + (c / 100).toLocaleString('es-MX', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
 const PLANES = [{ slug: 'clara-mensual', nombre: 'Mensual', cada: 'al mes', renueva: 'cada mes' }, { slug: 'clara-anual', nombre: 'Anual', cada: 'al año', renueva: 'cada año' }];
 
-const GRATIS = ['1 tarjeta de crédito con sus recordatorios', 'Registro de gastos e ingresos', '¿Me alcanza?', 'Resumen del mes', 'Sin tarjeta para empezar'];
-const INCLUYE = ['Tarjetas ilimitadas', '¿Con cuál tarjeta pago hoy?', 'Presupuesto por categoría', 'Metas de ahorro con fecha', 'Meses anteriores', 'Exportar a Excel', 'Importar el CSV de tu banco'];
+const GRATIS = ['1 tarjeta de crédito con sus recordatorios', 'Registro de gastos e ingresos', '¿Me alcanza?', 'Resumen del mes y ¿En qué se te va?', 'Traspasos entre débito y efectivo', 'Sin tarjeta para empezar'];
+const INCLUYE = ['Sube tu estado de cuenta en PDF', 'Foto del ticket', 'Tarjetas ilimitadas', '¿Con cuál tarjeta pago hoy?', 'Presupuesto por categoría', 'Metas de ahorro con fecha', 'Meses anteriores', 'Exportar a Excel', 'Importar el CSV de tu banco'];
 const FAQ = [
   ['¿Qué es Clara?', 'Una app para controlar tus gastos e ingresos y tu tarjeta de crédito: te avisa la fecha de corte y la fecha límite de pago, te dice si te alcanza antes de comprar y, si te faltan, te enseña qué debes y de dónde sale cada número. Funciona en el navegador del celular o de la computadora, en iPhone y en Android, y la puedes instalar en tu pantalla de inicio.'],
   ['¿Clara de Vorka es la misma Clara de las tarjetas para empresas?', 'No. Clara de Vorka es una app de Vorka México para organizar <b>tu dinero personal</b>: tus gastos, tus ingresos y las tarjetas que ya tienes. No da tarjetas, préstamos ni créditos, y no tiene relación con otras empresas que se llaman Clara.'],
   ['¿Es gratis?', `Sí: con 1 tarjeta de crédito, Clara es gratis para siempre, con sus recordatorios, el registro de gastos e ingresos, «¿Me alcanza?» y el resumen del mes. Al entrar tienes 7 días de Pro para probar todo, sin tarjeta. Si quieres llevar más tarjetas, presupuesto o metas, Pro cuesta $49 al mes o $490 al año. Entra en <a href="${APP}/entrar">clara.vorka.mx</a> con tu correo.`],
   ['¿Cuál es la diferencia entre la fecha de corte y la fecha de pago?', 'La <b>fecha de corte</b> es el día que el banco cierra el mes de tu tarjeta: todo lo que compraste desde el corte anterior se junta en tu estado de cuenta. La <b>fecha límite de pago</b> es el último día para pagar ese estado de cuenta sin intereses, normalmente 20 días o más después del corte. Si cae en sábado, domingo o día festivo bancario, la ley te deja pagar el siguiente día hábil. Clara te avisa de las dos.'],
   ['¿Me dice qué debo cuando no me alcanza?', 'Sí. Si Clara te dice «Te faltan», toca el número o «Tu dinero» y ves lo que tienes en efectivo y en débito, cada pago de tarjeta que vence antes de que te llegue dinero (con su fecha) y tus otras deudas de tarjeta que todavía no se restan. Así sabes exactamente por qué sale en negativo.'],
-  ['¿Se conecta a mi banco?', 'No. Clara no se conecta a tus cuentas bancarias ni a tu tarjeta: tú anotas tus movimientos a mano (o, con Pro, importas el archivo CSV que descargas de tu banco). Clara no es un banco y no mueve dinero.'],
+  ['¿Se conecta a mi banco?', 'No. Clara no se conecta a tus cuentas bancarias ni a tu tarjeta: tú anotas tus movimientos a mano o, con Pro, subes el PDF de tu estado de cuenta, le tomas foto al ticket o importas el archivo CSV de tu banco. Clara te muestra lo que encontró y tú decides qué guardar. Clara no es un banco y no mueve dinero.'],
   ['¿Qué datos de mi tarjeta pide?', 'Solo lo necesario para avisarte y hacer cuentas: un nombre para reconocerla, el banco (en texto), los días de corte y de pago, el límite, el saldo y, si quieres, los últimos 4 dígitos. <b>Nunca</b> te pide el número completo, el CVV, la fecha de vencimiento ni las contraseñas de tu banco.'],
   ['¿Me avisa en iPhone?', 'Sí, si instalas Clara en tu pantalla de inicio (desde Safari: Compartir › Agregar a inicio) y tu iPhone tiene iOS 16.4 o más reciente. En Android y en computadora basta con permitir las notificaciones. Además, siempre te llega un correo de respaldo y puedes agregar las fechas a tu calendario con un archivo .ics.'],
   ['¿Desde qué edad se puede usar?', 'Desde los 15 años. Si tienes entre 15 y 17, tu mamá, papá o tutor debe autorizar al registrarte. A menores de edad no les enviamos promociones.'],
@@ -43,6 +43,13 @@ const FAQ = [
   ['¿Cómo borro mi cuenta?', 'En Clara › Ajustes › Borrar mi cuenta. Se borra todo de inmediato: tus tarjetas, movimientos, metas y presupuesto. Antes puedes descargar tus datos en JSON, gratis. Si tienes Pro, al borrar tu cuenta se cancela solo: ya no se te vuelve a cobrar.'],
 ];
 
+// Lo nuevo (17-dic-2026): celulares ya enmarcados (clara-difusion/fuente/celulares-tienda.cjs) para que nada recorte sus esquinas
+const NUEVO = [
+  ['en-que-se-va', '¿En qué se te va?', 'Te dice en grande en qué se te va la mayor parte del dinero y cuánto gastaste en cada cosa contra el mes pasado. Toca una categoría y ves sus gastos.', false],
+  ['estado-de-cuenta', 'Tu estado de cuenta en PDF', 'Descárgalo de la app de tu banco y súbelo. Clara saca tus movimientos con su categoría en unos 20 segundos; tú quitas lo que no quieras y guardas. El PDF no se guarda.', true],
+  ['foto-del-ticket', 'Foto del ticket', 'Tómale foto al ticket y Clara llena el gasto con el total, la tienda, la fecha y la categoría. Lo revisas y listo.', true],
+  ['traspaso', 'Saqué del cajero', 'Si sacas efectivo o depositas, anótalo como traspaso: tu dinero pasa de débito a efectivo sin contar como gasto.', false],
+];
 const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONO = {
   check: ico('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), candado: ico('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'), reloj: ico('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
@@ -111,12 +118,17 @@ ${heroMarca('clara', {
   botones: `<a class="pm-btn" href="${APP}/entrar">Empieza gratis ${FLECHA}</a><a class="pm-btn sec" href="#planes">Ver precio</a>`,
   despues: `<p class="pm-precio"><b>Gratis con 1 tarjeta.</b>${mensual ? ` Pro desde ${precio(mensual.prod)} al mes ·` : ''} 7 días de Pro sin tarjeta</p><p class="t-ya">¿Ya tienes cuenta? <a href="${APP}/">Entra aquí</a></p>`,
 })}
-${indiceProducto('clara', [['que-es', 'Qué es'], ['demo', 'Pruébala'], ['como', 'Cómo funciona'], ['fechas', 'Corte y pago'], ['recordatorios', 'Recordatorios'], ['incluye', 'Qué incluye'], ['planes', 'Precio'], ['ayuda', 'Preguntas']], `<a class="pm-btn" href="${APP}/entrar">Empieza gratis</a>`)}
+${indiceProducto('clara', [['que-es', 'Qué es'], ['demo', 'Pruébala'], ['nuevo', 'Lo nuevo'], ['como', 'Cómo funciona'], ['fechas', 'Corte y pago'], ['recordatorios', 'Recordatorios'], ['incluye', 'Qué incluye'], ['planes', 'Precio'], ['ayuda', 'Preguntas']], `<a class="pm-btn" href="${APP}/entrar">Empieza gratis</a>`)}
 ${seccionQueEs('clara', { titulo: 'Una app para llevar tus tarjetas y tu dinero en orden.',
-  texto: 'Clara te avisa cuándo es el corte y hasta cuándo pagar tu tarjeta, lleva tus gastos e ingresos y <b>te dice si te alcanza antes de comprar</b>. No se conecta a tu banco ni pide el número de tu tarjeta: tus movimientos los anotas tú. Gratis con 1 tarjeta.',
+  texto: 'Clara te avisa cuándo es el corte y hasta cuándo pagar tu tarjeta, lleva tus gastos e ingresos y <b>te dice si te alcanza antes de comprar</b>. No se conecta a tu banco ni pide el número de tu tarjeta: tus movimientos los anotas tú o, con Pro, subes el PDF de tu banco o le tomas foto al ticket. Gratis con 1 tarjeta.',
   para: [['Quien estrena su primera tarjeta', 'Saber cuándo es el corte y hasta cuándo pagar para no pagar intereses.'], ['Quien nunca le entendió a su tarjeta', 'Que le recuerden las dos fechas y le expliquen cada número.'],
     ['Jóvenes desde 15 años', 'Llevar sus gastos e ingresos y saber si le alcanza antes de comprar. De 15 a 17, con autorización de su mamá, papá o tutor.']] })}
 ${seccionDemo('clara', demoDe('clara'))}
+
+<section class="cl-sec suave" id="nuevo"><div class="marco">
+  <div class="cl-cab"><span class="cl-et">Lo nuevo</span><h2>Anotar tus gastos ya casi se hace solo.</h2><p>Sube el PDF de tu banco o tómale foto al ticket, y Clara acomoda tus movimientos. Tú solo revisas y guardas. Y cada mes te dice en qué se te va el dinero.</p></div>
+  <ul class="cl-nuevo">${NUEVO.map(([img, t, d, pro]) => `<li><img src="/assets/tienda/v3/clara-nuevo-${img}.webp" width="640" height="795" loading="lazy" decoding="async" alt="${esc(t)} en Clara"><div><b>${t}</b>${pro ? '<span class="cl-pro">Con Pro</span>' : '<span class="cl-pro gratis">Gratis</span>'}</div><p>${d}</p></li>`).join('')}</ul>
+</div></section>
 
 <section class="cl-sec" id="como"><div class="marco cl-como-g">
   <div><div class="cl-cab izq"><span class="cl-et">Cómo funciona</span><h2>¿Cuándo es el corte? ¿Cuánto tengo que pagar?</h2><p>Una tarjeta de crédito es útil si sabes dos fechas y pagas a tiempo. Clara te las recuerda y te explica cada número. Si quieres entender lo básico primero, lee <a href="${GUIA_TARJETA}">cómo funciona una tarjeta de crédito</a>.</p></div>
@@ -149,8 +161,8 @@ ${seccionDemo('clara', demoDe('clara'))}
     [ICONO.grafica, 'Resumen del mes', 'Cuánto entró, cuánto salió y en qué se fue. Con Pro, también tus meses anteriores.'],
     [ICONO.campana, '¿Con cuál tarjeta pago hoy?', 'Con Pro y varias tarjetas, te dice con cuál tienes más días para pagar lo que compres hoy, y te avisa si te acercas a tu límite.'],
     [ICONO.meta, 'Presupuesto y metas', 'Con Pro: un tope por categoría y metas de ahorro con fecha para saber cuánto apartar.'],
-    [ICONO.doc, 'Excel y CSV', 'Con Pro: exporta todo a Excel e importa el archivo CSV de movimientos de tu banco.']].map(([i, t, d]) => `<li>${i}<b>${t}</b><p>${d}</p></li>`).join('')}</ul>
-  <p class="cl-aviso">Clara <b>nunca pide</b> el número completo de tu tarjeta, el CVV, la fecha de vencimiento ni las contraseñas de tu banco, y <b>no se conecta</b> a tus cuentas: tus movimientos los anotas tú. Es una herramienta de organización y educación financiera: <b>no es asesoría financiera, no es un banco y no mueve dinero</b>. Los cálculos son estimados; revisa siempre tu estado de cuenta.</p>
+    [ICONO.doc, 'PDF, Excel y CSV', 'Con Pro: sube tu estado de cuenta en PDF o el CSV de tu banco, y exporta todo a Excel.']].map(([i, t, d]) => `<li>${i}<b>${t}</b><p>${d}</p></li>`).join('')}</ul>
+  <p class="cl-aviso">Clara <b>nunca pide</b> el número completo de tu tarjeta, el CVV, la fecha de vencimiento ni las contraseñas de tu banco, y <b>no se conecta</b> a tus cuentas: tus movimientos los anotas tú, con una foto del ticket o subiendo tu estado de cuenta. La foto y el PDF los lee una inteligencia artificial que puede equivocarse: siempre revisas antes de guardar, y no se guardan. Es una herramienta de organización y educación financiera: <b>no es asesoría financiera, no es un banco y no mueve dinero</b>. Los cálculos son estimados; revisa siempre tu estado de cuenta.</p>
 </div></section>
 
 ${barraCompra({ titulo: 'Clara', detalle: `Gratis con 1 tarjeta${mensual ? ` · Pro desde ${precio(mensual.prod)} al mes` : ''}`, href: '#planes', boton: 'Ver planes' })}
@@ -272,6 +284,17 @@ const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('cl')}
 .cl-ben li{padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--cl-borde)}
 .cl-ben svg{width:42px;height:42px;padding:10px;border-radius:12px;background:var(--cl-sup);color:var(--cl-tinta)}
 .cl-ben b{display:block;font-size:16px;letter-spacing:-.015em;margin-top:12px}.cl-ben p{margin:6px 0 0;color:var(--cl-suave);font-size:15px;line-height:1.5}
+.cl-nuevo{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cl-nuevo li{display:flex;flex-direction:column;padding:22px 20px 24px;border-radius:26px;background:var(--card);border:1px solid var(--cl-borde)}
+/* el celular ya trae su marco y sus 4 esquinas: aquí solo se escala, sin recorte */
+.cl-nuevo img{display:block;width:min(100%,250px);height:auto;margin:0 auto 18px;filter:drop-shadow(0 22px 26px rgba(22,24,29,.16))}
+.cl-nuevo li>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.cl-nuevo b{font-size:18px;letter-spacing:-.015em}
+.cl-nuevo p{margin:6px 0 0;color:var(--cl-suave);font-size:15px;line-height:1.5}
+.cl-pro{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--cl-azul-s);color:var(--cl-azul-t)}.cl-pro.gratis{background:var(--cl-verde-s);color:var(--cl-verde)}
+@media(max-width:1079px){.cl-nuevo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* en celular: una tarjeta tras otra deslizando de lado, la siguiente se asoma */
+@media(max-width:699px){.cl-nuevo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1 * var(--x,20px));padding:4px var(--x,20px) 8px;scrollbar-width:none}
+  .cl-nuevo::-webkit-scrollbar{display:none}.cl-nuevo li{flex:0 0 82%;scroll-snap-align:center}.cl-nuevo img{width:min(100%,230px)}}
 .cl-aviso{max-width:760px;margin:28px auto 0;text-align:center;color:var(--cl-suave);font-size:15px;line-height:1.55}
 /* precio */
 .cl-planes{display:grid;gap:18px;align-items:start;max-width:1120px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
