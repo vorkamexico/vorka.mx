@@ -37,7 +37,8 @@ describe('Club Negocio Lleno', () => {
     expect(propio).not.toMatch(/Misión 1|misión 1|de 12|12 fundamentos|12 misiones|52 misiones/);
     // datos oficiales con su fuente y capturas reales de la app
     for (const x of ['104.9', '84.6 %', '95.4 %', '1,444,950', '41.1 %', '20.2 %', 'ENDUTIH_25.pdf', 'CE2024_def.pdf', 'datos de ejemplo']) expect(h).toContain(x);
-    for (const f of ['ruta', 'mision', 'tabla']) expect(h).toContain(`/assets/learn/club/${f}.webp`);
+    for (const f of ['pendientes', 'ruta', 'numeros', 'tabla']) expect(h).toContain(`/assets/learn/club/${f}.webp`);
+    for (const x of ['Entrar al club', 'Por ser', '50 % en Vende Pro', 'Tu negocio en la revista']) expect(h).toContain(x);
     const cuerpo = h.slice(h.indexOf('<section class="cl-hero"'), h.indexOf('<footer'));   // lo propio del club, sin el marco del sitio
     expect(cuerpo).not.toMatch(/tel:|Llamar|agencia|consultora|«|»/i);
     expect((await pedir('/learn/club')).status).toBe(301);

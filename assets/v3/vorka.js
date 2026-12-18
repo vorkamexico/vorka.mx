@@ -267,5 +267,18 @@
     }).catch(function () {});
   })();
 
+  // Club Negocio Lleno: la comunidad de Vorka para negocios, al inicio del pie de todas las páginas (menos la del club)
+  (function () {
+    var pie = d.querySelector('footer.pie .marco');
+    if (!pie || /^\/learn\/club(\/|$)/.test(location.pathname) || d.querySelector('.pie-club')) return;
+    var c = d.createElement('a');
+    c.className = 'pie-club'; c.href = '/learn/club/';
+    c.innerHTML = '<span class="pie-club-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M10 20v-4.5h4V20"/></svg></span>'
+      + '<span class="pie-club-tx"><small>La comunidad de Vorka para negocios</small><b>Club Negocio Lleno</b>'
+      + '<span>Una misión cada semana para tener más clientes, el grupo de dueños que se ayudan a crecer, tu app del club y beneficios solo para miembros. $99 al mes.</span></span>'
+      + '<span class="pie-club-btn">Conocer el club <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+    pie.insertBefore(c, pie.firstChild);
+  })();
+
   var anio = d.getElementById('anio'); if (anio) anio.textContent = new Date().getFullYear();
 })();
