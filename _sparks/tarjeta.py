@@ -2,7 +2,7 @@
 """Tarjeta para compartir una noticia de Sparks (1200 × 630): la imagen que sale en WhatsApp, Facebook y X.
 
 Antes era la portada recortada, sin marca ni título. Ahora es una tarjeta con diseño:
-- La foto llena la tarjeta (con un leve acercamiento) y abajo se oscurece con un degradado.
+- La foto llena la tarjeta (solo su parte de abajo, sin los letreros de la portada) y abajo se oscurece con un degradado.
 - Todo el texto va abajo (en el 45 % de abajo), porque arriba suelen venir los globos o datos de la portada:
   la marca (logo + «Sparks Celaya») con la categoría en una etiqueta del color de la nota, la cabeza del título grande
   (hasta los dos puntos) y el resto del título en una línea más chica. WhatsApp pone abajo el título completo.
@@ -82,9 +82,20 @@ def degradado(alto_rel, fuerza):
     return g.resize((W * S, H * S), Image.BICUBIC)
 
 
-def tarjeta(foto, titulo, categoria, municipio='Celaya', tono='purple', foco=(0.5, 0.12)):
+# Las portadas traen arriba globos y datos pintados (letreros que en la tarjeta se ven chafas): se usa solo la parte de
+# abajo de la foto, desde el 41 % de su alto, centrada a lo ancho.
+DESDE = 0.41
+
+
+def tarjeta(foto, titulo, categoria, municipio='Celaya', tono='purple', desde=DESDE):
     color, claro = COLORES.get(tono, COLORES['purple'])
-    base = ImageOps.fit(foto.convert('RGB'), (W * S, H * S), Image.LANCZOS, centering=foco)
+    foto = foto.convert('RGB')
+    fw, fh = foto.size
+    alto = fh * (1 - desde)
+    ancho = min(fw, alto * W / H)
+    alto = ancho * H / W
+    x0 = (fw - ancho) / 2
+    base = foto.resize((W * S, H * S), Image.LANCZOS, box=(x0, fh - alto, x0 + ancho, fh))
     # Abajo oscuro para el texto, y una sombra suave arriba a la izquierda para la marca
     oscuro = Image.new('RGB', base.size, (12, 10, 16))
     base.paste(oscuro, (0, 0), degradado(0.6, 0.95))

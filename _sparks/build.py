@@ -378,7 +378,7 @@ def a_bytes(im, formato, **opciones):
 def firma_tarjeta(n):
     """Cambia si cambia lo que sale en la tarjeta para compartir; va en el nombre del archivo, así WhatsApp y Facebook
     nunca muestran una vieja de caché (R2 se sirve como «immutable»)."""
-    return hashlib.md5(("v1|%s|%s" % (n["titulo"], n["categoria"])).encode()).hexdigest()[:8]
+    return hashlib.md5(("v2|%s|%s" % (n["titulo"], n["categoria"])).encode()).hexdigest()[:8]
 
 
 def procesar_fotos(args, noticias, almacen, manifest, municipio="Celaya"):
