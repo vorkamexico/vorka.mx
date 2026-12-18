@@ -51,7 +51,7 @@ describe('Club: la ruta', () => {
     expect(aTiempo(0, ABRE + 7 * 864e5)).toBe(false);
     expect(nivelDe(0).nombre).toBe('Arrancando');
     expect(nivelDe(350)).toMatchObject({ nombre: 'Ordenado', faltan: 350 });
-    expect(nivelDe(1800)).toMatchObject({ nombre: 'Negocio Lleno', siguiente: null });
+    expect(nivelDe(1800)).toMatchObject({ nombre: 'Negocio Lleno', faltan: 700 });
   });
   it('racha: semanas seguidas con una misión, contando desde esta o la anterior', () => {
     const lun = Date.parse('2027-01-18T06:00:00Z');
