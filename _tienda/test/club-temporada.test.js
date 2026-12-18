@@ -25,7 +25,8 @@ beforeEach(() => {
   env = { DB: d1(), SITE_URL: 'https://vorka.mx', DOWNLOAD_TOKEN_SECRET: 'x'.repeat(64), CORREO: { async enviar(c) { correos.push(c); return { id: 'em' }; } } };
   env.DB.raw.exec("INSERT INTO suscripciones (id, email, app, product_id, estado) VALUES ('sub_t1', 'ana@negocio.mx', 'club', 'prod_club_negocio_lleno', 'active')");
 });
-afterEach(() => { vi.useRealTimers(); APROBADAS.clear(); });
+const aprobadasReales = [...APROBADAS];
+afterEach(() => { vi.useRealTimers(); APROBADAS.clear(); aprobadasReales.forEach(x => APROBADAS.add(x)); });
 
 describe('Club: temporada', () => {
   it('son 52 misiones completas, sin repetir ids ni chocar con los fundamentos, sin comillas angulares ni corazones', () => {
@@ -52,11 +53,15 @@ describe('Club: temporada', () => {
     for (const c of [2027, 2028, 2029, 2030, 2033]) { const d = dia(abreTemporada(diez, c)); expect(d >= `${c}-04-27` && d <= `${c}-05-10`, d).toBe(true); }
     for (let c = 2027; c < 2045; c++) { const g = abreTemporada(TEMPORADA[0], c + 1) - abreTemporada(TEMPORADA[51], c); expect([7, 14]).toContain(g / 864e5); }
   });
+  it('se abre un mes a la vez: hoy solo abril está aprobado', () => {
+    expect([...APROBADAS]).toEqual(['tu-trimestre', 'fotos-de-producto', 'dia-del-nino', 'diez-de-mayo-prepara']);
+    for (const id of APROBADAS) expect(dia(abreTemporada(TEMPORADA.find(m => m.id === id), 2027)).slice(5, 7)).toBe('04');
+  });
   it('solo abre las aprobadas, y nunca antes del 5 de abril de 2027', () => {
     const lunes = abreTemporada(TEMPORADA[2], 2027) + 3600e3;
-    expect(temporadaAbiertas(lunes)).toEqual([]);
-    APROBADAS.add(TEMPORADA[0].id); APROBADAS.add(TEMPORADA[2].id); APROBADAS.add(TEMPORADA[3].id);
-    expect(temporadaAbiertas(lunes).map(m => m.clave)).toEqual([`${TEMPORADA[2].id}@2027`, `${TEMPORADA[0].id}@2027`]);
+    expect(temporadaAbiertas(lunes, new Set())).toEqual([]);
+    const ap = new Set([TEMPORADA[0].id, TEMPORADA[2].id, TEMPORADA[3].id]);
+    expect(temporadaAbiertas(lunes, ap).map(m => m.clave)).toEqual([`${TEMPORADA[2].id}@2027`, `${TEMPORADA[0].id}@2027`]);
     expect(temporadaAbiertas(TEMPORADA_INICIO - 1)).toEqual([]);
     expect(siguienteTemporada(Date.parse('2026-12-17T12:00:00Z')).id).toBe(TEMPORADA[0].id);
   });
@@ -68,18 +73,19 @@ describe('Club: temporada', () => {
 });
 
 describe('Club: misión de temporada en la app', () => {
-  it('sin aprobar no abre; aprobada se marca con 150 en su semana, sale como "La misión de esta semana" y cuenta por año', async () => {
+  it('sin aprobar no abre; aprobada se marca con 150 en su semana, sale como "Tu misión semanal" y cuenta por año', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
-    const m = TEMPORADA[1];
+    const m = TEMPORADA[5];
     vi.setSystemTime(abreTemporada(m, 2027) + 864e5);
     const c = await entrar();
     expect(await (await pedir(`/learn/club/mision/${m.id}/`, { cookie: c })).text()).toContain('Esta misión todavía no abre');
     APROBADAS.add(m.id);
     for (const x of MISIONES) env.DB.raw.prepare("INSERT INTO club_avance (email, mision, prueba, puntos, a_tiempo, hecho_at) VALUES ('ana@negocio.mx', ?, 'hecha antes', 100, 0, '2027-03-01T00:00:00Z')").run(x.id);
     const ruta = await (await pedir('/learn/club/ruta/', { cookie: c })).text();
-    for (const x of ['La misión de esta semana', m.titulo, 'Temporada', 'Fundamentos']) expect(ruta).toContain(x);
+    for (const x of ['Tu misión semanal', m.titulo, 'De la temporada', 'Lo básico', '¿Para qué sirven tus puntos?', 'Negocio del mes', '12 misiones hechas']) expect(ruta).toContain(x);
+    expect(ruta).not.toMatch(/de 12|Misión \d/);
     const pag = await (await pedir(`/learn/club/mision/${m.id}/`, { cookie: c })).text();
-    expect(pag).toContain('Temporada / Semana del');
+    expect(pag).toContain('Misión semanal / Semana del');
     await pedir(`/learn/club/mision/${m.id}/`, { metodo: 'POST', cookie: c, form: { prueba: 'Cambié 12 fotos del catálogo, quedó mejor el pastel.' } });
     expect(env.DB.raw.prepare('SELECT mision, puntos, a_tiempo FROM club_avance WHERE mision LIKE ?').get(`${m.id}@%`)).toEqual({ mision: `${m.id}@2027`, puntos: 150, a_tiempo: 1 });
     vi.setSystemTime(abreTemporada(m, 2028) + 864e5);

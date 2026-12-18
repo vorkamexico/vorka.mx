@@ -183,7 +183,12 @@ const T = [
 export const TEMPORADA = T.map(([md, id, titulo, ganas, pasos, plantilla, ia, prueba]) => ({ md, id, titulo, ganas, pasos, plantilla, ia, prueba }));
 
 // Ids aprobados por Brandon (vacío hasta que revise el calendario). Solo estas se abren.
-export const APROBADAS = new Set([]);
+// Decisión de Brandon (17-dic-2026): se aprueba el calendario completo, pero se pule y se abre UN MES A LA VEZ, aplicando
+// lo aprendido del mes anterior. Antes de que empiece cada mes: revisar sus misiones, ajustarlas y agregar aquí sus ids.
+export const APROBADAS = new Set([
+  // abril de 2027
+  'tu-trimestre', 'fotos-de-producto', 'dia-del-nino', 'diez-de-mayo-prepara',
+]);
 
 // Lunes en o antes de la fecha (año, mes, día), a las 00:00 de la Ciudad de México (UTC−6)
 function lunesEnOAntes(anio, mes, dia) {
