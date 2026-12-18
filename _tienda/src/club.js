@@ -27,11 +27,23 @@ const INCLUYE = [
   'Plantillas para copiar e instrucciones para la IA',
   'Clase en vivo cada mes con Brandon Oleynick',
   'El grupo del club en WhatsApp',
+  'Tu app del club con tus pendientes y avisos',
+  '50 % en Vende Pro para tu catálogo',
+];
+const ICONOS_B = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7Z"/><path d="M9 10h6M9 13.5h4"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="m9.5 9.5 1.8 1.8 3.4-3.4"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8-9.1 9.1Z"/><circle cx="8.3" cy="8.3" r="1.4"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20.5h7M10 17h4v3.5h-4z"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11v15H6.5A1.5 1.5 0 0 1 5 18Z"/><path d="M16 8.5h3v9.5a1.5 1.5 0 0 1-3 0"/><path d="M8 8.5h5M8 12h5M8 15.5h3"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></svg>'];
+// Lo que te llevas por ser de la comunidad (sección "Por ser del club")
+const BENEFICIOS = [
+  ['El grupo del club', 'Un grupo de WhatsApp solo para miembros: dudas, ideas que sí funcionan y a quién recomendarle tu negocio. Entras con el WhatsApp de tu perfil.'],
+  ['Tu app del club', 'Se instala en tu celular como cualquier app. Cada lunes te avisa tu misión y te muestra tus pendientes de la semana con palomita.'],
+  ['50 % en Vende Pro', 'Si no tienes catálogo, usa Vende: tus productos con foto y precio en una liga para WhatsApp. Mitad de precio mientras sigas en el club, validado con tu correo.'],
+  ['Negocio del mes', 'Quien más avanza en el mes elige su premio: una revisión en vivo de su negocio o un mes gratis de Vuelve, la tarjeta de lealtad digital.'],
+  ['Tu negocio en la revista', 'Con tres meses en primer lugar, seguidos o no, publicamos una nota sobre tu negocio en la revista de Vorka.'],
+  ['Clase en vivo cada mes', 'Una hora para resolver dudas con tu caso. Si no llegas, queda grabada en el grupo.'],
 ];
 const COMO = [
   ['Hoy', 'Te unes, entras al grupo del club y haces tu primera misión semanal: tu WhatsApp Business listo para vender.'],
   ['Cada lunes', `Se abre tu siguiente misión semanal. Tu ruta cuenta desde que entras, así que puedes unirte cuando quieras (si entras antes del ${CLUB_ABRE}, arranca ese día). Primero lo básico para vender y después, todo el año, misiones que van con la época: 10 de mayo, regreso a clases, Buen Fin, Navidad.`],
-  ['Cada semana', 'Anotas tus números en un minuto: mensajes, ventas, clientes que regresaron y reseñas. Ves tu negocio crecer mes contra mes.'],
+  ['Cada semana', 'Tu app te muestra tus pendientes: tu misión y cuatro preguntas sencillas sobre tus ventas, con una foto que lo compruebe. Ves tu negocio crecer mes contra mes.'],
   ['Cada mes', 'Clase en vivo de una hora para resolver dudas con tu caso. Si no llegas, queda grabada en el grupo.'],
   ['Cuando quieras', 'Cancelas desde tu suscripción en un minuto, con el mismo correo.'],
 ];
@@ -51,7 +63,9 @@ const FAQ = [
   ['¿Es un curso grabado?', 'Es una ruta de misiones para hacer en tu negocio, no videos largos. Cada semana haces una tarea concreta, la marcas como hecha y sumas puntos. Una vez al mes hay clase en vivo, y queda grabada.'],
   ['¿Se acaba en algún momento?', 'No. Cada lunes hay misión semanal, todo el año. Después de lo básico, las misiones van con el calendario de ventas de México, como el 10 de mayo, el regreso a clases, el Buen Fin y Navidad, para que llegues preparado a cada fecha fuerte.'],
   ['¿Para qué sirven los puntos?', 'Lo que de verdad ganas es la tarea hecha: cada misión deja algo funcionando en tu negocio. Los puntos te dicen si vas al día, te suben de nivel y deciden al negocio del mes, que elige su premio: una revisión en vivo de su negocio en la clase del mes o un mes gratis de Vuelve, la tarjeta de lealtad digital de Vorka. Quien gana el primer lugar tres meses (seguidos o no) sale en una nota de la revista de Vorka. Además lo presentamos en el grupo y en las redes de Vorka Learn, si quiere.'],
-  ['¿Cómo sé si me está funcionando?', 'Cada semana anotas en "Tus números" cuántos mensajes nuevos, ventas, clientes que regresaron y reseñas tuviste. La app te muestra la gráfica mes contra mes. Solo tú los ves.'],
+  ['¿Cómo sé si me está funcionando?', 'Cada semana contestas cuatro preguntas en "Tus números": cuántas personas nuevas te escribieron, cuántas ventas hiciste, cuántos clientes volvieron y cuántas reseñas te dejaron. La app te dice en una frase si vas mejor que el mes pasado y te muestra la gráfica. Solo tú y Vorka los ven.'],
+  ['¿Es una app?', 'Sí. Entras con tu correo y un código, y la instalas en tu celular para abrirla de un toque. Tiene tus pendientes de la semana, tu ruta, tus números, la tabla y tu perfil, y te manda avisos cuando abre tu misión.'],
+  ['¿Qué es el 50 % en Vende?', 'Vende es la app de Vorka para tener tu catálogo con foto y precio en una liga que mandas por WhatsApp. Por ser del club tienes 50 % en Vende Pro, plan mensual, mientras sigas en el club. Se valida con el mismo correo con el que entras al club.'],
   ['¿Qué pasa si me atraso?', 'Nada. Las misiones que ya se abrieron se quedan abiertas y las haces a tu ritmo. Si la haces en su semana ganas puntos extra para la tabla.'],
   ['¿Necesito saber de tecnología?', 'No. Todo se hace desde tu celular con WhatsApp Business, tu perfil de Google y la IA gratuita (ChatGPT, Gemini o Claude), paso a paso.'],
   ['¿Sirve si vendo por Instagram o Facebook?', 'Sí. La ruta empieza por WhatsApp porque ahí se cierra la venta, y los mensajes, las promociones y lo de que tus clientes regresen te sirven igual en Instagram y Facebook.'],
@@ -87,9 +101,10 @@ export const PREMIOS = [
 const CLUB_NUM = [['1', 'misión semanal'], ['$99', 'al mes'], ['1 hora', 'o menos por semana'], ['1 clase', 'en vivo al mes']];
 // Capturas reales de la ruta de miembros (datos de ejemplo), 780 × 1400
 const CAPTURAS = [
-  ['ruta', 'Tu ruta', 'Tu nivel, tus puntos, tu racha y la siguiente misión.'],
-  ['mision', 'Cada misión', 'El paso a paso, la plantilla y la instrucción para la IA.'],
-  ['tabla', 'La tabla de la semana', 'Quienes más avanzan, con su nombre y su negocio.'],
+  ['pendientes', 'Tus pendientes', 'Lo que te toca esta semana, con palomita.'],
+  ['ruta', 'Tu ruta', 'Tus misiones en orden y tu avance por etapa.'],
+  ['numeros', 'Tus números', 'Cuatro preguntas y una frase que te dice si vas mejor.'],
+  ['tabla', 'La tabla', 'Quienes más avanzan, con su nombre y su negocio.'],
 ];
 
 // Guías gratis de Learn que van con el club
@@ -132,7 +147,7 @@ export async function paginaClub(env, req, url) {
       <h3>${esc(e.nombre)}</h3><p class="cl-etapa-f">${esc(e.frase)}</p>
       <ol>${MISIONES.filter(m => m.etapa === e.id).map(m => `<li><b>${esc(m.titulo)}</b><span>${esc(m.ganas)}</span></li>`).join('')}</ol>
     </article>`).join('');
-  return pagina({ navActual: 'catalogo',
+  return pagina({ navActual: 'catalogo', entrar: { url: `${RUTA_CLUB}entrar/`, app: 'el club', texto: 'Entrar al club' },
     titulo: 'Club Negocio Lleno: aprende a vender por WhatsApp y Google Maps | Vorka Learn', ruta: RUTA_CLUB,
     descripcion: 'Para dueños de negocio pequeño: una misión cada semana todo el año para vender por WhatsApp Business, salir en Google Maps, conseguir reseñas y que tus clientes regresen, con plantillas e IA. $99 al mes.',
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
@@ -141,7 +156,7 @@ export async function paginaClub(env, req, url) {
   <div>
     <nav class="t-volver" aria-label="Ruta"><a href="/learn/">Vorka Learn</a> / Club Negocio Lleno</nav>
     <h1 class="cl-h1"><span>Más clientes para tu negocio,</span> <b>desde tu <em>WhatsApp</em></b></h1>
-    <p class="cl-lead">Cada semana una misión con su plantilla para que te encuentren en Google Maps, te escriban, te compren y regresen. Con la IA de tu lado y un grupo de dueñas y dueños de negocio que también están creciendo.</p>
+    <p class="cl-lead">La comunidad de Vorka para dueñas y dueños de negocio pequeño. Cada semana una misión con su plantilla para que te encuentren en Google Maps, te escriban, te compren y regresen, con la IA de tu lado y un grupo que también está creciendo.</p>
     <ul class="cl-incluye">${INCLUYE.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
     <p class="cl-miembro">¿Ya eres miembro? <a href="${RUTA_CLUB}entrar/">Entra a tu ruta</a></p>
   </div>
@@ -175,10 +190,17 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
 </div></section>
 
 <section class="cl-sec cl-cel" id="en-tu-celular" aria-labelledby="cel-t"><div class="marco">
-  <h2 class="cl-h2" id="cel-t"><span>Todo el club</span> <b>en tu celular</b></h2>
-  <p class="cl-intro">Entras desde el navegador de tu celular con tu correo y un código. Así se ve por dentro.</p>
+  <h2 class="cl-h2" id="cel-t"><span>Tu app del club,</span> <b>en tu celular</b></h2>
+  <p class="cl-intro">Entras con tu correo y un código, y la instalas como cualquier app. Cada lunes te avisa tu misión. Así se ve por dentro.</p>
   <div class="cl-cels">${CAPTURAS.map(([f, t, d]) => `<figure><div class="cl-tel"><img src="/assets/learn/club/${f}.webp" width="780" height="1400" alt="${esc(`${t} en el Club Negocio Lleno: ${d}`)}" loading="lazy" decoding="async"></div><figcaption><b>${esc(t)}</b>${esc(d)}</figcaption></figure>`).join('')}</div>
   <p class="cl-fuentes">Capturas de la app del club con datos de ejemplo.</p>
+</div></section>
+
+<section class="cl-sec cl-comu" id="comunidad" aria-labelledby="comu-t"><div class="marco">
+  <h2 class="cl-h2" id="comu-t"><span>Por ser</span> <b>del club</b></h2>
+  <p class="cl-intro">No es un curso que compras y se queda guardado. Es la comunidad de Vorka para negocios pequeños, con beneficios que solo tienen los miembros.</p>
+  <div class="cl-benef">${BENEFICIOS.map(([t, d], i) => `<div><span class="cl-benef-i">${ICONOS_B[i]}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  <a class="btn acento cl-benef-btn" href="#comprar">Unirme a la comunidad ${FLECHA}</a>
 </div></section>
 
 <section class="cl-sec cl-banda" id="misiones" aria-labelledby="mis-t"><div class="marco">
@@ -298,31 +320,34 @@ ${boton(`${env.SITE_URL}${RUTA_CLUB}entrar/`, 'Entrar a mi ruta')}
 }
 
 const CSS = `
+:root[data-app][data-app]{--cl:#0F6B47;--cl-t:#0F6B47;--cl-s:#E6F2EC;--cl-osc:#0B2B21;--cl-claro:#BFE8D2;--acento:#E0532A;--acento-2:#C9441D;--sobre-acento:#fff}
+:root[data-app][data-app][data-tema="oscuro"]{--cl:#3FBF85;--cl-t:#6FD8A6;--cl-s:rgba(63,191,133,.12);--cl-osc:#0A231B;--acento:#F0643A;--acento-2:#FF7A52}
+.btn.acento{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 24px -10px rgba(224,83,42,.65)}
 .cl-hero{padding:clamp(12px,3vw,40px) 0 clamp(36px,5vw,64px)}
 .cl-g{display:grid;gap:28px 56px;align-items:start}@media(min-width:980px){.cl-g{grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr)}}
 .cl-g>*,.cl-dos>*{min-width:0}
 .cl-h1{font-size:clamp(38px,5.6vw,64px);line-height:1.02;letter-spacing:-.045em;margin:16px 0 0;max-width:680px}
-.cl-h1 span,.cl-h2 span{font-weight:300}.cl-h1 b,.cl-h2 b{font-weight:800}.cl-h1 em,.cl-h2 em{font-style:normal;color:var(--morado)}
+.cl-h1 span,.cl-h2 span{font-weight:300}.cl-h1 b,.cl-h2 b{font-weight:800}.cl-h1 em,.cl-h2 em{font-style:normal;color:var(--cl-t)}
 .cl-lead{font-size:clamp(17px,1.6vw,19.5px);color:var(--fg-2);margin:18px 0 0;max-width:600px;line-height:1.5}
 .cl-incluye{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}@media(min-width:620px){.cl-incluye{grid-template-columns:1fr 1fr;max-width:640px}}
 .cl-incluye li,.cl-lista li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45}
-.cl-incluye svg,.cl-lista svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--morado)}
-.cl-miembro{margin:22px 0 0;color:var(--fg-2);font-size:15px}.cl-miembro a{color:var(--morado);font-weight:650}
+.cl-incluye svg,.cl-lista svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--cl-t)}
+.cl-miembro{margin:22px 0 0;color:var(--fg-2);font-size:15px}.cl-miembro a{color:var(--cl-t);font-weight:650}
 #comprar .t-form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px);box-shadow:var(--sombra-2)}
 .cl-precio{margin:0;color:var(--fg-2)}.cl-precio b{font-size:44px;letter-spacing:-.04em;color:var(--fg)}
-.cl-fundador{margin:2px 0 16px;font-size:14.5px;font-weight:600;color:var(--morado)}
+.cl-fundador{margin:2px 0 16px;font-size:14.5px;font-weight:600;color:var(--cl-t)}
 .cl-nota{font-size:13.5px;color:var(--fg-2);margin:12px 0 0;text-align:center}
 .cl-sec{padding:clamp(40px,6vw,80px) 0}
 .cl-banda{background:var(--bg-2);border-block:1px solid var(--line)}
 .cl-h2{font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spacing:-.035em;margin:0;max-width:760px}
 .cl-h3{font-size:19px;letter-spacing:-.02em;margin:6px 0 14px}
-.cl-intro{margin:14px 0 0;color:var(--fg-2);font-size:17.5px;line-height:1.55;max-width:680px}.cl-intro a{color:var(--morado);font-weight:650}
+.cl-intro{margin:14px 0 0;color:var(--fg-2);font-size:17.5px;line-height:1.55;max-width:680px}.cl-intro a{color:var(--cl-t);font-weight:650}
 .cl-como{display:grid;gap:24px;margin-top:32px;position:relative}@media(min-width:860px){.cl-como{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}}
-.cl-como>div{border-top:3px solid var(--morado);padding-top:16px}
-.cl-como h3{margin:0;font-size:21px;letter-spacing:-.02em;color:var(--morado)}.cl-como p{margin:8px 0 0;color:var(--fg-2);font-size:16px;line-height:1.5}
+.cl-como>div{border-top:3px solid var(--acento);padding-top:16px}
+.cl-como h3{margin:0;font-size:21px;letter-spacing:-.02em;color:var(--cl-t)}.cl-como p{margin:8px 0 0;color:var(--fg-2);font-size:16px;line-height:1.5}
 .cl-etapas{display:grid;gap:16px;margin-top:28px}@media(min-width:760px){.cl-etapas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1180px){.cl-etapas{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cl-etapa{background:var(--card);border-radius:var(--r);padding:22px 22px 18px}
-.cl-etapa h3{margin:0;font-size:24px;letter-spacing:-.03em}.cl-etapa-f{margin:2px 0 14px;color:var(--morado);font-weight:600;font-size:15px}
+.cl-etapa h3{margin:0;font-size:24px;letter-spacing:-.03em}.cl-etapa-f{margin:2px 0 14px;color:var(--cl-t);font-weight:600;font-size:15px}
 .cl-etapa ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .cl-etapa li{display:grid;gap:3px;padding-top:12px;border-top:1px solid var(--line)}.cl-etapa li b{font-size:16px;letter-spacing:-.01em}.cl-etapa li span{color:var(--fg-2);font-size:14.5px;line-height:1.45}
 .cl-dos{display:grid;gap:32px 64px;align-items:start}@media(min-width:960px){.cl-dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -341,14 +366,14 @@ const CSS = `
 .cl-precio-c .cl-lista{margin:8px 0 22px}.cl-precio-c .btn{width:100%;justify-content:center}
 .cl-guias{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}@media(min-width:760px){.cl-guias{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.cl-guias{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cl-guias a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--fg);font-weight:600;text-decoration:none;height:100%}
-.cl-guias a:hover{border-color:var(--morado)}.cl-guias svg,.cl-final svg,.cl-precio-c svg.fl{width:18px;height:18px;flex:none}
-.cl-final{background:#6B2A85;color:#fff;padding:clamp(44px,6vw,80px) 0;text-align:center}
+.cl-guias a:hover{border-color:var(--cl-t)}.cl-guias svg,.cl-final svg,.cl-precio-c svg.fl{width:18px;height:18px;flex:none}
+.cl-final{background:var(--cl-osc);color:#fff;padding:clamp(44px,6vw,80px) 0;text-align:center}
 .cl-final .cl-h2{margin:0 auto;color:#fff}.cl-final .cl-h2 b{color:#fff}.cl-final p{margin:12px auto 24px;max-width:560px;font-size:17.5px;opacity:.9}
-.cl-btn-claro{background:#fff;color:#3E1550;font-weight:700}.cl-btn-claro:hover{background:#F4F2EF}
-.cl-datos{background:#1E0F26;color:#fff}.cl-datos .cl-h2{color:#fff}.cl-datos .cl-h2 b{color:#E7C9F4}
+.cl-btn-claro{background:var(--acento);color:#fff;font-weight:700}.cl-btn-claro:hover{background:var(--acento-2)}
+.cl-datos{background:var(--cl-osc);color:#fff}.cl-datos .cl-h2{color:#fff}.cl-datos .cl-h2 b{color:var(--cl-claro)}
 .cl-datos-g{display:grid;gap:16px;margin-top:30px}@media(min-width:960px){.cl-datos-g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 .cl-dato-grande,.cl-dato{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:clamp(20px,3vw,30px)}
-.cl-dato-n{margin:0;font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;color:#E7C9F4}.cl-dato-n small{font-size:.45em;font-weight:600;letter-spacing:-.01em}
+.cl-dato-n{margin:0;font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--cl-claro)}.cl-dato-n small{font-size:.45em;font-weight:600;letter-spacing:-.01em}
 .cl-dato .cl-dato-n{font-size:clamp(32px,3.6vw,42px)}
 .cl-dato-t{margin:10px 0 0;font-size:16.5px;line-height:1.5;color:rgba(255,255,255,.85)}
 .cl-datos-l{display:grid;gap:16px}
@@ -356,33 +381,42 @@ const CSS = `
 .cl-barras-t{margin:0 0 12px;font-weight:700;font-size:15.5px}
 .cl-barra{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center;margin-top:10px;font-size:14.5px}
 .cl-barra i{display:block;height:14px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
-.cl-barra i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:linear-gradient(90deg,#9B4FC0,#E7C9F4);border-radius:99px}
+.cl-barra i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:linear-gradient(90deg,#2FA36B,#BFE8D2);border-radius:99px}
 .cl-barra b{text-align:right}.cl-barras-n{margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.6)}
 .cl-fuentes{margin:18px 0 0;font-size:13px;color:var(--fg-2);max-width:900px}.cl-fuentes a{color:inherit}
 .cl-datos .cl-fuentes{color:rgba(255,255,255,.6)}
-.cl-numeros{background:#6B2A85;color:#fff;padding:22px 0}
+.cl-numeros{background:var(--cl);color:#fff;padding:22px 0}
 .cl-numeros ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}@media(min-width:760px){.cl-numeros ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cl-numeros li{display:flex;align-items:baseline;gap:8px;justify-content:center}.cl-numeros b{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.03em}.cl-numeros span{opacity:.88;font-size:15px}
-.cl-cels{display:grid;gap:28px;margin-top:32px;grid-template-columns:repeat(3,minmax(220px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-@media(max-width:759px){.cl-cels{grid-template-columns:repeat(3,78%)}}
+.cl-cels{display:grid;gap:24px;margin-top:32px;grid-template-columns:repeat(4,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+@media(max-width:759px){.cl-cels{grid-template-columns:repeat(4,78%)}}
 .cl-cels figure{margin:0;scroll-snap-align:center}
-.cl-tel{border:10px solid #1E0F26;border-radius:38px;overflow:hidden;background:#F8F7F5;aspect-ratio:390/700;box-shadow:0 24px 48px -20px rgba(62,21,80,.45);max-width:320px;margin:0 auto}
+.cl-tel{border:10px solid #10261F;border-radius:38px;overflow:hidden;background:#F8F7F5;aspect-ratio:390/700;box-shadow:0 24px 48px -20px rgba(11,43,33,.45);max-width:320px;margin:0 auto}
 .cl-tel img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .cl-cels figcaption{margin:14px auto 0;max-width:320px;text-align:center;color:var(--fg-2);font-size:15px}.cl-cels figcaption b{display:block;color:var(--fg);font-size:17px}
 
 .cl-meses{display:grid;gap:12px;margin-top:28px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:760px){.cl-meses{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1100px){.cl-meses{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.cl-mes{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}.cl-mes b{color:var(--morado);font-size:16px}
+.cl-mes{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}.cl-mes b{color:var(--cl-t);font-size:16px}
 .cl-mes ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--fg-2);line-height:1.35}
 .cl-num-ej{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;box-shadow:var(--sombra-2)}
 .cl-num-n{margin:6px 0 0;font-size:44px;font-weight:800;letter-spacing:-.04em}.cl-num-n small{font-size:16px;font-weight:500;color:var(--fg-2);letter-spacing:0}
 .cl-num-b{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:150px;margin-top:16px;align-items:end}
 .cl-num-b div{height:100%;display:grid;grid-template-rows:1fr auto;gap:6px;align-items:end;text-align:center}
-.cl-num-b i{display:block;background:#E3D2EC;border-radius:8px 8px 3px 3px}.cl-num-b i.cl-hoy{background:#6B2A85}.cl-num-b span{font-size:13px;color:var(--fg-2)}
-.cl-puntos{background:#6B2A85;color:#fff}.cl-puntos .cl-h2{color:#fff}.cl-puntos .cl-h2 b{color:#F1DDF9}.cl-puntos .cl-intro{color:rgba(255,255,255,.88)}
+.cl-num-b i{display:block;background:var(--cl-s);border-radius:8px 8px 3px 3px}.cl-num-b i.cl-hoy{background:var(--cl)}.cl-num-b span{font-size:13px;color:var(--fg-2)}
+.cl-puntos{background:var(--cl-osc);color:#fff}.cl-puntos .cl-h2{color:#fff}.cl-puntos .cl-h2 b{color:var(--cl-claro)}.cl-puntos .cl-intro{color:rgba(255,255,255,.88)}
 .cl-premios{display:grid;gap:14px;margin-top:26px}@media(min-width:760px){.cl-premios{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.cl-premios{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cl-premios>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:20px 22px}
 .cl-premios h3{margin:0;font-size:19px;letter-spacing:-.02em}.cl-premios p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:15.5px;line-height:1.5}
-.t-faq,.cl-faq{scroll-margin-top:80px}`;
+.t-faq,.cl-faq{scroll-margin-top:80px}
+.cl-incluye svg,.cl-lista svg{color:var(--cl)}
+.cl-comu{background:var(--cl-s)}
+.cl-benef{display:grid;gap:16px;margin-top:30px}@media(min-width:720px){.cl-benef{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1080px){.cl-benef{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cl-benef>div{background:var(--card);border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+.cl-benef-i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--cl);color:#fff}.cl-benef-i svg{width:24px;height:24px}
+.cl-benef>div:nth-child(3) .cl-benef-i,.cl-benef>div:nth-child(5) .cl-benef-i{background:var(--acento)}
+.cl-benef h3{margin:14px 0 0;font-size:19px;letter-spacing:-.02em}.cl-benef p{margin:6px 0 0;color:var(--fg-2);font-size:15.5px;line-height:1.5}
+.cl-benef-btn{margin-top:26px}
+.cl-fundador{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--cl-s);color:var(--cl-t)}`;
 
 
 const SCRIPT = `(function(){
@@ -401,4 +435,5 @@ const SCRIPT = `(function(){
       .then(function(x){ if(x.ok&&x.j.url) location.href=x.j.url; else mostrar(x.j.error||'No pudimos abrir el pago. Intenta de nuevo.'); })
       .catch(function(){ mostrar('Sin conexión. Revisa tu internet e intenta de nuevo.'); });
   });
-})();`;
+})();
+`;
