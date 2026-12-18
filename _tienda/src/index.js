@@ -416,7 +416,8 @@ const appWorker = {
     ctx.waitUntil(seguimientoDiagnosticos(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: seguimiento', JSON.stringify(r)); }).catch(e => console.error('simulador: seguimiento', e?.message)));
     ctx.waitUntil(pedirPuntajes(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisadas) console.log('simulador: puntajes', JSON.stringify(r)); }).catch(e => console.error('simulador: puntajes', e?.message)));
     // Club Negocio Lleno: avisos al celular (abrió tu misión, te quedan 2 días, anota tus números) — src/club/app.js
-    ctx.waitUntil(quitarDescuentosClub(env).then(r => { if (r.quitados) console.log('club: descuentos de Vende quitados', JSON.stringify(r)); }).catch(e => console.error('club: descuentos de Vende', e?.message)));
+    // Una vez al día (9:17 de la Ciudad de México): basta para quitar el 50 % de Vende a quien dejó el club
+    if (new Date((event?.scheduledTime ?? Date.now()) - 6 * 3600e3).getUTCHours() === 9) ctx.waitUntil(quitarDescuentosClub(env).then(r => { if (r.quitados) console.log('club: descuentos de Vende quitados', JSON.stringify(r)); }).catch(e => console.error('club: descuentos de Vende', e?.message)));
     ctx.waitUntil(avisosClub(env, event?.scheduledTime ?? Date.now()).then(r => { if (r.revisados) console.log('club: avisos', JSON.stringify(r)); }).catch(e => console.error('club: avisos', e?.message)));
     // Liga Vorka: los lunes a las 0:00 (centro de México) cierra la semana de cada grupo (suben y bajan de división)
     ctx.waitUntil(cerrarLigas(env, event?.scheduledTime ?? Date.now()).then(r => { if (r.cerrados) console.log('liga: cierre', JSON.stringify(r)); }).catch(e => console.error('liga: cierre', e?.message)));

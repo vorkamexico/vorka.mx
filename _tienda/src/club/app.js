@@ -310,16 +310,29 @@ async function hoy(env, email, ahora) {
   const esta = nums.find(f => f.semana === semanaISO(ahora));
   const [ant, act] = porMes(nums, ahora, 2);
   const serie = semanas.map(s => Number(nums.find(f => f.semana === semanaISO(s))?.ventas || 0));
-  const falta = [];
-  if (!nombre || !perfil?.telefono) falta.push(`<a class="config" href="${BASE}/perfil/#datos" style="text-decoration:none"><span class="ico">${I.chat}</span><div><b>Completa tu perfil</b><span>${!perfil?.telefono ? 'Registra tu WhatsApp para entrar al grupo del club' : 'Pon tu nombre para salir en la tabla'}</span></div><span class="ir">${I.flecha}</span></a>`);
+  // Pendientes de esta semana: lo que tiene que hacer, en lista, con palomita (se reinicia cada lunes)
+  const lunes = lunesDe(ahora);
+  const misionSemana = e.avance.find(a => !a.mision.startsWith('numeros@') && Date.parse(a.hecho_at) >= lunes && a.revision !== -1);
+  const pend = [];
+  if (sig) pend.push({ listo: false, href: `${BASE}/mision/${sig.id}/`, t: e.esDeLaSemana ? 'Haz tu misión semanal' : 'Termina tu misión pendiente', d: `${sig.titulo}. Menos de una hora.${d?.aTiempo && d.hastaATiempo ? ` Antes del ${fecha(d.hastaATiempo)} sumas ${PUNTOS_A_TIEMPO} extra.` : ''}`, pts: `+${PUNTOS_MISION}` });
+  else pend.push({ listo: !!misionSemana || !e.abreSiguiente, href: `${BASE}/ruta/`, t: 'Haz tu misión semanal', d: misionSemana ? `Lista: ${misionPorId(misionSemana.mision)?.titulo || temporadaPorId(misionSemana.mision.split('@')[0])?.titulo || 'tu misión'}.` : e.abreSiguiente ? `Vas al día. La siguiente abre el ${fecha(e.abreSiguiente)}.` : 'Hiciste todas tus misiones.', pts: '' });
+  pend.push({ listo: !!esta?.foto, href: `${BASE}/numeros/`, t: 'Anota tus números de la semana', d: esta?.foto ? 'Listo. Mira cómo vas contra el mes pasado.' : esta ? 'Te falta la foto que lo compruebe para sumar tus puntos.' : 'Cuatro preguntas: quién te escribió, cuántas ventas, quién volvió y tus reseñas.', pts: `+${PUNTOS_NUMEROS}` });
+  if (!nombre || !perfil?.telefono) pend.push({ listo: false, href: `${BASE}/perfil/#datos`, t: 'Completa tu perfil', d: !perfil?.telefono ? 'Registra tu WhatsApp para entrar al grupo del club. Solo una vez.' : 'Pon tu nombre para salir en la tabla. Solo una vez.', pts: '' });
+  const listos = pend.filter(x => x.listo).length;
+  const pendientes = `<section class="card" style="--i:1;margin-top:18px">
+    <div class="card-t"><span class="ico">${I.hoy}</span>Tus pendientes de esta semana</div>
+    <p class="nota">${listos === pend.length ? '¡Terminaste todo esta semana! El lunes se abre tu nueva lista.' : `Llevas ${listos} de ${pend.length}. La lista se renueva cada lunes.`}</p>
+    <div class="pend-barra" role="img" aria-label="${listos} de ${pend.length} listos"><i style="width:${pct(listos, pend.length)}%"></i></div>
+    <div class="pend">${pend.map(x => `<a class="pend-i${x.listo ? ' listo' : ''}" href="${x.href}"><span class="marca">${x.listo ? I.check : ''}</span><div><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span>${x.pts && !x.listo ? `<span class="pts">${x.pts} puntos</span>` : ''}</div><span class="ir">${I.flecha}</span></a>`).join('')}</div>
+  </section>`;
   const cuerpo = `<div class="entra">
   <div style="--i:0"><h1 class="pag-t">${nombre ? `Hola, <b>${esc(nombre)}</b>` : 'Te damos la <b>bienvenida</b>'}</h1><p class="pag-s">${esc(fecha(ahora))}${ahora < ABRE ? ` · El club arranca completo el ${esc(fecha(ABRE))}; tu primera misión ya cuenta.` : ''}</p></div>
+  ${pendientes}
   <section class="hero" style="--i:1;margin-top:18px">
     <div class="hero-g">${anillo(pNivel, `${pNivel}%`, 'del nivel')}
       <div class="hero-n"><small>Tu nivel</small><b>${esc(nivel.nombre)}</b><p>Te faltan ${fmt(nivel.faltan)} puntos para ${esc(nivel.siguiente.nombre)}</p></div></div>
     <div class="hero-pie"><div><b>${fmt(e.puntos)}</b><span>puntos</span></div><div><b>${e.racha}</b><span>${e.racha === 1 ? 'semana seguida' : 'semanas seguidas'}</span></div><div><b>${e.misionesHechas}</b><span>${e.misionesHechas === 1 ? 'misión' : 'misiones'}</span></div></div>
   </section>
-  ${falta.length ? `<div style="--i:2;margin-top:14px">${falta.join('')}</div>` : ''}
   <div class="g2" style="--i:2">
     <div class="col">
       <div class="sec-t"><h2>Tu misión semanal</h2><a href="${BASE}/ruta/">Ver tu ruta</a></div>
@@ -344,7 +357,7 @@ async function hoy(env, email, ahora) {
   <div class="sec-t" style="--i:3"><h2>¿Para qué sirven tus puntos?</h2></div>
   <div class="premios" style="--i:3">${premiosHtml()}</div>
 </div>`;
-  return app(env, email, { titulo: 'Hoy', tab: 'hoy', nombre, cuerpo });
+  return app(env, email, { titulo: 'Pendientes', tab: 'hoy', nombre, cuerpo });
 }
 
 const ICONOS_PREMIO = [I.regalo, I.ojo, I.estrella, I.fuego];
