@@ -43,7 +43,7 @@ import { paginaPaginaWeb } from './paginaweb.js';
 import { paginaAppMedida } from './appmedida.js';
 import { paginaDisenoPymes } from './disenopymes.js';
 import { paginaClub } from './club.js';
-import { rutasClubApp } from './club/app.js';
+import { rutasClubApp, avisosClub } from './club/app.js';
 import { paginaNegocioCompleto } from './negociocompleto.js';
 import { paginaMiraTuNegocio, prospectoMira } from './miratunegocio.js';
 import { paginaVende } from './vende.js';
@@ -414,6 +414,8 @@ const appWorker = {
     ctx.waitUntil(avisosRacha(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: avisos de racha', JSON.stringify(r)); }).catch(e => console.error('simulador: avisos de racha', e?.message)));
     ctx.waitUntil(seguimientoDiagnosticos(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: seguimiento', JSON.stringify(r)); }).catch(e => console.error('simulador: seguimiento', e?.message)));
     ctx.waitUntil(pedirPuntajes(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisadas) console.log('simulador: puntajes', JSON.stringify(r)); }).catch(e => console.error('simulador: puntajes', e?.message)));
+    // Club Negocio Lleno: avisos al celular (abrió tu misión, te quedan 2 días, anota tus números) — src/club/app.js
+    ctx.waitUntil(avisosClub(env, event?.scheduledTime ?? Date.now()).then(r => { if (r.revisados) console.log('club: avisos', JSON.stringify(r)); }).catch(e => console.error('club: avisos', e?.message)));
     // Liga Vorka: los lunes a las 0:00 (centro de México) cierra la semana de cada grupo (suben y bajan de división)
     ctx.waitUntil(cerrarLigas(env, event?.scheduledTime ?? Date.now()).then(r => { if (r.cerrados) console.log('liga: cierre', JSON.stringify(r)); }).catch(e => console.error('liga: cierre', e?.message)));
     ctx.waitUntil(premiosRetos(env, simuladores()).then(r => { if (r.enviados) console.log('reto: premios', JSON.stringify(r)); }).catch(e => console.error('reto: premios', e?.message)));
