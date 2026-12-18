@@ -209,7 +209,7 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
 <section class="cl-sec cl-cel" id="en-tu-celular" aria-labelledby="cel-t"><div class="marco">
   <h2 class="cl-h2" id="cel-t"><span>Tu app del club,</span> <b>en tu celular</b></h2>
   <p class="cl-intro">Entras con tu correo y un código, y la instalas como cualquier app. Cada lunes te avisa tu misión. Así se ve por dentro.</p>
-  <div class="cl-cels">${CAPTURAS.map(([f, t, d]) => `<figure><div class="cl-tel"><img src="/assets/learn/club/${f}.webp" width="780" height="1600" alt="${esc(`${t} en el Club Negocio Lleno: ${d}`)}" loading="lazy" decoding="async"></div><figcaption><b>${esc(t)}</b>${esc(d)}</figcaption></figure>`).join('')}</div>
+  <div class="cl-cels">${CAPTURAS.map(([f, t, d]) => `<figure><div class="cl-tel"><img src="/assets/learn/club/${f}.webp?v=2" width="780" height="1600" alt="${esc(`${t} en el Club Negocio Lleno: ${d}`)}" loading="lazy" decoding="async"></div><figcaption><b>${esc(t)}</b>${esc(d)}</figcaption></figure>`).join('')}</div>
   <p class="cl-fuentes">Capturas de la app del club con datos de ejemplo.</p>
 </div></section>
 
