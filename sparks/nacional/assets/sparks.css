@@ -503,3 +503,7 @@
 .dia-anun { margin-left: auto; font-weight: 700; color: var(--fg) !important; }
 .dia-buscar + .dia-anun { margin-left: 0; }
 @media (max-width: 760px) { .dia-anun { margin-left: 0; } }
+
+/* Portadas con el título dentro de la imagen (19 dic 2026): en todas las tarjetas se ven completas, en 16:9 */
+.card-img, .mini-img, .blq-img, .pri-img, .blq-l .mini-img, .archivo .card-img, .lee-c, .side-img { aspect-ratio: 16 / 9 !important; height: auto !important; min-height: 0 !important; }
+.card-img > img, .mini-img > img, .blq-img > img, .pri-img > img, .lee-c > img, .side-img > img { object-position: center bottom; }
