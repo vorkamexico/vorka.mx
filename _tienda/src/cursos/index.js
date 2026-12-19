@@ -66,7 +66,7 @@ export async function rutasCursos(request, env, url) {
   const no = metodo(request, 'GET', 'HEAD');
   if (no) return no;
   const sesion = await correoDeSesion(env, request);
-  if (p === `${BASE}/`) return paginaCatalogo({ sesion, vista });
+  if (p === `${BASE}/`) return paginaCatalogo({ sesion, vista, pagados: vista?.simula ? {} : await nivelesPagados(env, sesion, hoy) });
   const m = p.slice(BASE.length + 1).match(/^([a-z0-9-]+)\/?$/);
   const c = m && cursoPorSlug(m[1]);
   if (!c) return null;

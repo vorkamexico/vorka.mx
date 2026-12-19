@@ -5,6 +5,7 @@
 import { aspecto } from './secciones.js';
 import { llamadoProducto } from './cta.js';
 import { esc } from '../paginas.js';
+import { listaCursos } from '../cursos/catalogo.js';
 import { FLECHA } from '../marco.generado.js';
 import { paginaLearn } from '../learn.js';
 import { espacioAnuncio } from '../anuncios.js';
@@ -66,6 +67,23 @@ export const bloqueClub = () => `<section class="lr-club" aria-labelledby="club-
     <a class="btn" href="/learn/club/">Conoce el club ${FLECHA}</a>
   </section>`;
 
+// ---------- Cursos en video (vorka.mx/learn/cursos/) ----------
+// Junto al bloque del Club, a la mitad de la portada (misma regla: nunca arriba).
+const CSS_CURSOS = `<style>.lr-cursos{margin:clamp(28px,4vw,48px) 0}
+.lr-cursos-g{display:grid;gap:14px;margin-top:16px}@media(min-width:760px){.lr-cursos-g{grid-template-columns:1fr 1fr}}
+.lr-curso{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:240px;padding:24px;border-radius:22px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;background:linear-gradient(140deg,var(--a),var(--b))}
+.lr-curso::after{content:"";position:absolute;inset:0;z-index:-1;background:url("/anaoleynick/img/ana-laura-recorte.webp") right bottom/auto 96% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 75%);mask-image:linear-gradient(90deg,transparent 35%,#000 75%)}
+.lr-curso small{font-size:12px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;opacity:.85}
+.lr-curso b{font-size:clamp(26px,3vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-top:4px;max-width:60%}
+.lr-curso p{margin:8px 0 0;max-width:58%;font-size:15px;line-height:1.45;opacity:.9}
+.lr-curso span{margin-top:14px;display:inline-flex;align-self:flex-start;gap:6px;align-items:center;padding:9px 14px;border-radius:999px;background:#fff;color:#1a1020;font-weight:700;font-size:14.5px}.lr-curso span svg{width:16px;height:16px}
+.lr-curso:hover span{transform:translateX(2px)}</style>`;
+export const bloqueCursos = () => `<section class="lr-bloque lr-cursos" aria-labelledby="cursos-t">
+    <div class="lr-cab lr-cab-par"><div><span class="etiqueta">Cursos en video</span><h2 class="lr-h2" id="cursos-t">Aprende con una experta, a tu ritmo</h2></div><p>Cursos completos de imagen con Ana Laura Hernández. La primera clase es gratis, sin tarjeta.</p></div>
+    <div class="lr-cursos-g">${listaCursos().map(c => `<a class="lr-curso" href="/learn/cursos/${c.slug}/" style="--a:${c.tema[0]};--b:${c.tema[1]}"><small>${esc(c.para)}</small><b>${esc(c.titulo)}</b><p>${esc(c.gancho)}</p><span>Ver la clase 1 gratis ${FLECHA}</span></a>`).join('')}</div>
+    <p class="lr-herr-mas"><a href="/learn/cursos/">Ver los cursos ${FLECHA}</a></p>
+  </section>`;
+
 // ---------- índice de una sección (cualquiera: examen o tema) ----------
 export function paginaIndiceSeccion(clave, anuncios = null) {
   const s = seccionDe(clave);
@@ -120,7 +138,7 @@ export function paginaLearnPortada(anuncios = null) {
   const sims = lista.filter(s => s.simulador), examenes = lista.filter(s => s.grupo === 'examen'), temas = lista.filter(s => s.grupo !== 'examen');
   // Las más nuevas primero en «Todas las guías» (las últimas de cada archivo de datos son las más recientes)
   const orden = [...todos].reverse();
-  return paginaLearn({ titulo: p0.titulo, ruta: RUTA_LEARN, descripcion: p0.descripcion, imagen: `${SITIO}${OG_LEARN}`, imagenAlt: p0.h1, anuncios, head: ld(datos) + CSS_CLUB,
+  return paginaLearn({ titulo: p0.titulo, ruta: RUTA_LEARN, descripcion: p0.descripcion, imagen: `${SITIO}${OG_LEARN}`, imagenAlt: p0.h1, anuncios, head: ld(datos) + CSS_CLUB + CSS_CURSOS,
     cuerpo: `<div class="marco"><div class="lr-col lr-ancha">
   <section class="lr-portada">
     <div class="lr-portada-txt">
@@ -128,7 +146,7 @@ export function paginaLearnPortada(anuncios = null) {
       <h1 class="lr-h1">${h1}</h1>
       <p class="lr-lead">${esc(p0.corta || p0.lead)}</p>
       <form class="lr-buscador" action="${RUTA_BUSCAR}" method="get" role="search"><label class="vh" for="lr-q">Buscar en Vorka Learn</label><input id="lr-q" name="q" type="search" placeholder="Busca una guía o un tema" enterkeyhint="search" maxlength="80" autocomplete="off"><button type="submit" aria-label="Buscar">${ICONOS_LR.lupa}</button></form>
-      <div class="lr-chips">${ATAJOS.filter(([k]) => seccionDe(k)).map(([k, t]) => `<a class="lr-chip lr-s-${k}" href="${seccionDe(k).ruta}">${iconoDe(k)}${t}</a>`).join('')}<a class="lr-chip" href="${RUTA_HERRAMIENTAS}">${ICONOS_LR.herramienta}Herramientas</a></div>
+      <div class="lr-chips">${ATAJOS.filter(([k]) => seccionDe(k)).map(([k, t]) => `<a class="lr-chip lr-s-${k}" href="${seccionDe(k).ruta}">${iconoDe(k)}${t}</a>`).join('')}<a class="lr-chip" href="${RUTA_HERRAMIENTAS}">${ICONOS_LR.herramienta}Herramientas</a><a class="lr-chip" href="/learn/cursos/">${iconoDe('learn')}Cursos en video</a></div>
     </div>
     <div class="lr-portada-arte">${arteHero(lista.map(s => s.clave))}<div class="lr-portada-av">${panelAvance()}</div></div>
   </section>
@@ -146,6 +164,7 @@ export function paginaLearnPortada(anuncios = null) {
     <div class="lr-herr">${HERRAMIENTAS.map(h => `<a href="${h.ruta}"><span class="lr-herr-ico">${ICONOS_LR.herramienta}</span><span><b>${esc(h.corto)}</b><small>${esc(h.usos ? h.usos.join(' · ') : h.nombre)}</small></span><span class="lr-m-fl" aria-hidden="true">›</span></a>`).join('')}</div>
     <p class="lr-herr-mas"><a href="${RUTA_HERRAMIENTAS}">Ver todas las herramientas ${FLECHA}</a></p>
   </section>
+  ${bloqueCursos()}
   ${bloqueClub()}
   ${espacioAnuncio(anuncios, 'indice')}
 

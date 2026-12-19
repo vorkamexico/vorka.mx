@@ -6,6 +6,7 @@ import { hashToken } from '../entrega.js';
 import { esc } from '../paginas.js';
 import { dentroDelLimite } from '../modelo.js';
 import { enviar, marco, P } from '../correo.js';
+import { listaCursos } from './catalogo.js';
 import { BASE, APP, ICONO, I, documento } from './vista.js';
 
 const APP_ID = 'cursos', COOKIE = 'vk_cursos', DIAS = 90, CODIGO_MIN = 15, CODIGO_INTENTOS = 5;
@@ -95,6 +96,14 @@ export async function entrar(req, env, url, { vista } = {}) {
 
 const SIN = `<p class="sin"><span>${I.regalo} Gratis</span><span>${I.tarjeta} Sin tarjeta</span><span>${I.correo} Solo tu correo</span></p>`;
 
+// En computadora, a la izquierda: qué te llevas con tu cuenta (en celular se oculta)
+const ladoEntrar = () => `<aside class="solo-lado" aria-hidden="true">
+  <small class="oc">Vorka Learn · Oleynick Center</small>
+  <h2>Tu primera clase, <em>gratis</em></h2>
+  <ul>${listaCursos().map(c => `<li><b>${esc(c.titulo)}</b><span>${esc(c.para)} · con ${esc(c.instructora.nombre)}</span></li>`).join('')}</ul>
+  <p>Con tu cuenta ves la clase 1 de cada curso completa, guardas tu avance y, si te gusta, eliges tu nivel. Sin tarjeta y sin contraseña.</p>
+</aside>`;
+
 function pantallaEntrar({ sigue, vista, email = '', codigo = false, enviado = false, error = '', codigoLocal = null }) {
   const err = error ? `<p class="err" role="alert">${esc(error)}</p>` : '';
   const ocultos = `<input type="hidden" name="email" value="${esc(email)}"><input type="hidden" name="sigue" value="${esc(sigue)}">`;
@@ -119,7 +128,7 @@ function pantallaEntrar({ sigue, vista, email = '', codigo = false, enviado = fa
     </form>
     <p class="solo-pie"><a class="liga" href="${BASE}/">${I.atras} Ver los cursos</a></p>`;
   return documento({ titulo: codigo ? 'Tu código' : 'Crea tu cuenta gratis', tab: '', vista,
-    cuerpo: `<div class="solo entra"><img class="solo-logo" src="${ICONO}/icono-192.png" alt="" width="72" height="72">${cuerpo}</div>` });
+    cuerpo: `<div class="solo-dos">${ladoEntrar()}<div class="solo entra"><img class="solo-logo" src="${ICONO}/icono-192.png" alt="" width="72" height="72">${cuerpo}</div></div>` });
 }
 
 // Perfil: tu correo, tu nivel en cada curso, instalar la app y salir
@@ -132,7 +141,10 @@ export function paginaPerfil({ email, alta, cursos = [], vista }) {
     <div class="fila"><div><b>${esc(email)}</b><span>Cuenta${desde ? ` desde el ${desde}` : ''}. Entras con un código a este correo, sin contraseña.</span></div><span class="chip ok">${I.check} Activa</span></div>
   </div>
   <section class="sec"><p class="et">Tus cursos</p><div class="card">
-    ${cursos.map(({ curso, inscripcion }) => `<div class="fila"><div><b>${esc(curso.titulo)}</b><span>${inscripcion?.nivel ? `Nivel ${esc(curso.niveles[inscripcion.nivel].nombre)}${inscripcion.hasta ? ` · acceso hasta el ${fecha(inscripcion.hasta)}` : ''}` : 'Cuenta gratis: clase 1'}</span></div><a class="btn2" href="${APP}/${curso.slug}/">Abrir</a></div>`).join('')}
+    ${cursos.filter(x => x.inscripcion?.nivel).map(({ curso, inscripcion }) => `<div class="fila"><div><b>${esc(curso.titulo)}</b><span>Nivel ${esc(curso.niveles[inscripcion.nivel].nombre)}${inscripcion.hasta ? ` · acceso hasta el ${fecha(inscripcion.hasta)}` : ''}</span></div><a class="btn2" href="${APP}/${curso.slug}/">Abrir</a></div>`).join('')
+      || '<div class="fila"><div><b>Aún no compras un curso</b><span>Con tu cuenta ya puedes ver la clase 1 de cada curso, gratis.</span></div></div>'}
+    ${cursos.filter(x => !x.inscripcion?.nivel).map(({ curso }) => `<div class="fila"><div><b>${esc(curso.titulo)}</b><span>Cuenta gratis: clase 1</span></div><a class="btn2" href="${APP}/${curso.slug}/">Ver clase 1</a></div>`).join('')}
+    <div class="fila"><div><b>Biblioteca de cursos</b><span>Todo lo que compres aparece aquí, en la misma cuenta.</span></div><a class="btn2" href="${BASE}/">Explorar</a></div>
   </div></section>
   <section class="sec"><p class="et">App</p><div class="card">
     <div class="fila"><div><b>Instala la app</b><span>Ábrela desde tu pantalla de inicio, como cualquier app.</span></div><button class="btn2" type="button" data-instalar hidden>${I.instalar} Instalar</button></div>

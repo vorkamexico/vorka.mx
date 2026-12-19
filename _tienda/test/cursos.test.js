@@ -57,7 +57,15 @@ describe('catálogo del curso de imagen', () => {
     expect(todas.filter(l => l.gratis)).toHaveLength(1);
     expect(new Set(todas.map(l => l.id)).size).toBe(todas.length);
     expect(leccionGratis(c).leccion.id).toBe('0-1');
-    expect(leccionPorId(c, '3-2').unidad.n).toBe(3);
+    expect(leccionPorId(c, '3-1').unidad.n).toBe(3);
+  });
+  it('un video por unidad grabada; los títulos de antes quedan como temas', () => {
+    for (const x of Object.values(CURSOS)) for (const un of x.unidades) {
+      if (un.avanzada) { expect(un.lecciones).toHaveLength(0); continue; }
+      expect(un.lecciones).toHaveLength(1);
+      expect(un.lecciones[0].id).toBe(`${un.n}-1`);
+      expect(un.temas.length).toBeGreaterThan(0);
+    }
   });
 });
 
@@ -132,7 +140,6 @@ describe('quién ve qué', () => {
   it('cuenta sin compra: solo la clase gratis', () => {
     const i = { nivel: null, desde: HOY };
     expect(puedeVer(c, gratis.unidad, gratis.leccion, i, HOY).ok).toBe(true);
-    expect(puedeVer(c, gratis.unidad, gratis.unidad.lecciones[1], i, HOY).ok).toBe(false);
     expect(puedeVer(c, u(1), u(1).lecciones[0], i, HOY)).toMatchObject({ ok: false, motivo: 'nivel' });
   });
   it('una unidad sin grabar sale como próximamente aunque se haya pagado', () => {
