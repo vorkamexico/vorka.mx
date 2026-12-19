@@ -3,8 +3,9 @@
 // Cada misión: qué ganas, pasos, una plantilla para copiar (los [corchetes] los cambia el miembro), una instrucción para la IA
 // y qué entregar como prueba para marcarla como hecha.
 
-// Lunes 11 de enero de 2027, 00:00 en la Ciudad de México (UTC−6)
-export const ABRE = Date.parse('2027-01-11T06:00:00Z');
+// Lunes 28 de diciembre de 2026, 00:00 en la Ciudad de México (UTC−6). La misión 1 está abierta desde ya (siempre);
+// con este arranque la misión 2 abre el lunes 4 de enero de 2027 y de ahí una cada lunes.
+export const ABRE = Date.parse('2026-12-28T06:00:00Z');
 const SEMANA = 7 * 864e5;
 
 export const ETAPAS = [
@@ -154,7 +155,7 @@ export const MISIONES = [
 
 export const misionPorId = id => MISIONES.find(m => m.id === id) || null;
 export const indiceDe = id => MISIONES.findIndex(m => m.id === id);
-// Cada quien lleva su ruta: empieza el lunes de la semana en que entró al club (nunca antes del 11 de enero de 2027, así
+// Cada quien lleva su ruta: empieza el lunes de la semana en que entró al club (nunca antes del 28 de diciembre de 2026, así
 // quien entró en la preventa arranca ese día). `inicio` sale de inicioRuta(fecha en que entró).
 export function inicioRuta(entro) {
   const mx = new Date(entro - 6 * 3600e3);

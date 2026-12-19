@@ -23,6 +23,8 @@ import { grupoClub, PREMIOS } from '../club.js';
 import { ETAPAS, MISIONES, ABRE, misionPorId, indiceDe, abreEn as abreEnBase, abierta as abiertaBase, aTiempo as aTiempoBase, inicioRuta, PUNTOS_MISION, PUNTOS_A_TIEMPO, nivelDe } from './misiones.js';
 import { TEMPORADA_INICIO, temporadaPorId, temporadaAbiertas, siguienteTemporada, abreTemporada, cicloDe, temporadaATiempo } from './temporada.js';
 import { BASE, I, documento, manifiesto, serviceWorker, iniciales } from './vista.js';
+import { guiaDe } from './guias.js';
+import { paginaGuia } from './guia.js';
 
 export const PUNTOS_NUMEROS = 20;
 // Cada número como pregunta sencilla (para quien no se lleva con la tecnología)
@@ -55,7 +57,23 @@ export function telefonoMx(v) {
   else if (d.length === 12 && d.startsWith('52')) d = d.slice(2);
   return /^[1-9]\d{9}$/.test(d) ? d : null;
 }
-const telBonito = d => d ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}` : '';
+// Otros países. Cómo se guarda: México, 10 dígitos (como siempre); los demás, '+' con la clave y el número ('+12145551234').
+export const PAISES_TEL = [['52', 'México'], ['1', 'EE. UU. y Canadá'], ['502', 'Guatemala'], ['503', 'El Salvador'], ['504', 'Honduras'], ['57', 'Colombia'], ['34', 'España'], ['otro', 'Otro país']];
+export function telefonoDe(pais, v) {
+  const crudo = String(v || '').trim();
+  let d = crudo.replace(/\D/g, '');
+  if (!pais || pais === '52') return telefonoMx(crudo);
+  if (pais === 'otro') return /^[1-9]\d{7,14}$/.test(d) ? `+${d}` : null;                 // escriben la clave y el número
+  if (!PAISES_TEL.some(([c]) => c === pais)) return null;
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith(pais) && d.length > (pais === '1' ? 10 : 8)) d = d.slice(pais.length);
+  if (pais === '1') return /^[2-9]\d{9}$/.test(d) ? `+1${d}` : null;
+  return /^\d{7,12}$/.test(d) ? `+${pais}${d}` : null;
+}
+export const telIntl = t => (!t ? '' : t.startsWith('+') ? t.slice(1) : `52${t}`);           // para wa.me
+const paisDe = t => (!t || !t.startsWith('+') ? '52' : (PAISES_TEL.find(([c]) => c !== '52' && c !== 'otro' && t.slice(1).startsWith(c)) || ['otro'])[0]);
+const nacional = t => { if (!t) return ''; const p = paisDe(t); return p === '52' ? t : p === 'otro' ? t.slice(1) : t.slice(1 + p.length); };
+const telBonito = t => { if (!t) return ''; const p = paisDe(t), n = nacional(t); const b = n.length === 10 ? `${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}` : n; return p === '52' ? b : p === 'otro' ? `+${n}` : `+${p} ${b}`; };
 
 // ---------- sesión ----------
 async function cookieClub(env, email, ahora = Date.now()) {
@@ -83,7 +101,7 @@ export async function rutasClubApp(req, env, url) {
   if (p === `${BASE}/sw.js`) return new Response(serviceWorker(), { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache' } });
   if (p === `${BASE}/entrar/` || p === `${BASE}/entrar`) return p.endsWith('/') ? entrar(req, env, metodo) : redirige(`${BASE}/entrar/`);
   if (p === `${BASE}/salir/`) return redirige(`${BASE}/`, { 'set-cookie': cookieFuera });
-  const m = p.match(/^\/learn\/club\/(hoy|ruta|perfil|numeros|tabla|revisar|foto|push|mision\/([a-z0-9-]+))\/?$/);
+  const m = p.match(/^\/learn\/club\/(hoy|ruta|perfil|numeros|tabla|guia|revisar|foto|push|mision\/([a-z0-9-]+))\/?$/);
   if (!m) return null;
   if (!p.endsWith('/')) return redirige(`${p}/${url.search}`);
   const email = await correoDeSesion(env, req);
@@ -96,6 +114,7 @@ export async function rutasClubApp(req, env, url) {
     case 'hoy': if (G) return hoy(env, email, ahora); break;
     case 'ruta': if (G) return paginaRuta(env, email, ahora); break;
     case 'tabla': if (G) return paginaTabla(env, email, url, ahora); break;
+    case 'guia': if (G) return app(env, email, { titulo: 'Guía del club', tab: 'hoy', nombre: (await perfilDe(env, email))?.nombre, cuerpo: paginaGuia() }); break;
     case 'perfil': if (G) return paginaPerfil(env, email, url); if (PO) return guardarPerfil(req, env, email); break;
     case 'numeros': if (G) return paginaNumeros(env, email, url, ahora); if (PO) return guardarNumeros(req, env, email, ahora); break;
     case 'foto': if (G) return verFoto(env, email, url); break;
@@ -169,8 +188,21 @@ async function entrar(req, env, metodo) {
   return pantallaEntrar({ email, codigo: true, enviado: true, codigoLocal });
 }
 
-const solo = (titulo, cuerpo, extra = {}) => documento({ titulo, ...extra, cuerpo: `<div class="solo entra">
-  <img class="solo-logo" src="/assets/learn/club/app/icono-192.png" alt="" width="76" height="76">${cuerpo}</div>` });
+// Pantallas sueltas (entrar, sin suscripción). En computadora van a dos columnas: qué hay adentro del club y el formulario.
+const LADO_PUNTOS = [
+  [I.libro, 'Una misión cada lunes', 'Con paso a paso, ejemplos reales y qué evitar.'],
+  [I.plantilla, 'Plantillas e IA', 'Mensajes listos para copiar e instrucciones para ChatGPT, Gemini o Claude.'],
+  [I.numeros, 'Tus números', 'Mensajes, ventas y clientes que regresan, semana a semana.'],
+  [I.estrella, 'Puntos y negocio del mes', 'Suma con cada misión y gana premios.'],
+];
+const ladoSolo = () => `<aside class="solo-lado" aria-hidden="true">
+  <span class="chip osc">Club Negocio Lleno</span>
+  <h2>Tu negocio, <b>más lleno</b> cada semana</h2>
+  <ul>${LADO_PUNTOS.map(([ic, t, d]) => `<li><span class="ico">${ic}</span><span><b>${t}</b>${d}</span></li>`).join('')}</ul>
+  <div class="solo-ya"><small>Ya está abierta</small><b>Misión 1 · ${esc(MISIONES[0].titulo)}</b></div>
+</aside>`;
+const solo = (titulo, cuerpo, extra = {}) => documento({ titulo, ...extra, cuerpo: `<div class="solo-dos">${ladoSolo()}<div class="solo entra">
+  <img class="solo-logo" src="/assets/learn/club/app/icono-192.png" alt="" width="76" height="76">${cuerpo}</div></div>` });
 
 function pantallaEntrar({ email = '', codigo = false, enviado = false, error = '', codigoLocal = null }) {
   const err = error ? `<p class="err" role="alert">${esc(error)}</p>` : '';
@@ -326,7 +358,7 @@ async function hoy(env, email, ahora) {
     <div class="pend">${pend.map(x => `<a class="pend-i${x.listo ? ' listo' : ''}" href="${x.href}"><span class="marca">${x.listo ? I.check : ''}</span><div><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span>${x.pts && !x.listo ? `<span class="pts">${x.pts} puntos</span>` : ''}</div><span class="ir">${I.flecha}</span></a>`).join('')}</div>
   </section>`;
   const cuerpo = `<div class="entra">
-  <div style="--i:0"><h1 class="pag-t">${nombre ? `Hola, <b>${esc(nombre)}</b>` : 'Te damos la <b>bienvenida</b>'}</h1><p class="pag-s">${esc(fecha(ahora))}${ahora < ABRE ? ` · El club arranca completo el ${esc(fecha(ABRE))}; tu primera misión ya cuenta.` : ''}</p></div>
+  <div style="--i:0"><h1 class="pag-t">${nombre ? `Hola, <b>${esc(nombre)}</b>` : 'Te damos la <b>bienvenida</b>'}</h1><p class="pag-s">${esc(fecha(ahora))}${ahora < abreEnBase(1) ? ` · Tu misión 1 ya está abierta; la 2 abre el ${esc(fecha(abreEnBase(1)))}.` : ''}</p></div>
   ${pendientes}
   <section class="hero" style="--i:1;margin-top:18px">
     <div class="hero-g">${anillo(pNivel, `${pNivel}%`, 'del nivel')}
@@ -356,6 +388,7 @@ async function hoy(env, email, ahora) {
   </div>
   <div class="sec-t" style="--i:3"><h2>¿Para qué sirven tus puntos?</h2></div>
   <div class="premios" style="--i:3">${premiosHtml()}</div>
+  <a class="card liga" style="--i:3;margin-top:14px;justify-content:space-between;width:100%" href="${BASE}/guia/"><span style="display:flex;gap:10px;align-items:center"><span class="ico">${I.guia}</span><span><b>Guía del club</b><br><small class="nota">Cómo funciona tu semana, capturas, la IA y qué hacer si te atoras</small></span></span>${I.flecha}</a>
 </div>`;
   return app(env, email, { titulo: 'Pendientes', tab: 'hoy', nombre, cuerpo });
 }
@@ -409,6 +442,7 @@ async function paginaRuta(env, email, ahora) {
 // ---------- una misión ----------
 async function paginaMision(env, email, d, url) {
   const mi = d.m;
+  const g = guiaDe(mi.id);
   const perfil = await perfilDe(env, email);
   if (!d.abierta) return app(env, email, { titulo: mi.titulo, tab: 'ruta', nombre: perfil?.nombre, cuerpo: `<div class="entra">
     <a class="atras" href="${BASE}/ruta/">${I.atras}Tu ruta</a>
@@ -424,12 +458,18 @@ async function paginaMision(env, email, d, url) {
   <div class="card" style="margin-top:18px">${flujo(hecha ? 4 : 1)}</div>
   <div class="g2" style="margin-top:12px">
     <div class="col">
-      <div class="card"><div class="card-t"><span class="ico">${I.libro}</span>Paso a paso</div><p class="nota" style="margin:6px 0 4px">Palomea cada paso conforme lo haces.</p>
-        <div class="pasos-m">${mi.pasos.map((x, i) => `<label class="casilla"><input type="checkbox" data-paso="${esc(`${d.clave}:${i}`)}"><span>${esc(x)}</span></label>`).join('')}</div></div>
+      ${g ? `<div class="card antes"><div class="card-t"><span class="ico">${I.reloj}</span>Antes de empezar</div>
+        <p class="nota" style="margin:8px 0 10px"><b>Te toma:</b> ${esc(g.tiempo)}</p>
+        <p class="nota" style="margin-bottom:6px"><b>Ten a la mano:</b></p><ul class="lista-g">${g.necesitas.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      <div class="card"><div class="card-t"><span class="ico">${I.libro}</span>Paso a paso</div><p class="nota" style="margin:6px 0 4px">Palomea cada paso conforme lo haces.${g ? ' Toca «Cómo se hace» para ver el detalle.' : ''}</p>
+        <div class="pasos-m">${mi.pasos.map((x, i) => `<div class="paso-g"><label class="casilla"><input type="checkbox" data-paso="${esc(`${d.clave}:${i}`)}"><span>${esc(x)}</span></label>${g?.como?.[i] ? `<details class="como"><summary>Cómo se hace</summary><p>${esc(g.como[i])}</p></details>` : ''}</div>`).join('')}</div></div>
       <div class="card"><div class="card-t"><span class="ico">${I.plantilla}</span>Plantilla para copiar</div><p class="nota" style="margin:6px 0 12px">Cambia lo que está entre corchetes por lo de tu negocio.</p>${copiable('c-plantilla', mi.plantilla)}</div>
-      <div class="card"><div class="card-t"><span class="ico">${I.ia}</span>Pídeselo a la IA</div><p class="nota" style="margin:6px 0 12px">Pégalo en ChatGPT, Gemini o Claude, cambia los corchetes y revisa lo que te da antes de usarlo.</p>${copiable('c-ia', mi.ia)}</div>
+      ${g?.ejemplo ? `<div class="card"><div class="card-t"><span class="ico">${I.ojo}</span>Así queda en un negocio real</div><p class="nota" style="margin:6px 0 12px">Ejemplo: ${esc(g.ejemplo.giro)}. Úsalo de guía, no lo copies tal cual.</p><div class="copia ejemplo"><pre>${esc(g.ejemplo.texto)}</pre></div></div>` : ''}
+      <div class="card"><div class="card-t"><span class="ico">${I.ia}</span>Pídeselo a la IA</div><p class="nota" style="margin:6px 0 12px">Pégalo en ChatGPT, Gemini o Claude, cambia los corchetes y revisa lo que te da antes de usarlo. <a href="${BASE}/guia/#ia">¿Primera vez con la IA?</a></p>${copiable('c-ia', mi.ia)}</div>
+      ${g?.errores?.length ? `<div class="card"><div class="card-t"><span class="ico">${I.alerta || I.revisar}</span>Errores que más vemos</div><ul class="lista-g">${g.errores.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     </div>
     <div class="col">
+      ${g?.listo?.length ? `<div class="card listo"><div class="card-t"><span class="ico">${I.check}</span>Ya quedó si…</div><ul class="lista-g ok">${g.listo.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="nota" style="margin-top:8px">Si todo esto se cumple, sube tu prueba. <a href="${BASE}/guia/#captura">¿Cómo tomo una captura?</a></p></div>` : ''}
       <form class="card" id="prueba" method="post" enctype="multipart/form-data">
         <div class="card-t" style="justify-content:space-between"><span style="display:flex;gap:10px;align-items:center"><span class="ico">${I.camara}</span>Tu prueba</span>${chipRevision(hecha)}</div>
         <p class="nota" style="margin:8px 0 14px">${esc(mi.prueba)}</p>
@@ -659,11 +699,20 @@ export async function primerosLugares(env, ahora = Date.now()) {
 async function paginaPerfil(env, email, url) {
   const { perfil } = await perfilConInicio(env, email);
   const tel = perfil?.telefono;
-  const ok = url.searchParams.get('ok') === '1', errTel = url.searchParams.get('error') === 'tel';
+  const okP = url.searchParams.get('ok'), ok = okP === '1', recien = okP === 'grupo', errTel = url.searchParams.get('error') === 'tel';
+  const linkGrupo = esc(grupoClub(env)), esWA = /^https:\/\/chat\.whatsapp\.com\//.test(env?.CLUB_GRUPO_WA || '');
+  // Con WhatsApp registrado y sin estar en el grupo: el acceso va hasta arriba, para que se note (más si lo acaba de guardar)
+  const avisoGrupo = tel && !perfil.en_grupo ? `<div class="grupo-ya${recien ? ' recien' : ''}" id="entra-grupo" role="${recien ? 'status' : 'region'}" aria-label="Entrar al grupo del club">
+    <span class="ico">${I.chat}</span>
+    <div><b>${recien ? `¡Listo${perfil?.nombre ? `, ${esc(perfil.nombre)}` : ''}! Ya puedes entrar al grupo del club` : 'Entra al grupo del club'}</b>
+    <p>${esWA ? 'Toca el botón, se abre WhatsApp y le das «Unirme al grupo».' : 'Toca el botón y te mandamos la liga del grupo por WhatsApp.'} Ahí avisamos las misiones, las clases en vivo y resolvemos dudas. Si no puedes entrar, te agregamos con el ${esc(telBonito(tel))} en menos de 24 horas.</p></div>
+    <a class="btn btn-wa" href="${linkGrupo}" target="_blank" rel="noopener">${I.chat}Entrar al grupo de WhatsApp</a></div>` : '';
   const cuerpo = `<div class="entra">
   <div style="display:flex;gap:16px;align-items:center"><span class="cab-av" style="width:64px;height:64px;font-size:24px">${esc(iniciales(perfil?.nombre || email))}</span>
     <div><h1 class="pag-t">${perfil?.nombre ? `<b>${esc(perfil.nombre)}</b>` : 'Tu <b>perfil</b>'}</h1><p class="pag-s" style="margin-top:2px">${esc(perfil?.negocio || correoOculto(email))}</p></div></div>
   ${ok ? `<p class="ok-msg" role="status" style="margin-top:16px">${I.check}Listo, guardamos tu perfil.</p>` : ''}
+  ${avisoGrupo}
+  ${!tel ? `<p class="paso-tel" style="margin-top:16px">${I.chat}<span><b>Falta un paso:</b> registra tu WhatsApp abajo para entrar al grupo del club.</span></p>` : ''}
   <div class="g2" style="margin-top:18px">
     <form class="card" id="datos" method="post">
       <div class="card-t"><span class="ico">${I.perfil}</span>Tus datos</div>
@@ -672,22 +721,23 @@ async function paginaPerfil(env, email, url) {
         <div class="campo"><label for="negocio">Tu negocio</label><input class="in" id="negocio" name="negocio" maxlength="60" value="${esc(perfil?.negocio || '')}" autocomplete="organization" placeholder="Nombre de tu negocio"></div>
         <div class="campo"><label for="giro">¿A qué se dedica?</label><input class="in" id="giro" name="giro" maxlength="60" value="${esc(perfil?.giro || '')}" placeholder="Uñas, pasteles, ropa…"></div>
         <div class="campo" id="whatsapp"><label for="telefono">Tu WhatsApp</label><span class="ayuda">Con este número te agregamos al grupo del club. No lo mostramos a nadie.</span>
-          <div class="tel"><span>+52</span><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="16" value="${esc(telBonito(tel))}" placeholder="461 123 4567"></div>
-          ${errTel ? '<p class="err" role="alert">Escribe tu WhatsApp a 10 dígitos.</p>' : ''}</div>
+          <div class="tel"><select name="pais" aria-label="País de tu WhatsApp">${PAISES_TEL.map(([c, t]) => `<option value="${c}"${paisDe(tel) === c ? ' selected' : ''}>${c === 'otro' ? t : `${t} +${c}`}</option>`).join('')}</select><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" value="${esc(nacional(tel).replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3'))}" placeholder="461 123 4567"></div>
+          <span class="ayuda" style="margin-top:6px">Elige tu país y escribe tu número. En «Otro país», escribe la clave y el número.</span>
+          ${errTel ? '<p class="err" role="alert">Revisa tu WhatsApp: en México son 10 dígitos; en Estados Unidos y Canadá, 10 dígitos sin el 1.</p>' : ''}</div>
         <label class="interruptor" style="margin-top:16px"><span><b>Salir en la tabla</b><small>Con tu nombre y tu negocio</small></span><input type="checkbox" name="en_tabla" value="1"${perfil && !perfil.en_tabla ? '' : ' checked'}></label>
         <button class="btn ancho" type="submit" style="margin-top:18px">Guardar</button>
       </div>
     </form>
     <div class="col">
       <div class="card" id="grupo"><div class="card-t"><span class="ico">${I.chat}</span>El grupo del club</div>
-        ${tel ? `<p class="nota" style="margin:8px 0 14px">${perfil.en_grupo ? 'Ya estás en el grupo. Ahí avisamos las misiones y las clases en vivo.' : `Te agregamos con el ${esc(telBonito(tel))} en menos de 24 horas. Si quieres, entra ya con la liga:`}</p><a class="btn ancho" href="${esc(grupoClub(env))}" target="_blank" rel="noopener">${I.chat}Abrir el grupo</a>`
+        ${tel ? `<p class="nota" style="margin:8px 0 14px">${perfil.en_grupo ? 'Ya estás en el grupo. Ahí avisamos las misiones y las clases en vivo.' : `Tu número: ${esc(telBonito(tel))}. Si no puedes entrar con el botón, te agregamos en menos de 24 horas.`}</p><a class="btn2 ancho" href="${linkGrupo}" target="_blank" rel="noopener">${I.chat}Abrir el grupo</a>`
           : '<p class="nota" style="margin-top:8px">Registra tu WhatsApp en tus datos y aquí aparece tu acceso al grupo, donde avisamos las misiones y las clases en vivo.</p>'}</div>
       <div class="card"><div class="card-t"><span class="ico">${I.campana}</span>Avisos y app</div>
         <div data-avisos-caja style="margin-top:14px"><label class="interruptor"><span><b>Avisos en este celular</b><small data-avisos-texto>Te avisamos cuando abra tu misión semanal.</small></span><input type="checkbox" data-avisos></label></div>
         <div data-instalar-caja style="margin-top:10px"><div class="config"><span class="ico">${I.instalar}</span><div><b>Tenla como app</b><span data-ios hidden>En Safari toca Compartir y luego "Agregar a inicio".</span><span>Con su ícono en tu pantalla de inicio.</span></div><button class="btn2" type="button" data-instalar>Instalar</button></div></div></div>
       ${tarjetaVende()}
       <div class="card"><div class="card-t"><span class="ico">${I.tarjeta}</span>Tu suscripción</div><p class="nota" style="margin:8px 0 14px">Tu tarjeta, tus cobros o cancelar.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn2" href="/tienda/suscripcion">Ver mi suscripción</a><a class="btn2" href="${BASE}/salir/">${I.salir}Salir</a></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn2" href="${BASE}/guia/">${I.guia}Guía del club</a><a class="btn2" href="/tienda/suscripcion">Ver mi suscripción</a><a class="btn2" href="${BASE}/salir/">${I.salir}Salir</a></div></div>
     </div>
   </div>
 </div>`;
@@ -697,12 +747,14 @@ async function paginaPerfil(env, email, url) {
 async function guardarPerfil(req, env, email) {
   const f = await req.formData().catch(() => null);
   const nombre = limpio(f?.get('nombre'), 40), negocio = limpio(f?.get('negocio'), 60), giro = limpio(f?.get('giro'), 60), enTabla = f?.get('en_tabla') ? 1 : 0;
-  const tel = telefonoMx(f?.get('telefono'));
+  const tel = telefonoDe(String(f?.get('pais') || '52'), f?.get('telefono'));
   await run(env, `INSERT INTO club_perfiles (email, nombre, negocio, giro, en_tabla) VALUES (?,?,?,?,?)
     ON CONFLICT(email) DO UPDATE SET nombre = excluded.nombre, negocio = excluded.negocio, giro = excluded.giro, en_tabla = excluded.en_tabla`, email, nombre, negocio, giro, enTabla);
   if (!tel) return redirige(`${BASE}/perfil/?error=tel#whatsapp`);
+  const antes = await one(env, 'SELECT telefono, en_grupo FROM club_perfiles WHERE email = ?', email);
   await run(env, 'UPDATE club_perfiles SET telefono = ?, en_grupo = CASE WHEN telefono = ? THEN en_grupo ELSE 0 END WHERE email = ?', tel, tel, email);
-  return redirige(`${BASE}/perfil/?ok=1`);
+  // Número nuevo: regresa al acceso del grupo, hasta arriba y bien visible
+  return redirige(antes?.telefono !== tel ? `${BASE}/perfil/?ok=grupo#entra-grupo` : `${BASE}/perfil/?ok=1`);
 }
 
 // ---------- revisar (solo Vorka) ----------
@@ -733,7 +785,7 @@ async function paginaRevisar(env, email, url) {
     const ms = await all(env, 'SELECT email, nombre, negocio, giro, telefono, en_grupo, creado_at FROM club_perfiles ORDER BY (telefono IS NOT NULL AND en_grupo = 0) DESC, creado_at DESC LIMIT 300');
     const ganados = await primerosLugares(env);
     cuerpoV = `<p class="nota" style="margin:12px 0">${ms.filter(m => m.telefono && !m.en_grupo).length} por agregar al grupo.</p><ol class="lista">${ms.map(m => `<li><span class="pos">${m.en_grupo ? `<span style="color:var(--ok)">${I.check}</span>` : ''}</span><span class="av">${esc(iniciales(m.nombre || m.email))}</span>
-      <span><b>${esc(m.nombre || correoOculto(m.email))}</b><small>${esc([m.negocio, m.giro].filter(Boolean).join(' · ') || 'Sin perfil')}${m.telefono ? ` · <a class="liga" href="https://wa.me/52${esc(m.telefono)}" target="_blank" rel="noopener">${esc(telBonito(m.telefono))}</a>` : ' · sin WhatsApp'}${ganados.get(m.email) ? ` · <span class="marca-alerta">1.er lugar ${ganados.get(m.email)} ${ganados.get(m.email) === 1 ? 'mes' : 'meses'}${ganados.get(m.email) >= 3 ? ': le toca su nota en la revista' : ''}</span>` : ''}</small></span>
+      <span><b>${esc(m.nombre || correoOculto(m.email))}</b><small>${esc([m.negocio, m.giro].filter(Boolean).join(' · ') || 'Sin perfil')}${m.telefono ? ` · <a class="liga" href="https://wa.me/${esc(telIntl(m.telefono))}" target="_blank" rel="noopener">${esc(telBonito(m.telefono))}</a>` : ' · sin WhatsApp'}${ganados.get(m.email) ? ` · <span class="marca-alerta">1.er lugar ${ganados.get(m.email)} ${ganados.get(m.email) === 1 ? 'mes' : 'meses'}${ganados.get(m.email) >= 3 ? ': le toca su nota en la revista' : ''}</span>` : ''}</small></span>
       ${m.telefono ? `<form method="post"><input type="hidden" name="email" value="${esc(m.email)}"><button class="btn2" style="min-height:36px;font-size:13.5px" name="accion" value="${m.en_grupo ? 'fuera' : 'grupo'}">${m.en_grupo ? 'Quitar' : 'Ya lo agregué'}</button></form>` : '<span></span>'}</li>`).join('')}</ol>`;
   }
   const cuerpo = `<div class="entra"><div><h1 class="pag-t"><b>Revisar</b></h1><p class="pag-s">Solo lo ve Vorka.</p></div>
