@@ -6,6 +6,7 @@ import { mandarRegalos } from './regalos.js';
 import { accesoRuta, esItemRuta } from './ruta-entrega.js';
 import { finCortesia } from './suscripciones.js';
 import { correoClub } from './club.js';
+import { correoCursos } from './cursos/correo.js';
 
 export const VIGENCIA_DIAS = 7;
 export const MAX_DESCARGAS = 10; // por archivo
@@ -191,6 +192,7 @@ function correoAcceso(env, orden, items, token, acceso, mismaApp = items.length 
   if (acceso.app === 'app-medida') return correoAppMedida(env, orden);
   if (acceso.app === 'diseno-pymes') return correoDisenoPymes(env, orden);
   if (acceso.app === 'club') return correoClub(env, orden);
+  if (acceso.app === 'cursos') return correoCursos(env, orden, acceso);
   if (acceso.tipo === 'saas' && /^https:\/\//.test(acceso.url || '')) return correoSaas(env, orden, items, acceso);
   // Ruta de Impacto y Evaluación de liderazgo: el botón lleva el enlace que dio Vorka OS (ruta.vorka.mx: un solo uso, 7 días;
   // liderazgo.vorka.mx: la liga personal con sus 2 aplicaciones)

@@ -33,6 +33,7 @@ import { estadoLiga, lugarLiga, rondaLiga, responderLiga, nombreJugadorLiga, sal
 import { rutasLearn } from './simulador/guias.js';
 import { rutasLearnExtra } from './learn/extra.js';
 import { rutasHerramientas } from './learn/herramientas.js';
+import { rutasCursos } from './cursos/index.js';
 import { adsTxt } from './anuncios.js';
 import { paginaBrindi, validarAcceso, comprasApp, resumenApp, productosApp, VARIANTES } from './brindi.js';
 import { paginaVuelve, paginaVuelveEmpezar } from './vuelve.js';
@@ -471,6 +472,8 @@ async function atender(request, env, ctx, url) {
     if ((url.pathname === '/learn/club' || url.pathname === '/learn/club/') && (request.method === 'GET' || request.method === 'HEAD'))
       return url.pathname.endsWith('/') ? await paginaClub(env, request, url) : Response.redirect(`${url.origin}/learn/club/${url.search}`, 301);
     if (url.pathname.startsWith('/learn/club/')) { const r = await rutasClubApp(request, env, url); if (r) return r; }
+    // Vorka Learn · Cursos en video (/learn/cursos/…, src/cursos/): va antes que las herramientas y las guías
+    if (url.pathname.startsWith('/learn/cursos')) { const r = await rutasCursos(request, env, url); if (r) return r; }
     const her = rutasHerramientas(request, env, url);
     if (her) return await her;
     const lr = rutasLearnExtra(request, env, url) || rutasLearn(request, env, url);   // búsqueda, acerca, RSS y dibujos; luego guías

@@ -297,7 +297,7 @@ class Almacen:
     """Dónde viven las fotos: Cloudflare R2 si hay credenciales; si no, la carpeta img/ del repo.
     Cuando se activa R2, las fotos que estaban en el repo se suben solas y se borran del repo."""
     TIPOS = {"webp": "image/webp", "jpg": "image/jpeg"}
-    PATRON = re.compile(r"^(.+)-(800\.webp|1600\.webp|og\.jpg)$")
+    PATRON = re.compile(r"^(.+)-(800\.webp|1600\.webp|og\.jpg|tarjeta-[0-9a-f]{8}\.jpg)$")
 
     def __init__(self, cfg, dir_img, ruta_base):
         f = cfg.get("fotos") or {}
@@ -339,8 +339,15 @@ class Almacen:
             with open(os.path.join(self.dir_img, "%s-%s" % (nombre, variante)), "wb") as fh:
                 fh.write(datos)
 
-    def borrar(self, nombre):
-        variantes = ("800.webp", "1600.webp", "og.jpg")
+    def borrar_variante(self, nombre, variante):
+        if self.r2:
+            self.r2.delete_object(Bucket=self.bucket, Key="%s/%s-%s" % (self.prefijo, nombre, variante))
+        p = os.path.join(self.dir_img, "%s-%s" % (nombre, variante))
+        if os.path.exists(p):
+            os.remove(p)
+
+    def borrar(self, nombre, extra=()):
+        variantes = ("800.webp", "1600.webp", "og.jpg") + tuple(extra)
         if self.r2:
             self.r2.delete_objects(Bucket=self.bucket, Delete={"Objects": [
                 {"Key": "%s/%s-%s" % (self.prefijo, nombre, v)} for v in variantes]})
@@ -368,18 +375,28 @@ def a_bytes(im, formato, **opciones):
     return buf.getvalue()
 
 
-def procesar_fotos(args, noticias, almacen, manifest):
-    """Crea versiones -800.webp, -1600.webp y -og.jpg (portadas). Solo descarga fotos nuevas.
-    manifest: {nombre: [ancho, alto, tiene_og]}"""
+def firma_tarjeta(n):
+    """Cambia si cambia lo que sale en la tarjeta para compartir; va en el nombre del archivo, así WhatsApp y Facebook
+    nunca muestran una vieja de caché (R2 se sirve como «immutable»)."""
+    return hashlib.md5(("v2|%s|%s" % (n["titulo"], n["categoria"])).encode()).hexdigest()[:8]
+
+
+def procesar_fotos(args, noticias, almacen, manifest, municipio="Celaya"):
+    """Crea versiones -800.webp, -1600.webp y -og.jpg de cada foto y, para la portada, la tarjeta para compartir
+    -tarjeta-<firma>.jpg (tarjeta.py: foto + marca + título). Solo descarga fotos nuevas o portadas sin tarjeta al día.
+    manifest: {nombre: [ancho, alto, tiene_og, firma_tarjeta]}"""
     from PIL import Image, ImageOps
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from tarjeta import tarjeta
 
     almacen.migrar_del_repo()
-    portadas = {n["fotos"][0] for n in noticias if n["fotos"]}
+    portadas = {n["fotos"][0]: n for n in noticias if n["fotos"]}
     for n in noticias:
         for fid in n["fotos"]:
             nombre = id_archivo(fid)
             info = manifest.get(nombre)
-            if info and (fid not in portadas or info[2]):
+            firma = firma_tarjeta(portadas[fid]) if fid in portadas else None
+            if info and (fid not in portadas or (info[2] and len(info) > 3 and info[3] == firma)):
                 continue
             try:
                 im = Image.open(io.BytesIO(bajar_foto(args, fid)))
@@ -389,23 +406,33 @@ def procesar_fotos(args, noticias, almacen, manifest):
                 continue
             grande = im.copy()
             grande.thumbnail((1600, 1600))
-            almacen.guardar(nombre, "1600.webp", a_bytes(grande, "WEBP", quality=74, method=6))
-            chica = im.copy()
-            chica.thumbnail((800, 800))
-            almacen.guardar(nombre, "800.webp", a_bytes(chica, "WEBP", quality=72, method=6))
-            og = 0
+            if not info:                                   # una portada vieja solo necesita su tarjeta
+                almacen.guardar(nombre, "1600.webp", a_bytes(grande, "WEBP", quality=74, method=6))
+                chica = im.copy()
+                chica.thumbnail((800, 800))
+                almacen.guardar(nombre, "800.webp", a_bytes(chica, "WEBP", quality=72, method=6))
+            og, viejo = 0, (info[3] if info and len(info) > 3 else None)
             if fid in portadas:
+                p = portadas[fid]
+                try:
+                    im_t = tarjeta(im, p["titulo"], p["categoria"], municipio, tono(p["categoria"]))
+                    almacen.guardar(nombre, "tarjeta-%s.jpg" % firma, a_bytes(im_t, "JPEG", quality=86, optimize=True, progressive=True))
+                    if viejo and viejo != firma:
+                        almacen.borrar_variante(nombre, "tarjeta-%s.jpg" % viejo)
+                except Exception as e:                     # sin tarjeta queda la portada recortada de siempre
+                    print("  ⚠️  tarjeta de «%s» omitida (%s)" % (p["titulo"], e))
+                    firma = None
                 almacen.guardar(nombre, "og.jpg", a_bytes(ImageOps.fit(im, (1200, 630), centering=(0.5, 0.4)),
                                                           "JPEG", quality=80, optimize=True, progressive=True))
                 og = 1
-            manifest[nombre] = [grande.width, grande.height, og]
+            manifest[nombre] = [grande.width, grande.height, og] + ([firma] if og and firma else [])
             print("  📷 %s" % nombre)
 
     # Borrar fotos que ya ninguna noticia usa.
     vivos = {id_archivo(f) for n in noticias for f in n["fotos"]}
     for k in list(manifest):
         if k not in vivos:
-            almacen.borrar(k)
+            almacen.borrar(k, ("tarjeta-%s.jpg" % manifest[k][3],) if len(manifest[k]) > 3 else ())
             del manifest[k]
     # Fotos que fallaron no se muestran.
     for n in noticias:
@@ -582,7 +609,8 @@ class Sitio:
 
     def og_de(self, n):
         if n and n["fotos"]:
-            u = self.foto(n["fotos"][0], "og.jpg")
+            info = self.manifest.get(id_archivo(n["fotos"][0])) or []
+            u = self.foto(n["fotos"][0], "tarjeta-%s.jpg" % info[3] if len(info) > 3 else "og.jpg")
             return u if u.startswith("http") else self.cfg["sitio"].rstrip("/") + u
         return "%s/assets/og-default.jpg" % self.abs
 
@@ -1296,7 +1324,7 @@ def construir(cfg, args):
             sys.exit("⛔ Hay %d noticias y antes había %d publicadas: parece una falla al leerlas. No se publica nada "
                      "(si de verdad se quitaron, corre con SPARKS_FORZAR=1)." % (len(noticias), previas))
     print("Procesando %d noticias…" % len(noticias))
-    procesar_fotos(args, noticias, almacen, manifest)
+    procesar_fotos(args, noticias, almacen, manifest, cfg.get("ciudad", "Celaya").split(",")[0].strip())
     escribir(manifest_path, json.dumps(manifest, sort_keys=True, indent=0))
 
     sitio = Sitio(cfg, noticias, manifest, almacen)
