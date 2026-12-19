@@ -141,7 +141,10 @@ export function paginaPerfil({ email, alta, cursos = [], vista }) {
     <div class="fila"><div><b>${esc(email)}</b><span>Cuenta${desde ? ` desde el ${desde}` : ''}. Entras con un código a este correo, sin contraseña.</span></div><span class="chip ok">${I.check} Activa</span></div>
   </div>
   <section class="sec"><p class="et">Tus cursos</p><div class="card">
-    ${cursos.map(({ curso, inscripcion }) => `<div class="fila"><div><b>${esc(curso.titulo)}</b><span>${inscripcion?.nivel ? `Nivel ${esc(curso.niveles[inscripcion.nivel].nombre)}${inscripcion.hasta ? ` · acceso hasta el ${fecha(inscripcion.hasta)}` : ''}` : 'Cuenta gratis: clase 1'}</span></div><a class="btn2" href="${APP}/${curso.slug}/">Abrir</a></div>`).join('')}
+    ${cursos.filter(x => x.inscripcion?.nivel).map(({ curso, inscripcion }) => `<div class="fila"><div><b>${esc(curso.titulo)}</b><span>Nivel ${esc(curso.niveles[inscripcion.nivel].nombre)}${inscripcion.hasta ? ` · acceso hasta el ${fecha(inscripcion.hasta)}` : ''}</span></div><a class="btn2" href="${APP}/${curso.slug}/">Abrir</a></div>`).join('')
+      || '<div class="fila"><div><b>Aún no compras un curso</b><span>Con tu cuenta ya puedes ver la clase 1 de cada curso, gratis.</span></div></div>'}
+    ${cursos.filter(x => !x.inscripcion?.nivel).map(({ curso }) => `<div class="fila"><div><b>${esc(curso.titulo)}</b><span>Cuenta gratis: clase 1</span></div><a class="btn2" href="${APP}/${curso.slug}/">Ver clase 1</a></div>`).join('')}
+    <div class="fila"><div><b>Biblioteca de cursos</b><span>Todo lo que compres aparece aquí, en la misma cuenta.</span></div><a class="btn2" href="${BASE}/">Explorar</a></div>
   </div></section>
   <section class="sec"><p class="et">App</p><div class="card">
     <div class="fila"><div><b>Instala la app</b><span>Ábrela desde tu pantalla de inicio, como cualquier app.</span></div><button class="btn2" type="button" data-instalar hidden>${I.instalar} Instalar</button></div>

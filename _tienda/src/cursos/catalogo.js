@@ -58,6 +58,7 @@ export const CURSOS = {
   imagen: {
     slug: 'imagen',
     titulo: 'Imagen Personal',
+    categoria: 'Imagen y estilo',
     para: 'Para mujeres',
     subtitulo: 'Descubre tu estilo, tus colores y tu silueta, y aprende a asesorar a otras mujeres con método, sensibilidad y sustento.',
     gancho: 'Tu imagen comunica antes que tú. Aprende a cuidarla y a acompañar la de otras mujeres.',
@@ -118,6 +119,7 @@ export const CURSOS = {
   'imagen-masculina': {
     slug: 'imagen-masculina',
     titulo: 'Imagen Masculina',
+    categoria: 'Imagen y estilo',
     portada: 'oscura',
     para: 'Para hombres',
     subtitulo: 'Vestuario, colores, cuidado personal y presencia para el hombre de hoy, y el método para asesorar a otros hombres.',
@@ -175,6 +177,24 @@ export const CURSOS = {
   },
 };
 
+// Un solo video por unidad (decisión dic-2026): Ana Laura graba un video por unidad y Vorka arma lo demás (lectura de apoyo,
+// ejercicio práctico, examen y, en el proyecto final, los formatos de la carpeta). Los títulos de arriba quedan como los temas
+// que cubre la unidad; la duración del video no se publica hasta que esté grabado.
+export const materialesDe = u => [
+  'Video con Ana Laura',
+  'Lectura de apoyo',
+  'Ejercicio práctico',
+  ...(u.n === 0 ? [] : ['Examen de la unidad']),
+  ...(/proyecto/i.test(u.titulo) ? ['Formatos de la carpeta de evidencias'] : []),
+];
+for (const c of Object.values(CURSOS)) {
+  c.unidades = c.unidades.map(u => {
+    if (!u.lecciones.length) return { ...u, temas: [] };
+    const primera = u.lecciones[0];
+    return { ...u, temas: u.lecciones.map(l => l.titulo), lecciones: [L(`${u.n}-1`, u.n === 0 ? primera.titulo : u.titulo, null, u.n === 0 ? { gratis: true } : {})] };
+  });
+}
+
 // ---------- pagar a meses ----------
 // Stripe México (stripe.com/en-mx/pricing/local-payment-methods, dic-2026): tarjeta nacional 3.6 % + $3 por cobro, y a meses
 // un cargo extra de 5 % (3 meses) o 7.5 % (6 meses) sobre el total. Todo más IVA. Decisión: lo paga quien elige meses.
@@ -203,4 +223,5 @@ export const leccionGratis = curso => {
   for (const u of curso.unidades) for (const l of u.lecciones) if (l.gratis) return { unidad: u, leccion: l };
   return null;
 };
-export const minutosDe = u => u.lecciones.reduce((s, l) => s + l.min, 0);
+export const minutosDe = u => u.lecciones.reduce((s, l) => s + (l.min || 0), 0);   // 0 mientras no haya videos grabados
+export const videosDe = c => c.unidades.reduce((s, u) => s + u.lecciones.length, 0);

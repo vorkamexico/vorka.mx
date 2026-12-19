@@ -4,13 +4,12 @@
 // Aquí se vende y se explica. La app (/learn/cursos/app/) ya no repite nada de esto: adentro solo hay clases, avance y perfil.
 import { esc } from '../paginas.js';
 import { pesos } from '../util.js';
-import { listaCursos, leccionGratis, minutosDe, precioMeses, ORDEN_NIVELES } from './catalogo.js';
+import { listaCursos, leccionGratis, materialesDe, precioMeses, ORDEN_NIVELES } from './catalogo.js';
 import { unidadesDeNivel, diaDeUnidad } from './acceso.js';
 import { BASE, APP, I, landing } from './vista.js';
 
 const sinMXN = cent => pesos(cent).replace(' MXN', '');
 const et = t => `<p class="et">${esc(t)}</p>`;
-const horas = c => { const m = c.unidades.filter(u => !u.avanzada).reduce((s, u) => s + minutosDe(u), 0); return `${Math.round(m / 6) / 10} h`; };
 export const rutaGratisApp = c => `${APP}/${c.slug}/clase/${leccionGratis(c).leccion.id}/`;
 const PILLS = `<p class="pills"><span>${I.regalo} Clase 1 gratis</span><span>${I.tarjeta} Sin tarjeta</span><span>${I.correo} Solo tu correo</span></p>`;
 const titulo = c => { const [uno, ...resto] = c.titulo.split(' '); return `${esc(uno)} <em>${esc(resto.join(' '))}</em>`; };
@@ -21,28 +20,51 @@ export const portada = (c, grande = false) => {
   return `<span class="port${grande ? ' g' : ''}${c.portada === 'oscura' ? ' osc' : ''}" role="img" aria-label="${esc(`${c.titulo}, con ${c.instructora.nombre}. Oleynick Center`)}"><small class="oc">Oleynick Center</small><b><span>${esc(uno)}</span><em>${esc(resto.join(' '))}</em></b><small class="con">${esc(c.para)} · con ${esc(c.instructora.nombre)}</small></span>`;
 };
 
-// ---------- catálogo ----------
-export function paginaCatalogo({ sesion, vista } = {}) {
+// ---------- biblioteca de cursos ----------
+// Como una plataforma de cursos: buscador, filtros por tema y una tarjeta por curso que lleva a su landing. Con sesión, arriba
+// salen «Tus cursos» (los que compraste, con tu nivel). Una sola cuenta para todos los cursos: lo que compras aparece en la app.
+const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const slugCat = t => norm(t).replace(/[^a-z0-9]+/g, '-');
+export function paginaCatalogo({ sesion, vista, pagados = {} } = {}) {
   const cursos = listaCursos();
+  const cats = [...new Set(cursos.map(c => c.categoria))];
+  const mios = sesion ? cursos.filter(c => pagados[c.slug]?.nivel) : [];
+  const tarjeta = c => {
+    const mio = pagados[c.slug]?.nivel;
+    const busca = norm([c.titulo, c.subtitulo, c.para, c.categoria, c.instructora.nombre, c.marca, ...c.unidades.map(u => u.titulo)].join(' '));
+    return `<a class="bc" href="${BASE}/${c.slug}/" data-t="${esc(busca)}" data-c="${slugCat(c.categoria)}${mio ? '' : ' gratis'}">${portada(c)}
+  <div class="bc-c"><span class="bc-p">${esc(c.marca)} · ${esc(c.categoria)}</span><h3>${esc(c.titulo)}</h3>
+  <span class="bc-i"><img src="${c.instructora.foto}" alt="" width="26" height="26" loading="lazy">con ${esc(c.instructora.nombre)}</span>
+  <p class="bc-d">${esc(c.subtitulo)}</p>
+  <span class="bc-m"><span>${esc(c.para)}</span><span>${unidadesDeNivel(c, 'esencial')} unidades en video</span><span>Certificado</span></span>
+  <span class="bc-pie">${mio ? `<span><small>Tu curso</small><b>Nivel ${esc(c.niveles[mio].nombre)}</b></span><span class="chip">Abrir ${I.flecha}</span>`
+    : `<span><small>Desde</small><b>${sinMXN(c.niveles.esencial.precio)} <small style="display:inline">MXN</small></b></span><span class="chip ok">${I.regalo} Clase 1 gratis</span>`}</span></div></a>`;
+  };
   const cuerpo = `<div class="entra">
-<section class="ana"><div class="ana-g"><div class="ana-t">
-  <p class="oc">Oleynick Center · Vorka Learn</p>
-  <h1><span>Cursos en video</span>Tu imagen, <em>con método</em></h1>
-  <p class="l">Dos cursos completos con ${esc(cursos[0].instructora.nombre)}: Imagen Personal para mujeres e Imagen Masculina para hombres. Unidades cortas, ejercicios y certificado verificable.</p>
-  ${PILLS}
-  <div class="bts">${cursos.map((c, i) => `<a class="${i ? 'btn2' : 'btn'}" href="${BASE}/${c.slug}/">${esc(c.titulo)}</a>`).join('')}</div>
-</div>
-<div class="ana-f"><img src="/anaoleynick/img/ana-laura-recorte.webp" alt="${esc(cursos[0].instructora.nombre)}" width="506" height="633"></div>
+<section class="bib-hero">
+  <p class="et">Vorka Learn · Biblioteca de cursos</p>
+  <h1>Cursos en video para crecer, <b>a tu ritmo</b></h1>
+  <p class="l">Cursos completos con personas expertas: un video por unidad, material de apoyo, ejercicios y certificado con folio. La primera clase de cada curso es gratis.</p>
+  <form class="busca" role="search" action="${BASE}/">${I.lupa}<label class="sr" for="bq">Buscar cursos</label><input id="bq" name="q" type="search" placeholder="Busca un curso o un tema" autocomplete="off"><button type="submit">Buscar</button></form>
+  <p class="bib-cif"><span><b>${cursos.length}</b> cursos</span><span><b>1</b> cuenta para todos</span><span><b>Clase 1</b> gratis, sin tarjeta</span></p>
+</section>
+${mios.length ? `<section class="sec">${et('Tus cursos')}<div class="mis">${mios.map(c => `<a class="mi" href="${APP}/${c.slug}/">${portada(c)}<span><h3>${esc(c.titulo)}</h3><span class="n">Nivel ${esc(c.niveles[pagados[c.slug].nivel].nombre)} · Seguir en la app ${I.flecha}</span></span></a>`).join('')}</div></section>` : ''}
+<section class="sec" data-bib>${et('Biblioteca')}<h2 class="sec-t">Todos los <b>cursos</b></h2>
+  <div class="chips-f" role="group" aria-label="Filtrar cursos"><button type="button" data-cat="todos" aria-pressed="true">Todos</button>${cats.map(t => `<button type="button" data-cat="${slugCat(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}<button type="button" data-cat="gratis" aria-pressed="false">Empieza gratis</button></div>
+  <div class="bib">${cursos.map(tarjeta).join('')}
+    <div class="bc pronto"><span class="chip gris">Próximamente</span><b>Más cursos en camino</b><p>Cada curso lo da una persona experta, con la misma app, la misma cuenta y el mismo certificado.</p></div></div>
+  <p class="nota" id="bvacio" hidden style="margin-top:12px">No encontramos cursos con esa búsqueda. Prueba con otra palabra o <a href="https://wa.me/528117804869?text=${encodeURIComponent('Hola, busco un curso de ')}">dinos qué te gustaría aprender</a>.</p>
+</section>
+<section class="sec">${et('Cómo funciona')}<h2 class="sec-t">Una cuenta, <b>todos tus cursos</b></h2>
+<div class="pasos">
+  <div class="paso"><h3>Entra con tu correo</h3><p>Te mandamos un código de 6 dígitos. Sin contraseña y sin tarjeta.</p></div>
+  <div class="paso"><h3>Prueba la clase 1 gratis</h3><p>De cualquier curso de la biblioteca, completa y sin pagar nada.</p></div>
+  <div class="paso"><h3>Todo en tu cuenta</h3><p>Cada curso que compras aparece en tu app, con tu avance, tus videos y tu certificado.</p></div>
 </div></section>
-<section class="sec">${et('Cursos')}<h2 class="sec-t">Elige <b>tu curso</b></h2>
-<div class="dos-c">${cursos.map(c => `<a href="${BASE}/${c.slug}/"><div class="card">${portada(c)}
-  <h3>${esc(c.titulo)}</h3><p>${esc(c.subtitulo)}</p>
-  <p>${unidadesDeNivel(c, 'esencial')} unidades · ${horas(c)} de video · desde ${sinMXN(c.niveles.esencial.precio)}</p>
-  <span class="pie"><span class="chip ok">${I.regalo} Clase 1 gratis</span><span>Ver el curso ${I.flecha}</span></span></div></a>`).join('')}</div></section>
-${comoFunciona()}
+<section class="sec"><div class="cta-ens"><div><h3>¿Quieres dar un curso en Vorka Learn?</h3><p>Si tienes un taller o una especialidad, lo convertimos en curso en video con su landing, cobros y certificado.</p></div><a class="btn" href="https://wa.me/528117804869?text=${encodeURIComponent('Hola, me interesa dar un curso en Vorka Learn')}">Platicarlo por WhatsApp</a></div></section>
 </div>`;
-  return landing({ titulo: 'Cursos de imagen personal y masculina en video · Vorka Learn', cuerpo, sesion, vista, canonico: `${BASE}/`,
-    descripcion: 'Cursos en video de Imagen Personal (mujeres) e Imagen Masculina (hombres) con Ana Laura Hernández. La primera clase es gratis, sin tarjeta.' });
+  return landing({ titulo: 'Biblioteca de cursos en video · Vorka Learn', cuerpo, sesion, vista, canonico: `${BASE}/`,
+    descripcion: 'Biblioteca de cursos en video de Vorka Learn: Imagen Personal, Imagen Masculina y más. La primera clase de cada curso es gratis, sin tarjeta.' });
 }
 
 const comoFunciona = c => `<section class="sec">${et('Cómo funciona')}<h2 class="sec-t">Pruébalo gratis, <b>sigue si te gusta</b></h2>
@@ -71,8 +93,9 @@ export function paginaLanding(c, { sesion, inscripcion, venta = false, vista } =
   const tiene = inscripcion?.nivel;
   const unidad = u => `<details class="u${u.lecciones.some(l => l.gratis) ? ' gratis' : ''}">
     <summary><span class="k">${u.n}</span><span><h3>${esc(u.titulo)}</h3><p>${esc(u.resumen)}</p></span>
-    <span class="t">${u.lecciones.length ? `<b>${u.lecciones.length} ${u.lecciones.length === 1 ? 'clase' : 'clases'}</b>~${minutosDe(u)} min` : '<b>Certificación</b>Por grabar'}</span></summary>
-    ${u.lecciones.length ? `<ol>${u.lecciones.map(l => `<li><b style="font-weight:550">${esc(l.titulo)}</b>${l.gratis ? '<span class="chip ok">Gratis</span>' : `<span>${l.min} min</span>`}</li>`).join('')}</ol>` : ''}
+    <span class="t">${u.lecciones.length ? (u.lecciones[0].gratis ? '<b>Video gratis</b>Con tu correo' : '<b>1 video</b>y material') : '<b>Certificación</b>Por grabar'}</span></summary>
+    ${u.temas.length ? `<div class="u-in"><p class="u-k">Qué verás</p><ol>${u.temas.map(t => `<li><b style="font-weight:550">${esc(t)}</b></li>`).join('')}</ol>
+    <p class="u-k">Incluye</p><p class="u-m">${materialesDe(u).map(esc).join(' · ')}</p></div>` : ''}
   </details>`;
   const pagar = k => `${APP}/${c.slug}/pagar/?nivel=${k}`;
   const boton = (k, n) => {
@@ -101,7 +124,7 @@ export function paginaLanding(c, { sesion, inscripcion, venta = false, vista } =
 ${comoFunciona(c)}
 
 <section class="sec" id="temario">${et('Temario')}<h2 class="sec-t">${base.length} unidades, <b>del diagnóstico al proyecto final</b></h2>
-<p class="nota" style="margin:-6px 0 14px">${horas(c)} de video en clases cortas. En Esencial se libera una unidad cada ${diaDeUnidad(2)} días.</p>
+<p class="nota" style="margin:-6px 0 14px">Cada unidad trae un video con ${esc(c.instructora.nombre)}, una lectura de apoyo, un ejercicio práctico y su examen. En Esencial se libera una unidad cada ${diaDeUnidad(2)} días.</p>
 <div class="tem">${base.map(unidad).join('')}</div>
 <details class="mas-u"><summary>${I.medalla} Ver las ${avz.length} unidades avanzadas <small>Solo en Certificación</small></summary>
 <div class="tem">${avz.map(unidad).join('')}</div></details></section>
@@ -129,7 +152,7 @@ ${comoFunciona(c)}
 
 <section class="sec">${et('Certificación')}<h2 class="sec-t">Tres escalones, <b>cada uno verificable</b></h2>
 <div class="cert">
-  <div class="ce">${I.doc}<h3>Constancia de finalización</h3><p>Se emite sola al terminar todas las unidades de tu nivel.</p><p class="req"><b>Requisito:</b> ver todas las clases y sacar 8 o más en cada examen.</p></div>
+  <div class="ce">${I.doc}<h3>Constancia de finalización</h3><p>Se emite sola al terminar todas las unidades de tu nivel.</p><p class="req"><b>Requisito:</b> ver todos los videos y sacar 8 o más en cada examen.</p></div>
   <div class="ce">${I.medalla}<h3>${esc(c.diploma)}, ${esc(c.marca)}</h3><p>${esc(c.instructora.nombre)} o su equipo revisan tu proyecto final: una asesoría real con su carpeta de evidencias.</p><p class="req"><b>Requisito:</b> proyecto final aprobado. Incluido en Profesional.</p></div>
   <div class="ce top">${I.escudo}<h3>Certificación SDES 479</h3><p>Presentas tu carpeta ante un evaluador externo. El nivel Certificación te prepara para esa evaluación.</p><p class="req"><b>Requisito:</b> evaluación aprobada. El costo de la certificación se paga aparte.</p></div>
 </div></section>

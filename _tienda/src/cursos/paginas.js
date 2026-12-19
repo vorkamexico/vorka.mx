@@ -3,7 +3,7 @@
 // y preguntas viven en la landing (landing.js); desde aquí solo se enlaza a ella o al pago.
 import { esc } from '../paginas.js';
 import { pesos } from '../util.js';
-import { listaCursos, leccionGratis, minutosDe, ORDEN_NIVELES } from './catalogo.js';
+import { listaCursos, leccionGratis, materialesDe, ORDEN_NIVELES } from './catalogo.js';
 import { mapaCurso, unidadesDeNivel, diaDeUnidad } from './acceso.js';
 import { BASE, APP, I, documento } from './vista.js';
 import { portada } from './landing.js';
@@ -16,8 +16,19 @@ const rutaGratis = c => rutaClase(c, leccionGratis(c).leccion.id);
 const fechaLarga = s => new Date(`${s}T12:00:00Z`).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const sinMXN = cent => pesos(cent).replace(' MXN', '');
 const et = t => `<p class="et">${esc(t)}</p>`;
-const horas = c => `${Math.round(c.unidades.filter(u => !u.avanzada).reduce((t, u) => t + minutosDe(u), 0) / 6) / 10} h`;
 const pct = a => (a.total ? Math.round(a.abiertas / a.total * 100) : 0);
+
+// Estado corto de una unidad para el temario
+const estU = u => {
+  if (u.estado === 'abierta') return '';
+  if (u.estado === 'por-liberar') return `<small>${I.reloj} ${fechaLarga(u.libera)}</small>`;
+  if (u.estado === 'proximamente') return '<small>Próximamente</small>';
+  if (u.estado === 'gratis') return '<small>Gratis</small>';
+  return `<small>${I.candado}${u.avanzada ? ' Certificación' : ''}</small>`;
+};
+// Una unidad = un video: una fila por unidad
+const filaU = (c, u, actual) => u.lecciones.map(l => `<a class="fu${l.ok ? '' : ' cerrada'}" href="${rutaClase(c, l.id)}"${l.id === actual ? ' aria-current="page"' : ''}>${l.ok ? '<span class="bola"></span>' : I.candado}<span><b>${u.n === 0 ? 'Bienvenida' : `Unidad ${u.n}`}</b>${esc(u.n === 0 ? l.titulo : u.titulo)}</span>${l.gratis ? '<small>Gratis</small>' : estU(u)}</a>`).join('')
+  || `<div class="fu cerrada">${I.candado}<span><b>Unidad ${u.n}</b>${esc(u.titulo)}</span><small>En grabación</small></div>`;
 
 // Avance de una inscripción en un curso
 function avance(c, insc, hoy) {
@@ -31,7 +42,7 @@ function avance(c, insc, hoy) {
 const tarjeta = (c, insc, hoy) => {
   const a = avance(c, insc, hoy);
   const pie = !insc ? `<span>${I.regalo} Clase 1 gratis</span><span>Abrir ${I.flecha}</span>`
-    : `<span>${insc.nivel === 'esencial' && a.m.siguiente ? `Siguiente unidad: ${fechaLarga(a.m.siguiente.libera)}` : insc.nivel ? `${a.abiertas} de ${a.total} clases abiertas` : 'Tu clase gratis te espera'}</span><span>${insc.nivel ? 'Seguir' : 'Ver clase 1'} ${I.flecha}</span>`;
+    : `<span>${insc.nivel === 'esencial' && a.m.siguiente ? `Siguiente unidad: ${fechaLarga(a.m.siguiente.libera)}` : insc.nivel ? `${a.abiertas} de ${a.total} unidades abiertas` : 'Tu clase gratis te espera'}</span><span>${insc.nivel ? 'Seguir' : 'Ver clase 1'} ${I.flecha}</span>`;
   return `<a class="curso" href="${rutaApp(c)}"><span class="img">${portada(c)}</span>
     <span>${insc ? `<span class="chip${insc.nivel ? '' : ' ok'}">${esc(a.nivel)}</span>` : `<span class="chip gris">${esc(c.para)}</span>`}<h3>${esc(c.titulo)}</h3><p>con ${esc(c.instructora.nombre)}</p>
       ${insc?.nivel ? `<span class="barra"><span style="width:${pct(a)}%"></span></span>` : ''}
@@ -68,7 +79,7 @@ export function paginaInicio({ sesion, inscripcionDe = () => null, hoy, vista } 
     <span class="chip">${esc(mios[0].titulo)} · ${esc(ultimo.nivel)}</span>
     <b style="font-size:19px;letter-spacing:-.02em">Sigue con: ${esc(ultimo.sigue.titulo)}</b>
     <span class="barra"><span style="width:${pct(ultimo)}%"></span></span>
-    <span class="nota">${ultimo.abiertas} de ${ultimo.total} clases abiertas</span>
+    <span class="nota">${ultimo.abiertas} de ${ultimo.total} unidades abiertas</span>
     <span class="btn mo chico" style="justify-self:start">${I.play} Continuar</span></a>` : ''}
   ${mios.length ? `<section class="sec">${et('Tus cursos')}<div class="lista">${mios.map(c => tarjeta(c, inscripcionDe(c), hoy)).join('')}</div></section>` : ''}
   ${otros.length ? `<section class="sec">${et(mios.length ? 'También puedes empezar gratis' : 'Tus clases gratis')}<div class="vids">${otros.map(claseGratis).join('')}</div></section>` : ''}
@@ -82,7 +93,7 @@ export function paginaCursos({ sesion, inscripcionDe = () => null, hoy, vista } 
     const insc = sesion ? inscripcionDe(c) : null, a = avance(c, insc, hoy);
     return `<article class="ficha">${portada(c, true)}
       <div class="ficha-c"><h2>${esc(c.titulo)}</h2><p>${esc(c.subtitulo)}</p>
-      <ul class="datos"><li><b>${unidadesDeNivel(c, 'esencial')}</b>unidades</li><li><b>${a.total || c.unidades.reduce((t, u) => t + u.lecciones.length, 0)}</b>clases</li><li><b>${horas(c)}</b>de video</li></ul>
+      <ul class="datos"><li><b>${unidadesDeNivel(c, 'esencial')}</b>unidades</li><li><b>1</b>video por unidad</li><li><b>${I.doc.replace('<svg', '<svg width="20" height="20"')}</b>certificado</li></ul>
       ${insc?.nivel ? `<span class="chip">Tu nivel: ${esc(a.nivel)}</span><span class="barra" style="margin-top:10px"><span style="width:${pct(a)}%"></span></span>` : ''}
       <div class="bts"><a class="btn mo chico" href="${rutaApp(c)}">${insc?.nivel ? `${I.play} Seguir` : 'Abrir el curso'}</a><a class="btn2" href="${rutaLanding(c)}">Temario y niveles</a></div></div></article>`;
   };
@@ -112,28 +123,18 @@ function desbloquear(c, insc, venta) {
 export function paginaCursoApp(c, { sesion, inscripcion, hoy, vista, venta = false } = {}) {
   const a = avance(c, inscripcion, hoy);
   const n = inscripcion?.nivel ? c.niveles[inscripcion.nivel] : null;
-  const est = u => {
-    if (u.estado === 'abierta') return '';
-    if (u.estado === 'por-liberar') return `<small>${I.reloj} ${fechaLarga(u.libera)}</small>`;
-    if (u.estado === 'proximamente') return '<small>Próximamente</small>';
-    if (u.estado === 'gratis') return '<small>1 gratis</small>';
-    return `<small>${I.candado}${u.avanzada ? ' Certificación' : ''}</small>`;
-  };
-  const temario = a.m.unidades.filter(u => u.lecciones.length || inscripcion?.nivel === 'certificacion').map(u => `<div class="ul"><h3><span>${u.n} · ${esc(u.titulo)}</span>${est(u)}</h3>
-    ${u.lecciones.map(l => `<a href="${rutaClase(c, l.id)}"${l.ok ? '' : ' class="cerrada"'}>${l.ok ? '<span class="bola"></span>' : I.candado}<span>${esc(l.titulo)}</span><small>${l.gratis ? 'Gratis' : `${l.min} min`}</small></a>`).join('')}
-    ${u.lecciones.length ? '' : '<p class="nota" style="padding:4px 8px">En grabación.</p>'}
-  </div>`).join('');
+  const temario = a.m.unidades.filter(u => u.lecciones.length || inscripcion?.nivel === 'certificacion').map(u => filaU(c, u)).join('');
   const cuerpo = `<div class="entra">
   <a class="volver" href="${APP}/">${I.atras} Inicio</a>
   ${portada(c, true)}
   <div class="card" style="display:grid;gap:10px;margin-top:12px">
     <span class="chip${n ? '' : ' ok'}" style="justify-self:start">${esc(a.nivel)}</span>
     <span class="barra"><span style="width:${pct(a)}%"></span></span>
-    <span class="nota">${a.abiertas} de ${a.total} clases abiertas${inscripcion?.nivel === 'esencial' && a.m.siguiente ? ` · siguiente unidad el ${fechaLarga(a.m.siguiente.libera)}` : ''}</span>
+    <span class="nota">${a.abiertas} de ${a.total} unidades abiertas${inscripcion?.nivel === 'esencial' && a.m.siguiente ? ` · siguiente unidad el ${fechaLarga(a.m.siguiente.libera)}` : ''}</span>
     <a class="btn mo" href="${sesion ? rutaClase(c, a.sigue.id) : rutaGratis(c)}">${I.play} ${n ? 'Continuar' : 'Ver la clase 1 gratis'}</a>
   </div>
   ${sesion ? desbloquear(c, inscripcion, venta) : ''}
-  <section class="sec">${et('Temario')}<div class="card" style="padding:6px 14px 10px">${temario}</div></section>
+  <section class="sec">${et('Temario')}<div class="card temas-u">${temario}</div></section>
   <section class="sec">${et('Tu curso')}<div class="card">
     ${n ? `<div class="fila"><div><b>Tu nivel: ${esc(n.nombre)}</b><span>${n.incluye.map(esc).join(' · ')}</span></div></div>` : ''}
     <div class="fila"><div><b>${esc(c.instructora.nombre)}</b><span>${esc(c.instructora.cargo)}</span></div><img src="${c.instructora.foto}" alt="" width="48" height="48" style="border-radius:14px;object-fit:cover;object-position:top"></div>
@@ -149,7 +150,7 @@ export function paginaCursoApp(c, { sesion, inscripcion, hoy, vista, venta = fal
 function pantalla(c, l, ver, insc) {
   if (ver.ok) {
     if (l.video) return `<div class="pant" data-video="${esc(l.video)}"><span class="ic">${I.play}</span></div>`;
-    return `<div class="pant"><div><span class="ic">${I.cam}</span><b>Video en grabación</b><p>Aquí va el video de esta clase en cuanto ${esc(c.instructora.nombre)} lo grabe. Ya tienes acceso.</p></div></div>`;
+    return `<div class="pant"><div><span class="ic">${I.cam}</span><b>Video en grabación</b><p>Aquí va el video de esta unidad en cuanto ${esc(c.instructora.nombre)} lo grabe. Ya tienes acceso.</p></div></div>`;
   }
   if (ver.motivo === 'cuenta') return `<div class="pant gratis"><div>
     <span class="chip ok">${I.regalo} Clase gratis</span>
@@ -169,21 +170,12 @@ function pantalla(c, l, ver, insc) {
 }
 
 function lado(c, a, actual, insc) {
-  const est = u => {
-    if (u.estado === 'abierta') return '';
-    if (u.estado === 'por-liberar') return `<small>${I.reloj} ${fechaLarga(u.libera)}</small>`;
-    if (u.estado === 'proximamente') return '<small>Próximamente</small>';
-    if (u.estado === 'gratis') return '<small>1 gratis</small>';
-    return `<small>${I.candado}${u.avanzada ? ' Certificación' : ''}</small>`;
-  };
   const nivel = insc?.nivel ? c.niveles[insc.nivel].nombre : insc ? 'Cuenta gratis' : 'Sin cuenta';
   return `<aside class="lado" aria-label="Temario">
   <h2>${esc(c.titulo)}</h2>
-  <p class="av">${esc(nivel)} · ${a.abiertas} de ${a.total} clases disponibles</p>
+  <p class="av">${esc(nivel)} · ${a.abiertas} de ${a.total} unidades disponibles</p>
   <div class="barra"><span style="width:${pct(a)}%"></span></div>
-  ${a.m.unidades.filter(u => u.lecciones.length).map(u => `<div class="ul"><h3><span>${u.n} · ${esc(u.titulo)}</span>${est(u)}</h3>
-    ${u.lecciones.map(l => `<a href="${rutaClase(c, l.id)}"${l.id === actual ? ' aria-current="page"' : ''}${l.ok ? '' : ' class="cerrada"'}>${l.ok ? '<span class="bola"></span>' : I.candado}<span>${esc(l.titulo)}</span><small>${l.gratis ? 'Gratis' : `${l.min} min`}</small></a>`).join('')}
-  </div>`).join('')}
+  <div class="temas-u">${a.m.unidades.filter(u => u.lecciones.length).map(u => filaU(c, u, actual)).join('')}</div>
   ${insc?.nivel === 'esencial' && a.m.siguiente ? `<div class="subir"><b>Siguiente unidad: ${fechaLarga(a.m.siguiente.libera)}</b>${esc(a.m.siguiente.titulo)}. Con Profesional se abre todo hoy.<a class="btn2" href="${rutaApp(c)}#desbloquear">Subir de nivel</a></div>` : ''}
   ${!insc?.nivel ? `<div class="subir"><b>${insc ? 'Desbloquea el curso' : 'La clase 1 es gratis'}</b>${insc ? `Desde ${sinMXN(c.niveles.esencial.precio)}, o a 3 o 6 meses con tarjeta de crédito.` : 'Entra con tu correo, sin tarjeta, y vela completa.'}<a class="btn2" href="${insc ? `${rutaApp(c)}#desbloquear` : `${APP}/entrar/?sigue=${encodeURIComponent(rutaGratis(c))}`}">${insc ? 'Ver niveles' : 'Entrar gratis'}</a></div>` : ''}
 </aside>`;
@@ -199,7 +191,9 @@ export function paginaClase(c, unidad, leccion, { sesion, inscripcion, hoy, vist
     <a class="volver" href="${rutaApp(c)}">${I.atras} ${esc(c.titulo)}</a>
     ${pantalla(c, l, l, inscripcion)}
     <h1>${esc(l.titulo)}</h1>
-    <p class="meta">Unidad ${u.n} · ${esc(u.titulo)} · ${l.min} min${l.gratis ? ' · Clase gratis' : ''}</p>
+    <p class="meta">${u.n === 0 ? 'Bienvenida' : `Unidad ${u.n}`} · Video con ${esc(c.instructora.nombre)}${l.gratis ? ' · Gratis' : ''}</p>
+    ${u.temas?.length ? `<div class="card info-u"><div><p class="et">Qué verás</p><ul>${u.temas.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+    <div><p class="et">Material de la unidad</p><ul class="mat">${materialesDe(u).slice(1).map(t => `<li>${I.doc}<span>${esc(t)}</span><small>En preparación</small></li>`).join('')}</ul></div></div>` : ''}
     <div class="navc">
       ${ant ? `<a class="btn2" href="${rutaClase(c, ant.id)}">${I.atras} Anterior</a>` : '<span></span>'}
       ${sig ? `<a class="btn chico" href="${rutaClase(c, sig.id)}">Siguiente ${I.flecha}</a>` : ''}
