@@ -11,7 +11,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tarjeta as t  # noqa: E402
@@ -22,6 +22,7 @@ from build import tono as tono_de  # noqa: E402  mismo color por categoría que 
 def portada(foto, titulo, categoria, municipio='Celaya', tono=None):
     viejo = (t.W, t.H, t.S)
     t.W, t.H, t.S = 1200, 675, 4          # se diseña a 1200 × 675 (16:9) al cuádruple y se baja a 1600 × 900
+    foto = ImageOps.fit(foto.convert('RGB'), (1600, 900), Image.LANCZOS, centering=(0.5, 0.45))   # fotos verticales: el centro, no la parte de abajo
     try:
         return t.tarjeta(foto, titulo, categoria, municipio, tono or tono_de(categoria), desde=0,
                          salida=(1600, 900))
