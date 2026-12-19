@@ -151,8 +151,24 @@ def tarjeta(foto, titulo, categoria, municipio='Celaya', tono='purple', desde=DE
     d.rounded_rectangle([xe, yf + 2 * S, xe + (be[2] - be[0]) + 2 * pe, yf + hf - 2 * S], radius=9 * S, fill=color + (255,))
     d.text((xe + pe - be[0], yf + (hf - (be[3] - be[1])) // 2 - be[1]), te, font=fe, fill=(255, 255, 255))
 
+    # Sombra suave debajo del texto (Brandon, 19 dic 2026: «para que se lea bien, no tan fuerte»): el texto se dibuja
+    # en una máscara, se difumina y se pone en negro al 55 % un poco abajo; luego va el texto encima.
+    sombra = Image.new('L', base.size, 0)
+    ds = ImageDraw.Draw(sombra)
+    ys = y
     for linea in lc:
-        d.text((M * S + 3 * S, y + 3 * S), linea, font=fc, fill=(0, 0, 0, 90))   # sombra leve, se lee sobre cualquier foto
+        ds.text((M * S, ys + 4 * S), linea, font=fc, fill=255)
+        ys += salto
+    if lr:
+        ds.text((M * S, ys + 6 * S + 3 * S), lr, font=fr, fill=255)
+    ds.text((xm, yf + (hf - (bm[3] - bm[1])) // 2 - bm[1] + 3 * S), tm, font=fm, fill=255)
+    sombra = sombra.filter(ImageFilter.GaussianBlur(9 * S)).point(lambda v: int(v * 0.55))
+    base.paste((0, 0, 0), (0, 0), sombra)
+    d = ImageDraw.Draw(base, 'RGBA')
+    d.rounded_rectangle([xe, yf + 2 * S, xe + (be[2] - be[0]) + 2 * pe, yf + hf - 2 * S], radius=9 * S, fill=color + (255,))
+    d.text((xe + pe - be[0], yf + (hf - (be[3] - be[1])) // 2 - be[1]), te, font=fe, fill=(255, 255, 255))
+    d.text((xm, yf + (hf - (bm[3] - bm[1])) // 2 - bm[1]), tm, font=fm, fill=(255, 255, 255))
+    for linea in lc:
         d.text((M * S, y), linea, font=fc, fill=(255, 255, 255))
         y += salto
     if lr:
