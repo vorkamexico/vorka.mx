@@ -296,7 +296,7 @@ describe('pagar un nivel dentro de la app', () => {
   it('con la venta cerrada, los niveles invitan a la clase gratis y pagar dice que abre pronto', async () => {
     const h = await (await pedir('/learn/cursos/imagen/')).text();
     expect(h).not.toContain('/pagar/?nivel=');
-    expect(h).toContain('generación de fundadores');
+    expect(h).toContain('abre pronto');
     const r = await pedir('/learn/cursos/app/imagen/pagar/?nivel=profesional');
     expect(await r.text()).toContain('abre pronto');
   });

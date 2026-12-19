@@ -11,6 +11,8 @@ export const APP = `${BASE}/app`;
 export const ICONO = '/assets/learn/cursos/app';
 
 const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+// Marca de Oleynick by Ana Laura: cuadro con círculo y trazo en V (vectorizado de sus productos; se cambia por el archivo original cuando lo tengamos)
+export const LOGO_OC = '<svg class="logo-oc" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="2" y="2" width="96" height="96" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="8"/><path d="M24 34 L40 76 L72 14" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 export const I = {
   lupa: ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
   inicio: ic('<path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6h-6v6H4.5a1 1 0 0 1-1-1Z"/>'),
@@ -307,6 +309,124 @@ svg{flex:none}
 .dos-c .card{display:grid;gap:12px;padding:12px 12px 18px}.dos-c .card .port{min-height:200px}
 .dos-c h3{font-size:20px;font-weight:800;letter-spacing:-.03em;padding:0 6px}.dos-c p{font-size:14.5px;color:var(--fg2);padding:0 6px}
 .dos-c .pie{display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:14px;font-weight:700}.dos-c .pie svg{width:18px;height:18px}
+/* ===== páginas públicas de cursos: editorial, marca de Ana Laura (siempre en claro) ===== */
+body.lnd{--bg:#FBF9F7;--card:#fff;--s2:#F6F1EC;--s3:#EDE6DF;--fg:#171515;--fg2:#5E5754;--fg3:#8F8784;--line:#E6E0DB;--line2:#D6CEC8;--tabs:rgba(251,249,247,.86);color-scheme:light;
+  --rosa:#9C3656;--oro2:#B08A5B;font-family:Jost,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--fg)}
+body.lnd .marca-w b{font-family:Inter,system-ui,sans-serif}
+.logo-oc{width:1em;height:1em;flex:none}
+.sobre{font-size:12px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--fg3)}
+.h2e{font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.015em;margin-top:12px}
+.h2e em,.lb-h h1 em,.ch h1 em{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-style:italic;font-weight:600;color:var(--rosa);font-size:1.1em;letter-spacing:0}
+.h2e a{color:inherit;text-decoration:none}
+.txt{font-size:17px;line-height:1.65;color:var(--fg2);margin-top:14px}
+.bts-r{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.br,.br2{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:0;font-family:Jost,sans-serif;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--fg);transition:background .2s,color .2s}
+.br{background:var(--fg);color:var(--bg)}.br:hover{background:var(--rosa);border-color:var(--rosa)}
+.br2{background:transparent;color:var(--fg)}.br2:hover{background:var(--fg);color:var(--bg)}
+.lnk{display:inline-block;margin-top:22px;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--fg);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+.sec-e{padding:clamp(72px,9vw,128px) 0}.sec-e.crema{background:var(--s2)}
+/* portada: marca */
+.port .oc{display:flex;align-items:center;gap:9px}.port .oc::before{display:none}.port .oc .logo-oc{width:20px;height:20px}
+/* hero de la biblioteca */
+.lb-h{display:grid;grid-template-columns:minmax(0,1fr);background:var(--s2);border-bottom:1px solid var(--line);overflow:hidden}
+.lb-t{padding:clamp(56px,8vw,112px) clamp(18px,4vw,40px) 40px;max-width:640px}
+.lb-h h1{font-weight:400;font-size:clamp(46px,6.4vw,92px);line-height:.96;letter-spacing:-.025em;margin-top:22px}
+.lb-h h1 em{display:block}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--fg2);margin-top:24px;max-width:520px}
+.elige{margin-top:40px;border-top:1px solid var(--line2)}
+.elige a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px;padding:20px 0;border-bottom:1px solid var(--line2);text-decoration:none;color:var(--fg)}
+.elige span{grid-column:1;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--fg3)}.elige b{grid-column:1;font-weight:400;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.01em}
+.elige svg{grid-column:2;grid-row:1/3;width:24px;height:24px;transition:transform .25s}.elige a:hover svg{transform:translateX(6px)}.elige a:hover b{color:var(--rosa)}
+.lb-f{position:relative;min-height:420px}
+.lb-f::before{content:"";position:absolute;left:50%;bottom:-16%;translate:-50% 0;width:min(92%,560px);aspect-ratio:1;border-radius:50%;background:var(--rosa);opacity:.14}
+.lb-f img{position:absolute;left:50%;bottom:0;translate:-50% 0;height:100%;width:auto;max-width:none}
+@media (min-width:960px){.lb-h{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lb-t{justify-self:end;padding-right:56px;padding-bottom:96px}.lb-f{min-height:auto}}
+.tuyos{background:var(--fg);color:var(--bg);font-size:15px;padding:14px 0}.tuyos a{color:inherit}
+/* renglón de curso */
+.cr{display:grid;gap:32px;align-items:center}.cr+.cr{margin-top:clamp(64px,8vw,112px);padding-top:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
+@media (max-width:640px){.cr-f .port b{font-size:30px!important}.cr-f .port::after{background-position:right -18% bottom}}
+.cr-f{display:block;text-decoration:none;color:inherit}.cr-f .port{border-radius:0;min-height:clamp(300px,34vw,440px)}.cr-f .port b{font-size:clamp(34px,3.8vw,52px);max-width:52%}
+.cr-s{font-size:18px;line-height:1.6;color:var(--fg2);margin-top:16px;max-width:520px}
+.cr-u{margin-top:22px;font-size:15.5px;line-height:1.7;max-width:540px}.cr-u span{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.cr-m{margin-top:18px;font-size:15.5px;color:var(--fg2);max-width:540px}.cr-m b{color:var(--fg);font-weight:500}
+@media (min-width:900px){.cr{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:72px}.cr.inv .cr-f{order:2}}
+/* quién enseña */
+.ana-b{display:grid;gap:40px;align-items:center}.ana-b>img{width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;object-position:center 18%}
+@media (min-width:900px){.ana-b{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px}}
+.cargo-e{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg3);margin-top:12px}
+.bio-e{font-size:18px;line-height:1.65;margin-top:22px;max-width:600px}
+.hechos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:30px 0 0;border-top:1px solid var(--line2)}
+.hechos div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line2)}.hechos dt{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:38px;line-height:1;color:var(--rosa)}.hechos dd{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--fg2)}
+@media (min-width:700px){.hechos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* preguntas */
+.faq-e{display:grid;gap:36px}@media (min-width:900px){.faq-e{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:72px}}
+.faq-e details{border-bottom:1px solid var(--line2)}.faq-e details:first-child{border-top:1px solid var(--line2)}
+.faq-e summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font-size:18px;font-weight:400}
+.faq-e summary::-webkit-details-marker{display:none}.faq-e summary::after{content:"+";font-weight:300;font-size:26px;line-height:.8;color:var(--fg3)}.faq-e details[open] summary::after{content:"–"}
+.faq-e details p{padding:0 48px 22px 0;color:var(--fg2);line-height:1.65;font-size:16px}
+/* hero de un curso */
+.ch{display:grid;grid-template-columns:minmax(0,1fr);background:var(--s2);color:var(--fg);overflow:hidden;border-bottom:1px solid var(--line)}
+.ch.osc{background:#171515;color:#F6F1EC;--rosa:#C9A27A;--fg2:#C4BAB3;--fg3:#948A84;--line2:#3A3433}
+.ch-t{padding:clamp(48px,7vw,104px) clamp(18px,4vw,40px) 36px;max-width:660px}
+.marca-oc{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.3em;text-transform:uppercase}.marca-oc .logo-oc{width:34px;height:34px}
+.ch .sobre{margin-top:34px}
+.ch h1{font-weight:400;font-size:clamp(54px,7.4vw,108px);line-height:.92;letter-spacing:-.025em;margin-top:14px}.ch h1 em{display:block}
+.ch .lead{color:var(--fg2)}
+.precio-h{margin-top:22px;font-size:16px;color:var(--fg2)}.precio-h b{color:inherit;font-weight:500}.ch .precio-h b{color:var(--fg)}.ch.osc .precio-h b{color:#F6F1EC}
+.ch.osc .br{background:#F6F1EC;color:#171515;border-color:#F6F1EC}.ch.osc .br2{color:#F6F1EC;border-color:#F6F1EC}.ch.osc .br2:hover{background:#F6F1EC;color:#171515}
+.mini-h{margin-top:14px;font-size:14px;color:var(--fg3)}
+.ch-f{position:relative;min-height:440px}
+.ch-f::before{content:"";position:absolute;left:50%;bottom:-18%;translate:-50% 0;width:min(90%,580px);aspect-ratio:1;border-radius:50%;background:var(--rosa);opacity:.16}
+.ch-f img{position:absolute;left:50%;bottom:0;translate:-50% 0;height:100%;width:auto;max-width:none}
+.ch-clase{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;background:var(--bg);color:#171515;text-decoration:none;font-size:15px;line-height:1.3;box-shadow:0 24px 48px -28px rgba(0,0,0,.5)}
+.ch-clase .pl{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--rosa);color:#fff}.ch-clase .pl svg{width:18px;height:18px;margin-left:2px}
+.ch-clase small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8F8784}
+@media (min-width:960px){.ch{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.ch-t{justify-self:end;padding-right:40px;padding-bottom:96px}.ch-f{min-height:auto}.ch-clase{left:auto;right:40px;bottom:40px;max-width:320px}}
+/* cita */
+.cita-e{padding:clamp(64px,8vw,112px) 0;border-bottom:1px solid var(--line);text-align:center}
+.cita-e blockquote{margin:0 auto;max-width:920px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(30px,3.8vw,50px);line-height:1.15}
+.cita-e blockquote::before{content:"“"}.cita-e blockquote::after{content:"”"}
+.cita-e p{margin-top:22px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--fg3)}
+/* tres columnas con líneas */
+.tres{display:grid;margin-top:40px;border-top:1px solid var(--line2)}
+.tres div{padding:26px 0;border-bottom:1px solid var(--line2)}.tres b{display:block;font-weight:500;font-size:20px;line-height:1.3}.tres p{margin-top:8px;color:var(--fg2);line-height:1.6}
+@media (min-width:900px){.tres{grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line2)}.tres div{border-bottom:0;padding:30px 32px 30px 0}.tres div+div{border-left:1px solid var(--line2);padding-left:32px}}
+.otro{margin-top:28px;font-size:16px;color:var(--fg2)}.otro a{color:var(--fg)}
+/* temario */
+.dos-e{display:grid;gap:40px}@media (min-width:960px){.dos-e{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px}.pega{position:sticky;top:110px;align-self:start}}
+.tem-e{border-top:1px solid var(--line2)}
+.ue{border-bottom:1px solid var(--line2)}
+.ue summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 0}
+.ue summary::-webkit-details-marker{display:none}
+.ue .k{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:24px;color:var(--rosa)}
+.ue .ut b{display:block;font-weight:500;font-size:19px}.ue .ut small{display:block;font-size:14.5px;color:var(--fg2);margin-top:2px}
+.ue .t{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg3);white-space:nowrap}.ue.gratis .t{color:var(--rosa)}
+.ue-in{padding:0 0 22px 60px;font-size:15.5px;line-height:1.7}.ue-m{color:var(--fg3);font-size:14.5px;margin-top:6px}
+.mas-e{margin-top:20px}.mas-e>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:18px 0;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.mas-e>summary::-webkit-details-marker{display:none}.mas-e>summary small{letter-spacing:.1em;color:var(--fg3);text-transform:none;font-size:14px}
+/* niveles */
+.nv-e{display:grid;gap:0;margin-top:44px;border:1px solid var(--line2);background:var(--bg)}
+.nv-e>div{display:flex;flex-direction:column;padding:32px 28px}.nv-e>div+div{border-top:1px solid var(--line2)}
+@media (min-width:960px){.nv-e{grid-template-columns:repeat(3,minmax(0,1fr))}.nv-e>div+div{border-top:0;border-left:1px solid var(--line2)}}
+.nv-e .dest{background:#171515;color:#F6F1EC;--fg2:#C4BAB3;--fg3:#948A84}
+.nv-e .nom{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--rosa)}.nv-e .dest .nom{color:#C9A27A}
+.nv-e .pr{font-size:48px;font-weight:400;letter-spacing:-.02em;margin-top:14px;line-height:1}.nv-e .pr small{font-size:14px;color:var(--fg3);letter-spacing:.1em}
+.nv-e .sub{margin-top:10px;font-size:14.5px;color:var(--fg2)}.nv-e .sub b{color:var(--rosa);font-weight:500}
+.nv-e ul{margin:24px 0 0;display:grid;gap:10px;font-size:15.5px;line-height:1.45}.nv-e li{padding-left:18px;position:relative}.nv-e li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:currentColor}
+.nv-e .para{margin-top:auto;padding-top:26px;font-size:14.5px;color:var(--fg2)}
+.nv-e .br,.nv-e .br2{margin-top:18px;width:100%}.nv-e .dest .br{background:#F6F1EC;color:#171515;border-color:#F6F1EC}.nv-e .dest .br2{color:#F6F1EC;border-color:#F6F1EC}
+.incl{margin-top:18px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg3)}
+.letra{margin-top:16px;font-size:14px;color:var(--fg2);max-width:760px}.letra+.letra{margin-top:6px}
+/* final */
+.fin-e{padding:clamp(72px,9vw,128px) 0;text-align:center;border-top:1px solid var(--line)}.fin-e .bts-r{justify-content:center}.fin-e .txt{max-width:560px;margin-left:auto;margin-right:auto}
+.fin-e.osc{background:#171515;color:#F6F1EC;--rosa:#C9A27A;--fg2:#C4BAB3;--fg3:#948A84}.fin-e.osc .br{background:#F6F1EC;color:#171515;border-color:#F6F1EC}.fin-e.osc .br2{color:#F6F1EC;border-color:#F6F1EC}
+/* curso masculino: bandas crema en tinta */
+.sec-e.crema.osc{background:#1E1A19;color:#F6F1EC;--rosa:#C9A27A;--fg2:#C4BAB3;--fg3:#948A84;--line2:#3A3433;--bg:#171515}
+.sec-e.crema.osc .br{background:#F6F1EC;color:#171515;border-color:#F6F1EC}.sec-e.crema.osc .br2{color:#F6F1EC;border-color:#F6F1EC}
+.cita-e.osc{background:#171515;color:#F6F1EC;--fg3:#948A84}
+.fija-e{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,4vw,24px) calc(10px + env(safe-area-inset-bottom));background:#171515;color:#F6F1EC;font-size:14.5px}
+.fija-e small{display:block;font-size:12.5px;color:#C4BAB3}.fija-e .br{min-height:44px;background:#F6F1EC;color:#171515;border-color:#F6F1EC}
+@media (min-width:960px){.fija-e{display:none}}
 /* ===== sitio público (biblioteca y landings): encabezado, pie y secciones a todo lo ancho ===== */
 .w{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .cab-w{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.5) blur(16px);-webkit-backdrop-filter:saturate(1.5) blur(16px);border-bottom:1px solid var(--line)}
@@ -628,7 +748,7 @@ ${pieWeb()}
 }
 
 // Encabezado y pie de las páginas públicas (biblioteca y landing de cada curso): un sitio web, no la app.
-const NAV_WEB = [['Biblioteca', `${BASE}/#biblioteca`], ['Instructores', `${BASE}/#instructores`], ['Cómo funciona', `${BASE}/#como`], ['Enseña en Vorka', `${BASE}/#ensenar`]];
+const NAV_WEB = [['Cursos', `${BASE}/#cursos`], ['Ana Laura', `${BASE}/#ana`], ['Preguntas', `${BASE}/#preguntas`]];
 function cabWeb(sesion) {
   const acc = sesion ? `<a class="w-btn" href="${APP}/">Mis cursos</a>` : `<a class="w-ln" href="${APP}/entrar/">Entrar</a><a class="w-btn" href="${APP}/entrar/">Empieza gratis</a>`;
   return `<header class="cab-w"><div class="w">
@@ -642,10 +762,10 @@ function pieWeb() {
   const col = (t, ls) => `<div><h2>${t}</h2><ul>${ls.map(([x, h]) => `<li><a href="${h}">${x}</a></li>`).join('')}</ul></div>`;
   return `<footer class="pie-w"><div class="w pie-w-g">
   <div class="pie-w-m"><a class="marca-w" href="${BASE}/"><img src="${ICONO}/icono-192.png" alt="" width="32" height="32"><span><b>Vorka Learn</b><small>Cursos</small></span></a>
-    <p>Cursos en video con personas expertas, hechos por Vorka México. La clase 1 de cada curso es gratis.</p></div>
+    <p>Cursos en video con personas expertas, hechos por Vorka México. La clase 1 de cada curso es gratis.</p><p>Dudas: <a href="https://wa.me/528117804869">WhatsApp</a></p></div>
   ${col('Cursos', listaCursos().map(c => [c.titulo, `${BASE}/${c.slug}/`]))}
   ${col('Tu cuenta', [['Entrar', `${APP}/entrar/`], ['Mis cursos', `${APP}/`], ['Perfil', `${APP}/perfil/`]])}
-  ${col('Vorka', [['Vorka Learn', '/learn/'], ['vorka.mx', '/'], ['Términos', '/legal/terminos/'], ['Privacidad', '/privacidad/'], ['WhatsApp', 'https://wa.me/528117804869']])}
+  ${col('Vorka', [['Vorka Learn', '/learn/'], ['vorka.mx', '/'], ['Términos', '/legal/terminos/'], ['Privacidad', '/privacidad/'], ['¿Quieres dar un curso?', `https://wa.me/528117804869?text=${encodeURIComponent('Hola, me interesa dar un curso en Vorka Learn')}`]])}
   </div><div class="w pie-w-b"><span>© ${new Date().getFullYear()} Vorka México</span><span>Pagos con Stripe: tarjeta, OXXO o a meses</span></div></footer>`;
 }
 

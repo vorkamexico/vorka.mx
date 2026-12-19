@@ -2,7 +2,7 @@
 //   <slug>/pagar/?nivel=…   elegir de contado (tarjeta u OXXO) o a meses (tarjeta de crédito, 3 o 6), nombre y términos
 //   POST <slug>/pagar/      crea la orden de la tienda (crearOrden) y manda a Stripe; Stripe regresa a la app
 //   <slug>/listo/?order=…   confirmación dentro de la app (pagado · OXXO pendiente · confirmando)
-// La venta se abre con CURSOS_VENTA=1 (hoy solo en pruebas). Sin ella, las pantallas dicen que la inscripción abre pronto.
+// La venta se abre con CURSOS_VENTA=1 (abierta en producción desde dic-2026, como preventa). Sin ella, las pantallas dicen que la inscripción abre pronto.
 import { esc } from '../paginas.js';
 import { pesos, sha256, correoOculto } from '../util.js';
 import { crearOrden, aplicarPago, guardarSesion, registrarAnalitica, dentroDelLimite } from '../modelo.js';
@@ -11,6 +11,7 @@ import { precioMeses, productoSlug, ORDEN_NIVELES, MESES, leccionGratis } from '
 import { BASE, APP, I, documento } from './vista.js';
 import { mismoOrigen, redirige } from './cuenta.js';
 import { ordenDeCurso } from './inscripciones.js';
+import { PREVENTA } from './landing.js';
 
 export const ventaAbierta = env => env?.CURSOS_VENTA === '1';
 const sinMXN = cent => pesos(cent).replace(' MXN', '');
@@ -35,7 +36,7 @@ export function paginaPagar(env, c, url, { sesion, nivelActual, vista, error = '
   if (!c.niveles[nivel]) return redirige(`${rutaLanding(c)}#niveles`);
   const n = c.niveles[nivel];
   if (!ventaAbierta(env)) return pantalla(c, 'Inscripción', `<p class="et">Inscripción</p><h1 class="pag-t">La inscripción <b>abre pronto</b></h1>
-    <p class="pag-s">Abrimos con la generación de fundadores (${c.fundadoras.descuento} % de descuento para los primeros ${c.fundadoras.lugares} lugares). Te avisamos a tu correo. Mientras, la clase 1 ya es tuya gratis.</p>
+    <p class="pag-s">Te avisamos a tu correo en cuanto abra. Mientras, la clase 1 ya es tuya gratis.</p>
     <a class="btn mo" href="${APP}/${c.slug}/clase/${leccionGratis(c).leccion.id}/">Ver la clase 1 gratis ${I.flecha}</a>`, { sesion, vista });
   if (!sesion) return redirige(`${APP}/entrar/?sigue=${encodeURIComponent(`${url.pathname}${url.search}`)}`);
   const ya = ORDEN_NIVELES.indexOf(nivelActual), quiere = ORDEN_NIVELES.indexOf(nivel);
@@ -52,6 +53,7 @@ export function paginaPagar(env, c, url, { sesion, nivelActual, vista, error = '
   <p class="et">Inscripción · ${esc(c.titulo)}</p>
   <h1 class="pag-t">Nivel <b>${esc(n.nombre)}</b></h1>
   <p class="pag-s">${unidadesTexto(c, nivel)}. ${c.acceso_meses} meses de acceso desde hoy.${n.nota ? ` <b>${esc(n.nota)}.</b>` : ''}</p>
+  <p class="nota" style="border-left:3px solid var(--mo,#9C3656);padding-left:12px">${esc(PREVENTA(c))}</p>
   ${cancelado ? '<p class="err" role="status" style="background:var(--oro-s);color:var(--oro-t)">No se hizo ningún cargo. Puedes intentarlo de nuevo cuando quieras.</p>' : ''}
   ${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}
   <form method="post" class="card solo-f" style="gap:16px">
@@ -67,7 +69,7 @@ export function paginaPagar(env, c, url, { sesion, nivelActual, vista, error = '
     <p class="nota">Tu inscripción queda ligada a <b>${esc(correoOculto(sesion))}</b>, el correo con el que entraste.</p>
     <label class="acepto"><input type="checkbox" name="terminos" value="1" required> <span>Acepto los <a class="liga" href="/legal/terminos/" target="_blank" rel="noopener">términos</a> y el <a class="liga" href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a>.</span></label>
     <button class="btn mo ancho" type="submit">Ir a pagar ${I.flecha}</button>
-    <p class="nota" style="text-align:center">Pago seguro con Stripe. Al terminar regresas aquí y tu curso se abre solo.</p>
+    <p class="nota" style="text-align:center">Pago seguro con Stripe. Al terminar regresas aquí y tu nivel queda activo en tu cuenta.</p>
   </form>`, { sesion, vista });
 }
 
