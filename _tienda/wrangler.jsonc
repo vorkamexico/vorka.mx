@@ -65,6 +65,8 @@
     // Píxel de Meta + API de conversiones (src/meta.js). Vacío = apagado. Encender: el ID del píxel aquí y el secreto
     // META_CAPI_TOKEN (npx wrangler secret put META_CAPI_TOKEN). META_TEST_CODE opcional: "TEST…" de Probar eventos.
     "META_PIXEL_ID": "1690893212827815",
+    // Cursos de Vorka Learn (src/cursos/): "1" abre la venta (preventa: los videos se publican conforme se graban)
+    "CURSOS_VENTA": "1",
     // Grupo de WhatsApp del Club Negocio Lleno (src/club.js): va en el correo al pagar
     "CLUB_GRUPO_WA": "https://chat.whatsapp.com/GwioNXF4YZmIpEmc5ysn7q"
   },
