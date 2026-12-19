@@ -68,6 +68,10 @@
 //    tiempos de estrés, haz lo que importa», versión para América Latina; IMSS, higiene del sueño y boletín 146/2026; NINDS;
 //    Línea de la Vida de la CONASAMA) se revisó el 16 de diciembre de 2026. El inventario de pendientes, las cuatro
 //    decisiones, el correo de prórroga y los planes son consejo nuestro y la guía lo dice. No da diagnósticos.
+//    La de cómo organizar mi tiempo (INEGI, ENUT 2024, reporte de resultados 29/25; LFT, artículos 22 Bis, 177 y 178;
+//    IMSS, higiene del sueño; Gollwitzer y Sheeran sobre los planes «si… entonces» en el Instituto Nacional del Cáncer de
+//    Estados Unidos; Universidad de Texas en Austin sobre el estudio de Ward y colegas, 2017, del celular cerca) se revisó el
+//    19 de diciembre de 2026. El cálculo de horas, el horario semanal, la matriz y las reglas son consejo nuestro y la guía lo dice.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -219,10 +223,15 @@ const F = {
   opsEstres: { nombre: 'OPS/OMS: En tiempos de estrés, haz lo que importa. Una guía ilustrada. Versión adaptada para América Latina (2022)', url: 'https://www.paho.org/es/documentos/tiempos-estres-haz-lo-que-importa-guia-ilustrada-version-adaptada-para-america-latina' },
   omsActividad: { nombre: 'OMS: Actividad física, nota descriptiva (4 de noviembre de 2026)', url: 'https://www.who.int/es/news-room/fact-sheets/detail/physical-activity' },
   imssAdolescentes: { nombre: 'IMSS: Boletín 146/2026, IMSS llama a acompañar a adolescentes en socialización, conformación de identidad e identificar factores de riesgo (19 de marzo de 2026)', url: 'https://www.imss.gob.mx/sites/all/statics/i2f_news/IMSS.%20Bolet%C3%ADn%20146..pdf' },
+  // Cómo organizar mi tiempo (revisadas el 19 de diciembre de 2026)
+  inegiEnut: { nombre: 'INEGI: Encuesta Nacional sobre Uso del Tiempo (ENUT) 2024, reporte de resultados 29/25 (28 de agosto de 2025)', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enut/enut2024_RR.pdf' },
+  lftMenores: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 22 Bis, 177 y 178), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+  nciPlanes: { nombre: 'Instituto Nacional del Cáncer de Estados Unidos (NCI): Implementation Intentions, por Peter M. Gollwitzer y Paschal Sheeran', url: 'https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions' },
+  utCelular: { nombre: 'Universidad de Texas en Austin: The mere presence of your smartphone reduces brain power, study shows (26 de junio de 2017), sobre Ward, Duke, Gneezy y Bos, Journal of the Association for Consumer Research', url: 'https://news.utexas.edu/2017/06/26/the-mere-presence-of-your-smartphone-reduces-brain-power' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -387,6 +396,10 @@ const LLAMADO = {
   // Estrés académico: la siguiente guía es la de estudiar mejor en las horas que sí hay
   estudiarGuia: llamadoGuia({ titulo: '¿Ya ordenaste tus pendientes?',
     texto: 'Ahora aprovecha las horas que sí tienes: las dos técnicas de estudio con más evidencia y un plan según los días que te quedan.',
+    href: r(S.estudiar), boton: 'Lee: cómo estudiar para un examen' }),
+  // Organizar tu tiempo: la siguiente guía es la de aprovechar los bloques de estudio que ya apartaste
+  tiempoEstudiar: llamadoGuia({ titulo: '¿Ya apartaste tus bloques de estudio?',
+    texto: 'Ahora haz que rindan: las dos técnicas de estudio con más evidencia y cómo repartir un tema en varios días.',
     href: r(S.estudiar), boton: 'Lee: cómo estudiar para un examen' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
@@ -2509,9 +2522,123 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.omsEstres, F.opsEstres, F.omsActividad, F.imssSueno, F.nindsSueno, F.imssAdolescentes, F.lineaVida],
     relacionadas: [S.estudiar, S.hablar, S.correo],
   },
+  // =============== 25. Cómo organizar mi tiempo (siguiente guía: cómo estudiar para un examen) ===============
+  // Revisada el 19 de diciembre de 2026: INEGI, ENUT 2024, reporte de resultados 29/25 (28 de agosto de 2025: la
+  // población de 12 a 29 años dedicó más de 28 horas semanales a ir a clases, 8.9 horas las mujeres y 7.7 los hombres a
+  // tareas y 4.2 y 4.0 horas a trasladarse a la escuela; la población de 12 años y más, 15.4 horas a medios de
+  // comunicación, 7.4 a redes sociales y 52.5 horas a dormir, unas 7 horas y media por día); LFT vigente, artículos 22 Bis
+  // (prohibido el trabajo de menores de 15; de 15 a 17 sin educación básica terminada, solo con aprobación de la autoridad
+  // laboral), 177 (menores de 16: máximo 6 horas diarias en periodos de máximo 3 horas, con reposos de al menos una hora) y
+  // 178 (menores de 18: prohibidas horas extra, domingos y días de descanso obligatorio); IMSS, higiene del sueño (7 a 9
+  // horas adultos, 10 adolescentes); NCI, página de Gollwitzer y Sheeran (planes «si… entonces» que dicen cuándo, dónde y
+  // cómo; efecto de mediano a grande, d = .65, en 94 estudios), y Universidad de Texas en Austin (26 de junio de 2017:
+  // casi 800 personas; quienes dejaron el celular en otro cuarto rindieron significativamente mejor que quienes lo tenían
+  // en el escritorio; no importó si estaba apagado ni boca abajo). Lo demás es consejo nuestro y la guía lo dice.
+  {
+    slug: S.tiempo, llamado: 'tiempoEstudiar', actualizado: '2026-12-19', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo organizar mi tiempo: horario semanal que sí se cumple',
+    descripcion: 'Arma en 30 minutos un horario semanal para estudiar, trabajar y descansar: cuenta tus horas libres, prioriza tareas y deja de posponer.',
+    h1: 'Cómo organizar mi tiempo para estudiar, trabajar y descansar: un horario semanal que sí se cumple',
+    lead: 'Para organizar tu tiempo, <b>primero cuenta cuántas horas te quedan de verdad en la semana y luego dales nombre en un horario</b>: qué estudias, cuándo y dónde. Te toma 30 minutos el domingo y 10 para revisarlo la semana siguiente. Abajo tienes la cuenta con un ejemplo, un horario para copiar y qué hacer cuando todo parece urgente.',
+    secciones: [
+      { h2: '¿Cómo organizar mi tiempo?', html: caja('Lo esencial', ul([
+          'Haz la cuenta: la semana tiene <b>168 horas</b>. Réstale sueño, clases, trabajo, traslados y comidas, y mira cuántas te quedan.',
+          'Pon primero lo fijo y el sueño. Luego aparta <b>bloques de estudio de 50 minutos</b> con día, hora y materia.',
+          'Deja <b>un bloque vacío a la semana</b> para lo que se atrase. Un horario sin espacio libre se rompe el martes.',
+          'El domingo, <b>10 minutos</b>: qué se cumplió, qué no y qué cambias.',
+        ]))
+        + p('Para darte una idea, el INEGI midió en 2024 que las personas de 12 a 29 años que estudian dedican <b>más de 28 horas a la semana a ir a clases</b>, cerca de <b>8 horas a tareas</b> y unas <b>4 horas a trasladarse</b> a la escuela.')
+        + p('En la misma encuesta, la población de 12 años y más pasó <b>15.4 horas a la semana</b> en televisión, radio o celular; de esas, <b>7.4 horas en redes sociales</b>. Son más de dos horas al día que casi nunca aparecen en un horario.') },
+
+      { h2: '¿Cuántas horas libres tengo a la semana?', html: p('Haz esta cuenta con tu semana real, no con la ideal (consejo nuestro):')
+        + ol([
+          ['Empieza con 168 horas', 'Son las horas de una semana: 24 × 7.'],
+          ['Resta el sueño', 'El IMSS recomienda <b>de 7 a 9 horas para personas adultas</b> y <b>10 horas para adolescentes</b>. Con 8 horas son 56 a la semana.'],
+          ['Resta lo fijo', 'Clases, trabajo y traslados, con los horarios que ya tienes.'],
+          ['Resta comer y arreglarte', 'Si no sabes cuánto, calcula 2 horas al día.'],
+          ['Lo que queda es tu tiempo para repartir', 'Ahí van el estudio, la casa, la familia, el ejercicio y el descanso.'],
+        ])
+        + ejemplo('Dani tiene 19 años, va en cuarto semestre de Administración con clases de lunes a viernes de 7:00 a 13:00, y trabaja en una cafetería lunes, miércoles y viernes de 16:00 a 22:00 y los sábados de 9:00 a 15:00. Esta es su cuenta:', tabla(['Actividad', 'Horas a la semana'], [
+          ['Dormir (8 horas diarias)', '56'],
+          ['Clases', '30'],
+          ['Trabajo', '24'],
+          ['Traslados a la escuela y al trabajo', '12'],
+          ['Comer, bañarse y arreglarse', '14'],
+          ['<b>Total ocupado</b>', '<b>136</b>'],
+          ['<b>Le quedan</b>', '<b>32</b>'],
+        ]) + p('Dani sentía que no tenía tiempo para nada. Tiene 32 horas: si aparta 10 para estudiar y 5 para la casa, le quedan 17 para descansar, ver a sus amigos y hacer ejercicio. Le faltaba decidir cuándo.'))
+        + p('Si tu cuenta sale negativa o casi en cero, ningún horario te va a alcanzar. Recorta compromisos (menos materias, menos turnos o menos actividades extra) antes que horas de sueño.') },
+
+      { h2: '¿Cómo hacer un horario para estudiar y trabajar?', html: p('Siéntate el domingo con tu calendario (en papel, en Google Calendar o en el que uses) y sigue estos pasos (consejo nuestro):')
+        + ol([
+          ['Pon primero lo que no se mueve', 'Clases, turnos de trabajo, traslados y tus horas de dormir. Lo que queda en blanco es lo que tienes.'],
+          ['Aparta bloques de estudio de 50 minutos', 'Con 10 de descanso entre uno y otro. Para empezar, máximo dos bloques seguidos: es más fácil cumplir dos que planear cuatro y abandonar.'],
+          ['Ponle nombre a cada bloque', '«Estudiar» no sirve. «Martes 14:30, biblioteca, ejercicios del tema 3 de Estadística» sí: ya sabes qué abrir al sentarte.'],
+          ['Deja un bloque vacío', 'Una hora a la semana sin nada asignado. Ahí cae la tarea que se alargó o el turno que te cambiaron.'],
+          ['Reserva 10 minutos el domingo', 'Revisa qué bloques cumpliste. Si uno falló dos semanas seguidas, cámbialo de hora: está mal puesto.'],
+        ])
+        + p('Así quedó el horario de Dani, que puedes copiar y ajustar:')
+        + ejemplo('Horario semanal de Dani (las clases son de 7:00 a 13:00 de lunes a viernes):', tabla(['Día', 'Fijo', 'Bloques de estudio', 'Lo demás'], [
+          ['Lunes', 'Clases. Trabajo de 16:00 a 22:00.', '14:00 a 15:00: repaso de Contabilidad.', 'Come antes de salir al trabajo.'],
+          ['Martes', 'Clases.', '14:30 a 16:30: dos bloques de ejercicios de Estadística.', 'Desde las 17:00, libre: ejercicio o familia.'],
+          ['Miércoles', 'Clases. Trabajo de 16:00 a 22:00.', '14:00 a 15:00: lectura de Derecho.', 'Duerme a su hora: al día siguiente entra a las 7:00.'],
+          ['Jueves', 'Clases.', '14:30 a 16:30: tareas de la semana.', '17:00 a 18:00: bloque vacío para lo atrasado.'],
+          ['Viernes', 'Clases. Trabajo de 16:00 a 22:00.', '14:00 a 15:00: terminar y subir entregas.', 'Nada de estudio en la noche.'],
+          ['Sábado', 'Trabajo de 9:00 a 15:00.', 'Ninguno.', 'Tarde libre.'],
+          ['Domingo', 'Nada.', '10:00 a 12:00: dos bloques de la materia más pesada.', '18:00: revisión de 10 minutos y horario de la semana.'],
+        ]) + p('Son 9 horas de estudio, una de colchón y tardes libres el martes, el sábado y el domingo.'))
+        + p('No estudia las noches que trabaja: llega cansado y a las 22:30 casi nada se queda. Pon tus bloques donde tienes energía, aunque sean cortos.') },
+
+      { h2: '¿Cómo priorizar tareas cuando todo es urgente?', html: p('Antes de repartir tus bloques, clasifica tus pendientes según dos preguntas: ¿cuenta mucho? y ¿la fecha está cerca? Es una versión de la matriz de Eisenhower para la escuela y el trabajo (consejo nuestro):')
+        + tabla(['Tipo de pendiente', 'Qué hacer', 'Ejemplo'], [
+          ['Cuenta mucho y la fecha está cerca', 'Va primero en tus bloques de esta semana.', 'El examen parcial del viernes.'],
+          ['Cuenta mucho y la fecha está lejos', 'Aparta un bloque fijo desde hoy. Aquí está lo que más te cambia la vida, y es lo primero que se pospone.', 'El proyecto final, practicar inglés, preparar la solicitud de una beca.'],
+          ['Cuenta poco y la fecha está cerca', 'Hazlo rápido y en versión corta, en un hueco entre bloques.', 'Una tarea que vale 2 %, contestar el correo del grupo.'],
+          ['Cuenta poco y no tiene fecha', 'Déjalo para tu tiempo libre, o suéltalo.', 'Pasar tus apuntes en limpio, el curso extra que nadie te pidió.'],
+        ], 'Consejo nuestro.')
+        + p('Cada mañana, elige <b>tres pendientes</b> para ese día, empezando por los de las dos primeras filas. Si terminas los tres, lo demás es extra.')
+        + p(`Si es semana de finales y ya no te alcanza, usa el inventario de 20 minutos de nuestra guía de ${a(r(S.estres), 'cómo manejar el estrés académico')}: ahí decides qué haces completo, qué haces en versión mínima y qué pides con más tiempo.`) },
+
+      { h2: '¿Cómo dejar de procrastinar y empezar a estudiar?', html: p('Dos cosas tienen buena evidencia y se aplican hoy mismo.')
+        + p('<b>1. Planes «si… entonces».</b> Los psicólogos Peter Gollwitzer y Paschal Sheeran los llaman intenciones de implementación: un plan que dice <b>cuándo, dónde y cómo</b> vas a actuar. En su revisión de <b>94 estudios</b>, hacer este tipo de plan ayudó a cumplir metas con un efecto <b>de mediano a grande</b>, comparado con solo proponérselo. Puedes copiar estos y cambiarlos por los tuyos:')
+        + caja('Planes para copiar', ul([
+          '«Si es martes y salgo de clase a la 13:00, entonces como y a las 14:30 abro los ejercicios de Estadística en la biblioteca.»',
+          '«Si me siento a estudiar y me dan ganas de dejarlo para después, entonces hago solo 10 minutos y luego decido si sigo.»',
+          '«Si llego del trabajo después de las 22:30, entonces no estudio: preparo la mochila y me duermo.»',
+        ]))
+        + p('<b>2. El celular en otro cuarto.</b> En un estudio de la Universidad de Texas en Austin con casi <b>800 personas</b>, quienes dejaron el celular en otra habitación rindieron <b>significativamente mejor</b> en pruebas de atención y memoria que quienes lo tenían en el escritorio. <b>No importó si estaba apagado o boca abajo</b>: con tenerlo cerca, bastaba.')
+        + p('Consejo nuestro: durante tus bloques, deja el celular en otro cuarto o en la mochila cerrada, lejos de ti. Si lo necesitas para estudiar, quita las notificaciones y cierra WhatsApp hasta el descanso.') },
+
+      { h2: 'Si tienes menos de 18 años y trabajas', html: p('La Ley Federal del Trabajo protege tu tiempo para estudiar y descansar. Esto es lo que dice:')
+        + ul([
+          'Está <b>prohibido el trabajo de menores de 15 años</b>. De 15 a 17, si no has terminado la educación básica obligatoria, solo se permite cuando la autoridad laboral aprueba que el trabajo es compatible con tus estudios (artículo 22 Bis).',
+          'Si tienes <b>menos de 16 años</b>, tu jornada <b>no puede pasar de 6 horas diarias</b>, en periodos de máximo 3 horas con al menos una hora de descanso entre ellos (artículo 177).',
+          'Si tienes <b>menos de 18 años</b>, <b>no te pueden poner horas extra</b> ni hacerte trabajar en domingo o en días de descanso obligatorio (artículo 178).',
+        ])
+        + p(`Si te piden lo contrario, la PROFEDET asesora gratis. Para la jornada de las personas adultas, mira nuestra guía de la ${a(r(S.jornada), 'jornada laboral de 40 horas')}.`) },
+
+      { h2: 'Errores comunes al organizar tu tiempo', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Llenar cada hora del horario.', 'Deja un bloque vacío a la semana y tardes libres. El descanso también va en el horario.'],
+          ['Quitar horas de sueño para que todo quepa.', 'Recorta compromisos de menor peso. Dormir poco te quita justo lo que necesitas para aprender.'],
+          ['Bloques sin nombre: «estudiar en la tarde».', 'Día, hora, lugar y qué vas a hacer exactamente.'],
+          ['Estudiar con el celular a un lado.', 'En otro cuarto durante el bloque; lo revisas en el descanso.'],
+          ['Tirar el horario el primer día que falla.', 'Mueve el bloque perdido a tu hora vacía y sigue. Un día malo no rompe la semana.'],
+          ['Hacer un horario nuevo cada lunes desde cero.', 'Usa el de la semana pasada y cambia solo lo que no funcionó.'],
+        ], 'Consejo nuestro.') },
+    ],
+    faq: [
+      { p: '¿Cómo organizar mi tiempo para estudiar y trabajar?', r: 'Pon primero en tu calendario las clases, los turnos, los traslados y tus horas de sueño. En los huecos que quedan, aparta bloques de estudio de 50 minutos con día, hora y materia, y deja un bloque vacío a la semana para lo que se atrase. Evita estudiar las noches en que llegas cansado del trabajo.' },
+      { p: '¿Cómo organizar mi tiempo para estudiar y hacer tareas?', r: 'Separa las tareas con fecha cercana de lo que vale mucho pero vence después, como un proyecto final. Las primeras van en tus bloques de esta semana; a lo segundo dale un bloque fijo desde hoy para que no se acumule al final.' },
+      { p: '¿Cómo administrar mi tiempo diario?', r: 'Cada mañana elige tres pendientes para ese día, empezando por los que cuentan mucho. Haz cada uno en un bloque con hora fija y el celular lejos. Si terminas los tres, lo demás es extra.' },
+      { p: '¿Cuántas horas al día debo estudiar?', r: 'No hay una cifra oficial: depende de tu carrera y de tus materias. Como referencia, el INEGI midió en 2024 que las personas de 12 a 29 años dedican cerca de 8 horas a la semana a tareas, además de las clases. Empieza por lo que te cabe en la semana y ajusta cada domingo según tus resultados.' },
+      { p: '¿Qué app sirve para organizar mi tiempo?', r: 'Cualquier calendario que ya uses, como Google Calendar, o una libreta. Lo que hace que funcione es apartar bloques con nombre y revisarlos cada semana, no la app.' },
+    ],
+    fuentes: [F.inegiEnut, F.imssSueno, F.nciPlanes, F.utCelular, F.lftMenores, F.profedet],
+    relacionadas: [S.estudiar, S.estres, S.jornada],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a la OMS, a la OPS, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la American Federation of Teachers ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a la OMS, a la OPS, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la Universidad de Texas en Austin, a la American Federation of Teachers ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
