@@ -3,7 +3,7 @@
 // y preguntas viven en la landing (landing.js); desde aquí solo se enlaza a ella o al pago.
 import { esc } from '../paginas.js';
 import { pesos } from '../util.js';
-import { listaCursos, leccionGratis, ORDEN_NIVELES } from './catalogo.js';
+import { listaCursos, leccionGratis, minutosDe, ORDEN_NIVELES } from './catalogo.js';
 import { mapaCurso, unidadesDeNivel, diaDeUnidad } from './acceso.js';
 import { BASE, APP, I, documento } from './vista.js';
 import { portada } from './landing.js';
@@ -16,6 +16,7 @@ const rutaGratis = c => rutaClase(c, leccionGratis(c).leccion.id);
 const fechaLarga = s => new Date(`${s}T12:00:00Z`).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const sinMXN = cent => pesos(cent).replace(' MXN', '');
 const et = t => `<p class="et">${esc(t)}</p>`;
+const horas = c => `${Math.round(c.unidades.filter(u => !u.avanzada).reduce((t, u) => t + minutosDe(u), 0) / 6) / 10} h`;
 const pct = a => (a.total ? Math.round(a.abiertas / a.total * 100) : 0);
 
 // Avance de una inscripción en un curso
@@ -37,15 +38,26 @@ const tarjeta = (c, insc, hoy) => {
       <span class="pie">${pie}</span></span></a>`;
 };
 
+// Clase gratis como video: portada grande con play y el título de la clase (Inicio)
+const claseGratis = c => {
+  const g = leccionGratis(c).leccion;
+  return `<a class="vid" href="${rutaGratis(c)}">${portada(c, true)}<span class="vid-play">${I.play}</span>
+    <span class="vid-t"><span class="chip ok">${I.regalo} Gratis · sin tarjeta</span><b>Clase 1 · ${esc(g.titulo)}</b><small>${esc(c.titulo)} · con ${esc(c.instructora.nombre)}</small></span></a>`;
+};
+const PASOS_APP = [['1', 'Entra con tu correo', 'Te mandamos un código de 6 dígitos. Sin contraseña.'], ['2', 'Ve la clase 1 completa', 'Gratis, de cualquiera de los cursos.'], ['3', 'Sigue a tu ritmo', 'Si te gusta, eliges tu nivel y tu avance se queda.']];
+
 // ---------- inicio ----------
 export function paginaInicio({ sesion, inscripcionDe = () => null, hoy, vista } = {}) {
   const cursos = listaCursos();
   if (!sesion) {
     return documento({ titulo: 'Inicio', tab: 'inicio', sesion, vista, cuerpo: `<div class="entra">
-  ${et('Vorka Learn')}<h1 class="pag-t">Tus cursos, <b>en un solo lugar</b></h1>
-  <p class="pag-s">Entra con tu correo para ver la clase 1 gratis de cada curso y seguir tu avance. Sin contraseña y sin tarjeta.</p>
-  <div class="bts" style="margin:16px 0 22px"><a class="btn mo" href="${APP}/entrar/">Entrar con mi correo ${I.flecha}</a></div>
-  <div class="lista">${cursos.map(c => tarjeta(c, null, hoy)).join('')}</div>
+  <section class="bienv">
+    <div>${et('Vorka Learn · Cursos en video')}<h1 class="pag-t">Aprende a tu ritmo, <b>empieza gratis hoy</b></h1>
+    <p class="pag-s">Aquí ves tus clases, tu avance y tu certificado. Entra con tu correo y la clase 1 de cada curso es tuya, sin tarjeta.</p>
+    <div class="bts" style="margin-top:18px"><a class="btn mo" href="${APP}/entrar/">Entrar con mi correo ${I.flecha}</a><a class="btn2" href="${BASE}/">Conocer los cursos</a></div></div>
+    <ol class="pasos-app">${PASOS_APP.map(([n, t, d]) => `<li><span class="n">${n}</span><span><b>${t}</b>${d}</span></li>`).join('')}</ol>
+  </section>
+  <section class="sec">${et('Tus clases gratis')}<div class="vids">${cursos.map(claseGratis).join('')}</div></section>
 </div>` });
   }
   const mios = cursos.filter(c => inscripcionDe(c)?.nivel), otros = cursos.filter(c => !inscripcionDe(c)?.nivel);
@@ -59,17 +71,25 @@ export function paginaInicio({ sesion, inscripcionDe = () => null, hoy, vista } 
     <span class="nota">${ultimo.abiertas} de ${ultimo.total} clases abiertas</span>
     <span class="btn mo chico" style="justify-self:start">${I.play} Continuar</span></a>` : ''}
   ${mios.length ? `<section class="sec">${et('Tus cursos')}<div class="lista">${mios.map(c => tarjeta(c, inscripcionDe(c), hoy)).join('')}</div></section>` : ''}
-  ${otros.length ? `<section class="sec">${et(mios.length ? 'También puedes empezar' : 'Tus clases gratis')}<div class="lista">${otros.map(c => tarjeta(c, inscripcionDe(c), hoy)).join('')}</div></section>` : ''}
+  ${otros.length ? `<section class="sec">${et(mios.length ? 'También puedes empezar gratis' : 'Tus clases gratis')}<div class="vids">${otros.map(claseGratis).join('')}</div></section>` : ''}
 </div>`;
   return documento({ titulo: 'Inicio', tab: 'inicio', sesion, vista, cuerpo });
 }
 
 // ---------- cursos (todos, dentro de la app) ----------
 export function paginaCursos({ sesion, inscripcionDe = () => null, hoy, vista } = {}) {
+  const ficha = c => {
+    const insc = sesion ? inscripcionDe(c) : null, a = avance(c, insc, hoy);
+    return `<article class="ficha">${portada(c, true)}
+      <div class="ficha-c"><h2>${esc(c.titulo)}</h2><p>${esc(c.subtitulo)}</p>
+      <ul class="datos"><li><b>${unidadesDeNivel(c, 'esencial')}</b>unidades</li><li><b>${a.total || c.unidades.reduce((t, u) => t + u.lecciones.length, 0)}</b>clases</li><li><b>${horas(c)}</b>de video</li></ul>
+      ${insc?.nivel ? `<span class="chip">Tu nivel: ${esc(a.nivel)}</span><span class="barra" style="margin-top:10px"><span style="width:${pct(a)}%"></span></span>` : ''}
+      <div class="bts"><a class="btn mo chico" href="${rutaApp(c)}">${insc?.nivel ? `${I.play} Seguir` : 'Abrir el curso'}</a><a class="btn2" href="${rutaLanding(c)}">Temario y niveles</a></div></div></article>`;
+  };
   const cuerpo = `<div class="entra">
-  ${et('Vorka Learn')}<h1 class="pag-t"><b>Cursos</b></h1>
-  <p class="pag-s">La clase 1 de cada curso es gratis con tu cuenta.</p>
-  <div class="lista" style="margin-top:18px">${listaCursos().map(c => tarjeta(c, sesion ? inscripcionDe(c) : null, hoy)).join('')}</div>
+  ${et('Vorka Learn')}<h1 class="pag-t">Todos los <b>cursos</b></h1>
+  <p class="pag-s">Cursos completos en video, con ejercicios y certificado. La clase 1 de cada uno es gratis con tu cuenta.</p>
+  <div class="fichas">${listaCursos().map(ficha).join('')}</div>
   <div class="pronto" style="margin-top:12px"><b>Más cursos en camino</b>Cada curso lo da una persona experta, con la misma app y el mismo certificado.</div>
 </div>`;
   return documento({ titulo: 'Cursos', tab: 'cursos', sesion, vista, cuerpo });

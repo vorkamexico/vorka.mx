@@ -118,6 +118,7 @@ export const CURSOS = {
   'imagen-masculina': {
     slug: 'imagen-masculina',
     titulo: 'Imagen Masculina',
+    portada: 'oscura',
     para: 'Para hombres',
     subtitulo: 'Vestuario, colores, cuidado personal y presencia para el hombre de hoy, y el método para asesorar a otros hombres.',
     gancho: 'Verte bien no es vanidad: es cómo te leen en una entrevista, una junta o una primera cita.',

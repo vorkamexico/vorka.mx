@@ -6,6 +6,7 @@ import { hashToken } from '../entrega.js';
 import { esc } from '../paginas.js';
 import { dentroDelLimite } from '../modelo.js';
 import { enviar, marco, P } from '../correo.js';
+import { listaCursos } from './catalogo.js';
 import { BASE, APP, ICONO, I, documento } from './vista.js';
 
 const APP_ID = 'cursos', COOKIE = 'vk_cursos', DIAS = 90, CODIGO_MIN = 15, CODIGO_INTENTOS = 5;
@@ -95,6 +96,14 @@ export async function entrar(req, env, url, { vista } = {}) {
 
 const SIN = `<p class="sin"><span>${I.regalo} Gratis</span><span>${I.tarjeta} Sin tarjeta</span><span>${I.correo} Solo tu correo</span></p>`;
 
+// En computadora, a la izquierda: qué te llevas con tu cuenta (en celular se oculta)
+const ladoEntrar = () => `<aside class="solo-lado" aria-hidden="true">
+  <small class="oc">Vorka Learn · Oleynick Center</small>
+  <h2>Tu primera clase, <em>gratis</em></h2>
+  <ul>${listaCursos().map(c => `<li><b>${esc(c.titulo)}</b><span>${esc(c.para)} · con ${esc(c.instructora.nombre)}</span></li>`).join('')}</ul>
+  <p>Con tu cuenta ves la clase 1 de cada curso completa, guardas tu avance y, si te gusta, eliges tu nivel. Sin tarjeta y sin contraseña.</p>
+</aside>`;
+
 function pantallaEntrar({ sigue, vista, email = '', codigo = false, enviado = false, error = '', codigoLocal = null }) {
   const err = error ? `<p class="err" role="alert">${esc(error)}</p>` : '';
   const ocultos = `<input type="hidden" name="email" value="${esc(email)}"><input type="hidden" name="sigue" value="${esc(sigue)}">`;
@@ -119,7 +128,7 @@ function pantallaEntrar({ sigue, vista, email = '', codigo = false, enviado = fa
     </form>
     <p class="solo-pie"><a class="liga" href="${BASE}/">${I.atras} Ver los cursos</a></p>`;
   return documento({ titulo: codigo ? 'Tu código' : 'Crea tu cuenta gratis', tab: '', vista,
-    cuerpo: `<div class="solo entra"><img class="solo-logo" src="${ICONO}/icono-192.png" alt="" width="72" height="72">${cuerpo}</div>` });
+    cuerpo: `<div class="solo-dos">${ladoEntrar()}<div class="solo entra"><img class="solo-logo" src="${ICONO}/icono-192.png" alt="" width="72" height="72">${cuerpo}</div></div>` });
 }
 
 // Perfil: tu correo, tu nivel en cada curso, instalar la app y salir

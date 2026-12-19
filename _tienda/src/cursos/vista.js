@@ -63,7 +63,7 @@ svg{flex:none}
 .tab[aria-current="page"]{color:var(--mo-t);background:var(--mo-s)}
 .lado-marca,.lado-pie{display:none}
 @media (min-width:1000px){
-  .shell{display:grid;grid-template-columns:248px minmax(0,1fr)}
+  .shell{display:grid;grid-template-columns:248px minmax(0,1fr)}.shell.sin-tabs{display:block}
   .cab{display:none}
   .tabs{position:sticky;top:0;transform:none;left:auto;bottom:auto;width:auto;max-width:none;height:100vh;display:flex;flex-direction:column;gap:4px;padding:22px 16px;border-radius:0;border:0;border-right:1px solid var(--line);background:var(--card);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .lado-marca{display:flex;margin:0 6px 22px}
@@ -138,6 +138,19 @@ svg{flex:none}
 @media (max-width:520px){.curso{grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:start}.curso h3{font-size:16.5px}}
 .barra{height:7px;border-radius:9px;background:var(--s3);overflow:hidden;margin-top:10px}.barra span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--mo),var(--mo2))}
 .pronto{padding:18px;border-radius:24px;border:1.5px dashed var(--line2);color:var(--fg2);font-size:14px}.pronto b{display:block;color:var(--fg);font-size:15.5px;margin-bottom:2px}
+.bienv{display:grid;gap:22px;padding:clamp(20px,3vw,32px);border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sombra)}
+@media (min-width:900px){.bienv{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}}
+.pasos-app{list-style:none;margin:0;padding:0;display:grid;gap:12px}.pasos-app li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--s2,rgba(127,127,127,.08))}
+.pasos-app .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mo,#6B2A85);color:#fff;font-weight:800;font-size:14px}.pasos-app b{display:block;font-size:15px}.pasos-app li>span:last-child{font-size:13.5px;color:var(--fg2)}
+.vids{display:grid;gap:14px}@media (min-width:760px){.vids{grid-template-columns:1fr 1fr}}
+.vid{position:relative;display:block;border-radius:24px;overflow:hidden;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);box-shadow:var(--sombra)}.vid .port{min-height:230px;border-radius:0;justify-content:flex-start}.vid .port .con{display:none}.vid .port b{font-size:30px}
+.vid-play{position:absolute;left:62%;top:115px;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.95);color:#111;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:transform .2s}.vid-play svg{width:26px;height:26px;margin-left:3px}
+.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.06)}
+.vid-t{display:grid;gap:6px;padding:16px 18px 18px}.vid-t .chip{justify-self:start}.vid-t b{font-size:17px;letter-spacing:-.02em;line-height:1.25}.vid-t small{font-size:13px;color:var(--fg2)}
+.fichas{display:grid;gap:16px;margin-top:18px}@media (min-width:900px){.fichas{grid-template-columns:1fr 1fr}}
+.ficha{display:grid;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--sombra)}.ficha .port{border-radius:0;min-height:200px}
+.ficha-c{display:grid;gap:10px;padding:20px}.ficha-c h2{font-size:22px;letter-spacing:-.03em}.ficha-c p{color:var(--fg2);font-size:14.5px;line-height:1.5}
+.ficha .datos{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ficha .datos li{padding:10px;border-radius:14px;background:var(--s2,rgba(127,127,127,.08));font-size:12.5px;color:var(--fg2);text-align:center}.ficha .datos b{display:block;font-size:18px;color:var(--fg)}
 .lista{display:grid;gap:12px}
 @media (min-width:1000px){.lista.dos{grid-template-columns:1fr 1fr}}
 /* temario */
@@ -217,6 +230,19 @@ svg{flex:none}
 .ul .bola{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line2)}
 .subir{margin-top:12px;padding:14px;border-radius:16px;background:var(--oro-s);font-size:13.5px;color:var(--fg2);display:grid;gap:6px}.subir b{color:var(--fg);font-size:14px}.subir .btn{justify-self:start}
 /* entrar */
+
+.solo-lado{display:none}
+@media (min-width:900px){
+.solo-dos{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;max-width:1080px;margin:6vh auto 0;padding:0 24px}
+.solo-dos .solo{margin:0;justify-self:center;width:100%}
+.solo-lado{display:block;position:relative;overflow:hidden;min-height:520px;padding:44px 40px;border-radius:4px;background:#F6F1EC;color:#171515;font-family:"Jost","Futura","Avenir Next",system-ui,sans-serif;isolation:isolate}
+.solo-lado::after{content:"";position:absolute;inset:0;z-index:-1;background:url("/anaoleynick/img/ana-laura-recorte.webp") right -70px bottom/auto 76% no-repeat}
+.solo-lado::before{content:"";position:absolute;right:-60px;bottom:-80px;width:340px;height:340px;border-radius:50%;background:#9C3656;opacity:.14;z-index:-1}
+.solo-lado .oc{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase}
+.solo-lado h2{font-size:44px;font-weight:500;line-height:1.02;margin:16px 0 22px;max-width:62%;letter-spacing:-.01em}.solo-lado h2 em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;color:#9C3656;font-size:1.12em}
+.solo-lado ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-width:50%}.solo-lado li{padding:12px 0;border-top:1px solid #DEDAD8}.solo-lado li b{display:block;font-weight:500;font-size:17px}.solo-lado li span{font-size:13.5px;color:#6B6461}
+.solo-lado p{margin-top:18px;max-width:50%;font-size:14.5px;line-height:1.55;color:#3F3B3A}
+}
 .solo{max-width:440px;margin:6vh auto 0;display:grid;gap:14px;text-align:center}
 .solo-logo{width:72px;height:72px;border-radius:20px;margin:0 auto 4px}
 .solo .pag-t{font-size:32px}.solo .pag-s{margin:0 auto}
@@ -239,13 +265,17 @@ svg{flex:none}
 .fila{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.fila:first-child{border-top:0;padding-top:0}
 .fila b{display:block;font-size:15px}.fila span{font-size:13.5px;color:var(--fg2)}
 /* portada de cada curso (sin foto: color del curso + título) */
-.port{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;border-radius:20px;color:#fff;overflow:hidden;background:linear-gradient(140deg,var(--a),var(--b));isolation:isolate;min-height:120px}
-.port::before{content:"";position:absolute;inset:auto -30% -55% auto;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);z-index:-1}
-.port::after{content:"";position:absolute;inset:0;background:url("/anaoleynick/img/ana-laura-recorte.webp") right bottom/auto 92% no-repeat;opacity:.95;z-index:-1;mask-image:linear-gradient(90deg,transparent 30%,#000 70%);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 70%)}
-.port small{font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
-.port b{font-size:22px;font-weight:820;letter-spacing:-.035em;line-height:1.05;max-width:62%}
-.port.g{min-height:220px;padding:22px}.port.g b{font-size:clamp(28px,4vw,40px)}
-.curso .port{min-height:100%;border-radius:16px;padding:0}.curso .port small,.curso .port b{display:none}.curso .port::after{background-size:auto 96%;background-position:center bottom;mask-image:none;-webkit-mask-image:none}
+/* portada de cada curso: el estilo de la página de Ana Laura Hernández (Jost, cursiva serif, crema, rosa y tinta) con su foto */
+.port{--fondo:#F6F1EC;--tinta:#171515;--acento:#9C3656;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:18px 20px;border-radius:20px;color:var(--tinta);overflow:hidden;background:var(--fondo);isolation:isolate;min-height:130px;font-family:"Jost","Futura","Avenir Next",system-ui,sans-serif}
+.port::before{content:"";position:absolute;right:-8%;bottom:-30%;width:62%;aspect-ratio:1;border-radius:50%;background:var(--acento);opacity:.16;z-index:-1}
+.port::after{content:"";position:absolute;inset:0;background:url("/anaoleynick/img/ana-laura-recorte.webp") right -4% bottom/auto 98% no-repeat;z-index:-1}
+.port .oc{font-size:10.5px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;display:flex;align-items:center;gap:8px}.port .oc::before{content:"";width:18px;height:1px;background:currentColor}
+.port b{display:grid;font-weight:500;font-size:26px;line-height:.98;letter-spacing:-.01em;max-width:58%}
+.port b em{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-style:italic;font-weight:600;color:var(--acento);font-size:1.12em;letter-spacing:0}
+.port .con{font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;opacity:.75;max-width:58%}
+.port.osc{--fondo:#171515;--tinta:#F6F1EC;--acento:#C9A27A}.port.osc::after{filter:grayscale(.15) contrast(1.05)}
+.port.g{min-height:240px;padding:26px 28px}.port.g b{font-size:clamp(34px,4.2vw,48px)}.port.g .oc,.port.g .con{font-size:11.5px}
+.curso .port{min-height:100%;border-radius:16px;padding:0}.curso .port>*{display:none}.curso .port::after{background-position:center bottom;background-size:auto 96%}
 /* landing pública */
 .lnd .cab{position:sticky;top:0;z-index:30;background:var(--tabs);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--line)}
 .lnd .cab{display:flex}.lnd .main{max-width:1120px;margin:0 auto;padding:18px 18px 60px}
@@ -264,6 +294,46 @@ svg{flex:none}
 .dos-c .card{display:grid;gap:12px;padding:12px 12px 18px}.dos-c .card .port{min-height:200px}
 .dos-c h3{font-size:20px;font-weight:800;letter-spacing:-.03em;padding:0 6px}.dos-c p{font-size:14.5px;color:var(--fg2);padding:0 6px}
 .dos-c .pie{display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:14px;font-weight:700}.dos-c .pie svg{width:18px;height:18px}
+/* landing pública con la marca de Ana Laura: crema/tinta, Jost + Cormorant itálica, recorte de su foto */
+.ana{--fondo:#F6F1EC;--tinta:#171515;--acento:#9C3656;--suave:#6B6461;position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:var(--fondo);color:var(--tinta);font-family:Jost,var(--sans,system-ui),sans-serif}
+.ana.osc{--fondo:#171515;--tinta:#F6F1EC;--acento:#C9A27A;--suave:#B8AFA9}
+.ana-g{display:grid;gap:8px}
+.ana-t{padding:28px 24px 8px;position:relative;z-index:2}
+.ana .oc{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;display:flex;align-items:center;gap:10px}.ana .oc::before{content:"";width:22px;height:1px;background:currentColor}
+.ana h1{font-weight:400;font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-.02em;margin-top:18px}
+.ana h1 span{display:block;font-size:.5em;font-weight:400;letter-spacing:.02em;color:var(--suave);margin-bottom:6px}
+.ana h1 em{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-style:italic;font-weight:600;color:var(--acento);font-size:1.12em;letter-spacing:0}
+.ana p.l{font-size:17px;line-height:1.55;color:var(--suave);margin-top:16px;max-width:520px}
+.ana .pills{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.ana .pills span{display:inline-flex;align-items:center;gap:7px}.ana .pills svg{width:16px;height:16px;color:var(--acento)}
+.ana .bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ana .btn,.ana .btn2{border-radius:2px;letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:600}
+.ana .btn{background:var(--tinta);color:var(--fondo)}.ana .btn2{background:transparent;color:var(--tinta);border-color:color-mix(in srgb,var(--tinta) 30%,transparent)}
+.ana-f{position:relative;min-height:300px}
+.ana-f::before{content:"";position:absolute;left:50%;bottom:-18%;translate:-50% 0;width:min(86%,420px);aspect-ratio:1;border-radius:50%;background:var(--acento);opacity:.18}
+.ana-f img{position:absolute;left:50%;bottom:0;translate:-50% 0;height:100%;max-height:420px;width:auto;object-fit:contain}
+.ana-f .clase{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;background:var(--fondo);color:var(--tinta);border-radius:2px;text-decoration:none;box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+.ana-f .clase .play{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--acento);color:#fff}.ana-f .clase .play svg{width:18px;height:18px;margin-left:2px}
+.ana-f .clase small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--suave)}.ana-f .clase b{font-size:15px;font-weight:500;line-height:1.25}
+@media (min-width:900px){.ana-g{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:stretch}.ana-t{padding:52px 12px 52px 52px}.ana-f{min-height:480px}.ana-f img{max-height:none}.ana-f .clase{left:auto;right:24px;bottom:28px;max-width:300px}}
+.ana-dos{display:grid;gap:14px;margin-top:22px}@media (min-width:800px){.ana-dos{grid-template-columns:1fr 1fr}}
+.ana-dos a{text-decoration:none;color:inherit}
+.ana-cita{padding:30px 26px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+.ana-cita p{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.ana-cita small{display:block;margin-top:14px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--fg3)}
+.quien{display:grid;gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.quien img{width:100%;height:320px;object-fit:cover;object-position:center 18%}
+.quien>div{padding:24px}
+.quien h3{font-family:Jost,sans-serif;font-weight:400;font-size:30px;letter-spacing:-.01em}.quien h3 em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;color:#9C3656}
+.quien .cargo{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--fg3);margin-top:6px}
+.quien p.bio{font-size:15px;color:var(--fg2);margin-top:12px;line-height:1.6}
+.quien .mas{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:inherit}.quien .mas svg{width:16px;height:16px}
+@media (min-width:800px){.quien{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.quien img{height:100%;min-height:380px}.quien>div{padding:34px}}
+.mas-u{margin-top:16px}.mas-u>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;border:1.5px dashed var(--line2);font-weight:700;font-size:15px}
+.mas-u>summary::-webkit-details-marker{display:none}.mas-u>summary svg{width:19px;height:19px;color:var(--oro-t)}.mas-u>summary small{color:var(--fg3);font-weight:550;margin-left:auto}
+.mas-u[open]>summary{margin-bottom:10px}
+.final{text-align:center;padding:40px 24px}.final .bts{justify-content:center}.final h2{font-weight:400;font-size:clamp(30px,4.6vw,46px);line-height:1.05}
+.final p.l{margin:12px auto 0}
 /* vista previa (solo pruebas) */
 .vista{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));translate:-50% 0;z-index:60;display:flex;gap:6px;align-items:center;background:var(--tabs);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px dashed var(--mo2);border-radius:16px;padding:6px 8px;box-shadow:var(--sombra);font-size:12.5px;max-width:calc(100% - 16px)}
 .vista b{color:var(--mo-t)}
@@ -326,12 +396,12 @@ ${descripcion ? `<meta name="description" content="${esc(descripcion)}">` : ''}
 <link rel="apple-touch-icon" href="${ICONO}/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Jost:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>${CSS}</style>
 </head>
 <body${vista ? ' class="con-vista"' : ''}>
 ${barraVista(vista)}
-<div class="shell">
+<div class="shell${tab ? "" : " sin-tabs"}">
 ${tab ? `<nav class="tabs" aria-label="Secciones">
   <div class="lado-marca">${marca}</div>
   ${tabs.map(([k, t, href]) => `<a class="tab" href="${href}"${k === tab ? ' aria-current="page"' : ''}>${I[k]}<span>${t}</span></a>`).join('')}
@@ -375,7 +445,7 @@ ${canonico ? `<meta property="og:url" content="https://vorka.mx${canonico}">` : 
 <link rel="apple-touch-icon" href="${ICONO}/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Jost:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>${CSS}</style>
 </head>
 <body class="lnd${vista ? ' con-vista' : ''}">
