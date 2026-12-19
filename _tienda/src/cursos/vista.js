@@ -5,6 +5,7 @@
 // Ninguno lleva el menú ni el pie de la tienda, y cada uno tiene un solo script con nonce.
 import { nonce, seguridad, esc } from '../paginas.js';
 import { listaCursos } from './catalogo.js';
+import { LOGO } from '../marco.generado.js';
 
 export const BASE = '/learn/cursos';
 export const APP = `${BASE}/app`;
@@ -12,6 +13,7 @@ export const ICONO = '/assets/learn/cursos/app';
 
 const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 // Marca de Oleynick by Ana Laura: cuadro con círculo y trazo en V (vectorizado de sus productos; se cambia por el archivo original cuando lo tengamos)
+export const WA_ENSENA = `https://wa.me/528117804869?text=${encodeURIComponent('Hola, me interesa dar un curso en Vorka Learn')}`;
 export const LOGO_OC = '<svg class="logo-oc" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="2" y="2" width="96" height="96" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="8"/><path d="M24 34 L40 76 L72 14" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 export const I = {
   lupa: ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
@@ -623,6 +625,131 @@ body.lnd .marca-w b{font-family:Inter,system-ui,sans-serif}
 @media (max-width:600px){.vista b{display:none}.vista select{max-width:112px}}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));translate:-50% 20px;opacity:0;pointer-events:none;z-index:70;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:650;transition:opacity .25s,translate .25s}
 .toast.ver{opacity:1;translate:-50% 0}
+/* ===== Vorka Learn: la marca de la plataforma (Inter, títulos apretados, degradado morado-dorado, botones píldora).
+   La marca de cada instructor/a vive solo en la portada de su curso. ===== */
+body.lnd{--bg:#FBFAF8;--card:#fff;--s2:#F4F1ED;--s3:#EAE5DF;--fg:#141114;--fg2:#5C5660;--fg3:#8E8792;--line:#ECE7E1;--line2:#DDD5CC;--rosa:#6B2A85;--acc:#6B2A85;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.gr,.h2e em{background:linear-gradient(100deg,#5E2475 0%,#8E3F78 42%,#B8863E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-family:inherit;font-style:normal;font-weight:inherit;font-size:1em;letter-spacing:inherit}
+.sobre{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg2)}
+.sobre::before{content:"";width:12px;height:3px;background:var(--acc);transform:skewX(-28deg);flex:none}
+.h2e{font-weight:800;font-size:clamp(30px,3.6vw,48px);line-height:1.04;letter-spacing:-.045em;margin-top:12px}
+.txt{font-size:17px;line-height:1.6}
+.br,.br2{min-height:50px;padding:0 24px;border-radius:999px;font-family:inherit;font-size:15.5px;font-weight:650;letter-spacing:-.01em;text-transform:none;gap:8px}
+.br{background:#141114;color:#fff;border-color:#141114}.br:hover{background:#2E2633;border-color:#2E2633}
+.br2{background:#fff;color:var(--fg);border-color:var(--line2)}.br2:hover{background:#fff;color:var(--fg);border-color:var(--fg)}
+.lnk{margin-top:0;font-size:15px;font-weight:650;letter-spacing:0;text-transform:none;border:0;padding:0;align-self:center}
+.lnk:hover{color:var(--acc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* encabezado flotante, como vorka.mx */
+.cab-w{background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:12px 0 0;position:sticky;top:0}
+.cab-w>.w{height:60px;gap:20px;background:color-mix(in srgb,#FBFAF8 82%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border:1px solid var(--line);border-radius:999px;padding:0 10px 0 20px;max-width:1180px;box-shadow:0 8px 30px -18px rgba(20,17,20,.25)}
+@media (max-width:640px){.cab-w{padding:8px 8px 0}.cab-w>.w{padding:0 8px 0 16px}}
+.marca-w{gap:9px;font-size:17px;font-weight:650;letter-spacing:-.02em;white-space:nowrap}.marca-w svg{width:24px;height:24px;flex:none}.marca-w b{display:inline;font-size:inherit;font-weight:650;color:#6B2A85;font-family:inherit!important}
+.marca-w .sep{font-weight:500;color:var(--fg3);padding-left:10px;margin-left:2px;border-left:1px solid var(--line2);font-size:15px}
+.nav-w a{font-size:15px;font-weight:500;border-radius:999px;padding:8px 14px}
+.w-btn{height:42px;border-radius:999px;padding:0 18px;background:#141114;color:#fff}
+.menu-w summary{border-radius:999px;background:var(--s2);border:0}
+.menu-w nav{border-radius:16px}
+.con-vista .cab-w{padding-top:72px}
+/* héroe de la biblioteca */
+.vk-h{overflow:hidden}
+.vk-h-g{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(56px,7vw,96px)}
+@media (min-width:980px){.vk-h-g{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:56px}}
+.vk-h h1,.vc-h h1{font-weight:800;font-size:clamp(42px,5.6vw,78px);line-height:.98;letter-spacing:-.055em;margin-top:18px}
+.vk-h .lead,.vc-h .lead{font-size:clamp(17px,1.45vw,19.5px);line-height:1.55;color:var(--fg2);margin-top:22px;max-width:560px}
+.vk-bus{display:flex;align-items:center;gap:6px;margin-top:30px;max-width:560px;height:58px;padding:0 6px 0 20px;border-radius:999px;border:1px solid var(--line2);background:#fff;box-shadow:0 10px 30px -20px rgba(20,17,20,.35)}
+.vk-bus:focus-within{border-color:var(--fg3)}.vk-bus svg{width:20px;height:20px;color:var(--fg3);flex:none}
+.vk-bus input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--fg);padding:0 6px}
+.vk-bus button{height:46px;padding:0 20px;border:0;border-radius:999px;background:#141114;color:#fff;font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+.vk-fac{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--fg2)}.vk-fac b{color:var(--fg);font-weight:650}
+.vk-pila{position:relative;height:clamp(320px,38vw,460px);max-width:520px;width:100%;justify-self:center}
+.vk-pila a{position:absolute;display:block;width:74%;text-decoration:none;color:inherit;border-radius:18px;box-shadow:0 30px 60px -30px rgba(20,17,20,.55);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.vk-pila .port{min-height:clamp(240px,28vw,340px);border-radius:18px}.vk-pila .port b{font-size:clamp(26px,2.4vw,34px);max-width:50%}.vk-pila .port .con{max-width:46%}
+.vk-pila .p0{left:0;top:0;transform:rotate(-4deg);z-index:2}.vk-pila .p1{right:0;bottom:0;transform:rotate(3deg);z-index:1}.vk-pila .p2{right:6%;top:4%;transform:rotate(8deg);z-index:0}
+.vk-pila a:hover{transform:rotate(0) translateY(-6px);z-index:3}
+/* secciones */
+.sec-v{padding:clamp(64px,8vw,112px) 0}.sec-v.gris{background:var(--s2)}
+.sec-e{padding:clamp(64px,8vw,112px) 0}.sec-e.crema{background:var(--s2)}
+.vk-sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:26px}
+.vk-n{font-size:15px;color:var(--fg3);font-weight:500}
+.vk-cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.vk-cats button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:14.5px;font-weight:550;color:var(--fg2);cursor:pointer}
+.vk-cats button[aria-pressed=true]{background:#141114;border-color:#141114;color:#fff}
+.vk-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media (min-width:700px){.vk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1060px){.vk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vk-c{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:box-shadow .25s,transform .25s}
+.vk-c:hover{box-shadow:0 24px 50px -30px rgba(20,17,20,.4);transform:translateY(-2px)}
+.vk-c[hidden]{display:none}
+.vk-c-f{display:block;text-decoration:none;color:inherit}.vk-c-f .port{border-radius:0;min-height:210px}.vk-c-f .port b{font-size:32px}
+.vk-c-b{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.vk-c-k{font-size:13px;font-weight:550;color:var(--fg3)}
+.vk-c h3{font-size:22px;font-weight:750;letter-spacing:-.035em;line-height:1.15;margin-top:6px}.vk-c h3 a{color:inherit;text-decoration:none}.vk-c h3 a:hover{color:var(--acc)}
+.vk-c-s{font-size:15px;line-height:1.5;color:var(--fg2);margin-top:8px}
+.vk-por{display:flex;align-items:center;gap:10px;margin-top:16px;text-decoration:none;color:var(--fg)}
+.vk-por img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:center 18%;flex:none}
+.vk-por b{display:block;font-size:14px;font-weight:650;line-height:1.2}.vk-por small{display:block;font-size:12.5px;color:var(--fg3);line-height:1.3}
+.vk-por:hover b{color:var(--acc)}
+.vk-por.g{margin-top:26px}.vk-por.g img{width:48px;height:48px}.vk-por.g b{font-size:16px}
+.vk-c-m{font-size:13.5px;color:var(--fg3);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.vk-c-p{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;font-size:15px;color:var(--fg2)}.vk-c-p b{color:var(--fg);font-weight:700}
+.vk-c-p a{font-weight:650;color:var(--fg);text-decoration:none}
+.tag{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;background:#F1E9F4;color:#5E2475;font-size:13px;font-weight:650}.tag.mio{background:#E7F3EC;color:#155C38}
+.vk-c-en{justify-content:flex-end;gap:12px;padding:28px;min-height:300px;background:#141114 linear-gradient(160deg,rgba(107,42,133,.55),rgba(184,134,62,.25));border:0;color:#fff;text-decoration:none}
+.vk-c-en .vk-c-k{color:rgba(255,255,255,.65)}.vk-c-en b{font-size:26px;font-weight:750;letter-spacing:-.035em;line-height:1.12}.vk-c-en span:last-child{font-weight:650;color:#E7CF9F}
+.vk-vacio{margin-top:24px;font-size:16px;color:var(--fg2)}
+/* quién enseña */
+.vk-ins{display:grid;gap:36px}@media (min-width:960px){.vk-ins{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}}
+.vk-ins .txt{color:var(--fg2);max-width:480px}
+.vk-ins-l{display:grid;gap:14px}
+.vk-in{display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;align-items:center;padding:14px;background:#fff;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--fg)}
+.vk-in img{width:112px;height:140px;border-radius:14px;object-fit:cover;object-position:center 18%}
+.vk-in b{display:block;font-size:21px;font-weight:750;letter-spacing:-.03em}.vk-in small{display:block;font-size:14.5px;color:var(--fg2);margin-top:4px}
+.vk-in .al{display:flex;align-items:center;gap:7px;color:var(--fg3);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}.vk-in .al .logo-oc{width:16px;height:16px}
+.vk-in em{display:block;font-style:normal;font-weight:650;margin-top:12px;font-size:15px}.vk-in:hover em{color:var(--acc)}
+/* enseña en Vorka */
+.vk-en{display:grid;gap:36px;padding:clamp(32px,5vw,64px);border-radius:28px;background:#141114;color:#fff;--fg2:#C9C2CC;--fg3:#9A93A0;--line2:#3A3340}
+@media (min-width:960px){.vk-en{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}}
+.vk-en .sobre{color:#C9C2CC}.vk-en .sobre::before{background:#C79A4B}
+.vk-en .h2e em{background:linear-gradient(100deg,#D9A7E8,#E7CF9F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vk-en .txt{color:#C9C2CC;max-width:460px}.vk-en .br{background:#fff;color:#141114;border-color:#fff}
+.vk-en ul{display:grid;gap:0;border-top:1px solid #3A3340}.vk-en li{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid #3A3340}.vk-en li b{font-size:17px;font-weight:650}.vk-en li span{color:#C9C2CC;font-size:15px;line-height:1.5}
+/* héroe de un curso */
+.vc-h-g{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(56px,7vw,96px)}
+@media (min-width:980px){.vc-h-g{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:64px}}
+.migas{display:flex;gap:8px;font-size:14px;color:var(--fg3);margin-bottom:26px}.migas a{color:var(--fg2);text-decoration:none}.migas a:hover{color:var(--fg)}
+.vc-dat{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.vc-dat li{height:36px;display:inline-flex;align-items:center;gap:5px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--fg2)}.vc-dat b{color:var(--fg);font-weight:700}
+.vc-h .precio-h{margin-top:24px;font-size:16px}.vc-h .precio-h b{color:var(--fg);font-weight:700}
+.vc-f{position:relative}.vc-f .port{min-height:clamp(340px,40vw,520px);border-radius:24px;box-shadow:0 40px 80px -40px rgba(20,17,20,.5)}.vc-f .port b{font-size:clamp(36px,3.6vw,52px);max-width:50%}
+.vc-f .ch-clase{position:absolute;left:16px;right:16px;bottom:-22px;border-radius:16px;background:#fff;color:var(--fg)}
+@media (min-width:980px){.vc-f .ch-clase{left:auto;right:-14px;max-width:320px}}
+.ch-clase .pl{background:#141114}.ch-clase small{letter-spacing:0;text-transform:none;font-size:12.5px;font-weight:600;color:var(--fg3)}
+/* resto de la página de un curso, en la tipografía de Vorka */
+.cita-e{background:#fff}.cita-e blockquote{font-family:inherit;font-style:normal;font-weight:700;letter-spacing:-.035em;font-size:clamp(26px,3.2vw,40px);line-height:1.2;max-width:860px}
+.cita-e p{letter-spacing:0;text-transform:none;font-size:14.5px;font-weight:550}
+.cargo-e{letter-spacing:0;text-transform:none;font-size:15.5px;color:var(--fg2);margin-top:10px}
+.bio-e{font-size:17.5px}
+.hechos dt{font-family:inherit;font-style:normal;font-weight:800;letter-spacing:-.045em;font-size:34px;color:var(--fg)}
+.ana-b>img{border-radius:24px}
+.tres b{font-weight:700;letter-spacing:-.02em;font-size:19px}
+.ue .k{font-family:inherit;font-style:normal;font-weight:700;font-size:15px;color:var(--acc)}
+.ue .ut b{font-weight:650;letter-spacing:-.015em}
+.ue .t{letter-spacing:0;text-transform:none;font-size:13px;font-weight:550}
+.mas-e>summary{letter-spacing:0;text-transform:none;font-size:15px;font-weight:650}
+.nv-e{border-radius:24px;overflow:hidden;background:#fff}
+.nv-e .dest{background:#141114;color:#fff;--fg2:#C9C2CC;--fg3:#9A93A0}
+.nv-e .nom{letter-spacing:0;text-transform:none;font-size:15px;font-weight:700;color:var(--acc)}.nv-e .dest .nom{color:#E7CF9F}
+.nv-e .pr{font-weight:800;letter-spacing:-.05em}.nv-e .pr small{letter-spacing:0}
+.nv-e .sub b{color:var(--acc);font-weight:650}.nv-e .dest .sub b{color:#E7CF9F}
+.nv-e .dest .br{background:#fff;color:#141114;border-color:#fff}.nv-e .dest .br2{background:transparent;color:#fff;border-color:#fff}
+.incl{letter-spacing:0;text-transform:none;font-size:14px;font-weight:550}
+.faq-e summary{font-weight:600;font-size:17px;letter-spacing:-.01em}.faq-e details p a{color:inherit}
+.fin-e{background:#fff}
+.fija-e{background:#141114;color:#fff;border-radius:20px 20px 0 0}.fija-e .br{background:#fff;color:#141114;border-color:#fff}
+.otro a{font-weight:600}
+.tuyos{background:#141114;color:#fff}
+/* pie */
+.pie-w .marca-w{font-size:16px}
+@media (max-width:520px){.marca-w .sep{display:none}.acc-w .w-btn{padding:0 14px;font-size:14px}.cab-w>.w{gap:10px}}
+.vk-bus{max-width:100%}
 `;
 
 const SCRIPT = `(function(){
@@ -634,7 +761,7 @@ function ir(){var d=document.getElementById('biblioteca');if(d)d.scrollIntoView(
 qi.addEventListener('input',fil);qi.form.addEventListener('submit',function(e){e.preventDefault();fil();ir();});
 document.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){qi.value=b.dataset.q;fil();ir();});});
 document.querySelectorAll('[data-cat]').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(function(o){o.setAttribute('aria-pressed',o===b);});fil();});});
-var q0=new URLSearchParams(location.search).get('q');if(q0){qi.value=q0;fil();}}
+var sp=new URLSearchParams(location.search),q0=sp.get('q'),c0=sp.get('cat');if(c0){var bc=document.querySelector('[data-cat="'+c0.replace(/[^a-z0-9-]/g,'')+'"]');if(bc)bc.click();}if(q0){qi.value=q0;fil();}}
 var c=document.getElementById('codigo');if(c){c.addEventListener('input',function(){c.value=c.value.replace(/\\D/g,'').slice(0,6);if(c.value.length===6)c.form.requestSubmit();});}
 var v=document.querySelector('.vista');if(v){v.querySelectorAll('select,input[type=checkbox]').forEach(function(x){x.addEventListener('change',function(){v.submit();});});
 var q=location.search;if(q)document.querySelectorAll('a[href^="${BASE}/"]').forEach(function(a){if(a.href.indexOf('?')<0&&a.href.indexOf('/salir')<0)a.href+=q;});}
@@ -748,11 +875,11 @@ ${pieWeb()}
 }
 
 // Encabezado y pie de las páginas públicas (biblioteca y landing de cada curso): un sitio web, no la app.
-const NAV_WEB = [['Cursos', `${BASE}/#cursos`], ['Ana Laura', `${BASE}/#ana`], ['Preguntas', `${BASE}/#preguntas`]];
+const NAV_WEB = [['Explorar', `${BASE}/#cursos`], ['Quién enseña', `${BASE}/#instructores`], ['Enseña en Vorka', `${BASE}/#ensena`], ['Guías gratis', '/learn/']];
 function cabWeb(sesion) {
   const acc = sesion ? `<a class="w-btn" href="${APP}/">Mis cursos</a>` : `<a class="w-ln" href="${APP}/entrar/">Entrar</a><a class="w-btn" href="${APP}/entrar/">Empieza gratis</a>`;
   return `<header class="cab-w"><div class="w">
-  <a class="marca-w" href="${BASE}/"><img src="${ICONO}/icono-192.png" alt="" width="32" height="32"><span><b>Vorka Learn</b><small>Cursos</small></span></a>
+  <a class="marca-w" href="${BASE}/" aria-label="Vorka Learn · Cursos">${LOGO}<span>Vorka <b>Learn</b></span><span class="sep">Cursos</span></a>
   <nav class="nav-w" aria-label="Principal">${NAV_WEB.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</nav>
   <div class="acc-w">${acc}</div>
   <details class="menu-w"><summary aria-label="Menú"><span></span><span></span></summary><nav aria-label="Menú">${NAV_WEB.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}${sesion ? `<a href="${APP}/perfil/">Mi perfil</a>` : `<a href="${APP}/entrar/">Entrar</a>`}</nav></details>
@@ -761,11 +888,11 @@ function cabWeb(sesion) {
 function pieWeb() {
   const col = (t, ls) => `<div><h2>${t}</h2><ul>${ls.map(([x, h]) => `<li><a href="${h}">${x}</a></li>`).join('')}</ul></div>`;
   return `<footer class="pie-w"><div class="w pie-w-g">
-  <div class="pie-w-m"><a class="marca-w" href="${BASE}/"><img src="${ICONO}/icono-192.png" alt="" width="32" height="32"><span><b>Vorka Learn</b><small>Cursos</small></span></a>
-    <p>Cursos en video con personas expertas, hechos por Vorka México. La clase 1 de cada curso es gratis.</p><p>Dudas: <a href="https://wa.me/528117804869">WhatsApp</a></p></div>
+  <div class="pie-w-m"><a class="marca-w" href="${BASE}/" aria-label="Vorka Learn · Cursos">${LOGO}<span>Vorka <b>Learn</b></span><span class="sep">Cursos</span></a>
+    <p>Cursos en video que Vorka México produce con profesionales. La clase 1 de cada curso es gratis.</p><p>Dudas: <a href="https://wa.me/528117804869">WhatsApp</a></p></div>
   ${col('Cursos', listaCursos().map(c => [c.titulo, `${BASE}/${c.slug}/`]))}
   ${col('Tu cuenta', [['Entrar', `${APP}/entrar/`], ['Mis cursos', `${APP}/`], ['Perfil', `${APP}/perfil/`]])}
-  ${col('Vorka', [['Vorka Learn', '/learn/'], ['vorka.mx', '/'], ['Términos', '/legal/terminos/'], ['Privacidad', '/privacidad/'], ['¿Quieres dar un curso?', `https://wa.me/528117804869?text=${encodeURIComponent('Hola, me interesa dar un curso en Vorka Learn')}`]])}
+  ${col('Vorka', [['Vorka Learn', '/learn/'], ['vorka.mx', '/'], ['Términos', '/legal/terminos/'], ['Privacidad', '/privacidad/'], ['Enseña en Vorka', WA_ENSENA]])}
   </div><div class="w pie-w-b"><span>© ${new Date().getFullYear()} Vorka México</span><span>Pagos con Stripe: tarjeta, OXXO o a meses</span></div></footer>`;
 }
 

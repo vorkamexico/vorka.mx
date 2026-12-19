@@ -167,6 +167,18 @@ describe('rutas /learn/cursos: landing pública y app aparte, como el Club', () 
     const h = await (await pedir('/learn/cursos/')).text();
     for (const t of ['Imagen Personal', 'Imagen Masculina', 'Para mujeres', 'Para hombres', 'href="/learn/cursos/imagen/"', 'href="/learn/cursos/imagen-masculina/"']) expect(h).toContain(t);
   });
+  it('la biblioteca es de Vorka: buscador, categorías, quién enseña y «Enseña en Vorka»', async () => {
+    const h = await (await pedir('/learn/cursos/')).text();
+    for (const t of ['data-bib', 'id="bq"', 'data-cat="imagen-y-estilo"', 'id="instructores"', 'id="ensena"', 'href="/learn/cursos/instructores/ana-laura-hernandez/"']) expect(h, t).toContain(t);
+    expect(h).not.toContain('Aprende imagen');
+  });
+  it('la ficha de quien enseña muestra sus cursos; una que no existe da 404', async () => {
+    const r = await pedir('/learn/cursos/instructores/ana-laura-hernandez/');
+    expect(r.status).toBe(200);
+    const h = await r.text();
+    for (const t of ['Ana Laura Hernández', 'href="/learn/cursos/imagen/"', 'href="/learn/cursos/imagen-masculina/"', '/anaoleynick/']) expect(h, t).toContain(t);
+    expect((await pedir('/learn/cursos/instructores/nadie/'))?.status ?? 404).toBe(404);
+  });
   it('la landing de cada curso muestra los tres precios, la nota de Certificación y su diploma', async () => {
     for (const [slug, dip] of [['imagen', 'Asesora de Imagen Personal'], ['imagen-masculina', 'Asesor de Imagen Masculina']]) {
       const h = await (await pedir(`/learn/cursos/${slug}/`)).text();

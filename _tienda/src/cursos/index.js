@@ -17,10 +17,10 @@
 // Las rutas viejas de la app (/learn/cursos/entrar/, mis-cursos/, cuenta/, <slug>/clase/…, <slug>/pagar/…) redirigen a app/.
 //
 // Vista previa (?vista=visita|cuenta|esencial|profesional|certificacion&dia=N&todo=1): SOLO con CURSOS_VISTA=1 (pruebas).
-import { cursoPorSlug, leccionPorId, listaCursos } from './catalogo.js';
+import { cursoPorSlug, leccionPorId, listaCursos, instructorPorSlug } from './catalogo.js';
 import { sumarDias } from './acceso.js';
 import { paginaInicio, paginaCursos, paginaCursoApp, paginaClase } from './paginas.js';
-import { paginaCatalogo, paginaLanding } from './landing.js';
+import { paginaCatalogo, paginaLanding, paginaInstructor } from './landing.js';
 import { BASE, APP, manifiesto, serviceWorker } from './vista.js';
 import { nivelesPagados } from './inscripciones.js';
 import { ventaAbierta, paginaPagar, pagar, paginaListo } from './pagar.js';
@@ -67,6 +67,13 @@ export async function rutasCursos(request, env, url) {
   if (no) return no;
   const sesion = await correoDeSesion(env, request);
   if (p === `${BASE}/`) return paginaCatalogo({ sesion, vista, pagados: vista?.simula ? {} : await nivelesPagados(env, sesion, hoy) });
+  const mi = p.slice(BASE.length + 1).match(/^instructores\/([a-z0-9-]+)(\/?)$/);
+  if (mi) {
+    const i = instructorPorSlug(mi[1]);
+    if (!i) return null;
+    if (!mi[2]) return redir(url, `${BASE}/instructores/${i.slug}/`);
+    return paginaInstructor(i, { sesion, vista, pagados: vista?.simula ? {} : await nivelesPagados(env, sesion, hoy) });
+  }
   const m = p.slice(BASE.length + 1).match(/^([a-z0-9-]+)\/?$/);
   const c = m && cursoPorSlug(m[1]);
   if (!c) return null;

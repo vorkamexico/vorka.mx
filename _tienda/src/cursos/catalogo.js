@@ -16,7 +16,10 @@ const L = (id, titulo, min, extra = {}) => ({ id, titulo, min, video: null, ...e
 
 // Instructora de los dos cursos de imagen (solo datos publicados en /anaoleynick/: inicio y trayectoria)
 const ANA_LAURA = {
+  slug: 'ana-laura-hernandez',
   nombre: 'Ana Laura Hernández',
+  recorte: '/anaoleynick/img/ana-laura-recorte.webp',
+  aliado: { nombre: 'Oleynick Center', sitio: '/anaoleynick/' },
   cargo: 'Consultora en imagen, empresaria y capacitadora',
   foto: '/anaoleynick/img/ana-laura-retrato.webp',
   sitio: '/anaoleynick/',
@@ -225,3 +228,12 @@ export const leccionGratis = curso => {
 };
 export const minutosDe = u => u.lecciones.reduce((s, l) => s + (l.min || 0), 0);   // 0 mientras no haya videos grabados
 export const videosDe = c => c.unidades.reduce((s, u) => s + u.lecciones.length, 0);
+
+// Quienes enseñan en Vorka Learn (una entrada por persona, con sus cursos)
+export const listaInstructores = () => {
+  const m = new Map();
+  for (const c of listaCursos()) { const i = c.instructora; if (!m.has(i.slug)) m.set(i.slug, { ...i, cursos: [] }); m.get(i.slug).cursos.push(c); }
+  return [...m.values()];
+};
+export const instructorPorSlug = slug => listaInstructores().find(i => i.slug === slug) || null;
+export const slugCategoria = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
