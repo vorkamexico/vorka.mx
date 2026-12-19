@@ -28,42 +28,97 @@ const slugCat = t => norm(t).replace(/[^a-z0-9]+/g, '-');
 export function paginaCatalogo({ sesion, vista, pagados = {} } = {}) {
   const cursos = listaCursos();
   const cats = [...new Set(cursos.map(c => c.categoria))];
+  const ana = cursos[0].instructora;
+  const destacado = cursos[0];
   const mios = sesion ? cursos.filter(c => pagados[c.slug]?.nivel) : [];
+  const temas = ['Colorimetría', 'Siluetas', 'Protocolo', 'Imagen masculina'];
   const tarjeta = c => {
     const mio = pagados[c.slug]?.nivel;
-    const busca = norm([c.titulo, c.subtitulo, c.para, c.categoria, c.instructora.nombre, c.marca, ...c.unidades.map(u => u.titulo)].join(' '));
-    return `<a class="bc" href="${BASE}/${c.slug}/" data-t="${esc(busca)}" data-c="${slugCat(c.categoria)}${mio ? '' : ' gratis'}">${portada(c)}
-  <div class="bc-c"><span class="bc-p">${esc(c.marca)} · ${esc(c.categoria)}</span><h3>${esc(c.titulo)}</h3>
-  <span class="bc-i"><img src="${c.instructora.foto}" alt="" width="26" height="26" loading="lazy">con ${esc(c.instructora.nombre)}</span>
-  <p class="bc-d">${esc(c.subtitulo)}</p>
-  <span class="bc-m"><span>${esc(c.para)}</span><span>${unidadesDeNivel(c, 'esencial')} unidades en video</span><span>Certificado</span></span>
-  <span class="bc-pie">${mio ? `<span><small>Tu curso</small><b>Nivel ${esc(c.niveles[mio].nombre)}</b></span><span class="chip">Abrir ${I.flecha}</span>`
-    : `<span><small>Desde</small><b>${sinMXN(c.niveles.esencial.precio)} <small style="display:inline">MXN</small></b></span><span class="chip ok">${I.regalo} Clase 1 gratis</span>`}</span></div></a>`;
+    const busca = norm([c.titulo, c.subtitulo, c.para, c.categoria, c.instructora.nombre, c.marca, ...c.unidades.flatMap(u => [u.titulo, ...(u.temas || [])])].join(' '));
+    return `<a class="cc" href="${BASE}/${c.slug}/" data-t="${esc(busca)}" data-c="${slugCat(c.categoria)}${mio ? '' : ' gratis'}">
+  <span class="cc-img">${portada(c)}</span>
+  <span class="cc-meta">${esc(c.categoria)} · ${esc(c.para)}</span>
+  <h3>${esc(c.titulo)}</h3>
+  <span class="cc-aut">${esc(c.instructora.nombre)}, ${esc(c.marca)}</span>
+  <span class="cc-esp">${unidadesDeNivel(c, 'esencial')} unidades, un video por unidad, ejercicios y certificado con folio.</span>
+  <span class="cc-pie">${mio ? `<span><small>Tu curso · </small><b>Nivel ${esc(c.niveles[mio].nombre)}</b></span><span class="ir">Abrir →</span>`
+    : `<span><small>Desde </small><b>${sinMXN(c.niveles.esencial.precio)}</b> <small>MXN</small></span><span class="ok">Clase 1 gratis</span>`}</span></a>`;
   };
-  const cuerpo = `<div class="entra">
-<section class="bib-hero">
-  <p class="et">Vorka Learn · Biblioteca de cursos</p>
-  <h1>Cursos en video para crecer, <b>a tu ritmo</b></h1>
-  <p class="l">Cursos completos con personas expertas: un video por unidad, material de apoyo, ejercicios y certificado con folio. La primera clase de cada curso es gratis.</p>
-  <form class="busca" role="search" action="${BASE}/">${I.lupa}<label class="sr" for="bq">Buscar cursos</label><input id="bq" name="q" type="search" placeholder="Busca un curso o un tema" autocomplete="off"><button type="submit">Buscar</button></form>
-  <p class="bib-cif"><span><b>${cursos.length}</b> cursos</span><span><b>1</b> cuenta para todos</span><span><b>Clase 1</b> gratis, sin tarjeta</span></p>
-</section>
-${mios.length ? `<section class="sec">${et('Tus cursos')}<div class="mis">${mios.map(c => `<a class="mi" href="${APP}/${c.slug}/">${portada(c)}<span><h3>${esc(c.titulo)}</h3><span class="n">Nivel ${esc(c.niveles[pagados[c.slug].nivel].nombre)} · Seguir en la app ${I.flecha}</span></span></a>`).join('')}</div></section>` : ''}
-<section class="sec" data-bib>${et('Biblioteca')}<h2 class="sec-t">Todos los <b>cursos</b></h2>
-  <div class="chips-f" role="group" aria-label="Filtrar cursos"><button type="button" data-cat="todos" aria-pressed="true">Todos</button>${cats.map(t => `<button type="button" data-cat="${slugCat(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}<button type="button" data-cat="gratis" aria-pressed="false">Empieza gratis</button></div>
-  <div class="bib">${cursos.map(tarjeta).join('')}
-    <div class="bc pronto"><span class="chip gris">Próximamente</span><b>Más cursos en camino</b><p>Cada curso lo da una persona experta, con la misma app, la misma cuenta y el mismo certificado.</p></div></div>
-  <p class="nota" id="bvacio" hidden style="margin-top:12px">No encontramos cursos con esa búsqueda. Prueba con otra palabra o <a href="https://wa.me/528117804869?text=${encodeURIComponent('Hola, busco un curso de ')}">dinos qué te gustaría aprender</a>.</p>
-</section>
-<section class="sec">${et('Cómo funciona')}<h2 class="sec-t">Una cuenta, <b>todos tus cursos</b></h2>
-<div class="pasos">
-  <div class="paso"><h3>Entra con tu correo</h3><p>Te mandamos un código de 6 dígitos. Sin contraseña y sin tarjeta.</p></div>
-  <div class="paso"><h3>Prueba la clase 1 gratis</h3><p>De cualquier curso de la biblioteca, completa y sin pagar nada.</p></div>
-  <div class="paso"><h3>Todo en tu cuenta</h3><p>Cada curso que compras aparece en tu app, con tu avance, tus videos y tu certificado.</p></div>
+  const FAQ_BIB = [
+    ['¿Necesito tarjeta para ver la clase gratis?', 'No. Entras solo con tu correo: te llega un código de 6 dígitos y ves la clase 1 completa de cualquier curso, sin pagar nada.'],
+    ['¿Una cuenta me sirve para todos los cursos?', 'Sí. Es la misma cuenta para toda la biblioteca: cada curso que compras aparece en tu app, con tu avance, tus videos y tu certificado.'],
+    ['¿Puedo pagar a meses?', 'Sí, a 3 o 6 meses con tarjeta de crédito mexicana. De contado puedes pagar con tarjeta de crédito o débito, u OXXO.'],
+    ['¿Cuánto tiempo tengo acceso?', `${cursos[0].acceso_meses} meses desde que te inscribes, y puedes subir de nivel pagando solo la diferencia.`],
+    ['¿Cómo se comprueba mi certificado?', 'Cada constancia y diploma tiene un folio único y una página donde cualquiera puede comprobarlo. Lo puedes agregar a LinkedIn.'],
+  ];
+  const cuerpo = `
+<section class="hero-w"><div class="w">
+  <div>
+    <p class="kick">Vorka Learn · Biblioteca de cursos</p>
+    <h1>Aprende un oficio <span>con quien lo ejerce.</span></h1>
+    <p class="lead">Cursos completos en video: cada unidad trae un video con la persona experta y el material para ponerlo en práctica. Empiezas gratis con la clase 1 de cada curso.</p>
+    <form class="bus-w" role="search" action="${BASE}/">${I.lupa}<label class="sr" for="bq">Buscar cursos</label><input id="bq" name="q" type="search" placeholder="¿Qué quieres aprender?" autocomplete="off"><button type="submit">Buscar</button></form>
+    <p class="temas-w"><span>Temas:</span>${temas.map(t => `<button type="button" data-q="${esc(norm(t))}">${esc(t)}</button>`).join('')}</p>
+  </div>
+  <figure class="fig-w">
+    <img src="${ana.foto}" alt="${esc(ana.nombre)}" width="506" height="633" fetchpriority="high">
+    <div class="en-bib"><p>En la biblioteca</p>${cursos.map(c => `<a href="${BASE}/${c.slug}/"><span class="mini${c.portada === 'oscura' ? ' osc' : ''}">${esc(c.titulo.split(' ').pop()[0])}</span><span><b>${esc(c.titulo)}</b><small>${esc(c.para)} · ${unidadesDeNivel(c, 'esencial')} unidades</small></span></a>`).join('')}</div>
+    <figcaption><span><b>${esc(ana.nombre)}</b> · ${esc(destacado.marca)}</span><a href="#instructores">Conócela →</a></figcaption>
+  </figure>
 </div></section>
-<section class="sec"><div class="cta-ens"><div><h3>¿Quieres dar un curso en Vorka Learn?</h3><p>Si tienes un taller o una especialidad, lo convertimos en curso en video con su landing, cobros y certificado.</p></div><a class="btn" href="https://wa.me/528117804869?text=${encodeURIComponent('Hola, me interesa dar un curso en Vorka Learn')}">Platicarlo por WhatsApp</a></div></section>
-</div>`;
-  return landing({ titulo: 'Biblioteca de cursos en video · Vorka Learn', cuerpo, sesion, vista, canonico: `${BASE}/`,
+
+<section class="band-w" aria-label="Lo que incluye"><div class="w">
+  <div><b>Clase 1 gratis</b><span>En cada curso, solo con tu correo y sin tarjeta.</span></div>
+  <div><b>Una sola cuenta</b><span>Todos tus cursos y tu avance en un mismo lugar.</span></div>
+  <div><b>Certificado con folio</b><span>Cualquiera puede comprobarlo en línea.</span></div>
+  <div><b>Pago a meses</b><span>3 o 6 pagos con tarjeta de crédito, o de contado y OXXO.</span></div>
+</div></section>
+
+${mios.length ? `<section class="sec-w" style="padding-bottom:0"><div class="w"><div class="sh-w"><div><p class="kick">Tu cuenta</p><h2 class="t">Tus <span>cursos</span></h2></div></div>
+  <div class="grid-w">${mios.map(tarjeta).join('')}</div></div></section>` : ''}
+
+<section class="sec-w" id="biblioteca" data-bib><div class="w">
+  <div class="sh-w"><div><p class="kick">Biblioteca</p><h2 class="t">Todos los cursos <span>de Vorka Learn</span></h2></div><p>Cada curso tiene su página con el temario completo, quién enseña, niveles y precios. Entra a cualquiera y ve la clase 1 sin pagar.</p></div>
+  <div class="tool-w"><div class="tabs-w" role="group" aria-label="Filtrar cursos"><button type="button" data-cat="todos" aria-pressed="true">Todos</button>${cats.map(t => `<button type="button" data-cat="${slugCat(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}<button type="button" data-cat="gratis" aria-pressed="false">Empieza gratis</button></div><span class="cuenta-w" id="bcuenta" aria-live="polite">${cursos.length} cursos</span></div>
+  <div class="grid-w">${cursos.map(tarjeta).join('')}
+    <div class="cc-pronto"><span class="kick">Próximamente</span><h3>Más cursos en camino</h3><p>Nuevos cursos con la misma app, la misma cuenta y el mismo certificado.</p><a href="https://wa.me/528117804869?text=${encodeURIComponent('Hola, me gustaría un curso de ')}">Sugiere un tema →</a></div>
+  </div>
+  <p class="vacio-w" id="bvacio" hidden>No encontramos cursos con esa búsqueda. Prueba otra palabra o <a href="https://wa.me/528117804869?text=${encodeURIComponent('Hola, busco un curso de ')}">dinos qué te gustaría aprender</a>.</p>
+</div></section>
+
+<section class="sec-w alt" id="instructores"><div class="w">
+  <div class="sh-w"><div><p class="kick">Instructores</p><h2 class="t">Aprendes de quien <span>lo hace cada día</span></h2></div></div>
+  <div class="ins-w"><div class="ins-f"><img src="/anaoleynick/img/ana-laura-recorte.webp" alt="${esc(ana.nombre)}" width="506" height="633" loading="lazy"></div>
+  <div><h3>${esc(ana.nombre)}</h3><p class="cargo">${esc(ana.cargo)}</p>
+    <p class="bio">${esc(ana.bio)}</p>
+    <div class="datos-w">${ana.datos.map(([n, t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>
+    <div class="sus-w"><p>Sus cursos en Vorka Learn</p>${cursos.filter(c => c.instructora === ana).map(c => `<a href="${BASE}/${c.slug}/"><span>${esc(c.titulo)}<small>${esc(c.para)} · ${esc(c.marca)}</small></span>${I.flecha}</a>`).join('')}</div>
+    <a class="mas-w" href="${ana.sitio}">Conoce su trabajo →</a>
+  </div></div>
+</div></section>
+
+<section class="sec-w" id="como"><div class="w">
+  <div class="sh-w"><div><p class="kick">Cómo funciona</p><h2 class="t">Una cuenta, <span>todos tus cursos</span></h2></div></div>
+  <ol class="pasos-w">
+    <li><span class="n">01</span><h3>Crea tu cuenta</h3><p>Escribe tu correo y te mandamos un código de 6 dígitos. Sin contraseña y sin tarjeta.</p></li>
+    <li><span class="n">02</span><h3>Ve la clase 1 gratis</h3><p>De cualquier curso de la biblioteca, completa, para que sepas si es para ti.</p></li>
+    <li><span class="n">03</span><h3>Elige tu nivel</h3><p>De contado o a meses. Si después quieres más, subes de nivel pagando la diferencia.</p></li>
+    <li><span class="n">04</span><h3>Todo en tu app</h3><p>Tus videos, tu avance y tus certificados, desde el celular o la computadora.</p></li>
+  </ol>
+</div></section>
+
+<section class="sec-w alt"><div class="w faq-w">
+  <div><p class="kick">Preguntas</p><h2 class="t">Lo que <span>más nos preguntan</span></h2></div>
+  <div>${FAQ_BIB.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('')}</div>
+</div></section>
+
+<section class="ens-w" id="ensenar"><div class="w">
+  <div><p class="kick">Enseña en Vorka Learn</p><h2 class="t">Convierte tu taller <span>en un curso en video</span></h2>
+    <p class="l">Si tienes un taller, una especialidad o un método que ya funciona, lo llevamos a un curso con su propia página, cobros y certificado.</p>
+    <a class="w-btn" href="https://wa.me/528117804869?text=${encodeURIComponent('Hola, me interesa dar un curso en Vorka Learn')}">Platicarlo por WhatsApp</a></div>
+  <ul><li><span>01</span>La página de tu curso, lista para vender</li><li><span>02</span>Cobros con tarjeta, OXXO y a meses</li><li><span>03</span>Una app para tus alumnos, con su avance</li><li><span>04</span>Certificado con folio verificable</li></ul>
+</div></section>`;
+  return landing({ titulo: 'Biblioteca de cursos en video · Vorka Learn', cuerpo, sesion, vista, web: true, canonico: `${BASE}/`,
     descripcion: 'Biblioteca de cursos en video de Vorka Learn: Imagen Personal, Imagen Masculina y más. La primera clase de cada curso es gratis, sin tarjeta.' });
 }
 
@@ -107,7 +162,7 @@ export function paginaLanding(c, { sesion, inscripcion, venta = false, vista } =
   const cta = tiene ? `<a class="btn" href="${APP}/${c.slug}/">Ir a mi curso ${I.flecha}</a>`
     : `<a class="btn" href="${rutaGratisApp(c)}">Ver la clase 1 gratis ${I.flecha}</a><a class="btn2" href="#niveles">Niveles y precios</a>`;
   const cuerpo = `<div class="entra">
-<a class="volver" href="${BASE}/">${I.atras} Cursos</a>
+<a class="volver" href="${BASE}/#biblioteca">${I.atras} Biblioteca de cursos</a>
 <section class="ana${c.portada === 'oscura' ? ' osc' : ''}"><div class="ana-g"><div class="ana-t">
   <p class="oc">${esc(c.marca)} · ${esc(c.para)}</p>
   <h1><span>Curso en video de</span>${titulo(c)}</h1>
