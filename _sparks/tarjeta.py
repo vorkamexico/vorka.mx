@@ -87,7 +87,21 @@ def degradado(alto_rel, fuerza):
 DESDE = 0.41
 
 
-def tarjeta(foto, titulo, categoria, municipio='Celaya', tono='purple', desde=DESDE):
+def ya_disenada(foto):
+    """¿La portada ya trae el diseño (título abajo y barra de color en la orilla)? Desde el 19 dic 2026 las portadas
+    se hacen así (portada.py); entonces la tarjeta es la misma portada recortada desde abajo, sin volver a escribir el título."""
+    im = foto.convert('RGB')
+    w, h = im.size
+    tira = im.crop((0, h - max(3, h // 120), w, h)).resize((64, 1))
+    px = list(tira.getdata())
+    return any(all(sum(abs(a - b) for a, b in zip(q, c)) < 60 for q in px) for c, _ in COLORES.values())
+
+
+def tarjeta(foto, titulo, categoria, municipio='Celaya', tono='purple', desde=DESDE, salida=None):
+    if salida is None and ya_disenada(foto):
+        f = foto.convert('RGB')
+        alto = round(f.width * H / W)
+        return f.crop((0, f.height - alto, f.width, f.height)).resize((W, H), Image.LANCZOS)
     color, claro = COLORES.get(tono, COLORES['purple'])
     foto = foto.convert('RGB')
     fw, fh = foto.size
@@ -145,7 +159,7 @@ def tarjeta(foto, titulo, categoria, municipio='Celaya', tono='purple', desde=DE
         d.text((M * S, y + 6 * S), lr, font=fr, fill=claro + (255,))
     # Barra del color de la nota en la orilla de abajo
     d.rectangle([0, H * S - 12 * S, W * S, H * S], fill=color + (255,))
-    return base.resize((W, H), Image.LANCZOS)
+    return base.resize(salida or (W, H), Image.LANCZOS)
 
 
 if __name__ == '__main__':
