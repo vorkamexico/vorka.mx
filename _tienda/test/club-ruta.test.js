@@ -47,8 +47,9 @@ describe('Club: la ruta', () => {
       expect(JSON.stringify(m)).not.toMatch(/[«»❤♥💕💖💗💜]|agencia|consultora/i);
     }
   });
-  it('abre una misión cada lunes desde el 11 de enero; la primera siempre; a tiempo hasta que abre la siguiente', () => {
-    expect(new Date(ABRE).toISOString()).toBe('2027-01-11T06:00:00.000Z');
+  it('abre una misión cada lunes: la 1 desde ya, la 2 el 4 de enero; la primera siempre; a tiempo hasta que abre la siguiente', () => {
+    expect(new Date(ABRE).toISOString()).toBe('2026-12-28T06:00:00.000Z');
+    expect(new Date(ABRE + 7 * 864e5).toISOString()).toBe('2027-01-04T06:00:00.000Z');   // la misión 2: primer lunes de enero
     const antes = Date.parse('2026-12-20T12:00:00Z');
     expect(abierta(0, antes)).toBe(true);
     expect(abierta(1, antes)).toBe(false);
@@ -122,7 +123,7 @@ describe('Club: entrar y avanzar', () => {
     expect((await pedir(foto, { cookie: await entrar('beto@x.mx') })).status).toBe(404);   // la foto de otro no se ve
     // perfil: el WhatsApp es obligatorio y abre el acceso al grupo
     expect((await pedir('/learn/club/perfil/', { metodo: 'POST', cookie: c, form: { nombre: 'Ana', negocio: 'Uñas Ana', giro: 'Uñas', en_tabla: '1', telefono: '123' } })).headers.get('location')).toContain('error=tel');
-    expect((await pedir('/learn/club/perfil/', { metodo: 'POST', cookie: c, form: { nombre: 'Ana', negocio: 'Uñas Ana', giro: 'Uñas', en_tabla: '1', telefono: '+52 461 123 4567' } })).headers.get('location')).toBe('/learn/club/perfil/?ok=1');
+    expect((await pedir('/learn/club/perfil/', { metodo: 'POST', cookie: c, form: { nombre: 'Ana', negocio: 'Uñas Ana', giro: 'Uñas', en_tabla: '1', telefono: '+52 461 123 4567' } })).headers.get('location')).toBe('/learn/club/perfil/?ok=grupo#entra-grupo');
     expect(env.DB.raw.prepare('SELECT telefono FROM club_perfiles WHERE email = ?').get('ana@negocio.mx').telefono).toBe('4611234567');
     expect(await (await pedir('/learn/club/perfil/', { cookie: c })).text()).toContain('Abrir el grupo');
     const h = await (await pedir('/learn/club/hoy/', { cookie: c })).text();
@@ -179,5 +180,48 @@ describe('Club: revisión de pruebas y números con foto', () => {
     expect(mi).toContain('1 por agregar al grupo');
     await pedir('/learn/club/revisar/', { metodo: 'POST', cookie: v, form: { email: 'ana@negocio.mx', accion: 'grupo' } });
     expect(await (await pedir('/learn/club/perfil/', { cookie: c })).text()).toContain('Ya estás en el grupo');
+  });
+});
+
+import { GUIAS } from '../src/club/guias.js';
+import { paginaGuia } from '../src/club/guia.js';
+import { MISIONES as RUTA12 } from '../src/club/misiones.js';
+describe('guías a fondo de la ruta', () => {
+  it('cada una de las 12 misiones tiene su guía completa, con un «cómo» por paso', () => {
+    for (const m of RUTA12) {
+      const g = GUIAS[m.id];
+      expect(g, m.id).toBeTruthy();
+      expect(g.tiempo, m.id).toBeTruthy();
+      expect(g.necesitas.length, m.id).toBeGreaterThan(0);
+      expect(g.como.length, m.id).toBe(m.pasos.length);
+      expect(g.ejemplo?.texto, m.id).toBeTruthy();
+      expect(g.errores.length, m.id).toBeGreaterThan(0);
+      expect(g.listo.length, m.id).toBeGreaterThan(0);
+    }
+    expect(Object.keys(GUIAS).sort()).toEqual(RUTA12.map(m => m.id).sort());
+  });
+  it('la guía del club tiene las secciones que enlazan las misiones', () => {
+    const h = paginaGuia();
+    for (const id of ['semana', 'captura', 'ia', 'numeros', 'puntos', 'dudas']) expect(h).toContain(`id="${id}"`);
+  });
+});
+
+import { telefonoDe, telIntl } from '../src/club/app.js';
+describe('WhatsApp del perfil: México y otros países', () => {
+  it('México se guarda a 10 dígitos, como siempre', () => {
+    expect(telefonoDe('52', '461 123 4567')).toBe('4611234567');
+    expect(telefonoDe('52', '+52 1 461 123 4567')).toBe('4611234567');
+    expect(telIntl('4611234567')).toBe('524611234567');
+  });
+  it('Estados Unidos y Canadá: 10 dígitos, con o sin el 1', () => {
+    expect(telefonoDe('1', '(214) 555-1234')).toBe('+12145551234');
+    expect(telefonoDe('1', '+1 214 555 1234')).toBe('+12145551234');
+    expect(telefonoDe('1', '555 1234')).toBeNull();
+    expect(telIntl('+12145551234')).toBe('12145551234');
+  });
+  it('otros países y «otro» con la clave', () => {
+    expect(telefonoDe('502', '5555 1234')).toBe('+50255551234');
+    expect(telefonoDe('otro', '+44 7700 900123')).toBe('+447700900123');
+    expect(telefonoDe('xx', '123456789')).toBeNull();
   });
 });

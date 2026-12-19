@@ -145,7 +145,7 @@ describe('Club: tus números y tabla del mes', () => {
 describe('Club: cada quien lleva su ruta', () => {
   it('quien entra en junio empieza desde lo básico, una por semana desde su lunes, sin las misiones de temporada de antes', async () => {
     const { inicioRuta, abierta, ABRE } = await import('../src/club/misiones.js');
-    expect(inicioRuta(Date.parse('2026-12-17T18:00:00Z'))).toBe(ABRE);                     // preventa: arranca el 11 de enero
+    expect(inicioRuta(Date.parse('2026-12-17T18:00:00Z'))).toBe(ABRE);                     // preventa: arranca con la misión 2 el 4 de enero
     expect(new Date(inicioRuta(Date.parse('2027-06-09T18:00:00Z'))).toISOString()).toBe('2027-06-07T06:00:00.000Z');
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(Date.parse('2027-06-09T18:00:00Z'));

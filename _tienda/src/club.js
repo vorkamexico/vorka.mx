@@ -15,7 +15,7 @@ import { ETAPAS as ETAPAS_RUTA, MISIONES, NIVELES, PUNTOS_MISION, PUNTOS_A_TIEMP
 
 export const RUTA_CLUB = '/learn/club/';
 export const SLUG_CLUB = 'club-negocio-lleno';
-export const CLUB_ABRE = 'lunes 11 de enero';
+export const CLUB_ABRE = 'lunes 4 de enero';
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i;
 const SITIO = 'https://vorka.mx';
 
@@ -163,7 +163,7 @@ export async function paginaClub(env, req, url) {
       teaches: MISIONES.map(m => m.titulo),
       syllabusSections: ETAPAS_RUTA.map(e => ({ '@type': 'Syllabus', name: e.nombre, description: `${e.frase}: ${MISIONES.filter(m => m.etapa === e.id).map(m => m.titulo).join(', ')}.` })),
       ...(p ? { offers: { '@type': 'Offer', price: (p.precio_centavos / 100).toFixed(2), priceCurrency: 'MXN', category: 'Subscription', availability: 'https://schema.org/InStock', url: `${SITIO}${RUTA_CLUB}` } } : {}),
-      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT1H', courseSchedule: { '@type': 'Schedule', repeatFrequency: 'P1W', startDate: '2027-01-11' } } },
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT1H', courseSchedule: { '@type': 'Schedule', repeatFrequency: 'P1W', startDate: '2026-12-28' } } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Vorka Learn', '/learn/'], ['Club Negocio Lleno', RUTA_CLUB]].map(([n, r], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${SITIO}${r}` })) },
   ];
