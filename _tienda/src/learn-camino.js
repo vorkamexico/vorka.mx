@@ -72,6 +72,10 @@
 //    IMSS, higiene del sueño; Gollwitzer y Sheeran sobre los planes «si… entonces» en el Instituto Nacional del Cáncer de
 //    Estados Unidos; Universidad de Texas en Austin sobre el estudio de Ward y colegas, 2017, del celular cerca) se revisó el
 //    19 de diciembre de 2026. El cálculo de horas, el horario semanal, la matriz y las reglas son consejo nuestro y la guía lo dice.
+//    La de cómo dormir mejor (CDC, About Sleep; NHLBI, hábitos de sueño saludables e insomnio; MedlinePlus, cambiar sus
+//    hábitos de sueño y apnea del sueño; IMSS, infografía de higiene del sueño y boletín 131/2025; FDA sobre la cafeína;
+//    Drake y colegas, 2013, y Scullin y colegas, 2018, en PubMed; Línea de la Vida) se revisó el 20 de diciembre de 2026.
+//    El plan por días, la cuenta de la hora de dormir, la rutina y las reglas son consejo nuestro y la guía lo dice. No da diagnósticos.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -228,10 +232,20 @@ const F = {
   lftMenores: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 22 Bis, 177 y 178), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
   nciPlanes: { nombre: 'Instituto Nacional del Cáncer de Estados Unidos (NCI): Implementation Intentions, por Peter M. Gollwitzer y Paschal Sheeran', url: 'https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions' },
   utCelular: { nombre: 'Universidad de Texas en Austin: The mere presence of your smartphone reduces brain power, study shows (26 de junio de 2017), sobre Ward, Duke, Gneezy y Bos, Journal of the Association for Consumer Research', url: 'https://news.utexas.edu/2017/06/26/the-mere-presence-of-your-smartphone-reduces-brain-power' },
+  // Cómo dormir mejor (revisadas el 20 de diciembre de 2026)
+  cdcSueno: { nombre: 'CDC, Centros para el Control y la Prevención de Enfermedades de Estados Unidos: About Sleep (15 de mayo de 2024)', url: 'https://www.cdc.gov/sleep/about/index.html' },
+  nhlbiHabitos: { nombre: 'NHLBI, Institutos Nacionales de Salud de Estados Unidos: Sleep Deprivation and Deficiency, Healthy Sleep Habits (24 de marzo de 2022)', url: 'https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits' },
+  nhlbiInsomnio: { nombre: 'NHLBI, Institutos Nacionales de Salud de Estados Unidos: What Is Insomnia? (24 de marzo de 2022)', url: 'https://www.nhlbi.nih.gov/health/insomnia' },
+  medlineHabitos: { nombre: 'MedlinePlus (Biblioteca Nacional de Medicina de Estados Unidos): Cambiar sus hábitos de sueño', url: 'https://medlineplus.gov/spanish/ency/patientinstructions/000757.htm' },
+  medlineApnea: { nombre: 'MedlinePlus (Biblioteca Nacional de Medicina de Estados Unidos): Apnea del sueño', url: 'https://medlineplus.gov/spanish/sleepapnea.html' },
+  imssDormir: { nombre: 'IMSS: Boletín 131/2025, Dormir bien mejora la salud mental y reduce la probabilidad de padecer enfermedades crónico degenerativas (14 de marzo de 2025)', url: 'https://www.imss.gob.mx/prensa/archivo/202503/131' },
+  fdaCafeina: { nombre: 'FDA, Administración de Alimentos y Medicamentos de Estados Unidos: Spilling the Beans: How Much Caffeine is Too Much? (vigente al 28 de agosto de 2024)', url: 'https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much' },
+  drakeCafeina: { nombre: 'Drake, Roehrs, Shambroom y Roth: Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed, Journal of Clinical Sleep Medicine (2013), en PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/24235903/' },
+  scullinLista: { nombre: 'Scullin, Krueger, Ballard, Pruett y Bliwise: The effects of bedtime writing on difficulty falling asleep, Journal of Experimental Psychology: General (2018), en PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/29058942/' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -401,6 +415,10 @@ const LLAMADO = {
   tiempoEstudiar: llamadoGuia({ titulo: '¿Ya apartaste tus bloques de estudio?',
     texto: 'Ahora haz que rindan: las dos técnicas de estudio con más evidencia y cómo repartir un tema en varios días.',
     href: r(S.estudiar), boton: 'Lee: cómo estudiar para un examen' }),
+  // Dormir mejor: la siguiente guía es la de meter tus horas de sueño en un horario semanal que sí se cumple
+  dormirTiempo: llamadoGuia({ titulo: '¿Ya sabes a qué hora te vas a dormir?',
+    texto: 'Ahora acomoda lo demás alrededor: cuenta tus horas libres y arma en 30 minutos un horario semanal para estudiar, trabajar y descansar.',
+    href: r(S.tiempo), boton: 'Lee: cómo organizar mi tiempo' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
     href: r(S.carrera), boton: 'Lee: cómo elegir carrera' }),
@@ -2636,9 +2654,152 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.inegiEnut, F.imssSueno, F.nciPlanes, F.utCelular, F.lftMenores, F.profedet],
     relacionadas: [S.estudiar, S.estres, S.jornada],
   },
+  // =============== 26. Cómo dormir mejor (siguiente guía: cómo organizar mi tiempo) ===============
+  // Revisada el 20 de diciembre de 2026: CDC, About Sleep (13 a 17 años: 8 a 10 horas; 18 a 60: 7 o más; apagar
+  // dispositivos al menos 30 minutos antes de dormir; evitar cafeína en la tarde o la noche); IMSS, infografía de higiene
+  // del sueño (7 a 9 horas adultos, 10 adolescentes) y boletín 131/2025 (horario regular, limitar pantallas, evitar café,
+  // alcohol y nicotina; el tratamiento con medicamento se adapta a cada persona tras un diagnóstico; 79 mil 322 consultas
+  // por problemas de sueño en 2024); NHLBI, hábitos de sueño saludables (misma hora todos los días; entre semana y fin de
+  // semana, no más de una hora de diferencia; la hora antes de dormir, tranquila; la luz brillante le avisa al cerebro
+  // que es hora de estar despierto; la cafeína puede durar hasta 8 horas; siestas de no más de 20 minutos; salir al
+  // exterior todos los días; consejos para trabajo por turnos) e insomnio (crónico: 3 o más noches a la semana por más de
+  // 3 meses; terapia cognitivo-conductual); MedlinePlus, cambiar sus hábitos de sueño (si no te duermes en 30 minutos,
+  // levántate y ve a otro cuarto; ejercicio intenso y comidas pesadas, no en las 2 horas antes) y apnea del sueño (pausas
+  // en la respiración y ronquido o resoplido, somnolencia de día); FDA (400 mg al día para la mayoría de los adultos;
+  // café de 12 onzas, 113 a 247 mg; bebida energética de 16 onzas, 54 a 328 mg; refresco con cafeína de 12 onzas, 23 a
+  // 83 mg; los expertos desaconsejan bebidas energéticas para adolescentes); Drake y colegas, 2013 (400 mg de cafeína 6
+  // horas antes de dormir alteran el sueño; recomiendan al menos 6 horas sin cafeína fuerte), y Scullin y colegas, 2018
+  // (57 personas de 18 a 30 años; escribir 5 minutos una lista de pendientes las hizo dormirse más rápido que escribir lo
+  // ya hecho; entre más específica, más rápido). Lo demás es consejo nuestro y la guía lo dice. No da diagnósticos.
+  {
+    slug: S.dormir, llamado: 'dormirTiempo', actualizado: '2026-12-20', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo dormir mejor: acomoda tu horario y duérmete más rápido',
+    descripcion: 'Calcula a qué hora dormirte, acomoda tu horario de sueño por días y sabe qué hacer cuando no puedes dormir, con cafeína y celular bajo control.',
+    h1: 'Cómo dormir mejor: acomoda tu horario de sueño y qué hacer si no puedes dormir',
+    lead: 'Para dormir mejor, <b>fija primero tu hora de despertar, todos los días, y de ahí calcula a qué hora acostarte</b>. Si tu horario está desacomodado, muévelo poco a poco, no de golpe. Abajo tienes la cuenta, un plan por días para regresar a clases o al trabajo, qué hacer esta noche si no te duermes y cuándo ir al médico.',
+    secciones: [
+      { h2: '¿Cómo dormir mejor?', html: caja('Lo esencial', ul([
+          'Despierta <b>a la misma hora todos los días</b>. Entre semana y fin de semana, que no haya <b>más de una hora de diferencia</b>.',
+          'Tu hora de dormir sale de una resta: hora de despertar menos las horas que necesitas (<b>8 a 10 si tienes de 13 a 17 años; 7 o más desde los 18</b>).',
+          'El último café o bebida energética, <b>al menos 6 horas antes de dormir</b>. El celular, apagado o lejos <b>30 minutos antes</b>.',
+          'Si en <b>30 minutos</b> no te duermes, levántate, ve a otro cuarto y haz algo tranquilo hasta que te dé sueño.',
+        ]))
+        + p('Dormir bien no es un lujo para cuando haya tiempo. El Instituto Nacional de Trastornos Neurológicos de Estados Unidos (NINDS) explica que sin sueño no se forman ni se mantienen las conexiones del cerebro que te permiten aprender y guardar lo que estudiaste.')
+        + p('Y no es un problema raro: el IMSS dio <b>79 mil 322 consultas</b> por problemas de sueño en 2024.') },
+
+      { h2: '¿Cuántas horas debo dormir según mi edad?', html: tabla(['Edad', 'Horas por noche', 'Fuente'], [
+          ['13 a 17 años', '<b>8 a 10 horas</b>', 'CDC. El IMSS recomienda 10 horas para adolescentes.'],
+          ['18 a 60 años', '<b>7 horas o más</b>', 'CDC. El IMSS recomienda de 7 a 9 horas para personas adultas.'],
+        ])
+        + p('Si tienes 20 años, la meta es <b>7 horas o más</b>. Si duermes 5 o 6 entre semana y tratas de reponerlas durmiendo hasta el mediodía el sábado, desacomodas tu reloj: el NHLBI de Estados Unidos recomienda no pasar de <b>una hora de diferencia</b> entre semana y fin de semana.') },
+
+      { h2: '¿A qué hora me tengo que dormir?', html: p('Haz esta cuenta una vez y apúntala en tu celular (consejo nuestro):')
+        + ol([
+          ['Escribe tu hora de despertar', 'La que necesitas entre semana para llegar a tiempo, sin correr.'],
+          ['Réstale las horas que necesitas', 'Con la tabla de arriba. Si no sabes cuántas, empieza con 8.'],
+          ['Réstale 20 minutos más', 'Casi nadie se duerme en cuanto apaga la luz. Esa es tu hora de estar en la cama.'],
+          ['Réstale 30 minutos más', 'Esa es tu hora de cierre: apagas pantallas y empiezas la rutina de abajo.'],
+        ])
+        + tabla(['Si despiertas a las…', 'Pantallas fuera a las…', 'En la cama a las…', 'Para dormir…'], [
+          ['5:00', '20:10', '20:40', '8 horas'],
+          ['6:00', '21:10', '21:40', '8 horas'],
+          ['7:00', '22:10', '22:40', '8 horas'],
+          ['6:00', '22:10', '22:40', '7 horas (desde los 18 años)'],
+        ], 'Cuenta propia de Vorka Learn con la resta de arriba.')
+        + p('Si la hora que te sale es imposible con tu escuela y tu trabajo, el problema es el horario, no tu fuerza de voluntad. Revisa qué compromisos puedes mover con nuestra guía de ' + a(r(S.tiempo), 'cómo organizar mi tiempo') + '.') },
+
+      { h2: '¿Cómo acomodar mi horario de sueño si me duermo muy tarde?', html: p('En vacaciones es normal que el horario se recorra: te duermes a las 3:00 y despiertas a las 11:00. Si quieres regresar de golpe la noche antes de clases, vas a estar despierto a las 2:00 viendo el techo. Muévelo por partes (consejo nuestro):')
+        + ol([
+          ['Cuenta los días que te faltan', 'Calcula cuántas horas tienes que mover tu despertar y divide entre media hora. Ese es el número de días que necesitas.'],
+          ['Mueve el despertador, no la hora de dormir', 'Cada día pon la alarma <b>30 minutos más temprano</b> y levántate aunque hayas dormido poco. El sueño de la noche siguiente llega solo, más temprano.'],
+          ['Sal a la luz en la mañana', 'En cuanto te levantes, abre la cortina o sal unos minutos. El NHLBI recomienda pasar tiempo al aire libre todos los días y explica que la luz brillante le avisa a tu cerebro que es hora de estar despierto.'],
+          ['De noche, luz baja', 'La última hora antes de dormir, luces tenues y pantallas fuera. Es la misma señal, al revés.'],
+          ['Nada de siestas largas', 'Si no aguantas, que sea antes de media tarde y de <b>no más de 20 minutos</b>, como recomienda el NHLBI para adultos.'],
+        ])
+        + ejemplo('Fer tiene 18 años. En vacaciones se duerme a las 3:00 y despierta a las 11:00. Regresa a la prepa a las 7:00 y necesita despertar a las 6:00, durmiendo 8 horas: tiene que mover su despertar 5 horas. A media hora por día, son 10 días. Este es su plan:', tabla(['Día', 'Alarma', 'Se acuesta cerca de las…'], [
+          ['Día 1', '10:30', '2:30'],
+          ['Día 2', '10:00', '2:00'],
+          ['Día 4', '9:00', '1:00'],
+          ['Día 6', '8:00', '0:00'],
+          ['Día 8', '7:00', '23:00'],
+          ['Día 10', '6:00', '22:00'],
+        ]) + p('Fer empieza 10 días antes de regresar a clases. Si le quedaran menos días, puede mover una hora diaria, pero las primeras mañanas cuestan más. Lo que no negocia: levantarse con la alarma, aunque la noche anterior no se haya dormido a la hora del plan.'))
+        + p('Cuando llegues a tu horario, cuídalo el fin de semana. Una noche de fiesta hasta las 4:00 no arruina tu horario si al día siguiente te levantas a más tardar una hora después de lo normal y, si te hace falta, tomas una siesta corta.') },
+
+      { h2: 'No puedo dormir, ¿qué hago?', html: p('Si ya estás en la cama y no te duermes, esto es lo que dicen las fuentes de salud:')
+        + ol([
+          ['No te quedes peleando con la almohada', 'MedlinePlus recomienda que si no te duermes en <b>30 minutos</b>, te levantes y te vayas a otro cuarto. Lee algo en papel o escucha algo tranquilo con luz baja, y regresa cuando te dé sueño.'],
+          ['Si tu cerebro no deja de pensar, escríbelo', 'En un estudio con <b>57 personas de 18 a 30 años</b>, quienes escribieron durante <b>5 minutos una lista de pendientes</b> para los días siguientes se durmieron más rápido que quienes escribieron lo que ya habían hecho. Entre más específica la lista, más rápido.'],
+          ['No veas el reloj ni el celular', 'Consejo nuestro: calcular «si me duermo ya, todavía duermo 5 horas» te pone más alerta. Voltea el reloj y deja el celular fuera de alcance.'],
+          ['Mañana, levántate a tu hora', 'Aunque hayas dormido poco. Si duermes hasta tarde para reponer, la noche siguiente se repite el problema.'],
+        ])
+        + caja('Lista para escribir antes de dormir (5 minutos, consejo nuestro)', ul([
+          'Mañana tengo que: (tres cosas, con hora si la tienen).',
+          'Lo que me preocupa y el primer paso que puedo dar: «Examen de Química: repasar el tema 4 a las 16:00».',
+          'Lo que no depende de mí esta noche: (escríbelo y suéltalo hasta mañana).',
+        ]))
+        + p('Si la preocupación es por la escuela y ya no te deja dormir varios días, en nuestra guía de ' + a(r(S.estres), 'cómo manejar el estrés académico') + ' tienes un inventario de 20 minutos para decidir qué hacer con cada pendiente.') },
+
+      { h2: '¿A qué hora debo tomar mi último café?', html: p('La cafeína es la causa más fácil de arreglar. El NHLBI explica que su efecto <b>puede durar hasta 8 horas</b>. En un estudio publicado en el Journal of Clinical Sleep Medicine, una dosis de 400 mg tomada <b>6 horas antes de dormir</b> todavía alteró el sueño; los autores recomiendan dejar la cafeína fuerte al menos 6 horas antes de acostarte.')
+        + tabla(['Bebida', 'Cafeína aproximada', 'Fuente'], [
+          ['Café regular de 12 onzas (unos 355 ml)', '<b>113 a 247 mg</b>', 'FDA'],
+          ['Bebida energética de 16 onzas (unos 473 ml)', '<b>54 a 328 mg</b>', 'FDA'],
+          ['Refresco con cafeína de 12 onzas (una lata)', '<b>23 a 83 mg</b>', 'FDA'],
+        ], 'La FDA cita 400 mg al día como un nivel seguro para la mayoría de los adultos, y advierte que la sensibilidad cambia mucho entre personas. Los expertos médicos desaconsejan las bebidas energéticas para adolescentes.')
+        + p('La cuenta rápida (consejo nuestro): si te duermes a las 23:00, tu último café o energética va <b>antes de las 17:00</b>, y mejor antes de las 15:00. Si estudias de noche, cambia a agua o té sin cafeína desde la tarde.') },
+
+      { h2: '¿Es malo usar el celular antes de dormir?', html: p('Los CDC recomiendan <b>apagar los dispositivos electrónicos al menos 30 minutos antes de dormir</b>, y el IMSS, limitar el uso de pantallas. El NHLBI explica por qué: la luz brillante de una pantalla le puede indicar a tu cerebro que es hora de estar despierto. A eso súmale las notificaciones y el «nada más un video».')
+        + caja('Rutina de 30 minutos antes de dormir (consejo nuestro)', ol([
+          ['Minuto 0', 'Alarma de cierre en el celular. Lo pones a cargar <b>fuera de tu alcance</b>, de preferencia en otro cuarto, y usas un despertador si lo necesitas.'],
+          ['Minutos 1 a 10', 'Prepara lo de mañana: mochila, ropa, comida. Una cosa menos en qué pensar.'],
+          ['Minutos 10 a 15', 'Tu lista de pendientes en papel.'],
+          ['Minutos 15 a 30', 'Baño, dientes, luz baja. Lee algo en papel si quieres.'],
+        ]))
+        + p('Tu cuarto también cuenta: los CDC lo recomiendan <b>tranquilo y fresco</b>, y el NHLBI, además, <b>oscuro</b>. Si compartes cuarto, un antifaz y tapones baratos ayudan más que cualquier app.') },
+
+      { h2: 'Si trabajas de noche o por turnos', html: p('Si tu horario cambia cada semana, las reglas de arriba no siempre caben. Estas son las recomendaciones del NHLBI para quienes trabajan por turnos:')
+        + ul([
+          'Toma <b>siestas</b> y aparta más tiempo total para dormir.',
+          'Mantén las <b>luces brillantes en el trabajo</b>.',
+          'Limita los cambios de turno para que tu cuerpo se pueda ajustar.',
+          'Toma cafeína <b>solo en la primera parte de tu turno</b>.',
+          'Si duermes de día, quita el ruido y la luz del cuarto, por ejemplo con <b>cortinas que bloqueen la luz</b>.',
+        ])
+        + p('Consejo nuestro: si puedes elegir, pide turnos fijos aunque sean de noche antes que turnos que cambian cada semana, y avisa en casa tus horas de dormir para que no te despierten.') },
+
+      { h2: '¿Cuándo ir al médico por no poder dormir?', html: p('Una mala noche le pasa a todo el mundo. Busca atención médica si te pasa algo de esto:')
+        + tabla(['Señal', 'Por qué importa', 'Fuente'], [
+          ['No puedes dormir <b>3 o más noches a la semana</b>, desde hace <b>más de 3 meses</b>.', 'Así define el NHLBI el insomnio crónico. Tiene tratamiento, como la terapia cognitivo-conductual para el insomnio.', 'NHLBI'],
+          ['Alguien te dice que <b>roncas y dejas de respirar</b> o que respiras con resoplidos, y tienes sueño todo el día.', 'Son señales de la apnea del sueño: la respiración se interrumpe mientras duermes.', 'MedlinePlus'],
+          ['Te quedas dormido manejando, en clase o en el trabajo aunque duermas tus horas.', 'Puede haber otra causa que conviene revisar.', 'Consejo nuestro'],
+          ['La ansiedad o la tristeza no te dejan dormir ni comer.', 'Pide ayuda hoy, no esperes a que se pase.', 'Consejo nuestro'],
+        ])
+        + p('Si tienes IMSS, empieza en tu <b>Unidad de Medicina Familiar</b>; si no, en el centro de salud que te toque. El IMSS tiene clínicas del sueño y atiende estos problemas con tratamiento sin medicamento (higiene del sueño) y, cuando hace falta, con medicamento, pero solo <b>después de un diagnóstico</b> y adaptado a cada persona. No te automediques con pastillas para dormir.')
+        + p(`Si te diste de alta como estudiante, revisa cómo usar tu seguro en nuestra guía del ${a(r(S.seguro), 'seguro del IMSS para estudiantes')}. Y si sientes que ya no puedes, llama a la <b>Línea de la Vida, 800 911 2000</b>: es gratuita y atiende <b>las 24 horas, los 365 días</b>.`) },
+
+      { h2: 'Errores comunes al tratar de dormir mejor', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Dormir hasta el mediodía el fin de semana para «reponer».', 'Levántate máximo una hora después de lo normal y, si hace falta, toma una siesta corta.'],
+          ['Querer acomodar el horario en una sola noche.', 'Mueve tu alarma media hora por día y sal a la luz en la mañana.'],
+          ['Tomar café o energética en la tarde para terminar la tarea.', 'Último café al menos 6 horas antes de dormir. Si te falta energía en la tarde, una siesta de 20 minutos.'],
+          ['Quedarte en la cama una hora con el celular «para que te dé sueño».', 'Celular fuera del cuarto; si en 30 minutos no te duermes, levántate y haz algo tranquilo con luz baja.'],
+          ['Desvelarte la noche antes del examen.', 'Duerme tus horas: lo que estudiaste se guarda mientras duermes. Mira cómo repartir el estudio en nuestra guía de ' + a(r(S.estudiar), 'cómo estudiar para un examen') + '.'],
+          ['Tomar pastillas para dormir sin receta.', 'Ve al médico; el IMSS indica que el medicamento va solo después de un diagnóstico.'],
+        ], 'Consejo nuestro, salvo lo atribuido a las fuentes de salud.') },
+    ],
+    faq: [
+      { p: '¿Cuántas horas debo dormir si tengo 20 años?', r: 'Los CDC recomiendan 7 horas o más para personas de 18 a 60 años, y el IMSS, de 7 a 9 horas para personas adultas. De 13 a 17 años, los CDC recomiendan de 8 a 10 horas.' },
+      { p: '¿Cómo dormir temprano si me duermo tarde?', r: 'Mueve tu alarma 30 minutos más temprano cada día y levántate aunque hayas dormido poco; el sueño de la noche siguiente llegará antes. Sal a la luz en la mañana, baja las luces y deja las pantallas la última media hora antes de dormir, y evita siestas de más de 20 minutos.' },
+      { p: '¿Cómo dormir rápido si no tengo sueño?', r: 'No te fuerces en la cama. Si en 30 minutos no te duermes, levántate, ve a otro cuarto y haz algo tranquilo con luz baja hasta que te dé sueño. Antes de acostarte, escribe durante 5 minutos una lista específica de tus pendientes: en un estudio, eso ayudó a dormirse más rápido.' },
+      { p: '¿Qué hago si no puedo dormir porque mi cerebro no deja de pensar?', r: 'Escribe en papel lo que tienes pendiente para los próximos días, con el primer paso de cada cosa. Si la preocupación o la ansiedad no te dejan dormir varias noches, habla con alguien de confianza o con un médico, o llama a la Línea de la Vida, 800 911 2000, gratis las 24 horas.' },
+      { p: '¿Es malo dormir con el celular al lado?', r: 'Las fuentes de salud que consultamos no hablan de dormir con el celular cerca, pero sí de usarlo antes de dormir: los CDC recomiendan apagar los dispositivos al menos 30 minutos antes, porque la luz y las notificaciones te mantienen despierto. Ponlo a cargar fuera de tu alcance.' },
+      { p: '¿Es malo dormir poco antes de un examen?', r: 'Sí te afecta: el sueño es cuando tu cerebro forma y mantiene las conexiones que te permiten aprender. Es mejor estudiar repartido en varios días y dormir tus horas la noche anterior que desvelarte repasando.' },
+    ],
+    fuentes: [F.cdcSueno, F.imssSueno, F.imssDormir, F.nhlbiHabitos, F.nhlbiInsomnio, F.medlineHabitos, F.medlineApnea, F.fdaCafeina, F.drakeCafeina, F.scullinLista, F.nindsSueno, F.lineaVida],
+    relacionadas: [S.estres, S.tiempo, S.estudiar],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a la OMS, a la OPS, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la Universidad de Texas en Austin, a la American Federation of Teachers ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a la OMS, a la OPS, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la Universidad de Texas en Austin, a los CDC, a la FDA, a la American Federation of Teachers ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
