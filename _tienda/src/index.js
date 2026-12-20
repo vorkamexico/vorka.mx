@@ -388,6 +388,11 @@ const appWorker = {
 
   // Cada hora: transferencias a creadores que ya pasaron su plazo, y estado de cuentas de Stripe en revisión.
   async scheduled(event, env, ctx) {
+    // Cron de cada 15 min (wrangler.jsonc): solo el recordatorio de compra sin terminar (1.º a los 45–60 min); lo demás va a las :17
+    if (event?.cron && event.cron !== CRON_HORA) {
+      ctx.waitUntil(recordatoriosAutomaticos(env, event?.scheduledTime ?? Date.now()).then(r => { if (r.revisadas) console.log('recordatorios', JSON.stringify(r)); }).catch(e => console.error('recordatorios', e?.message)));
+      return;
+    }
     // Pagos que siguen pendientes (OXXO, SPEI): se confirman con Stripe aunque su webhook no haya llegado
     ctx.waitUntil(conciliarPendientes(env).then(c => console.log('conciliar', JSON.stringify(c))).catch(e => console.error('conciliar', e?.message)));
     // Comisión real de Stripe en las órdenes que aún no la tienen (para el neto del panel)
@@ -404,7 +409,7 @@ const appWorker = {
     // cron de cada hora para no gastar otro (el plan gratis de Cloudflare permite 5 en toda la cuenta).
     // Reseñas: el correo que la pide a quien compró (7 días después en descargables, 14 en accesos y suscripciones; una sola
     // vez por orden). Cada hora, pocas órdenes por corrida (src/resenas.js)
-    // Compras sin terminar: 1.º recordatorio a la hora, 2.º a las 48 h y 3.º con 10 % tres días después (src/recordatorio.js › AUTO)
+    // Compras sin terminar: 1.º recordatorio a los 45–60 min (también en el cron de cada 15 min), 2.º a las 48 h y 3.º con 10 % tres días después (src/recordatorio.js › AUTO)
     // Ficha OXXO sin pagar: un correo con el botón a su ficha antes de que venza (recordatorio-oxxo.js)
     ctx.waitUntil(recordatoriosOxxo(env, event?.scheduledTime ?? Date.now()).then(r => { if (r.revisadas) console.log('oxxo: recordatorios', JSON.stringify(r)); }).catch(e => console.error('oxxo: recordatorios', e?.message)));
     ctx.waitUntil(recordatoriosAutomaticos(env, event?.scheduledTime ?? Date.now()).then(r => { if (r.revisadas) console.log('recordatorios', JSON.stringify(r)); }).catch(e => console.error('recordatorios', e?.message)));
@@ -449,6 +454,8 @@ const appWorker = {
   },
 };
 
+// El cron de cada hora (el otro, cada 15 min, solo manda recordatorios de compra)
+export const CRON_HORA = '17 * * * *';
 // La corrida diaria de limpieza: la de las 09 UTC del cron de cada hora
 const HORA_LIMPIEZA_UTC = 9;
 export function esHoraDeLimpiar(event) { return new Date(event?.scheduledTime ?? Date.now()).getUTCHours() === HORA_LIMPIEZA_UTC; }

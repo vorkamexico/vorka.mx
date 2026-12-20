@@ -70,8 +70,9 @@
     // Grupo de WhatsApp del Club Negocio Lleno (src/club.js): va en el correo al pagar
     "CLUB_GRUPO_WA": "https://chat.whatsapp.com/GwioNXF4YZmIpEmc5ysn7q"
   },
-  // Cada hora: transferencias a creadores (marketplace)
-  "triggers": { "crons": ["17 * * * *"] },
+  // Cada hora (:17): todo lo del cron (transferencias, recordatorios, limpieza…). A los :02, :32 y :47 solo corre el
+  // recordatorio de compra sin terminar, para que el 1.º salga a los 45–60 min (src/index.js › scheduled)
+  "triggers": { "crons": ["17 * * * *", "2,32,47 * * * *"] },
   "observability": { "enabled": true },
   // Entorno de PRUEBAS (Stripe en modo prueba): npx wrangler deploy --env pruebas
   // Base de datos y archivos propios; no toca la tienda real. Marketplace encendido.

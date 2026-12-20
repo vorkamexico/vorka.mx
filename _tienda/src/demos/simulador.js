@@ -96,7 +96,7 @@ const CSS = `
 .sd-tutor .i{width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}.sd-tutor .i svg{width:19px;height:19px}
 .sd-tutor .i.lb{width:58px;height:58px;border-radius:15px;padding:2px}.sd-tutor .i.lb svg,.sd-tutor .i.lb img{width:100%;height:100%;display:block}
 .sd-cupon{display:grid;gap:6px;justify-items:center;text-align:center;margin:0 0 16px;padding:16px;border-radius:16px;border:2px dashed var(--pm);background:var(--pm-s)}.sd-cupon:empty{display:none}
-.sd-cupon>b{font-size:16px}.sd-cupon span{font-size:13.5px;color:#5d5860}.sd-cupon .sd-cup-c{font:800 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:3px;color:#141114}.sd-cupon .sd-btn{margin-top:6px;width:100%}
+.sd-cupon>b{font-size:16px}.sd-cupon span{font-size:13.5px;color:#5d5860}.sd-cupon .sd-cup-c2{font-size:12px;color:#8b8790}.sd-cupon .sd-btn{margin-top:6px;width:100%}
 .sd-vid{margin:8px 0 0;font-size:13.5px;color:#5d5860}
 .sd-hola{display:flex;gap:14px;align-items:center}.sd-intro{margin:0 0 18px;color:#5d5860;font-size:15.5px}.sd-intro p{margin:0}.sd-lb{width:78px;flex:none}.sd-lb svg,.sd-lb img{display:block;width:100%;height:auto}
 .sd-tutor>div:last-child{min-width:0;flex:1}
@@ -235,18 +235,27 @@ app.addEventListener('submit',function(e){var f=e.target.closest('#sd-lead');if(
   .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){if(x.ok){f.innerHTML='<b>¡Listo! Revisa tu correo.</b><span>Si no lo ves en unos minutos, busca en spam o promociones.</span>'}else{msg((x.j&&x.j.error)||'No pudimos mandarlo. Intenta de nuevo.');b.disabled=false;b.textContent='Mándamelo'}})
   .catch(function(){msg('Sin conexión. Intenta de nuevo.');b.disabled=false;b.textContent='Mándamelo'});
 });
-// Cupón de la prueba: 15 % por 2 horas, uno por navegador mientras siga vigente (POST /api/simulador/prueba/codigo)
+// Cupón de la prueba: 15 % por 24 horas, uno por navegador mientras siga vigente (POST /api/simulador/prueba/codigo).
+// Se aplica solo (dic 2026): se guarda como vorka_cupon (el formulario de compra de cualquier página lo prellena y lo aplica)
+// y todos los botones de compra del resultado llevan ?cupon=. La persona no tiene que copiar nada.
 const APP=String(D.ruta).split('/')[1],K_CUP='sd_cupon_'+APP;
 // Embudo (dic 2026): cuenta anónima por día, simulador y paso (src/simulador/embudo.js). Sin datos de la persona.
 function paso(p){try{const b=JSON.stringify({app:APP,paso:p});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/simulador/paso',new Blob([b],{type:'application/json'}))))fetch('/api/simulador/paso',{method:'POST',headers:{'content-type':'application/json'},body:b,keepalive:true}).catch(()=>{})}catch(e){}}
+function conCupon(h,c){return /[?&]cupon=/.test(h)?h:h.replace(/(\\?plan=paquete)/,'$1&cupon='+encodeURIComponent(c))}
 function cupon(){
   const caja=document.getElementById('sd-cupon');if(!caja)return;
   let iv=null;
   const pinta=c=>{const fin=Date.parse(c.hasta);
-    caja.innerHTML='<b>Tu '+c.pct+' % de descuento por terminar '+(G?'el simulacro':'la prueba')+'</b><span class="sd-cup-c">'+esc(c.codigo)+'</span><span>Vence en <b id="sd-cup-t" class="num"></b> · un solo uso</span>'+
-      '<a class="sd-btn pm" href="'+D.ruta+'?plan=paquete&cupon='+encodeURIComponent(c.codigo)+REF+'#comprar" target="_top">Usar mi '+c.pct+' %</a>';
+    try{localStorage.setItem('vorka_cupon',JSON.stringify({c:c.codigo,t:Date.now()}))}catch(e){}
+    // Los botones de compra del resultado ya llevan el código; si hay botón principal debajo, la caja no pone otro
+    app.querySelectorAll('a[href*="?plan=paquete"]').forEach(a=>{a.href=conCupon(a.getAttribute('href'),c.codigo)});
+    const cta=caja.parentNode.querySelector('#sd-cupon + a.sd-btn.pm');
+    if(cta)cta.textContent='Comprar con mi '+c.pct+' % de descuento';
+    caja.innerHTML='<b>✓ Tu '+c.pct+' % ya está aplicado</b><span>Por terminar '+(G?'el simulacro':'la prueba')+'. Se aplica solo al comprar el simulador completo: vale <b id="sd-cup-t" class="num"></b> más (24 horas) y un solo uso.</span>'+
+      (cta?'':'<a class="sd-btn pm" href="'+D.ruta+'?plan=paquete&cupon='+encodeURIComponent(c.codigo)+REF+'#comprar" target="_top">Comprar con mi '+c.pct+' % de descuento</a>')+
+      '<small class="sd-cup-c2">Tu código, por si lo necesitas: '+esc(c.codigo)+'</small>';
     const tick=()=>{const s=Math.max(0,Math.round((fin-Date.now())/1000));const t=document.getElementById('sd-cup-t');if(!t){clearInterval(iv);return}
-      t.textContent=Math.floor(s/3600)+':'+('0'+Math.floor(s%3600/60)).slice(-2)+':'+('0'+s%60).slice(-2);if(!s){clearInterval(iv);caja.innerHTML='<p class="sd-nota">Tu código ya venció.</p>'}};
+      t.textContent=Math.floor(s/3600)+':'+('0'+Math.floor(s%3600/60)).slice(-2)+':'+('0'+s%60).slice(-2);if(!s){clearInterval(iv);caja.innerHTML='<p class="sd-nota">Tu descuento ya venció.</p>'}};
     iv=setInterval(tick,1000);tick()};
   let c=null;try{c=JSON.parse(localStorage.getItem(K_CUP)||'null')}catch(e){}
   if(c&&Date.parse(c.hasta)>Date.now()+60e3)return pinta(c);
