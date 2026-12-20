@@ -113,3 +113,7 @@
 # Sparks: «Historias de vida» y «Entrevistas» se unieron en «Historias» (nov 2026)
 /sparks/celaya/seccion/historias-de-vida/   /sparks/celaya/seccion/historias/   301
 /sparks/celaya/seccion/entrevistas/         /sparks/celaya/seccion/historias/   301
+
+# Sparks: la convocatoria de IMPACTO se movió de Celaya a Nacional (Search Console la marcaba 404, dic 2026)
+/sparks/celaya/impacto-busca-representantes-en-todo-mexico-convocatoria-abi/   /sparks/nacional/impacto-busca-representantes-en-todo-mexico-convocatoria-abi/   301
+/sparks/celaya/impacto-busca-representantes-en-todo-mexico-convocatoria-abi    /sparks/nacional/impacto-busca-representantes-en-todo-mexico-convocatoria-abi/   301

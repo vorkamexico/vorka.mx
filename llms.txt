@@ -52,7 +52,7 @@ Contacto: hola@vorka.mx · +52 81 1780 4869 · https://vorka.mx/contacto/
 - [Agenda](https://vorka.mx/tienda/agenda/): citas en línea para consultorios y negocios de servicios; tus clientes reservan solos, con confirmación y recordatorios. Prueba 7 días gratis.
 - [Vende](https://vorka.mx/tienda/vende/): para vendedoras por catálogo y por encargo: pedidos, cobros con estado de cuenta y tu ganancia real; funciona sin internet y es gratis para empezar.
 - [Portal](https://vorka.mx/tienda/portales/): para inmobiliarias y brokers: sitio con tu marca, catálogo con mapa, fichas con galería y prospectos por WhatsApp; desde $199 al mes, sin comisión por venta.
-- [Idea en orden](https://vorka.mx/tienda/idea-en-orden/) y [kit para validar tu idea de negocio](https://vorka.mx/tienda/idea-negocio-kit-para-validar-tu-idea-y-hacer-tus-numeros/): herramientas para ordenar tu idea y hacer tus números.
+- [Guías de negocio pequeño](https://vorka.mx/learn/negocio/): gratis, con fuentes oficiales: darte de alta en el SAT, que tus clientes regresen, dejar de perder citas y vender por catálogo.
 - [hey maya](https://vorka.mx/heymaya/): plataforma para que los colaboradores compartan ideas, quejas y alertas de forma anónima, con IA que las prioriza; ayuda a cumplir la NOM-035.
 
 ### Si quieres ordenar tu dinero
