@@ -431,9 +431,11 @@ export async function registrarPrueba(request, env, sims = []) {
   return Response.json({ ok: true });
 }
 
-// Al terminar la prueba gratis (dic 2026): un código personal de 15 % que vence en 2 horas y sirve una sola vez.
+// Al terminar la prueba gratis (dic 2026): un código personal de 15 % que vence en 24 horas y sirve una sola vez.
+// Se aplica solo: la página lo guarda en este navegador (vorka_cupon) y los botones de compra llevan ?cupon= (demos/simulador.js);
+// antes duraba 2 horas y había que usarlo con su botón: de 50 códigos solo se usaron 3 (10–20 dic 2026).
 // POST /api/simulador/prueba/codigo { app } → { codigo, hasta, pct }. Máximo 5 por IP al día, para que no se abuse.
-export const PRUEBA_CODIGO = { pct: 15, vigencia: 2 * H };
+export const PRUEBA_CODIGO = { pct: 15, vigencia: 24 * H };
 export async function codigoPrueba(request, env, sims = [], dentroDelLimite) {
   let d; try { d = await request.json(); } catch { d = {}; }
   const sim = sims.find(s => s.APP === d.app);

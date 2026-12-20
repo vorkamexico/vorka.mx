@@ -13,14 +13,14 @@ import { pagina, aviso } from './paginas.js';
 import { FLECHA } from './marco.generado.js';
 
 export const VIGENCIA_RETOMAR_DIAS = 14;
-const ESPERA_MIN_MS = 60 * 60e3;   // no se recuerda una orden de hace menos de 1 hora (puede estar pagando)
+const ESPERA_MIN_MS = 45 * 60e3;   // no se recuerda una orden de hace menos de 45 minutos (puede estar pagando)
 export const MAX_SEGUIMIENTOS = 3;           // correos de seguimiento por orden
 const ENTRE_SEGUIMIENTOS_MS = 48 * 36e5;    // al menos 48 h entre uno y otro (por orden y por correo)
 
-// Automáticos (decisión del dueño, 2026-11-01): el 1.º a la hora, el 2.º 48 h después del 1.º y el 3.º 3 días después del 2.º
+// Automáticos (decisión del dueño, 2026-11-01; el 1.º se adelantó a los 45–60 min el 2026-12-20: cron cada 15 min): el 1.º a los 45 min, el 2.º 48 h después del 1.º y el 3.º 3 días después del 2.º
 // con 10 % de descuento (solo en pagos únicos: las suscripciones no aceptan este cupón y su 3.º va sin descuento).
 // Solo órdenes desde AUTO_DESDE (las de antes se siguen recordando a mano) y solo la más reciente de cada correo.
-export const AUTO = { primero: 60 * 60e3, segundo: 48 * 36e5, tercero: 72 * 36e5, pct: 10, codigo: 'RECORDATORIO', lote: 25 };
+export const AUTO = { primero: 45 * 60e3, segundo: 48 * 36e5, tercero: 72 * 36e5, pct: 10, codigo: 'RECORDATORIO', lote: 25 };
 export const AUTO_DESDE = '2026-11-01T00:00:00.000Z';
 
 async function firma(env, id, e, pct = 0) {
@@ -76,7 +76,7 @@ export async function motivoNoRecordar(env, o, ahora = Date.now()) {
   if (!['pending', 'failed'].includes(o.estado)) return 'Solo se recuerdan órdenes que no se pagaron.';
   const enviados = Number(o.seguimientos) || (o.recordatorio_at ? 1 : 0);
   if (enviados >= MAX_SEGUIMIENTOS) return `A esta orden ya se le mandaron los ${MAX_SEGUIMIENTOS} correos de seguimiento.`;
-  if (ahora - Date.parse(o.created_at) < ESPERA_MIN_MS) return 'Es muy reciente: espera al menos una hora, puede estar pagando.';
+  if (ahora - Date.parse(o.created_at) < ESPERA_MIN_MS) return 'Es muy reciente: espera al menos 45 minutos, puede estar pagando.';
   if (o.recordatorio_at && ahora - Date.parse(o.recordatorio_at) < ENTRE_SEGUIMIENTOS_MS) return 'Ya se le mandó un correo hace menos de 48 horas: dale tiempo de verlo.';
   // Si compró lo mismo con ese correo en otra orden (antes o después: a veces genera 2 fichas y paga la primera), no se le molesta
   const yaCompro = await one(env, `SELECT 1 FROM orders o2 JOIN order_items i2 ON i2.order_id = o2.id

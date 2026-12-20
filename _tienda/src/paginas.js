@@ -66,7 +66,7 @@ const SCRIPT_PUNTOS = `(function(){
 })();`;
 
 // «¿Tienes un código?» en cualquier formulario de compra: DOS campos.
-// - «Código de descuento» (FUNDADOR30, NAVIDAD15, cupones de regalo): la liga ?cupon=CODIGO (o el que se guardó al abrir esa
+// - «Código de descuento» (FUNDADOR30, NAVIDAD15, cupones de regalo, PR- de la prueba gratis: «Tu 15 % … ya está aplicado»): la liga ?cupon=CODIGO (o el que se guardó al abrir esa
 //   liga en otra página, ver SCRIPT_CUPON) lo prellena. Si el guardado ya no sirve, se olvida sin avisar.
 // - «Código de referido» (quien te recomendó): si llegaste con su liga (?ref= → cookie vorka_ref) ya sale puesto. Así quien
 //   recomendó guarda su bonificación aunque uses un descuento de Vorka; el 5 % por recomendación no se suma con el código
@@ -88,7 +88,7 @@ const SCRIPT_SOCIO = `(function(){
     var v=i.value.trim(); m.textContent=''; m.className='t-desc';
     if(v&&d.aviso){ m.classList.add('t-desc-aviso'); m.appendChild(document.createTextNode(d.aviso+' ')); }
     else if(v&&!d.valido&&d.tipo!=='referido'){ m.classList.add('t-desc-aviso'); m.appendChild(document.createTextNode('Ese código no existe o ya no está activo. ')); }
-    if(d.texto){ var x=document.createElement('b'); x.textContent='Descuento aplicado: '+d.texto+' ✓'; m.appendChild(x); m.classList.add('t-desc-ok'); }
+    if(d.texto){ var x=document.createElement('b'); x.textContent=d.tipo==='codigo'&&d.descuento&&/^PR-/i.test(v)?'Tu '+d.descuento.pct+' % por terminar la prueba gratis ya está aplicado ✓':'Descuento aplicado: '+d.texto+' ✓'; m.appendChild(x); m.classList.add('t-desc-ok'); }
     else if(v) m.appendChild(document.createTextNode('Puedes comprar sin descuento.'));
     var r=d.referido; mr.className='t-desc'; mr.textContent='';
     if(r&&r.de==='liga'&&r.codigo&&!ir.value.trim()){ ir.value=r.codigo; abrir(); }
