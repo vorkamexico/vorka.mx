@@ -74,7 +74,7 @@ describe('ficha de Brillo', () => {
     const r = await pedir('/tienda/brillo/');
     expect(r.status).toBe(200);
     const h = await r.text();
-    expect(h).toContain('Tu salón en orden, <em>aunque no estés.</em>');
+    expect(h).toContain('Sin libreta ni calculadora: <em>las cuentas salen solas.</em>'); expect(h).toContain('id="antes"');
     for (const t of ['$349 MXN', '$3,490 MXN', '$649 MXN', '$6,490 MXN', '$999 MXN', '$399 MXN al mes', '$49 MXN al mes', 'Así crece tu precio', 'name="personas"']) expect(h).toContain(t);
     expect(h).toContain('<th scope="row">Booksy</th><td>$499</td>');
     expect(h).toContain('$999 MXN al mes por sucursal'); expect(h).not.toContain('menos que por separado');
@@ -85,7 +85,7 @@ describe('ficha de Brillo', () => {
   });
   it('SEO: título, canónico, OG propia y JSON-LD con las 6 ofertas y FAQPage', async () => {
     const h = await (await pedir('/tienda/brillo/')).text();
-    expect(h).toContain('<title>Brillo: control para estéticas y salones | Prueba 7 días gratis</title>');
+    expect(h).toContain('<title>Brillo: control para estéticas y salones | Prueba 30 días gratis</title>');
     expect(h).toContain('<link rel="canonical" href="https://vorka.mx/tienda/brillo/">');
     expect(h).toContain('<meta property="og:image" content="https://vorka.mx/assets/tienda/v3/brillo-og.jpg?v=20261216">');
     const ld = JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
@@ -103,7 +103,7 @@ describe('ficha de Brillo', () => {
   it('sin productos activos invita a la prueba gratis, sin formulario ni ofertas', async () => {
     env.DB.raw.exec("UPDATE products SET activo = 0 WHERE slug LIKE 'brillo-%'");
     const h = await (await pedir('/tienda/brillo/')).text();
-    expect(h).not.toContain('id="form-brillo"'); expect(h).not.toContain('AggregateOffer'); expect(h).toContain('Pruébalo 7 días gratis');
+    expect(h).not.toContain('id="form-brillo"'); expect(h).not.toContain('AggregateOffer'); expect(h).toContain('Pruébalo 30 días gratis');
   });
   it('las migraciones dejan los 12 productos a la venta, solo el Básico mensual en el catálogo', async () => {
     const ps = d1().raw.prepare("SELECT slug, precio_centavos, activo, contenido FROM products WHERE slug LIKE 'brillo-%' ORDER BY orden").all();
