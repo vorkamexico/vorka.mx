@@ -680,12 +680,20 @@ const pestanas = l => { const v = l.filter(([, , h]) => h); if (!v.length) retur
   ${v.map(([id, t, h], i) => `<div class="t-panel" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" data-i="${i}">${h}</div>`).join('')}</div></section>`; };
 const lista = items => `<ul class="t-lista">${items.map(t => `<li>${CHECK}<span>${typeof t === 'string' ? esc(t) : `<b>${esc(t.titulo)}</b>${t.texto ? ` ${esc(t.texto)}` : ''}`}</span></li>`).join('')}</ul>`;
 
+// Kits de idea de negocio (activo = 0 desde oct 2026): Search Console marcaba 404 en /tienda/idea-en-orden/. Si se
+// reactivan, su página vuelve sola (esto solo aplica cuando el producto no está activo).
+export const RETIRADOS = {
+  'idea-en-orden': '/learn/negocio/',
+  'idea-negocio-kit-para-validar-tu-idea-y-hacer-tus-numeros': '/learn/negocio/',
+};
 export async function paginaProducto(env, req, url, slug) {
   const p = await productoPorSlug(env, slug);
   if (!p) {
     // Le cambiaron el enlace: redirigir para siempre al nuevo (conserva ?ref= y demás)
     const nuevo = await productoPorSlugAnterior(env, slug);
     if (nuevo) return new Response(null, { status: 301, headers: { location: `/tienda/${nuevo.slug}/${url.search}`, 'cache-control': 'public, max-age=3600' } });
+    // Productos dados de baja que Google aún tiene indexados: a la página viva más parecida (no a un 404)
+    if (RETIRADOS[slug]) return new Response(null, { status: 301, headers: { location: RETIRADOS[slug], 'cache-control': 'public, max-age=3600' } });
   }
   // Cupo: todos sus niveles y paquetes se venden en su página única, con el plan ya elegido
   // Vuelve: sus planes y sucursales se contratan en su página única
