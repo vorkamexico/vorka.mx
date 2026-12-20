@@ -1,5 +1,5 @@
 // Brillo (control diario para estéticas, salones, barberías, uñas y spas; quinta app de Diversificación de Vorka México).
-// /tienda/brillo/ → ficha comercial única: prueba de 7 días, planes Básico y Profesional (mensual o anual), sucursales
+// /tienda/brillo/ → ficha comercial única: prueba de PRUEBA días (30, igual que PRUEBA_DIAS en vorka-os public/brillo/marca.js), planes Básico y Profesional (mensual o anual), sucursales
 // adicionales, personas adicionales ($49), el paquete Brillo + Vuelve por sucursal, comparación, preguntas y compra. Se cobra por suscripción (ver
 // suscripciones.js). La app vive en brillo.vorka.mx (Vorka OS). Aquí solo se vende. Precios: migrations/0089_brillo.sql.
 import { heroMarca, seccionQueEs, indiceProducto, colorDe, CSS_MARCA, CSS_SECCIONES, planesParejos } from './marca-producto.js';
@@ -17,6 +17,14 @@ const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headl
 export const RUTA_BRILLO = '/tienda/brillo/';
 export const OG_BRILLO = 'https://vorka.mx/assets/tienda/v3/brillo-og.jpg';
 const MAX_SUCURSALES = 20, MAX_PERSONAS = 50;
+// Días de prueba gratis sin tarjeta. Debe ser igual a PRUEBA_DIAS de la app (vorka-os public/brillo/marca.js).
+export const PRUEBA = 30;
+// Antes y después: el dolor de llevar el salón a mano y lo que Brillo hace hoy (solo lo que ya está en producción)
+const ANTES = [
+  ['La libreta', 'Los servicios del día en una libreta que nadie entiende o que se pierde.', 'Cada servicio queda con su hora, quién lo hizo, cuánto costó y cómo pagaron.'],
+  ['La calculadora', 'Sumar comisiones el sábado, a mano, y que no cuadren con lo que dice cada técnica.', 'La comisión de cada técnica sale sola, solo con lo que sí hizo y lo que vendió.'],
+  ['El WhatsApp', 'Preguntar por chat cuánto entró hoy y si la caja cuadró.', 'Al cerrar te llega el corte: cuánto entró, cómo pagaron y si la caja cuadró.'],
+];
 const PLANES = [
   // Básico: 1 sucursal y 3 personas, sin complementos. Profesional y el paquete: sucursales y personas adicionales.
   { slug: 'brillo-basico-mensual', nombre: 'Básico', periodo: 'Mensual', cada: 'al mes' },
@@ -31,7 +39,7 @@ const PLANES = [
 const INCLUYE = [
   ['Registro desde el celular', 'Cada técnica entra con la liga del salón y su PIN y registra clienta, servicio y cómo pagó en segundos.'],
   ['Lista oficial de precios', 'Con buscador y protocolos. Si alguien cobra distinto, pide el motivo y queda marcado para revisión.'],
-  ['Corte de caja diario', 'Servicios por técnica, cobros por forma de pago, anticipos, pendientes y la diferencia de caja.'],
+  ['Corte de caja diario', 'Servicios por técnica, cobros por forma de pago, anticipos y la diferencia de caja. Te llega por correo al cerrar.'],
   ['Apertura y cierre', 'Una vez al día, con la hora y quién lo hizo. En el cierre, la evaluación rápida de cada técnica.'],
   ['Incidencias y garantías', 'Qué pasó, quién hizo el trabajo, quién autorizó la solución y cuánto le costó al salón, con fotos.'],
   ['Tareas del equipo', 'La limpieza y lo que le toca a cada quien cada día; lo palomean desde su celular.'],
@@ -44,7 +52,7 @@ const COMPARA = [
   ['Booksy', '$499', 'Más $100 por cada miembro del equipo. Pensado en reservas.'],
 ];
 const faq = () => [
-  ['¿Puedo probar antes de pagar?', `Sí. Das de alta tu salón en <a href="${APP}/">brillo.vorka.mx</a> en unos minutos y lo usas completo 7 días, sin tarjeta. Si te sirve, te suscribes con el mismo correo y todo sigue igual.`],
+  ['¿Puedo probar antes de pagar?', `Sí. Das de alta tu salón en <a href="${APP}/">brillo.vorka.mx</a> en unos minutos y lo usas completo ${PRUEBA} días, sin tarjeta. Si te sirve, te suscribes con el mismo correo y todo sigue igual.`],
   ['¿Mi equipo tiene que descargar una app?', 'No. Les mandas la liga del salón por WhatsApp, la guardan en su pantalla de inicio con el logo de tu salón y entran con su PIN. No necesitan correo ni contraseña.'],
   ['¿Qué diferencia hay entre Básico y Profesional?', 'Los dos traen todo Brillo. Básico es para salones chicos: una sucursal y hasta 3 personas del equipo además de ti. Profesional es para hasta 8 personas por sucursal. Si tienes más de una sucursal, cada sucursal adicional se suma a tu plan con su propio equipo de hasta 8 personas, su corte y su agenda de citas.'],
   ['¿Y si mi equipo crece?', 'En Profesional y en el paquete, cada sucursal trae 8 personas. Si tu equipo pasa de ahí, cada persona adicional cuesta $49 al mes ($490 al año). La agregas desde Brillo › Cuenta y Stripe cobra solo la parte proporcional. Es lo mismo que sale cada persona dentro de una sucursal adicional, así que creces parejo.'],
@@ -78,7 +86,7 @@ export async function paginaBrillo(env, req, url) {
   const FAQ = faq();
   const rs = planes.length ? await resenasDe(env, RUTA_BRILLO) : null;
   const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: 'Brillo · Control diario para estéticas y salones', brand: { '@type': 'Brand', name: 'Brillo' },
-    description: 'Cada técnica registra sus servicios desde su celular y la dueña ve ventas, corte de caja, incidencias, agenda y a su equipo. Prueba 7 días gratis.',
+    description: `Cada técnica registra sus servicios desde su celular y la dueña ve ventas, corte de caja, incidencias, agenda y a su equipo. Prueba ${PRUEBA} días gratis.`,
     image: [OG_BRILLO], url: `https://vorka.mx${RUTA_BRILLO}`,
     ...(planes.length ? { offers: ofertas({ ruta: RUTA_BRILLO, centavos: planes.map(x => x.prod.precio_centavos), detalle: planes.map(x => ({ centavos: x.prod.precio_centavos, name: `${x.nombre} · plan ${x.periodo.toLowerCase()}` })) }), ...ldResenas(rs) } : {}) },
   migas('Brillo', RUTA_BRILLO),
@@ -89,18 +97,24 @@ export async function paginaBrillo(env, req, url) {
       <ul>${lista.map(i => `<li>${CHECK}<span>${i}</span></li>`).join('')}</ul>
       <a class="bl-btn${rec ? '' : ' ghost'}" href="?plan=${(m || a).slug}#comprar" data-plan="${(m || a).slug}">Suscribirme</a></article>` : '';
   return pagina({ navActual: 'catalogo', entrar: { url: `${APP}/`, app: 'Brillo' },
-    titulo: 'Brillo: control para estéticas y salones | Prueba 7 días gratis', ruta: RUTA_BRILLO, imagen: OG_BRILLO,
-    descripcion: 'Cada técnica registra sus servicios desde su celular y tú ves ventas, corte de caja, incidencias, agenda y a tu equipo, aunque no estés en el salón. Desde $349 al mes. Prueba 7 días gratis.',
+    titulo: `Brillo: control para estéticas y salones | Prueba ${PRUEBA} días gratis`, ruta: RUTA_BRILLO, imagen: OG_BRILLO,
+    descripcion: `Deja la libreta y la calculadora: cada técnica registra desde su celular y tú ves ventas, corte de caja, comisiones y a tu equipo, aunque no estés en el salón. Desde $349 al mes. Prueba ${PRUEBA} días gratis, sin tarjeta.`,
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
     headers: cookie ? { 'set-cookie': cookie } : {},
     script: SCRIPT,
     cuerpo: `<div class="bl">
 ${heroMarca('brillo', {
-  apoyo: 'Cada técnica registra sus servicios desde su celular en segundos. Tú ves cuánto se vendió, cuánto entró, si cuadró la caja y qué necesita tu atención, aunque no estés en el salón.',
-  botones: `<a class="pm-btn" href="${esc(nuevo)}">Pruébalo 7 días gratis ${FLECHA}</a><a class="pm-btn sec" href="#planes">Ver precios</a>`,
-  despues: `<p class="pm-precio">Desde <b>${bM ? precio(bM.prod) : '$349 MXN'}</b> al mes · prueba 7 días gratis, sin tarjeta</p><p class="t-ya">¿Ya tienes cuenta? <a href="${APP}/">Entra en brillo.vorka.mx</a></p>`,
+  titular: 'Sin libreta ni calculadora: [las cuentas salen solas.]',
+  apoyo: 'Cada técnica registra sus servicios desde su celular en segundos. El corte de caja y las comisiones salen solos, y tú ves cuánto se vendió y cuánto entró aunque no estés en el salón.',
+  datos: ['Corte de caja **en un toque**', 'Comisiones **sin calculadora**', `Prueba **${PRUEBA} días** gratis`],
+  botones: `<a class="pm-btn" href="${esc(nuevo)}">Pruébalo ${PRUEBA} días gratis ${FLECHA}</a><a class="pm-btn sec" href="#planes">Ver precios</a>`,
+  despues: `<p class="pm-precio">Desde <b>${bM ? precio(bM.prod) : '$349 MXN'}</b> al mes · ${PRUEBA} días gratis, sin tarjeta</p><p class="t-ya">¿Ya tienes cuenta? <a href="${APP}/">Entra en brillo.vorka.mx</a></p>`,
 })}
-${indiceProducto('brillo', [['que-es', 'Qué es'], ['incluye', 'Qué incluye'], ['compara', 'Compara'], ['paquete', 'Paquete'], ['planes', 'Precios'], ['ayuda', 'Preguntas']], `<a class="pm-btn" href="${esc(nuevo)}">Pruébalo gratis</a>`)}
+${indiceProducto('brillo', [['antes', 'Antes y después'], ['que-es', 'Qué es'], ['incluye', 'Qué incluye'], ['compara', 'Compara'], ['paquete', 'Paquete'], ['planes', 'Precios'], ['ayuda', 'Preguntas']], `<a class="pm-btn" href="${esc(nuevo)}">Pruébalo gratis</a>`)}
+<section class="bl-sec" id="antes"><div class="marco">
+  <div class="bl-cab"><span class="bl-et">Antes y después</span><h2>¿Todavía llevas tu salón con libreta, WhatsApp y calculadora?</h2><p>Así cambia el día cuando todo queda registrado desde el celular.</p></div>
+  <ul class="bl-antes">${ANTES.map(([t, a, d]) => `<li><b>${t}</b><p class="bl-sin"><span>Antes</span>${a}</p><p class="bl-con"><span>Con Brillo</span>${d}</p></li>`).join('')}</ul>
+</div></section>
 ${seccionQueEs('brillo', { titulo: 'Tu salón en orden, aunque no estés.',
   texto: 'Brillo pone en un solo lugar lo que hoy vive en libretas, chats y la memoria de alguien: <b>qué se hizo, quién lo hizo, cuánto se cobró y si cuadra la caja</b>. Tu equipo registra desde su celular y tú lo ves todo con su hora.',
   para: [['Estéticas y salones con equipo', 'Saber qué hizo cada técnica, cuánto se cobró y pagar comisiones sin pleitos.'], ['Uñas, pestañas, barberías y spas', 'Una lista de precios única y protocolos que todas conocen.'], ['Dueñas que no pueden estar todo el día', 'Abrir el celular y ver si el día va bien, sin llamar a nadie.']] })}
@@ -125,9 +139,9 @@ ${seccionQueEs('brillo', { titulo: 'Tu salón en orden, aunque no estés.',
   <ul class="bl-paq">${['Brillo Profesional con agenda de citas, hasta 8 personas por sucursal', 'Vuelve en cada sucursal: cada servicio registrado le suma el sello a la clienta', `Cada sucursal más, ${qM?.sucursal ? precio(qM.sucursal) : '$999 MXN'} al mes; cada persona arriba de 8, ${per}`, 'Una sola suscripción y un solo cobro'].map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul>
 </div></section>
 
-${barraCompra({ titulo: 'Brillo', detalle: `Desde ${bM ? precio(bM.prod) : '$349 MXN'} al mes · prueba 7 días gratis`, href: '#planes', boton: 'Ver planes' })}
+${barraCompra({ titulo: 'Brillo', detalle: `Desde ${bM ? precio(bM.prod) : '$349 MXN'} al mes · ${PRUEBA} días gratis`, href: '#planes', boton: 'Ver planes' })}
 <section class="bl-sec" id="planes"><div class="marco">
-  <div class="bl-cab"><span class="bl-et">Precios</span><h2>Pruébalo 7 días. Después, elige tu plan.</h2><p>En pesos mexicanos con IVA incluido. Sin comisiones por servicio. Cancela cuando quieras.</p></div>
+  <div class="bl-cab"><span class="bl-et">Precios</span><h2>Pruébalo ${PRUEBA} días. Después, elige tu plan.</h2><p>En pesos mexicanos con IVA incluido. Sin comisiones por servicio. Cancela cuando quieras.</p></div>
   <div class="bl-planes">
     ${tarjeta(bM, bA, { titulo: 'Básico', para: '1 sucursal · hasta 3 personas', lista: ['Todo Brillo', 'Registro, corte, incidencias y agenda', 'Para salones que empiezan a crecer'] })}
     ${tarjeta(pM, pA, { titulo: 'Profesional', para: 'Hasta 8 personas por sucursal', rec: true, lista: ['Todo Brillo', 'Comisiones, evaluaciones e inventario', 'Agenda de citas por sucursal', `Sucursal adicional: ${pM?.sucursal ? `${precio(pM.sucursal)} al mes` : '$399 MXN al mes'}`, `Persona adicional (arriba de 8 por sucursal): ${per} al mes`] })}
@@ -141,7 +155,7 @@ ${barraCompra({ titulo: 'Brillo', detalle: `Desde ${bM ? precio(bM.prod) : '$349
   <p class="bl-nota" style="text-align:center">Lo eliges al comprar y lo cambias cuando quieras desde Brillo › Cuenta. <a href="${esc(nuevo)}">O empieza tu prueba gratis</a>, sin tarjeta.</p>
 </div></section>
 
-${planes.length ? seccionCompra({ titulo: 'Suscríbete a Brillo', intro: `¿Aún no lo pruebas? <a href="${esc(nuevo)}">Empieza gratis 7 días</a>, sin tarjeta. Si ya lo estás probando, suscríbete con el mismo correo y tu salón sigue tal cual.`,
+${planes.length ? seccionCompra({ titulo: 'Suscríbete a Brillo', intro: `¿Aún no lo pruebas? <a href="${esc(nuevo)}">Empieza gratis ${PRUEBA} días</a>, sin tarjeta. Si ya lo estás probando, suscríbete con el mismo correo y tu salón sigue tal cual.`,
   pasos: [['Eliges tu plan', 'Básico, Profesional o el paquete, mensual o anual, tus sucursales y tus personas.'], ['Pagas con tarjeta', 'Se renueva solo; lo cancelas cuando quieras.'], ['Te llega tu acceso por correo', 'Con el mismo correo de tu prueba, todo sigue igual.']],
   garantias: ['Pago seguro con Stripe: nunca vemos tu tarjeta', 'Sin contratos ni permanencia', 'Soporte de personas por correo y WhatsApp'],
   form: `<form class="t-form t-compra" id="form-brillo" method="post" action="/api/checkout" novalidate${attrPlanesCarrito(planes.map(x => x.prod))}>
@@ -160,7 +174,7 @@ ${planes.length ? seccionCompra({ titulo: 'Suscríbete a Brillo', intro: `¿Aún
 
 ${seccionResenas(rs)}
 ${seccionFaq({ titulo: 'Antes de empezar', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join(''), pie: '<p class="t-nota t-legal"><a href="/legal/brillo/">Condiciones de Brillo</a> · <a href="/legal/brillo/privacidad/">Aviso de privacidad</a> · Brillo · Powered by vorka.mx</p>' })}
-<section class="pm-sec bl-cierre" style="--pm:${colorDe('brillo')}"><div class="marco"><h2 class="pm-h2">Tu salón en orden, aunque no estés.</h2><p>Pruébalo 7 días sin tarjeta. Si te sirve, te suscribes con el mismo correo y todo sigue igual.</p><div class="pm-ctas"><a class="pm-btn" href="${esc(nuevo)}">Pruébalo 7 días gratis ${FLECHA}</a></div></div></section>
+<section class="pm-sec bl-cierre" style="--pm:${colorDe('brillo')}"><div class="marco"><h2 class="pm-h2">Deja la libreta. Tu salón en orden, aunque no estés.</h2><p>Pruébalo ${PRUEBA} días sin tarjeta. Si te sirve, te suscribes con el mismo correo y todo sigue igual.</p><div class="pm-ctas"><a class="pm-btn" href="${esc(nuevo)}">Pruébalo ${PRUEBA} días gratis ${FLECHA}</a></div></div></section>
 ${await masTienda(env, 'negocios')}
 </div>`,
   });
@@ -199,6 +213,10 @@ const CSS = `${CSS_MARCA}${CSS_SECCIONES}${planesParejos('bl')}
 .bl-crece{max-width:760px;margin:28px auto 0;background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:22px 24px}.bl-crece h3{margin:0 0 10px;font-size:18px}
 .bl-crece ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.bl-crece li{display:grid;grid-template-columns:130px 1fr;gap:12px;font-size:15px;line-height:1.5;padding-top:10px;border-top:1px solid var(--line)}.bl-crece li:first-child{border-top:0;padding-top:0}.bl-crece li span{color:var(--fg-2)}
 @media(max-width:560px){.bl-crece li{grid-template-columns:1fr;gap:2px}}
+.bl-antes{list-style:none;margin:0;padding:0;display:grid;gap:14px}@media(min-width:820px){.bl-antes{grid-template-columns:repeat(3,1fr)}}
+.bl-antes li{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--bg);display:grid;gap:12px;align-content:start}.bl-antes b{font-size:19px;letter-spacing:-.02em}
+.bl-antes p{margin:0;font-size:15.5px;line-height:1.5}.bl-antes p span{display:block;font-size:13px;font-weight:650;margin-bottom:3px}
+.bl-sin{color:var(--fg-2)}.bl-sin span{color:var(--fg-2)}.bl-con{padding-top:12px;border-top:1px solid var(--line)}.bl-con span{color:var(--bl-c2)}
 `;
 
 const SCRIPT = `(function(){
