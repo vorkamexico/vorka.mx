@@ -813,9 +813,10 @@ export async function rutasPuntos(req, env, url) {
     // descuento: lo que la página usa para su «Pagas hoy» (con el mismo cálculo que el servidor, centavosDescuento)
     // Cupón de regalo: monto (si es por monto) y slugs a los que aplica (línea o producto; null = todo), para que la página
     // descuente solo lo que entra (p. ej. Brindi con complementos)
-    const rg = r.descuento?.regalo ? r.descuento : null;
-    const slugs = rg && rg.alcance !== 'tienda' && !sus ? (await all(env, 'SELECT id, slug, categoria, creador_id FROM products')).map(x => ({ ...x, linea: lineaDe(x) })).filter(x => enAlcance(rg, x)).map(x => x.slug) : null;
-    const calc = r.descuento ? { pct: r.descuento.pct, ...(rg ? { monto: rg.monto || null, slugs } : {}), duracion: sus ? duracionDe(r.descuento) : null, meses: r.descuento.meses ?? null,
+    // Códigos acotados (CLUB20: solo simuladores) también mandan sus slugs
+    const rg = r.descuento?.regalo ? r.descuento : null, alc = r.descuento?.alcance && r.descuento.alcance !== 'tienda' ? r.descuento : null;
+    const slugs = alc && !sus ? (await all(env, 'SELECT id, slug, categoria, creador_id FROM products')).map(x => ({ ...x, linea: lineaDe(x) })).filter(x => enAlcance(alc, x)).map(x => x.slug) : null;
+    const calc = r.descuento ? { pct: r.descuento.pct, ...(rg ? { monto: rg.monto || null } : {}), ...(rg || alc ? { slugs } : {}), duracion: sus ? duracionDe(r.descuento) : null, meses: r.descuento.meses ?? null,
       etiqueta: r.descuento.tipo === 'referido' ? `${r.descuento.pct} % por recomendación` : rg ? 'cupón de regalo' : `${r.descuento.codigo}: ${r.descuento.pct} %` } : null;
     // Gana un código de descuento sobre el 5 %: se dice que no se acumulan (quien recomendó guarda su bonificación igual)
     const nota = esDesc && r.ref ? ' (no se acumula con el 5 % por recomendación)' : '';

@@ -24,6 +24,7 @@ import { ETAPAS, MISIONES, ABRE, misionPorId, indiceDe, abreEn as abreEnBase, ab
 import { TEMPORADA_INICIO, temporadaPorId, temporadaAbiertas, siguienteTemporada, abreTemporada, cicloDe, temporadaATiempo } from './temporada.js';
 import { BASE, I, documento, manifiesto, serviceWorker, iniciales } from './vista.js';
 import { guiaDe } from './guias.js';
+import { DESCUENTOS_CLUB } from './beneficios.js';
 import { paginaGuia } from './guia.js';
 
 export const PUNTOS_NUMEROS = 20;
@@ -497,6 +498,12 @@ const tarjetaVende = () => `<div class="card beneficio"><div class="card-t"><spa
   <p class="nota" style="margin:10px 0 14px">Se valida con tu cuenta: usa en Vende y al pagar el mismo correo con el que entras al club. El código ${CODIGO_VENDE} ya va puesto.</p>
   <a class="btn ancho" style="width:100%" href="/tienda/vende/?plan=vende-mensual&amp;cupon=${CODIGO_VENDE}#comprar">Ver Vende con 50 % ${I.flecha}</a></div>`;
 
+// Perfil › tus descuentos de miembro (src/club/beneficios.js): cada botón ya trae su código; el de servicios abre WhatsApp
+const tarjetaDescuentos = email => `<div class="card beneficio" id="descuentos"><div class="card-t"><span class="ico">${I.regalo}</span>Tus descuentos de miembro</div>
+  <p class="nota" style="margin:8px 0 12px">Al pagar usa el mismo correo con el que entras al club: así se valida que eres miembro. El código ya va puesto.</p>
+  <ul class="desc-club">${DESCUENTOS_CLUB.map(d => `<li><div class="beneficio-p"><b>${esc(d.pct)}</b><span><strong>${esc(d.titulo)}</strong>${esc(d.texto)}</span></div>
+    <a class="btn2 ancho" href="${esc(d.href(email))}"${d.wa ? ' target="_blank" rel="noopener"' : ''}>${d.wa ? I.chat : ''}${esc(d.boton)}${d.codigo ? ` · ${esc(d.codigo)}` : ''} ${d.wa ? '' : I.flecha}</a></li>`).join('')}</ul></div>`;
+
 // Foto de prueba → R2 (privada). Devuelve { key } o { error }
 async function subirFoto(env, email, f, clave) {
   const foto = f?.get('foto');
@@ -735,7 +742,7 @@ async function paginaPerfil(env, email, url) {
       <div class="card"><div class="card-t"><span class="ico">${I.campana}</span>Avisos y app</div>
         <div data-avisos-caja style="margin-top:14px"><label class="interruptor"><span><b>Avisos en este celular</b><small data-avisos-texto>Te avisamos cuando abra tu misión semanal.</small></span><input type="checkbox" data-avisos></label></div>
         <div data-instalar-caja style="margin-top:10px"><div class="config"><span class="ico">${I.instalar}</span><div><b>Tenla como app</b><span data-ios hidden>En Safari toca Compartir y luego "Agregar a inicio".</span><span>Con su ícono en tu pantalla de inicio.</span></div><button class="btn2" type="button" data-instalar>Instalar</button></div></div></div>
-      ${tarjetaVende()}
+      ${tarjetaDescuentos(email)}
       <div class="card"><div class="card-t"><span class="ico">${I.tarjeta}</span>Tu suscripción</div><p class="nota" style="margin:8px 0 14px">Tu tarjeta, tus cobros o cancelar.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn2" href="${BASE}/guia/">${I.guia}Guía del club</a><a class="btn2" href="/tienda/suscripcion">Ver mi suscripción</a><a class="btn2" href="${BASE}/salir/">${I.salir}Salir</a></div></div>
     </div>

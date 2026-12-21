@@ -201,6 +201,7 @@ export async function checkout(req, env, ctx) {
   const lineas = [];
   for (const it of items) { const p = prod(it.slug); if (p) lineas.push(lineaCompra(p, it.cantidad || 1)); }
   const desc = await resolverDescuento(env, { escrito: d.codigo, referido: d.referido, liga: d.ref || cookie(req, 'vorka_ref'), email: d.email, sus, lineas });
+  if (desc.noMiembro) return error(`${desc.noMiembro} Si no eres miembro, borra el código para pagar sin descuento.`);
   let descuento = desc.descuento ? { ...desc.descuento, duracion: sus ? duracionDe(desc.descuento) : null } : null;
   if (paquete && centavosDe(paquete.descuento, lineas) >= centavosDe(descuento, lineas)) descuento = { ...paquete.descuento, duracion: null };
   // El descuento del carrito tampoco se suma con un código: gana el mayor en pesos

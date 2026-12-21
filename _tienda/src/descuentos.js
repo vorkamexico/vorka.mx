@@ -43,9 +43,14 @@ export const fin = f => { if (f.length !== 10) return f; const t = new Date(`${f
 
 // Texto que ve quien compra, p. ej. «FUNDADOR30: 30 % los primeros 3 meses»
 export function textoCodigo(c, sus) {
-  const cuando = sus ? (c.club ? ' mientras sigas en el Club Negocio Lleno' : c.meses ? (c.meses === 1 ? ' en tu primer mes' : ` los primeros ${c.meses} meses`) : ' en tu primer pago') : ' de descuento';
-  return `${c.codigo}: ${c.pct} %${cuando}`;
+  const siempre = c.club && !c.meses;
+  const cuando = sus ? (siempre ? ' mientras sigas en el Club Negocio Lleno' : c.meses ? (c.meses === 1 ? ' en tu primer mes' : ` los primeros ${c.meses} meses`) : ' en tu primer pago')
+    : c.prefijo ? ` en ${NOMBRE_PREFIJO[c.prefijo] || 'esta compra'}` : ' de descuento';
+  // Códigos de miembro (CLUB20, CLUBVUELVE): se dice para quién son, porque se validan con el correo al pagar
+  return `${c.codigo}: ${c.pct} %${cuando}${c.club && !(sus && siempre) ? ' (miembros del Club Negocio Lleno)' : ''}`;
 }
+// solo_prefijo (migración 0135): cómo se le dice a lo que descuenta un código acotado por slug
+export const NOMBRE_PREFIJO = { simulador: 'los simuladores de examen' };
 export const textoReferido = sus => `${PCT_REFERIDO} % ${sus ? 'en tu primer pago ' : 'de descuento '}por recomendación`;
 export const pesosTexto = c => `$${(c / 100).toLocaleString('es-MX', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 })} MXN`;
 // «REGALO-7K2Q-XM4P: 20 % de descuento (cupón de regalo)» · en suscripciones «… en tu primer pago …»
@@ -60,7 +65,9 @@ export const lineaCompra = (p, cantidad = 1) => ({ id: p.id, slug: p.slug, nombr
   creador_id: p.creador_id || null, linea: lineaDe(p), complemento: !!p.contenido?.complemento, unico: !!p.contenido?.instalacion_de });
 const suma = ls => ls.reduce((s, l) => s + l.precio_centavos * (l.cantidad || 1), 0);
 // ¿Un cupón de regalo aplica a este renglón? Nunca a productos de creadores.
-export const enAlcance = (c, l) => !l.creador_id && (c.alcance === 'tienda' || (c.alcance === 'linea' && l.linea === c.linea) || (c.alcance === 'producto' && l.id === c.product_id));
+// alcance 'prefijo': códigos con solo_prefijo (CLUB20 = simulador-* y simuladores-*)
+export const enAlcance = (c, l) => !l.creador_id && (c.alcance === 'tienda' || (c.alcance === 'linea' && l.linea === c.linea) || (c.alcance === 'producto' && l.id === c.product_id)
+  || (c.alcance === 'prefijo' && String(l.slug || '').startsWith(c.prefijo)));
 /**
  * Base del descuento (centavos): lo de Vorka al que aplica. Códigos y 5 %: todo lo de Vorka. Cupón de regalo: solo lo de su
  * alcance; en una suscripción, si el plan entra en el alcance, el primer cobro completo (plan y sus complementos), que es lo
@@ -68,7 +75,7 @@ export const enAlcance = (c, l) => !l.creador_id && (c.alcance === 'tienda' || (
  */
 export function baseDescuento(d, lineas, sus = null) {
   const propias = lineas.filter(l => !l.creador_id);
-  if (!d?.regalo || d.alcance === 'tienda') return suma(propias);
+  if (!d?.alcance || d.alcance === 'tienda') return suma(propias);
   // La instalación (pago único) no entra: el cupón regala el primer periodo del plan, no la instalación
   if (sus) { const plan = lineas.find(l => !l.complemento && !l.unico) || lineas[0]; return plan && enAlcance(d, plan) ? suma(propias.filter(l => !l.unico)) : 0; }
   return suma(propias.filter(l => enAlcance(d, l)));
@@ -97,7 +104,7 @@ export async function evaluarCodigo(env, codigo, { sus = null, ahora = new Date(
   if (f.solo_club && email) {
     const { suscripcionApp } = await import('./suscripciones.js');
     if (!(await suscripcionApp(env, String(email).trim().toLowerCase(), 'club'))?.vigente)
-      return no(`${c} es solo para miembros del Club Negocio Lleno. Usa el mismo correo con el que entras al club.`);
+      return { ...no(`${c} es solo para miembros del Club Negocio Lleno. Usa el mismo correo con el que entras al club.`), no_miembro: true };
   }
   if (f.solo_mensual && sus?.intervalo !== 'month')
     return no(`${c} solo aplica en planes mensuales (Vuelve, Agenda, Agenda + Vuelve, Vende Pro y Cuentas)${sus ? ', no en el anual' : ''}.`);
@@ -115,7 +122,11 @@ export async function evaluarCodigo(env, codigo, { sus = null, ahora = new Date(
     if ((u?.usos || 0) >= f.max_por_app)
       return no(`Los ${f.max_por_app} lugares ${f.nombre ? `de ${f.nombre} ` : `con ${c} `}de ${NOMBRE_APP[app] || 'esta compra'} ya se ocuparon.`);
   }
-  const d = { codigo: c, valido: true, tipo: 'codigo', pct: f.pct, meses: f.meses ?? null, app: f.max_por_app != null || sus ? app : null, ...(f.solo_club ? { club: true } : {}) };
+  const d = { codigo: c, valido: true, tipo: 'codigo', pct: f.pct, meses: f.meses ?? null, app: f.max_por_app != null || sus ? app : null, ...(f.solo_club ? { club: true } : {}),
+    ...(f.solo_prefijo ? { alcance: 'prefijo', prefijo: f.solo_prefijo } : {}) };
+  // solo_prefijo (migración 0135): con los renglones de la compra, si nada entra, el código no aplica
+  if (d.alcance && lineas && !baseDescuento(d, lineas, sus))
+    return no(`${c} es solo para ${NOMBRE_PREFIJO[d.prefijo] || 'otros productos'}.`);
   return { ...d, texto: textoCodigo(d, sus) };
 }
 
@@ -167,12 +178,12 @@ export const afiliado = (env, code) =>
  */
 export async function resolverDescuento(env, { escrito, referido = null, liga, email = null, sus = null, ahora, lineas = null } = {}) {
   const avisos = [];
-  let codigo = null, ref = null, refDe = null, refEscrito = null, refAviso = null;
+  let codigo = null, ref = null, refDe = null, refEscrito = null, refAviso = null, noMiembro = null;
   const avisoRef = m => { avisos.push(m); refAviso = m; };
   const evalua = async c => {
     const ev = await evaluarCodigo(env, c, { sus, ahora, lineas, email });
     if (ev?.valido) { codigo = ev; return true; }
-    if (ev) { avisos.push(ev.mensaje); return true; }
+    if (ev) { avisos.push(ev.mensaje); if (ev.no_miembro) noMiembro = ev.mensaje; return true; }
     return false;
   };
   if (referido && pareceCodigo(referido)) {
@@ -209,7 +220,9 @@ export async function resolverDescuento(env, { escrito, referido = null, liga, e
   if (codigo && descuento !== codigo)
     avisos.push(`${codigo.regalo ? 'El cupón' : 'El código'} ${codigo.codigo} no se acumula con el ${PCT_REFERIDO} % por recomendación: se aplica el que te da más descuento en esta compra.`);
   const referidoInfo = refEscrito || refDe || propio ? { codigo: refDe === 'liga' ? ref?.publico || null : refEscrito, valido: !!ref, propio, de: refDe, aviso: refAviso } : null;
-  return { ref: ref?.code || null, descuento, avisos, referido: referidoInfo };
+  // noMiembro: escribió un código de miembro del club con un correo que no es de un miembro vigente (el checkout no sigue sin
+  // descuento: le dice que use su correo del club, para que nadie pague el precio completo creyendo que lleva el descuento)
+  return { ref: ref?.code || null, descuento, avisos, referido: referidoInfo, noMiembro };
 }
 
 /**
@@ -233,7 +246,8 @@ export const SQL_PROTEGIDO = a => `(${a}.descuento_codigo IS NOT NULL AND ${a}.d
 // Duración del cupón de Stripe en suscripciones
 // Decisión del dueño: el 5 % por recomendación aplica solo al primer pago ('once'), también en suscripciones
 // Códigos solo para el club (solo_club): 'forever' mientras siga en el club; si sale, src/club/vende.js quita el descuento en Stripe
-export const duracionDe = d => (d.club ? 'forever' : d.tipo !== 'referido' && d.meses ? 'repeating' : 'once');
+// Con meses (CLUBVUELVE: el primer mes) un código del club dura esos meses, como cualquier otro
+export const duracionDe = d => (d.club && !d.meses ? 'forever' : d.tipo !== 'referido' && d.meses ? 'repeating' : 'once');
 
 // Centavos de descuento de un código o del 5 %: el % de lo de Vorka (base), redondeado al centavo, dejando siempre el cobro
 // mínimo de la pasarela. Es LA cuenta: la usan crearOrden y, copiada tal cual (toString), la página de compra para el
