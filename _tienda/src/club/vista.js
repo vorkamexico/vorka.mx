@@ -319,6 +319,7 @@ a.config:hover{border-color:var(--mo2)}.config .ir{width:36px;height:36px;border
 .etapa-av{display:flex;align-items:center;gap:8px;flex:none}.etapa-av b{font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums}
 .etapa-barra{background:var(--line2)}
 .beneficio{border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}
+.desc-club{list-style:none;margin:0;padding:0;display:grid;gap:14px}.desc-club li{display:grid;gap:8px}.desc-club .btn2{width:100%}.desc-club strong{display:block;font-size:15px;margin-bottom:2px}.desc-club .beneficio-p span{font-size:13.5px;color:var(--fg-2)}.desc-club .beneficio-p strong{color:var(--fg)}
 .beneficio-p{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--ok-s)}.beneficio-p b{white-space:nowrap;font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--ok)}.beneficio-p span{font-size:14px;color:var(--fg)}
 .revista{display:flex;align-items:center;gap:8px}.revista i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--s2);border:1.5px dashed var(--line2);color:var(--fg3)}.revista i svg{width:18px;height:18px}
 .revista i.si{background:linear-gradient(150deg,#F6C36B,#E39A2D);border:0;color:#4A2A00}.revista span{margin-left:6px;font-weight:650;font-size:14px}

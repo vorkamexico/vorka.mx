@@ -11,6 +11,7 @@ import { barraCompra } from './barra-compra.js';
 import { marco, boton, lista, esc as escCorreo, P, SOPORTE } from './correo.js';
 import { all } from './util.js';
 import { filasCortesia, appsQueCubren, VIGENTES } from './suscripciones.js';
+import { DESCUENTOS_CLUB, resumenDescuentos } from './club/beneficios.js';
 import { ETAPAS as ETAPAS_RUTA, MISIONES, NIVELES, PUNTOS_MISION, PUNTOS_A_TIEMPO, ABRE as ABRE_CLUB } from './club/misiones.js';
 
 export const RUTA_CLUB = '/learn/club/';
@@ -43,14 +44,14 @@ const INCLUYE = [
   'Clase en vivo cada mes con Brandon Oleynick',
   'El grupo del club en WhatsApp',
   'Tu app del club con tus pendientes y avisos',
-  '50 % en Vende Pro para tu catálogo',
+  'Descuentos de miembro: 50 % en Vende Pro, 20 % en simuladores, Vuelve y más',
 ];
 const ICONOS_B = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7Z"/><path d="M9 10h6M9 13.5h4"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="m9.5 9.5 1.8 1.8 3.4-3.4"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8-9.1 9.1Z"/><circle cx="8.3" cy="8.3" r="1.4"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20.5h7M10 17h4v3.5h-4z"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11v15H6.5A1.5 1.5 0 0 1 5 18Z"/><path d="M16 8.5h3v9.5a1.5 1.5 0 0 1-3 0"/><path d="M8 8.5h5M8 12h5M8 15.5h3"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></svg>'];
 // Lo que te llevas por ser de la comunidad (sección "Por ser del club")
 const BENEFICIOS = [
   ['El grupo del club', 'Un grupo de WhatsApp solo para miembros: dudas, ideas que sí funcionan y a quién recomendarle tu negocio. Entras con el WhatsApp de tu perfil.'],
   ['Tu app del club', 'Se instala en tu celular como cualquier app. Cada lunes te avisa tu misión y te muestra tus pendientes de la semana con palomita.'],
-  ['50 % en Vende Pro', 'Si no tienes catálogo, usa Vende: tus productos con foto y precio en una liga para WhatsApp. Mitad de precio mientras sigas en el club, validado con tu correo.'],
+  ['Descuentos de miembro', 'En Vende Pro, simuladores de examen, Vuelve y en tu página web, diseño o app. Abajo ves cada uno; se validan con el correo con el que entras al club.'],
   ['Negocio del mes', 'Quien más avanza en el mes elige su premio: una revisión en vivo de su negocio o un mes gratis de Vuelve, la tarjeta de lealtad digital.'],
   ['Tu negocio en la revista', 'Con tres meses en primer lugar, seguidos o no, publicamos una nota sobre tu negocio en la revista de Vorka.'],
   ['Clase en vivo cada mes', 'Una hora para resolver dudas con tu caso. Si no llegas, queda grabada en el grupo.'],
@@ -80,7 +81,9 @@ const FAQ = [
   ['¿Para qué sirven los puntos?', 'Lo que de verdad ganas es la tarea hecha: cada misión deja algo funcionando en tu negocio. Los puntos te dicen si vas al día, te suben de nivel y deciden al negocio del mes, que elige su premio: una revisión en vivo de su negocio en la clase del mes o un mes gratis de Vuelve, la tarjeta de lealtad digital de Vorka. Quien gana el primer lugar tres meses (seguidos o no) sale en una nota de la revista de Vorka. Además lo presentamos en el grupo y en las redes de Vorka Learn, si quiere.'],
   ['¿Cómo sé si me está funcionando?', 'Cada semana contestas cuatro preguntas en "Tus números": cuántas personas nuevas te escribieron, cuántas ventas hiciste, cuántos clientes volvieron y cuántas reseñas te dejaron. La app te dice en una frase si vas mejor que el mes pasado y te muestra la gráfica. Solo tú y Vorka los ven.'],
   ['¿Es una app?', 'Sí. Entras con tu correo y un código, y la instalas en tu celular para abrirla de un toque. Tiene tus pendientes de la semana, tu ruta, tus números, la tabla y tu perfil, y te manda avisos cuando abre tu misión.'],
+  ['¿Qué descuentos tengo por ser del club?', `${resumenDescuentos().replace(/^./, x => x.toUpperCase())}. Vende Pro, simuladores y Vuelve se compran en la tienda de Vorka: desde la app del club, en tu perfil, cada botón ya trae su código, y se valida con el mismo correo con el que entras al club. La página web, el diseño o la app se piden por WhatsApp y el 15 % va en tu cotización.`],
   ['¿Qué es el 50 % en Vende?', 'Vende es la app de Vorka para tener tu catálogo con foto y precio en una liga que mandas por WhatsApp. Por ser del club tienes 50 % en Vende Pro, plan mensual, mientras sigas en el club. Se valida con el mismo correo con el que entras al club.'],
+  ['¿Para quién es el 20 % en simuladores?', 'Para lo que necesites tú, tus hijos o tu equipo: aplica en todos los simuladores de examen de admisión de Vorka, como PAA, UNAM, IPN, EXANI-II, EXCOBA y ECOEMS. Pagas tú, con el correo con el que entras al club; si es para alguien más, en la página del simulador eliges "Para regalar".'],
   ['¿Qué pasa si me atraso?', 'Nada. Las misiones que ya se abrieron se quedan abiertas y las haces a tu ritmo. Si la haces en su semana ganas puntos extra para la tabla.'],
   ['¿Necesito saber de tecnología?', 'No. Todo se hace desde tu celular con WhatsApp Business, tu perfil de Google y la IA gratuita (ChatGPT, Gemini o Claude), paso a paso.'],
   ['¿Sirve si vendo por Instagram o Facebook?', 'Sí. La ruta empieza por WhatsApp porque ahí se cierra la venta, y los mensajes, las promociones y lo de que tus clientes regresen te sirven igual en Instagram y Facebook.'],
@@ -225,6 +228,9 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
   <h2 class="cl-h2" id="comu-t"><span>Por ser</span> <b>del club</b></h2>
   <p class="cl-intro">No es un curso que compras y se queda guardado. Es la comunidad de Vorka para negocios pequeños, con beneficios que solo tienen los miembros. Hoy <b data-contar="${n}">${n}</b> ${frasesMiembros(n)}.</p>
   <div class="cl-benef">${BENEFICIOS.map(([t, d], i) => `<div><span class="cl-benef-i">${ICONOS_B[i]}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  <h3 class="cl-desc-t" id="descuentos">Tus descuentos de miembro</h3>
+  <div class="cl-desc">${DESCUENTOS_CLUB.map(d => `<div><b class="cl-desc-p">${esc(d.pct)}</b><h4>${esc(d.titulo)}</h4><p>${esc(d.texto)}</p></div>`).join('')}</div>
+  <p class="cl-fuentes">Vende Pro, simuladores y Vuelve: el código va en los botones de tu app del club y se valida con tu correo de miembro. Página web, diseño o app: por WhatsApp, con 15 % en tu cotización.</p>
   <a class="btn acento cl-benef-btn" href="#comprar">Unirme a la comunidad ${FLECHA}</a>
 </div></section>
 
@@ -477,6 +483,11 @@ const CSS = `
 .cl-benef>div:nth-child(3) .cl-benef-i,.cl-benef>div:nth-child(5) .cl-benef-i{background:var(--acento)}
 .cl-benef h3{margin:14px 0 0;font-size:19px;letter-spacing:-.02em}.cl-benef p{margin:6px 0 0;color:var(--fg-2);font-size:15.5px;line-height:1.5}
 .cl-benef-btn{margin-top:26px}
+.cl-desc-t{margin:40px 0 0;font-size:22px;letter-spacing:-.02em;scroll-margin-top:80px}
+.cl-desc{display:grid;gap:14px;margin-top:16px}@media(min-width:720px){.cl-desc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1080px){.cl-desc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cl-desc>div{background:var(--card);border-radius:var(--r);padding:20px;border:1px solid var(--line)}
+.cl-desc-p{display:block;font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--cl-t)}
+.cl-desc h4{margin:10px 0 0;font-size:17px;letter-spacing:-.015em}.cl-desc p{margin:6px 0 0;color:var(--fg-2);font-size:15px;line-height:1.5}
 /* Celular: tarjetas compactas (ícono a la izquierda del título) y tira de logros en 2×2 con ícono arriba */
 @media(max-width:719px){
   .cl-benef>div,.cl-premios>div{display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center;padding:16px 18px}
