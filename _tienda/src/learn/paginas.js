@@ -11,7 +11,7 @@ import { paginaLearn } from '../learn.js';
 import { espacioAnuncio } from '../anuncios.js';
 import { UNIVERSIDADES } from '../simulador/paa-universidades.js';
 import { SIMS, guia, rutaGuia, rutaIndice, tituloGuia, ACTUALIZADO, ACTUALIZADO_TXT, LEARN_PORTADA } from '../simulador/guias.js';
-import { SITIO, RUTA_LEARN, RUTA_BUSCAR, RUTA_ACERCA, ld, ORG, LEARN, SITIO_LEARN, migas, migasLd } from './piezas.js';
+import { SITIO, RUTA_LEARN, RUTA_BUSCAR, RUTA_ACERCA, ld, entrada, ORG, LEARN, SITIO_LEARN, migas, migasLd } from './piezas.js';
 import { arte, arteHero } from './arte.js';
 import { secciones, seccionDe, articulos, articuloEn, ogSeccion, OG_LEARN } from './datos.js';
 import { iconoDe } from './encabezado.js';
@@ -144,7 +144,7 @@ export function paginaLearnPortada(anuncios = null) {
     <div class="lr-portada-txt">
       <span class="lr-kicker">${iconoDe('learn')}Vorka Learn</span>
       <h1 class="lr-h1">${h1}</h1>
-      <p class="lr-lead">${esc(p0.corta || p0.lead)}</p>
+      <p class="lr-lead">${entrada(p0.corta || p0.lead)}</p>
       <form class="lr-buscador" action="${RUTA_BUSCAR}" method="get" role="search"><label class="vh" for="lr-q">Buscar en Vorka Learn</label><input id="lr-q" name="q" type="search" placeholder="Busca una guía o un tema" enterkeyhint="search" maxlength="80" autocomplete="off"><button type="submit" aria-label="Buscar">${ICONOS_LR.lupa}</button></form>
       <div class="lr-chips">${ATAJOS.filter(([k]) => seccionDe(k)).map(([k, t]) => `<a class="lr-chip lr-s-${k}" href="${seccionDe(k).ruta}">${iconoDe(k)}${t}</a>`).join('')}<a class="lr-chip" href="${RUTA_HERRAMIENTAS}">${ICONOS_LR.herramienta}Herramientas</a><a class="lr-chip" href="/learn/cursos/">${iconoDe('learn')}Cursos en video</a></div>
     </div>

@@ -6,7 +6,7 @@
 import { esc } from '../paginas.js';
 import { espacioAnuncio } from '../anuncios.js';
 import { paginaLearn } from '../learn.js';
-import { SITIO, RUTA_ACERCA, ld, ORG, LEARN, REVISOR, RUTA_REVISOR, SITIO_LEARN, migas, migasLd, textoPlano, minutosDeTexto } from './piezas.js';
+import { SITIO, RUTA_ACERCA, ld, entrada, ORG, LEARN, REVISOR, RUTA_REVISOR, SITIO_LEARN, migas, migasLd, textoPlano, minutosDeTexto } from './piezas.js';
 import { arte } from './arte.js';
 import { iconoDe } from './encabezado.js';
 import { metaGuia, indiceGuia, ICONOS_LR } from './lectura.js';
@@ -55,9 +55,12 @@ export function paginaArticulo(x, o) {
     migasLd(lugares),
     ...(x.faq?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: x.faq.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) }] : []),
   ];
-  // Anuncios (solo si están encendidos): tras la primera sección, a mitad del artículo y antes del llamado final
+  // Anuncios (solo si están encendidos): tras el primer párrafo (nunca antes de empezar a leer), a mitad del artículo y
+  // antes del llamado final. Si la primera sección no empieza con un párrafo, el primero va al terminar la sección.
   const n = x.secciones.length, mitad = Math.floor(n / 2);
-  const espacioTras = i => (i === 0 ? espacioAnuncio(anuncios, 'intro') : '') + (i === mitad && i > 0 && i < n - 1 ? espacioAnuncio(anuncios, 'mitad') : '');
+  const intro = espacioAnuncio(anuncios, 'intro');
+  const conIntro = html => { const j = /^\s*<p[ >]/.test(html) ? html.indexOf('</p>') + 4 : html.length; return html.slice(0, j) + intro + html.slice(j); };
+  const espacioTras = i => (i === mitad && i > 0 && i < n - 1 ? espacioAnuncio(anuncios, 'mitad') : '');
   const rel = o.rel || [];
   const toc = [...x.secciones.map((y, i) => [ids[i], esc(y.h2)]), ...(x.faq?.length ? [['preguntas', 'Preguntas frecuentes']] : []), ['fuentes', 'Fuentes']];
   return paginaLearn({ titulo: o.titulo, ruta, descripcion: x.descripcion, imagen: og, imagenAlt: x.h1, ogTipo: 'article', actual: clave, anuncios, lectura: true,
@@ -67,13 +70,13 @@ export function paginaArticulo(x, o) {
   <div class="lr-guia-cab">
   <span class="lr-kicker">${iconoDe(clave)}${esc(o.kicker)}</span>
   <h1 class="lr-h1">${esc(x.h1)}</h1>
-  <p class="lr-lead">${esc(x.lead)}</p>
+  <p class="lr-lead">${entrada(x.lead)}</p>
   ${metaGuia({ fecha: x.actualizado || o.actualizado, fechaTxt: o.actualizadoTxt, minutos })}
   <div class="lr-portadilla">${arte(clave, { semilla: x.slug || ruta, id: 'p' }).replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ')}</div>
   </div>
   ${indiceGuia(toc)}
   <article class="lr-art">
-    ${x.secciones.map((y, i) => `<h2 id="${ids[i]}">${esc(y.h2)}</h2>\n${y.html}${espacioTras(i)}`).join('\n')}
+    ${x.secciones.map((y, i) => `<h2 id="${ids[i]}">${esc(y.h2)}</h2>\n${i === 0 ? conIntro(y.html) : y.html}${espacioTras(i)}`).join('\n')}
     ${cajaHerramientas(clave)}
     ${x.faq?.length ? `<h2 id="preguntas">Preguntas frecuentes</h2><div class="t-faq">${x.faq.map(f => `<details><summary>${esc(f.p)}</summary><div>${esc(f.r)}</div></details>`).join('')}</div>` : ''}
     <h2 id="fuentes">Fuentes</h2>

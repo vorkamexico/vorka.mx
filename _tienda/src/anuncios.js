@@ -64,12 +64,18 @@ export function configAnuncios(env) {
 
 // Espacio de anuncio con su alto reservado (no mueve la página cuando carga). '' si ese lugar no está encendido.
 export const espacioAnuncio = (cfg, lugar) => cfg?.slots?.[lugar]
-  ? `<aside class="lr-anuncio" data-lugar="${lugar}" aria-label="Publicidad"><span class="lr-anuncio-t">Publicidad</span><ins class="adsbygoogle lr-ins" data-ad-client="${cfg.cliente}" data-ad-slot="${cfg.slots[lugar]}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`
+  ? `<aside class="lr-anuncio" data-lugar="${lugar}" aria-label="Publicidad"><span class="lr-anuncio-t">Publicidad</span><ins class="lr-ins" data-ad-client="${cfg.cliente}" data-ad-slot="${cfg.slots[lugar]}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`
   : '';
+
+// Cada anuncio se pide hasta que la persona está a menos de una pantalla (600 px) de verlo, una sola vez. La clase «adsbygoogle»
+// se pone en ese momento: AdSense llena el primer <ins> con esa clase, así que sin ella podría llenar otro lugar.
+const CARGA = `(function(){function pide(e){e.classList.add('adsbygoogle');(window.adsbygoogle=window.adsbygoogle||[]).push({});}
+var l=document.querySelectorAll('ins.lr-ins'),i;if(!('IntersectionObserver' in window)){for(i=0;i<l.length;i++)pide(l[i]);return;}
+var o=new IntersectionObserver(function(v){v.forEach(function(x){if(x.isIntersecting){o.unobserve(x.target);pide(x.target);}});},{rootMargin:'600px 0px'});for(i=0;i<l.length;i++)o.observe(l[i]);})();`;
 
 // Script de AdSense + el empujón de cada espacio (solo si hay alguno en la página). '' si están apagados.
 export const scriptAnuncios = (cfg, n, html = '') => cfg
-  ? `<script async nonce="${n}" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${cfg.cliente}" crossorigin="anonymous"></script>${html.includes('class="adsbygoogle') ? `<script nonce="${n}">(function(){var l=document.querySelectorAll('ins.adsbygoogle');for(var i=0;i<l.length;i++)(window.adsbygoogle=window.adsbygoogle||[]).push({});})();</script>` : ''}`
+  ? `<script async nonce="${n}" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${cfg.cliente}" crossorigin="anonymous"></script>${html.includes('class="lr-ins"') ? `<script nonce="${n}">${CARGA}</script>` : ''}`
   : '';
 
 // vorka.mx/ads.txt (la ruta pasa por el Worker): la línea de Google sale de ADSENSE_CLIENT. Apagados: 404.

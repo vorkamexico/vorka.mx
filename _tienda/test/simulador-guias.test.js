@@ -293,8 +293,11 @@ describe('Vorka Learn: anuncios (AdSense)', () => {
     const n = csp.match(/'nonce-([^']+)'/)[1];
     expect(html).toContain(`<script async nonce="${n}" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456" crossorigin="anonymous"></script>`);
     for (const lugar of ['intro', 'mitad', 'final']) expect(html, lugar).toContain(`data-lugar="${lugar}"`);
-    expect(html.match(/<ins class="adsbygoogle/g)).toHaveLength(3);
+    expect(html.match(/<ins class="lr-ins"/g)).toHaveLength(3);
     expect(html).toContain('data-ad-slot="1111111111"');
+    // Se piden al acercarse (no todos de golpe) y el primero va tras el primer párrafo
+    expect(html).toContain("rootMargin:'600px 0px'");
+    expect(html).toMatch(/<h2 id="s1">[^<]*<\/h2>\n<p>(?:(?!<\/p>).)*<\/p><aside class="lr-anuncio" data-lugar="intro"/s);
     // El anuncio final va antes del llamado al simulador
     expect(html.indexOf('data-lugar="final"')).toBeLessThan(html.indexOf('class="lr-final"'));
     for (const d of DOMINIOS_ADSENSE.script) expect(csp.split('; ').find(p => p.startsWith('script-src'))).toContain(d);
@@ -303,7 +306,7 @@ describe('Vorka Learn: anuncios (AdSense)', () => {
     // Índices: un espacio entre grupos
     for (const ruta of ['/learn/', '/learn/paa/']) {
       const h = await (await pedir(ruta, 'GET', e)).text();
-      expect(h.match(/<ins class="adsbygoogle/g), ruta).toHaveLength(1);
+      expect(h.match(/<ins class="lr-ins"/g), ruta).toHaveLength(1);
       expect(h, ruta).toContain('data-lugar="indice"');
     }
     // Nunca en la tienda, el pago, la cuenta ni la venta del simulador
@@ -323,6 +326,6 @@ describe('Vorka Learn: anuncios (AdSense)', () => {
     const e = { ...env, ADSENSE_CLIENT: AD_ENV.ADSENSE_CLIENT, ADSENSE_SLOTS: '' };
     const html = await (await pedir(rutaGuia(GUIAS[0]), 'GET', e)).text();
     expect(html).toContain('adsbygoogle.js?client=');
-    expect(html).not.toMatch(/<ins class="adsbygoogle|lr-anuncio"/);
+    expect(html).not.toMatch(/<ins class="lr-ins"|lr-anuncio"/);
   });
 });

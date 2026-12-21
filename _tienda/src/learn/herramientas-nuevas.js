@@ -330,13 +330,24 @@ const panelFoto = llamado => `<div class="di" id="ft">
   ${CANDADO}Tu foto no sale de tu dispositivo: se recorta en tu navegador.</p>
 </div>`;
 
-const textoFoto = `<h2>Cómo hacer tu foto para trámites</h2>
+const textoFoto = `<h2>Cuánto mide una foto tamaño infantil</h2>
+  <p>Mide <b>2.5 cm de ancho por 3 cm de alto</b>. Estas son las medidas que trae la herramienta, con sus pixeles a 300 dpi (calidad de impresión) y cuántas caben por hoja:</p>
+  <div class="gu-tabla-w"><table class="gu-tabla"><thead><tr><th scope="col">Foto</th><th scope="col">Centímetros</th><th scope="col">Pixeles</th><th scope="col">En hoja carta</th><th scope="col">En 10 × 15</th></tr></thead><tbody>
+  <tr><th scope="row">Infantil</th><td>2.5 × 3</td><td>295 × 354</td><td>56</td><td>12</td></tr>
+  <tr><th scope="row">Pasaporte</th><td>3.5 × 4.5</td><td>413 × 531</td><td>25</td><td>6</td></tr>
+  <tr><th scope="row">Cuadrada (2 × 2 pulgadas)</th><td>5 × 5</td><td>591 × 591</td><td>15</td><td>2</td></tr>
+  <tr><th scope="row">Título</th><td>6 × 9</td><td>709 × 1063</td><td>6</td><td>1</td></tr>
+  </tbody></table></div>
+  <p>La medida exacta la pone cada trámite. Para la cartilla militar, por ejemplo, la Defensa pide 3.5 × 4.5 cm y fotos no digitalizadas, así que ésas tómatelas en un estudio: aquí están <a href="/learn/camino/cartilla-servicio-militar/">todos los requisitos de la cartilla</a>.</p>
+  <h2>Cómo hacer tu foto para trámites</h2>
   <p>Elige una foto tuya de frente, escoge la medida que te piden y arrástrala hasta que tu cara quede dentro del óvalo; si hace falta, acércala con la barra. Después elige la hoja: carta, para imprimir en cualquier impresora, o papel foto de 10 × 15 cm, para mandarla a imprimir a una tienda de fotos. Descarga la hoja en PDF, imprímela a tamaño real y recorta por las líneas.</p>
   <p>También puedes descargar solo la foto, ya recortada a la medida, para subirla a un registro en línea.</p>
   <h2>Consejos para que la foto salga bien</h2>
   <ul><li>Tómala de frente, con la cara completa y los hombros a la vista.</li><li>Ponte frente a una pared lisa y clara, con luz de día y sin sombras en la cara.</li><li>No uses filtros ni retoques, y deja una distancia de un metro o más para que la cara no se deforme.</li><li>Revisa lo que pide tu trámite: el color del fondo, si se permiten lentes y si la foto debe ser reciente.</li></ul>`;
 
 const FAQ_FOTO = [
+  ['¿Cómo hago una plantilla de fotos tamaño infantil en PDF?', 'Elige tu foto, deja la medida «Infantil», escoge hoja carta y escribe cuántas copias quieres (caben hasta 56). Al tocar «Descargar hoja en PDF» se baja la plantilla con tus fotos ya acomodadas y sus líneas de corte.'],
+  ['¿Puedo hacerla con una foto de mi celular?', 'Sí. Funciona en el navegador del celular: tómate la foto de frente, contra una pared clara, elígela y arrástrala para acomodar tu cara en el óvalo.'],
   ['¿Cuánto mide la foto tamaño infantil?', '2.5 cm de ancho por 3 cm de alto. Es una de las medidas que más piden escuelas y credenciales. Si tu trámite pide otra, elige «Otra medida» y escríbela en centímetros.'],
   ['¿Por qué al imprimir no salen del tamaño correcto?', 'Porque la impresora ajustó la hoja. Al imprimir el PDF, elige «Tamaño real» o «100 %» en lugar de «Ajustar a la página». En una tienda de fotos, pide que la impriman sin recortar ni ajustar.'],
   ['¿Puedo mandarla a imprimir a una tienda de fotos?', 'Sí. Elige «Papel foto 10 × 15 cm», descarga la hoja en JPG y pide que la impriman en ese tamaño (también se le llama 4 × 6 pulgadas).'],
@@ -374,9 +385,9 @@ export const NUEVAS = [
   { ruta: '/learn/herramientas/foto-tramites/', nombre: 'Foto para trámites', corto: 'Foto para trámites',
     descripcion: 'Recorta tu foto a tamaño infantil, pasaporte u otra medida y arma la hoja para imprimir varias copias. Gratis y en tu navegador.',
     usos: ['Infantil 2.5 × 3 cm', 'Pasaporte', 'Hoja carta o 10 × 15'], portada: portadaFoto,
-    titulo: 'Foto tamaño infantil gratis para imprimir (y pasaporte) | Vorka Learn',
-    meta: 'Haz tu foto tamaño infantil (2.5 × 3 cm), pasaporte o la medida que necesites y descarga una hoja lista para imprimir varias copias. Gratis y sin subir tu foto.',
-    h1: 'Foto para trámites',
-    lead: 'Recorta tu foto a tamaño infantil, pasaporte o la medida que te pidan, y descarga una hoja lista para imprimir varias copias en tu casa o en una tienda de fotos. Es gratis, no pide cuenta y tu foto se queda en tu dispositivo.',
+    titulo: 'Foto tamaño infantil: medidas y hoja para imprimir gratis',
+    meta: 'La foto tamaño infantil mide 2.5 × 3 cm. Recorta la tuya aquí y descarga gratis una hoja en PDF con hasta 56 copias. Sin cuenta y sin subir tu foto.',
+    h1: 'Foto tamaño infantil: hazla en línea e imprímela gratis',
+    lead: 'La foto tamaño infantil mide 2.5 × 3 cm. Elige tu foto, acomódala y descarga una hoja lista para imprimir. También sirve para pasaporte, título u otra medida. Es gratis, no pide cuenta y tu foto se queda en tu dispositivo.',
     panel: panelFoto, texto: textoFoto, faq: FAQ_FOTO, script: js('foto'), modulo: true, llamado: true, anuncios: ['brindi', 'vuelve'], categoria: 'PhotographyApplication', grupo: 'documentos' },
 ];
