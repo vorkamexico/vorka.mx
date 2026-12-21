@@ -1262,11 +1262,11 @@ export const ARTICULOS_CAMINO = [
   // automáticas, así que no citamos sus preguntas frecuentes. No afirmamos fechas de registro de 2027 (no se habían
   // publicado), ni que la Llave MX Verificada ya esté disponible para todos, ni una edad mínima: no la encontramos.
   {
-    slug: S.llave, llamado: 'pesoBeca', actualizado: '2026-11-25', actualizadoTxt: 'noviembre de 2026',
-    titulo: 'Llave MX: cómo crearla, verificarla y recuperarla',
-    descripcion: 'Qué es Llave MX, qué datos te piden, cómo crear tu cuenta paso a paso, la diferencia entre Básica y Verificada y qué hacer si pierdes el acceso.',
-    h1: 'Llave MX: cómo crear tu cuenta, verificarla y recuperarla si pierdes el acceso',
-    lead: 'Llave MX es la cuenta con la que entras a los trámites digitales del gobierno federal, y en 2026 fue requisito para pedir las becas Benito Juárez, Jóvenes Escribiendo el Futuro y Rita Cetina. Aquí está qué es, qué datos te piden, cómo crearla, qué cambia si la verificas y qué hacer si olvidas tu contraseña o cambias de celular, con lo que dicen sus lineamientos en el Diario Oficial y la ley que la regula.',
+    slug: S.llave, llamado: 'pesoBeca', actualizado: '2026-12-21', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Llave MX: crear cuenta, iniciar sesión y recuperarla',
+    descripcion: 'Cómo crear tu Llave MX con tu CURP, iniciar sesión para la Beca Benito Juárez y otras becas, y qué hacer si olvidaste tu contraseña o cambiaste de celular.',
+    h1: 'Llave MX: cómo crear tu cuenta, iniciar sesión y recuperarla',
+    lead: 'Llave MX es tu cuenta única para los trámites digitales del gobierno y para pedir las becas Benito Juárez, Jóvenes Escribiendo el Futuro y Rita Cetina. <b>Se crea con tu CURP, un celular y un correo, y entras con tu celular o correo y tu contraseña.</b> El sitio oficial es llave.gob.mx; aquí te explicamos cómo crearla, entrar y recuperarla.',
     secciones: [
       { h2: 'Qué es Llave MX', html: p('La Ley Nacional para Eliminar Trámites Burocráticos, publicada en julio de 2025, define Llave MX como el <b>mecanismo de autenticación e identificación de las personas en medios digitales</b> (artículo 64). Dicho más fácil: es tu usuario y contraseña para los trámites del gobierno en internet. La administra la ATDT, la dependencia federal de transformación digital y telecomunicaciones, en llave.gob.mx.')
         + p('Lo que dicen sus lineamientos, publicados en el Diario Oficial el 6 de febrero de 2025:')
@@ -1303,8 +1303,15 @@ export const ARTICULOS_CAMINO = [
           ['Crea tu contraseña', 'Lee y acepta el aviso de privacidad y los términos y condiciones, y da clic en «Finalizar».'],
           ['Verifica tu celular y tu correo', 'Te llegan un SMS y un correo con un enlace. El manual dice que este paso es <b>indispensable</b> para terminar de crear tu Llave MX.'],
         ])
-        + p('Después, para entrar a cualquier plataforma que use Llave MX, escribes tu celular o tu correo y tu contraseña (artículo 11 de los lineamientos).')
         + caja('Si tu CURP no pasa', p(`Llave MX se apoya en tu CURP. Si al validarla sale un error, revisa primero que tus datos estén bien en la consulta de RENAPO; en ${a(r(S.papeles), 'papeles para tu primer empleo')} explicamos cómo consultarla e imprimirla gratis. La ley dice que si no tienes CURP, la dependencia debe ayudarte a obtenerla y no puede negarte el trámite por eso (artículo 66).`)) },
+      { h2: 'Cómo iniciar sesión con Llave MX', html: p('Para entrar a cualquier plataforma que use Llave MX escribes <b>tu celular o tu correo y tu contraseña</b> (artículo 11 de los lineamientos). Entra siempre desde el sitio de tu trámite:')
+        + ul([
+          `Tu cuenta: ${a('https://www.llave.gob.mx/', 'llave.gob.mx')}.`,
+          `Beca Benito Juárez de prepa: ${a('https://becabenitojuarez.gob.mx/', 'becabenitojuarez.gob.mx')}.`,
+          `Jóvenes Escribiendo el Futuro: ${a('https://becajovenesescribiendoelfuturo.gob.mx/', 'becajovenesescribiendoelfuturo.gob.mx')}.`,
+          `Beca Rita Cetina: ${a('https://becaritacetina.gob.mx/', 'becaritacetina.gob.mx')}; ahí entra la madre, el padre, la tutora o el tutor con su propia cuenta.`,
+        ])
+        + nota('Vorka Learn es una guía independiente: no es un sitio del gobierno y aquí nunca te pedimos tu CURP ni tu contraseña.') },
       { h2: 'Básica y Verificada: qué cambia', html: p('Los lineamientos definen dos niveles (artículos 6 a 8):')
         + tabla(['Nivel', 'Qué es'], [
           ['Llave MX Básica', 'La que obtienes al crear tu cuenta. Tu identidad se valida con tu CURP.'],
@@ -1358,11 +1365,11 @@ export const ARTICULOS_CAMINO = [
   // encontramos un comunicado federal de 2027), el registro de mujeres voluntarias en 2027, ni que el adiestramiento
   // en dos escalones de tres meses aplique en todo el país (solo lo dijo el representante de la 31 Zona Militar).
   {
-    slug: S.cartilla, llamado: 'tuEnVorkaCartilla', actualizado: '2026-11-27', actualizadoTxt: 'noviembre de 2026',
-    titulo: 'Cartilla militar: requisitos y cómo tramitarla',
-    descripcion: 'Quién tramita la cartilla del Servicio Militar en 2027, qué documentos y fotos llevar, cómo funciona el sorteo y qué hacer si eres remiso.',
-    h1: 'Cartilla del Servicio Militar: requisitos, fotos y qué pasa después del sorteo',
-    lead: 'Si cumples 18 años en 2027, te toca tramitar tu Cartilla de Identidad del Servicio Militar Nacional, y la ventanilla abre el 2 de enero. Aquí está quién la tramita, qué documentos y fotos piden, cómo es el trámite, qué significa cada bola del sorteo y qué hacer si ya pasó tu año, si estudias o si la perdiste, con lo que dicen la Ley del Servicio Militar y las páginas de la Secretaría de la Defensa Nacional.',
+    slug: S.cartilla, llamado: 'tuEnVorkaCartilla', actualizado: '2026-12-21', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cartilla militar 2027: requisitos, fechas y trámite',
+    descripcion: '¿Naciste en 2009? Tu cartilla se tramita del 2 de enero al 15 de octubre de 2027 y es gratis. Qué documentos y fotos llevar, el sorteo y los remisos.',
+    h1: 'Cartilla militar 2027: requisitos, fotos, fechas y qué pasa en el sorteo',
+    lead: 'Si naciste en 2009, en 2027 te toca tramitar tu cartilla militar: <b>del 2 de enero al 15 de octubre, gratis y en persona</b>, en la junta de reclutamiento de tu municipio. Llevas acta de nacimiento, CURP, comprobante de domicilio, comprobante de estudios y cuatro fotos. Aquí está cada requisito y qué hacer si ya se te pasó el año.',
     secciones: [
       { h2: 'Quién la tramita y cuándo', html: p('La Ley del Servicio Militar dice que el servicio de las armas se presta <b>por un año en el activo a los 18 años</b>, y después en la reserva: la primera hasta los 30 años y la segunda hasta los 40 (artículo 5). Todos los mexicanos en edad militar tienen la obligación de inscribirse en su Junta Municipal de Reclutamiento o en un consulado, en las fechas que fije la Defensa (artículo 11).')
         + p('A cada generación se le llama «clase» por su año de nacimiento. En su comunicado de noviembre de 2025, la Defensa llamó al sorteo a la Clase 2007 y a los remisos: quienes tramitaron su cartilla en 2025, el año en que cumplieron 18. Siguiendo esa lógica, en 2027 le toca a la Clase 2009.')
@@ -1373,6 +1380,7 @@ export const ARTICULOS_CAMINO = [
           ['Cita', 'No hace falta.'],
           ['Quién va', 'Tú en persona: te toman una huella dactilar, así que nadie puede hacerlo en tu lugar.'],
         ], 'Fuente: Defensa, página de alistamiento en gob.mx. Al 27 de noviembre de 2026 no encontramos un comunicado federal específico para la Clase 2009.')
+        + caja('Confirma qué día abre tu junta', p('El 2 de enero de 2027 cae en sábado, así que es posible que tu junta empiece a recibir documentos días después. Antes de ir, pregunta en tu presidencia municipal o alcaldía el día y el horario.'))
         + p('Las mujeres pueden participar de forma voluntaria. En el comunicado de 2025, la Defensa invitó a quienes quisieran hacerlo a registrarse en la instalación militar más cercana durante los primeros días de enero de 2026; para 2027 no encontramos todavía el aviso equivalente.') },
       { h2: 'Qué documentos llevar', html: p('La página de alistamiento de la Defensa pide:')
         + ul([
@@ -1422,6 +1430,7 @@ export const ARTICULOS_CAMINO = [
     ],
     faq: [
       { p: '¿Cuándo se tramita la cartilla militar en 2027?', r: 'La Defensa indica que el alistamiento es del 2 de enero al 15 de octubre de cada año, en la Junta Municipal o Alcaldía de Reclutamiento de tu domicilio o en un consulado si vives fuera. Al 27 de noviembre de 2026 no encontramos un comunicado específico para la Clase 2009.' },
+      { p: '¿Qué es la precartilla militar?', r: 'Es como mucha gente le dice a la cartilla cuando apenas te registraste y todavía no la liberas. En la página de alistamiento de la Defensa el trámite se llama Cartilla de Identidad del Servicio Militar Nacional y es el mismo que explicamos aquí.' },
       { p: '¿Qué documentos piden para la cartilla militar?', r: 'Acta de nacimiento certificada, comprobante de domicilio vigente, comprobante de tu último grado de estudios y CURP, cada uno con copia, y cuatro fotografías de 35 × 45 mm con fondo blanco y las reglas que publica la Defensa.' },
       { p: '¿Cuánto cuesta tramitar la cartilla?', r: 'Sacarla por primera vez es gratis, según la Defensa. La reposición por pérdida sí tiene costo: un pago de derechos de 301 pesos con el formato e5cinco.' },
       { p: '¿Qué significa sacar bola negra en el sorteo?', r: 'Que cumples tu servicio a disponibilidad. En el sorteo de noviembre de 2026, el ayuntamiento de Playa del Carmen explicó que quienes la sacaron no van los sábados al adiestramiento, pero deben tramitar la liberación de su cartilla en enero de 2027.' },

@@ -106,7 +106,7 @@ describe('Herramientas de Vorka Learn', () => {
       ['/learn/herramientas/reducir-peso/', 'Reducir el peso de una foto o PDF', ['pe-archivo', 'pe-meta', 'pe-reducir', 'pe-bajar'], '/assets/herramientas/peso.js'],
       ['/learn/herramientas/dividir-pdf/', 'Dividir y unir PDF', ['dp-archivo', 'dp-paginas', 'dp-dividir', 'dp-zip', 'pt-unir', 'up-archivo', 'up-lista', 'up-unir', 'up-bajar'], '/assets/herramientas/dividir-pdf.js'],
       ['/learn/herramientas/codigo-qr/', 'Generador de código QR', ['qr-url', 'qr-tel', 'qr-red', 'qr-png', 'qr-svg'], '/assets/herramientas/qr.js'],
-      ['/learn/herramientas/foto-tramites/', 'Foto para trámites', ['ft-archivo', 'ft-marco', 'ft-tam', 'ft-hoja', 'ft-copias', 'ft-pdf', 'ft-jpg', 'ft-foto'], '/assets/herramientas/foto.js'],
+      ['/learn/herramientas/foto-tramites/', 'Foto tamaño infantil: hazla en línea e imprímela gratis', ['ft-archivo', 'ft-marco', 'ft-tam', 'ft-hoja', 'ft-copias', 'ft-pdf', 'ft-jpg', 'ft-foto'], '/assets/herramientas/foto.js'],
     ];
     for (const [ruta, h1, ids, js] of casos) {
       const r = await pedir(ruta);

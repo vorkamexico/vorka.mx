@@ -299,10 +299,10 @@ describe('Vorka Learn › Finanzas personales: anuncios', () => {
     for (const ruta of RUTAS) {
       const html = await (await pedir(ruta, 'GET', e)).text();
       for (const lugar of ['intro', 'mitad', 'final']) expect(html, `${ruta} ${lugar}`).toContain(`data-lugar="${lugar}"`);
-      expect(html.match(/<ins class="adsbygoogle/g), ruta).toHaveLength(3);
+      expect(html.match(/<ins class="lr-ins"/g), ruta).toHaveLength(3);
       expect(html.indexOf('data-lugar="final"')).toBeLessThan(html.indexOf('class="lr-final"'));
     }
     const ind = await (await pedir(RUTA_FINANZAS, 'GET', e)).text();
-    expect(ind.match(/<ins class="adsbygoogle/g)).toHaveLength(1);
+    expect(ind.match(/<ins class="lr-ins"/g)).toHaveLength(1);
   });
 });

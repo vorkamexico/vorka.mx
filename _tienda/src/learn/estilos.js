@@ -313,5 +313,8 @@ ${CSS_AVANCE}
 .lr-anuncio{margin:36px 0;min-height:290px;display:grid;align-content:start;gap:6px;contain:layout}
 .lr-anuncio-t{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
 .lr-ins{display:block;min-height:250px;width:100%}
+.gu-lista a{overflow-wrap:anywhere}
+/* Google avisa cuando no tuvo anuncio que mostrar: el espacio se cierra para no dejar un hueco */
+.lr-anuncio:has(.lr-ins[data-ad-status="unfilled"]){display:none}
 @media (prefers-reduced-motion: reduce){.gu-card,.lr-subir,.lr-toc-fl{transition:none}.gu-card:hover{transform:none}}
 </style>`;

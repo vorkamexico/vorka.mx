@@ -10,6 +10,8 @@ export const RUTA_ACERCA = '/learn/acerca/';
 export const RUTA_FEED = '/learn/feed.xml';
 
 // Contenido: párrafo, lista, pasos numerados, tabla, nota, caja de dato/consejo y ligas
+// Entrada de una guía: texto escapado que solo deja pasar <b> (varias guías resaltan ahí su respuesta)
+export const entrada = t => esc(t).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
 export const p = t => `<p>${t}</p>`;
 export const ul = l => `<ul class="gu-lista">${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
 export const ol = l => `<ol class="gu-pasos">${l.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol>`;
