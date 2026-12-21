@@ -49,7 +49,7 @@ const TEMAS = [
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no presenta declaraciones ni hace facturas/, /no da asesoría financiera ni fiscal/] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 26,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 27,
     oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/learn/camino/como-elegir-carrera/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
@@ -63,7 +63,7 @@ const TEMAS = [
       'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
       'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/', 'como-hablar-en-publico-sin-nervios': '/voluntariado/',
       'como-pedir-aumento-de-sueldo': '/tienda/clara/', 'como-manejar-el-estres-academico': '/learn/camino/como-estudiar-para-un-examen/',
-      'como-organizar-mi-tiempo': '/learn/camino/como-estudiar-para-un-examen/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/' },
+      'como-organizar-mi-tiempo': '/learn/camino/como-estudiar-para-un-examen/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'como-calcular-mi-finiquito': '/tienda/clara/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/tienda/simuladores/': [/no son el examen oficial/, /no aseguran tu lugar/],
@@ -469,5 +469,33 @@ describe('Vorka Learn › Elegir tu camino: la guía de cómo dormir mejor', () 
   it('no da diagnósticos ni receta medicamentos, y lo que es consejo nuestro se dice como consejo', () => {
     expect(t).toContain('No te automediques');
     expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: la guía de cómo calcular mi finiquito', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'como-calcular-mi-finiquito');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('trae las tablas por tiempo trabajado, el ejemplo marcado de Valeria, la lista antes de firmar y la carta', () => {
+    expect(x.titulo.length).toBeLessThanOrEqual(60);
+    expect(x.descripcion.length).toBeLessThanOrEqual(155);
+    expect(t).toContain('Ejemplo propio de Vorka Learn, con cifras inventadas');
+    for (const d of ['3 meses (91 días)', '1 año justo', '30 de junio']) expect(t).toContain(`<th scope="row">${d}</th>`);
+    expect(t).toContain('<b>$5,698.63</b>');
+    expect(t).toContain('Antes de firmar');
+    expect(t).toContain('Carta de renuncia');
+  });
+  it('cita la Ley Federal del Trabajo y la PROFEDET tal como lo dicen', () => {
+    expect(t).toContain('<b>tres meses de salario</b>');
+    expect(t).toContain('<b>15 años o más</b>');
+    expect(t).toContain('<b>12 días</b>');
+    expect(t).toContain('<b>un año</b>');
+    expect(t).toContain('<b>dos meses</b>');
+    expect(t).toContain('<b>tres días</b>');
+    expect(t).toContain('800 717 2942');
+    expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf', 'https://www.gob.mx/profedet/articulos/conoce-tus-derechos-en-caso-de-renuncia-o-despido']));
+  });
+  it('dice qué es consejo nuestro y que no sustituye asesoría', () => {
+    expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(2);
+    expect(t).toContain('no sustituye la asesoría');
   });
 });

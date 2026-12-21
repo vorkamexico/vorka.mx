@@ -76,6 +76,10 @@
 //    hábitos de sueño y apnea del sueño; IMSS, infografía de higiene del sueño y boletín 131/2025; FDA sobre la cafeína;
 //    Drake y colegas, 2013, y Scullin y colegas, 2018, en PubMed; Línea de la Vida) se revisó el 20 de diciembre de 2026.
 //    El plan por días, la cuenta de la hora de dormir, la rutina y las reglas son consejo nuestro y la guía lo dice. No da diagnósticos.
+//    La de cómo calcular mi finiquito (Ley Federal del Trabajo vigente, reforma DOF 14-05-2026: artículos 33, 39, 47 a 53,
+//    76, 79, 80, 84, 87, 89, 132, 162, 486, 516, 518, 521 y 684-B; Ley del ISR, artículo 93, fracciones XIII y XIV; PROFEDET,
+//    derechos en caso de renuncia o despido, 2 de octubre de 2024) se revisó el 21 de diciembre de 2026. Las tablas con $400
+//    diarios, el ejemplo de Valeria, el orden de pasos, la carta y el aviso de una o dos semanas son consejo nuestro.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -242,10 +246,14 @@ const F = {
   fdaCafeina: { nombre: 'FDA, Administración de Alimentos y Medicamentos de Estados Unidos: Spilling the Beans: How Much Caffeine is Too Much? (vigente al 28 de agosto de 2024)', url: 'https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much' },
   drakeCafeina: { nombre: 'Drake, Roehrs, Shambroom y Roth: Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed, Journal of Clinical Sleep Medicine (2013), en PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/24235903/' },
   scullinLista: { nombre: 'Scullin, Krueger, Ballard, Pruett y Bliwise: The effects of bedtime writing on difficulty falling asleep, Journal of Experimental Psychology: General (2018), en PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/29058942/' },
+  // Cómo calcular mi finiquito (revisadas el 21 de diciembre de 2026)
+  lftFiniquito: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 33, 39, 47 a 53, 76, 79, 80, 84, 87, 89, 132, 162, 486, 516, 518, 521 y 684-B), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+  profedetFiniquito: { nombre: 'PROFEDET: Conoce tus derechos en caso de renuncia o despido injustificado (2 de octubre de 2024)', url: 'https://www.gob.mx/profedet/articulos/conoce-tus-derechos-en-caso-de-renuncia-o-despido' },
+  lisrFiniquito: { nombre: 'Ley del Impuesto sobre la Renta, texto vigente (última reforma DOF 13-11-2026; artículo 93, fracciones XIII y XIV), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', finiquito: 'como-calcular-mi-finiquito' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -416,6 +424,12 @@ const LLAMADO = {
     texto: 'Ahora haz que rindan: las dos técnicas de estudio con más evidencia y cómo repartir un tema en varios días.',
     href: r(S.estudiar), boton: 'Lee: cómo estudiar para un examen' }),
   // Dormir mejor: la siguiente guía es la de meter tus horas de sueño en un horario semanal que sí se cumple
+  claraFiniquito: llamadoProducto({ etiqueta: 'Haz que tu finiquito te alcance con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Tu finiquito tiene que durarte hasta el siguiente trabajo?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['El resumen de tu mes, para ver cuánto te dura lo que tienes.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   dormirTiempo: llamadoGuia({ titulo: '¿Ya sabes a qué hora te vas a dormir?',
     texto: 'Ahora acomoda lo demás alrededor: cuenta tus horas libres y arma en 30 minutos un horario semanal para estudiar, trabajar y descansar.',
     href: r(S.tiempo), boton: 'Lee: cómo organizar mi tiempo' }),
@@ -2796,6 +2810,136 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.cdcSueno, F.imssSueno, F.imssDormir, F.nhlbiHabitos, F.nhlbiInsomnio, F.medlineHabitos, F.medlineApnea, F.fdaCafeina, F.drakeCafeina, F.scullinLista, F.nindsSueno, F.lineaVida],
     relacionadas: [S.estres, S.tiempo, S.estudiar],
+  },  // =============== 27. Cómo calcular mi finiquito (siguiente: Clara, para que el finiquito alcance) ===============
+  // Revisada el 21 de diciembre de 2026: Ley Federal del Trabajo vigente (reforma DOF 14-05-2026): artículos 33 (renuncia
+  // de derechos nula; convenio o liquidación por escrito y ratificado), 39 (prórroga del contrato si subsiste la materia),
+  // 47 (aviso de rescisión; sin aviso se presume despido injustificado), 48 (reinstalación o tres meses; salarios vencidos
+  // hasta 12 meses), 49 y 50 (veinte días por año cuando no hay reinstalación), 52 (separación por causa del patrón),
+  // 53 (terminación), 76, 79 y 80 (vacaciones, proporcional si no se cumple el año, prima de 25 %), 84 y 89 (salario
+  // integrado para indemnizaciones; mensual entre 30), 87 (aguinaldo proporcional), 132, fracción VIII (constancia de
+  // servicios en tres días), 162 (prima de antigüedad: 12 días por año; por renuncia, solo con 15 años), 486 (tope del
+  // doble del mínimo), 516 y 518 (prescripción: un año; dos meses si te separan), 521 y 684-B (conciliación obligatoria);
+  // Ley del ISR vigente (reforma DOF 13-11-2026), artículo 93, fracciones XIII y XIV, y PROFEDET, «Conoce tus derechos en
+  // caso de renuncia o despido injustificado» (2 de octubre de 2024). Valeria y las tablas con $400 diarios son ejemplos
+  // inventados; el factor de salario integrado (1.0493) usa solo las prestaciones mínimas de ley y se dice así.
+  {
+    slug: S.finiquito, llamado: 'claraFiniquito', actualizado: '2026-12-21', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo calcular mi finiquito: cuánto te toca si renuncias',
+    descripcion: 'Calcula tu finiquito por renuncia con tablas de 3 meses a 3 años, revisa qué te toca si te despiden y qué checar antes de firmar.',
+    h1: 'Cómo calcular mi finiquito: cuánto te toca si renuncias o te despiden, y qué revisar antes de firmar',
+    lead: 'Si renuncias, tu finiquito es la suma de <b>lo que te deben de días trabajados, tu aguinaldo proporcional y tus vacaciones con su prima vacacional</b>. No incluye indemnización: esa solo te toca si te despiden sin causa. Abajo tienes la fórmula, tablas con cifras ya calculadas, un ejemplo completo y lo que debes revisar antes de firmar.',
+    secciones: [
+      { h2: '¿Cómo calcular mi finiquito?', html: caja('Lo esencial', ul([
+          'Si renuncias te toca: <b>días trabajados sin pagar + aguinaldo proporcional + vacaciones pendientes + 25 % de prima vacacional</b>.',
+          'Si te despiden sin causa, además te toca una indemnización de <b>tres meses de salario</b> y la prima de antigüedad (Ley Federal del Trabajo, artículos 48 y 162).',
+          'Pide el desglose por escrito y <b>no firmes nada en blanco</b>: renunciar a tu salario o a tus prestaciones no vale aunque lo firmes (artículo 33).',
+          'Si no te pagan, tienes <b>un año</b> para reclamar; si te despidieron, solo <b>dos meses</b> (artículos 516 y 518). La PROFEDET te asesora gratis.',
+        ]))
+        + p('Para sacar la cuenta necesitas tres datos de tu contrato o tu recibo de nómina. Este orden es consejo nuestro:')
+        + ol([
+          ['Tu salario diario', 'Si te pagan por mes, divide tu sueldo bruto entre 30; si te pagan por semana, entre 7 (artículo 89). Con $12,000 al mes, tu salario diario es <b>$400</b>.'],
+          ['Tus fechas', 'Fecha en que entraste, fecha de tu último día y hasta qué día te pagaron la última nómina.'],
+          ['Tus vacaciones', 'Cuántos días de vacaciones tomaste en tu año de servicio actual.'],
+          ['Suma cada concepto', 'Con las fórmulas de la tabla de abajo.'],
+          ['Compara con lo que te ofrecen', 'Si la diferencia es grande, pide que te expliquen cada renglón antes de firmar.'],
+        ]) },
+
+      { h2: '¿Qué incluye el finiquito por renuncia voluntaria?', html: p('Según la PROFEDET, si renuncias te corresponden las partes proporcionales de aguinaldo, vacaciones y prima vacacional, y las prestaciones de tu contrato. Así se calcula cada una:')
+        + tabla(['Concepto', 'Fórmula', 'Qué dice la ley'], [
+          ['Días trabajados sin pagar', 'Días pendientes × salario diario', 'Tu salario ya ganado no se puede renunciar (artículo 33).'],
+          ['Aguinaldo proporcional', 'Salario diario × 15 × días trabajados en el año ÷ 365', 'Mínimo 15 días por año; si no completas el año, te toca la parte proporcional (artículo 87).'],
+          ['Vacaciones', 'Días de vacaciones de tu año × días desde tu último aniversario ÷ 365 × salario diario', 'Si la relación termina antes de cumplir el año, te toca un pago proporcional (artículo 79). El primer año son <b>12 días</b> y suben 2 por año hasta 20 (artículo 76).'],
+          ['Prima vacacional', '25 % de lo que te toca por vacaciones', 'Mínimo 25 % sobre el salario de tus vacaciones (artículo 80).'],
+          ['Prima de antigüedad', '12 días de salario por año trabajado', 'Por renuncia, solo si llevas <b>15 años o más</b> (artículo 162).'],
+          ['Prestaciones de tu contrato', 'Lo que diga tu contrato', 'Por ejemplo, más días de aguinaldo o un bono que ya ganaste.'],
+        ], 'Ley Federal del Trabajo, texto vigente con reforma del DOF del 14 de mayo de 2026, y PROFEDET.')
+        + p('Si tu contrato te da más que la ley (por ejemplo, 30 días de aguinaldo), usa la cifra de tu contrato. La ley marca el mínimo.')
+        + p('Sobre la prima vacacional cuando no cumpliste el año, la ley no dice cómo calcularla. Lo usual es aplicar el mismo 25 % a tus vacaciones proporcionales, y así lo hicimos en las tablas.') },
+
+      { h2: '¿Cuánto me toca de finiquito si renuncio a los 3 meses, 6 meses o 1 año?', html: p('Estas tablas están calculadas con un salario de <b>$400 diarios</b> ($12,000 al mes) y suponen que no tomaste vacaciones en ese año de servicio. Para tu caso, divide tu salario diario entre 400 y multiplica por la cifra de la tabla: si ganas $300 diarios, multiplica por 0.75.')
+        + tabla(['Tiempo en el trabajo', 'Días de vacaciones', 'Vacaciones', 'Prima vacacional', 'Total'], [
+          ['3 meses (91 días)', '2.99', '$1,196.71', '$299.18', '<b>$1,495.89</b>'],
+          ['6 meses (182 días)', '5.98', '$2,393.42', '$598.36', '<b>$2,991.78</b>'],
+          ['9 meses (273 días)', '8.98', '$3,590.14', '$897.53', '<b>$4,487.67</b>'],
+          ['1 año justo', '12', '$4,800.00', '$1,200.00', '<b>$6,000.00</b>'],
+          ['2 años justos', '14', '$5,600.00', '$1,400.00', '<b>$7,000.00</b>'],
+          ['3 años justos', '16', '$6,400.00', '$1,600.00', '<b>$8,000.00</b>'],
+        ], 'Vacaciones y prima vacacional con $400 diarios. En 2, 3 o más años supone que ya tomaste las vacaciones de los años anteriores.')
+        + p('A eso súmale el <b>aguinaldo proporcional</b>, que se cuenta por año de calendario, del 1 de enero a tu último día (si entraste este año, desde tu fecha de ingreso):')
+        + tabla(['Si tu último día es…', 'Días en el año', 'Aguinaldo proporcional con $400 diarios'], [
+          ['31 de enero', '31', '$509.59'],
+          ['31 de marzo', '90', '$1,479.45'],
+          ['30 de junio', '181', '$2,975.34'],
+          ['30 de septiembre', '273', '$4,487.67'],
+          ['30 de noviembre', '334', '$5,490.41'],
+        ], 'Con 15 días de aguinaldo, el mínimo de ley. Si ya te pagaron el aguinaldo de diciembre y renuncias en enero, solo cuentan los días del año nuevo.')
+        + p('Y al final, los días que trabajaste y todavía no te pagan.') },
+
+      { h2: 'Ejemplo: cómo calcular el finiquito paso a paso', html: ejemplo('Valeria tiene 20 años y es cajera. Gana $12,000 al mes. Entró el 1 de agosto de 2026 y su último día es el viernes 5 de febrero de 2027. Le pagaron hasta el 31 de enero, ya recibió su aguinaldo de 2026 y no ha tomado vacaciones. ¿Cuánto es su finiquito?', ol([
+          ['Salario diario', '$12,000 ÷ 30 = <b>$400</b>.'],
+          ['Días sin pagar', 'Del 1 al 5 de febrero: 5 × $400 = <b>$2,000.00</b>.'],
+          ['Aguinaldo 2027', 'Del 1 de enero al 5 de febrero son 36 días: $400 × 15 × 36 ÷ 365 = <b>$591.78</b>.'],
+          ['Vacaciones', 'Del 1 de agosto al 5 de febrero son 189 días: 12 × 189 ÷ 365 = 6.21 días × $400 = <b>$2,485.48</b>.'],
+          ['Prima vacacional', '25 % de $2,485.48 = <b>$621.37</b>.'],
+          ['Total bruto', '$2,000.00 + $591.78 + $2,485.48 + $621.37 = <b>$5,698.63</b>, antes de impuestos.'],
+        ]))
+        + p('Al finiquito le pueden retener ISR. La Ley del ISR exenta una parte del aguinaldo y de la prima vacacional (artículo 93, fracción XIV) y una parte de las indemnizaciones y la prima de antigüedad (fracción XIII). Si ves una retención, pide que te la muestren en el recibo.') },
+
+      { h2: '¿Finiquito y liquidación es lo mismo?', html: p('No. El <b>finiquito</b> te toca siempre que termina tu trabajo, por la razón que sea. La <b>liquidación</b> es el finiquito más una indemnización, y te toca cuando te despiden sin una causa justificada.')
+        + tabla(['Cómo terminó', 'Qué te toca', 'Base legal'], [
+          ['Renunciaste', 'Finiquito: días pendientes, aguinaldo, vacaciones y prima vacacional. Prima de antigüedad solo con 15 años o más.', 'Artículos 79, 80, 87 y 162'],
+          ['Se acabó tu contrato por tiempo determinado', 'Finiquito. Si al vencer el contrato el trabajo sigue existiendo, la relación se prorroga mientras dure.', 'Artículos 39 y 53'],
+          ['Te despidieron sin causa o sin darte el aviso por escrito', 'Finiquito + <b>tres meses de salario</b> + prima de antigüedad de 12 días por año, o que te regresen a tu puesto. Si vas a juicio y el patrón no prueba la causa, también salarios vencidos de hasta 12 meses.', 'Artículos 47, 48 y 162'],
+          ['El patrón no te regresa al puesto en los casos de la ley, o tú te vas por una falta grave del patrón', 'Además, <b>20 días de salario por año</b> trabajado si tu contrato es por tiempo indeterminado.', 'Artículos 49, 50 y 52'],
+        ], 'Ley Federal del Trabajo vigente.')
+        + p('El despido debe darse con un aviso por escrito que diga la causa. Si no te lo dan, la ley presume que el despido fue injustificado (artículo 47).')
+        + p('Las indemnizaciones se calculan con tu <b>salario integrado</b>: tu salario diario más la parte proporcional de prestaciones como aguinaldo y prima vacacional (artículos 84 y 89). Con solo lo mínimo de ley en el primer año, el factor es 1.0493.')
+        + ejemplo('Si a Valeria la hubieran despedido sin causa el mismo día, ¿cuánto sería la indemnización de tres meses?', ul([
+            'Salario integrado: $400 × 1.0493 = <b>$419.72</b>.',
+            'Tres meses: 90 × $419.72 = <b>$37,774.80</b>, aparte de su finiquito de $5,698.63.',
+            'Además puede reclamar la prima de antigüedad y, por tener menos de un año, el patrón puede no reinstalarla pagando lo del artículo 50. Cuánto le toca por menos de un año de antigüedad, confírmalo con la PROFEDET.',
+          ])) },
+
+      { h2: '¿Qué revisar antes de firmar el finiquito?', html: caja('Antes de firmar', ul([
+          '¿El documento dice <b>renuncia voluntaria</b> si renunciaste, o <b>despido</b> si te despidieron? Si te despidieron y te piden firmar una renuncia, no la firmes sin asesorarte.',
+          '¿Viene el <b>desglose</b> de cada concepto con su cifra y su fórmula?',
+          '¿Usaron tu salario correcto y tu fecha de ingreso real?',
+          '¿Están tus vacaciones de años anteriores que no tomaste?',
+          '¿La cifra del cheque o la transferencia es la misma del papel?',
+          '¿Te dieron copia de lo que firmaste?',
+        ]))
+        + p('Nunca firmes hojas en blanco. Si firmas un papel que dice que renuncias a tu salario, tus indemnizaciones o tus prestaciones, esa parte es nula. Un convenio de terminación es válido cuando es por escrito, explica los hechos y los derechos que incluye, y se ratifica ante el Centro de Conciliación o el Tribunal (artículo 33).')
+        + p('Pide también tu <b>constancia de servicios</b>: el patrón debe dártela por escrito dentro de los <b>tres días</b> siguientes a que te vayas, si la pides (artículo 132, fracción VIII). Te sirve para tu siguiente trabajo.') },
+
+      { h2: 'Carta de renuncia voluntaria: ejemplo para copiar', html: p('No encontramos en la Ley Federal del Trabajo un plazo de aviso obligatorio para renunciar. Avisar con una o dos semanas es consejo nuestro: cuida tu recomendación y te da tiempo de pedir tu finiquito. Imprime dos copias y pide que te firmen de recibido la tuya.')
+        + caja('Carta de renuncia', [
+          '[Ciudad], a [fecha].',
+          '[Nombre de la empresa]<br>At’n: [nombre de tu jefe o de Recursos Humanos]',
+          'Por medio de la presente, yo, [tu nombre completo], con el puesto de [puesto], presento mi renuncia voluntaria a partir del [fecha de tu último día].',
+          'Solicito que en esa fecha se me pague el finiquito que me corresponde por ley, con el desglose por escrito, y se me entregue la constancia de servicios.',
+          'Agradezco la oportunidad de trabajar en [empresa].',
+          'Atentamente,<br>[Firma]<br>[Nombre completo]',
+        ].map(p).join(''))
+        + p('Más modelos en ' + a(r(S.correo), 'la guía del correo formal') + '.') },
+
+      { h2: '¿Qué hago si no me pagan mi finiquito?', html: ol([
+          ['Pídelo por escrito', 'Manda un correo a Recursos Humanos con tu fecha de salida, lo que calculaste y una fecha para el pago. Guarda tus recibos de nómina, tu contrato y tus mensajes.'],
+          ['Llama a la PROFEDET', 'Te asesora, concilia y representa gratis: <b>800 717 2942</b> y <b>800 911 7877</b>. Lleva identificación, nombre y domicilio de la empresa y tus recibos.'],
+          ['Ve al Centro de Conciliación', 'Antes de demandar, la ley pide pasar por el Centro de Conciliación (artículo 684-B). Presentar la solicitud detiene el plazo para reclamar (artículos 518 y 521).'],
+          ['Cuida tus plazos', 'Si renunciaste, tienes <b>un año</b> desde que debieron pagarte (artículo 516). Si te despidieron, <b>dos meses</b> desde el día siguiente al despido (artículo 518).'],
+        ])
+        + nota('Esta guía es informativa y no sustituye la asesoría de la PROFEDET o de una abogada o abogado laboral para tu caso.') },
+    ],
+    faq: [
+      { p: '¿Cuánto me toca de finiquito si renuncio?', r: 'Los días trabajados que no te han pagado, tu aguinaldo proporcional, tus vacaciones pendientes y una prima vacacional de al menos 25 % sobre ellas. La prima de antigüedad solo te toca por renuncia si llevas 15 años o más. Por renuncia no hay indemnización.' },
+      { p: '¿Cuánto me toca de finiquito por 1 año si renuncio?', r: 'Con $400 diarios y sin haber tomado vacaciones: 12 días de vacaciones ($4,800) más 25 % de prima vacacional ($1,200), o sea $6,000, más el aguinaldo proporcional del año y los días que te deban.' },
+      { p: '¿Finiquito y liquidación es lo mismo?', r: 'No. El finiquito te toca siempre que termina tu trabajo. La liquidación es el finiquito más una indemnización de tres meses de salario y la prima de antigüedad, y te toca si te despiden sin causa justificada.' },
+      { p: '¿Me toca finiquito si renuncio sin avisar?', r: 'Sí. El finiquito es dinero que ya ganaste y no se pierde por la forma de renunciar. No encontramos en la Ley Federal del Trabajo un plazo de aviso obligatorio; avisar con tiempo es buena práctica.' },
+      { p: '¿Cuánto tiempo tienen para pagarme el finiquito?', r: 'La ley no marca un día exacto. Pídelo por escrito para tu último día. Si no te pagan, tienes un año para reclamarlo, o dos meses si te despidieron; la PROFEDET te asesora gratis.' },
+      { p: '¿Me pueden obligar a firmar la renuncia si me despidieron?', r: 'No firmes una renuncia si te despidieron: eso puede hacerte perder la indemnización. Pide el aviso de despido por escrito y busca a la PROFEDET. Recuerda que si te despidieron tienes solo dos meses para reclamar.' },
+    ],
+    fuentes: [F.lftFiniquito, F.profedetFiniquito, F.lisrFiniquito],
+    relacionadas: [S.aumento, S.vacaciones, S.entrevista],
   },
 ];
 
