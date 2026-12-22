@@ -113,6 +113,11 @@ const F = {
   lacp: { nombre: 'Ley de Ahorro y Crédito Popular (artículo 105, Fondo de Protección de las Sociedades Financieras Populares; última reforma DOF 14-11-2025)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LACP.pdf' },
   dofUdi: { nombre: 'Diario Oficial de la Federación: indicadores, valor de la UDI al 18 de diciembre de 2026 (8.985071 pesos)', url: 'https://dof.gob.mx/indicadores.php' },
   cetesAprende: { nombre: 'Gobierno de México (SHCP y Nacional Financiera): Aprende a invertir en cetesdirecto', url: 'https://www.gob.mx/cms/uploads/attachment/file/755268/Aprende_a_Invertir_cetesdirecto.pdf' },
+  // Cetes Directo (revisadas el 22 de diciembre de 2026): FAQ oficial de cetesdirecto (Nafin), LIF 2027, LISR y Banxico
+  cetesFaq: { nombre: 'cetesdirecto (Nacional Financiera): Preguntas frecuentes (requisitos, Contrato Exprés, horarios, retiros, reinversión y beneficiarios)', url: 'https://www.cetesdirecto.com/sites/portal/preguntasFrecuentes.cetesdirecto' },
+  lif2027: { nombre: 'Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2027 (artículo 24, tasa de retención anual de 0.68 %; DOF 13-11-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LIF_2027.pdf' },
+  lisrIntereses: { nombre: 'Ley del Impuesto sobre la Renta (artículos 54 y 135, retención sobre el capital que genera intereses y pago definitivo hasta 100 mil pesos)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf' },
+  banxicoSubastas: { nombre: 'Banco de México: Valores gubernamentales, resultados de las subastas primarias (tasas de los Cetes de cada semana)', url: 'https://www.banxico.org.mx/mercados/valores-gubernamentales-secto.html' },
 };
 
 // ---------- piezas ----------
@@ -120,7 +125,7 @@ const F = {
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
 <p class="gu-ej-p">${titulo}</p>${html}</div>`;
 const r = slug => `${RUTA_FINANZAS}${slug}/`;
-const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal', fraude: 'fraude-por-whatsapp', buro: 'como-saber-si-estoy-en-buro-de-credito', nomina: 'cuanto-me-descuentan-de-isr', fondo: 'fondo-de-emergencia' };
+const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal', fraude: 'fraude-por-whatsapp', buro: 'como-saber-si-estoy-en-buro-de-credito', nomina: 'cuanto-me-descuentan-de-isr', fondo: 'fondo-de-emergencia', cetes: 'como-invertir-en-cetes' };
 
 // Llamados finales (uno por artículo). Cuentas se describe con lo que de verdad hace (src/cuentas.js y /legal/cuentas/).
 const final = (etiqueta, t, d, href, boton) => `<aside class="lr-final" aria-label="${esc(etiqueta)}"><p><b class="lr-final-t">${t}</b>${d}</p>
@@ -192,6 +197,14 @@ const LLAMADO = {
     puntos: ['El resumen de tu mes, para saber cuánto gastas de verdad y calcular tu fondo con ese número.', 'Con Clara Pro: metas de ahorro con fecha, para seguir cada escalón de tu fondo; pruébalo 7 días sin poner tarjeta.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago para no generar intereses.'],
     nota: 'Clara no es un banco, no guarda ni mueve tu dinero, no se conecta a tus cuentas y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
+  // Clara para apartar lo que vas a invertir: el resumen del mes y las metas con fecha (Clara Pro) dicen cuánto puedes mandar
+  // a Cetes cada quincena (mismos datos de la ficha que «clara»; Clara no invierte, no compra Cetes ni mueve dinero)
+  claraCetes: llamadoProducto({ etiqueta: 'Aparta lo que vas a invertir con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Quieres saber cuánto puedes mandar a Cetes cada quincena?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['El resumen de tu mes, para ver cuánto te sobra de verdad y cuánto puedes invertir.', 'Con Clara Pro: metas de ahorro con fecha, para seguir lo que vas juntando; pruébalo 7 días sin poner tarjeta.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago para no generar intereses.'],
+    nota: 'Clara no es un banco, no invierte por ti, no compra Cetes, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   // Cuentas no tiene que ver con tarjetas: el siguiente paso útil es la guía de deudas
   deudas: llamadoGuia({ titulo: '¿Ya traes un saldo que no alcanzas a liquidar?',
     texto: 'Si tu tarjeta ya se volvió una deuda, te explicamos cómo ordenarla, negociar con tu banco y cuidar tu historial, paso a paso.',
@@ -208,6 +221,126 @@ const LLAMADO = {
 
 // ---------- los artículos ----------
 export const ARTICULOS_FINANZAS = [
+  // =============== 13. Cómo invertir en Cetes Directo paso a paso (guía; Clara) ===============
+  // Revisada el 22 de diciembre de 2026: preguntas frecuentes de cetesdirecto (requisitos: mayor de 18, INE, CURP, RFC y
+  // CLABE de una cuenta a tu nombre; horario de apertura 9 a 18 h; Contrato Exprés de 3,000 UDIS al mes y migración con
+  // e.firma o en Banco del Bienestar; sin comisiones, aunque tu banco puede cobrar el SPEI; SPEI y retiros antes de las 13 h
+  // se aplican el mismo día hábil; reinversión automática a Cetes de 28 días; beneficiarios en el Anexo A; Ahorro Recurrente
+  // con mínimo de 300 pesos y plazo de 90 días; cuentas para menores en modalidad exprés; teléfono (55) 5000-7999), guía
+  // oficial «Aprende a invertir en cetesdirecto» (SHCP y Nafin: desde 100 pesos, valor nominal de 10 pesos por Cete, plazos
+  // de 28 días a 30 años, venta anticipada a precio de mercado), LIF 2027 art. 24 (retención anual de 0.68 % sobre el
+  // capital), LISR arts. 54 y 135 (retención como pago provisional; definitiva si solo tienes intereses y no pasan de
+  // 100 mil pesos), valor de la UDI del DOF al 18-12-2026 y la página de Banxico con los resultados de las subastas.
+  // Sin tasas «actuales»: el ejemplo usa una tasa inventada y dice dónde ver la de la semana. La fórmula del rendimiento
+  // (días ÷ 360) y la de la retención (días ÷ 365) se presentan como aproximación. La tabla de plazos según la meta, el
+  // orden frente a las deudas y la lista de errores son consejo nuestro y se dicen así.
+  {
+    slug: S.cetes, llamado: 'claraCetes', actualizado: '2026-12-22', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo invertir en Cetes Directo paso a paso desde 100 pesos',
+    descripcion: 'Abre tu cuenta en Cetes Directo, calcula cuánto ganas con tu dinero, elige el plazo correcto y aprende a retirarlo sin perder intereses.',
+    h1: 'Cómo invertir en Cetes Directo paso a paso: requisitos, cuánto ganas y cómo retirar tu dinero',
+    lead: 'Para invertir en Cetes abres gratis una cuenta en cetesdirecto, el programa del Gobierno de México, con tu INE, CURP, RFC y una cuenta bancaria a tu nombre. Puedes empezar con <b>100 pesos</b>, no te cobran comisiones y tu dinero regresa a tu cuenta con intereses cuando vence el plazo. Aquí lo abres paso a paso, calculas cuánto ganas con tus números y eliges el plazo según para qué es ese dinero.',
+    secciones: [
+      { h2: '¿Qué son los Cetes y es seguro invertir en Cetes Directo?', html: caja('Lo esencial', ul([
+          'Los Cetes son <b>deuda del Gobierno Federal</b>: le prestas tu dinero por 28 días, 91 días, seis meses o un año y al final te lo regresa con intereses.',
+          'En cetesdirecto inviertes <b>desde 100 pesos</b>, sin comisiones por abrir la cuenta, invertir ni retirar.',
+          'Si esperas a que venza, recibes tu dinero completo más la ganancia. <b>Venderlo antes</b> puede salir en menos de lo que pagaste.',
+          'Solo abre tu cuenta en <b>cetesdirecto.com</b> o en su app oficial. Nadie necesita «invertir por ti».',
+        ]))
+        + p('Cetes quiere decir Certificados de la Tesorería de la Federación. La guía oficial de Hacienda y Nacional Financiera explica que se compran <b>a descuento</b>: cada Cete vale 10 pesos al vencer y tú lo compras un poco más barato. Esa diferencia es tu ganancia.')
+        + p('Cetesdirecto existe desde 2010 para que cualquier persona compre deuda del gobierno sin pasar por un banco o casa de bolsa. Lo opera Nacional Financiera, lo supervisa la CNBV y los títulos quedan en una cuenta a tu nombre. Su riesgo de que no te paguen es muy bajo, porque el emisor es el propio gobierno.')
+        + p(`Lo que sí cambia es la <b>tasa</b>: Banco de México la fija en una subasta cada semana. Si alguien te promete un rendimiento fijo y alto «en Cetes» por WhatsApp o redes, desconfía y lee ${a(r(S.fraude), 'cómo detectar un fraude por WhatsApp')}.`) },
+
+      { h2: '¿Qué requisitos piden para abrir una cuenta en Cetes Directo?', html: p('Según las preguntas frecuentes de cetesdirecto, ten esto a la mano antes de empezar:')
+        + ul([
+          'Ser de nacionalidad mexicana y <b>mayor de 18 años</b>. Si eres extranjero, necesitas residencia en México y tu documento migratorio.',
+          'Tu <b>INE</b> vigente.',
+          'Tu <b>CURP</b>.',
+          'Tu <b>RFC</b>.',
+          'La <b>CLABE de una cuenta bancaria a tu nombre</b> en México (18 dígitos). Ahí te depositan cuando retiras.',
+          'Un correo y un celular que sí revises.',
+        ])
+        + p(`La cuenta se abre en línea de <b>9:00 a 18:00 horas</b>. Si no tienes RFC, lo sacas gratis con tu CURP en el SAT; te explicamos cómo en ${a('/learn/negocio/como-darse-de-alta-en-el-sat-por-primera-vez/', 'darte de alta en el SAT por primera vez')}. Si tu INE ya venció, renuévala antes, porque la plataforma te la pide.`) },
+
+      { h2: 'Cómo invertir en Cetes Directo paso a paso', html: ol([
+          ['Abre tu cuenta', 'Entra a cetesdirecto.com o a la app oficial y toca «Abre tu cuenta». Crea tu usuario y contraseña con tu nombre completo, correo y teléfono.'],
+          ['Completa tus datos y firma', 'Captura tu domicilio y la CLABE de tu cuenta bancaria. Al firmar el contrato quedas en el <b>Contrato Exprés</b>, que te deja invertir hasta 3,000 UDIS al mes.'],
+          ['Pon a tus beneficiarios', 'Se registran en el Anexo A del contrato, con el porcentaje de cada uno. Si te pasa algo, tu inversión pasa a sus cuentas. Cambiarlos después es un trámite presencial, así que hazlo bien desde el inicio.'],
+          ['Manda tu dinero', 'Transfiere por SPEI desde tu banco a la cuenta de depósito que te indica la plataforma. Si llega antes de las 13:00 de un día hábil, se refleja ese mismo día como inversión líquida.'],
+          ['Compra tus Cetes', 'Elige el instrumento (por ejemplo, Cetes a 28 días) y el monto. Como cada Cete vale 10 pesos, lo que no completa un título se queda como inversión líquida.'],
+          ['Decide qué pasa al vencer', 'Puedes activar la <b>reinversión automática</b>, que pasa tu dinero a Cetes de 28 días, o pedir que se quede en BONDDIA o que se retire a tu cuenta.'],
+        ])
+        + p('Si quieres invertir cada quincena sin acordarte, cetesdirecto tiene <b>Ahorro Recurrente</b>: un cargo automático a tu cuenta bancaria. Según sus preguntas frecuentes, desde 2024 el cargo mínimo es de 300 pesos y el plazo mínimo, de 90 días.') },
+
+      { h2: '¿Cuánto se gana en Cetes? Calcula con tus números', html: p('La tasa de los Cetes es <b>anual</b>, aunque inviertas solo 28 días. Por eso la ganancia de un mes se ve chiquita. La cuenta aproximada es esta:')
+        + ul([
+          '<b>Ganancia antes de impuestos</b> = lo que inviertes × tasa anual × días ÷ 360.',
+          '<b>ISR que te retienen</b> = lo que inviertes × 0.68 % × días ÷ 365. En 2027 se cobra sobre lo que inviertes, no sobre lo que ganas.',
+          '<b>Lo que te queda</b> = ganancia − ISR.',
+        ])
+        + p('La tasa de cada semana la publica Banco de México con los resultados de la subasta, y cetesdirecto la muestra antes de que compres. Usa esa, no la que viste en un video de hace meses.')
+        + ejemplo('Sofía tiene 20 años y quiere poner a trabajar $5,000 de su aguinaldo. Supongamos una tasa de 6 % anual en Cetes a 28 días.', ul([
+          'Ganancia en 28 días: $5,000 × 6 % × 28 ÷ 360 = <b>$23.33</b>.',
+          'ISR retenido: $5,000 × 0.68 % × 28 ÷ 365 = <b>$2.61</b>.',
+          'Le quedan: $23.33 − $2.61 = <b>$20.72</b>. Al vencer recibe unos $5,020.72.',
+          'Si mejor los deja un año en Cetes a 1 año, a una tasa de 6.5 %: $5,000 × 6.5 % × 364 ÷ 360 = <b>$328.61</b>, menos ISR de $5,000 × 0.68 % × 364 ÷ 365 = <b>$33.91</b>, le quedan $328.61 − $33.91 = <b>$294.70</b>.',
+        ]) + tabla(['Si inviertes', 'Ganancia en 28 días', 'ISR', 'Te queda en 28 días', 'Te queda en un año (364 días)'], [
+          ['$1,000', '$4.67', '$0.52', '<b>$4.15</b>', '<b>$53.89</b>'],
+          ['$10,000', '$46.67', '$5.22', '<b>$41.45</b>', '<b>$538.86</b>'],
+          ['$100,000', '$466.67', '$52.16', '<b>$414.51</b>', '<b>$5,388.53</b>'],
+        ], 'Con una tasa inventada de 6 % anual para todos los plazos. En la realidad la tasa cambia cada semana y casi siempre es distinta en cada plazo; además, como cada Cete vale 10 pesos, la cifra real puede variar por centavos.'))
+        + p(`Haz la cuenta con tu monto y la tasa de hoy. Si todavía no sabes cuánto puedes apartar, empieza por ${a(r(S.presupuesto), 'hacer tu presupuesto')}.`) },
+
+      { h2: '¿Cetes a 28 días, a un año o BONDDIA? Cuál te conviene', html: p('La regla que más dinero te ahorra: elige un plazo que <b>venza antes</b> de la fecha en que vas a necesitar ese dinero. Esta tabla es consejo nuestro, con los instrumentos que describe la guía oficial:')
+        + tabla(['Para qué es el dinero', 'Qué elegir', 'Por qué'], [
+          ['Emergencias: lo podrías necesitar cualquier día', '<b>BONDDIA</b>', 'Es un fondo con disponibilidad diaria. Su tasa cambia todos los días.'],
+          ['Un gasto en uno a tres meses: inscripción, un pago fijo', '<b>Cetes a 28 o 91 días</b>', 'Vencen antes del gasto y no tienes que vender antes.'],
+          ['Una meta en seis meses a un año: laptop, viaje, enganche', '<b>Cetes a seis meses o un año</b>', 'Normalmente pagan algo más que los de 28 días, y sabes desde el inicio qué tasa te toca.'],
+          ['Algo para dentro de varios años', 'Bonos de más plazo (Bondes, Udibonos, BPAS)', 'La guía oficial los recomienda para metas largas. Léela antes, porque su precio sube y baja si vendes antes.'],
+        ])
+        + p(`Si apenas vas a juntar tu colchón para imprevistos, primero lee ${a(r(S.fondo), 'cuánto debe ser tu fondo de emergencia y dónde guardarlo')}: no conviene tenerlo todo en Cetes a un año.`) },
+
+      { h2: '¿Cómo retirar mi dinero de Cetes Directo y cuánto tarda?', html: ol([
+          ['Espera a que venza o vende', 'Al vencer, tu dinero queda disponible (o se reinvierte, si lo activaste). También puedes vender antes, sin comisión, pero al precio del mercado de ese día.'],
+          ['Pide el retiro antes de las 13:00', 'Las instrucciones de retiro se dan de 9:00 a 13:00 en día hábil. Si lo pides a tiempo, el dinero llega <b>ese mismo día</b> a la cuenta bancaria que registraste.'],
+          ['Si pasa de la 1 de la tarde', 'Solo puedes programarlo para el siguiente día hábil bancario. Fines de semana y días festivos no cuentan.'],
+        ])
+        + p('Si la plataforma no te deja retirar, revisa tres cosas: que sea día hábil y antes de las 13:00, que el dinero esté como inversión líquida o en BONDDIA (no en un Cete que todavía no vence) y que tu cuenta bancaria registrada siga activa. Si nada de eso es, llama al Centro de Atención de cetesdirecto al <b>(55) 5000-7999</b>.') },
+
+      { h2: '¿Cuánto puedo invertir en Cetes Directo?', html: p('El mínimo es de <b>100 pesos</b>. El máximo depende de tu contrato:')
+        + tabla(['Contrato', 'Cuánto puedes depositar', 'Cómo lo obtienes'], [
+          ['Exprés', 'Hasta <b>3,000 UDIS al mes</b>, casi 27 mil pesos con el valor de la UDI del 18 de diciembre de 2026.', 'Es el que te dan al abrir la cuenta en línea, sin papeles.'],
+          ['Completo', 'Hasta <b>10 millones de pesos</b>.', 'Lo amplías en línea con tu e.firma o en una sucursal del Banco del Bienestar.'],
+        ], 'La UDI la publica Banco de México en el DOF y sube con la inflación (8.985071 pesos el 18 de diciembre de 2026), así que el límite en pesos también sube.')
+        + p('Para casi cualquier persona que empieza, el Contrato Exprés alcanza. Si un mes quieres meter más, por ejemplo todo tu aguinaldo junto, saca tu e.firma antes.') },
+
+      { h2: '¿Cuánto ISR se paga en Cetes en 2027?', html: p('La Ley de Ingresos de la Federación para 2027 fija la retención anual en <b>0.68 %</b> (artículo 24). Según la Ley del ISR, se calcula sobre el <b>capital</b> que inviertes, no sobre lo que ganas, y cetesdirecto te la descuenta solo y te da un comprobante.')
+        + p('Esa retención es un <b>pago provisional</b>. Si tus únicos ingresos del año son intereses y no pasan de 100 mil pesos, la ley te deja tomarla como pago definitivo y ya no haces nada más (artículo 135). Si además tienes sueldo u otros ingresos y presentas declaración anual, ahí se resta lo que ya te retuvieron.')
+        + p(`Para entender qué más te descuentan si trabajas, revisa ${a(r(S.nomina), 'cuánto te descuentan de ISR en tu recibo de nómina')}.`) },
+
+      { h2: 'Errores comunes al invertir en Cetes', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Meter el dinero de la renta o de la colegiatura en Cetes a un año', 'Un plazo que venza antes de la fecha del pago, o BONDDIA.'],
+          ['Vender antes de tiempo por nervios', 'Si no lo necesitas, espera el vencimiento: ahí recibes los 10 pesos por Cete completos.'],
+          ['Pensar que «solo te dio 20 pesos» y salirte', 'La tasa es anual. Compara lo que te quedaría en un año contra dejarlo en tu cuenta sin rendimiento.'],
+          ['Invertir mientras pagas intereses de tarjeta', 'Consejo nuestro: una tarjeta cobra mucho más de lo que pagan los Cetes. Primero junta un colchón chico y liquida la deuda cara.'],
+          ['Mandar el SPEI en la tarde o en fin de semana y esperar verlo al momento', 'Se aplica el siguiente día hábil. Si quieres que entre hoy, transfiere antes de las 13:00.'],
+          ['Darle tus contraseñas a un «asesor» de redes', 'Cetesdirecto no necesita intermediarios. Abre y maneja tu cuenta tú.'],
+          ['No poner beneficiarios', 'Regístralos al abrir la cuenta. Cambiarlos después es presencial.'],
+        ])
+        + p(`Si traes deudas de tarjeta, empieza por ${a(r(S.deudas), 'nuestra guía para salir de deudas')}. Si no, esta semana junta tus documentos, abre tu cuenta y haz tu primera compra con lo que te sobre del aguinaldo, aunque sean 100 pesos. Y si tienes un amigo que acaba de cobrar el suyo, mándale esta guía.`) },
+    ],
+    faq: [
+      { p: '¿Cuánto se gana en Cetes con 10 mil pesos?', r: 'Depende de la tasa de la semana. Con una tasa de ejemplo de 6 % anual, 10 mil pesos en Cetes a 28 días ganan unos 46 pesos antes de impuestos y unos 41 después de la retención de ISR de 2027. En un año, a esa misma tasa, serían unos 538 pesos después de la retención.' },
+      { p: '¿Cuál es el monto mínimo para invertir en Cetes?', r: 'En cetesdirecto puedes invertir desde 100 pesos, según la guía oficial de Hacienda y Nacional Financiera. El Ahorro Recurrente (cargo automático) pide un mínimo de 300 pesos por cargo.' },
+      { p: '¿Cetes Directo es seguro?', r: 'Es un programa del Gobierno de México que opera Nacional Financiera y supervisa la CNBV. Los Cetes los emite el propio gobierno, así que el riesgo de que no te paguen es muy bajo. El riesgo que sí existe es vender antes del vencimiento a un precio menor al que pagaste.' },
+      { p: '¿Puedo retirar mi dinero de Cetes Directo cuando quiera?', r: 'Lo que tienes en BONDDIA o como inversión líquida se puede retirar cualquier día hábil: si das la instrucción antes de las 13:00, llega ese mismo día a tu cuenta. Un Cete que no ha vencido lo tienes que vender, sin comisión pero al precio del mercado.' },
+      { p: '¿Se puede invertir en Cetes sin RFC?', r: 'Cetesdirecto pide tener a la mano tu INE, tu CURP y tu RFC para abrir la cuenta. Si no tienes RFC, lo puedes sacar gratis con tu CURP en el SAT.' },
+      { p: '¿Un menor de edad puede invertir en Cetes Directo?', r: 'Existen cuentas para menores (cetesdirecto niños) en modalidad exprés, con el mismo límite de 3,000 UDIS al mes, y no se pueden ampliar. Para abrir una cuenta normal hay que ser mayor de 18 años.' },
+    ],
+    fuentes: [F.cetesFaq, F.cetesAprende, F.lif2027, F.lisrIntereses, F.banxicoSubastas, F.dofUdi],
+    relacionadas: [S.fondo, S.presupuesto, S.deudas],
+  },
+
   // =============== 12. Fondo de emergencia: cuánto debe ser y dónde guardarlo (guía; Clara) ===============
   // Revisada el 18 de diciembre de 2026: CONDUSEF (Proteja su Dinero, fondo de emergencia, sep 2024: 3 a 6 meses de gastos,
   // más si hay dependientes o ingreso variable; qué sí y qué no; cuenta separada, de fácil acceso, baja volatilidad y bajas
@@ -282,7 +415,7 @@ export const ARTICULOS_FINANZAS = [
           ['Inversión a plazo fijo', 'Depende de dónde.', 'Hasta que vence.', 'No, si no la puedes sacar antes.'],
           ['Tanda, Afore, criptomonedas o acciones', 'Ninguna pensada para emergencias.', 'La tanda, hasta tu turno; la Afore es para tu retiro; cripto y acciones suben y bajan de precio.', 'No.'],
         ], 'Pesos calculados con el valor de la UDI del 18 de diciembre de 2026 (8.985071 pesos, publicado en el DOF). La UDI sube con la inflación, así que la protección en pesos también.')
-        + p('De cetesdirecto, la guía oficial del programa dice que puedes invertir <b>desde 100 pesos</b>, que no cobra comisiones por abrir la cuenta, invertir ni retirar, y que necesitas una <b>cuenta bancaria a tu nombre</b> (CLABE o débito), que es a donde regresa tu dinero. El rendimiento de BONDDIA cambia, no es fijo. No encontramos en fuente oficial en cuántas horas llega un retiro, así que revísalo en cetesdirecto antes de meter ahí todo tu fondo.')
+        + p(`De cetesdirecto, la guía oficial del programa dice que puedes invertir <b>desde 100 pesos</b>, que no cobra comisiones por abrir la cuenta, invertir ni retirar, y que necesitas una <b>cuenta bancaria a tu nombre</b> (CLABE o débito), que es a donde regresa tu dinero. El rendimiento de BONDDIA cambia, no es fijo. No encontramos en fuente oficial en cuántas horas llega un retiro, así que revísalo en cetesdirecto antes de meter ahí todo tu fondo. Para abrir tu cuenta, sigue ${a(r(S.cetes), 'cómo invertir en Cetes Directo paso a paso')}.`)
         + p('Consejo nuestro: reparte el fondo en <b>dos lugares</b>. Una parte, la que cubriría las primeras dos semanas, en una cuenta de débito aparte que puedas usar de inmediato. El resto, donde te dé un rendimiento sin perder liquidez. Compara siempre la <b>GAT Real</b>, que según Banco de México es el rendimiento descontando la inflación: si es negativa, tu fondo pierde valor.')
         + ejemplo('Dani ya juntó sus $18,000. ¿Cómo los reparte?', ul([
           'En una cuenta de débito aparte, medio mes de gastos: $6,000 ÷ 2 = <b>$3,000</b>.',

@@ -31,15 +31,16 @@ const TODAS = [RUTA_FINANZAS, ...RUTAS];
 const DOMINIOS_GOOGLE = /googlesyndication|doubleclick|adtrafficquality|adservice\.google|googletagservices|fundingchoices/;
 const AD_ENV = { ADSENSE_CLIENT: 'ca-pub-1234567890123456', ADSENSE_SLOTS: 'intro:1111111111,mitad:2222222222,final:3333333333,indice:4444444444' };
 // Fuentes oficiales permitidas en esta sección (tema de dinero: solo autoridades y leyes; en la guía de fraude por WhatsApp,
-// también las páginas de ayuda de la propia plataforma, que son la fuente reconocida para recuperar una cuenta)
-const OFICIALES = /^https:\/\/(comparador\.banxico\.org\.mx|www\.banxico\.org\.mx|www\.diputados\.gob\.mx|revista\.condusef\.gob\.mx|www\.condusef\.gob\.mx\/documentos|www\.gob\.mx\/(condusef|profedet|profeco|cms|conasami)|dof\.gob\.mx|www\.sat\.gob\.mx\/minisitio|sidof\.segob\.gob\.mx|www\.inegi\.org\.mx|gaceta\.diputados\.gob\.mx|faq\.whatsapp\.com|about\.fb\.com\/ltam\/news)\//;
+// también las páginas de ayuda de la propia plataforma, que son la fuente reconocida para recuperar una cuenta; en la de Cetes,
+// las preguntas frecuentes del portal oficial de cetesdirecto, que opera Nacional Financiera)
+const OFICIALES = /^https:\/\/(comparador\.banxico\.org\.mx|www\.banxico\.org\.mx|www\.diputados\.gob\.mx|revista\.condusef\.gob\.mx|www\.condusef\.gob\.mx\/documentos|www\.gob\.mx\/(condusef|profedet|profeco|cms|conasami)|dof\.gob\.mx|www\.sat\.gob\.mx\/minisitio|sidof\.segob\.gob\.mx|www\.cetesdirecto\.com\/sites\/portal|www\.inegi\.org\.mx|gaceta\.diputados\.gob\.mx|faq\.whatsapp\.com|about\.fb\.com\/ltam\/news)\//;
 
 describe('Vorka Learn › Finanzas personales', () => {
-  it('doce artículos con URL única en /learn/finanzas/', () => {
-    expect(ARTICULOS_FINANZAS).toHaveLength(12);
-    expect(new Set(RUTAS).size).toBe(12);
+  it('trece artículos con URL única en /learn/finanzas/', () => {
+    expect(ARTICULOS_FINANZAS).toHaveLength(13);
+    expect(new Set(RUTAS).size).toBe(13);
     for (const r of RUTAS) expect(r).toMatch(/^\/learn\/finanzas\/[a-z0-9-]+\/$/);
-    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(12);
+    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(13);
   });
 
   it('cada artículo responde 200 con title ≤ 60, description ≤ 155, canonical, OG de artículo y un solo H1', async () => {
@@ -103,7 +104,7 @@ describe('Vorka Learn › Finanzas personales', () => {
       'como-ahorrar-si-eres-joven': '/tienda/clara/', 'aguinaldo-cuanto-te-toca': '/tienda/clara/',
       'buen-fin-como-comprar-sin-endeudarte': '/tienda/clara/', 'como-hacer-un-presupuesto-personal': '/tienda/clara/',
       'fraude-por-whatsapp': '/learn/finanzas/como-funciona-una-tarjeta-de-credito/', 'como-saber-si-estoy-en-buro-de-credito': '/tienda/clara/',
-      'cuanto-me-descuentan-de-isr': '/tienda/clara/', 'fondo-de-emergencia': '/tienda/clara/' };
+      'cuanto-me-descuentan-de-isr': '/tienda/clara/', 'fondo-de-emergencia': '/tienda/clara/', 'como-invertir-en-cetes': '/tienda/clara/' };
     for (const x of ARTICULOS_FINANZAS) {
       const main = principal(await (await pedir(rutaArticuloFinanzas(x))).text());
       const finales = main.match(/<aside class="lr-final"[\s\S]*?<\/aside>/g) || [];
@@ -215,6 +216,20 @@ describe('Vorka Learn › Finanzas personales', () => {
     for (const txt of ['$300 = <b>$6,000</b>', '3 × $6,000 = <b>$18,000</b>', '6 × $6,000 = <b>$36,000</b>', '$9,000 ÷ 30 × 15 = <b>$4,500</b>', '2 × $750 = <b>$1,500</b>',
       '($6,000 − $3,000) ÷ $1,500 = <b>2 meses</b>', '($18,000 − $3,000) ÷ $1,500 = <b>10 meses</b>', '$6,000 ÷ 2 = <b>$3,000</b>', '$18,000 − $3,000 = <b>$15,000</b>', '$2,400 ÷ $1,500 = <b>1.6 meses</b>',
       'unos 224 mil pesos', 'unos 3.59 millones de pesos']) expect(t).toContain(txt);
+    // Cetes (Sofía): $5,000 a 6 % por 28 días ÷ 360 = 23.33; ISR 0.68 % × 28 ÷ 365 = 2.61; neto 20.72; un año a 6.5 %: 328.61 − 33.91 = 294.70
+    const g = (c, t, d) => Math.round(c * t * d / 360 * 100) / 100, isrC = (c, d) => Math.round(c * 0.0068 * d / 365 * 100) / 100;
+    expect(g(5000, 0.06, 28)).toBe(23.33); expect(isrC(5000, 28)).toBe(2.61); expect((23.33 - 2.61).toFixed(2)).toBe('20.72');
+    expect(g(5000, 0.065, 364)).toBe(328.61); expect(isrC(5000, 364)).toBe(33.91); expect((328.61 - 33.91).toFixed(2)).toBe('294.70');
+    for (const txt of ['28 ÷ 360 = <b>$23.33</b>', '28 ÷ 365 = <b>$2.61</b>', '$23.33 − $2.61 = <b>$20.72</b>', '364 ÷ 360 = <b>$328.61</b>', '364 ÷ 365 = <b>$33.91</b>', '$328.61 − $33.91 = <b>$294.70</b>']) expect(t).toContain(txt);
+    // Tabla de Cetes a 6 %: ganancia, ISR y neto en 28 días; neto en 364 días
+    for (const [c, ga, is, ne, an] of [[1000, '4.67', '0.52', '4.15', '53.89'], [10000, '46.67', '5.22', '41.45', '538.86'], [100000, '466.67', '52.16', '414.51', '5388.53']]) {
+      expect(g(c, 0.06, 28).toFixed(2)).toBe(ga); expect(isrC(c, 28).toFixed(2)).toBe(is); expect((g(c, 0.06, 28) - isrC(c, 28)).toFixed(2)).toBe(ne);
+      expect((g(c, 0.06, 364) - isrC(c, 364)).toFixed(2)).toBe(an);
+      const fmt = v => '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2 });
+      for (const v of [ga, is, ne, an]) expect(t).toContain(fmt(v));
+    }
+    // Límite exprés: 3,000 UDIS × 8.985071 ≈ 26,955 pesos («casi 27 mil»)
+    expect(Math.round(3000 * 8.985071)).toBe(26955); expect(t).toContain('casi 27 mil pesos');
     for (const txt of ['= <b>$400</b>', '= <b>$2,400</b>', '= <b>$600</b>', '= <b>$9,000</b>', '= <b>$18,000</b>']) expect(t).toContain(txt);
   });
 
