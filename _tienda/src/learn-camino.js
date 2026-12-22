@@ -75,6 +75,10 @@
 //    hábitos de sueño y apnea del sueño; IMSS, infografía de higiene del sueño y boletín 131/2025; FDA sobre la cafeína;
 //    Drake y colegas, 2013, y Scullin y colegas, 2018, en PubMed; Línea de la Vida) se revisó el 20 de diciembre de 2026.
 //    El plan por días, la cuenta de la hora de dormir, la rutina y las reglas son consejo nuestro y la guía lo dice. No da diagnósticos.
+//    La de los días festivos 2027 (LFT vigente: artículos 73 a 75, 178 y 516; INE, Proceso Electoral Federal 2026-2027;
+//    LGIPE, artículo 22; disposiciones de la CNBV en el DOF del 26 de noviembre de 2026 sobre los días que cierran los
+//    bancos en 2027; calendario escolar 2026-2027 de educación básica de la SEP; LFTSE, artículo 29) se revisó el 22 de
+//    diciembre de 2026. La cuenta del salario diario y el mensaje para pedir el pago son consejo nuestro. Caduca: diciembre de 2027.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -242,10 +246,17 @@ const F = {
   fdaCafeina: { nombre: 'FDA, Administración de Alimentos y Medicamentos de Estados Unidos: Spilling the Beans: How Much Caffeine is Too Much? (vigente al 28 de agosto de 2024)', url: 'https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much' },
   drakeCafeina: { nombre: 'Drake, Roehrs, Shambroom y Roth: Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed, Journal of Clinical Sleep Medicine (2013), en PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/24235903/' },
   scullinLista: { nombre: 'Scullin, Krueger, Ballard, Pruett y Bliwise: The effects of bedtime writing on difficulty falling asleep, Journal of Experimental Psychology: General (2018), en PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/29058942/' },
+  // Días festivos 2027 (revisadas el 22 de diciembre de 2026)
+  lftFestivos: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 73, 74, 75, 178 y 516), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+  ineEleccion2027: { nombre: 'INE: Proceso Electoral Federal 2026-2027 (la jornada electoral será el 6 de junio de 2027)', url: 'https://ine.mx/voto-y-elecciones/elecciones-2027/' },
+  lgipeJornada: { nombre: 'Ley General de Instituciones y Procedimientos Electorales, texto vigente (última reforma DOF 02-06-2026; artículo 22), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf' },
+  dofBancos2027: { nombre: 'DOF: Disposiciones de carácter general que señalan los días del año 2027 en que las entidades financieras sujetas a la supervisión de la CNBV deberán cerrar sus puertas y suspender sus operaciones (26 de noviembre de 2026)', url: 'https://dof.gob.mx/nota_detalle.php?codigo=5805364&fecha=26/11/2026' },
+  sepCalendario2027: { nombre: 'SEP: Publica SEP Calendario Escolar 2026-2027 para Educación Básica y Normal (15 de julio de 2026)', url: 'https://educacionbasica.sep.gob.mx/publica-sep-calendario-escolar-2026-2027-para-educacion-basica-y-normal/' },
+  lftse: { nombre: 'Ley Federal de los Trabajadores al Servicio del Estado, texto vigente (última reforma DOF 15-01-2026; artículo 29), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFTSE.pdf' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -416,6 +427,13 @@ const LLAMADO = {
     texto: 'Ahora haz que rindan: las dos técnicas de estudio con más evidencia y cómo repartir un tema en varios días.',
     href: r(S.estudiar), boton: 'Lee: cómo estudiar para un examen' }),
   // Dormir mejor: la siguiente guía es la de meter tus horas de sueño en un horario semanal que sí se cumple
+  // Clara para quien trabaja un día festivo o planea sus puentes (mismos datos de su ficha, src/clara.js)
+  claraFestivos: llamadoProducto({ etiqueta: 'Lleva lo que ganas con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Te toca trabajar un festivo o vas a salir en un puente?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas lo que entra y lo que gastas, y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['Registra cada ingreso, también el pago del día festivo, para comparar con tu recibo.', 'El resumen de tu mes, para ver a dónde se va lo que ganas.', 'Con Clara Pro: metas de ahorro con fecha, por ejemplo para el próximo puente, y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   dormirTiempo: llamadoGuia({ titulo: '¿Ya sabes a qué hora te vas a dormir?',
     texto: 'Ahora acomoda lo demás alrededor: cuenta tus horas libres y arma en 30 minutos un horario semanal para estudiar, trabajar y descansar.',
     href: r(S.tiempo), boton: 'Lee: cómo organizar mi tiempo' }),
@@ -2805,6 +2823,129 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.cdcSueno, F.imssSueno, F.imssDormir, F.nhlbiHabitos, F.nhlbiInsomnio, F.medlineHabitos, F.medlineApnea, F.fdaCafeina, F.drakeCafeina, F.scullinLista, F.nindsSueno, F.lineaVida],
     relacionadas: [S.estres, S.tiempo, S.estudiar],
+  },
+  // =============== 27. Días festivos oficiales 2027 (siguiente paso: Clara para registrar lo que ganas) ===============
+  // Revisada el 22 de diciembre de 2026 contra: LFT vigente (reforma DOF 14-05-2026; artículos 73, 74, 75, 178 y 516;
+  // la fracción VII del 74, transmisión del Poder Ejecutivo, no aplica en 2027); página del INE del Proceso Electoral
+  // Federal 2026-2027 (jornada electoral el 6 de junio de 2027) y LGIPE vigente (reforma DOF 02-06-2026; artículo 22:
+  // primer domingo de junio); disposiciones de la CNBV publicadas en el DOF el 26 de noviembre de 2026 con los días de
+  // 2027 en que cierran los bancos (artículo 1, fracciones I a IX); calendario escolar 2026-2027 de educación básica de la
+  // SEP (suspensiones, recesos y Consejo Técnico); Ley Federal de los Trabajadores al Servicio del Estado (reforma DOF
+  // 15-01-2026; artículo 29). Los días de la semana se calcularon con el calendario. La ley no detalla el pago por horas
+  // ni recorre un día de descanso que cae en sábado o domingo: la guía lo dice así. La cuenta del salario diario por
+  // quincena y el mensaje para pedir el pago son consejo nuestro. Hay que actualizarla en diciembre de 2027.
+  {
+    slug: S.festivos, llamado: 'claraFestivos', actualizado: '2026-12-22', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Días festivos 2027 en México: fechas oficiales y pago triple',
+    descripcion: 'Los 8 días de descanso obligatorio de 2027, los puentes, cuándo cierran los bancos, los días sin clases de la SEP y cuánto te pagan si trabajas.',
+    h1: 'Días festivos 2027 en México: los días de descanso obligatorio, los puentes y cuánto te pagan si trabajas',
+    lead: 'En 2027 hay <b>8 días de descanso obligatorio</b> por ley: 1 de enero, 1 de febrero, 15 de marzo, 1 de mayo, 6 de junio (elecciones), 16 de septiembre, 15 de noviembre y 25 de diciembre. Si te toca trabajar uno, te deben pagar <b>el triple</b> de un día normal. Abajo tienes el calendario con los puentes, los días que cierran los bancos, los días sin clases de la SEP y un mensaje listo para reclamar si no te pagaron.',
+    secciones: [
+      { h2: '¿Cuáles son los días festivos 2027 en México?', html: caja('Lo esencial', ul([
+          'Son <b>8 días de descanso obligatorio</b> en 2027: los 7 de cada año más el <b>domingo 6 de junio</b>, día de elecciones.',
+          'Hay <b>cuatro fines de semana largos</b> por ley: 1 al 3 de enero, 30 de enero al 1 de febrero, 13 al 15 de marzo y 13 al 15 de noviembre.',
+          'Si trabajas uno de esos días, te pagan tu día normal <b>más un salario doble</b>: el triple en total.',
+          'Jueves y Viernes Santo, 2 de noviembre y 12 de diciembre <b>no</b> son descanso obligatorio, pero ese día cierran los bancos.',
+        ]))
+        + p('La lista sale del artículo 74 de la Ley Federal del Trabajo. Aplica a quien trabaja para una empresa o un patrón, con o sin contrato por escrito.')
+        + tabla(['Fecha en 2027', 'Día', 'Qué se conmemora'], [
+          ['1 de enero', 'Viernes', 'Año Nuevo'],
+          ['1 de febrero', '<b>Lunes</b>', 'Constitución (primer lunes de febrero, por el 5 de febrero)'],
+          ['15 de marzo', '<b>Lunes</b>', 'Natalicio de Benito Juárez (tercer lunes de marzo, por el 21 de marzo)'],
+          ['1 de mayo', 'Sábado', 'Día del Trabajo'],
+          ['6 de junio', 'Domingo', 'Jornada electoral federal'],
+          ['16 de septiembre', 'Jueves', 'Independencia'],
+          ['15 de noviembre', '<b>Lunes</b>', 'Revolución (tercer lunes de noviembre, por el 20 de noviembre)'],
+          ['25 de diciembre', 'Sábado', 'Navidad'],
+        ], 'Artículo 74 de la Ley Federal del Trabajo (fracciones I a VI, VIII y IX). La fracción VII, el 1 de octubre de cada seis años, solo aplica cuando cambia la Presidencia; la próxima vez será en 2030.') },
+
+      { h2: '¿Por qué el 6 de junio de 2027 es día de descanso?', html: p('La ley también da descanso obligatorio el día que fijen las leyes electorales para votar en elecciones ordinarias (artículo 74, fracción IX). La ley electoral dice que las elecciones ordinarias son <b>el primer domingo de junio</b>, y el INE confirmó que la jornada electoral será el <b>6 de junio de 2027</b>: se eligen las 500 diputaciones federales y, en varios estados, cargos locales.')
+        + p('Como cae en domingo, la mayoría ya descansa. Pero si trabajas en una tienda, restaurante, hospital o fábrica que abre en domingo, ese día cuenta como descanso obligatorio y se paga como tal.')
+        + p(`Si vas a votar por primera vez, revisa ${a(r(S.ine), 'cómo sacar tu primera credencial del INE')} con tiempo.`) },
+
+      { h2: '¿Cuáles son los puentes 2027?', html: p('Un puente por ley es cuando el descanso obligatorio cae en lunes o en viernes. En 2027 quedan así:')
+        + tabla(['Puente', 'Días seguidos', 'Por qué'], [
+          ['1 al 3 de enero', '3 (viernes a domingo)', 'Año Nuevo cae en viernes'],
+          ['30 de enero al 1 de febrero', '3 (sábado a lunes)', 'Día de la Constitución'],
+          ['13 al 15 de marzo', '3 (sábado a lunes)', 'Natalicio de Benito Juárez'],
+          ['13 al 15 de noviembre', '3 (sábado a lunes)', 'Revolución Mexicana'],
+        ], 'Para quien descansa sábado y domingo. Si trabajas los sábados, tu puente es de dos días.')
+        + p('El jueves 16 de septiembre <b>no</b> hace puente: el viernes 17 es día normal de trabajo, salvo que tu empresa te lo dé. Y el 1 de mayo y el 25 de diciembre caen en sábado.')
+        + p(`Consejo nuestro: si quieres juntar un puente con vacaciones, pídelas por escrito con al menos un mes de anticipación. En ${a(r(S.vacaciones), 'la guía de vacaciones')} está la tabla de cuántos días te tocan.`) },
+
+      { h2: '¿Qué pasa si el día festivo cae en sábado o domingo?', html: p('La ley no lo recorre a otro día. El sábado 1 de mayo y el sábado 25 de diciembre son descanso obligatorio <b>ese mismo sábado</b>:')
+        + ul([
+          'Si normalmente trabajas los sábados, ese día descansas con goce de sueldo, o te lo pagan triple si lo trabajas.',
+          'Si de por sí descansas los sábados, la ley no te da otro día a cambio.',
+          'Lo mismo con el domingo 6 de junio: si tu día de descanso semanal es otro y el domingo te toca trabajar, ese domingo se paga como descanso obligatorio.',
+        ]) },
+
+      { h2: '¿Si trabajo un día festivo cuánto me pagan?', html: p('La ley dice que, si trabajas un día de descanso obligatorio, te pagan el salario que ya te tocaba por ese día de descanso y, <b>además, un salario doble</b> por el trabajo (artículo 75). En total, <b>tres veces tu salario diario</b>. Quiénes trabajan ese día se acuerda entre la empresa y las personas trabajadoras.')
+        + ejemplo('Dani tiene 19 años, trabaja en una tienda y gana $5,250 a la quincena. Le toca abrir el lunes 1 de febrero. ¿Cuánto le deben por ese día?', ol([
+          ['Saca tu salario diario', 'Cuenta práctica, consejo nuestro: $5,250 ÷ 15 días = <b>$350</b>. Si te pagan por semana, divide entre 7.'],
+          ['El día de descanso, pagado', 'Ese salario ya viene incluido en su quincena: <b>$350</b>.'],
+          ['El salario doble por trabajarlo', '2 × $350 = <b>$700</b>, aparte.'],
+          ['Total por ese día', '$350 + $700 = <b>$1,050</b>. En su recibo debe aparecer un concepto extra de $700, por ejemplo «día festivo laborado».'],
+        ]))
+        + ul([
+          '<b>Si trabajas solo unas horas:</b> la ley no detalla cómo se paga por horas. Pide que te expliquen la cuenta por escrito y, si no te cuadra, pregunta en la PROFEDET.',
+          '<b>Si tienes menos de 18 años:</b> la ley prohíbe que trabajes en días de descanso obligatorio. Si aun así lo haces, te lo deben pagar igual, con salario doble (artículo 178).',
+          '<b>Si trabajas por honorarios o por tu cuenta:</b> esta regla es para relaciones de trabajo con patrón; no aplica.',
+        ])
+        + p(`Si además te toca trabajar en domingo o hacer horas extra, en ${a(r(S.jornada), 'la guía de la jornada laboral')} explicamos cómo se pagan.`) },
+
+      { h2: '¿Qué días cierran los bancos en 2027?', html: p('La CNBV publicó en el DOF del 26 de noviembre de 2026 los días de 2027 en que bancos, Sofipos, casas de bolsa y fintech reguladas cierran sus puertas y suspenden operaciones:')
+        + tabla(['Fecha', 'Día', '¿Es descanso obligatorio para trabajadores?'], [
+          ['1 de enero', 'Viernes', 'Sí'],
+          ['1 de febrero', 'Lunes', 'Sí'],
+          ['15 de marzo', 'Lunes', 'Sí'],
+          ['25 y 26 de marzo', 'Jueves y Viernes Santo', '<b>No</b>'],
+          ['1 de mayo', 'Sábado', 'Sí'],
+          ['16 de septiembre', 'Jueves', 'Sí'],
+          ['2 de noviembre', 'Martes', '<b>No</b>'],
+          ['15 de noviembre', 'Lunes', 'Sí'],
+          ['12 de diciembre', 'Domingo', '<b>No</b>'],
+          ['25 de diciembre', 'Sábado', 'Sí'],
+        ], 'Además, todos los sábados y domingos. Disposiciones de la CNBV, artículo 1, publicadas en el DOF el 26 de noviembre de 2026. Las casas de cambio pueden abrir todos los días.')
+        + p('Un banco puede abrir alguna sucursal esos días si avisa a la CNBV, pero no cuentes con eso. Consejo nuestro: si tu pago de tarjeta, renta o crédito vence en uno de esos días, hazlo el día hábil anterior.')
+        + p(`Para saber cuándo vence tu tarjeta, usa ${a('/learn/herramientas/fecha-de-corte-y-pago/', 'la calculadora de fecha de corte y pago')}.`) },
+
+      { h2: '¿Qué días no hay clases en 2027 según la SEP?', html: p('El calendario escolar 2026-2027 de la SEP de educación básica (preescolar, primaria y secundaria) marca estos días sin clases en lo que queda del ciclo:')
+        + tabla(['Fecha en 2027', 'Día', 'Motivo'], [
+          ['1 de enero', 'Viernes', 'Suspensión de labores (dentro del receso de invierno)'],
+          ['6 de enero', 'Miércoles', 'Suspensión de labores; las clases regresan el jueves 7'],
+          ['1 de febrero', 'Lunes', 'Suspensión de labores'],
+          ['15 de marzo', 'Lunes', 'Suspensión de labores'],
+          ['22 de marzo al 3 de abril', 'Dos semanas', 'Receso escolar (Semana Santa)'],
+          ['5 de mayo', 'Miércoles', 'Suspensión de labores'],
+          ['9 de julio', 'Viernes', 'Último día de clases'],
+        ], 'Calendario escolar 2026-2027 de educación básica, SEP.')
+        + p('También hay sesiones de <b>Consejo Técnico Escolar</b> los viernes 29 de enero, 26 de febrero, 30 de abril, 28 de mayo y 25 de junio. Esos días los maestros se reúnen; confirma con tu escuela si hay clases. El 29 de enero se junta con el lunes 1 de febrero: <b>cuatro días seguidos</b>.')
+        + nota('Las prepas y universidades (UNAM, IPN, bachilleratos estatales) tienen su propio calendario: revísalo en su página.') },
+
+      { h2: '¿Y si trabajo en el gobierno?', html: p('Si trabajas para una dependencia federal, tu relación laboral la rige otra ley: la Ley Federal de los Trabajadores al Servicio del Estado. Su artículo 29 dice que tus días de descanso obligatorio son <b>los que señale el calendario oficial</b> y el día de la jornada electoral.')
+        + p('En la práctica, cada dependencia publica su calendario. Pídelo en recursos humanos al empezar el año. En gobiernos estatales y municipales aplica la ley de cada estado.') },
+
+      { h2: 'Si trabajaste un festivo y no te lo pagaron', html: ol([
+          ['Revisa tu recibo de nómina', 'Busca un concepto aparte por el día festivo trabajado. Si solo ves tu sueldo normal, falta el salario doble.'],
+          ['Pídelo por escrito', 'Manda un correo o mensaje a tu jefe o a recursos humanos y guarda la respuesta. Abajo tienes el texto.'],
+          ['Acude a la PROFEDET', 'La Procuraduría Federal de la Defensa del Trabajo da orientación y representación gratuitas. Publica los teléfonos 800 911 7877 y 800 717 2942 y el correo orientacionprofedet@stps.gob.mx.'],
+          ['No lo dejes pasar', 'En general tienes <b>un año</b> para reclamar, contado desde el día siguiente a que te lo debían pagar (artículo 516).'],
+        ])
+        + caja('Mensaje para pedir el pago, listo para copiar', p('Hola, [nombre]. Revisé mi recibo de la quincena del [fecha] y no veo el pago del [día y fecha], que trabajé. Es día de descanso obligatorio (artículo 74 de la Ley Federal del Trabajo) y, según el artículo 75, además de mi salario de ese día me corresponde un salario doble. ¿Me ayudas a revisarlo para que se pague en la próxima quincena? Gracias.') + p('[Tu nombre] · [Tu puesto] · [Tu número de empleado, si tienes]'))
+        + nota('Modelo de Vorka Learn. Cámbialo a tus datos; mándalo por un medio que deje registro, como el correo.')
+        + p(`Si apenas vas a empezar a trabajar, revisa ${a(r(S.papeles), 'los papeles que te piden en tu primer empleo')}.`) },
+    ],
+    faq: [
+      { p: '¿Cuáles son los días festivos 2027 oficiales en México?', r: 'Los días de descanso obligatorio de 2027 son el 1 de enero, el lunes 1 de febrero, el lunes 15 de marzo, el 1 de mayo, el domingo 6 de junio (jornada electoral), el 16 de septiembre, el lunes 15 de noviembre y el 25 de diciembre, según el artículo 74 de la Ley Federal del Trabajo.' },
+      { p: '¿Si trabajo un día festivo cuánto me pagan?', r: 'El salario de ese día más un salario doble por trabajarlo: tres veces tu salario diario en total (artículo 75 de la Ley Federal del Trabajo). Si ganas $350 al día, son $1,050 por ese día.' },
+      { p: '¿El Jueves y el Viernes Santo son días de descanso obligatorio?', r: 'No están en la Ley Federal del Trabajo. En 2027 caen el 25 y el 26 de marzo: ese día cierran los bancos, y las escuelas de la SEP están en receso del 22 de marzo al 3 de abril, pero tu empresa no está obligada a darte el día.' },
+      { p: '¿El 6 de junio de 2027 es festivo?', r: 'Sí. Es la jornada electoral federal y la ley la hace día de descanso obligatorio (artículo 74, fracción IX). Cae en domingo.' },
+      { p: '¿Cuáles son los puentes 2027?', r: 'Del 1 al 3 de enero, del 30 de enero al 1 de febrero, del 13 al 15 de marzo y del 13 al 15 de noviembre. El 16 de septiembre cae en jueves y no hace puente por ley.' },
+      { p: '¿El 5 de mayo es día festivo?', r: 'No es día de descanso obligatorio para trabajadores. En el calendario de la SEP sí es día sin clases en 2027 (miércoles 5 de mayo).' },
+    ],
+    fuentes: [F.lftFestivos, F.ineEleccion2027, F.lgipeJornada, F.dofBancos2027, F.sepCalendario2027, F.lftse, F.profedet, F.profedetVacaciones],
+    relacionadas: [S.vacaciones, S.jornada, S.papeles],
   },
 ];
 
