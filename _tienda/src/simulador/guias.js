@@ -30,6 +30,7 @@ export const ACTUALIZADO_TXT = 'octubre de 2026';
 // ---------- fuentes (todas revisadas el 31 de octubre de 2026) ----------
 const F = {
   cbPaa: { nombre: 'College Board Puerto Rico y América Latina: página de la PAA', url: 'https://latam.collegeboard.org/paa/' },
+  tecBecas: { nombre: 'Tec de Monterrey: becas de Profesional, requisitos para agosto de 2027 (consultada el 21 de diciembre de 2026)', url: 'https://tec.mx/es/profesional/becas' },
   cb2020: { nombre: 'College Board: PAA, preguntas y respuestas (2020)', url: 'https://latam.collegeboard.org/wp-content/uploads/2020/04/2020-PAA-Preguntas-y-Respuestas.pdf' },
   unamInstr: { nombre: 'DGAE UNAM: Instructivo del Concurso de Selección Ingreso a Licenciatura 2026', url: 'https://repositorio.dgae.unam.mx/Licenciatura2026/instructivo_licenciatura2026.pdf' },
   unamOferta: { nombre: 'UNAM: Oferta académica de licenciatura por área', url: 'https://oferta.unam.mx/' },
@@ -200,19 +201,36 @@ export const GUIAS = [
   },
   {
     sim: 'simulador-paa', slug: 'puntaje-paa', busqueda: 'cómo se calcula el puntaje de la PAA / puntaje PAA para entrar a <universidad>',
-    titulo: 'Puntaje de la PAA: cómo se calcula y cuánto piden | Vorka',
-    descripcion: 'La escala de 200 a 800, qué es el percentil y cuánto piden la UDEM, el Tec, la UdeG, el ITAM y el ITESO en la PAA, con la fuente de cada una.',
-    h1: 'Puntaje de la PAA: cómo se calcula y cuánto pide cada universidad',
-    lead: 'Un «1,200 en la PAA» no significa lo mismo en todas las universidades. Aquí está cómo califica el College Board y cómo usa ese puntaje cada universidad que revisamos.',
+    // Search Console, dic 2026 (6,460 apariciones, 1 % de clics): «paa tec de monterrey puntaje mínimo», «paa puntaje máximo», «qué es una puntuación paa»
+    actualizado: '2026-12-21', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Puntaje PAA 2027: máximo y mínimo por universidad | Vorka',
+    descripcion: 'El máximo de la PAA es 1,600 (800 por parte). La UDEM pide 1,200 y las becas del Tec, desde 1,220. Mira qué significa tu puntaje y calcula tu meta.',
+    h1: 'Puntaje de la PAA: cuál es el máximo y cuánto pide cada universidad',
+    lead: 'El puntaje máximo de la PAA es <b>1,600</b>, que son 800 en Lectura y Redacción más 800 en Matemáticas. No hay un mínimo igual para todos. La UDEM pide <b>1,200</b>, el Tec no publica un mínimo para entrar pero sí para sus becas, y en la UdeG depende de tu carrera.',
     secciones: [
-      { h2: 'La escala: de 200 a 800 por parte', html: p('El College Board califica cada parte de la PAA (Lectura y Redacción, Matemáticas e Inglés) en una escala de <b>200 a 800</b>. El promedio teórico de la escala es <b>500</b>. Mucha gente suma las partes para hablar de un solo número, pero el College Board recomienda leer cada puntuación por separado.')
+      { h2: '¿Cuál es el puntaje máximo de la PAA?', html: p('Son <b>800 puntos por parte</b> y <b>1,600 en total</b> cuando la universidad suma Lectura y Redacción con Matemáticas. Inglés también va de 200 a 800, pero se lee aparte.')
+        + tabla(['Parte', 'Mínimo de la escala', 'Máximo'], [
+          ['Lectura y Redacción', '200', '800'],
+          ['Matemáticas', '200', '800'],
+          ['<b>Total de las dos</b>', '<b>400</b>', '<b>1,600</b>'],
+          ['Inglés (aparte)', '200', '800'],
+        ])
+        + p('¿Ya tienes tus dos números? Ponlos en la ' + a('/simulador-paa/calculadora/', 'calculadora de puntaje PAA') + ' y ve para qué universidades y becas te alcanza.') },
+      { h2: '¿Qué significa tu puntuación de la PAA?', html: p('El College Board califica cada parte de la PAA (Lectura y Redacción, Matemáticas e Inglés) en una escala de <b>200 a 800</b>. El promedio teórico de la escala es <b>500</b>. Mucha gente suma las partes para hablar de un solo número, pero el College Board recomienda leer cada puntuación por separado.')
         + p('Tu reporte trae además:')
         + ul(['<b>El percentil</b> de cada parte: el porcentaje de quienes presentaron que sacaron lo mismo o menos que tú. Según el College Board, es la mejor forma de saber si tu puntaje es bueno.',
           '<b>Subpuntuaciones de 10 a 40</b> por subárea (por ejemplo, Álgebra o Vocabulario en contexto). Sirven para ver qué reforzar; no se suman para dar un total.']) },
+      { h2: '¿Cuál es el puntaje mínimo de la PAA para el Tec de Monterrey?', html: p('Para <b>entrar</b>, el Tec no publica un puntaje mínimo. Un Comité de Admisión revisa todo tu expediente. Para pedir una <b>beca</b> de carrera sí hay mínimos, y son estos:')
+        + tabla(['Beca del Tec', 'PAA mínima', 'Promedio mínimo'], [
+          ['Beca Socioeconómica', '<b>1,220</b>', '85'],
+          ['Beca al Talento Académico', '<b>1,360</b>', '90'],
+          [a('/oleynickhdz/lideres-del-manana/', 'Líderes del Mañana'), '<b>1,360</b>', '90'],
+        ], 'Fuente: página de becas de Profesional del Tec, consultada el 21 de diciembre de 2026.')
+        + p('Llegar al mínimo te deja <b>postularte</b>, no te asegura la beca. En la de Talento Académico, el Tec elige con base en tu puntaje de la PAA y tu promedio, así que cada punto arriba del mínimo cuenta. La fecha límite para tu segunda aplicación en esa beca es el <b>16 de enero de 2027</b>.') },
       { h2: 'Cuánto pide cada universidad', html: p('Cada universidad decide cómo usa tu puntaje. Esto dicen sus documentos oficiales (revisados en octubre de 2026):')
         + tabla(['Universidad', 'Cómo usa la PAA', 'Detalle'], [
           [a('/simulador-paa/udem/', 'UDEM'), 'Mínimo de 1,200 en total, 550 en razonamiento verbal y 550 en matemático, y promedio de 80.', 'Enfermería: 1,100, 500, 500 y promedio de 70.'],
-          [a('/simulador-paa/tec-de-monterrey/', 'Tec de Monterrey'), 'No publica un mínimo: un Comité de Admisión evalúa todo tu expediente.', 'Solo cuenta la PAA aplicada por un campus del Tec.'],
+          [a('/simulador-paa/tec-de-monterrey/', 'Tec de Monterrey'), 'No publica un mínimo para entrar; sus becas piden desde 1,220.', 'Solo cuenta la PAA aplicada por un campus del Tec.'],
           [a('/simulador-paa/udeg/', 'UdeG'), 'La PAA pesa 50 % y tu promedio de bachillerato 50 %, ambos en escala de 0 a 100.', 'El puntaje para entrar cambia por carrera, centro y ciclo.'],
           [a('/simulador-paa/itam/', 'ITAM'), 'Aplica la PAA en línea (ePAA); su página no publica un mínimo.', 'Se presenta una vez por periodo.'],
           [a('/simulador-paa/iteso/', 'ITESO'), 'Valida tu PAA de otra universidad si no tiene más de año y medio.', 'La Beca Descubre STEM pide más de 1,250 puntos.'],
@@ -220,18 +238,19 @@ export const GUIAS = [
       { h2: '¿Puedo repetirla y cuál puntaje cuenta?', html: p('El College Board dice que no hay un límite de veces para repetir la PAA y que la mayoría de las universidades usa tu puntaje más alto. Pero cada universidad pone sus propias reglas: si la presentas en la UDEM, puedes hacerlo dos veces en el mismo periodo; el Tec hasta tres veces con tiempos de espera, y el ITAM una vez por periodo. Antes de presentarla, revisa la regla de la tuya.') },
       { h2: 'Cómo ponerte una meta realista', html: p('Esto ya es consejo nuestro:') + ol([
         ['Busca el requisito de tu universidad', 'Si hay mínimo por parte (como en la UDEM), tu meta es por parte, no solo el total.'],
-        ['Mide dónde estás hoy', 'Un diagnóstico te da un puntaje estimado por parte y la distancia a tu meta.'],
+        ['Mide dónde estás hoy', `Empieza con ${a('/simulador-paa/gratis/', '10 preguntas gratis tipo PAA')}, sin cuenta, y ve en qué parte fallas más. El simulador completo te da un puntaje estimado por parte.`],
         ['Sube primero la parte más baja', 'Suele ser donde más puntos ganas por hora de estudio, y es la que te puede dejar fuera de un mínimo.'],
         ['Deja margen', 'Un puntaje estimado no es una garantía: apunta un poco arriba de tu meta.'],
       ]) },
     ],
     faq: [
-      { p: '¿Cuál es el puntaje máximo de la PAA?', r: 'Cada parte se califica de 200 a 800 puntos, así que el máximo por parte es 800. El promedio teórico de la escala es 500.' },
+      { p: '¿Cuál es el puntaje máximo de la PAA?', r: 'Es 1,600 si se suman Lectura y Redacción (800) y Matemáticas (800). Inglés se califica aparte, también con un máximo de 800.' },
+      { p: '¿Cuál es el puntaje mínimo de la PAA para el Tec de Monterrey?', r: 'El Tec no publica un mínimo para entrar. Para postularte a sus becas de carrera pide 1,220 en la Beca Socioeconómica y 1,360 en Talento Académico y en Líderes del Mañana.' },
       { p: '¿Qué es un buen puntaje en la PAA?', r: 'Depende de tu universidad y de tu carrera. Según el College Board, la mejor referencia es tu percentil: el porcentaje de personas que sacaron lo mismo o menos que tú. Para entrar, lo que manda es el requisito de la universidad.' },
       { p: '¿Cuánto necesito en la PAA para la UDEM?', r: 'Según su lineamiento de admisión, al menos 1,200 en total, 550 en razonamiento verbal, 550 en matemático y promedio de 80. En Enfermería: 1,100, 500, 500 y promedio de 70.' },
       { p: '¿Se suman las subpuntuaciones de la PAA?', r: 'No. Las subpuntuaciones van de 10 a 40 y sirven para ver fortalezas y áreas a reforzar; el College Board aclara que no se suman para dar una puntuación total.' },
     ],
-    fuentes: [F.cb2020, ...uniFuentes(['udem', 'tec-de-monterrey', 'udeg', 'itam', 'iteso'])],
+    fuentes: [F.cb2020, F.tecBecas, ...uniFuentes(['udem', 'tec-de-monterrey', 'udeg', 'itam', 'iteso'])],
     relacionadas: [g('simulador-paa', 'que-es-la-paa'), g('simulador-paa', 'como-prepararte-para-la-paa'), '/simulador-paa/udem/', '/simulador-paa/udeg/'],
   },
   {

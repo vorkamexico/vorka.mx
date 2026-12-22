@@ -2,6 +2,7 @@
 // Todo sale del catálogo (learn/datos.js): una sección nueva aparece sola en la portada y tiene su índice con
 // paginaIndiceSeccion(clave). Los artículos usan la plantilla común paginaArticulo (learn/articulo.js).
 // Los textos viven en los archivos de datos (src/simulador/guias.js, src/learn-finanzas.js); aquí solo cómo se ven.
+import { GRATIS, N_GRATIS } from '../simulador/gratis.js';
 import { aspecto } from './secciones.js';
 import { llamadoProducto } from './cta.js';
 import { esc } from '../paginas.js';
@@ -27,11 +28,11 @@ export { etiqueta, tarjeta, tarjetaArticulo } from './tarjetas.js';
 // ---------- guía de un examen ----------
 // El único llamado al producto: al final del artículo (el simulador de ese examen)
 const llamadoSim = (sim, s) => llamadoProducto({ etiqueta: 'Practica con el simulador', producto: s.titulo, de: 'Simulador de práctica · Vorka México', icono: 'palomita',
-  titulo: `¿Quieres saber cuántos aciertos llevas en el examen ${esc(s.examen)}?`,
+  titulo: s.clave === 'paa' ? '¿Cuántos puntos sacarías hoy en la PAA?' : `¿Quieres saber cuántos aciertos llevas en el examen ${esc(s.examen)}?`,
   texto: 'Haz un examen de práctica con el formato de tu examen y descubre qué te falta antes del día real.',
-  puntos: ['Reactivos originales, con el formato y el tiempo del examen.', 'Un reporte de qué materias y temas reforzar.', 'Aciertos estimados para ponerte una meta.'],
+  puntos: ['Reactivos originales, con el formato y el tiempo del examen.', 'Un reporte de qué materias y temas reforzar.', s.clave === 'paa' ? 'Tu puntaje estimado de 200 a 800 por parte, para compararlo con tu meta.' : 'Aciertos estimados para ponerte una meta.'],
   nota: 'Es un simulador de práctica de Vorka México: sus puntajes y aciertos son estimaciones para orientar tu estudio.',
-  href: `/${sim}/`, boton: 'Practicar ahora', href2: rutaIndice(sim), boton2: `Más guías de ${esc(s.examen)}` });
+  href: `/${sim}/`, boton: 'Practicar ahora', ...(GRATIS[sim] ? { href2: `/${sim}/gratis/`, boton2: `Probar ${N_GRATIS} preguntas gratis` } : { href2: rutaIndice(sim), boton2: `Más guías de ${esc(s.examen)}` }) });
 
 export function paginaGuia(sim, slug, anuncios = null) {
   const x = guia(sim, slug), s = SIMS[sim];
