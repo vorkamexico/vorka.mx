@@ -49,7 +49,7 @@ const TEMAS = [
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no presenta declaraciones ni hace facturas/, /no da asesoría financiera ni fiscal/] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 27,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 28,
     oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/learn/camino/como-elegir-carrera/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
@@ -63,7 +63,7 @@ const TEMAS = [
       'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
       'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/', 'como-hablar-en-publico-sin-nervios': '/voluntariado/',
       'como-pedir-aumento-de-sueldo': '/tienda/clara/', 'como-manejar-el-estres-academico': '/learn/camino/como-estudiar-para-un-examen/',
-      'como-organizar-mi-tiempo': '/learn/camino/como-estudiar-para-un-examen/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/' },
+      'como-organizar-mi-tiempo': '/learn/camino/como-estudiar-para-un-examen/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/', 'cambio-de-domicilio-ine': '/voluntariado/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/tienda/simuladores/': [/no son el examen oficial/, /no aseguran tu lugar/],
@@ -497,6 +497,34 @@ describe('Vorka Learn › Elegir tu camino: la guía de los días festivos 2027'
     expect(t).toContain('<b>los que señale el calendario oficial</b>');
     expect(t).toContain('25 y 26 de marzo');
     expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf', 'https://ine.mx/voto-y-elecciones/elecciones-2027/', 'https://dof.gob.mx/nota_detalle.php?codigo=5805364&fecha=26/11/2026']));
+    expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: la guía del cambio de domicilio en la INE', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'cambio-de-domicilio-ine');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('trae el calendario del INE, los requisitos, el paso a paso, la lista y el ejemplo marcado de Valeria', () => {
+    expect(x.titulo.length).toBeLessThanOrEqual(60);
+    expect(x.descripcion.length).toBeLessThanOrEqual(155);
+    expect(t).toContain('<th scope="row">Actualización de datos personales o de domicilio</th><td><b>25 de enero de 2027</b></td><td>15 de marzo de 2027</td>');
+    expect(t).toContain('<th scope="row">Reposición (sin cambiar datos)</th><td>8 de febrero de 2027</td>');
+    expect(t).toContain('Ejemplo propio de Vorka Learn, con cifras inventadas');
+    expect(t).toContain('Antes de salir de casa');
+    expect(x.faq.map(f => f.p)).toContain('¿El cambio de domicilio del INE se puede hacer por internet?');
+  });
+  it('el ejemplo usa días de la semana reales de enero de 2027', () => {
+    const dia = f => ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][new Date(`${f}T12:00:00Z`).getUTCDay()];
+    expect([dia('2027-01-11'), dia('2027-01-15'), dia('2027-01-18')]).toEqual(['lunes', 'viernes', 'lunes']);
+    expect(t).toContain('<b>lunes 11 de enero</b>');
+    expect(t).toContain('viernes 15 de enero');
+  });
+  it('cita la LGIPE y las páginas del INE tal como lo dicen, sin inventar plazos de entrega', () => {
+    expect(t).toContain('<b>dentro de los 30 días siguientes</b>');
+    expect(t).toContain('<b>exhibir y entregar</b>');
+    expect(t).toContain('<b>siempre que recojas la credencial en ese mismo módulo</b>');
+    expect(t).toContain('no publica en sus páginas de trámites cuánto tarda');
+    expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://ine.mx/avisos-credencial-para-votar/', 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf', 'https://ine.mx/credencial/documentos-necesarios/']));
     expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(3);
   });
 });
