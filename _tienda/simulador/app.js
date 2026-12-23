@@ -103,17 +103,17 @@
     return null;
   }
   function guardarLobo(x) {
-    guardar(K_LOBO, x); YO.lobo = x;
-    api('lobo', { method: 'POST', body: JSON.stringify(x) }).catch(function () { });
+    guardar(K_LOBO, x); guardar(K_LOBO + '_p', 1); YO.lobo = x; guardarYo();
+    api('lobo', { method: 'POST', body: JSON.stringify(x) }).then(function () { guardar(K_LOBO + '_p', null); }).catch(function () { });
   }
   // Quien armó su lobito antes de que se guardara en la cuenta: se sube una vez
   function subirManada() {
-    var x = leer(K_LOBO); if (x && LB.PELAJES[x.pelaje] && !YO.lobo) guardarLobo(x);
+    var x = leer(K_LOBO); if (x && LB.PELAJES[x.pelaje] && (!YO.lobo || leer(K_LOBO + '_p'))) guardarLobo(x);
     var srv = YO.dias || []; (leer(K_DIAS) || []).slice(-3).forEach(function (d) { if (srv.indexOf(d) < 0) api('dia', { method: 'POST', body: JSON.stringify({ dia: d }) }).catch(function () { }); });
   }
   function lobo(animo, extra) {
     var x = miLobo() || { pelaje: 'gris', accesorio: 'ninguno', playera: 'morado' };
-    return LB.loboSVG({ pelaje: x.pelaje, playera: x.playera, animo: animo, titulo: x.nombre || 'Tu lobito', mentor: !!(extra && extra.mentor), ansioso: true });
+    return LB.loboSVG(Object.assign({}, x, { animo: animo, titulo: x.nombre || 'Tu lobito', mentor: !!(extra && extra.mentor), ansioso: true }));
   }
   function mentor(animo) { return LB.loboSVG({ mentor: true, animo: animo, titulo: 'Vorka Wolf', ansioso: true }); }
   // Las 14 caras (su lobito y Vorka Wolf) se bajan al entrar, para que el tutor no aparezca vacío la primera vez
@@ -147,6 +147,7 @@
     // Las retiradas siguen en R (historial, simulacro a medias) pero ya no salen en nada nuevo
     B.reactivos = B.reactivos.filter(function (r) { return !r.retirado; });
   }
+  var YO_VIEJO = true;   // true mientras «yo» sea la copia de la visita anterior
   function arrancar() {
     // Resultado que no se pudo guardar por falta de conexión: se manda ahora
     var pend = leer(K_PEND);
@@ -156,18 +157,21 @@
     pintarBarra();
     uniPendiente();
     subirManada();
+    if (YO.lobo && !leer(K_LOBO + '_p') && !YO_VIEJO) guardar(K_LOBO, YO.lobo);
     if (!miLobo()) pantallaLobo(true); else if (location.hash === '#perfil') perfil(false); else inicio();
     repetirToque();
   }
   function cargarDatos() {
     var pB = api('banco' + (SIM.bv ? '?v=' + SIM.bv : '')), pY = api('yo'), previo = B ? null : yoGuardado();
-    if (!previo) return Promise.all([pB, pY]).then(function (res) { armarDatos(res[0], res[1]); guardarYo(); arrancar(); });
+    if (!previo) return Promise.all([pB, pY]).then(function (res) { armarDatos(res[0], res[1]); guardarYo(); YO_VIEJO = false; arrancar(); });
     // Con el «yo» guardado no se espera a la red: se pinta ya y se actualiza en segundo plano
     return pB.then(function (banco) {
       armarDatos(banco, previo); arrancar();
       pY.then(function (fresco) {
         if (fresco.email !== previo.email) { recargar(true); return; }
         if (JSON.stringify(fresco) === JSON.stringify(YO)) return;
+        // El lobito de la cuenta manda (lo pudo vestir en otro dispositivo), salvo que aquí haya uno sin subir
+        if (fresco.lobo && !leer(K_LOBO + '_p')) guardar(K_LOBO, fresco.lobo); else fresco.lobo = YO.lobo || fresco.lobo;
         YO = fresco; guardarYo();
         // Repinta solo si sigue en el inicio (no le cambia la pantalla a media pregunta) y nunca con el dedo encima de un botón
         (function repinta() {
@@ -481,7 +485,7 @@
     var n = (YO && YO.nombre || SIM.nombre || '').split(' ')[0];
     return [
       { t: 'Hola' + (n ? ', ' + esc(n) : ''), p: 'Te enseño en un minuto cómo sacarle todo el jugo a tu simulador.', lobo: 1 },
-      { sel: '.sim-stats', t: 'Tu lobito, tu racha y tu lugar', p: 'Cada día que practicas suma a tu racha. Toca tu lobito para cambiarle pelaje, accesorio y nombre; el trofeo te lleva a tus logros y la gráfica a la Liga.' },
+      { sel: '.sim-stats', t: 'Tu lobito, tu racha y tu lugar', p: 'Cada día que practicas suma a tu racha. Toca tu lobito para abrir su vestidor; el trofeo te lleva a tus logros y la gráfica a la Liga.' },
       { sel: '.sim-ruta-hero', t: 'Tu lección de hoy', p: 'Lecciones de 5 preguntas, un tema a la vez y con tutor. No gastan intentos. Junta 5 huellas en cada tema.' },
       { sel: '#acc-meta summary', t: 'Tu universidad y tu meta', p: 'Elige a qué universidad vas y el puntaje que quieres. Tus resultados se calculan como lo hace esa universidad.' },
       { sel: '.sim-nivel', t: 'Sube de nivel', p: 'Empieza por Calentamiento. Si fallas, Vorka Wolf te da una pista y otra oportunidad. Cierra con el examen completo, como el día real.' },
@@ -594,7 +598,7 @@
     var d = diasPractica(), h0 = hoy(), ra = L.racha(d, h0), lg = L.logros(YO.historial, d, meta()), ok = lg.filter(function (x) { return x.ok; }).length;
     var hizo = d.indexOf(h0) >= 0, n = esc(nombreLobo());
     return '<div class="sim-stats">' +
-      '<button type="button" class="sim-st-lobo" id="b-lobo" aria-label="Tu lobito ' + n + ': cambiar pelaje y nombre">' + lobo(L.animoInicio(d, h0)) + '</button>' +
+      '<button type="button" class="sim-st-lobo" id="b-lobo" aria-label="Tu lobito ' + n + ': abrir el vestidor">' + lobo(L.animoInicio(d, h0)) + '</button>' +
       '<button type="button" class="sim-st r' + (hizo ? ' hoy' : '') + '" id="b-logros-r" aria-label="' + ra + (ra === 1 ? ' día' : ' días') + ' de racha' + (hizo ? ', ya practicaste hoy' : ', hoy te toca') + '">' + IC_HOY.racha + '<b class="num">' + ra + '</b></button>' +
       '<button type="button" class="sim-st l" id="b-logros" aria-label="' + ok + ' de ' + lg.length + ' logros">' + IC_HOY.logro + '<b class="num">' + ok + '</b><small>/' + lg.length + '</small></button>' +
       '<a class="sim-st g" href="' + RUTA + '/liga/" aria-label="Tu lugar en la Liga de la semana">' + IC_HOY.liga + '<b class="num" id="liga-lugar">–</b></a>' +
@@ -974,7 +978,7 @@
       '<div class="sim-pf-stats"><div><b class="num">' + ra + '</b><span>' + (ra === 1 ? 'día' : 'días') + ' de racha</span></div><div><b class="num">' + ok + '</b><span>de ' + lg.length + ' logros</span></div><div><b class="num">' + L.miles(L.preguntasDe(YO.historial)) + '</b><span>preguntas</span></div></div>' +
       '<h2 class="sim-pf-h">Tu cuenta</h2><div class="sim-pf-lista" id="pf-cuenta">' +
         fila({ id: 'pf-nombre', i: icono('persona'), t: 'Tu nombre', s: 'Así te saluda el simulador y sales en la Liga', v: esc(nombre.split(' ')[0] || 'Agrégalo') }) +
-        fila({ id: 'pf-lobo', i: '<span class="sim-pf-i sim-pf-lob">' + lobo('feliz') + '</span>', t: 'Tu lobito', s: 'Pelaje, accesorio, playera y nombre', v: esc(nombreLobo()) }) +
+        fila({ id: 'pf-lobo', i: '<span class="sim-pf-i sim-pf-lob">' + lobo('feliz') + '</span>', t: 'El vestidor', s: 'Gorros, lentes, bufandas, colores y nombre de tu lobito', v: esc(nombreLobo()) }) +
         fila({ id: 'pf-logros', i: icono('trofeo'), t: 'Tus logros', v: ok + ' de ' + lg.length }) +
         fila({ href: '/tienda/cuenta/', ext: 1, i: vk('#6B2A85'), t: 'Mis compras y puntos', s: 'Tu cuenta de la tienda Vorka' }) +
       '</div>' +
@@ -1772,28 +1776,59 @@
       '<div class="botones"><button class="btn tinta" id="b-inicio">' + (location.hash === '#perfil' ? 'Volver a mi perfil' : 'Volver al inicio') + '</button></div></section>');
     document.getElementById('b-inicio').onclick = volverDeLobo;
   }
-  // Arma tu lobito: pelaje, accesorio, playera y nombre. La primera vez sale antes del inicio («Después» deja uno gris).
+  // El vestidor: pelaje, playera y una prenda por lugar (cabeza, lentes, cuello, espalda), cada una con su color, más el nombre.
+  // La primera vez sale antes del inicio («Después» deja uno gris). Las prendas viven en src/simulador/lobo.js (LB.PRENDAS).
+  var PESTANAS = [['pelaje', 'Pelaje'], ['playera', 'Playera'], ['cabeza', 'Cabeza'], ['lentes', 'Lentes'], ['cuello', 'Cuello'], ['espalda', 'Espalda']];
   function pantallaLobo(primera) {
-    var x = Object.assign({ pelaje: 'gris', accesorio: 'ninguno', playera: 'morado', nombre: '' }, miLobo() || {});
-    var grupo = function (k, titulo, ops, muestra) {
-      return '<fieldset class="sim-lobo-g"><legend>' + titulo + '</legend><div class="sim-lobo-ops" role="radiogroup" aria-label="' + titulo + '">' + Object.keys(ops).map(function (id) {
-        var sel = x[k] === id;
-        return '<button type="button" role="radio" aria-checked="' + sel + '" class="sim-lobo-op' + (sel ? ' sel' : '') + '" data-k="' + k + '" data-v="' + id + '">' + muestra(id) + '</button>';
-      }).join('') + '</div></fieldset>';
+    var x = Object.assign({ pelaje: 'gris', accesorio: 'ninguno', playera: 'morado', nombre: '' }, miLobo() || {}), tab = primera ? 'pelaje' : 'cabeza', cara = 'feliz';
+    var ver = function () { return document.getElementById('lobo-ver'); };
+    var pinta = function (brinca) {
+      var v = ver(); v.innerHTML = LB.loboSVG(Object.assign({}, x, { animo: cara, titulo: x.nombre || 'Tu lobito', ansioso: true }));
+      if (brinca) { v.classList.remove('brinca'); void v.offsetWidth; v.classList.add('brinca'); }
+      document.getElementById('b-lobo-nada').disabled = !LB.vestido(x);
     };
-    var pinta = function () {
-      document.getElementById('lobo-ver').innerHTML = LB.loboSVG({ pelaje: x.pelaje, playera: x.playera, animo: 'feliz', titulo: x.nombre || 'Tu lobito', ansioso: true });
-      app.querySelectorAll('.sim-lobo-op').forEach(function (b) { var s2 = x[b.dataset.k] === b.dataset.v; b.classList.toggle('sel', s2); b.setAttribute('aria-checked', String(s2)); });
+    var op = function (k, id, dentro, nombre, clase) {
+      var sel = (x[k] || '') === id || (!x[k] && clase === 'sim-ves-c' && x[tab] && LB.PRENDAS[tab][x[tab]][1] === id);   // sin color elegido: el de fábrica
+      return '<button type="button" role="radio" aria-checked="' + sel + '" class="' + clase + (sel ? ' sel' : '') + '" data-k="' + k + '" data-v="' + id + '"' + (clase === 'sim-ves-c' ? ' aria-label="' + esc(nombre) + '" title="' + esc(nombre) + '"' : '') + '>' + dentro + (clase === 'sim-ves-c' ? '' : '<span>' + esc(nombre) + '</span>') + '</button>';
+    };
+    var panel = function () {
+      var s, ops, col = '';
+      if (tab === 'pelaje' || tab === 'playera') {
+        ops = tab === 'pelaje' ? LB.PELAJES : LB.PLAYERAS;
+        s = '<div class="sim-ves-g" role="radiogroup" aria-label="' + (tab === 'pelaje' ? 'Pelaje' : 'Playera') + '">' + Object.keys(ops).map(function (id) { var o = ops[id]; return op(tab, id, '<i style="background:' + (o.base || o[1]) + '"></i>', o.nombre || o[0], 'sim-ves-o'); }).join('') + '</div>';
+      } else {
+        ops = LB.PRENDAS[tab]; var p = ops[x[tab]];
+        // Los colores van pegados a la vista previa: se ven aunque la prenda esté hasta abajo. Sin prenda que pintar, apagados
+        col = '<div class="sim-ves-cs' + (p && p[1] ? '' : ' no') + '"' + (p && p[1] ? '' : ' inert') + ' role="radiogroup" aria-label="Color">' + Object.keys(LB.COLORES).map(function (id) { return op(tab + 'C', id, '<i style="background:' + LB.COLORES[id][1] + '"></i>', LB.COLORES[id][0], 'sim-ves-c'); }).join('') + '</div>';
+        s = '<div class="sim-ves-g" role="radiogroup" aria-label="Prendas">' + op(tab, '', '<svg viewBox="0 0 24 24" class="sim-ves-no" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg>', 'Nada', 'sim-ves-o') +
+          Object.keys(ops).map(function (id) { return op(tab, id, LB.prendaSVG(tab, id, x[tab] === id ? x[tab + 'C'] : ''), ops[id][0], 'sim-ves-o'); }).join('') + '</div>';
+      }
+      document.getElementById('ves-panel').innerHTML = s; document.getElementById('ves-color').innerHTML = col;
+      app.querySelectorAll('.sim-ves-t').forEach(function (b) { var on = b.dataset.t === tab; b.classList.toggle('sel', on); b.setAttribute('aria-selected', String(on)); b.classList.toggle('puesto', !!x[b.dataset.t] && !!LB.PRENDAS[b.dataset.t]); });
     };
     h('<section class="sim-intro sim-lobo">' +
-      '<div class="sim-lobo-cab">' + mentor('feliz') + '<div><h1>' + (primera ? 'Bienvenido a la manada' : 'Tu lobito') + '</h1><p class="sim-lead">' + (primera ? 'Soy Vorka Wolf. Te voy a dar pistas cuando falles. Antes, arma al lobito que te va a acompañar en cada práctica.' : 'Cámbialo cuando quieras. Te acompaña en todos los simuladores de Vorka.') + '</p></div></div>' +
-      '<div class="sim-lobo-g2"><div class="sim-lobo-ver" id="lobo-ver"></div><div>' +
-      grupo('pelaje', 'Pelaje', LB.PELAJES, function (id) { return '<i class="sim-mues" style="background:' + LB.PELAJES[id].base + '"></i>' + esc(LB.PELAJES[id].nombre); }) +
-      grupo('playera', 'Playera', LB.PLAYERAS, function (id) { return '<i class="sim-mues" style="background:' + LB.PLAYERAS[id][1] + '"></i>' + esc(LB.PLAYERAS[id][0]); }) +
+      '<div class="sim-lobo-cab">' + (primera ? mentor('feliz') : '') + '<div><h1>' + (primera ? 'Bienvenido a la manada' : 'El vestidor') + '</h1><p class="sim-lead">' + (primera ? 'Soy Vorka Wolf. Te voy a dar pistas cuando falles. Antes, arma al lobito que te va a acompañar en cada práctica.' : 'Vístelo como quieras. Te acompaña en todos los simuladores de Vorka.') + '</p></div></div>' +
+      '<div class="sim-ves"><div class="sim-ves-l"><button type="button" class="sim-lobo-ver" id="lobo-ver" aria-label="Ver otra cara de tu lobito"></button>' +
+      '<div class="sim-ves-b"><button type="button" id="b-lobo-azar">Sorpréndeme</button><button type="button" id="b-lobo-nada">Quitar todo</button></div><div id="ves-color"></div></div>' +
+      '<div class="sim-ves-r"><div class="sim-ves-ts" role="tablist" aria-label="Vestidor">' + PESTANAS.map(function (p) { return '<button type="button" role="tab" class="sim-ves-t" data-t="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div><div id="ves-panel" role="tabpanel"></div>' +
       '<label class="sim-lobo-n" for="lobo-nombre">Ponle nombre <small>(opcional)</small></label><input id="lobo-nombre" maxlength="20" autocomplete="off" placeholder="Ej. Toto" value="' + esc(x.nombre) + '">' +
-      '</div></div><div class="botones"><button class="btn tinta" id="b-lobo-ok">' + (primera ? 'Empezar' : 'Guardar') + ' ' + FL + '</button>' + (primera ? '<button class="btn blanco" id="b-lobo-no">Después</button>' : '<button class="btn blanco" id="b-lobo-no">Cancelar</button>') + '</div></section>');
-    pinta();
-    app.querySelectorAll('.sim-lobo-op').forEach(function (b) { b.onclick = function () { x[b.dataset.k] = b.dataset.v; pinta(); }; });
+      '</div></div><div class="botones sim-ves-fin"><button class="btn tinta" id="b-lobo-ok">' + (primera ? 'Empezar' : 'Guardar') + ' ' + FL + '</button><button class="btn blanco" id="b-lobo-no">' + (primera ? 'Después' : 'Cancelar') + '</button></div></section>');
+    panel(); pinta();
+    app.querySelector('.sim-ves-ts').onclick = function (e) { var b = e.target.closest('.sim-ves-t'); if (!b) return; tab = b.dataset.t; panel(); b.scrollIntoView({ block: 'nearest', inline: 'center' }); };
+    document.getElementById('ves-panel').onclick = document.getElementById('ves-color').onclick = function (e) {
+      var b = e.target.closest('[data-k]'); if (!b) return; var k = b.dataset.k, v = b.dataset.v;
+      if (v) x[k] = v; else delete x[k];
+      if (LB.PRENDAS[k]) delete x[k + 'C'];   // prenda nueva: con su color de fábrica
+      panel(); pinta(true); var f = app.querySelector('.sim-ves [data-k="' + k + '"][data-v="' + v + '"]'); if (f) f.focus({ preventScroll: true });
+    };
+    ver().onclick = function () { cara = LB.ANIMOS[(LB.ANIMOS.indexOf(cara) + 1) % LB.ANIMOS.length]; pinta(true); };
+    var uno = function (o) { var l = Object.keys(o); return l[Math.floor(Math.random() * l.length)]; };
+    document.getElementById('b-lobo-azar').onclick = function () {
+      x.pelaje = uno(LB.PELAJES); x.playera = uno(LB.PLAYERAS);
+      Object.keys(LB.PRENDAS).forEach(function (k) { delete x[k]; delete x[k + 'C']; if (Math.random() < (k === 'espalda' ? .35 : .75)) { x[k] = uno(LB.PRENDAS[k]); if (LB.PRENDAS[k][x[k]][1]) x[k + 'C'] = uno(LB.COLORES); } });
+      cara = 'festejo'; panel(); pinta(true);
+    };
+    document.getElementById('b-lobo-nada').onclick = function () { Object.keys(LB.PRENDAS).forEach(function (k) { delete x[k]; delete x[k + 'C']; }); panel(); pinta(true); };
     document.getElementById('b-lobo-ok').onclick = function () { x.nombre = document.getElementById('lobo-nombre').value.trim().slice(0, 20); guardarLobo(x); volverDeLobo(); };
     document.getElementById('b-lobo-no').onclick = function () { if (primera) guardarLobo({ pelaje: 'gris', accesorio: 'ninguno', playera: 'morado', nombre: '' }); volverDeLobo(); };
   }

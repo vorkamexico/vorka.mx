@@ -1627,3 +1627,45 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 .sim-mat .s-oro { background: var(--oro, #E8B33A); }
 :root[data-sim][data-tema="oscuro"] .sim-regla { background: var(--morado-suave); }
 :root[data-sim][data-tema="oscuro"] .sim-regla p { color: var(--fg); }
+
+/* El vestidor del lobito: vista previa fija arriba (celular) o a la izquierda (computadora), pestañas y prendas */
+.sim-ves { display: grid; gap: 16px; margin: 18px 0 0; }
+.sim-ves-l { position: sticky; top: 64px; z-index: 5; background: var(--bg); padding: 6px 0 6px; display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 10px; }
+#ves-color { grid-column: 1 / -1; }
+.sim-ves .sim-lobo-ver { display: block; width: 100%; max-width: none; padding: 6px; font: inherit; cursor: pointer; }
+.sim-ves .sim-lobo-ver .lobo { width: min(176px, 46vw); height: auto; margin: 0 auto; }
+.sim-ves .sim-lobo-ver.brinca .lobo { animation: vesBrinca .38s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes vesBrinca { 0% { transform: scale(.94) } 55% { transform: scale(1.04) } 100% { transform: none } }
+@media (prefers-reduced-motion: reduce) { .sim-ves .sim-lobo-ver.brinca .lobo { animation: none; } }
+.sim-ves-b { display: grid; gap: 10px; }
+.sim-ves-b button { min-height: 42px; padding: 0 6px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--fg); font: inherit; font-size: 14.5px; font-weight: 650; cursor: pointer; }
+.sim-ves-b button:disabled { opacity: .45; cursor: default; }
+.sim-ves-r { min-width: 0; }
+.sim-ves-ts { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 0 14px; padding: 2px 0; }
+.sim-ves-ts::-webkit-scrollbar { display: none; }
+.sim-ves-t { flex: none; position: relative; min-height: 42px; padding: 0 15px; border: 0; border-radius: 999px; background: var(--bg-2); color: var(--fg-2); font: inherit; font-size: 14.5px; font-weight: 650; cursor: pointer; }
+.sim-ves-t.sel { background: var(--j-morado, #8B45E8); color: #fff; }
+.sim-ves-t.puesto::after { content: ""; position: absolute; right: 7px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--j-verde, #2FA36B); }
+.sim-ves-t.sel.puesto::after { background: #fff; }
+.sim-ves-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+.sim-ves-o { display: grid; grid-template-rows: 62px auto; justify-items: center; align-items: center; gap: 6px; padding: 10px 6px; border-radius: 18px; border: 2px solid var(--line); background: var(--card); color: var(--fg); font: inherit; font-size: 13.5px; line-height: 1.2; cursor: pointer; }
+.sim-ves-o svg { width: 100%; max-width: 92px; height: 60px; }
+.sim-ves-o svg.sim-ves-no { width: 30px; height: 30px; color: var(--fg-2); }
+.sim-ves-o i { width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(20, 17, 20, .16), inset 0 -8px 0 rgba(20, 17, 20, .08); }
+.sim-ves-o.sel { border-color: var(--j-morado, #8B45E8); background: var(--j-morado-t, rgba(139, 69, 232, .12)); font-weight: 700; }
+.sim-ves-cs { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; margin: 0; }
+.sim-ves-cs.no { opacity: .28; pointer-events: none; }
+.sim-ves-c { display: grid; place-items: center; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.sim-ves-c i { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(20, 17, 20, .2); }
+.sim-ves-c.sel i { outline: 2.5px solid var(--j-morado, #8B45E8); outline-offset: 2.5px; }
+.sim-ves-fin { margin-top: 20px; }
+:root[data-sim][data-tema="oscuro"] .sim-ves-o svg:not(.sim-ves-no) { filter: drop-shadow(0 0 .6px rgba(255, 255, 255, .9)); }
+@media (min-width: 760px) {
+  .sim-ves { grid-template-columns: 320px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .sim-ves-l { top: 90px; padding: 0; grid-template-columns: minmax(0, 1fr); }
+  .sim-ves-b { grid-template-columns: 1fr 1fr; }
+  .sim-ves-ts { flex-wrap: wrap; }
+  .sim-ves .sim-lobo-ver { padding: 18px; position: static; }
+  .sim-ves .sim-lobo-ver .lobo { width: 100%; }
+  .sim-ves-g { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+}
