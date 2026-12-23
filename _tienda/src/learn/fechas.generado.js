@@ -1,6 +1,6 @@
 // Generado por _tienda/scripts/fechas-learn.mjs (corre solo antes de npm test): no editar a mano. Fecha de cada página de Learn para el sitemap.
 export const FECHAS_LEARN = {
- "/learn/": "2026-12-22",
+ "/learn/": "2026-12-23",
  "/learn/paa/": "2026-10-31",
  "/learn/unam/": "2026-10-31",
  "/learn/ecoems/": "2026-10-31",
@@ -26,7 +26,8 @@ export const FECHAS_LEARN = {
  "/learn/exani-ii/como-estudiar-para-el-exani-ii/": "2026-12-20",
  "/learn/excoba/excoba-guia-y-temario/": "2026-12-20",
  "/learn/piense-ii/examen-prepa-udg-piense-ii/": "2026-12-20",
- "/learn/finanzas/": "2026-12-22",
+ "/learn/finanzas/": "2026-12-23",
+ "/learn/finanzas/reto-de-ahorro-52-semanas/": "2026-12-23",
  "/learn/finanzas/como-invertir-en-cetes/": "2026-12-22",
  "/learn/finanzas/fondo-de-emergencia/": "2026-12-18",
  "/learn/finanzas/cuanto-me-descuentan-de-isr/": "2026-12-15",

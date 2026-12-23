@@ -36,11 +36,11 @@ const AD_ENV = { ADSENSE_CLIENT: 'ca-pub-1234567890123456', ADSENSE_SLOTS: 'intr
 const OFICIALES = /^https:\/\/(comparador\.banxico\.org\.mx|www\.banxico\.org\.mx|www\.diputados\.gob\.mx|revista\.condusef\.gob\.mx|www\.condusef\.gob\.mx\/documentos|www\.gob\.mx\/(condusef|profedet|profeco|cms|conasami)|dof\.gob\.mx|www\.sat\.gob\.mx\/minisitio|sidof\.segob\.gob\.mx|www\.cetesdirecto\.com\/sites\/portal|www\.inegi\.org\.mx|gaceta\.diputados\.gob\.mx|faq\.whatsapp\.com|about\.fb\.com\/ltam\/news)\//;
 
 describe('Vorka Learn › Finanzas personales', () => {
-  it('trece artículos con URL única en /learn/finanzas/', () => {
-    expect(ARTICULOS_FINANZAS).toHaveLength(13);
-    expect(new Set(RUTAS).size).toBe(13);
+  it('catorce artículos con URL única en /learn/finanzas/', () => {
+    expect(ARTICULOS_FINANZAS).toHaveLength(14);
+    expect(new Set(RUTAS).size).toBe(14);
     for (const r of RUTAS) expect(r).toMatch(/^\/learn\/finanzas\/[a-z0-9-]+\/$/);
-    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(13);
+    for (const k of ['titulo', 'descripcion', 'h1', 'lead']) expect(new Set(ARTICULOS_FINANZAS.map(x => x[k])).size).toBe(14);
   });
 
   it('cada artículo responde 200 con title ≤ 60, description ≤ 155, canonical, OG de artículo y un solo H1', async () => {
@@ -104,7 +104,7 @@ describe('Vorka Learn › Finanzas personales', () => {
       'como-ahorrar-si-eres-joven': '/tienda/clara/', 'aguinaldo-cuanto-te-toca': '/tienda/clara/',
       'buen-fin-como-comprar-sin-endeudarte': '/tienda/clara/', 'como-hacer-un-presupuesto-personal': '/tienda/clara/',
       'fraude-por-whatsapp': '/learn/finanzas/como-funciona-una-tarjeta-de-credito/', 'como-saber-si-estoy-en-buro-de-credito': '/tienda/clara/',
-      'cuanto-me-descuentan-de-isr': '/tienda/clara/', 'fondo-de-emergencia': '/tienda/clara/', 'como-invertir-en-cetes': '/tienda/clara/' };
+      'cuanto-me-descuentan-de-isr': '/tienda/clara/', 'fondo-de-emergencia': '/tienda/clara/', 'como-invertir-en-cetes': '/tienda/clara/', 'reto-de-ahorro-52-semanas': '/tienda/clara/' };
     for (const x of ARTICULOS_FINANZAS) {
       const main = principal(await (await pedir(rutaArticuloFinanzas(x))).text());
       const finales = main.match(/<aside class="lr-final"[\s\S]*?<\/aside>/g) || [];
@@ -230,6 +230,19 @@ describe('Vorka Learn › Finanzas personales', () => {
     }
     // Límite exprés: 3,000 UDIS × 8.985071 ≈ 26,955 pesos («casi 27 mil»)
     expect(Math.round(3000 * 8.985071)).toBe(26955); expect(t).toContain('casi 27 mil pesos');
+    // Reto de 52 semanas: total = base × 1,378; primera mitad = base × 351; semanas 49 a 52 = base × 202 (CONDUSEF: 13,780 con base 10)
+    const sum = (a, b) => { let s = 0; for (let n = a; n <= b; n++) s += n; return s; };
+    expect(sum(1, 52)).toBe(1378); expect(sum(1, 26)).toBe(351); expect(sum(27, 52)).toBe(1027); expect(sum(49, 52)).toBe(202); expect(sum(1, 30)).toBe(465);
+    expect(10 * 1378).toBe(13780); expect(Math.round(13780 / 52)).toBe(265); expect(1027 / 1378).toBeGreaterThan(0.74);
+    for (const txt of ['8 × 1,378 = <b>$11,024</b>', '8 × 351 = <b>$2,808</b>', '8 × 1,027 = <b>$8,216</b>', '8 × 202 = <b>$1,616</b>', '8 × 52 = <b>$416</b>',
+      '$10,000 ÷ 52 = 192.31', '52 × $193 = <b>$10,036</b>']) expect(t).toContain(txt);
+    expect(Math.ceil(10000 / 1378)).toBe(8); expect(52 * 193).toBe(10036); expect((10000 / 52).toFixed(2)).toBe('192.31');
+    const reto = ARTICULOS_FINANZAS.find(x => x.slug === 'reto-de-ahorro-52-semanas').secciones.map(y => y.html).join(' ');
+    for (const txt of ['<td>520</td><td>13,780</td>', '<td>260</td><td>3,510</td>', '<b>68,900</b>', '<b>137,800</b>', '<td>416</td><td><b>11,024</b></td>', '<td>1,924</td><td><b>50,986</b></td>']) expect(reto).toContain(txt);
+    // Fechas: el lunes 4 de enero de 2027 + 51 semanas = 27 de diciembre de 2027 (la semana 52 termina el domingo 2 de enero de 2028); la 49 empieza el 6 de diciembre
+    const lunes = new Date(Date.UTC(2027, 0, 4)); expect(lunes.getUTCDay()).toBe(1);
+    const sem = n => new Date(lunes.getTime() + (n - 1) * 7 * 864e5).toISOString().slice(0, 10);
+    expect(sem(49)).toBe('2027-12-06'); expect(new Date(Date.UTC(2027, 0, 4 + 52 * 7 - 1)).toISOString().slice(0, 10)).toBe('2028-01-02');
     for (const txt of ['= <b>$400</b>', '= <b>$2,400</b>', '= <b>$600</b>', '= <b>$9,000</b>', '= <b>$18,000</b>']) expect(t).toContain(txt);
   });
 
