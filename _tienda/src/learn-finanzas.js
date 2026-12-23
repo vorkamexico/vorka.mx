@@ -117,6 +117,11 @@ const F = {
   cetesFaq: { nombre: 'cetesdirecto (Nacional Financiera): Preguntas frecuentes (requisitos, Contrato Exprés, horarios, retiros, reinversión y beneficiarios)', url: 'https://www.cetesdirecto.com/sites/portal/preguntasFrecuentes.cetesdirecto' },
   lif2027: { nombre: 'Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2027 (artículo 24, tasa de retención anual de 0.68 %; DOF 13-11-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LIF_2027.pdf' },
   lisrIntereses: { nombre: 'Ley del Impuesto sobre la Renta (artículos 54 y 135, retención sobre el capital que genera intereses y pago definitivo hasta 100 mil pesos)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf' },
+  // Reto de ahorro de 52 semanas (revisadas el 23 de diciembre de 2026): CONDUSEF, revista Proteja su Dinero (retos de ahorro,
+  // septiembre de 2019: 52 semanas de 10 en 10 = 13,780 pesos, iniciarlo a principios de año, reto de 30 días = 465 pesos,
+  // cuenta de depósito básica sin comisiones) y «Reta a tu ahorro» (mayo de 2026: meta con casillas que vas tachando).
+  condusefRetos: { nombre: 'CONDUSEF, revista Proteja su Dinero: ¡Ahorrar nunca fue tan fácil! Conoce los retos más populares de ahorro (septiembre de 2019)', url: 'https://revista.condusef.gob.mx/ahorro-general/ahorro-formal/2019/09/ahorrar-nunca-fue-tan-facil/' },
+  condusefReta: { nombre: 'CONDUSEF, revista Proteja su Dinero: Reta a tu ahorro (mayo de 2026)', url: 'https://revista.condusef.gob.mx/ahorro-general/2026/05/reta-a-tu-ahorro/' },
   banxicoSubastas: { nombre: 'Banco de México: Valores gubernamentales, resultados de las subastas primarias (tasas de los Cetes de cada semana)', url: 'https://www.banxico.org.mx/mercados/valores-gubernamentales-secto.html' },
 };
 
@@ -125,7 +130,7 @@ const F = {
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
 <p class="gu-ej-p">${titulo}</p>${html}</div>`;
 const r = slug => `${RUTA_FINANZAS}${slug}/`;
-const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal', fraude: 'fraude-por-whatsapp', buro: 'como-saber-si-estoy-en-buro-de-credito', nomina: 'cuanto-me-descuentan-de-isr', fondo: 'fondo-de-emergencia', cetes: 'como-invertir-en-cetes' };
+const S = { tarjeta: 'como-funciona-una-tarjeta-de-credito', prestar: 'como-prestar-dinero-a-un-familiar-o-amigo', tanda: 'como-organizar-una-tanda', deudas: 'como-salir-de-deudas', ahorro: 'como-ahorrar-si-eres-joven', aguinaldo: 'aguinaldo-cuanto-te-toca', buenfin: 'buen-fin-como-comprar-sin-endeudarte', presupuesto: 'como-hacer-un-presupuesto-personal', fraude: 'fraude-por-whatsapp', buro: 'como-saber-si-estoy-en-buro-de-credito', nomina: 'cuanto-me-descuentan-de-isr', fondo: 'fondo-de-emergencia', cetes: 'como-invertir-en-cetes', reto: 'reto-de-ahorro-52-semanas' };
 
 // Llamados finales (uno por artículo). Cuentas se describe con lo que de verdad hace (src/cuentas.js y /legal/cuentas/).
 const final = (etiqueta, t, d, href, boton) => `<aside class="lr-final" aria-label="${esc(etiqueta)}"><p><b class="lr-final-t">${t}</b>${d}</p>
@@ -205,6 +210,14 @@ const LLAMADO = {
     puntos: ['El resumen de tu mes, para ver cuánto te sobra de verdad y cuánto puedes invertir.', 'Con Clara Pro: metas de ahorro con fecha, para seguir lo que vas juntando; pruébalo 7 días sin poner tarjeta.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago para no generar intereses.'],
     nota: 'Clara no es un banco, no invierte por ti, no compra Cetes, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
+  // Clara para seguir el reto: las metas de ahorro con fecha (Clara Pro) llevan cuánto vas y cuánto falta; el resumen del mes
+  // dice si la semana que toca te alcanza (mismos datos de la ficha que «clara»; Clara no guarda ni mueve el dinero del reto)
+  claraReto: llamadoProducto({ etiqueta: 'Sigue tu reto con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Quieres ver cuánto llevas y cuánto te falta para tu meta?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['El resumen de tu mes, para saber si la semana que toca te alcanza sin quedarte corto.', 'Con Clara Pro: metas de ahorro con fecha, para seguir tu reto semana a semana; pruébalo 7 días sin poner tarjeta.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago para no generar intereses.'],
+    nota: 'Clara no es un banco, no guarda ni mueve tu dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   // Cuentas no tiene que ver con tarjetas: el siguiente paso útil es la guía de deudas
   deudas: llamadoGuia({ titulo: '¿Ya traes un saldo que no alcanzas a liquidar?',
     texto: 'Si tu tarjeta ya se volvió una deuda, te explicamos cómo ordenarla, negociar con tu banco y cuidar tu historial, paso a paso.',
@@ -221,6 +234,112 @@ const LLAMADO = {
 
 // ---------- los artículos ----------
 export const ARTICULOS_FINANZAS = [
+  // =============== 14. Reto de ahorro de 52 semanas (guía; Clara) ===============
+  // Revisada el 23 de diciembre de 2026: CONDUSEF, Proteja su Dinero (sep 2019: 52 semanas de 10 en 10 = 13,780 pesos,
+  // conviene iniciarlo a principios de año, reto de 30 días = 465 pesos, cuenta de depósito básica sin comisiones; may 2026:
+  // meta con casillas que vas tachando), LPAB art. 11 (IPAB, 400 mil UDIS por persona por banco), LFT art. 87 (aguinaldo
+  // antes del 20 de diciembre) y la FAQ de cetesdirecto (Ahorro Recurrente desde 300 pesos). La aritmética (total = base ×
+  // 1,378; primera mitad = base × 351; semanas 49 a 52 = base × 202) es nuestra y la revisa la prueba. Las versiones
+  // (al revés, fija, quincenal, por casillas), qué hacer si te saltas una semana y los errores son consejo nuestro y se dicen así.
+  {
+    slug: S.reto, llamado: 'claraReto', actualizado: '2026-12-23', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Reto de ahorro 52 semanas: tabla y cómo sí terminarlo',
+    descripcion: 'Saca la tabla del reto de 52 semanas para tu meta (5, 10 o 50 mil pesos), elige la versión que aguanta tu bolsillo y empieza el primer lunes de enero.',
+    h1: 'Reto de ahorro de 52 semanas: tabla, cuánto juntas según tu meta y cómo llegar a la semana 52',
+    lead: 'El reto de 52 semanas consiste en ahorrar <b>10 pesos la primera semana, 20 la segunda, 30 la tercera</b> y así hasta 520 en la última. Si no te saltas ninguna, al final del año tienes <b>13,780 pesos</b>, según CONDUSEF. Aquí tienes la tabla completa, cuánto te toca apartar para tu propia meta y la trampa del final del año, que es donde casi todos lo dejan.',
+    secciones: [
+      { h2: '¿Cómo funciona el reto de ahorro de 52 semanas?', html: caja('Lo esencial', ul([
+          'Cada semana apartas la base multiplicada por el número de semana: con base de 10, la semana 7 son 70 pesos.',
+          'La cuenta para cualquier base: <b>total = base × 1,378</b>. Con 10 juntas 13,780; con 20, 27,560.',
+          'Casi <b>tres cuartas partes</b> del dinero se juntan en la segunda mitad del año, y las cuatro semanas más caras caen en diciembre.',
+          'Guarda el dinero en una cuenta regulada y aparte, no en la cartera.',
+        ]))
+        + p('CONDUSEF lo recopiló en su revista Proteja su Dinero como uno de los retos de ahorro más populares, y recomienda <b>iniciarlo a principios de año</b>. Si empiezas el lunes 4 de enero de 2027, la semana 52 termina el domingo 2 de enero de 2028.')
+        + p('Funciona porque al principio casi no se siente: 10, 20, 30 pesos. Para cuando los montos suben, ya tienes la costumbre y un ahorro que no quieres perder.') },
+
+      { h2: 'Tabla del reto de 52 semanas de 10 pesos', html: p('Cópiala, imprímela o tómale captura. Cada semana tacha la fila y anota la fecha.')
+        + tabla(['Semana', 'Ahorras', 'Llevas', 'Semana', 'Ahorras', 'Llevas'],
+          Array.from({ length: 26 }, (_, i) => {
+            const fila = n => [String(n), (n * 10).toLocaleString('en-US'), (5 * n * (n + 1)).toLocaleString('en-US')];
+            return [...fila(i + 1), ...fila(i + 27)];
+          }), 'Cifras en pesos, con base de 10: la semana n son n × 10 y lo acumulado es 10 × n × (n + 1) ÷ 2.')
+        + p('Si prefieres llevarlo en una hoja de cálculo: en la columna A escribe del 1 al 52; en B2 pon <b>=A2*10</b> (cambia el 10 por tu base) y arrástrala hacia abajo; en C2 pon <b>=B2</b> y en C3, <b>=C2+B3</b>, y arrástrala. La columna C te dice cuánto llevas.') },
+
+      { h2: '¿Cuánto se junta con el reto de 52 semanas de 20, 50 o 100 pesos?', html: p('Multiplica tu base por 1,378. Esta tabla te dice también cuánto pesa el final del año:')
+        + tabla(['Base', 'Total en 52 semanas', 'Semana 52', 'Primeras 26 semanas', 'Semanas 49 a 52 (diciembre)'], [5, 10, 20, 50, 100].map(b =>
+          [String(b), `<b>${(b * 1378).toLocaleString('en-US')}</b>`, (b * 52).toLocaleString('en-US'), (b * 351).toLocaleString('en-US'), (b * 202).toLocaleString('en-US')]),
+          'Cifras en pesos. Diciembre, si empiezas el lunes 4 de enero de 2027.')
+        + p('¿Tienes una meta concreta? Divide la meta entre 1,378 y redondea hacia arriba. Esa es tu base:')
+        + tabla(['Tu meta', 'Base', 'Semana 1', 'Semana 52', 'Juntas'], [5000, 10000, 20000, 30000, 50000].map(m => {
+          const b = Math.ceil(m / 1378);
+          return [`${(m / 1000).toLocaleString('en-US')} mil`, String(b), String(b), (b * 52).toLocaleString('en-US'), `<b>${(b * 1378).toLocaleString('en-US')}</b>`];
+        }), 'Cifras en pesos. El reto de 10 mil pesos, por ejemplo, empieza con 8 y termina con 416.')
+        + p('Revisa la columna de la semana 52 antes de elegir. Si ese monto no te cabe en una semana normal, baja la base o usa una de las versiones de abajo.') },
+
+      { h2: '¿Por qué la mayoría abandona el reto (y cómo evitarlo)?', html: p('Por la forma de la escalera. Con cualquier base, las primeras 26 semanas suman base × 351 y las últimas 26, base × 1,027: <b>casi el 75 % del dinero</b> se aparta de julio en adelante. Y las semanas 49 a 52 caen justo en diciembre, el mes de las posadas y los regalos.')
+        + ejemplo('Diego tiene 19 años, trabaja los fines de semana y quiere juntar 10 mil pesos en 2027. Su base es 8.', ul([
+          'Total: 8 × 1,378 = <b>$11,024</b>.',
+          'De enero a junio (semanas 1 a 26): 8 × 351 = <b>$2,808</b>.',
+          'De julio a diciembre (semanas 27 a 52): 8 × 1,027 = <b>$8,216</b>.',
+          'Solo las semanas 49 a 52, en diciembre: 8 × 202 = <b>$1,616</b>. La semana 52 sola son 8 × 52 = <b>$416</b>.',
+          'Si mejor aparta lo mismo cada semana: $10,000 ÷ 52 = 192.31, redondeado a <b>$193</b>; 52 × $193 = <b>$10,036</b>.',
+        ]))
+        + p('Tres formas de que no te pase, como consejo nuestro:')
+        + ol([
+          ['Aparta diciembre con tu aguinaldo', 'La ley obliga a pagarlo antes del 20 de diciembre (Ley Federal del Trabajo, artículo 87). El día que te llegue, deposita de golpe las semanas 49 a 52.'],
+          ['Adelanta semanas cuando te sobre', 'Si un mes te va bien, paga ya una de las semanas caras (por ejemplo, la 50) y táchala. En la recta final solo te quedan las baratas.'],
+          ['Si tu ingreso cambia mucho, cambia de versión', 'La versión fija o la de casillas, en la siguiente tabla, aguantan mejor una semana floja.'],
+        ]) },
+
+      { h2: '¿Qué versión del reto de ahorro te conviene?', html: tabla(['Versión', 'Cómo es', 'Para quién'], [
+          ['Creciente (la clásica)', 'De 10 en 10, de 10 a 520. Total de 13,780.', 'Quien tiene sueldo fijo y aguinaldo para cubrir diciembre.'],
+          ['Al revés', 'Empiezas con 520 y bajas 10 cada semana. Mismo total.', 'Quien arranca con dinero extra. Ojo: en enero también hay gastos fuertes.'],
+          ['Fija', 'La misma cantidad cada semana: tu meta ÷ 52. Con 13,780 de meta, son 265 por semana.', 'Quien quiere saber siempre cuánto toca.'],
+          ['Quincenal', 'Tu meta ÷ 26, el día que te pagan.', 'Quien cobra por quincena: no te obliga a guardar billetes de un viernes al otro.'],
+          ['Por casillas', 'Escribes las 52 cantidades en una hoja y cada semana tachas la que puedas pagar, en cualquier orden.', 'Ingreso variable: semana floja, casilla chica; semana buena, casilla grande.'],
+          ['30 días', 'Un peso el día 1, dos el día 2, hasta 30. Total de 465, según CONDUSEF.', 'Para probar si el hábito te funciona antes de comprometerte un año.'],
+        ], 'Las versiones son consejo nuestro, salvo la clásica y la de 30 días, que describe CONDUSEF. La de casillas se parece al reto con casillas que CONDUSEF propone para metas en su número de mayo de 2026.')
+        + p(`Si todavía no sabes cuánto te sobra a la semana, ${a(r(S.presupuesto), 'haz tu presupuesto')} primero: la base correcta sale de ahí, no de lo que hace un video.`) },
+
+      { h2: '¿Dónde guardar el dinero del reto de 52 semanas?', html: p('En una alcancía es fácil sacar «prestado» y no hay protección si se pierde. CONDUSEF sugiere guardar el ahorro en una <b>cuenta de depósito básica</b>, que no cobra comisiones, para poder retirarlo cuando lo necesites.')
+        + ul([
+          '<b>Una cuenta o un apartado en la app de tu banco</b>, separado de tu dinero diario. Los depósitos bancarios los protege el IPAB hasta 400 mil UDIS por persona en cada banco (Ley de Protección al Ahorro Bancario, artículo 11).',
+          '<b>Programa el depósito</b> el mismo día que cobras, si tu banco lo permite. Lo que no ves, no lo gastas.',
+          `<b>Cuando ya lleves una buena cantidad</b>, por ejemplo a la mitad del año, puedes mandar una parte a Cetes para que gane intereses. Su Ahorro Recurrente pide al menos 300 pesos por cargo; te explicamos cómo en ${a(r(S.cetes), 'cómo invertir en Cetes Directo')}.`,
+        ])
+        + p(`Si todavía no tienes un colchón para imprevistos, usa el reto para empezarlo. En ${a(r(S.fondo), 'fondo de emergencia')} calculas cuánto necesitas.`) },
+
+      { h2: 'Cómo empezar el reto de 52 semanas el 4 de enero', html: ol([
+          ['Elige tu meta y tu base', 'Divide la meta entre 1,378 y redondea hacia arriba. Revisa que la semana 52 te quepa en el bolsillo.'],
+          ['Escoge la versión', 'Clásica si tienes sueldo fijo, quincenal si cobras cada 15 días, por casillas si tu ingreso cambia.'],
+          ['Abre el lugar donde lo vas a guardar', 'Una cuenta o un apartado sin comisiones, a tu nombre, que no uses para pagar.'],
+          ['Pega la tabla donde la veas', 'En el refri, en tu cuaderno o como fondo de pantalla. Tacha cada semana con la fecha.'],
+          ['Pon una alarma', 'El día que cobras, con el texto «Semana __ del reto: __ pesos».'],
+          ['Revisa cada mes', 'Suma lo que llevas contra la columna «Llevas». Si vas atrás, decide cómo te pones al corriente antes de que se acumule.'],
+        ])
+        + p('<b>Si te saltas una semana</b>, no vuelvas a empezar. Consejo nuestro: paga esa semana junto con la siguiente; si son dos o más, cámbiate a la versión de casillas y sigue desde donde vas. Un reto de 40 semanas cumplidas vale más que uno de 52 que dejaste en marzo.') },
+
+      { h2: 'Errores comunes en el reto de ahorro', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Elegir una base por lo que se ve bonito en redes', 'Calcúlala con tu meta y revisa la semana 52 antes de empezar.'],
+          ['Usar el dinero del reto «solo por esta vez»', 'Si es una emergencia de verdad, úsalo, y después retoma la tabla donde ibas. Si es un antojo, no.'],
+          ['Pagar tarjeta con intereses mientras ahorras', 'Consejo nuestro: una tarjeta cobra mucho más de lo que gana tu ahorro. Haz el reto con una base chica y manda el resto a liquidar la deuda.'],
+          ['Dejar diciembre para diciembre', 'Aparta las semanas 49 a 52 con el aguinaldo o adelántalas a lo largo del año.'],
+          ['Guardarlo en la cartera o en un cajón', 'En una cuenta regulada, aparte y sin comisiones.'],
+        ])
+        + p(`Esta semana elige tu base, abre tu apartado y deja lista la alarma para el lunes 4 de enero. Si traes deudas, empieza por ${a(r(S.deudas), 'nuestra guía para salir de deudas')}. Y si alguien en tu casa también quiere ahorrar en 2027, mándale la tabla y háganlo juntos.`) },
+    ],
+    faq: [
+      { p: '¿Cuánto se ahorra en el reto de 52 semanas?', r: 'Con la versión clásica de CONDUSEF, empezando con 10 pesos y subiendo 10 cada semana, juntas 13,780 pesos. Con cualquier otra base, multiplica la base por 1,378: con 20 pesos son 27,560 y con 50, 68,900.' },
+      { p: '¿Cuánto se junta en el reto de 52 semanas de 50 pesos?', r: '68,900 pesos. La primera semana apartas 50 y la última, 2,600. Revisa que esa última semana te quepa antes de empezar.' },
+      { p: '¿Cómo hacer un reto de ahorro de 10 mil pesos?', r: 'Divide 10 mil entre 1,378 y redondea hacia arriba: tu base es 8. Empiezas con 8 pesos, subes 8 cada semana, terminas con 416 y juntas 11,024. Si lo prefieres fijo, son 193 pesos por semana.' },
+      { p: '¿Cuándo empezar el reto de 52 semanas?', r: 'CONDUSEF recomienda iniciarlo a principios de año. Si empiezas el lunes 4 de enero de 2027, terminas el domingo 2 de enero de 2028. También puedes empezar cualquier semana: lo que importa es no saltarte ninguna.' },
+      { p: '¿Qué pasa si no completo una semana del reto?', r: 'No empieces de cero. Paga esa semana junto con la siguiente o cámbiate a la versión por casillas, donde tachas las cantidades en el orden que puedas.' },
+      { p: '¿Cómo hacer el reto de ahorro en pareja?', r: 'Consejo nuestro: cada quien con su propia tabla y su propia base, en cuentas a su nombre, y una revisión juntos cada mes. Si comparten una meta, pueden turnarse las semanas: uno las nones y otro las pares.' },
+    ],
+    fuentes: [F.condusefRetos, F.condusefReta, F.lpab, F.lft, F.cetesFaq],
+    relacionadas: [S.fondo, S.cetes, S.presupuesto],
+  },
+
   // =============== 13. Cómo invertir en Cetes Directo paso a paso (guía; Clara) ===============
   // Revisada el 22 de diciembre de 2026: preguntas frecuentes de cetesdirecto (requisitos: mayor de 18, INE, CURP, RFC y
   // CLABE de una cuenta a tu nombre; horario de apertura 9 a 18 h; Contrato Exprés de 3,000 UDIS al mes y migración con
