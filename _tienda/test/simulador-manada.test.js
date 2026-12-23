@@ -5,10 +5,11 @@ import vm from 'node:vm';
 import { existsSync } from 'node:fs';
 import { d1 } from './d1.js';
 import worker from '../src/index.js';
-import { loboSVG, loboValido, PELAJES, ACCESORIOS, PLAYERAS, ANIMOS } from '../src/simulador/lobo.js';
+import { loboSVG, loboValido, prendaSVG, vestido, PRENDAS, COLORES, PELAJES, ACCESORIOS, PLAYERAS, ANIMOS } from '../src/simulador/lobo.js';
 import { crearOrden, aplicarPago } from '../src/modelo.js';
 import { cookieAcceso } from '../src/simulador/index.js';
 import { LOGICA_JS, APP_JS, LOBO_JS } from '../src/simulador/cliente.generado.js';
+import { semanaDe } from '../src/simulador/liga-reglas.js';
 import { UNIVERSIDADES } from '../src/simulador/paa-universidades.js';
 
 const ctx = {}; vm.createContext(ctx); vm.runInContext(LOGICA_JS, ctx);
@@ -32,6 +33,30 @@ describe('los lobitos (lobo.js)', () => {
     const s = loboSVG({ pelaje: 'x', playera: 'z', animo: 'w', titulo: '<b>Toto</b>' });
     expect(s).toContain('lobito-gris-morado-tranquilo.webp');
     expect(s).toContain('alt="bToto/b"');
+  });
+  it('cada prenda se dibuja en los 7 ánimos, sin huecos en los trazos', () => {
+    for (const k of Object.keys(PRENDAS)) for (const id of Object.keys(PRENDAS[k])) {
+      expect(prendaSVG(k, id)).toMatch(/<(path|ellipse|rect|circle)/);
+      for (const animo of ANIMOS) {
+        const s = loboSVG({ pelaje: 'lila', playera: 'negro', animo, [k]: id, titulo: 'Toto' });
+        expect(s.startsWith('<svg class="lobo"')).toBe(true);
+        expect(s).toContain(`lobito-lila-negro-${animo}.webp`);
+        expect(s).toContain('aria-label="Toto"');
+        expect(s).not.toMatch(/undefined|NaN|null/);
+        if (k === 'cuello') expect(s).toContain('<clipPath');   // el cuello va por debajo del hocico
+      }
+    }
+  });
+  it('Vorka Wolf nunca se viste y un lobito sin prendas sigue siendo una imagen', () => {
+    expect(loboSVG({ mentor: true, cabeza: 'gorro' })).toBe(loboSVG({ mentor: true }));
+    expect(loboSVG({ pelaje: 'gris', cabeza: 'constructor', lentes: 'x' }).startsWith('<img')).toBe(true);
+    expect(vestido({ cabeza: 'toString' })).toBe(false);
+  });
+  it('solo guarda prendas y colores que existen', () => {
+    expect(loboValido({ pelaje: 'rosa', playera: 'negro', nombre: 'Toto', cabeza: 'gorro', cabezaC: 'azul', lentes: 'nada', cuello: 'cadena', cuelloC: 'rojo', espalda: 'capa', espaldaC: '"><script>', otra: 1 }))
+      .toEqual({ pelaje: 'rosa', accesorio: 'ninguno', playera: 'negro', nombre: 'Toto', cabeza: 'gorro', cabezaC: 'azul', cuello: 'cadena', espalda: 'capa' });
+    expect(loboValido({ pelaje: 'constructor' })).toBe(null);
+    for (const k of Object.keys(PRENDAS)) for (const p of Object.values(PRENDAS[k])) if (p[1]) expect(COLORES[p[1]]).toBeTruthy();
   });
   it('el cliente lleva la misma manada (window.LOBO) que el servidor', () => {
     const c = {}; vm.createContext(c); vm.runInContext(LOBO_JS, c);
@@ -114,6 +139,23 @@ describe('la manada en la cuenta (migración 0103)', () => {
     const yo = await (await pedir('/api/simulador-paa/yo')).json();
     expect(yo.dias).toEqual([hoy]);
     expect(yo.lobo).toEqual({ pelaje: 'canela', accesorio: 'ninguno', playera: 'rojo', nombre: 'Lunascript' });
+  });
+  it('las prendas se guardan en la cuenta', async () => {
+    await pedir('/api/simulador-paa/lobo', { pelaje: 'menta', playera: 'oro', nombre: 'Toto', cuello: 'bufanda', cuelloC: 'verde' });
+    expect((await (await pedir('/api/simulador-paa/yo')).json()).lobo).toEqual({ pelaje: 'menta', accesorio: 'ninguno', playera: 'oro', nombre: 'Toto', cuello: 'bufanda', cuelloC: 'verde' });
+  });
+  it('en la Liga y la Comunidad sale vestido, sin el nombre que le puso', async () => {
+    const lobo = n => pedir('/api/simulador-paa/lobo', { pelaje: 'menta', playera: 'oro', nombre: 'Toto', ...n });
+    await lobo({ cuello: 'bufanda', cuelloC: 'verde' });
+    const d = { pelaje: 'menta', playera: 'oro', cuello: 'bufanda', cuelloC: 'verde' };
+    expect((await (await pedir('/api/liga/estado', { app: 'simulador-paa' })).json()).lobo.d).toEqual(d);
+    const j = env.DB.raw.prepare('SELECT id FROM liga_jugadores').get().id;
+    env.DB.raw.exec("INSERT INTO liga_grupos (semana, ambito, division) VALUES ('" + semanaDe() + "', 'simulador-paa', 0)");
+    env.DB.raw.prepare('INSERT OR REPLACE INTO liga_semanas (semana, jugador_id, app, grupo_id, division, xp) VALUES (?, ?, ?, (SELECT MAX(id) FROM liga_grupos), 1, 60)').run(semanaDe(), j, 'simulador-paa');
+    const gente = async () => (await (await pedir('/api/liga/comunidad', { app: 'simulador-paa' })).json()).hoy;
+    expect((await gente())[0].d).toEqual(d);
+    await lobo({});   // sin prendas basta la imagen
+    expect((await gente())[0].d).toBeUndefined();
   });
   it('rechaza días lejanos o mal escritos y lobitos que no existen', async () => {
     expect((await pedir('/api/simulador-paa/dia', { dia: '2020-01-01' })).status).toBe(400);

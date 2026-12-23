@@ -27,7 +27,10 @@ import { SITIO } from '../seo.js';
 import { GRATIS, sirve } from './gratis.js';
 import { compraSimulador, CSS_COMPRA } from './compra-arriba.js';
 import { colorDe } from './instalable.js';
-import { loboSVG, loboValido } from './lobo.js';
+import { loboSVG, loboValido, vestido } from './lobo.js';
+import { LOBO_JS } from './cliente.generado.js';
+// Lo que hace falta para dibujarlo vestido en el navegador (sin el nombre que le puso)
+const ropaDe = x => { if (!vestido(x)) return undefined; const { nombre, accesorio, ...r } = x; return r; };
 import { LIGA, JUEGO, MISIONES, diaMX, semanaDe, semanaAnterior, cierreDe, sumarDias, nombreDivision, pesosExamen, xpRespuesta, cerrarGrupo, nombreLiga, nombreVisible,
   horaLobo, horarioLobo, nivelDe, dominioDe, avanzarRacha, rachaHoy, misionesDe, progresoMision, logrosDe, nuevosLogros, tituloValido, textoTitulo, SALAS, salaDe, salaPorId, REACCIONES, RETOS, ganadorReto } from './liga-reglas.js';
 
@@ -174,7 +177,7 @@ async function loboDe(env, email) {
   const f = await one(env, 'SELECT datos FROM simulador_lobos WHERE email = ?', email).catch(() => null);
   let x = null; try { x = loboValido(JSON.parse(f?.datos || 'null')); } catch { }
   const m = /src="([^"]+)"/.exec(loboSVG(x ? { pelaje: x.pelaje, playera: x.playera, animo: 'tranquilo' } : { mentor: true, animo: 'tranquilo' }));
-  return { img: m ? m[1].replace(/tranquilo\.webp$/, '') : '', nombre: x?.nombre || '' };
+  return { img: m ? m[1].replace(/tranquilo\.webp$/, '') : '', nombre: x?.nombre || '', d: ropaDe(x) };
 }
 const estadisticas = j => ({ xp_total: j.xp_total, racha_max: j.racha_max, rondas: j.rondas, perfectas: j.perfectas, mejor_combo: j.mejor_combo,
   mejor_relampago: j.mejor_relampago, mejor_aguante: j.mejor_aguante || 0, maestrias: j.maestrias, division_max: j.division_max, primeros: j.primeros });
@@ -270,7 +273,7 @@ const inicioDia = dia => `${dia}T06:00:00.000Z`;   // 0:00 del centro de México
 async function filaPublica(env, f, yo, hoy) {
   let lobo = null; try { lobo = loboValido(JSON.parse(f.lobo || 'null')); } catch { }
   const m = /src="([^"]+)"/.exec(loboSVG(lobo ? { pelaje: lobo.pelaje, playera: lobo.playera, animo: 'feliz' } : { mentor: true, animo: 'feliz' }));
-  return { id: f.jugador_id, n: nombreVisible(f), lv: nivelDe(f.xp_total).nivel, racha: rachaHoy(f, hoy).racha, t: textoTitulo(f.titulo), img: m ? m[1] : '', yo: f.jugador_id === yo };
+  return { id: f.jugador_id, n: nombreVisible(f), lv: nivelDe(f.xp_total).nivel, racha: rachaHoy(f, hoy).racha, t: textoTitulo(f.titulo), img: m ? m[1] : '', d: ropaDe(lobo), yo: f.jugador_id === yo };
 }
 // Materias del simulador agrupadas en sus salas, con el dominio del jugador (huellas): la más floja primero = recomendada
 function salasDelSimulador(sim, dominio) {
@@ -1042,7 +1045,8 @@ x:'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" strok
 ok:'<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'};
 const ico=(n,c)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('class','lg-i '+(c||''));s.innerHTML=P[n];return s};
 const ICO_LOGRO={racha:'huella',rondas:'play',perfectas:'estrella',combo:'rayo',relampago:'reloj',aguante:'llama',nivel:'flecha',dominio:'libro',division:'luna',primero:'corona'};
-const img=(animo,mentor)=>{const i=el('img','lobo');i.src=(mentor||!E||!E.lobo.img?D.wolf:E.lobo.img)+animo+'.webp';i.width=256;i.height=256;i.alt=mentor?'Vorka Wolf':'Tu lobito';i.onerror=()=>{if(!mentor){i.onerror=null;i.src=D.wolf+animo+'.webp'}};return i};
+const loboDe=(d,animo,titulo)=>{const t=el('div');t.innerHTML=LOBO.loboSVG(Object.assign({},d,{animo,titulo,ansioso:true}));return t.firstChild};
+const img=(animo,mentor)=>{if(!mentor&&E&&E.lobo&&E.lobo.d)return loboDe(E.lobo.d,animo,'Tu lobito');const i=el('img','lobo');i.src=(mentor||!E||!E.lobo.img?D.wolf:E.lobo.img)+animo+'.webp';i.width=256;i.height=256;i.alt=mentor?'Vorka Wolf':'Tu lobito';i.onerror=()=>{if(!mentor){i.onerror=null;i.src=D.wolf+animo+'.webp'}};return i};
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ---------- sonido (se arma con el navegador, sin archivos) ----------
 let AC=null,son=localStorage.getItem('lg-son')!=='0';
@@ -1081,7 +1085,7 @@ const rz=cajaRetos(C.retos),hayRetos=C.retos.paraMi.length>0;if(hayRetos)c.appen
 const hz=el('div','lg-caja lg-hoy');const hh=el('div','lg-h');hh.append(el('h2','','Hoy en la manada'),el('small','',C.hoy.length>=10?C.hoy.length+' personas':''));hz.append(hh);
 hz.append(el('p','lg-chico','Quienes ya jugaron hoy. Mándales ánimo con una reacción.'));
 if(!C.hoy.length){const b=el('a','btn acento lg-bt','Sé la primera persona de hoy');b.href=D.ruta+'/liga/';hz.append(b)}
-const ul=el('ul','lg-gente');C.hoy.forEach(f=>{const li=el('li',f.yo?'yo':'');const i=el('img','lobo');i.src=f.img;i.alt='';i.width=46;i.height=46;i.loading='lazy';const t=el('div','lg-quien');t.append(el('b','',f.n+(f.yo?' (tú)':'')),el('small','',['Nivel '+f.lv,f.racha?'racha de '+f.racha+(f.racha===1?' día':' días'):''].filter(Boolean).join(' · ')));li.append(i,t);
+const ul=el('ul','lg-gente');C.hoy.forEach(f=>{const li=el('li',f.yo?'yo':'');let i;if(f.d){i=loboDe(f.d,'feliz','');i.removeAttribute('role');i.setAttribute('aria-hidden','true')}else{i=el('img','lobo');i.src=f.img;i.alt='';i.width=46;i.height=46;i.loading='lazy'}const t=el('div','lg-quien');t.append(el('b','',f.n+(f.yo?' (tú)':'')),el('small','',['Nivel '+f.lv,f.racha?'racha de '+f.racha+(f.racha===1?' día':' días'):''].filter(Boolean).join(' · ')));li.append(i,t);
 if(!f.yo){const rs=el('div','lg-reac');Object.entries(C.reacciones).forEach(([k,e])=>{const b=el('button',f.reaccion===k?'si':'',e);b.type='button';b.setAttribute('aria-label','Mandar '+e+' a '+f.n);b.disabled=!!f.reaccion;b.onclick=()=>{[...rs.children].forEach(x=>x.disabled=true);api('reaccion',{para:f.id,tipo:k}).then(()=>{b.classList.add('si');f.reaccion=k;S.bien();vibra(20)}).catch(x=>{aviso('x','No se mandó',x.message);if(!/ya le mandaste/.test(x.message))[...rs.children].forEach(y=>y.disabled=false)})};rs.append(b)});li.append(rs)}
 ul.append(li)});hz.append(ul);c.append(hz);
 const sz=el('div','lg-caja lg-salas');const sh=el('div','lg-h');sh.append(el('h2','','Salas por materia'),el('small','','Se reinician el lunes'));sz.append(sh);
@@ -1220,7 +1224,9 @@ async function dibujarPresume(o){const W=1080,H=1920,c=document.createElement('c
  x.textAlign='center';x.fillStyle='#fbf6ee';x.font='600 44px '+F;const ex=String(D.examen||'');x.fillText('Vorka Learn · Liga de '+ex.charAt(0).toUpperCase()+ex.slice(1),W/2,170);
  const t=o.ronda,anim=t?(t.perfecta||t.aciertos>=t.preguntas*0.7||(t.modo==='aguante'&&t.aciertos>=5)?'festejo':'feliz'):(E.racha.hecha?'festejo':'feliz');
  const im=await cargarImg((E&&E.lobo&&E.lobo.img?E.lobo.img:D.wolf)+anim+'.webp')||await cargarImg(D.wolf+anim+'.webp');
- x.fillStyle='rgba(251,246,238,.12)';x.beginPath();x.arc(W/2,640,330,0,7);x.fill();if(im)x.drawImage(im,W/2-300,340,600,600);
+ x.fillStyle='rgba(251,246,238,.12)';x.beginPath();x.arc(W/2,640,330,0,7);x.fill();const ropa=im&&E&&E.lobo&&E.lobo.d?LOBO.capasLobo(Object.assign({},E.lobo.d,{animo:anim})):null,capa=async s=>{const k=s&&await cargarImg(s);if(k)x.drawImage(k,W/2-300,340,600,600)};
+ if(ropa)await capa(ropa.atras);if(im)x.drawImage(im,W/2-300,340,600,600);
+ if(ropa){if(ropa.cuello){await capa(ropa.cuello);x.save();x.translate(W/2-300,340);x.scale(600/256,600/256);x.clip(new Path2D(ropa.contorno));x.drawImage(im,0,0,256,256);x.restore()}await capa(ropa.frente)}
  const [titulo,sub]=frasePresume(o);x.fillStyle='#fff';let tam=112;x.font='800 '+tam+'px '+F;while(x.measureText(titulo).width>W-120&&tam>60){tam-=6;x.font='800 '+tam+'px '+F}x.fillText(titulo,W/2,1110);
  x.fillStyle='rgba(251,246,238,.85)';x.font='500 50px '+F;x.fillText(sub.length>40?sub.slice(0,39)+'…':sub,W/2,1190);
  // tres datos: racha, lugar, nivel
@@ -1320,9 +1326,10 @@ try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>setTimeout(()
 
 // Código y estilos de Jugar/Comunidad como archivos aparte con caché larga (antes iban dentro de cada página: ~70 KB por visita)
 const huella = t => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h.toString(36); };
-export const V_LIGA = { js: huella(JS), css: huella(CSS) };
+const JS_TODO = LOBO_JS + JS;   // window.LOBO dibuja al lobito vestido
+export const V_LIGA = { js: huella(JS_TODO), css: huella(CSS) };
 export function archivoLiga(tipo) {
   const js = tipo === 'js';
-  return new Response(js ? JS : CSS, { headers: { 'content-type': js ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8',
+  return new Response(js ? JS_TODO : CSS, { headers: { 'content-type': js ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8',
     'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
 }
