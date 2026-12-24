@@ -1669,3 +1669,13 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
   .sim-ves .sim-lobo-ver .lobo { width: 100%; }
   .sim-ves-g { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
 }
+/* Ranking del inicio: hasta 5 personas con su XP, una por renglón (dic 2026) */
+.sim-liga .sim-liga-podio { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; gap: 4px; }
+.sim-liga .sim-liga-podio li { grid-template-columns: 26px minmax(0, 1fr) auto; padding: 8px 12px; }
+.sim-liga .sim-liga-podio .k { grid-row: auto; }
+/* «Faltan N días» y «a medias»: en el celular el botón va debajo, si no el texto queda en una columna angostísima */
+@media (max-width: 620px) {
+  .sim-hoy .sim-aviso.sim-ex-cerca, .sim-hoy .sim-aviso:has([data-ret]) { flex-direction: column; align-items: stretch; }
+  .sim-hoy .sim-aviso:is(.sim-ex-cerca, :has([data-ret])) .botones { display: flex; gap: 8px; }
+  .sim-hoy .sim-aviso:is(.sim-ex-cerca, :has([data-ret])) .botones .btn { flex: 1; }
+}

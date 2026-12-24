@@ -29,6 +29,7 @@ import { rutasSimulador, simuladores } from './simulador/index.js';
 import { crearReto, jugarReto, miReto, correoReto, paginaReto, paginaRetoInicio, premiosRetos } from './simulador/reto.js';
 import { recordatoriosEstudio } from './simulador/estudio.js';
 import { avisosRacha, bajaAvisos } from './simulador/avisos.js';
+import { avisosArranque } from './simulador/arranque.js';
 import { estadoLiga, lugarLiga, rondaLiga, responderLiga, nombreJugadorLiga, salirLiga, terminarRonda, tituloLiga, comunidadLiga, salaLiga, reaccionLiga, retarLiga, retoLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga } from './simulador/liga.js';
 import { rutasLearn } from './simulador/guias.js';
 import { rutasLearnExtra } from './learn/extra.js';
@@ -419,6 +420,8 @@ const appWorker = {
     ctx.waitUntil(recordatoriosEstudio(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: recordatorios', JSON.stringify(r)); }).catch(e => console.error('simulador: recordatorios', e?.message)));
     // Simuladores: seguimiento del diagnóstico gratis (retomar, tema débil, 10 % personal) y, después de la reseña, el puntaje real
     ctx.waitUntil(avisosRacha(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: avisos de racha', JSON.stringify(r)); }).catch(e => console.error('simulador: avisos de racha', e?.message)));
+    // Compró y no ha entrado: un solo correo por compra (src/simulador/arranque.js)
+    ctx.waitUntil(avisosArranque(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: arranque', JSON.stringify(r)); }).catch(e => console.error('simulador: arranque', e?.message)));
     ctx.waitUntil(seguimientoDiagnosticos(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: seguimiento', JSON.stringify(r)); }).catch(e => console.error('simulador: seguimiento', e?.message)));
     ctx.waitUntil(pedirPuntajes(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisadas) console.log('simulador: puntajes', JSON.stringify(r)); }).catch(e => console.error('simulador: puntajes', e?.message)));
     // Club Negocio Lleno: avisos al celular (abrió tu misión, te quedan 2 días, anota tus números) — src/club/app.js

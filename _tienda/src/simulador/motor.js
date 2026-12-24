@@ -60,6 +60,7 @@ export function venceDe(inicio, compra = inicio) {
 // La Liga sola siempre dura VIGENCIA_MESES (salió después del corte del año)
 const sumarVigencia = ini => { const d = new Date(ini); d.setUTCMonth(d.getUTCMonth() + VIGENCIA_MESES); return d.getTime(); };
 const MAX_RESULTADO = 60_000;   // bytes de JSON por resultado
+const MAX_PROGRESO = 200000;    // el examen más largo a medias pesa bastante menos
 const MAX_HISTORIAL = 60;       // resultados que se guardan por compra
 const ILIMITADO = 9999;
 export const MAX_DISPOSITIVOS = 2;
@@ -233,7 +234,7 @@ export function crearSimulador(c) {
     const [cs, u, abierto, min] = await Promise.all([
       compras || comprasDe(env, email),
       one(env, 'SELECT COUNT(*) n FROM simulador_intentos WHERE email = ? AND app = ? AND tipo = ?', email, APP, tipo),
-      one(env, "SELECT id, items FROM simulador_intentos WHERE email = ? AND app = ? AND tipo = ? AND estado = 'abierto' ORDER BY id DESC LIMIT 1", email, APP, tipo),
+      one(env, "SELECT id, items, progreso_n FROM simulador_intentos WHERE email = ? AND app = ? AND tipo = ? AND estado = 'abierto' ORDER BY id DESC LIMIT 1", email, APP, tipo),
       tipo === 'examen' ? one(env, "SELECT MIN(id) n FROM simulador_intentos WHERE email = ? AND app = ? AND tipo = 'examen'", email, APP) : null]);
     const incluidos = cs.reduce((s, x) => s + cuantos(x, tipo) * (x.cantidad || 1), 0);
     const usados = u.n;
@@ -243,7 +244,7 @@ export function crearSimulador(c) {
     const primero = tipo === 'examen' && incluidos >= 2 ? min?.n ?? null : null;
     return { incluidos: ilimitado ? null : incluidos, usados, disponibles: ilimitado ? ILIMITADO : Math.max(0, incluidos - usados), ilimitado,
       ...(tipo === 'examen' ? { tutorSiguiente: incluidos >= 2 && !usados } : {}),
-      abierto: abierto ? { id: abierto.id, items: JSON.parse(abierto.items), secciones: seccionesDe(JSON.parse(abierto.items), tipo), ...(tipo === 'examen' ? { tutor: abierto.id === primero } : {}) } : null };
+      abierto: abierto ? { id: abierto.id, hechas: abierto.progreso_n || 0, items: JSON.parse(abierto.items), secciones: seccionesDe(JSON.parse(abierto.items), tipo), ...(tipo === 'examen' ? { tutor: abierto.id === primero } : {}) } : null };
   }
   // Secciones de un intento (UNAM: dependen del área, así que se derivan de los reactivos que salieron). null = las fijas del banco
   function seccionesDe(items, tipo) {
@@ -353,9 +354,10 @@ export function crearSimulador(c) {
       if (p === `${API}/resultados` && M === 'POST') return guardarResultado(req, env, a);
       if (p === `${API}/iniciar` && M === 'POST') {
         const b = await req.json().catch(() => ({}));
-        return iniciar(env, a, ['examen', 'calentamiento'].includes(b.tipo) ? b.tipo : 'corto', areaValida(b.area));
+        return iniciar(env, a, ['examen', 'calentamiento'].includes(b.tipo) ? b.tipo : 'corto', areaValida(b.area), b.retomar === true);
       }
       if (p === `${API}/abandonar` && M === 'POST') return abandonar(req, env, a);
+      if (p === `${API}/progreso` && M === 'POST') return guardarProgreso(req, env, a);
       // Videos explicativos (plan Completo). Sin él solo se listan (para ofrecerlos), sin la animación ni el audio.
       if (p === `${API}/videos` && M === 'GET') {
         // Los borradores (sin voz o sin aprobar) solo salen en pruebas locales con VIDEOS_BORRADOR=1 y ?borradores=1
@@ -544,17 +546,18 @@ export function crearSimulador(c) {
   // Todo en paralelo: es lo primero que pide la app al abrir
   async function yo(env, a) {
     const email = a.orden.email, compras = a.compras || null;
-    const [filas, intentos, examenes, calentamientos, extra, extraEx, plan, vistos, manada] = await Promise.all([
+    const [filas, intentos, examenes, calentamientos, extra, extraEx, plan, vistos, manada, fecha] = await Promise.all([
       all(env, `SELECT id, modo, resultado, created_at FROM simulador_resultados
         WHERE order_id IN (SELECT id FROM orders WHERE email = ?) AND app = ? ORDER BY created_at DESC LIMIT ?`, email, APP, MAX_HISTORIAL),
       cuentaIntentos(env, email, 'corto', compras), cuentaIntentos(env, email, 'examen', compras), cuentaIntentos(env, email, 'calentamiento', compras),
       c.slugIntento ? one(env, 'SELECT precio_centavos FROM products WHERE slug = ? AND activo = 1', c.slugIntento) : null,
       c.slugExamen ? one(env, 'SELECT precio_centavos FROM products WHERE slug = ? AND activo = 1', c.slugExamen) : null,
-      planDe(env, email, { compras }), vistosDe(env, email), manadaDe(env, email)]);
+      planDe(env, email, { compras }), vistosDe(env, email), manadaDe(env, email),
+      one(env, 'SELECT fecha_examen FROM simulador_estudio WHERE email = ? AND app = ?', email, APP).catch(() => null)]);
     const historial = filas.map(f => { try { return { id: f.id, modo: f.modo, fecha: f.created_at, ...JSON.parse(f.resultado) }; } catch { return null; } }).filter(Boolean);
     return json({ nombre: a.orden.nombre, email, vence: new Date(a.vence).toISOString(), historial,
       videos: (VIDEOS[APP] || []).filter(v => !v.borrador).length,
-      ...plan,
+      ...plan, fechaExamen: fecha?.fecha_examen || null,
       intentos, examenes, calentamientos, vistos: [...vistos], ...manada,
       intentoExtra: extra ? { slug: c.slugIntento, precio_centavos: extra.precio_centavos } : null,
       examenExtra: extraEx ? { slug: c.slugExamen, precio_centavos: extraEx.precio_centavos } : null });
@@ -769,10 +772,12 @@ const e=document.querySelector('[data-espera]');if(e){let s=+e.dataset.espera;co
   }
 
   // Abre un simulacro: retoma el abierto o gasta un intento y arma los reactivos en el servidor
-  async function iniciar(env, a, tipo = 'corto', area = null) {
+  async function iniciar(env, a, tipo = 'corto', area = null, soloRetomar = false) {
     const email = a.orden.email;
     const [k, vistos] = await Promise.all([cuentaIntentos(env, email, tipo, a.compras), vistosDe(env, email)]);
-    if (k.abierto) return json({ id: k.abierto.id, items: k.abierto.items, secciones: k.abierto.secciones, retomado: true, tipo, tutor: tipo !== 'examen' || !!k.abierto.tutor, intentos: k });
+    if (k.abierto) return json({ progreso: await progresoDe(env, k.abierto.id), id: k.abierto.id, items: k.abierto.items, secciones: k.abierto.secciones, retomado: true, tipo, tutor: tipo !== 'examen' || !!k.abierto.tutor, intentos: k });
+    // «Continuar» nunca gasta otro intento: si ya se cerró en otro dispositivo, se avisa
+    if (soloRetomar) return fail('Ese simulacro ya se terminó o se descartó en otro dispositivo.', 409);
     if (k.disponibles <= 0) return json({ error: !k.usados && !k.incluidos ? (tipo === 'examen' ? 'El examen completo viene en los planes Examen y Completo.' : 'Los simulacros de práctica vienen en los planes Práctica y Completo.') : tipo === 'examen' ? 'Ya usaste tus exámenes completos. Compra uno adicional para seguir.' : tipo === 'calentamiento' ? 'Ya usaste tus calentamientos. Sigue con el nivel Medio.' : 'Ya usaste tus simulacros de nivel Medio. Compra uno adicional para seguir.', sinIntentos: true, tipo, intentos: k }, 402);
     const items = c.armar[tipo === 'corto' ? 'corto' : tipo](Math.random, vistos, area);
     const r = await run(env, 'INSERT INTO simulador_intentos (email, app, items, tipo) VALUES (?,?,?,?)', email, APP, JSON.stringify(items), tipo);
@@ -780,9 +785,29 @@ const e=document.querySelector('[data-espera]');if(e){let s=+e.dataset.espera;co
     return json({ id, items, secciones: seccionesDe(items, tipo), retomado: false, tipo, tutor: tipo !== 'examen' || !!k.tutorSiguiente, intentos: await cuentaIntentos(env, email, tipo, a.compras) });
   }
 
+  // Respuestas de un simulacro a medias: se guardan en la cuenta para seguir en otro dispositivo. Solo del intento abierto de
+  // este comprador, con sus mismos reactivos, y nunca se pisa un avance mayor (dos dispositivos a la vez).
+  async function guardarProgreso(req, env, a) {
+    const texto = await req.text();
+    if (texto.length > MAX_PROGRESO) return fail('Avance demasiado grande.', 413);
+    let b; try { b = JSON.parse(texto); } catch { return fail('Avance inválido.'); }
+    const r = b?.run, id = Number(b?.id) || 0;
+    if (!r || typeof r !== 'object' || r.v !== 1 || r.intento !== id || !Array.isArray(r.secciones) || !r.resp || typeof r.resp !== 'object') return fail('Avance inválido.');
+    const fila = await one(env, "SELECT items FROM simulador_intentos WHERE id = ? AND email = ? AND app = ? AND estado = 'abierto'", id, a.orden.email, APP);
+    if (!fila) return fail('Este simulacro ya no está abierto.', 409);
+    if (JSON.stringify(r.secciones.map(s => s?.items)) !== JSON.stringify(JSON.parse(fila.items))) return fail('Avance inválido.');
+    const n = Object.values(r.resp).filter(x => x?.fase === 'fin').length;
+    await run(env, "UPDATE simulador_intentos SET progreso = ?, progreso_n = ? WHERE id = ? AND estado = 'abierto' AND progreso_n <= ?", JSON.stringify(r), n, id, n);
+    return json({ ok: true, n });
+  }
+  async function progresoDe(env, id) {
+    const f = await one(env, 'SELECT progreso FROM simulador_intentos WHERE id = ?', id);
+    try { return f?.progreso ? JSON.parse(f.progreso) : null; } catch { return null; }
+  }
+
   async function abandonar(req, env, a) {
     const b = await req.json().catch(() => ({}));
-    await run(env, "UPDATE simulador_intentos SET estado = 'abandonado', terminado_at = ? WHERE id = ? AND email = ? AND estado = 'abierto'", new Date().toISOString(), Number(b.id) || 0, a.orden.email);
+    await run(env, "UPDATE simulador_intentos SET estado = 'abandonado', progreso = NULL, terminado_at = ? WHERE id = ? AND email = ? AND estado = 'abierto'", new Date().toISOString(), Number(b.id) || 0, a.orden.email);
     const [intentos, examenes, calentamientos] = await Promise.all(['corto', 'examen', 'calentamiento'].map(t => cuentaIntentos(env, a.orden.email, t, a.compras)));
     return json({ ok: true, intentos, examenes, calentamientos });
   }
@@ -797,7 +822,7 @@ const e=document.querySelector('[data-espera]');if(e){let s=+e.dataset.espera;co
     if (!r || typeof r !== 'object' || !['calentamiento', 'completo', 'examen', 'seccion', 'practica'].includes(r.modo)) return fail('Resultado inválido.');
     // El simulacro solo se guarda si corresponde a un intento abierto de este comprador (y lo cierra)
     if (['calentamiento', 'completo', 'examen'].includes(r.modo)) {
-      const cerrado = await run(env, "UPDATE simulador_intentos SET estado = 'terminado', terminado_at = ? WHERE id = ? AND email = ? AND estado = 'abierto' AND tipo = ?",
+      const cerrado = await run(env, "UPDATE simulador_intentos SET estado = 'terminado', progreso = NULL, terminado_at = ? WHERE id = ? AND email = ? AND estado = 'abierto' AND tipo = ?",
         new Date().toISOString(), Number(r.intento) || 0, a.orden.email, r.modo === 'examen' ? 'examen' : r.modo === 'calentamiento' ? 'calentamiento' : 'corto');
       if (!cerrado.meta.changes) return fail('Este simulacro ya no está abierto.', 409);
     }

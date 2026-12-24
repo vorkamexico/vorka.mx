@@ -240,7 +240,7 @@ async function tablaGrupo(env, grupoId, yo) {
 }
 // «Cerca de ti»: ranking de la semana de toda la manada (todos los simuladores; la XP de quien tiene varios se suma).
 // Solo las 10 filas alrededor de la tuya (o las 10 primeras si aún no sumas), con su lugar real: no se ve cuántos son.
-const CERCA = 10;
+const CERCA = 10, TOP_INICIO = 5;   // TOP_INICIO: cuántos salen en la tarjeta del inicio (si jugaron menos, sale más corta)
 async function manadaSemana(env, semana, yo) {
   const filas = await all(env, `SELECT s.jugador_id, SUM(s.xp) xp, MAX(s.division) division, MIN(s.actualizado) act, j.nombre, j.inicial, j.oculto, j.titulo, j.xp_total
     FROM liga_semanas s JOIN liga_jugadores j ON j.id = s.jugador_id WHERE s.semana = ? AND s.xp > 0 GROUP BY s.jugador_id ORDER BY xp DESC, act ASC`, semana);
@@ -248,7 +248,7 @@ async function manadaSemana(env, semana, yo) {
   const i = visibles.findIndex(f => f.yo);
   const desde = i < 0 ? 0 : Math.max(0, Math.min(i - Math.floor(CERCA / 2), visibles.length - CERCA));
   const fila = f => f && { k: f.k, n: f.n, xp: f.xp, yo: f.yo };
-  return { cerca: visibles.slice(desde, desde + CERCA), tu: tuLugar(visibles, i), top: visibles.slice(0, 3).map(fila), yo: fila(visibles[i]), abajo: i < 0 ? null : fila(visibles[i + 1]) };
+  return { cerca: visibles.slice(desde, desde + CERCA), tu: tuLugar(visibles, i), top: visibles.slice(0, TOP_INICIO).map(fila), yo: fila(visibles[i]), abajo: i < 0 ? null : fila(visibles[i + 1]) };
 }
 // Tu lugar en la manada y a quién alcanzas (sin decir cuántos son en total)
 function tuLugar(visibles, i) {
@@ -263,7 +263,7 @@ export async function lugarLiga(req, env, sims, ahora = Date.now()) {
   const c = await deLaCompra(req, env, sims, d.app);
   if (c.error) return c.error;
   const m = await manadaSemana(env, semanaDe(ahora), c.jugador.id);
-  // Para la tarjeta del inicio: los 3 de arriba, tu fila y quién viene detrás de ti (sin decir cuántos son en total)
+  // Para la tarjeta del inicio: los 5 de arriba, tu fila y quién viene detrás de ti (sin decir cuántos son en total)
   return json({ ...m.tu, top: m.top, yo: m.yo, abajo: m.abajo, cierre: cierreDe(semanaDe(ahora)) });
 }
 
