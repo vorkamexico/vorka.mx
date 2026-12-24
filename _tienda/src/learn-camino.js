@@ -85,6 +85,9 @@
 //    La del cambio de domicilio en la INE (calendario de trámites 2026-2027 en la página de avisos del INE, páginas del
 //    INE de documentos, trámites y preguntas frecuentes, LGIPE vigente: artículos 130, 137, 142 y 155) se revisó el 23 de
 //    diciembre de 2026. La lista de revisión, el orden de los pasos y el ejemplo son consejo nuestro. Caduca: junio de 2027.
+//    La de la carta poder simple (Código Civil Federal vigente: artículos 1o., 2546 a 2556 y 2595 a 2598; DOF del 27 de enero
+//    de 2016, desindexación del salario mínimo; INEGI, UMA 2026; LFPA y CFF vigentes, artículo 19; IMSS, vigencia de derechos)
+//    se revisó el 24 de diciembre de 2026. El formato, la tabla, el ejemplo y la lista son consejo nuestro. Caduca: febrero de 2027.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -270,9 +273,16 @@ const F = {
   inegiMopradef: { nombre: 'INEGI: Módulo de Práctica Deportiva y Ejercicio Físico (MOPRADEF) 2025, reporte de resultados 4/26 (27 de enero de 2026)', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mopradef/mopradef2025_RR.pdf' },
   niddkActivo: { nombre: 'NIDDK, Institutos Nacionales de Salud de Estados Unidos: Cómo mantenerse activo independientemente de su peso', url: 'https://www.niddk.nih.gov/health-information/informacion-de-la-salud/control-de-peso/como-mantenerse-activo-independientemente-peso' },
   nhlbiRiesgos: { nombre: 'NHLBI, Institutos Nacionales de Salud de Estados Unidos: La actividad física y el corazón, riesgos (24 de marzo de 2022)', url: 'https://www.nhlbi.nih.gov/es/salud/corazon/actividad-fisica/riesgos' },
+  // Carta poder simple (revisadas el 24 de diciembre de 2026)
+  ccfMandato: { nombre: 'Código Civil Federal, texto vigente (última reforma DOF 14-11-2025; artículos 1o., 2546 a 2556 y 2595 a 2598, del mandato), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf' },
+  lfpa19: { nombre: 'Ley Federal de Procedimiento Administrativo, texto vigente (última reforma DOF 14-11-2025; artículo 19), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPA.pdf' },
+  cff19: { nombre: 'Código Fiscal de la Federación, texto vigente (última reforma DOF 09-04-2026; artículo 19), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf' },
+  imssVigencia: { nombre: 'IMSS: Constancia de vigencia de derechos para recibir servicio médico (representación legal y trámite en línea)', url: 'https://www.imss.gob.mx/node/1454' },
+  inegiUma2026: { nombre: 'INEGI: Unidad de Medida y Actualización (UMA) 2026, comunicado de prensa 1/26 (valores vigentes desde el 1 de febrero de 2026)', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf' },
+  dofDesindexacion: { nombre: 'DOF: Decreto por el que se declara reformadas y adicionadas diversas disposiciones de la Constitución, en materia de desindexación del salario mínimo (27 de enero de 2016; artículo tercero transitorio)', url: 'https://dof.gob.mx/nota_detalle_popup.php?codigo=5423663' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -461,6 +471,10 @@ const LLAMADO = {
     texto: 'Ahora acomoda lo demás alrededor: cuenta tus horas libres y arma en 30 minutos un horario semanal para estudiar, trabajar y descansar.',
     href: r(S.tiempo), boton: 'Lee: cómo organizar mi tiempo' }),
   // Ejercicio en casa: la siguiente guía es la de meter tus bloques de ejercicio en un horario semanal que sí se cumple
+  // Carta poder: la siguiente guía es Llave MX, para hacer tú mismo en línea lo que no necesita a nadie más
+  cartaPoderLlave: llamadoGuia({ titulo: '¿Y si mejor lo haces tú desde el celular?',
+    texto: 'Muchos trámites federales ya se hacen en línea con una sola cuenta. Crea tu Llave MX en unos minutos y te ahorras la carta, los testigos y la vuelta.',
+    href: r(S.llave), boton: 'Lee: cómo crear tu Llave MX' }),
   ejercicioTiempo: llamadoGuia({ titulo: '¿Ya sabes en qué horario vas a hacer tu rutina?',
     texto: 'Cuenta tus horas libres y arma en 30 minutos un horario semanal para estudiar, trabajar, moverte y descansar.',
     href: r(S.tiempo), boton: 'Lee: cómo organizar mi tiempo' }),
@@ -3206,6 +3220,126 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.ineAvisos, F.ineDocs, F.ineTramite, F.ineFaq, F.lgipeDomicilio, F.ineAcuerdo],
     relacionadas: [S.renovarIne, S.ine, S.rentar],
+  },
+  // =============== 30. Carta poder simple (siguiente paso: Llave MX, para hacer tú mismo en línea lo que se pueda) ===============
+  // Revisada el 24 de diciembre de 2026 contra: Código Civil Federal vigente (última reforma DOF 14-11-2025), artículos 1o.
+  // (rige en asuntos del orden federal), 2546 a 2548 (qué es el mandato, aceptación, actos que no exigen intervención
+  // personal), 2551 (escritura pública; escrito privado con dos testigos y firmas ratificadas; carta poder sin ratificación),
+  // 2555 (escritura o carta poder ratificada cuando el poder es general, el negocio supera mil veces el salario mínimo o el
+  // acto debe constar en instrumento público), 2556 (escrito privado ante dos testigos sin ratificar hasta mil veces el
+  // salario mínimo), 2595 a 2598 (termina por revocación, renuncia, muerte, vencimiento del plazo o conclusión del negocio;
+  // se revoca cuando y como le parezca al mandante; hay que avisar a la persona con quien se trataba; se puede pedir el escrito
+  // de vuelta); DOF 27-01-2016, decreto de desindexación del salario mínimo, artículo tercero transitorio (las referencias al
+  // salario mínimo como unidad de medida se entienden hechas a la UMA); INEGI, boletín UMA 2026 (117.31 pesos diarios desde el
+  // 1 de febrero de 2026); Ley Federal de Procedimiento Administrativo vigente (última reforma DOF 14-11-2025), artículo 19;
+  // Código Fiscal de la Federación vigente (última reforma DOF 09-04-2026), artículo 19; IMSS, constancia de vigencia de
+  // derechos (representación con carta poder ratificada, según el artículo 19 de la LFPA; trámite en línea con CURP, NSS y
+  // correo). El formato, la tabla de llenado, el ejemplo de Diego, la lista y los consejos son nuestros y la guía lo dice.
+  // Caduca: febrero de 2027, cuando el INEGI publique la UMA 2027 (cambia el tope de 117,310 pesos).
+  {
+    slug: S.cartaPoder, llamado: 'cartaPoderLlave', actualizado: '2026-12-24', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Carta poder simple: ejemplo para copiar y cómo se llena',
+    descripcion: 'Copia el formato, llénalo sin errores y sabe cuándo basta con dos testigos y cuándo el SAT, el IMSS o un notario te piden más antes de ir.',
+    h1: 'Carta poder simple: ejemplo para copiar, cómo se llena y cuándo necesitas testigos o notario',
+    lead: 'Una carta poder simple es un escrito en el que autorizas a otra persona para que haga <b>un trámite concreto</b> en tu nombre: recoger un documento, entregar papeles, recibir un paquete. La firman tú, esa persona y <b>dos testigos</b>, y no cuesta nada. Abajo tienes el formato para copiar, cómo llenar cada línea y la tabla de cuándo no basta: el SAT y varios trámites federales piden además ratificar las firmas.',
+    secciones: [
+      { h2: '¿Qué es una carta poder simple y para qué sirve?', html: caja('Lo esencial', ul([
+          'La ley la llama <b>mandato</b>: tú (quien da el poder) le encargas a otra persona actos que la ley no exige que hagas en persona (Código Civil Federal, artículos 2546 y 2548).',
+          'En asuntos federales, el escrito firmado ante <b>dos testigos</b> vale sin ratificar firmas si el asunto no pasa de <b>mil veces el salario mínimo</b>, que hoy se calcula en UMA: unos <b>117,310 pesos</b> en 2026 (artículo 2556).',
+          'Ante el SAT, y para iniciar solicitudes ante dependencias federales como el IMSS, la ley pide además <b>ratificar las firmas</b> ante la autoridad o un notario.',
+          'Sirve para <b>una sola cosa</b>: escribe el trámite exacto y hasta cuándo vale.',
+        ]))
+        + p('Ojo: el Código Civil Federal rige los asuntos del <b>orden federal</b> (artículo 1o.). Entre particulares, manda el código civil de tu estado, que puede poner otros montos o reglas. Si es algo de valor, pregunta a un notario.') },
+
+      { h2: 'Formato de carta poder simple para copiar', html: p('Copia este texto en Word, en Google Docs o a mano, y cambia lo que está entre corchetes. La ley no pide un formato fijo; este orden es consejo nuestro porque es lo que revisan en ventanilla: quién da el poder, a quién, para qué exactamente y quiénes firman.')
+        + caja('Carta poder simple, lista para copiar', p('[Ciudad], [estado], a [día] de [mes] de [año].')
+          + p('[Nombre de la institución, empresa o escuela]<br>Presente.')
+          + p('Yo, <b>[tu nombre completo]</b>, mayor de edad, con domicilio en [calle, número, colonia, código postal, municipio y estado], me identifico con [credencial para votar / pasaporte] número [número o clave de elector].')
+          + p('Otorgo poder simple a <b>[nombre completo de quien va por ti]</b>, quien se identifica con [credencial para votar / pasaporte] número [número], para que en mi nombre y representación <b>[trámite exacto: por ejemplo, «recoja mi certificado de bachillerato»]</b> ante [institución y lugar], y firme los acuses o recibos que hagan falta para ese trámite.')
+          + p('Este poder es válido únicamente para el trámite descrito y hasta el [fecha límite].')
+          + p('Otorgo el poder: ______________________ [tu nombre y firma]<br>Acepto el poder: ______________________ [nombre y firma de quien va por ti]<br>Testigo: ______________________ [nombre, domicilio y firma]<br>Testigo: ______________________ [nombre, domicilio y firma]')
+          + p('Anexo: copia de la identificación de quien otorga, de quien acepta y de los dos testigos.'))
+        + nota('Formato propio de Vorka Learn. Los dos testigos vienen del Código Civil Federal (artículos 2551 y 2556); las copias de identificación las piden casi todas las ventanillas, y el SAT las exige (Código Fiscal de la Federación, artículo 19).') },
+
+      { h2: '¿Cómo se llena una carta poder simple?', html: tabla(['Parte', 'Qué poner', 'Error que hace que te la rechacen'], [
+          ['Lugar y fecha', 'La ciudad donde la firmas y la fecha de ese día.', 'Dejarla sin fecha o con una fecha después del trámite.'],
+          ['A quién va dirigida', 'La institución o escuela; si no la sabes, «A quien corresponda».', 'Dirigirla a otra oficina.'],
+          ['Tus datos', 'Nombre completo como viene en tu INE, domicilio y número de identificación.', 'Usar apodos o un nombre que no coincide con tu identificación.'],
+          ['Datos de quien va por ti', 'Su nombre completo como viene en su INE y su número de identificación.', 'Poner «mi mamá» o solo un nombre de pila.'],
+          ['El trámite', 'Una frase concreta: qué va a hacer, qué va a recoger o entregar, y dónde.', 'Escribir «para todo tipo de trámites». Un poder general necesita escritura pública o firmas ratificadas (artículo 2555).'],
+          ['Vigencia', 'Una fecha límite o «únicamente para este trámite».', 'No ponerla: queda abierta hasta que se termine el asunto o la revoques.'],
+          ['Firmas', 'Las cuatro, con la misma firma de cada identificación.', 'Firmas distintas a las de la INE, o un testigo que es la misma persona que recibe el poder.'],
+        ], 'Tabla propia de Vorka Learn; lo de los testigos y el poder general es del Código Civil Federal.')
+        + p('Consejo nuestro: si la llenas a mano, letra de molde y sin tachaduras. Una corrección encima del nombre basta para que te la regresen.') },
+
+      { h2: 'Ejemplo de carta poder simple llenada', html: ejemplo('Diego (nombre inventado) tiene 19 años. Su escuela le avisó que su certificado de bachillerato ya está listo, pero la ventanilla abre de 9:00 a 13:00 y él trabaja en ese horario. Su mamá lo va a recoger. Así queda su carta:',
+          caja('Carta de Diego', p('León, Guanajuato, a 11 de enero de 2027.')
+            + p('Control Escolar del [nombre de su bachillerato]<br>Presente.')
+            + p('Yo, Diego Ramírez Soto, mayor de edad, con domicilio en calle Ejemplo 123, colonia Centro, C. P. 37000, León, Guanajuato, me identifico con credencial para votar con clave de elector [su clave].')
+            + p('Otorgo poder simple a Laura Soto Pérez, quien se identifica con credencial para votar con clave de elector [su clave], para que en mi nombre y representación recoja mi certificado de terminación de estudios de bachillerato en la ventanilla de Control Escolar, y firme el acuse de entrega.')
+            + p('Este poder es válido únicamente para el trámite descrito y hasta el 30 de enero de 2027.')
+            + p('Firman: Diego Ramírez Soto (otorga), Laura Soto Pérez (acepta), y como testigos su tía y un vecino, cada uno con su domicilio.'))
+          + p('Antes, Diego llamó a Control Escolar: le pidieron además copia de su INE y de la de su mamá. Ella recogió el certificado y le mandó foto del acuse por WhatsApp.'))
+        + p('Fíjate: el trámite dice <b>qué documento y en qué ventanilla</b>, y la carta vence en unas semanas.') },
+
+      { h2: '¿La carta poder necesita testigos? ¿Y notario?', html: p('Depende de para qué es y ante quién. Esto dice la ley:')
+        + tabla(['Para qué la vas a usar', 'Qué pide la ley', 'Dónde lo dice'], [
+          ['Un asunto concreto de hasta mil veces el salario mínimo (con la UMA 2026, unos <b>117,310 pesos</b>)', 'Escrito firmado ante <b>dos testigos</b>, sin ratificar firmas.', 'Código Civil Federal, artículo 2556'],
+          ['Un poder general, un asunto de más de ese monto, o algo que debe constar en escritura pública (por ejemplo, firmar la escritura de una casa)', 'Escritura pública, o carta poder ante dos testigos con <b>firmas ratificadas</b> ante notario, juez o la autoridad que corresponda.', 'Código Civil Federal, artículo 2555'],
+          ['Cualquier trámite ante el <b>SAT</b>', 'Escritura pública, o carta poder ante dos testigos con firmas ratificadas ante las autoridades fiscales, notario o fedatario público, más <b>copia de la identificación</b>.', 'Código Fiscal de la Federación, artículo 19'],
+          ['Iniciar una solicitud ante una dependencia federal (por ejemplo, el IMSS)', 'Instrumento público, o carta poder ante dos testigos con firmas ratificadas ante la propia autoridad o un fedatario, o que vayas tú a declararlo en persona.', 'Ley Federal de Procedimiento Administrativo, artículo 19; el IMSS lo repite en sus trámites'],
+          ['Darle seguimiento a un trámite federal que ya iniciaste: recibir notificaciones, gestiones', 'Basta un <b>escrito firmado</b> en el que autorizas a esa persona.', 'Ley Federal de Procedimiento Administrativo, artículo 19, tercer párrafo'],
+          ['Paqueterías, bancos, escuelas y otras empresas', 'Cada una pone sus reglas.', 'Pregunta antes o revisa su página'],
+        ])
+        + p('Cómo sale la cifra: el Código Civil Federal habla de «salario mínimo», pero desde la reforma de 2016 esas referencias se entienden hechas a la <b>UMA</b>. La UMA vale <b>117.31 pesos diarios</b> desde el 1 de febrero de 2026 (INEGI), y 117.31 × 1,000 = 117,310 pesos. En febrero de 2027 cambia.')
+        + caja('Qué significa ratificar', p('Que los cuatro firmantes vayan ante la autoridad o el notario a reconocer sus firmas. Consejo nuestro: pregunta antes en la oficina si ratifican ahí mismo y qué días.')) },
+
+      { h2: 'Antes de mandar a alguien: ¿lo puedes hacer tú en línea?', html: p('Muchas veces sobra, porque el trámite ya se hace desde tu celular:')
+        + ul([
+          '<b>Constancia de vigencia de derechos del IMSS:</b> el IMSS dice que la puedes sacar en línea con tu CURP, tu NSS y un correo.',
+          '<b>Constancia de situación fiscal, RFC y número de seguridad social:</b> te explicamos cómo sacarlos tú en ' + a(r(S.papeles), 'los papeles para tu primer empleo') + '.',
+          '<b>Trámites del gobierno federal con cuenta única:</b> crea tu ' + a(r(S.llave), 'Llave MX') + ' una vez y la usas en varios portales.',
+        ])
+        + p('Consejo nuestro: no le des a nadie tu contraseña ni tu e.firma. Es mucho más arriesgado que una carta poder para una sola cosa.') },
+
+      { h2: '¿Cuánto tiempo dura una carta poder?', html: p('La ley no le pone un plazo fijo. Según el artículo 2595 del Código Civil Federal, el poder <b>termina</b> cuando:')
+        + ul([
+          'Se acaba el trámite para el que la diste, o llega la fecha que escribiste.',
+          'Tú la revocas, o la otra persona renuncia.',
+          'Muere cualquiera de los dos. Por eso una carta poder <b>no sirve después del fallecimiento</b> de quien la firmó.',
+        ])
+        + p('Puedes revocarla <b>cuando quieras</b>, salvo casos especiales como cuando el poder es condición de un contrato (artículo 2596). Si la diste para tratar con una oficina o persona concreta, avísales por escrito que ya no vale: si no lo saben y actúan de buena fe, lo que haga el apoderado después te sigue obligando (artículo 2597). También puedes pedir que te regresen la carta (artículo 2598).')
+        + p('Si la inscribiste en el registro de representantes del SAT, el Código Fiscal te da <b>5 días</b> para avisar que la revocaste; si no, lo que haga esa persona sigue surtiendo efectos.') },
+
+      { h2: 'Lista antes de entregarla', html: caja('Revisa esto antes de que salga de tu casa', ul([
+          'Nombres completos, igual que en cada INE.',
+          'El trámite escrito en una frase concreta, con el lugar.',
+          'Fecha de hoy y fecha límite.',
+          'Cuatro firmas: tú, quien va por ti y dos testigos distintos de ustedes dos.',
+          'Copia legible de las cuatro identificaciones, por si las piden.',
+          'Quien va por ti lleva su identificación original.',
+          'Si es SAT o una solicitud federal: ya preguntaste dónde y cuándo ratificar.',
+          'Le tomaste foto a la carta firmada antes de entregarla.',
+        ]))
+        + nota('Lista propia de Vorka Learn.') },
+
+      { h2: 'Errores comunes y qué hacer si te la rechazan', html: tabla(['Lo que pasa', 'Qué hacer'], [
+          ['La llevaron al SAT sin ratificar.', 'Regresar con las cuatro personas a ratificar ante la autoridad fiscal o ir con un notario. O mejor: hazlo tú en línea si se puede.'],
+          ['«Para todo tipo de trámites» y la rechazaron.', 'Haz una nueva con un solo trámite. Si de verdad necesitas un poder amplio, eso es con notario.'],
+          ['La paquetería o el banco pide su propio formato.', 'Usa el suyo: en empresas privadas manda su regla. Pregúntalo antes de mandar a alguien.'],
+        ], 'Consejo nuestro, con base en lo que piden el Código Civil Federal, el Código Fiscal y la Ley Federal de Procedimiento Administrativo.') },
+    ],
+    faq: [
+      { p: '¿Qué es una carta poder simple?', r: 'Un escrito en el que autorizas a otra persona a hacer un trámite concreto en tu nombre, firmado por los dos y por dos testigos. En asuntos federales vale sin ratificar firmas hasta mil veces el salario mínimo (en UMA, unos 117,310 pesos en 2026).' },
+      { p: '¿La carta poder simple necesita testigos?', r: 'Sí, dos (Código Civil Federal, artículos 2551 y 2556). Para el SAT y para iniciar solicitudes federales, además hay que ratificar las firmas ante la autoridad o un notario.' },
+      { p: '¿Cuánto tiempo dura una carta poder simple?', r: 'La ley no le pone plazo fijo: termina al acabarse el trámite, al llegar la fecha que escribiste, si la revocas o si muere cualquiera de los dos (Código Civil Federal, artículo 2595).' },
+      { p: '¿La carta poder tiene validez después del fallecimiento?', r: 'No. El poder termina por la muerte de quien lo da o de quien lo recibe (Código Civil Federal, artículo 2595, fracción III).' },
+      { p: '¿Sirve una carta poder simple para trámites del SAT?', r: 'Solo con las firmas ratificadas ante las autoridades fiscales, un notario o un fedatario, y con copia de la identificación (Código Fiscal de la Federación, artículo 19).' },
+      { p: '¿Cuánto cuesta una carta poder simple?', r: 'Nada: la escribes tú. Si la tienes que ratificar ante notario, el notario cobra por ese servicio; pregunta el costo antes de ir.' },
+      { p: '¿Cómo hacer una carta poder para recoger un paquete?', r: 'Usa el mismo formato y en el trámite escribe el número de guía y la sucursal. Cada paquetería pone sus reglas: revisa su página antes.' },
+    ],
+    fuentes: [F.ccfMandato, F.lfpa19, F.cff19, F.imssVigencia, F.inegiUma2026, F.dofDesindexacion],
+    relacionadas: [S.papeles, S.llave, S.correo],
   },
 ];
 
