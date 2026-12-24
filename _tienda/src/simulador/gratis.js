@@ -18,6 +18,7 @@ import { RETO } from './reto-reglas.js';
 
 export const N_GRATIS = 10;   // dic 2026: Brandon lo bajó de 20 a 10, para que se queden con ganas de más
 const L = 'ABCDE';
+const LARGO = 260;            // letras del enunciado: con más, en el celular ya no se ven las opciones sin deslizar
 
 // Por simulador: cuántas preguntas de cada sección (suman N_GRATIS), cómo se llama el examen y quién lo aplica (para el aviso).
 // plan: [id de la sección, cuántas, lectura?]. Las secciones de lectura toman un texto completo con sus preguntas.
@@ -136,7 +137,11 @@ export function armarGratis(sim, cfg, azar = Math.random) {
         p: letra(x.pista), pa: x.pasos.map(letra), rg: letra(x.regla), seg: seg + (primero ? 90 : 0), ...(t ? { x: t } : {}) });
     }
   }
-  return { r, lec };
+  // Las lecturas van al final (dic 2026): en el celular la primera pregunta era un texto largo y más de la mitad se iba.
+  // Se ordena ya armado, así una semilla vieja del Reto sigue dando las mismas 10 preguntas.
+  // Primero las cortas, luego las de enunciado largo (los «segmentos» de Redacción) y al final las lecturas.
+  const grupo = x => x.x ? 2 : x.e.length > LARGO ? 1 : 0;
+  return { r: [0, 1, 2].flatMap(g => r.filter(x => grupo(x) === g)), lec };
 }
 
 const faqDe = (g, n) => [
@@ -154,7 +159,7 @@ export async function paginaGratis(env, sim) {
   const RUTA = sim.RUTA, ruta = `${RUTA}/gratis/`, n = N_GRATIS;
   const semilla = semillaNueva();
   const { r, lec } = armarGratis(sim, g, azarDe(semilla));
-  const { tarjeta, barra } = await compraSimulador(env, { app: sim.APP, nombre: g.nombre, gratis: true, nota: 'Al terminar el simulacro gratis te damos un 15 % de descuento por 2 horas.' });
+  const { tarjeta, barra } = await compraSimulador(env, { app: sim.APP, nombre: g.nombre, gratis: true, nota: 'Al terminar el simulacro gratis te damos un 15 % de descuento por 24 horas.' });
   const faq = faqDe(g, n);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
@@ -193,7 +198,7 @@ export async function paginaGratis(env, sim) {
 
 <section class="t-sec suave"><div class="marco">
   <div class="cab"><h2 class="h2">Qué trae este simulacro</h2>
-  <p class="lead">Cada vez que lo empiezas salen preguntas distintas, en este orden:</p></div>
+  <p class="lead">Cada vez que lo empiezas salen preguntas distintas de estas secciones:</p></div>
   <ul class="sg-lista">${secciones.map(s => `<li><span>${esc(s.s)}</span><b class="num">${s.n}</b></li>`).join('')}</ul>
   <p class="sg-nota">${esc(g.puntaje)}</p>
   <div class="sg-botones"><a class="btn acento" href="${RUTA}/?plan=paquete#comprar">Ver el ${esc(g.nombre)} completo ${FLECHA}</a></div>

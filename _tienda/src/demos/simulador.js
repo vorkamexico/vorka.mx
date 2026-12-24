@@ -91,6 +91,7 @@ const CSS = `
 .sd-op.tachada{opacity:.55;border-style:dashed}.sd-op.tachada .x{text-decoration:line-through}
 .sd-op.ok{border-color:#1E7A46;background:#EAF6EF;opacity:1}.sd-op.ok .l{background:#1E7A46;color:#fff}
 .sd-op.mal{border-color:#E9B4B0;background:#FDF1F0}
+html.sd-contestando .t-barra{display:none}
 .sd-acc{margin-top:16px}
 .sd-tutor{display:flex;gap:12px;margin-top:16px;padding:15px;border-radius:18px;border:1px solid #E7E5E9;font-size:15px;line-height:1.5}
 .sd-tutor .i{width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}.sd-tutor .i svg{width:19px;height:19px}
@@ -173,10 +174,14 @@ const ICO={reloj:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const LB=o=>window.LOBO?LOBO.loboSVG(Object.assign({pelaje:'gris',playera:'morado'},o)):'';
 const N=D.r.length,TOTAL=D.r.reduce((a,r)=>a+r.seg,0);
 let i=0,st=[],reloj=null,sel=null;
+// Mientras contesta y la prueba está en pantalla, la barra de compra se quita: en el celular tapaba las opciones
+let curso=false,enPantalla=true;
+const barra=v=>{if(v!==undefined)curso=v;document.documentElement.classList.toggle('sd-contestando',curso&&enPantalla)};
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{enPantalla=e[e.length-1].isIntersecting;barra()}).observe(app);
 // Al pasar de pregunta: si el inicio de la tarjeta quedó arriba de la pantalla, sube solo hasta ella (nunca al inicio de la página)
 const top=()=>{const r=app.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6){try{app.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){app.scrollIntoView()}}};
 function intro(){
-  detener();i=0;st=D.r.map(()=>({fase:'r1',s1:null,s2:null,t:0}));
+  detener();barra(false);i=0;st=D.r.map(()=>({fase:'r1',s1:null,s2:null,t:0}));
   app.innerHTML=G?'<h2 class="sd-g-h">'+N+' preguntas, resultado al instante</h2>'+
    '<div class="sd-hola sd-intro"><div class="sd-lb">'+LB({mentor:true,animo:'feliz'})+'</div><p>'+esc(D.secciones)+'. Te toma unos '+Math.max(5,Math.round(TOTAL/300)*5)+' minutos. El reloj corre en cada pregunta y se pausa cuando Vorka Wolf te da una pista.</p></div>'+
    '<button class="sd-btn pm" type="button" id="sd-ir">Empezar el simulacro</button><p class="sd-nota sd-sin">Sin cuenta y sin tarjeta.</p>'
@@ -191,6 +196,7 @@ function correr(){detener();let antes=Date.now();reloj=setInterval(()=>{const a=
   if(st[i].t>=D.r[i].seg){st[i].t=D.r[i].seg;st[i].fase='fin';st[i].sinTiempo=true;detener();pregunta();return}pintarReloj(false)},250)}
 function detener(){if(reloj){clearInterval(reloj);reloj=null}}
 function pregunta(){
+  barra(true);
   const r=D.r[i],s=st[i];sel=null;
   const ops=r.o.map((o,k)=>{let c='',dis=s.fase==='fin';
     if(s.s1===k&&k!==r.k){c=' tachada';dis=true}
@@ -263,7 +269,7 @@ function cupon(){
     .then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.codigo){caja.remove();return}try{localStorage.setItem(K_CUP,JSON.stringify(j))}catch(e){}pinta(j)}).catch(()=>caja.remove());
 }
 function reporte(){
-  detener();if(G)return reporteGratis();
+  detener();barra(false);if(G)return reporteGratis();
   const a1=st.filter((s,k)=>s.s1===D.r[k].k).length,a2=st.filter((s,k)=>s.s1!==D.r[k].k&&s.s2===D.r[k].k).length;
   const fallas=[];D.r.forEach((r,k)=>{if(st[k].s1!==r.k&&!fallas.some(f=>f.t===r.t))fallas.push(r)});
   app.innerHTML='<div class="sd-hola"><div class="sd-lb">'+LB({animo:a1===N?'festejo':a1+a2>=2?'feliz':'pensando'})+'</div><div><p class="sd-et">Así te fue</p><h2>'+(a1===N?'Las '+N+' a la primera':a1+' de '+N+' a la primera'+(a2?', '+a2+' con la pista':''))+'</h2></div></div>'+

@@ -24,13 +24,13 @@
   }
   var X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   // Llaves de localStorage por cuenta (se completan al saber quién entró): dos personas en el mismo dispositivo no se mezclan
-  var K_LOBO, K_DIAS, K_LOGROS, K_RUN, K_META, K_PEND, K_VISTOS, K_SPARKS, K_AREA, K_UNI, K_INST, K_VISTOS_V, K_GUIA, K_TOUR;
+  var K_LOBO, K_DIAS, K_LOGROS, K_RUN, K_META, K_PEND, K_VISTOS, K_SPARKS, K_AREA, K_UNI, K_INST, K_VISTOS_V, K_GUIA, K_TOUR, K_APARTE;
   var L = window.SIM_LOGICA;   // funciones puras (simulador/logica.js): gráfica, temas y puntaje por universidad
   function llaves(email) {
     var h = 0; String(email || '').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) >>> 0; });
     var x = ':' + h.toString(36);
     var p = APP === 'simulador-paa' ? 'vk_paa' : 'vk_' + APP.replace('simulador-', '');
-    K_RUN = p + '_run' + x; K_META = p + '_meta' + x; K_PEND = p + '_pendiente' + x; K_VISTOS = p + '_vistos' + x; K_SPARKS = p + '_sparks' + x; K_AREA = p + '_area' + x; K_UNI = p + '_universidad' + x; K_INST = p + '_instalar_no' + x; K_VISTOS_V = p + '_videos_vistos' + x; K_GUIA = p + '_guia_vista' + x; K_TOUR = p + '_recorrido' + x;
+    K_RUN = p + '_run' + x; K_META = p + '_meta' + x; K_PEND = p + '_pendiente' + x; K_VISTOS = p + '_vistos' + x; K_SPARKS = p + '_sparks' + x; K_AREA = p + '_area' + x; K_UNI = p + '_universidad' + x; K_INST = p + '_instalar_no' + x; K_VISTOS_V = p + '_videos_vistos' + x; K_GUIA = p + '_guia_vista' + x; K_TOUR = p + '_recorrido' + x; K_APARTE = p + '_aparte' + x;
     // La manada: el lobito es uno por cuenta en todos los simuladores; los días y logros vistos, por simulador
     K_LOBO = 'vk_lobo' + x; K_DIAS = p + '_dias' + x; K_LOGROS = p + '_logros' + x;
   }
@@ -158,7 +158,7 @@
     uniPendiente();
     subirManada();
     if (YO.lobo && !leer(K_LOBO + '_p') && !YO_VIEJO) guardar(K_LOBO, YO.lobo);
-    if (!miLobo()) pantallaLobo(true); else if (location.hash === '#perfil') perfil(false); else inicio();
+    if (!miLobo()) pantallaLobo(true); else if (location.hash === '#perfil') perfil(false); else entrada();
     repetirToque();
   }
   function cargarDatos() {
@@ -168,15 +168,16 @@
     return pB.then(function (banco) {
       armarDatos(banco, previo); arrancar();
       pY.then(function (fresco) {
+        YO_VIEJO = false;
         if (fresco.email !== previo.email) { recargar(true); return; }
-        if (JSON.stringify(fresco) === JSON.stringify(YO)) return;
+        if (JSON.stringify(fresco) === JSON.stringify(YO)) { limpiarApartes(); return; }
         // El lobito de la cuenta manda (lo pudo vestir en otro dispositivo), salvo que aquí haya uno sin subir
         if (fresco.lobo && !leer(K_LOBO + '_p')) guardar(K_LOBO, fresco.lobo); else fresco.lobo = YO.lobo || fresco.lobo;
         YO = fresco; guardarYo();
         // Repinta solo si sigue en el inicio (no le cambia la pantalla a media pregunta) y nunca con el dedo encima de un botón
         (function repinta() {
           if (DEDO) return setTimeout(repinta, 250);
-          if (document.querySelector('.sim-hoy') && !document.querySelector('.sim-hoja-f, .sim-tour-c')) { MANTENER = true; inicio(); MANTENER = false; }
+          if (document.querySelector('.sim-hoy') && !document.querySelector('.sim-hoja-f, .sim-tour-c')) { MANTENER = !YO.fechaPendiente; entrada(); MANTENER = false; }
         })();
       }, function (e) { if (e && e.status === 401) recargar(true); });
     });
@@ -286,27 +287,154 @@
     modo = modo === 'examen' || modo === 'calentamiento' ? modo : 'completo';
     var it = cuentaDe(modo), ex = modo === 'examen', ca = modo === 'calentamiento', uno = it.disponibles === 1;
     var nombre = ex ? 'examen completo' : ca ? 'calentamiento' : 'simulacro de nivel Medio', cuantos = it.disponibles + ' ' + (ex ? (uno ? 'examen completo disponible' : 'exámenes completos disponibles') : ca ? (uno ? 'calentamiento disponible' : 'calentamientos disponibles') : (uno ? 'simulacro Medio disponible' : 'simulacros Medios disponibles'));
-    if (!it.abierto) {
+    if (it.abierto) return retomarIntento(modo);
+    {
       if (it.disponibles <= 0) return comprar(modo);
-      if (!confirm('Este ' + nombre + ' usa 1 de tus ' + cuantos + '. Aunque no lo termines, el intento cuenta.' + (ex && it.tutorSiguiente ? ' Este primero va con tutor: si fallas, te da una pista y el reloj se pausa mientras la lees.' : '') + (ex ? ' Son ' + exTotales().reactivos + ' reactivos y ' + horas(exTotales().minutos) + ', como el examen real' + (infoArea() ? ' (' + infoArea().nombre + ')' : '') + '; puedes pausar y seguir después.' : '') + ' ¿Empezar?')) return;
+      // Sin límite no hay nada que gastar: se empieza sin preguntar
+      if (!it.ilimitado && !confirm('Este ' + nombre + ' usa 1 de tus ' + cuantos + '. Si sales, tus respuestas se guardan y sigues después.' + (ex && it.tutorSiguiente ? ' Este primero va con tutor: si fallas, te da una pista y el reloj se pausa mientras la lees.' : '') + (ex ? ' Son ' + exTotales().reactivos + ' reactivos y ' + horas(exTotales().minutos) + ', como el examen real' + (infoArea() ? ' (' + infoArea().nombre + ')' : '') + '; puedes pausar y seguir después.' : '') + ' ¿Empezar?')) return;
     }
     var bt = app.querySelector('[data-modo="' + modo + '"]'); if (bt) { bt.classList.add('cargando'); bt.setAttribute('aria-busy', 'true'); }
     var listo = function () { if (bt) { bt.classList.remove('cargando'); bt.removeAttribute('aria-busy'); } };
     api('iniciar', { method: 'POST', body: JSON.stringify({ tipo: ex ? 'examen' : ca ? 'calentamiento' : 'corto', area: areaActual() }) }).then(function (d) {
       if (ex) YO.examenes = d.intentos; else if (ca) YO.calentamientos = d.intentos; else YO.intentos = d.intentos;
-      // Las secciones vienen del servidor cuando dependen del área (UNAM); si no, son las fijas del banco (PAA)
-      var base = d.secciones || (ex ? B.examen : ca ? B.calentamiento : B.secciones);
-      var secs = base.map(function (s, i) { return { id: s.id, items: d.items[i], idx: 0, limite: s.minutos * 60, usado: 0, cerrada: false }; });
-      run = nuevoRun(modo, secs); run.intento = d.id; run.area = areaActual(); if (ex && d.tutor) run.conTutor = true; else if (ex) run.sinTutor = true; guardar(K_RUN, run); introSeccion();
+      abrirIntento(modo, d);
     }).catch(function (e) {
       listo();
       if (e.status === 402) { var c = (e.datos || {}).intentos; if (c) { if (ex) YO.examenes = c; else if (ca) YO.calentamientos = c; else YO.intentos = c; } comprar(modo); }
       else alert(e.message || 'No pudimos abrir el simulacro. Revisa tu conexión.');
     });
   }
-  function descartar() {
-    var id = run && esIntento(run.modo) ? run.intento : null;
-    run = null; guardar(K_RUN, null);
+  // Arma en pantalla el intento que mandó el servidor. Si ya llevaba respuestas (aquí o en otro dispositivo), sigue donde iba
+  function abrirIntento(modo, d, local) {
+    var ex = modo === 'examen', ca = modo === 'calentamiento';
+    var mejor = [local, d.progreso].filter(function (r) { return r && r.v === 1 && r.intento === d.id && r.secciones && r.resp && r.orden; })
+      .sort(function (a, b) { return contestadas(b) - contestadas(a); })[0];
+    if (mejor) { run = mejor; guardar(K_RUN, run); return continuar(); }
+    // Las secciones vienen del servidor cuando dependen del área (UNAM); si no, son las fijas del banco (PAA)
+    var base = d.secciones || (ex ? B.examen : ca ? B.calentamiento : B.secciones);
+    var secs = base.map(function (s, i) { return { id: s.id, items: d.items[i], idx: 0, limite: s.minutos * 60, usado: 0, cerrada: false }; });
+    run = nuevoRun(modo, secs); run.intento = d.id; run.area = areaActual(); if (ex && d.tutor) run.conTutor = true; else if (ex) run.sinTutor = true; guardar(K_RUN, run); introSeccion();
+  }
+
+  // ---------- simulacros a medias (dic 2026) ----------
+  // Un simulacro abierto ya no se pierde por empezar otra cosa: se aparta (uno por nivel) y se retoma desde el inicio.
+  // Sus respuestas también se guardan en la cuenta (api/progreso), para seguir en otro dispositivo.
+  function apartes() { return leer(K_APARTE) || {}; }
+  function quitarAparte(modo) { var a = apartes(); if (a[modo]) { delete a[modo]; guardar(K_APARTE, Object.keys(a).length ? a : null); } }
+  function apartar() {
+    if (!run || !esIntento(run.modo) || run.fase === 'fin') return;
+    subirProgreso(true);
+    var a = apartes(); a[run.modo] = run; guardar(K_APARTE, a); run = null; guardar(K_RUN, null);
+  }
+  // ¿Se puede empezar otra cosa? El simulacro se aparta solo; una práctica a medias sí se descarta (y se pregunta)
+  function dejarLibre() {
+    if (!run || run.fase === 'fin') return true;
+    if (esIntento(run.modo)) { apartar(); return true; }
+    return confirm('Tienes una práctica sin terminar. ¿Empezar otra y descartarla?');
+  }
+  // Quita lo apartado que ya se terminó o se descartó en otro dispositivo (solo con la cuenta recién leída)
+  function limpiarApartes() {
+    if (YO_VIEJO) return;
+    var a = apartes();
+    Object.keys(a).forEach(function (m) { var ab = cuentaDe(m).abierto; if (!ab || ab.id !== a[m].intento) quitarAparte(m); });
+  }
+  var SUBE = null;
+  function subirProgreso(ya) {
+    if (!run || !esIntento(run.modo) || !run.intento) return;
+    clearTimeout(SUBE);
+    var r = run, manda = function () {
+      SUBE = null;
+      var n = contestadas(r), ab = cuentaDe(r.modo).abierto; if (ab && ab.id === r.intento) ab.hechas = Math.max(ab.hechas || 0, n);
+      var cuerpo = JSON.stringify({ id: r.intento, n: n, run: r });
+      api('progreso', { method: 'POST', body: cuerpo, keepalive: cuerpo.length < 60000 }).catch(function () { });   // sin red: sigue guardado aquí
+    };
+    if (ya) manda(); else SUBE = setTimeout(manda, 2500);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && SUBE) subirProgreso(true); });
+  function retomarIntento(modo) {
+    if (run && run.fase !== 'fin' && run.modo !== modo && !dejarLibre()) return;
+    var local = run && run.modo === modo ? run : apartes()[modo];
+    var bt = app.querySelector('[data-ret="' + modo + '"]'); if (bt) { bt.disabled = true; bt.textContent = 'Abriendo…'; }
+    api('iniciar', { method: 'POST', body: JSON.stringify({ tipo: modo === 'completo' ? 'corto' : modo, retomar: true }) }).then(function (d) {
+      quitarAparte(modo); abrirIntento(modo, d, local);
+    }).catch(function (e) {
+      if (!e.status && local) { quitarAparte(modo); run = local; guardar(K_RUN, run); return continuar(); }   // sin conexión: sigue con lo de este dispositivo
+      if (e.status === 409) { quitarAparte(modo); if (run && run.modo === modo) { run = null; guardar(K_RUN, null); } cuentaDe(modo).abierto = null; }
+      alert(e.message || 'No pudimos abrir el simulacro. Revisa tu conexión.'); inicio();
+    });
+  }
+  // Avisos de «sigue donde ibas»: lo que está en pantalla, lo apartado y lo abierto desde otro dispositivo
+  function retomarHTML() {
+    var ap = apartes(), out = '';
+    var tarjeta = function (modo, titulo, sub) {
+      return '<div class="sim-aviso"><div><b>' + titulo + '</b><span>' + sub + '</span></div><div class="botones"><button class="btn tinta chico" data-ret="' + modo + '">Continuar</button><button class="btn blanco chico" data-desc="' + modo + '">Descartar</button></div></div>';
+    };
+    ['examen', 'completo', 'calentamiento'].forEach(function (m) {
+      var ab = cuentaDe(m).abierto, r = run && run.fase !== 'fin' && run.modo === m ? run : ap[m];
+      if (!ab && !(r && YO_VIEJO)) return;
+      var n = Math.max(r ? contestadas(r) : 0, (ab && ab.hechas) || 0), t = r ? totalItems(r) : ab.items.reduce(function (a, l) { return a + l.length; }, 0);
+      out += tarjeta(m, 'Tienes ' + (m === 'examen' ? 'un examen completo' : m === 'calentamiento' ? 'un calentamiento' : 'un simulacro Medio') + ' a medias.', n ? 'Llevas ' + n + ' de ' + t + '. Sigues donde te quedaste.' : t + ' preguntas. Tus respuestas se van guardando.');
+    });
+    if (run && run.fase !== 'fin' && !esIntento(run.modo)) out += tarjeta('practica', 'Tienes una práctica sin terminar.', esc(nombreModo(run)) + ' · ' + contestadas(run) + ' de ' + totalItems(run) + ' respondidas');
+    return out;
+  }
+  function conectarRetomar() {
+    app.querySelectorAll('[data-ret]').forEach(function (b) { b.onclick = function () { b.dataset.ret === 'practica' ? continuar() : retomarIntento(b.dataset.ret); }; });
+    app.querySelectorAll('[data-desc]').forEach(function (b) { b.onclick = function () {
+      var m = b.dataset.desc;
+      if (m === 'practica') { if (confirm('¿Descartar la práctica sin terminar?')) descartar(); return; }
+      if (confirm('¿Descartar ' + (m === 'examen' ? 'el examen completo' : m === 'calentamiento' ? 'el calentamiento' : 'el simulacro') + '? Se borran tus respuestas' + (cuentaDe(m).ilimitado ? '.' : ' y el intento ya cuenta.'))) descartar(m);
+    }; });
+  }
+
+  // El examen real se acerca (fecha de su plan de estudio) y no ha terminado un examen completo aquí: es lo primero que ve
+  // Primera vez que entra (o si nunca lo contestó): cuándo es su examen y, si aplica, universidad o área. Una sola vez.
+  function entrada() { if (YO.fechaPendiente && !YO_VIEJO && !(run && run.fase !== 'fin')) configurar(true); else inicio(); }
+  function configurar(primera) {
+    detenerReloj(); pintarBarra();
+    var AT = CFG.areaTexto || {}, u = unis(), ar = areas(), hy = hoyMx();
+    var sel = function (id, titulo, ops, val, vacio) { return '<label class="sim-pe-campo"><span>' + titulo + '</span><select id="' + id + '">' + (vacio ? '<option value="">' + vacio + '</option>' : '') + ops.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>'; };
+    h('<section class="sim-intro sim-conf"><h1>' + (primera ? 'Antes de empezar' : 'La fecha de tu examen') + '</h1><p class="sim-lead">Con la fecha te decimos cuántos días te quedan y cuándo te conviene hacer tu examen completo.</p>' +
+      '<form class="sim-card sim-pe" id="f-conf" novalidate>' +
+        '<label class="sim-pe-campo"><span>¿Cuándo es tu examen?</span><input type="date" id="cf-fecha" min="' + hy + '" value="' + esc(YO.fechaExamen >= hy ? YO.fechaExamen : '') + '"></label>' +
+        (primera && u.length ? sel('cf-uni', '¿A qué universidad quieres entrar?', u.map(function (x) { return [x.id, x.nombre]; }).concat([['otra', 'Otra o aún no sé']]), uniId(), 'Elige una') : '') +
+        (primera && ar ? sel('cf-area', esc(AT.titulo || 'Tu área'), ar.map(function (x) { return [x.id, (/^\d+$/.test(x.id) ? 'Área ' + x.id + ' · ' : '') + x.nombre]; }), areaActual()) : '') +
+        '<p class="sim-error" id="cf-error" role="alert" hidden></p>' +
+        '<button class="btn tinta" id="cf-ok" type="submit">Guardar ' + FL + '</button><button class="sim-link" id="cf-no" type="button">Aún no tengo la fecha</button></form>' +
+      (primera ? '<p class="sim-nota">Puedes cambiarla después en tu perfil.</p>' : '<div class="botones"><button class="btn blanco" id="cf-volver" type="button">Cancelar</button></div>') + '</section>');
+    var manda = function (f) {
+      var uni = document.getElementById('cf-uni'), area = document.getElementById('cf-area'), err = document.getElementById('cf-error'), bt = document.getElementById('cf-ok');
+      if (area) guardar(K_AREA, area.value);
+      if (uni && uni.value && uni.value !== uniId()) { guardar(K_UNI, uni.value); var ui = uniInfo(); if (ui && ui.metaSeccion) guardar(K_META, ui.metaSeccion); }
+      bt.disabled = true; err.hidden = true;
+      api('fecha', { method: 'POST', body: JSON.stringify({ fecha: f }) }).then(function (d) {
+        YO.fechaExamen = d.fechaExamen; YO.fechaPendiente = d.fechaPendiente; guardarYo(); volverDeLobo();
+      }).catch(function (e) {
+        if (!e.status && primera) return inicio();   // sin conexión: no se le detiene; se le pregunta la próxima vez
+        err.textContent = e.status ? e.message : 'No hay conexión. Inténtalo de nuevo.'; err.hidden = false; bt.disabled = false;
+      });
+    };
+    document.getElementById('f-conf').onsubmit = function (ev) {
+      ev.preventDefault(); var f = document.getElementById('cf-fecha').value, err = document.getElementById('cf-error');
+      if (!f) { err.textContent = 'Escribe la fecha o elige «Aún no tengo la fecha».'; err.hidden = false; return; }
+      manda(f);
+    };
+    document.getElementById('cf-no').onclick = function () { manda(null); };
+    var bi = document.getElementById('cf-volver'); if (bi) bi.onclick = volverDeLobo;
+  }
+  function diasAlExamen() { if (!YO.fechaExamen) return null; return Math.round((Date.parse(YO.fechaExamen + 'T12:00:00Z') - Date.parse(hoy() + 'T12:00:00Z')) / 864e5); }
+  function examenCercaHTML() {
+    var d = diasAlExamen(), c = cuentaDe('examen');
+    if (d == null || d < 1 || d > 35 || c.abierto || !c.disponibles || YO.historial.some(function (x) { return x.modo === 'examen'; })) return '';
+    var t = exTotales();
+    return '<section class="sim-aviso sim-ex-cerca"><div><b>' + (d === 1 ? 'Tu examen es mañana' : 'Faltan ' + d + ' días para tu examen') + '</b><span>' +
+      (d === 1 ? 'Si no has hecho el examen completo, repasa hoy tus temas débiles y descansa.' : 'Haz un examen completo para llegar con el ritmo ya practicado: ' + t.reactivos + ' preguntas en ' + horas(t.minutos) + '. Puedes pausar y seguir después.') + '</span></div>' +
+      (d === 1 ? '' : '<div class="botones"><button class="btn tinta chico" data-modo="examen">Hacer mi examen completo</button></div>') + '</section>';
+  }
+  function descartar(modo) {
+    var ab = modo ? cuentaDe(modo).abierto : null, id = ab ? ab.id : modo && run && run.modo === modo ? run.intento : null;
+    if (modo) quitarAparte(modo);
+    if (!modo || (run && run.modo === modo)) { clearTimeout(SUBE); SUBE = null; run = null; guardar(K_RUN, null); }
     if (!id) return inicio();
     api('abandonar', { method: 'POST', body: JSON.stringify({ id: id }) }).then(function (d) { YO.intentos = d.intentos; YO.examenes = d.examenes; if (d.calentamientos) YO.calentamientos = d.calentamientos; }).finally(inicio);
   }
@@ -460,18 +588,12 @@
     var n = app.querySelector('.sim-nodo.sig'); if (n) setTimeout(function () { n.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 200);
   }
   function practicarTemas(ids, n) {
-    if (run && run.fase !== 'fin') {
-      if (!confirm(esIntento(run.modo) ? 'Tienes un simulacro sin terminar. Si empiezas una práctica lo pierdes y el intento ya cuenta. ¿Continuar?' : 'Tienes una práctica sin terminar. ¿Empezar otra y descartarla?')) return;
-      if (esIntento(run.modo)) { var id = run.intento; run = null; guardar(K_RUN, null); api('abandonar', { method: 'POST', body: JSON.stringify({ id: id }) }).then(function (d) { YO.intentos = d.intentos; YO.examenes = d.examenes; if (d.calentamientos) YO.calentamientos = d.calentamientos; }); }
-    }
+    if (!dejarLibre()) return;
     practicaN = n || 10; empezar('practica', ids);
   }
   function practicarElegidos() {
     var ids = Object.keys(TS.elegidos); if (!ids.length) return;
-    if (run && run.fase !== 'fin') {
-      if (!confirm(esIntento(run.modo) ? 'Tienes un simulacro sin terminar. Si empiezas una práctica lo pierdes y el intento ya cuenta. ¿Continuar?' : 'Tienes una práctica sin terminar. ¿Empezar otra y descartarla?')) return;
-      if (esIntento(run.modo)) { var id = run.intento; run = null; guardar(K_RUN, null); api('abandonar', { method: 'POST', body: JSON.stringify({ id: id }) }).then(function (d) { YO.intentos = d.intentos; YO.examenes = d.examenes; if (d.calentamientos) YO.calentamientos = d.calentamientos; }); }
-    }
+    if (!dejarLibre()) return;
     practicaN = TS.n; empezar('practica', ids);
   }
 
@@ -645,14 +767,14 @@
     detenerReloj(); pintarBarra();
     var u = ultimoCompleto(), m = meta();
     var totalR = medioTotales().reactivos, totalM = medioTotales().minutos;
-    var retomar = run && run.fase !== 'fin' ? '<div class="sim-aviso"><div><b>Tienes ' + (esIntento(run.modo) ? 'un simulacro' : 'una práctica') + ' sin terminar.</b><span>' + esc(nombreModo(run)) + ' · ' + contestadas(run) + ' de ' + totalItems(run) + ' respondidas</span></div><div class="botones"><button class="btn tinta chico" id="b-ret">Continuar</button><button class="btn blanco chico" id="b-desc">Descartar</button></div></div>' : '';
     var resumen = u ? tarjetaResumen(u) : '<div class="sim-card sim-primera"><span class="etiqueta">Tu punto de partida</span><h2>Haz tu primer simulacro completo</h2><p>Con él calculamos tu ' + (esPAA() ? 'puntaje estimado por sección' : 'número de aciertos estimado por materia') + ', tu nivel de confianza y los temas exactos que debes reforzar.</p></div>';
     var agTemas = L.desempenoTemas(YO.historial), debiles = L.temasDebiles(agTemas, B.temas, 3, 2), conTemas = L.hayTemas(B), avance = conTemas ? L.avancePorSeccion(B, agTemas) : {};
     var it = cuentaDe('completo'), ie = cuentaDe('examen'), ic = cuentaDe('calentamiento');
-    // Si el intento de este dispositivo ya se cerró en otro, se descarta aquí
-    if (run && esIntento(run.modo) && (!cuentaDe(run.modo).abierto || cuentaDe(run.modo).abierto.id !== run.intento)) { run = null; guardar(K_RUN, null); retomar = ''; }
-    var abiertoSrv = !run && (ie.abierto ? 'examen' : it.abierto ? 'completo' : ic.abierto ? 'calentamiento' : null);
-    if (abiertoSrv) retomar = '<div class="sim-aviso"><div><b>Tienes ' + (abiertoSrv === 'examen' ? 'un examen completo' : abiertoSrv === 'calentamiento' ? 'un calentamiento' : 'un simulacro de nivel Medio') + ' abierto.</b><span>Retómalo sin gastar otro intento; las respuestas empiezan de cero.</span></div><div class="botones"><button class="btn tinta chico" id="b-ret-srv">Retomar</button></div></div>';
+    // Si el intento de este dispositivo ya se cerró en otro, se descarta aquí. Con la copia vieja de la cuenta NO: todavía no trae
+    // el simulacro recién abierto y al recargar la página se borraban las respuestas (dic 2026)
+    if (!YO_VIEJO && run && esIntento(run.modo) && (!cuentaDe(run.modo).abierto || cuentaDe(run.modo).abierto.id !== run.intento)) { run = null; guardar(K_RUN, null); }
+    limpiarApartes();
+    var retomar = retomarHTML();
     var caR = calTotales().reactivos, caM = calTotales().minutos, exR = exTotales().reactivos, exM = exTotales().minutos;
     // Una tarjeta por nivel: arriba el nivel y cuántos le quedan; abajo qué es y cuánto dura. Si se le acaban y se
     // pueden comprar más, la compra va pegada a la misma tarjeta.
@@ -676,7 +798,7 @@
       return '<details class="sim-acc-i" id="' + id + '"' + (ab ? ' open' : '') + '><summary><span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><i aria-hidden="true">' + FL + '</i></summary><div class="sim-acc-c">' + cuerpo + '</div></details>';
     };
     h(
-      '<div class="sim-hoy">' + statsHTML() + '<div id="liga-caja" class="sim-liga-caja">' + ligaCajaHTML(LUGAR) + '</div><div id="av-tarjeta"></div>' + retomar +
+      '<div class="sim-hoy">' + statsHTML() + '<div id="liga-caja" class="sim-liga-caja">' + ligaCajaHTML(LUGAR) + '</div><div id="av-tarjeta"></div>' + retomar + examenCercaHTML() +
       '<div class="sim-hoy-i">' + preparacionHTML() +
       (puedePracticar() && conTemas ? rutaHeroHTML() + materiasHTML() : '') +
       '<section class="sim-bloque"><h2>Simulacros</h2>' + selArea +
@@ -728,20 +850,13 @@
     conectarGrafica();
     app.querySelectorAll('[data-modo]').forEach(function (b) {
       b.onclick = function () {
-        if (run && run.fase !== 'fin') {
-          if (b.dataset.modo === run.modo && esIntento(run.modo)) return continuar();
-          if (!confirm(esIntento(run.modo) ? 'Tienes ' + (run.modo === 'examen' ? 'un examen completo' : run.modo === 'calentamiento' ? 'un calentamiento' : 'un simulacro') + ' sin terminar. Si empiezas otra práctica lo pierdes y el intento ya cuenta. ¿Continuar?' : 'Tienes una práctica sin terminar. ¿Empezar otra y descartarla?')) return;
-          if (esIntento(run.modo)) { var id = run.intento; run = null; guardar(K_RUN, null); api('abandonar', { method: 'POST', body: JSON.stringify({ id: id }) }).then(function (d) { YO.intentos = d.intentos; YO.examenes = d.examenes; if (d.calentamientos) YO.calentamientos = d.calentamientos; }); }
-        }
+        var it = esIntento(b.dataset.modo);
+        if (it && cuentaDe(b.dataset.modo).abierto) return retomarIntento(b.dataset.modo);
+        if (!dejarLibre()) return;
         empezar(b.dataset.modo, b.dataset.modo === 'practica' ? b.dataset.temas.split(',') : b.dataset.sec);
       };
     });
-    if (retomar) {
-      var bd = document.getElementById('b-desc');
-      if (bd) bd.onclick = function () { if (confirm(esIntento(run.modo) ? '¿Descartar ' + (run.modo === 'examen' ? 'el examen completo' : 'el simulacro') + '? El intento ya cuenta y no se recupera.' : '¿Descartar la práctica sin terminar?')) descartar(); };
-      var bs = document.getElementById('b-ret-srv'); if (bs) bs.onclick = function () { empezarCompleto(abiertoSrv); };
-      var br = document.getElementById('b-ret'); if (br) br.onclick = continuar;
-    }
+    conectarRetomar();
     var bc = document.getElementById('b-comprar'); if (bc) bc.onclick = function () { comprar('completo'); };
     var bce = document.getElementById('b-comprar-ex'); if (bce) bce.onclick = function () { comprar('examen'); };
     app.querySelectorAll('[data-plan]').forEach(function (b) { b.onclick = function () { comprarPlan(b.dataset.plan); }; });
@@ -979,6 +1094,7 @@
       '<h2 class="sim-pf-h">Tu cuenta</h2><div class="sim-pf-lista" id="pf-cuenta">' +
         fila({ id: 'pf-nombre', i: icono('persona'), t: 'Tu nombre', s: 'Así te saluda el simulador y sales en la Liga', v: esc(nombre.split(' ')[0] || 'Agrégalo') }) +
         fila({ id: 'pf-lobo', i: '<span class="sim-pf-i sim-pf-lob">' + lobo('feliz') + '</span>', t: 'El vestidor', s: 'Gorros, lentes, bufandas, colores y nombre de tu lobito', v: esc(nombreLobo()) }) +
+        fila({ id: 'pf-fecha', i: icono('calendario'), t: 'Fecha de tu examen', s: 'Para saber cuántos días te quedan', v: YO.fechaExamen ? esc(new Date(YO.fechaExamen + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })) : 'Agrégala' }) +
         fila({ id: 'pf-logros', i: icono('trofeo'), t: 'Tus logros', v: ok + ' de ' + lg.length }) +
         fila({ href: '/tienda/cuenta/', ext: 1, i: vk('#6B2A85'), t: 'Mis compras y puntos', s: 'Tu cuenta de la tienda Vorka' }) +
       '</div>' +
@@ -1002,6 +1118,8 @@
     [].forEach.call(document.querySelectorAll('.pf-salir'), function (b) { b.onclick = salir; });
     document.getElementById('pf-lobo').onclick = function () { pantallaLobo(false); };
     document.getElementById('pf-logros').onclick = pantallaLogros;
+    // Con plan de estudio la fecha se cambia ahí: hay que volver a repartir las sesiones
+    document.getElementById('pf-fecha').onclick = function () { if (YO.fechaDelPlan && tieneEstudio()) pantallaPlan(); else configurar(false); };
     document.getElementById('pf-nombre').onclick = editarNombre;
     document.getElementById('pf-tour').onclick = function () { try { history.replaceState(null, '', RUTA + '/'); } catch (e) { } tourVisto = true; inicio(); window.scrollTo(0, 0); setTimeout(recorrido, 300); };
     conectarReco();
@@ -1072,7 +1190,7 @@
     return '<div class="sim-pf-salir ' + cl + '"><p>Tu cuenta funciona en hasta 2 dispositivos a la vez. Para entrar en otro, escribe tu correo y te mandamos un código.</p><button class="btn blanco pf-salir" type="button">Cerrar sesión en este dispositivo</button></div>';
   }
   // Del lobito o de los logros se regresa a donde estaba (el perfil o el inicio)
-  function volverDeLobo() { if (location.hash === '#perfil') perfil(false); else inicio(); }
+  function volverDeLobo() { if (location.hash === '#perfil') perfil(false); else entrada(); }
   // Íconos del perfil: la «V» de Vorka en el color del producto, o un trazo fino en morado para lo de su cuenta
   var GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zM12 8c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg>';
   var V_SVG = '<svg viewBox="69 225 940 909" fill="currentColor" aria-hidden="true"><path d="M69 226H311L652 877L526 1133Z"/><path d="M605 225H1009C930 290 830 380 800 473C775 360 700 270 605 225Z"/></svg>';
@@ -1085,7 +1203,7 @@
     hoja: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
     candado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     rayo: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
-    brujula: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    calendario: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', brujula: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
     grupo: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17 14.6c1.8.5 3 1.9 3.6 4.4"/>',
   };
   function icono(k) { return '<span class="sim-pf-i tr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + TRAZOS[k] + '</svg></span>'; }
@@ -1403,7 +1521,7 @@
     if (texto) texto.visto = true;
     if (st.fase === 'r1') st.t0 = Date.now();
     conectarPregunta(r, st, orden);
-    document.getElementById('b-pausa').onclick = function () { if (st.fase === 'r1' && st.t0) { st.acum = (st.acum || 0) + Date.now() - st.t0; st.t0 = null; } detenerReloj(); guardar(K_RUN, run); inicio(); };
+    document.getElementById('b-pausa').onclick = function () { if (st.fase === 'r1' && st.t0) { st.acum = (st.acum || 0) + Date.now() - st.t0; st.t0 = null; } detenerReloj(); guardar(K_RUN, run); subirProgreso(true); inicio(); };
     if (s.limite && st.fase === 'r1') correrReloj(); else { detenerReloj(); pintarBarra(s.limite ? relojHTML(s, true) : ''); }
   }
   // Las pistas y pasos usan {A}…{D} = posición de la opción en el banco; aquí se cambian por la letra que se ve
@@ -1486,7 +1604,7 @@
       marcarDia();
       st.sel1 = v; st.p1 = L.calificar(r, v); st.ok1 = st.p1 === 1; st.fase = 'fin';
       if (st.t0) { st.seg = Math.round(((st.acum || 0) + Date.now() - st.t0) / 1000); st.t0 = null; }
-      s.idx++; guardar(K_RUN, run);
+      s.idx++; guardar(K_RUN, run); subirProgreso();
       if (s.idx >= s.items.length) { detenerReloj(); finSeccion(); } else pregunta();
       return;
     }
@@ -1503,7 +1621,7 @@
     MANTENER = true; PARCIAL = true; pregunta(); PARCIAL = false; MANTENER = false;
     var t = document.getElementById('tutor'); if (t && t.firstChild) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     // Guardar en el celular después de pintar: la respuesta se ve al instante
-    setTimeout(function () { guardar(K_RUN, run); }, 0);
+    setTimeout(function () { guardar(K_RUN, run); subirProgreso(); }, 0);
     void s;
   }
   function conectarPregunta(r, st, orden) {
@@ -1605,7 +1723,7 @@
       '<p class="sim-lead">Respira un momento. Sigue <b>' + esc(sig.nombre) + '</b>: ' + sig.reactivos + ' reactivos en ' + sig.minutos + ' minutos.</p>' +
       '<div class="botones"><button class="btn tinta" id="b-sig">Ir a ' + esc(sig.nombre) + ' ' + FL + '</button><button class="btn blanco" id="b-inicio">Pausar y volver al inicio</button></div></section>');
     document.getElementById('b-sig').onclick = function () { run.actual++; run.fase = 'intro'; guardar(K_RUN, run); introSeccion(); };
-    document.getElementById('b-inicio').onclick = function () { run.actual++; run.fase = 'intro'; guardar(K_RUN, run); inicio(); };
+    document.getElementById('b-inicio').onclick = function () { run.actual++; run.fase = 'intro'; guardar(K_RUN, run); subirProgreso(true); inicio(); };
   }
 
   // ---------- cálculo de resultados ----------
@@ -1648,6 +1766,7 @@
       resp: run.resp, orden: run.orden, items: run.secciones.map(function (s) { return s.items; }) };
     res.confianza = confianza(res, ultimoCompleto()).total;
     var intento = run.intento || null;
+    clearTimeout(SUBE); SUBE = null;
     marcarVistos(vistos_);
     run.fase = 'fin'; guardar(K_RUN, null); run = null;
     // Al servidor solo va el resumen (el detalle de respuestas se queda para este reporte)
@@ -2033,8 +2152,7 @@
     var e = EST && EST.estudio, s = null; if (!e) return;
     for (var i = 0; i < e.sesiones.length; i++) if (e.sesiones[i].f === f) s = e.sesiones[i];
     if (!s) return;
-    if (run && run.fase !== 'fin' && !confirm(esIntento(run.modo) ? 'Tienes un simulacro sin terminar. Termínalo primero o descártalo desde el inicio.' : 'Tienes una práctica sin terminar. ¿Empezar la sesión de hoy y descartarla?')) return;
-    if (run && run.fase !== 'fin' && esIntento(run.modo)) return inicio();
+    if (!dejarLibre()) return;
     if (s.k === 'simulacro') return empezar('completo');
     var temas = s.t.length ? s.t : L.temasDebiles(L.desempenoTemas(YO.historial), B.temas, 3, 1).map(function (t) { return t.id; });
     if (!temas.length) temas = Object.keys(B.temas).slice(0, 2);
@@ -2090,7 +2208,7 @@
     h('<section class="sim-intro sim-plan"><span class="sim-paso">Plan Completo</span><h1>Tu plan de estudio</h1>' +
       '<p class="sim-lead">Repartimos los temas en tus días de estudio hasta el examen: primero los que tú elijas reforzar y los que más te cuestan, un simulacro cada 6 sesiones para medir tu avance y un repaso final. Se reajusta cada vez que lo guardas, con tus resultados más recientes.</p>' +
       '<form class="sim-card sim-pe" id="f-pe" novalidate>' +
-        '<label class="sim-pe-campo"><span>¿Cuándo es tu examen?</span><input type="date" id="pe-fecha" required min="' + manana + '" value="' + esc(e && e.fecha_examen >= manana ? e.fecha_examen : '') + '"></label>' +
+        '<label class="sim-pe-campo"><span>¿Cuándo es tu examen?</span><input type="date" id="pe-fecha" required min="' + manana + '" value="' + esc(e && e.fecha_examen >= manana ? e.fecha_examen : !e && YO.fechaExamen >= manana ? YO.fechaExamen : '') + '"></label>' +
         '<fieldset class="sim-pe-campo"><legend>¿Qué días puedes estudiar?</legend><div class="sim-pe-dias">' + ORDEN_DIAS.map(function (d) {
           return '<label class="sim-pe-dia"><input type="checkbox" name="pe-dia" value="' + d + '"' + (dias.indexOf(d) >= 0 ? ' checked' : '') + '><span>' + DIAS_C[d] + '</span></label>';
         }).join('') + '</div></fieldset>' +
@@ -2107,7 +2225,7 @@
     var pb = document.getElementById('pe-borrar');
     if (pb) pb.onclick = function () {
       if (!confirm('¿Borrar tu plan de estudio? Dejarás de recibir recordatorios. Tus apuntes se quedan.')) return;
-      api('estudio/borrar', { method: 'POST', body: '{}' }).then(function () { EST.estudio = null; inicio(); }, function (er) { alert(er.message); });
+      api('estudio/borrar', { method: 'POST', body: '{}' }).then(function () { EST.estudio = null; YO.fechaDelPlan = false; guardarYo(); inicio(); }, function (er) { alert(er.message); });
     };
     // ¿Este dispositivo ya recibe los recordatorios?
     var est = document.getElementById('pe-rec-estado');
@@ -2140,7 +2258,7 @@
       var nuevas = L.planEstudio({ hoy: hoy, fechaExamen: fecha, dias: ds, temas: temasDelBanco(), desempeno: L.desempenoTemas(YO.historial), prioridad: temas, solo: solo });
       var guardarPlan = function (conRec) {
         return api('estudio', { method: 'POST', body: JSON.stringify({ fecha_examen: fecha, dias: ds, hora: hr, recordatorios: conRec, sesiones: previas.concat(nuevas).slice(-400), temas: temas, solo: solo }) })
-          .then(function (d) { EST = d; pantallaPlan(); var c = document.querySelector('.sim-cal'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+          .then(function (d) { EST = d; YO.fechaExamen = fecha; YO.fechaPendiente = false; YO.fechaDelPlan = true; guardarYo(); pantallaPlan(); var c = document.querySelector('.sim-cal'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       };
       // Sin la casilla (iPhone sin instalar, navegador sin push) se respeta lo que ya tenía; con ella, se activa aquí
       var conCasilla = !!document.getElementById('pe-rec');

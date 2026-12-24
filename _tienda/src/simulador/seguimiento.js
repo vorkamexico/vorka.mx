@@ -239,9 +239,10 @@ export async function pedirPuntajes(env, ahora = new Date(), sims = []) {
   if (!enHorario(ahora)) return out;
   const t = ahora.getTime(), iso = x => new Date(x).toISOString();
   // Quien usó un simulador: compra con cobro o liga de regalo canjeada, con al menos un resultado guardado
-  const filas = await all(env, `SELECT o.id, lower(o.email) email, o.nombre, o.paid_at, json_extract(p.contenido, '$.acceso.app') app, e.fecha_examen
+  const filas = await all(env, `SELECT o.id, lower(o.email) email, o.nombre, o.paid_at, json_extract(p.contenido, '$.acceso.app') app, CASE WHEN e.fecha_examen >= ? THEN e.fecha_examen ELSE MAX(COALESCE(e.fecha_examen, ''), COALESCE(f.fecha_examen, '')) END fecha_examen
     FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id
     LEFT JOIN simulador_estudio e ON e.email = lower(o.email) AND e.app = json_extract(p.contenido, '$.acceso.app')
+    LEFT JOIN simulador_examen f ON f.email = lower(o.email) AND f.app = json_extract(p.contenido, '$.acceso.app')
     WHERE o.estado = 'paid' AND o.regalo = 0 AND (o.monto_centavos > 0 OR o.proveedor = 'regalo')
       AND json_extract(p.contenido, '$.acceso.app') LIKE 'simulador-%'
       AND COALESCE(json_extract(p.contenido, '$.acceso.tipo'), '') NOT IN ('intento', 'examen', 'liga')
@@ -249,7 +250,7 @@ export async function pedirPuntajes(env, ahora = new Date(), sims = []) {
       AND EXISTS (SELECT 1 FROM simulador_resultados r WHERE r.order_id = o.id)
       AND NOT EXISTS (SELECT 1 FROM simulador_puntajes s WHERE s.email = lower(o.email) AND s.app = json_extract(p.contenido, '$.acceso.app'))
       AND NOT EXISTS (SELECT 1 FROM resenas_bajas b WHERE b.email = lower(o.email))
-    ORDER BY o.paid_at LIMIT 200`, iso(t - PUNTAJE.desde_compra), iso(t - PUNTAJE.minimo));
+    ORDER BY o.paid_at LIMIT 200`, iso(t - 6 * 36e5).slice(0, 10), iso(t - PUNTAJE.desde_compra), iso(t - PUNTAJE.minimo));
   const vistos = new Set();
   for (const o of filas) {
     const k = `${o.app}|${o.email}`;
