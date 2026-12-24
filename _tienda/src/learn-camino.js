@@ -82,6 +82,9 @@
 //    LGIPE, artículo 22; disposiciones de la CNBV en el DOF del 26 de noviembre de 2026 sobre los días que cierran los
 //    bancos en 2027; calendario escolar 2026-2027 de educación básica de la SEP; LFTSE, artículo 29) se revisó el 22 de
 //    diciembre de 2026. La cuenta del salario diario y el mensaje para pedir el pago son consejo nuestro. Caduca: diciembre de 2027.
+//    La del cambio de domicilio en la INE (calendario de trámites 2026-2027 en la página de avisos del INE, páginas del
+//    INE de documentos, trámites y preguntas frecuentes, LGIPE vigente: artículos 130, 137, 142 y 155) se revisó el 23 de
+//    diciembre de 2026. La lista de revisión, el orden de los pasos y el ejemplo son consejo nuestro. Caduca: junio de 2027.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -256,6 +259,9 @@ const F = {
   dofBancos2027: { nombre: 'DOF: Disposiciones de carácter general que señalan los días del año 2027 en que las entidades financieras sujetas a la supervisión de la CNBV deberán cerrar sus puertas y suspender sus operaciones (26 de noviembre de 2026)', url: 'https://dof.gob.mx/nota_detalle.php?codigo=5805364&fecha=26/11/2026' },
   sepCalendario2027: { nombre: 'SEP: Publica SEP Calendario Escolar 2026-2027 para Educación Básica y Normal (15 de julio de 2026)', url: 'https://educacionbasica.sep.gob.mx/publica-sep-calendario-escolar-2026-2027-para-educacion-basica-y-normal/' },
   lftse: { nombre: 'Ley Federal de los Trabajadores al Servicio del Estado, texto vigente (última reforma DOF 15-01-2026; artículo 29), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFTSE.pdf' },
+  // Cambio de domicilio en la INE (revisadas el 23 de diciembre de 2026)
+  ineAvisos: { nombre: 'INE: Avisos de la Credencial para Votar (calendario de trámites para el Proceso Electoral Federal y Local 2026-2027; consultado el 23 de diciembre de 2026)', url: 'https://ine.mx/avisos-credencial-para-votar/' },
+  lgipeDomicilio: { nombre: 'Ley General de Instituciones y Procedimientos Electorales, texto vigente (última reforma DOF 02-06-2026; artículos 130, 137, 142 y 155), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
   // Rutina de ejercicio en casa para principiantes (revisadas el 24 de diciembre de 2026)
   omsCadaMovimiento: { nombre: 'OMS: Cada movimiento cuenta para mejorar la salud, comunicado sobre las directrices de actividad física y hábitos sedentarios (25 de noviembre de 2020)', url: 'https://www.who.int/es/news/item/25-11-2020-every-move-counts-towards-better-health-says-who' },
@@ -266,7 +272,7 @@ const F = {
   nhlbiRiesgos: { nombre: 'NHLBI, Institutos Nacionales de Salud de Estados Unidos: La actividad física y el corazón, riesgos (24 de marzo de 2022)', url: 'https://www.nhlbi.nih.gov/es/salud/corazon/actividad-fisica/riesgos' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -381,6 +387,13 @@ const LLAMADO = {
   // Tú en Vorka para quien renueva su credencial: mismos datos que el llamado «tuEnVorka» (página /voluntariado/)
   tuEnVorkaRenovar: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
     titulo: '¿Ya con tu credencial nueva, quieres hacer algo por tu comunidad?',
+    texto: 'Para jóvenes de 16 a 29 años que quieren aprender construyendo proyectos sociales reales, con mentoría.',
+    puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
+    nota: 'Tú en Vorka es un programa de Vorka México: no tiene relación con el INE ni con ningún partido político, y no hace trámites por ti.',
+    href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
+  // Tú en Vorka para quien acaba de mudarse: conocer gente y proyectos en su nueva ciudad (mismos datos que «tuEnVorka»)
+  tuEnVorkaDomicilio: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
+    titulo: '¿Te mudaste y todavía no conoces a nadie en tu nueva ciudad?',
     texto: 'Para jóvenes de 16 a 29 años que quieren aprender construyendo proyectos sociales reales, con mentoría.',
     puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
     nota: 'Tú en Vorka es un programa de Vorka México: no tiene relación con el INE ni con ningún partido político, y no hace trámites por ti.',
@@ -3094,6 +3107,105 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.omsCadaMovimiento, F.omsActividad, F.cdcAdultos, F.cdcIntensidad, F.inegiMopradef, F.niddkActivo, F.nhlbiRiesgos, F.medlineHabitos],
     relacionadas: [S.tiempo, S.dormir, S.estres],
+  },
+  // =============== 29. Cambio de domicilio en la INE (siguiente paso: Tú en Vorka en tu nueva ciudad) ===============
+  // Revisada el 23 de diciembre de 2026 contra: la página de avisos del INE (tabla «Calendario de trámites de la Credencial
+  // para Votar por Proceso Electoral Federal y Local 2026-2027»: actualización de datos personales o de domicilio hasta el
+  // 25 de enero de 2027, recoger hasta el 15 de marzo; acudir con cita o directo al módulo por un turno; recoger solo con la
+  // huella); páginas del INE de documentos (comprobantes, antigüedad, recibos de internet, testigos; la credencial anterior
+  // como identificación tiene reglas propias), de trámites (corrección vs. cambio de ubicación física, domicilio visible,
+  // gratuidad) y de preguntas frecuentes (cualquier módulo, aun de otra entidad, si la recoges ahí); LGIPE vigente
+  // (artículos 130: aviso en 30 días; 137: lista nominal con quienes ya recogieron; 142: entregar la credencial anterior,
+  // que se destruye; 155: cancelación si no la recoges). No afirmamos: cuánto tarda en estar lista, si un comprobante a
+  // nombre de otra persona sirve, multas ni horarios de fin de año de los módulos: el INE no lo publica en esas páginas.
+  {
+    slug: S.domicilio, llamado: 'tuEnVorkaDomicilio', actualizado: '2026-12-23', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cambio de domicilio INE: requisitos y fecha límite 2027',
+    descripcion: 'Te mudaste: qué documentos llevar al módulo, si se puede por internet, cómo no quedarte sin identificación y el último día para votar en 2027.',
+    h1: 'Cambio de domicilio en la INE: requisitos, pasos y fecha límite para votar en 2027',
+    lead: 'Si te mudaste, el cambio de domicilio de tu credencial se hace <b>en persona</b>, en un módulo del INE, y es <b>gratis</b>. Llevas tu acta de nacimiento, una identificación con foto, un comprobante de tu <b>casa nueva</b> y tu credencial actual, que se queda en el módulo. Si quieres votar el 6 de junio de 2027 cerca de donde vives ahora, el último día para hacerlo es el <b>25 de enero de 2027</b>.',
+    secciones: [
+      { h2: '¿Cuál es la fecha límite para el cambio de domicilio del INE?', html: caja('Lo esencial', ul([
+          '<b>Último día para tramitarlo: 25 de enero de 2027.</b> Después ya no alcanzas a votar en la casilla de tu domicilio nuevo.',
+          '<b>Último día para recoger la credencial nueva: 15 de marzo de 2027</b>, en el mismo módulo.',
+          '<b>No se hace por internet.</b> En línea solo sacas la cita; también puedes llegar directo al módulo y pedir turno.',
+          '<b>Tu credencial vieja se queda en el módulo.</b> Planea con qué te vas a identificar mientras sale la nueva.',
+        ]))
+        + p('Las fechas salen del calendario de trámites que el INE publicó para las elecciones federales y locales del <b>6 de junio de 2027</b>:')
+        + tabla(['Trámite', 'Último día para hacerlo', 'Último día para recogerla'], [
+          ['Actualización de datos personales o de domicilio', '<b>25 de enero de 2027</b>', '15 de marzo de 2027'],
+          ['Primera credencial (si cumples 18 a más tardar el día de la elección)', '25 de enero de 2027', '15 de marzo de 2027'],
+          ['Reposición (sin cambiar datos)', '8 de febrero de 2027', '15 de marzo de 2027'],
+          ['Reimpresión por robo o extravío', '21 de mayo de 2027', '4 de junio de 2027'],
+        ], 'Fuente: INE, calendario de trámites de la Credencial para Votar, Proceso Electoral Federal y Local 2026-2027.')
+        + p('Además, aunque no haya elecciones, la ley te pide avisar al INE de tu cambio de domicilio <b>dentro de los 30 días siguientes</b> a la mudanza (LGIPE, artículo 130).') },
+
+      { h2: '¿Qué requisitos piden para el cambio de domicilio en la INE?', html: p('Todo en <b>original</b>, sin tachaduras ni enmendaduras:')
+        + ol([
+          ['Acta de nacimiento', 'Es tu documento de identidad. No tiene que ser reciente, solo legible y en buen estado.'],
+          ['Identificación con fotografía', 'Por ejemplo: pasaporte vigente, licencia de conducir vigente, cédula profesional, cartilla militar o una credencial escolar con reconocimiento oficial. La lista completa está en la página de documentos del INE.'],
+          ['Comprobante de tu domicilio nuevo', 'De <b>no más de 3 meses</b>: luz, agua, predial, teléfono, gas, televisión, estado de cuenta bancario o departamental, o tu <b>contrato de arrendamiento con su recibo de pago</b>, entre otros.'],
+          ['Tu credencial actual', 'La ley dice que, al pedir tu alta por cambio de domicilio, debes <b>exhibir y entregar</b> la credencial de tu domicilio anterior, o dar sus datos si la perdiste. Esa credencial se destruye (LGIPE, artículo 142).'],
+        ])
+        + p('Si el comprobante lo bajaste de internet, el INE pide que puedas entrar ahí mismo a la cuenta de donde lo descargaste, con tu usuario y contraseña. Un ticket de pago lo rechazan si no trae nombre y RFC de la empresa, folio, fecha, hora y lugar.')
+        + caja('Sobre la identificación', p('El INE acepta la credencial anterior como identificación en algunos trámites, con excepciones. Consejo nuestro: si tienes pasaporte, licencia o credencial escolar, llévala también y te ahorras la duda. Si no tienes ninguna, pregunta en INETEL (800 433 2000) antes de ir.'))
+        + p(`Si apenas vas a rentar, en ${a(r(S.rentar), 'la guía para rentar tu primer departamento')} te decimos qué revisar del contrato. Pide que tu nombre aparezca en él: es uno de los comprobantes que acepta el INE.`) },
+
+      { h2: '¿El cambio de domicilio del INE se puede hacer por internet?', html: p('<b>No.</b> En línea o por teléfono solo agendas la cita. El trámite es en un Módulo de Atención Ciudadana porque ahí te toman foto, huellas y firma.')
+        + p('Cuidado con las búsquedas de «cambio de domicilio por internet»: el domicilio fiscal del SAT y tus datos del IMSS son trámites aparte, con cada institución. Cambiar uno no actualiza los otros.') },
+
+      { h2: '¿Cómo hacer el cambio de domicilio en la INE? Paso a paso', html: ol([
+          ['Junta tus cuatro documentos', 'Revisa la fecha del comprobante: si tiene más de 3 meses, no sirve. Si es digital, confirma que puedes abrir la cuenta desde tu celular.'],
+          ['Saca cita o ve por turno', `Agenda en ${ext('https://inetel-citas.ine.mx/ReservaCitas/', 'inetel-citas.ine.mx')} o al <b>800 433 2000</b>. El INE también dice que puedes acudir directo al módulo para que te asignen un turno. Ubica el más cercano en ${ext('https://ubicatumodulo.ine.mx/', 'ubicatumodulo.ine.mx')} y revisa su horario antes de ir.`],
+          ['Elige bien el módulo', 'Puedes ir a cualquier módulo, aunque tu comprobante sea de otro estado, <b>siempre que recojas la credencial en ese mismo módulo</b>. Consejo nuestro: escoge uno cerca de donde vas a estar en las próximas semanas.'],
+          ['En el módulo', 'Entregas tu credencial actual, revisan tus documentos y te toman foto, huellas y firma. Ahí eliges si quieres que tu domicilio <b>aparezca visible o no</b> en la credencial. Te dan un comprobante de tu trámite.'],
+          ['Recógela', 'En el mismo módulo, a más tardar el <b>15 de marzo de 2027</b>. Según el INE, puedes recogerla aunque hayas perdido el comprobante: basta con tu huella.'],
+        ])
+        + p('Todos los trámites de la credencial son gratuitos. Si alguien te cobra por la cita o por «apartarte» lugar, no es del INE.') },
+
+      { h2: '¿Me quedo sin INE mientras sale la nueva?', html: p('Sí, por unos días. Como tu credencial anterior se queda en el módulo, entre el trámite y la entrega no la vas a tener. Si en esas semanas necesitas identificarte, ten a la mano otra identificación oficial, como pasaporte o licencia.')
+        + ejemplo('Valeria (nombre inventado) tiene 20 años. En diciembre se mudó de León a Querétaro por un trabajo que empieza el lunes 18 de enero, donde le van a pedir su INE para abrir la cuenta de nómina.', ol([
+          ['Lo que casi hace', 'Ir al módulo el viernes 15 de enero. Habría entregado su credencial justo antes de necesitarla en su primer día.'],
+          ['Lo que hizo', 'Fue el <b>lunes 11 de enero</b> con su acta, su pasaporte, su contrato de renta con el recibo de enero y su credencial vieja. En el módulo preguntó cuándo pasar por la nueva.'],
+          ['Cómo le quedó', 'Abrió la cuenta de nómina con su pasaporte y recogió la credencial nueva en ese mismo módulo, semanas antes del 15 de marzo. En junio vota en la casilla de su colonia nueva.'],
+        ]))
+        + p('El INE no publica en sus páginas de trámites cuánto tarda en estar lista la credencial. Pregúntalo en el módulo el día que vayas y apúntalo.') },
+
+      { h2: '¿Qué pasa si no hago el cambio de domicilio en la INE?', html: ul([
+          '<b>Votas lejos de casa.</b> Tu registro sigue en la sección de tu domicilio anterior, así que tu casilla es la de allá. Por eso el INE invita a actualizarlo: «Ya no votes tan lejos de casa».',
+          '<b>No cumples con la ley.</b> El artículo 130 de la LGIPE pide avisar del cambio dentro de los 30 días siguientes.',
+          '<b>Si haces el trámite y no la recoges, tampoco votas.</b> La lista nominal se forma con quienes ya recibieron su credencial (LGIPE, artículo 137). Y si no la recoges a más tardar el último día de febrero del segundo año después del trámite, la solicitud se cancela (artículo 155).',
+        ])
+        + p(`Si tu credencial dice «Vigencia 2026», aprovecha el mismo viaje: con el cambio de domicilio sale una credencial nueva. Te explicamos la prórroga en ${a(r(S.renovarIne), 'renovar la INE que vence en 2026')}.`) },
+
+      { h2: 'Lista para el día del trámite', html: caja('Antes de salir de casa', ul([
+          'Acta de nacimiento original, legible.',
+          'Identificación con foto vigente (pasaporte, licencia, credencial escolar u otra de la lista del INE).',
+          'Comprobante del domicilio nuevo con fecha de los últimos 3 meses; si es digital, tu usuario y contraseña a la mano.',
+          'Tu credencial actual.',
+          'Folio de tu cita, o tiempo para esperar turno.',
+          'Una foto con tu celular de cada documento, por si te piden algún dato después.',
+        ]))
+        + nota('Lista de Vorka Learn. La foto de los documentos es consejo nuestro; el módulo te pide los originales.') },
+
+      { h2: '¿Qué hago si algo sale mal?', html: ul([
+          '<b>No tengo comprobante a mi nombre o no tengo ninguno:</b> el INE permite ir con <b>dos testigos</b>. El primero debe tener su credencial registrada en el mismo municipio o alcaldía de tu domicilio, y el segundo, en el mismo estado. Cada testigo puede serlo hasta cuatro veces en 120 días. Si tienes un comprobante a nombre de otra persona, pregunta en INETEL si te lo aceptan: la página de documentos no lo aclara.',
+          '<b>Perdí la credencial antes del trámite:</b> lo dices en el módulo y das sus datos; la ley prevé ese caso (artículo 142).',
+          '<b>Me la robaron y no me he mudado:</b> eso es una reposición, no un cambio de domicilio. Repórtala a INETEL; para esta elección se puede pedir hasta el 8 de febrero de 2027.',
+          '<b>Me rechazaron un documento:</b> pide que te digan cuál y por qué, consíguelo y regresa. Por eso conviene no dejarlo para la última semana de enero.',
+        ])
+        + p(`Para cualquier duda de tu caso: INETEL, 800 433 2000, o inetelmx@ine.mx. Si vas a votar por primera vez, revisa ${a(r(S.ine), 'tu primera credencial del INE')}.`) },
+    ],
+    faq: [
+      { p: '¿Cuáles son los requisitos para el cambio de domicilio del INE?', r: 'En original: acta de nacimiento, identificación con fotografía, comprobante de tu domicilio nuevo de no más de 3 meses y tu credencial actual, que entregas en el módulo (LGIPE, artículo 142).' },
+      { p: '¿El cambio de domicilio del INE se puede hacer por internet?', r: 'No. En inetel-citas.ine.mx o al 800 433 2000 solo sacas la cita. El trámite y la entrega son en un Módulo de Atención Ciudadana.' },
+      { p: '¿Hasta cuándo puedo hacer el cambio de domicilio en el INE para votar en 2027?', r: 'Hasta el 25 de enero de 2027, según el calendario de trámites del INE. Tienes hasta el 15 de marzo de 2027 para recoger la credencial.' },
+      { p: '¿Se puede hacer cambio de domicilio en el INE sin cita?', r: 'Sí. El INE indica que puedes hacer una cita o acudir directamente al módulo para que te asignen un turno. Con cita sueles esperar menos.' },
+      { p: '¿Cuánto tarda el cambio de domicilio del INE?', r: 'El INE no publica en sus páginas de trámites un plazo fijo de entrega. Pregúntalo en el módulo y recógela a más tardar el 15 de marzo de 2027 si quieres votar en junio.' },
+      { p: '¿Cuánto cuesta el cambio de domicilio del INE?', r: 'Nada. Todos los trámites de la credencial para votar son gratuitos.' },
+    ],
+    fuentes: [F.ineAvisos, F.ineDocs, F.ineTramite, F.ineFaq, F.lgipeDomicilio, F.ineAcuerdo],
+    relacionadas: [S.renovarIne, S.ine, S.rentar],
   },
 ];
 
