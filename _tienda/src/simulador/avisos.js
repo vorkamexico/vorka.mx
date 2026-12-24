@@ -219,7 +219,8 @@ export async function avisosRacha(env, fecha = new Date(), sims = []) {
         all(env, 'SELECT * FROM simulador_push WHERE email = ?', x.email),
         one(env, 'SELECT datos FROM simulador_lobos WHERE email = ?', x.email).catch(() => null),
         one(env, 'SELECT nombre FROM simulador_nombres WHERE email = ?', x.email).catch(() => null),
-        one(env, 'SELECT fecha_examen, dias, recordatorios FROM simulador_estudio WHERE email = ? AND app = ?', x.email, x.app).catch(() => null),
+        one(env, `SELECT CASE WHEN e.fecha_examen >= ? THEN e.fecha_examen ELSE MAX(COALESCE(e.fecha_examen, ''), COALESCE(f.fecha_examen, '')) END fecha_examen, COALESCE(e.dias, '') dias, COALESCE(e.recordatorios, 0) recordatorios FROM (SELECT ? email, ? app) k
+          LEFT JOIN simulador_estudio e ON e.email = k.email AND e.app = k.app LEFT JOIN simulador_examen f ON f.email = k.email AND f.app = k.app`, hoy, x.email, x.app).catch(() => null),
         t.tipo === 'liga' ? one(env, 'SELECT id FROM liga_jugadores WHERE email = ?', x.email).catch(() => null) : null,
       ]);
       if (!acc) continue;                                   // sin acceso vigente: no se le escribe

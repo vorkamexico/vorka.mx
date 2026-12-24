@@ -158,7 +158,7 @@
     uniPendiente();
     subirManada();
     if (YO.lobo && !leer(K_LOBO + '_p') && !YO_VIEJO) guardar(K_LOBO, YO.lobo);
-    if (!miLobo()) pantallaLobo(true); else if (location.hash === '#perfil') perfil(false); else inicio();
+    if (!miLobo()) pantallaLobo(true); else if (location.hash === '#perfil') perfil(false); else entrada();
     repetirToque();
   }
   function cargarDatos() {
@@ -177,7 +177,7 @@
         // Repinta solo si sigue en el inicio (no le cambia la pantalla a media pregunta) y nunca con el dedo encima de un botón
         (function repinta() {
           if (DEDO) return setTimeout(repinta, 250);
-          if (document.querySelector('.sim-hoy') && !document.querySelector('.sim-hoja-f, .sim-tour-c')) { MANTENER = true; inicio(); MANTENER = false; }
+          if (document.querySelector('.sim-hoy') && !document.querySelector('.sim-hoja-f, .sim-tour-c')) { MANTENER = !YO.fechaPendiente; entrada(); MANTENER = false; }
         })();
       }, function (e) { if (e && e.status === 401) recargar(true); });
     });
@@ -388,6 +388,40 @@
   }
 
   // El examen real se acerca (fecha de su plan de estudio) y no ha terminado un examen completo aquí: es lo primero que ve
+  // Primera vez que entra (o si nunca lo contestó): cuándo es su examen y, si aplica, universidad o área. Una sola vez.
+  function entrada() { if (YO.fechaPendiente && !YO_VIEJO && !(run && run.fase !== 'fin')) configurar(true); else inicio(); }
+  function configurar(primera) {
+    detenerReloj(); pintarBarra();
+    var AT = CFG.areaTexto || {}, u = unis(), ar = areas(), hy = hoyMx();
+    var sel = function (id, titulo, ops, val, vacio) { return '<label class="sim-pe-campo"><span>' + titulo + '</span><select id="' + id + '">' + (vacio ? '<option value="">' + vacio + '</option>' : '') + ops.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>'; };
+    h('<section class="sim-intro sim-conf"><h1>' + (primera ? 'Antes de empezar' : 'La fecha de tu examen') + '</h1><p class="sim-lead">Con la fecha te decimos cuántos días te quedan y cuándo te conviene hacer tu examen completo.</p>' +
+      '<form class="sim-card sim-pe" id="f-conf" novalidate>' +
+        '<label class="sim-pe-campo"><span>¿Cuándo es tu examen?</span><input type="date" id="cf-fecha" min="' + hy + '" value="' + esc(YO.fechaExamen >= hy ? YO.fechaExamen : '') + '"></label>' +
+        (primera && u.length ? sel('cf-uni', '¿A qué universidad quieres entrar?', u.map(function (x) { return [x.id, x.nombre]; }).concat([['otra', 'Otra o aún no sé']]), uniId(), 'Elige una') : '') +
+        (primera && ar ? sel('cf-area', esc(AT.titulo || 'Tu área'), ar.map(function (x) { return [x.id, (/^\d+$/.test(x.id) ? 'Área ' + x.id + ' · ' : '') + x.nombre]; }), areaActual()) : '') +
+        '<p class="sim-error" id="cf-error" role="alert" hidden></p>' +
+        '<button class="btn tinta" id="cf-ok" type="submit">Guardar ' + FL + '</button><button class="sim-link" id="cf-no" type="button">Aún no tengo la fecha</button></form>' +
+      (primera ? '<p class="sim-nota">Puedes cambiarla después en tu perfil.</p>' : '<div class="botones"><button class="btn blanco" id="cf-volver" type="button">Cancelar</button></div>') + '</section>');
+    var manda = function (f) {
+      var uni = document.getElementById('cf-uni'), area = document.getElementById('cf-area'), err = document.getElementById('cf-error'), bt = document.getElementById('cf-ok');
+      if (area) guardar(K_AREA, area.value);
+      if (uni && uni.value && uni.value !== uniId()) { guardar(K_UNI, uni.value); var ui = uniInfo(); if (ui && ui.metaSeccion) guardar(K_META, ui.metaSeccion); }
+      bt.disabled = true; err.hidden = true;
+      api('fecha', { method: 'POST', body: JSON.stringify({ fecha: f }) }).then(function (d) {
+        YO.fechaExamen = d.fechaExamen; YO.fechaPendiente = d.fechaPendiente; guardarYo(); volverDeLobo();
+      }).catch(function (e) {
+        if (!e.status && primera) return inicio();   // sin conexión: no se le detiene; se le pregunta la próxima vez
+        err.textContent = e.status ? e.message : 'No hay conexión. Inténtalo de nuevo.'; err.hidden = false; bt.disabled = false;
+      });
+    };
+    document.getElementById('f-conf').onsubmit = function (ev) {
+      ev.preventDefault(); var f = document.getElementById('cf-fecha').value, err = document.getElementById('cf-error');
+      if (!f) { err.textContent = 'Escribe la fecha o elige «Aún no tengo la fecha».'; err.hidden = false; return; }
+      manda(f);
+    };
+    document.getElementById('cf-no').onclick = function () { manda(null); };
+    var bi = document.getElementById('cf-volver'); if (bi) bi.onclick = volverDeLobo;
+  }
   function diasAlExamen() { if (!YO.fechaExamen) return null; return Math.round((Date.parse(YO.fechaExamen + 'T12:00:00Z') - Date.parse(hoy() + 'T12:00:00Z')) / 864e5); }
   function examenCercaHTML() {
     var d = diasAlExamen(), c = cuentaDe('examen');
@@ -1060,6 +1094,7 @@
       '<h2 class="sim-pf-h">Tu cuenta</h2><div class="sim-pf-lista" id="pf-cuenta">' +
         fila({ id: 'pf-nombre', i: icono('persona'), t: 'Tu nombre', s: 'Así te saluda el simulador y sales en la Liga', v: esc(nombre.split(' ')[0] || 'Agrégalo') }) +
         fila({ id: 'pf-lobo', i: '<span class="sim-pf-i sim-pf-lob">' + lobo('feliz') + '</span>', t: 'El vestidor', s: 'Gorros, lentes, bufandas, colores y nombre de tu lobito', v: esc(nombreLobo()) }) +
+        fila({ id: 'pf-fecha', i: icono('calendario'), t: 'Fecha de tu examen', s: 'Para saber cuántos días te quedan', v: YO.fechaExamen ? esc(new Date(YO.fechaExamen + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })) : 'Agrégala' }) +
         fila({ id: 'pf-logros', i: icono('trofeo'), t: 'Tus logros', v: ok + ' de ' + lg.length }) +
         fila({ href: '/tienda/cuenta/', ext: 1, i: vk('#6B2A85'), t: 'Mis compras y puntos', s: 'Tu cuenta de la tienda Vorka' }) +
       '</div>' +
@@ -1083,6 +1118,8 @@
     [].forEach.call(document.querySelectorAll('.pf-salir'), function (b) { b.onclick = salir; });
     document.getElementById('pf-lobo').onclick = function () { pantallaLobo(false); };
     document.getElementById('pf-logros').onclick = pantallaLogros;
+    // Con plan de estudio la fecha se cambia ahí: hay que volver a repartir las sesiones
+    document.getElementById('pf-fecha').onclick = function () { if (YO.fechaDelPlan && tieneEstudio()) pantallaPlan(); else configurar(false); };
     document.getElementById('pf-nombre').onclick = editarNombre;
     document.getElementById('pf-tour').onclick = function () { try { history.replaceState(null, '', RUTA + '/'); } catch (e) { } tourVisto = true; inicio(); window.scrollTo(0, 0); setTimeout(recorrido, 300); };
     conectarReco();
@@ -1153,7 +1190,7 @@
     return '<div class="sim-pf-salir ' + cl + '"><p>Tu cuenta funciona en hasta 2 dispositivos a la vez. Para entrar en otro, escribe tu correo y te mandamos un código.</p><button class="btn blanco pf-salir" type="button">Cerrar sesión en este dispositivo</button></div>';
   }
   // Del lobito o de los logros se regresa a donde estaba (el perfil o el inicio)
-  function volverDeLobo() { if (location.hash === '#perfil') perfil(false); else inicio(); }
+  function volverDeLobo() { if (location.hash === '#perfil') perfil(false); else entrada(); }
   // Íconos del perfil: la «V» de Vorka en el color del producto, o un trazo fino en morado para lo de su cuenta
   var GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zM12 8c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg>';
   var V_SVG = '<svg viewBox="69 225 940 909" fill="currentColor" aria-hidden="true"><path d="M69 226H311L652 877L526 1133Z"/><path d="M605 225H1009C930 290 830 380 800 473C775 360 700 270 605 225Z"/></svg>';
@@ -1166,7 +1203,7 @@
     hoja: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
     candado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     rayo: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
-    brujula: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    calendario: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', brujula: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
     grupo: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17 14.6c1.8.5 3 1.9 3.6 4.4"/>',
   };
   function icono(k) { return '<span class="sim-pf-i tr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + TRAZOS[k] + '</svg></span>'; }
@@ -2171,7 +2208,7 @@
     h('<section class="sim-intro sim-plan"><span class="sim-paso">Plan Completo</span><h1>Tu plan de estudio</h1>' +
       '<p class="sim-lead">Repartimos los temas en tus días de estudio hasta el examen: primero los que tú elijas reforzar y los que más te cuestan, un simulacro cada 6 sesiones para medir tu avance y un repaso final. Se reajusta cada vez que lo guardas, con tus resultados más recientes.</p>' +
       '<form class="sim-card sim-pe" id="f-pe" novalidate>' +
-        '<label class="sim-pe-campo"><span>¿Cuándo es tu examen?</span><input type="date" id="pe-fecha" required min="' + manana + '" value="' + esc(e && e.fecha_examen >= manana ? e.fecha_examen : '') + '"></label>' +
+        '<label class="sim-pe-campo"><span>¿Cuándo es tu examen?</span><input type="date" id="pe-fecha" required min="' + manana + '" value="' + esc(e && e.fecha_examen >= manana ? e.fecha_examen : !e && YO.fechaExamen >= manana ? YO.fechaExamen : '') + '"></label>' +
         '<fieldset class="sim-pe-campo"><legend>¿Qué días puedes estudiar?</legend><div class="sim-pe-dias">' + ORDEN_DIAS.map(function (d) {
           return '<label class="sim-pe-dia"><input type="checkbox" name="pe-dia" value="' + d + '"' + (dias.indexOf(d) >= 0 ? ' checked' : '') + '><span>' + DIAS_C[d] + '</span></label>';
         }).join('') + '</div></fieldset>' +
@@ -2188,7 +2225,7 @@
     var pb = document.getElementById('pe-borrar');
     if (pb) pb.onclick = function () {
       if (!confirm('¿Borrar tu plan de estudio? Dejarás de recibir recordatorios. Tus apuntes se quedan.')) return;
-      api('estudio/borrar', { method: 'POST', body: '{}' }).then(function () { EST.estudio = null; inicio(); }, function (er) { alert(er.message); });
+      api('estudio/borrar', { method: 'POST', body: '{}' }).then(function () { EST.estudio = null; YO.fechaDelPlan = false; guardarYo(); inicio(); }, function (er) { alert(er.message); });
     };
     // ¿Este dispositivo ya recibe los recordatorios?
     var est = document.getElementById('pe-rec-estado');
@@ -2221,7 +2258,7 @@
       var nuevas = L.planEstudio({ hoy: hoy, fechaExamen: fecha, dias: ds, temas: temasDelBanco(), desempeno: L.desempenoTemas(YO.historial), prioridad: temas, solo: solo });
       var guardarPlan = function (conRec) {
         return api('estudio', { method: 'POST', body: JSON.stringify({ fecha_examen: fecha, dias: ds, hora: hr, recordatorios: conRec, sesiones: previas.concat(nuevas).slice(-400), temas: temas, solo: solo }) })
-          .then(function (d) { EST = d; pantallaPlan(); var c = document.querySelector('.sim-cal'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+          .then(function (d) { EST = d; YO.fechaExamen = fecha; YO.fechaPendiente = false; YO.fechaDelPlan = true; guardarYo(); pantallaPlan(); var c = document.querySelector('.sim-cal'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       };
       // Sin la casilla (iPhone sin instalar, navegador sin push) se respeta lo que ya tenía; con ella, se activa aquí
       var conCasilla = !!document.getElementById('pe-rec');

@@ -6,3 +6,12 @@ CREATE TABLE IF NOT EXISTS simulador_arranque (
   order_id   TEXT PRIMARY KEY,
   enviado_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
+-- Fecha del examen que cada quien dice al entrar por primera vez, en todos los planes (antes solo salía del plan de estudio).
+-- fecha_examen NULL = «Aún no sé»: ya contestó y no se le vuelve a preguntar.
+CREATE TABLE IF NOT EXISTS simulador_examen (
+  email        TEXT NOT NULL,
+  app          TEXT NOT NULL,
+  fecha_examen TEXT,
+  actualizado  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  PRIMARY KEY (email, app)
+);

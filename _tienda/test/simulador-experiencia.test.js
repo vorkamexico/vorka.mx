@@ -52,6 +52,28 @@ describe('respuestas del simulacro en la cuenta', () => {
   });
 });
 
+describe('fecha del examen al entrar', () => {
+  const en = d => new Date(Date.now() - 6 * 36e5 + d * 864e5).toISOString().slice(0, 10);
+  const yo = async c => (await api('yo', c)).json();
+  it('se pregunta una vez, en cualquier plan, y «Aún no sé» también cuenta', async () => {
+    const { cookie } = await comprar('ana@mail.com', 'simulador-paa-practica');
+    expect(await yo(cookie)).toMatchObject({ fechaPendiente: true, fechaExamen: null });
+    expect((await api('fecha', cookie, { fecha: null })).status).toBe(200);
+    expect(await yo(cookie)).toMatchObject({ fechaPendiente: false, fechaExamen: null });
+    expect((await api('fecha', cookie, { fecha: en(20) })).status).toBe(200);
+    expect(await yo(cookie)).toMatchObject({ fechaExamen: en(20), fechaDelPlan: false });
+    for (const f of [en(-2), en(900), '2027-02-31', 'mañana', 5]) expect((await api('fecha', cookie, { fecha: f })).status, String(f)).toBe(400);
+  });
+  it('la del plan de estudio manda mientras no haya pasado', async () => {
+    const { cookie } = await comprar('ana@mail.com');
+    const plan = q('INSERT INTO simulador_estudio (email, app, fecha_examen) VALUES (?,?,?) ON CONFLICT(email, app) DO UPDATE SET fecha_examen = excluded.fecha_examen');
+    plan.run('ana@mail.com', 'simulador-paa', en(10));
+    expect(await yo(cookie)).toMatchObject({ fechaPendiente: false, fechaExamen: en(10), fechaDelPlan: true });
+    plan.run('ana@mail.com', 'simulador-paa', en(-5)); await api('fecha', cookie, { fecha: en(40) });
+    expect((await yo(cookie)).fechaExamen).toBe(en(40));
+  });
+});
+
 describe('compró y no ha entrado', () => {
   const T = new Date('2026-12-24T18:00:00Z');   // 12 h en el centro de México
   const pago = (id, h) => env.DB.raw.prepare('UPDATE orders SET paid_at = ? WHERE id = ?').run(new Date(T - h * 36e5).toISOString(), id);

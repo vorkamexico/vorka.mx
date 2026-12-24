@@ -35,7 +35,7 @@ import { FLECHA, CHECK, LOGO, VERSION } from '../marco.generado.js';
 import { APP_JS, APP_CSS } from './cliente.generado.js';
 import { crearDiagnostico } from './diagnostico.js';
 import { manifiesto, serviceWorker, iconoDe, colorDe } from './instalable.js';
-import { crearEstudio, tieneEstudio } from './estudio.js';
+import { crearEstudio, tieneEstudio, enMexico } from './estudio.js';
 import { VIDEOS } from './videos.generado.js';
 import { loboValido, loboSVG } from './lobo.js';
 import { nombreGrosero, nombreLiga } from './liga-reglas.js';
@@ -348,6 +348,7 @@ export function crearSimulador(c) {
       if (p === `${API}/yo` && M === 'GET') return yo(env, a);
       if (p === `${API}/dia` && M === 'POST') return marcarDia(req, env, a);
       if (p === `${API}/lobo` && M === 'POST') return guardarLobo(req, env, a);
+      if (p === `${API}/fecha` && M === 'POST') return guardarFecha(req, env, a);
       if (p === `${API}/nombre` && M === 'POST') return cambiarNombre(req, env, a);
       if (p === `${API}/clara` && (M === 'GET' || M === 'POST')) return json(await claraDe(env, a, M === 'POST'));
       if (p === `${API}/puntos` && (M === 'GET' || M === 'POST')) return json(await puntosDe(env, a.orden, M === 'POST'));
@@ -528,6 +529,29 @@ export function crearSimulador(c) {
     if (l) await run(env, 'UPDATE liga_jugadores SET nombre = ?, inicial = ? WHERE email = ?', l.nombre, l.inicial, email).catch(() => {});
     return json({ ok: true, nombre, corto: nombre.split(' ')[0] });
   }
+  // Fecha del examen: la del plan de estudio si sigue vigente; si no, la que dijo al entrar (POST /fecha, para todos los planes)
+  async function fechaDe(env, email) {
+    const e = String(email).toLowerCase();
+    const [plan, dicha] = await Promise.all([
+      one(env, 'SELECT fecha_examen FROM simulador_estudio WHERE email = ? AND app = ?', e, APP).catch(() => null),
+      one(env, 'SELECT fecha_examen FROM simulador_examen WHERE email = ? AND app = ?', e, APP).catch(() => ({}))]);
+    const hoy = enMexico().dia, delPlan = plan?.fecha_examen;
+    return { fechaExamen: (delPlan >= hoy ? delPlan : dicha?.fecha_examen || delPlan) || null, fechaPendiente: !plan && !dicha, fechaDelPlan: !!plan };
+  }
+  async function guardarFecha(req, env, a) {
+    const b = await req.json().catch(() => ({})), f = b.fecha ?? null, email = String(a.orden.email).toLowerCase();
+    if (f !== null) {
+      const t = typeof f === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(f) ? Date.parse(`${f}T12:00:00Z`) : NaN;
+      if (isNaN(t) || new Date(t).toISOString().slice(0, 10) !== f) return fail('Escribe la fecha de tu examen.');
+      const faltan = Math.round((t - Date.parse(`${enMexico().dia}T12:00:00Z`)) / 864e5);
+      if (faltan < 0) return fail('Esa fecha ya pasó. Escribe la de tu próximo examen.');
+      if (faltan > 730) return fail('Esa fecha está muy lejos. Revisa el año.');
+    }
+    await run(env, `INSERT INTO simulador_examen (email, app, fecha_examen, actualizado) VALUES (?,?,?,?)
+      ON CONFLICT(email, app) DO UPDATE SET fecha_examen = excluded.fecha_examen, actualizado = excluded.actualizado`, email, APP, f, new Date().toISOString());
+    return json({ ok: true, ...(await fechaDe(env, email)) });
+  }
+
   async function guardarLobo(req, env, a) {
     const lobo = loboValido(await req.json().catch(() => null));
     if (!lobo) return fail('Lobito inválido', 400);
@@ -553,11 +577,11 @@ export function crearSimulador(c) {
       c.slugIntento ? one(env, 'SELECT precio_centavos FROM products WHERE slug = ? AND activo = 1', c.slugIntento) : null,
       c.slugExamen ? one(env, 'SELECT precio_centavos FROM products WHERE slug = ? AND activo = 1', c.slugExamen) : null,
       planDe(env, email, { compras }), vistosDe(env, email), manadaDe(env, email),
-      one(env, 'SELECT fecha_examen FROM simulador_estudio WHERE email = ? AND app = ?', email, APP).catch(() => null)]);
+      fechaDe(env, email)]);
     const historial = filas.map(f => { try { return { id: f.id, modo: f.modo, fecha: f.created_at, ...JSON.parse(f.resultado) }; } catch { return null; } }).filter(Boolean);
     return json({ nombre: a.orden.nombre, email, vence: new Date(a.vence).toISOString(), historial,
       videos: (VIDEOS[APP] || []).filter(v => !v.borrador).length,
-      ...plan, fechaExamen: fecha?.fecha_examen || null,
+      ...plan, ...fecha,
       intentos, examenes, calentamientos, vistos: [...vistos], ...manada,
       intentoExtra: extra ? { slug: c.slugIntento, precio_centavos: extra.precio_centavos } : null,
       examenExtra: extraEx ? { slug: c.slugExamen, precio_centavos: extraEx.precio_centavos } : null });

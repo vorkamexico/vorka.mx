@@ -1679,3 +1679,8 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
   .sim-hoy .sim-aviso:is(.sim-ex-cerca, :has([data-ret])) .botones { display: flex; gap: 8px; }
   .sim-hoy .sim-aviso:is(.sim-ex-cerca, :has([data-ret])) .botones .btn { flex: 1; }
 }
+/* Al entrar por primera vez: fecha del examen, universidad o área */
+.sim-conf { max-width: 560px; margin-inline: auto; }
+.sim-conf .sim-pe input[type=date], .sim-conf .sim-pe select { max-width: 100%; }
+.sim-conf .sim-pe .sim-link { justify-self: center; min-height: 44px; }
+.sim-conf > .sim-nota { margin-top: 16px; text-align: center; }
