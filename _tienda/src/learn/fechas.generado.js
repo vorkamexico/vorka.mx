@@ -1,6 +1,6 @@
 // Generado por _tienda/scripts/fechas-learn.mjs (corre solo antes de npm test): no editar a mano. Fecha de cada página de Learn para el sitemap.
 export const FECHAS_LEARN = {
- "/learn/": "2026-12-23",
+ "/learn/": "2026-12-24",
  "/learn/paa/": "2026-10-31",
  "/learn/unam/": "2026-10-31",
  "/learn/ecoems/": "2026-10-31",
@@ -41,7 +41,7 @@ export const FECHAS_LEARN = {
  "/learn/finanzas/aguinaldo-cuanto-te-toca/": "2026-11-07",
  "/learn/finanzas/buen-fin-como-comprar-sin-endeudarte/": "2026-11-08",
  "/learn/finanzas/como-hacer-un-presupuesto-personal/": "2026-12-05",
- "/learn/camino/": "2026-12-23",
+ "/learn/camino/": "2026-12-24",
  "/learn/camino/becas-para-prepa-y-universidad/": "2026-10-31",
  "/learn/camino/como-elegir-carrera/": "2026-10-31",
  "/learn/camino/que-hacer-si-no-te-quedaste-en-la-unam/": "2026-11-06",
@@ -69,6 +69,7 @@ export const FECHAS_LEARN = {
  "/learn/camino/como-organizar-mi-tiempo/": "2026-12-19",
  "/learn/camino/como-dormir-mejor/": "2026-12-20",
  "/learn/camino/dias-festivos-oficiales/": "2026-12-22",
+ "/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/": "2026-12-24",
  "/learn/camino/cambio-de-domicilio-ine/": "2026-12-23",
  "/learn/negocio/": "2026-12-17",
  "/learn/negocio/como-hacer-que-tus-clientes-regresen/": "2026-10-31",

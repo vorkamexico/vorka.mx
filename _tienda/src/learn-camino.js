@@ -75,6 +75,9 @@
 //    hábitos de sueño y apnea del sueño; IMSS, infografía de higiene del sueño y boletín 131/2025; FDA sobre la cafeína;
 //    Drake y colegas, 2013, y Scullin y colegas, 2018, en PubMed; Línea de la Vida) se revisó el 20 de diciembre de 2026.
 //    El plan por días, la cuenta de la hora de dormir, la rutina y las reglas son consejo nuestro y la guía lo dice. No da diagnósticos.
+//    La de la rutina de ejercicio en casa para principiantes (OMS, comunicado del 25 de noviembre de 2020 y nota de actividad
+//    física; CDC, recomendaciones para adultos e intensidad; INEGI, MOPRADEF 2025; NIDDK; NHLBI; MedlinePlus) se revisó el
+//    24 de diciembre de 2026. Los ejercicios, el plan de 4 semanas, los niveles y el registro son consejo nuestro. No da diagnósticos.
 //    La de los días festivos 2027 (LFT vigente: artículos 73 a 75, 178 y 516; INE, Proceso Electoral Federal 2026-2027;
 //    LGIPE, artículo 22; disposiciones de la CNBV en el DOF del 26 de noviembre de 2026 sobre los días que cierran los
 //    bancos en 2027; calendario escolar 2026-2027 de educación básica de la SEP; LFTSE, artículo 29) se revisó el 22 de
@@ -260,9 +263,16 @@ const F = {
   ineAvisos: { nombre: 'INE: Avisos de la Credencial para Votar (calendario de trámites para el Proceso Electoral Federal y Local 2026-2027; consultado el 23 de diciembre de 2026)', url: 'https://ine.mx/avisos-credencial-para-votar/' },
   lgipeDomicilio: { nombre: 'Ley General de Instituciones y Procedimientos Electorales, texto vigente (última reforma DOF 02-06-2026; artículos 130, 137, 142 y 155), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf' },
   sepUbbj: { nombre: 'SEP: Boletín 393, Universidades para el Bienestar Benito Juárez (28 de noviembre de 2025)', url: 'https://www.gob.mx/sep/prensa/boletin-393-universidades-para-el-bienestar-benito-juarez-proyecto-que-transforma-la-vida-comunitaria-20-nuevas-sedes-en-2026-secretario' },
+  // Rutina de ejercicio en casa para principiantes (revisadas el 24 de diciembre de 2026)
+  omsCadaMovimiento: { nombre: 'OMS: Cada movimiento cuenta para mejorar la salud, comunicado sobre las directrices de actividad física y hábitos sedentarios (25 de noviembre de 2020)', url: 'https://www.who.int/es/news/item/25-11-2020-every-move-counts-towards-better-health-says-who' },
+  cdcAdultos: { nombre: 'CDC, Centros para el Control y la Prevención de Enfermedades de Estados Unidos: Adult Activity: An Overview (20 de diciembre de 2023)', url: 'https://www.cdc.gov/physical-activity-basics/guidelines/adults.html' },
+  cdcIntensidad: { nombre: 'CDC, Centros para el Control y la Prevención de Enfermedades de Estados Unidos: Measuring Physical Activity Intensity (4 de diciembre de 2025)', url: 'https://www.cdc.gov/physical-activity-basics/measuring/index.html' },
+  inegiMopradef: { nombre: 'INEGI: Módulo de Práctica Deportiva y Ejercicio Físico (MOPRADEF) 2025, reporte de resultados 4/26 (27 de enero de 2026)', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mopradef/mopradef2025_RR.pdf' },
+  niddkActivo: { nombre: 'NIDDK, Institutos Nacionales de Salud de Estados Unidos: Cómo mantenerse activo independientemente de su peso', url: 'https://www.niddk.nih.gov/health-information/informacion-de-la-salud/control-de-peso/como-mantenerse-activo-independientemente-peso' },
+  nhlbiRiesgos: { nombre: 'NHLBI, Institutos Nacionales de Salud de Estados Unidos: La actividad física y el corazón, riesgos (24 de marzo de 2022)', url: 'https://www.nhlbi.nih.gov/es/salud/corazon/actividad-fisica/riesgos' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', domicilio: 'cambio-de-domicilio-ine' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -449,6 +459,10 @@ const LLAMADO = {
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
   dormirTiempo: llamadoGuia({ titulo: '¿Ya sabes a qué hora te vas a dormir?',
     texto: 'Ahora acomoda lo demás alrededor: cuenta tus horas libres y arma en 30 minutos un horario semanal para estudiar, trabajar y descansar.',
+    href: r(S.tiempo), boton: 'Lee: cómo organizar mi tiempo' }),
+  // Ejercicio en casa: la siguiente guía es la de meter tus bloques de ejercicio en un horario semanal que sí se cumple
+  ejercicioTiempo: llamadoGuia({ titulo: '¿Ya sabes en qué horario vas a hacer tu rutina?',
+    texto: 'Cuenta tus horas libres y arma en 30 minutos un horario semanal para estudiar, trabajar, moverte y descansar.',
     href: r(S.tiempo), boton: 'Lee: cómo organizar mi tiempo' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
@@ -2960,7 +2974,141 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.lftFestivos, F.ineEleccion2027, F.lgipeJornada, F.dofBancos2027, F.sepCalendario2027, F.lftse, F.profedet, F.profedetVacaciones],
     relacionadas: [S.vacaciones, S.jornada, S.papeles],
   },
-  // =============== 28. Cambio de domicilio en la INE (siguiente paso: Tú en Vorka en tu nueva ciudad) ===============
+  // =============== 28. Rutina de ejercicio en casa para principiantes (siguiente paso: cómo organizar mi tiempo) ===============
+  // Revisada el 24 de diciembre de 2026 contra: OMS, comunicado «Cada movimiento cuenta para mejorar la salud» (25 de
+  // noviembre de 2020: adultos, por lo menos de 150 a 300 minutos de actividad aeróbica moderada o vigorosa por semana;
+  // niños y adolescentes, un promedio de 60 minutos al día; cualquier tipo y duración puede mejorar la salud, pero más es
+  // siempre mejor) y nota descriptiva de actividad física (4 de noviembre de 2026: 31 % de los adultos y 86 % de los
+  // adolescentes no cumplen; incluso un poco es mejor que nada; beneficios en mortalidad, hipertensión, diabetes tipo 2,
+  // salud mental y sueño); CDC, Adult Activity: An Overview (20 de diciembre de 2023: 150 minutos moderados o 75 vigorosos,
+  // 30 minutos 5 días, fortalecimiento al menos 2 días con todos los grupos musculares: piernas, caderas, espalda, abdomen,
+  // pecho, hombros y brazos; se puede repartir en bloques cortos) y Measuring Physical Activity Intensity (prueba del
+  // habla: moderada, puedes hablar pero no cantar; vigorosa, no dices más de unas palabras sin tomar aire; bailar y
+  // saltar la cuerda como ejemplos); INEGI, MOPRADEF 2025, reporte de resultados 4/26 (27 de enero de 2026: 41.7 % de la
+  // población de 12 años y más es activa en su tiempo libre; 57.9 % de quienes se ejercitan lo hacen en nivel suficiente;
+  // razones de inactividad: 32.2 % cansancio o falta de tiempo por trabajo o estudio, 17.6 % por labores domésticas o de
+  // cuidados, 3.4 % falta de instalaciones o inseguridad); NIDDK, cómo mantenerse activo (empezar con 5 minutos varias
+  // veces al día; 10 minutos tres veces al día; parar ante dolor, opresión o presión en el pecho, cuello, hombro o brazo,
+  // falta de aliento extrema, mareo o náuseas; calentar y enfriar más despacio); NHLBI, riesgos de la actividad física
+  // (consultar al médico si hay una condición de salud o dolor en el pecho o mareo); MedlinePlus, cambiar sus hábitos de
+  // sueño (ejercicio intenso no en las 2 horas antes de dormir). Los ejercicios, el plan de 4 semanas, la regla para subir
+  // de nivel, el registro y el ejemplo de Ana son consejo nuestro y la guía lo dice. No da diagnósticos ni promete kilos.
+  {
+    slug: S.ejercicio, llamado: 'ejercicioTiempo', actualizado: '2026-12-24', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Rutina de ejercicio en casa para principiantes: 4 semanas',
+    descripcion: 'Empieza hoy sin pesas ni gimnasio: 6 ejercicios con versión fácil, un plan de 4 semanas hasta los 150 minutos de la OMS y cómo saber si vas bien.',
+    h1: 'Rutina de ejercicio en casa para principiantes: plan de 4 semanas, sin pesas y desde cero',
+    lead: 'Si nunca has hecho ejercicio o lo dejaste hace mucho, empieza con <b>10 minutos de caminar rápido o bailar y una ronda de 6 ejercicios con tu propio peso</b>, sin aparatos. Cada semana subes un poco, hasta llegar a los <b>150 minutos a la semana</b> que recomienda la OMS. Abajo tienes la rutina con su versión fácil, el plan semana por semana, una tabla para anotar tu avance y las señales para parar.',
+    secciones: [
+      { h2: '¿Cómo empezar a hacer ejercicio en casa desde cero?', html: caja('Lo esencial', ul([
+          'La meta para adultos: <b>150 a 300 minutos a la semana</b> de actividad moderada (OMS), más ejercicios de fuerza <b>al menos 2 días</b> (CDC).',
+          'No tienes que llegar ahí la primera semana: el NIDDK sugiere empezar con <b>5 minutos varias veces al día</b> e ir subiendo.',
+          'Sin pesas sí funciona: sentadillas, lagartijas en la pared y puente de glúteo trabajan tus músculos con tu propio peso.',
+          'Para si sientes <b>dolor u opresión en el pecho</b>, falta de aire extrema, mareo o náuseas.',
+        ]))
+        + p('Si el problema es el tiempo, no estás solo. Según el INEGI, en 2025 solo el <b>41.7 %</b> de las personas de 12 años y más hacía deporte o ejercicio en su tiempo libre, y entre quienes no lo hacían, la razón principal fue el <b>cansancio o la falta de tiempo por trabajo o estudio (32.2 %)</b>.')
+        + p('Por eso esta rutina está hecha para un cuarto de 2 por 2 metros, una silla, una pared y 20 a 30 minutos. Nada de membresía ni aparatos.') },
+
+      { h2: '¿Cuántos minutos de ejercicio recomienda la OMS?', html: tabla(['Edad', 'Ejercicio aeróbico', 'Fuerza', 'Fuente'], [
+          ['5 a 17 años', 'Un promedio de <b>60 minutos al día</b>', 'Reforzar la musculatura, a cualquier edad', 'OMS'],
+          ['18 años y más', '<b>150 a 300 minutos a la semana</b> moderados, o <b>75 minutos</b> vigorosos', '<b>Al menos 2 días</b> a la semana, con todos los grupos musculares', 'OMS y CDC'],
+        ])
+        + p('Los CDC lo traducen así: <b>30 minutos al día, 5 días a la semana</b>, y se vale repartirlos en bloques más cortos durante la semana: por ejemplo, tres caminatas rápidas de 10 minutos en vez de una de 30.')
+        + p('Y si hoy haces cero, cualquier cosa ya suma: la OMS dice que <b>incluso un poco de actividad física es mejor que ninguna</b>. Entre sus beneficios menciona menos riesgo de hipertensión, diabetes tipo 2 y algunos cánceres, y mejor salud mental y mejor sueño.') },
+
+      { h2: '¿Cómo saber si estoy haciendo ejercicio moderado?', html: p('No necesitas reloj ni app. Usa la prueba del habla de los CDC:')
+        + tabla(['Si mientras te mueves…', 'Tu intensidad es…', 'Ejemplos en casa'], [
+          ['Puedes hablar, pero <b>no cantar</b>', '<b>Moderada</b>: la que cuenta para los 150 minutos', 'Marchar en tu lugar moviendo los brazos, bailar, subir y bajar escaleras a paso firme, caminar rápido afuera'],
+          ['No puedes decir <b>más de unas palabras</b> sin tomar aire', '<b>Vigorosa</b>: cada minuto vale por dos', 'Saltar la cuerda, bailar con todo, trotar'],
+          ['Puedes cantar sin problema', 'Ligera: muévete un poco más rápido', 'Caminar por la casa, estirarte'],
+        ], 'Prueba del habla y ejemplos de intensidad de los CDC. La equivalencia de 150 minutos moderados con 75 vigorosos también es de los CDC.')
+        + p('Consejo nuestro: pon una canción que te sepas y trata de cantarla mientras marchas. Si sale completa y sin aire de sobra, acelera.') },
+
+      { h2: 'Rutina de ejercicio en casa para principiantes sin pesas', html: p('Estos 6 ejercicios cubren los grupos musculares que piden los CDC: <b>piernas, caderas, espalda, abdomen, pecho, hombros y brazos</b>. Haz todos seguidos, uno tras otro: eso es <b>una ronda</b> y toma unos 7 minutos. La selección, las repeticiones y las versiones son consejo nuestro.')
+        + tabla(['Ejercicio', 'Cuántas', 'Versión fácil', 'Qué trabaja'], [
+          ['1. Sentadilla a la silla', '10', 'Siéntate y levántate de la silla despacio, con las manos en las rodillas si hace falta.', 'Piernas y caderas'],
+          ['2. Lagartija en la pared', '10', 'De pie, manos en la pared a la altura del pecho. Más lejos de la pared, más difícil.', 'Pecho, hombros y brazos'],
+          ['3. Puente de glúteo', '12', 'Acostado boca arriba, rodillas dobladas, sube la cadera y baja despacio.', 'Caderas y espalda baja'],
+          ['4. Remo con mochila', '10 por brazo', 'Mochila con 2 o 3 cuadernos; una mano y una rodilla en la silla, jala la mochila hacia tu costado.', 'Espalda y brazos'],
+          ['5. Plancha con rodillas', '20 segundos', 'Antebrazos y rodillas en el piso, cuerpo recto de la cabeza a las rodillas.', 'Abdomen'],
+          ['6. Zancada hacia atrás', '8 por pierna', 'Agarrado del respaldo de la silla, da un paso largo hacia atrás y baja un poco.', 'Piernas y caderas'],
+        ])
+        + p('Antes de la primera ronda, calienta 3 minutos marchando en tu lugar, más lento al principio; al terminar, camina despacio otros 2 minutos. Así lo recomienda el NIDDK: empezar y terminar a un paso más suave. Descansa <b>1 minuto entre rondas</b> (consejo nuestro).')
+        + caja('Cómo hacerlo bien (consejo nuestro)', ul([
+          'Hazlo <b>despacio</b>: 2 segundos para bajar, 1 para subir. Rápido y chueco no te sirve.',
+          'Respira, no aguantes el aire. Exhala al hacer la parte pesada.',
+          'Si algo duele en una articulación (rodilla, hombro, espalda), para ese ejercicio y usa la versión fácil. Cansancio en el músculo es normal; dolor punzante, no.',
+        ])) },
+
+      { h2: '¿Cuánto ejercicio debo hacer al día si soy principiante?', html: p('Este es el plan para llegar en 4 semanas a lo que recomiendan la OMS y los CDC. Los días de fuerza pueden ser lunes y jueves, por ejemplo; lo aeróbico, de lunes a viernes. Es consejo nuestro: si una semana te costó mucho, repítela antes de pasar a la siguiente.')
+        + tabla(['Semana', 'Aeróbico (5 días)', 'Fuerza (2 días)', 'Total aeróbico'], [
+          ['Semana 1', '<b>10 minutos</b> al día, o dos bloques de 5', '1 ronda', '50 minutos'],
+          ['Semana 2', '<b>15 minutos</b> al día', '2 rondas', '75 minutos'],
+          ['Semana 3', '<b>20 minutos</b> al día', '2 rondas', '100 minutos'],
+          ['Semana 4', '<b>30 minutos</b> al día, o tres bloques de 10', '3 rondas', '<b>150 minutos</b>: la meta de la OMS'],
+        ], 'Plan propio de Vorka Learn. Los 150 minutos semanales y los 2 días de fuerza son las recomendaciones de la OMS y los CDC.')
+        + ejemplo('Ana tiene 19 años, estudia en la tarde y trabaja los sábados. Tiene libres 25 minutos entre que se levanta y se baña. Así queda su semana 2:', tabla(['Día', 'Qué hace', 'Minutos'], [
+          ['Lunes', '15 minutos de marcha con música + 2 rondas de fuerza', '15 aeróbicos + 16 de fuerza'],
+          ['Martes', '15 minutos bailando con una lista de 4 canciones', '15'],
+          ['Miércoles', 'Camina rápido 15 minutos a la parada del camión, en vez de esperar el que pasa más cerca', '15'],
+          ['Jueves', '15 minutos de marcha + 2 rondas de fuerza', '15 aeróbicos + 16 de fuerza'],
+          ['Viernes', '3 bloques de 5 minutos subiendo y bajando las escaleras del edificio', '15'],
+          ['Sábado y domingo', 'Descanso, o una caminata si se le antoja', '—'],
+        ]) + p('Total: 75 minutos aeróbicos y 2 días de fuerza. Lunes y jueves le toma 31 minutos, así que esos dos días pone la alarma 10 minutos antes. Lo que no negocia: la ropa de ejercicio queda lista desde la noche anterior junto a la cama.'))
+        + p('Si no sabes de dónde sacar esos minutos, en nuestra guía de ' + a(r(S.tiempo), 'cómo organizar mi tiempo') + ' cuentas tus horas libres y armas un horario semanal en 30 minutos.') },
+
+      { h2: '¿Cuándo subir de nivel?', html: p('Esta regla es consejo nuestro: cuando terminas las repeticiones de un ejercicio <b>con buena forma y sientes que te sobraban 2 o 3</b>, súbelo un escalón. Uno por uno, no todos a la vez.')
+        + tabla(['Ejercicio', 'Nivel 1', 'Nivel 2', 'Nivel 3'], [
+          ['Sentadilla', 'A la silla', 'Sin silla, bajando hasta donde puedas', 'Sin silla, 3 segundos para bajar'],
+          ['Lagartija', 'En la pared', 'En la mesa o el respaldo de un sillón firme', 'En el piso, con rodillas apoyadas'],
+          ['Puente de glúteo', 'Dos piernas', 'Dos piernas, 3 segundos arriba', 'Una pierna'],
+          ['Remo', 'Mochila con 2 o 3 cuadernos', 'Mochila con libros', 'Mochila con libros, más lento'],
+          ['Plancha', 'Rodillas, 20 segundos', 'Rodillas, 40 segundos', 'Puntas de los pies, 20 segundos'],
+          ['Zancada', 'Con apoyo en la silla', 'Sin apoyo', 'Sin apoyo, 12 por pierna'],
+        ], 'Escalones propios de Vorka Learn.') },
+
+      { h2: 'Tabla para anotar tu avance', html: p('Lo que no se anota se olvida. Cópiala en tu cuaderno o en las notas del celular y llena una línea cada día (consejo nuestro):')
+        + caja('Registro semanal, listo para copiar', ul([
+          'Semana: ___ · Meta aeróbica: ___ minutos · Días de fuerza: ___ y ___',
+          'Lunes: aeróbico ___ min · fuerza ___ rondas · ¿cómo me sentí? (1 a 5): ___',
+          'Martes: aeróbico ___ min · ¿cómo me sentí?: ___',
+          'Miércoles: aeróbico ___ min · ¿cómo me sentí?: ___',
+          'Jueves: aeróbico ___ min · fuerza ___ rondas · ¿cómo me sentí?: ___',
+          'Viernes: aeróbico ___ min · ¿cómo me sentí?: ___',
+          'Total de la semana: ___ minutos · Ejercicio que ya subo de nivel: ___',
+        ]))
+        + p('Si un día no hiciste nada, anota un cero y sigue al día siguiente. Una semana con 3 días de 5 sigue siendo mejor que ninguna, y la semana que viene la repites.') },
+
+      { h2: '¿Cuándo debo parar o ir al médico?', html: p('Hacer ejercicio cansa y al principio te puede dejar adolorido. Pero estas señales no son normales:')
+        + tabla(['Señal', 'Qué hacer', 'Fuente'], [
+          ['<b>Dolor, opresión o presión en el pecho</b>, el cuello, el hombro o el brazo', 'Detente y busca ayuda de inmediato.', 'NIDDK'],
+          ['Falta de aliento extrema, mareo o náuseas', 'Detente y busca ayuda de inmediato.', 'NIDDK'],
+          ['Tienes una condición de salud (por ejemplo, presión alta, diabetes, asma o algo del corazón)', 'Antes de empezar, pregúntale a tu médico qué tipo de actividad es segura para ti.', 'NHLBI'],
+          ['Dolor en una articulación que no se quita después de 2 o 3 días', 'Deja ese ejercicio y consulta.', 'Consejo nuestro'],
+        ])
+        + p(`Si tienes IMSS, empieza en tu <b>Unidad de Medicina Familiar</b>; si eres estudiante y no sabes si tienes seguro, revisa nuestra guía del ${a(r(S.seguro), 'seguro del IMSS para estudiantes')}.`) },
+
+      { h2: 'Errores comunes al empezar a hacer ejercicio en casa', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Empezar con una rutina de 1 hora que viste en un video.', 'Semana 1 de este plan: 10 minutos y una ronda. Lo difícil es volver mañana, no aguantar hoy.'],
+          ['Hacer solo abdominales «para bajar la panza».', 'Trabaja todo el cuerpo 2 días y suma minutos aeróbicos. Esta guía no promete kilos: los beneficios que citan la OMS y los CDC son de salud.'],
+          ['Esperar a tener tiempo para una sesión completa.', 'Bloques de 5 o 10 minutos sí cuentan. Uno antes de bañarte, otro al llegar.'],
+          ['Hacer ejercicio intenso justo antes de dormir.', 'MedlinePlus recomienda no hacerlo en las <b>2 horas antes de acostarte</b>. Más tips en nuestra guía de ' + a(r(S.dormir), 'cómo dormir mejor') + '.'],
+          ['Dejarlo todo porque fallaste dos días.', 'Repite la semana en la que ibas. Nadie te está cronometrando.'],
+          ['Ignorar un dolor en el pecho o mareo «porque es normal al empezar».', 'Para y busca ayuda (NIDDK).'],
+        ], 'Consejo nuestro, salvo lo atribuido a las fuentes de salud.') },
+    ],
+    faq: [
+      { p: '¿Cuántos minutos de ejercicio recomienda la OMS?', r: 'Para adultos, por lo menos de 150 a 300 minutos a la semana de actividad aeróbica moderada o vigorosa; para niños y adolescentes de 5 a 17 años, un promedio de 60 minutos al día. Los CDC agregan ejercicios de fuerza al menos 2 días a la semana.' },
+      { p: '¿Cómo empezar a hacer ejercicio si soy sedentario?', r: 'Empieza con poco: el NIDDK sugiere 5 minutos varias veces al día y subir poco a poco. En este plan, la primera semana son 10 minutos diarios de caminar rápido, marchar o bailar, más una ronda de 6 ejercicios con tu propio peso 2 días. Si tienes una condición de salud, pregunta antes a tu médico.' },
+      { p: '¿Sirve hacer ejercicio en casa sin pesas?', r: 'Sí. Sentadillas, lagartijas, puente de glúteo y plancha usan tu propio peso para trabajar piernas, caderas, pecho, hombros, brazos y abdomen, y una mochila con libros sirve para la espalda. Para seguir avanzando, pasa a versiones más difíciles o haz más rondas.' },
+      { p: '¿Cuánto ejercicio debo hacer al día?', r: 'Si eres adulto, unos 30 minutos al día, 5 días a la semana, te llevan a los 150 minutos semanales. Puedes partirlos en bloques de 10 minutos. Si tienes de 5 a 17 años, la OMS recomienda un promedio de 60 minutos al día.' },
+      { p: '¿Cuánto ejercicio debo hacer para bajar de peso?', r: 'Esta guía no da una cifra para bajar de peso: las recomendaciones de la OMS y los CDC que citamos son para la salud en general. Si tu meta es bajar de peso, platícalo con tu médico, que puede revisar también tu alimentación.' },
+      { p: '¿Es mejor hacer ejercicio en la mañana o en la noche?', r: 'La mejor hora es la que puedes cumplir todos los días. Solo evita el ejercicio intenso en las 2 horas antes de dormir, como recomienda MedlinePlus.' },
+    ],
+    fuentes: [F.omsCadaMovimiento, F.omsActividad, F.cdcAdultos, F.cdcIntensidad, F.inegiMopradef, F.niddkActivo, F.nhlbiRiesgos, F.medlineHabitos],
+    relacionadas: [S.tiempo, S.dormir, S.estres],
+  },
+  // =============== 29. Cambio de domicilio en la INE (siguiente paso: Tú en Vorka en tu nueva ciudad) ===============
   // Revisada el 23 de diciembre de 2026 contra: la página de avisos del INE (tabla «Calendario de trámites de la Credencial
   // para Votar por Proceso Electoral Federal y Local 2026-2027»: actualización de datos personales o de domicilio hasta el
   // 25 de enero de 2027, recoger hasta el 15 de marzo; acudir con cita o directo al módulo por un turno; recoger solo con la
