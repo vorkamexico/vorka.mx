@@ -85,6 +85,9 @@
 //    La del cambio de domicilio en la INE (calendario de trámites 2026-2027 en la página de avisos del INE, páginas del
 //    INE de documentos, trámites y preguntas frecuentes, LGIPE vigente: artículos 130, 137, 142 y 155) se revisó el 23 de
 //    diciembre de 2026. La lista de revisión, el orden de los pasos y el ejemplo son consejo nuestro. Caduca: junio de 2027.
+//    La de la carta de renuncia voluntaria (LFT vigente: artículos 32, 33, 53, 79, 80, 87, 132, 162, 209, 342 y 516; LSS,
+//    artículos 15 y 109; PROFEDET sobre despidos y sobre el aguinaldo) se revisó el 25 de diciembre de 2026. Las cartas, la
+//    tabla de cuánto avisar y la lista de revisión son consejo nuestro. No calcula el finiquito.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -270,9 +273,13 @@ const F = {
   inegiMopradef: { nombre: 'INEGI: Módulo de Práctica Deportiva y Ejercicio Físico (MOPRADEF) 2025, reporte de resultados 4/26 (27 de enero de 2026)', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mopradef/mopradef2025_RR.pdf' },
   niddkActivo: { nombre: 'NIDDK, Institutos Nacionales de Salud de Estados Unidos: Cómo mantenerse activo independientemente de su peso', url: 'https://www.niddk.nih.gov/health-information/informacion-de-la-salud/control-de-peso/como-mantenerse-activo-independientemente-peso' },
   nhlbiRiesgos: { nombre: 'NHLBI, Institutos Nacionales de Salud de Estados Unidos: La actividad física y el corazón, riesgos (24 de marzo de 2022)', url: 'https://www.nhlbi.nih.gov/es/salud/corazon/actividad-fisica/riesgos' },
+  // Carta de renuncia voluntaria (revisadas el 25 de diciembre de 2026)
+  lftRenuncia: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 32, 33, 53, 79, 80, 87, 132, fracción VIII; 162, 209, 342 y 516), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+  lssRenuncia: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículos 15, fracción I, y 109), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
+  profedetDespido: { nombre: 'PROFEDET: ¿Qué hacer si te despiden? Profedet defiende tus derechos laborales (26 de septiembre de 2025)', url: 'https://www.gob.mx/profedet/articulos/que-hacer-si-te-despiden-profedet-defiende-tus-derechos-laborales?idiom=es' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', renuncia: 'carta-de-renuncia-voluntaria' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -398,6 +405,13 @@ const LLAMADO = {
     puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
     nota: 'Tú en Vorka es un programa de Vorka México: no tiene relación con el INE ni con ningún partido político, y no hace trámites por ti.',
     href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
+  // Clara para quien renuncia: que el finiquito y el ahorro alcancen hasta el siguiente sueldo (mismos datos de su ficha, src/clara.js)
+  claraRenuncia: llamadoProducto({ etiqueta: 'Que tu dinero alcance con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Te vas y quieres que el dinero te alcance hasta el siguiente sueldo?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['Registra tu finiquito y cada gasto para ver cuántas semanas te dura.', 'El resumen de tu mes, para ver a dónde se va tu dinero.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   // Clara para quien se muda: llevar la renta y los gastos nuevos del depa (mismos datos de su ficha, src/clara.js)
   claraRenta: llamadoProducto({ etiqueta: 'Lleva tus gastos del depa con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
     titulo: '¿Te vas a mudar y quieres que la renta no te ahogue?',
@@ -3206,6 +3220,136 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.ineAvisos, F.ineDocs, F.ineTramite, F.ineFaq, F.lgipeDomicilio, F.ineAcuerdo],
     relacionadas: [S.renovarIne, S.ine, S.rentar],
+  },
+  // =============== 30. Carta de renuncia voluntaria (Clara) ===============
+  // Revisada el 25 de diciembre de 2026: Ley Federal del Trabajo (texto vigente, reforma DOF 14-05-2026: artículos 32, 33,
+  // 53, fracción I; 79, 80, 87, 132, fracción VIII; 162, fracción III; 209, fracción IV; 342 y 516); Ley del Seguro Social
+  // (texto vigente, reforma DOF 15-01-2026: artículos 15, fracción I, y 109); PROFEDET, «¿Qué hacer si te despiden?» (26 de
+  // septiembre de 2025: no firmes una carta de renuncia ni hojas en blanco si te despiden; nadie te puede presionar a
+  // renunciar; servicios gratuitos), y PROFEDET sobre el aguinaldo (teléfonos). La LFT no fija un plazo de aviso para que la
+  // persona trabajadora renuncie, salvo el trabajo del hogar (8 días, artículo 342) y los buques (72 horas, artículo 209); se
+  // revisó el texto completo buscando «aviso» y «anticipación». Las cartas, el orden de los pasos, la tabla de cuánto avisar y
+  // la lista de revisión son consejo nuestro y se dicen así. No calcula el finiquito: solo dice qué conceptos marca la ley.
+  {
+    slug: S.renuncia, llamado: 'claraRenuncia', actualizado: '2026-12-25', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Carta de renuncia voluntaria: ejemplo y cuántos días avisar',
+    descripcion: 'Copia el ejemplo de carta de renuncia voluntaria, entrégala con acuse de recibido y sal sin firmar nada que te quite lo que te deben.',
+    h1: 'Carta de renuncia voluntaria: ejemplo para copiar, cuántos días avisar y cómo entregarla',
+    lead: 'Una carta de renuncia voluntaria solo necesita <b>tus datos, tu puesto, la fecha de tu último día y tu firma</b>. En México la Ley Federal del Trabajo no te obliga a avisar con un número de días, aunque avisar con tiempo te cuida las referencias. Abajo tienes la carta lista para copiar, una versión corta, el correo y lo que debes revisar antes de firmar cualquier otro papel.',
+    secciones: [
+      { h2: '¿Cómo hacer una carta de renuncia voluntaria?', html: caja('Lo esencial', ul([
+          'La carta lleva <b>lugar y fecha, a quién va, tu nombre, tu puesto, la palabra «renuncia voluntaria», tu último día y tu firma</b>. Con eso basta.',
+          'No tienes que explicar por qué te vas. Si quieres dar un motivo, que sea de una línea.',
+          'Imprime <b>dos copias</b>: una se queda en la empresa y en la otra te firman de recibido.',
+          '<b>No escribas</b> que «no te deben nada» ni que «no te reservas ninguna acción». Tu finiquito todavía no te lo pagan.',
+        ]))
+        + p('Estos pasos son consejo nuestro. Te toman una tarde:')
+        + ol([
+          ['Elige tu último día', 'Cuenta hacia adelante desde el día que vas a entregar la carta. Abajo hay una tabla para decidir cuántos días dar.'],
+          ['Llena la carta', 'Copia el ejemplo, cambia lo que está entre corchetes y revisa que tu nombre y tu puesto estén escritos igual que en tu recibo de nómina.'],
+          ['Avisa primero en persona', 'Pide 10 minutos a tu jefa o jefe y díselo tú. Que no se entere por recursos humanos ni por un compañero.'],
+          ['Entrega la carta con acuse', 'Ese mismo día, a tu jefe o a recursos humanos. Que firmen tu copia con nombre, fecha y, si hay, sello.'],
+          ['Pide por escrito tu finiquito y tu constancia', 'Pregunta qué día te pagan y pide tu constancia de servicios. Abajo está qué revisar.'],
+        ]) },
+
+      { h2: 'Ejemplo de carta de renuncia voluntaria para copiar', html: p('Este formato es consejo nuestro. Sirve para empresa, tienda, oficina o fábrica. Cambia lo que está entre corchetes y borra los corchetes:')
+        + caja('Carta de renuncia voluntaria (formal)', [
+          '[Ciudad], [Estado], a [día] de [mes] de [año].',
+          '[Nombre de la empresa o razón social]<br>Atención: [nombre de tu jefa o jefe, o de Recursos Humanos]<br>[Puesto de esa persona]',
+          'Presente.',
+          'Por medio de la presente, yo, [tu nombre completo], con el puesto de [tu puesto] en el área de [área], presento mi <b>renuncia voluntaria</b> a mi empleo. Mi último día de trabajo será el [día] de [mes] de [año].',
+          'Agradezco la oportunidad de haber trabajado con ustedes y lo aprendido en este tiempo. Durante estos días entregaré mis pendientes, equipo y accesos a quien me indiquen.',
+          'Solicito que me informen la fecha de pago de mi finiquito y que me entreguen la constancia de mis servicios.',
+          'Atentamente,',
+          '______________________<br>[Tu nombre completo]<br>[Tu número de empleado, si tienes]<br>[Tu teléfono o correo]',
+        ].map(p).join(''))
+        + p('Si quieres algo más corto, también vale. Esta es la <b>carta de renuncia sencilla</b>:')
+        + caja('Carta de renuncia sencilla y corta', [
+          '[Ciudad], a [día] de [mes] de [año].',
+          'A [nombre de la empresa]:',
+          'Yo, [tu nombre completo], [tu puesto], presento mi renuncia voluntaria a mi empleo. Mi último día de trabajo será el [día] de [mes] de [año].',
+          'Atentamente,<br>______________________<br>[Tu nombre completo]',
+        ].map(p).join(''))
+        + p('Frases para ajustar el segundo párrafo, según tu caso:')
+        + tabla(['Si quieres…', 'Escribe'], [
+          ['Dar un motivo personal', '«Tomo esta decisión por motivos personales.»'],
+          ['Irte con buena relación', '«Me llevo un buen recuerdo del equipo y quedo a sus órdenes para cualquier duda sobre mis pendientes.»'],
+          ['Salir el mismo día', '«Mi renuncia es efectiva a partir de hoy, [fecha].»'],
+          ['Dejar la puerta abierta', '«Me gustaría seguir en contacto y, si es posible, contar con ustedes como referencia laboral.»'],
+        ], 'Consejo nuestro.') },
+
+      { h2: '¿Con cuántos días de anticipación se entrega la carta de renuncia?', html: p('La Ley Federal del Trabajo <b>no fija un plazo de aviso</b> para que la persona trabajadora renuncie. Hay dos excepciones: las <b>trabajadoras y trabajadores del hogar</b> deben avisar con <b>8 días de anticipación</b> (artículo 342), y en los buques el aviso es de <b>72 horas</b> en contratos por tiempo indeterminado (artículo 209).')
+        + p('Revisa tu contrato: si pide un aviso, lo mejor es cumplirlo. Si no lo cumples, la ley dice que el incumplimiento de la persona trabajadora solo da lugar a responsabilidad civil y que <b>nunca se puede hacer coacción sobre su persona</b> (artículo 32): nadie te puede obligar a seguir yendo.')
+        + p('Más allá de la ley, avisar con tiempo te deja una buena referencia. Esta tabla es consejo nuestro:')
+        + tabla(['Tu situación', 'Cuánto avisar'], [
+          ['Trabajo de medio tiempo, por turnos o de temporada', 'Una semana.'],
+          ['Puesto de tiempo completo con pendientes que entregar', 'Dos semanas.'],
+          ['Llevas un equipo, un proyecto o clientes a tu cargo', 'De dos a cuatro semanas, si puedes.'],
+          ['Ya empiezas en otro lado el lunes', 'Lo que te quede, y dilo de frente: «Me surgió una oportunidad que empieza el [fecha]».'],
+          ['Hay acoso, malos tratos o riesgo para ti', 'Puedes salir el mismo día. Antes, llama a la PROFEDET para cuidar tus derechos.'],
+        ], 'Consejo nuestro, salvo el trabajo del hogar (8 días por ley).') },
+
+      { h2: '¿Cómo entregar la carta de renuncia y que te firmen de recibido?', html: p('El acuse de recibido es tu prueba de qué día renunciaste y cuál fue tu último día. Estos pasos son consejo nuestro:')
+        + ol([
+          ['Lleva dos copias firmadas', 'Una para la empresa y otra para ti.'],
+          ['Pide la firma en tu copia', 'Que escriban «Recibí original», su nombre, su puesto, la fecha y la hora. Si la empresa tiene sello, que lo pongan.'],
+          ['Si no te la quieren firmar', 'Manda ese mismo día la carta en PDF por correo a tu jefe y a recursos humanos, y guarda el correo enviado y cualquier respuesta.'],
+          ['Saca foto de tu acuse', 'Guárdala en tu celular y en tu correo. El papel se pierde.'],
+        ])
+        + p('Si renuncias por correo, usa este texto. Para el asunto y el saludo, te sirve ' + a(r(S.correo), 'la guía del correo formal') + ':')
+        + correo('Correo para entregar tu carta de renuncia', 'Renuncia voluntaria – [tu nombre completo]', [
+          'Hola, [nombre]:',
+          'Como platicamos hoy, te comparto en el archivo adjunto mi carta de renuncia voluntaria. Mi último día de trabajo será el [día] de [mes].',
+          'Antes de irme dejo lista la entrega de [pendientes]. ¿Me confirmas, por favor, que la recibiste y qué día se paga mi finiquito?',
+          'Gracias por todo.',
+          'Saludos,<br>[Nombre completo]<br>[Puesto]',
+        ]) },
+
+      { h2: '¿Si renuncio me dan finiquito?', html: p('Sí. Renunciar no te quita lo que ya ganaste. La ley dice que es <b>nula la renuncia a los salarios devengados y demás prestaciones</b> que deriven de tu trabajo, la llames como la llames (Ley Federal del Trabajo, artículo 33). Al irte, la ley marca estos conceptos:')
+        + tabla(['Concepto', 'Qué dice la ley'], [
+          ['Días trabajados que no te han pagado', 'Es salario devengado: te lo deben (artículo 33).'],
+          ['Aguinaldo proporcional', 'Si no cumpliste el año, te toca la parte proporcional al tiempo que trabajaste (artículo 87).'],
+          ['Vacaciones no tomadas', 'Si te vas antes de cumplir el año de servicios, te toca una remuneración proporcional al tiempo trabajado (artículo 79).'],
+          ['Prima vacacional', 'Es de al menos <b>25 %</b> sobre el salario de tus vacaciones (artículo 80).'],
+          ['Prima de antigüedad', 'Al renunciar, solo si cumpliste <b>15 años de servicios</b> o más (artículo 162, fracción III).'],
+        ], 'Ley Federal del Trabajo, texto vigente con reforma del DOF del 14 de mayo de 2026.')
+        + p('Esta guía no hace la cuenta de tu caso. Para entender cómo se calculan dos de esos conceptos, revisa ' + a(r(S.vacaciones), 'cuántos días de vacaciones te tocan') + ' y ' + a('/learn/finanzas/aguinaldo-cuanto-te-toca/', 'cuánto aguinaldo te toca') + '. Pide que te den el desglose por escrito y, si algo no cuadra, la <b>PROFEDET</b> revisa tu caso gratis: 800 911 7877 y 800 717 2942.')
+        + p('Tienes <b>un año</b> para reclamar, contado a partir del día siguiente a que la obligación sea exigible (artículo 516). No lo dejes para el último mes.') },
+
+      { h2: '¿Qué pasa con mi seguro del IMSS si renuncio?', html: p('La empresa tiene que avisar tu <b>baja</b> al IMSS en un plazo no mayor de <b>cinco días hábiles</b> (Ley del Seguro Social, artículo 15, fracción I). Desde ahí deja de pagar tus cuotas.')
+        + p('Si cotizaste al menos <b>8 semanas seguidas</b> justo antes de quedarte sin trabajo, conservas durante las <b>8 semanas siguientes</b> la atención médica, de maternidad, quirúrgica, farmacéutica y hospitalaria, para ti y tus beneficiarios (Ley del Seguro Social, artículo 109). Si tienes una cita o un tratamiento, agéndalo dentro de ese tiempo.')
+        + caja('Antes de tu último día, pide y revisa', ul([
+          '<b>Constancia de servicios:</b> la empresa debe entregártela dentro de los <b>3 días</b> siguientes a que la pidas o a que te separes (Ley Federal del Trabajo, artículo 132, fracción VIII). Sirve para tu siguiente trabajo.',
+          '<b>Tus últimos recibos de nómina</b> descargados, por si luego necesitas comprobar tu sueldo.',
+          '<b>El desglose de tu finiquito</b> por escrito, antes de firmar de recibido.',
+          '<b>Tus cosas personales y tus contraseñas</b>: entrega lo de la empresa y llévate lo tuyo.',
+        ])) },
+
+      { h2: '¿Qué hacer si te obligan a firmar una renuncia?', html: p('Si en realidad te están corriendo, la PROFEDET es clara: <b>no firmes una carta de renuncia, no firmes hojas en blanco y nadie te puede presionar a renunciar</b>. Una renuncia firmada cuando te despidieron te puede complicar reclamar lo que te toca por un despido.')
+        + ol([
+          ['No firmes en el momento', 'Di: «Necesito revisarlo con calma». Pide copia de lo que te quieren dar a firmar.'],
+          ['Anota todo', 'Fecha, hora, quién te lo pidió y qué te dijeron. Guarda mensajes, correos y recibos de nómina.'],
+          ['Llama a la PROFEDET', '800 911 7877 o 800 717 2942. Sus servicios son gratuitos; nadie te puede cobrar por su asesoría.'],
+        ])
+        + p('Y si sí te quieres ir, revisa también los errores que más cuestan:')
+        + tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Copiar un formato de internet que dice «no se me adeuda cantidad alguna».', 'Quita esa frase. Escribe solo que renuncias y tu último día.'],
+          ['Entregar la carta sin copia.', 'Lleva dos y que firmen la tuya de recibido.'],
+          ['Firmar el recibo del finiquito sin leer el desglose.', 'Revisa cada concepto y pide copia antes de firmar.'],
+          ['Renunciar sin otro ingreso ni ahorro.', 'Si puedes, consigue el trabajo nuevo antes. Para prepararte, lee ' + a(r(S.entrevista), 'la guía de la entrevista de trabajo') + '.'],
+          ['Irte de un día para otro sin decir nada.', 'Aunque la ley no fije días, avisa en persona: es tu referencia para el siguiente empleo.'],
+        ], 'Consejo nuestro.') },
+    ],
+    faq: [
+      { p: '¿Qué debe decir una carta de renuncia voluntaria?', r: 'Lugar y fecha, a quién va dirigida, tu nombre completo, tu puesto, que presentas tu renuncia voluntaria, la fecha de tu último día de trabajo y tu firma. El motivo es opcional. Evita frases como «no se me adeuda cantidad alguna» antes de que te paguen el finiquito.' },
+      { p: '¿Con cuántos días de anticipación se entrega la carta de renuncia?', r: 'La Ley Federal del Trabajo no fija un plazo general para que la persona trabajadora avise que renuncia. Las excepciones son el trabajo del hogar, con 8 días (artículo 342), y los buques, con 72 horas en contratos por tiempo indeterminado (artículo 209). Revisa tu contrato y, como consejo, avisa con una o dos semanas.' },
+      { p: '¿Puedo renunciar a un trabajo de un día para otro?', r: 'Sí. Fuera del trabajo del hogar y de los buques, la ley no fija días de aviso, y nadie te puede obligar a seguir trabajando (Ley Federal del Trabajo, artículo 32). Si tu contrato pide aviso, conviene cumplirlo.' },
+      { p: '¿Si renuncio me tienen que pagar finiquito?', r: 'Sí. Al renunciar te deben los días trabajados que no te han pagado, el aguinaldo y las vacaciones proporcionales con su prima vacacional, y la prima de antigüedad si cumpliste 15 años o más (Ley Federal del Trabajo, artículos 33, 79, 80, 87 y 162). Tienes un año para reclamar.' },
+      { p: '¿Qué hago si no me quieren firmar de recibido la carta de renuncia?', r: 'Mándala ese mismo día en PDF por correo a tu jefe y a recursos humanos, y guarda el correo enviado y cualquier respuesta. Así tienes prueba de la fecha en que renunciaste.' },
+      { p: '¿Es obligatorio hacer una carta de renuncia?', r: 'La Ley Federal del Trabajo no exige un formato para renunciar, pero la carta con acuse de recibido es tu prueba de que renunciaste y de cuál fue tu último día. Por eso conviene hacerla siempre.' },
+    ],
+    fuentes: [F.lftRenuncia, F.lssRenuncia, F.profedetDespido, F.profedet],
+    relacionadas: [S.correo, S.vacaciones, S.entrevista],
   },
 ];
 
