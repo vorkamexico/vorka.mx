@@ -91,6 +91,9 @@
 //    La de la carta de renuncia voluntaria (LFT vigente: artículos 32, 33, 53, 79, 80, 87, 132, 162, 209, 342 y 516; LSS,
 //    artículos 15 y 109; PROFEDET sobre despidos y sobre el aguinaldo) se revisó el 25 de diciembre de 2026. Las cartas, la
 //    tabla de cuánto avisar y la lista de revisión son consejo nuestro. No calcula el finiquito.
+//    La del salario mínimo (resolución de la CONASAMI en el DOF del 21 de diciembre de 2026 y su tabla 2027; boletín 09/2026;
+//    LFT vigente: artículos 69, 83, 85, 87, 90, 97 y 516; LISR, artículo 96; LSS, artículo 36; PROFEDET) se revisó el 25 de
+//    diciembre de 2026. Semana, quincena, hora y aguinaldo son cálculo nuestro. Caduca: diciembre de 2027 (montos de 2028).
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -287,9 +290,15 @@ const F = {
   lftRenuncia: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 32, 33, 53, 79, 80, 87, 132, fracción VIII; 162, 209, 342 y 516), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
   lssRenuncia: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículos 15, fracción I, y 109), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
   profedetDespido: { nombre: 'PROFEDET: ¿Qué hacer si te despiden? Profedet defiende tus derechos laborales (26 de septiembre de 2025)', url: 'https://www.gob.mx/profedet/articulos/que-hacer-si-te-despiden-profedet-defiende-tus-derechos-laborales?idiom=es' },
+  // Salario mínimo 2027 (revisadas el 25 de diciembre de 2026)
+  conasamiDof2027: { nombre: 'CONASAMI: Se publican en el Diario Oficial de la Federación los salarios mínimos vigentes a partir del 1 de enero de 2027 (21 de diciembre de 2026), con la resolución completa', url: 'https://www.gob.mx/conasami/articulos/se-publican-en-el-diario-oficial-de-la-federacion-los-salarios-minimos-vigentes-a-partir-del-1-de-enero-de-2027' },
+  conasamiTabla2027: { nombre: 'CONASAMI: Tabla de salarios mínimos generales y profesionales vigentes a partir del 1 de enero de 2027', url: 'https://www.gob.mx/cms/uploads/attachment/file/1119691/Tabla_de_Salarios_Mi_nimos_2027.pdf' },
+  lftSalario: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 69, 83, 85, 87, 90, 97 y 516), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+  lisrSalario: { nombre: 'Ley del Impuesto sobre la Renta, texto vigente (última reforma DOF 13-11-2026; artículo 96), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf' },
+  lssSalario: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículo 36), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -3484,6 +3493,131 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.lftRenuncia, F.lssRenuncia, F.profedetDespido, F.profedet],
     relacionadas: [S.correo, S.vacaciones, S.entrevista],
+  },
+  // =============== 31. Salario mínimo (Clara) ===============
+  // Revisada el 25 de diciembre de 2026: Resolución del Consejo de Representantes de la CONASAMI publicada en el DOF el 21 de
+  // diciembre de 2026 (resolutivos primero a octavo: zonas, 348.12 y 462.91 pesos diarios, MIR de 11.83 pesos, mensual =
+  // diario × 365 ÷ 12, el mínimo no se fracciona por hora, cálculo de horas extra y salarios profesionales); tabla de salarios
+  // mínimos 2027 de la CONASAMI (61 oficios; municipios de la Zona Libre de la Frontera Norte); boletín 09/2026 de la CONASAMI;
+  // LFT vigente (reforma DOF 14-05-2026: artículos 69, 83, 85, 87, 90, 97 y 516); LISR vigente (reforma DOF 13-11-2026,
+  // artículo 96) y LSS vigente (reforma DOF 15-01-2026, artículo 36). Las cifras semanales, quincenales, por hora y de
+  // aguinaldo son multiplicaciones nuestras sobre el monto diario oficial y se dicen así. El ejemplo, los pasos y el mensaje
+  // son consejo nuestro. Caduca: diciembre de 2027, cuando la CONASAMI publique los montos de 2028.
+  {
+    slug: S.salario, llamado: 'claraAumento', actualizado: '2026-12-25', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Salario mínimo 2027: cuánto es diario, semanal y mensual',
+    descripcion: 'Cuánto es el salario mínimo 2027 por día, semana, quincena y mes, en la frontera y por oficio, y cómo revisar si te lo pagan completo.',
+    h1: 'Salario mínimo 2027 en México: cuánto es por día, semana y mes, y cómo saber si te lo pagan',
+    lead: 'Desde el <b>1 de enero de 2027</b> nadie en México puede ganar menos de <b>$348.12 por día</b>, o <b>$462.91</b> si trabajas en un municipio de la frontera norte. Eso da <b>$2,436.84 a la semana</b> y <b>$10,588.65 al mes</b>. Abajo tienes la tabla para tu forma de pago, el mínimo de tu oficio, por qué no te deben descontar ISR ni IMSS y qué hacer si te pagan menos.',
+    secciones: [
+      { h2: '¿Cuánto es el salario mínimo 2027 en México?', html: caja('Lo esencial', ul([
+          'Salario mínimo general 2027: <b>$348.12 diarios</b>, 10.5 % más que los $315.04 de 2026.',
+          'En la Zona Libre de la Frontera Norte: <b>$462.91 diarios</b>, 5 % más que en 2026.',
+          'Si tu oficio está en la lista de <b>61 salarios mínimos profesionales</b>, te toca un poco más. Abajo está la tabla.',
+          'Si solo ganas el mínimo, <b>no te retienen ISR</b> y tu patrón paga tu cuota del IMSS: lo que dice tu contrato es lo que te llega.',
+        ]))
+        + p('Lo fijó la Comisión Nacional de los Salarios Mínimos (CONASAMI) y se publicó en el Diario Oficial de la Federación el <b>21 de diciembre de 2026</b>. Aplica a los días trabajados desde el <b>1 de enero de 2027</b>.')
+        + p('La CONASAMI publica el monto diario y el mensual. El semanal y el quincenal son multiplicaciones nuestras: la semana cuenta 7 días porque tu día de descanso también se paga (Ley Federal del Trabajo, artículo 69).')
+        + tabla(['Forma de pago', 'Zona general (casi todo el país)', 'Frontera norte'], [
+          ['Por día', '<b>$348.12</b>', '<b>$462.91</b>'],
+          ['Por semana (7 días)', '<b>$2,436.84</b>', '<b>$3,240.37</b>'],
+          ['Por quincena (15 días)', '<b>$5,221.80</b>', '<b>$6,943.65</b>'],
+          ['Por mes (oficial)', '<b>$10,588.65</b>', '<b>$14,080.18</b>'],
+        ], 'Diario y mensual: resolución de la CONASAMI, DOF del 21 de diciembre de 2026 (mensual = diario × 365 ÷ 12). Semana y quincena: cálculo nuestro sobre el monto diario.') },
+
+      { h2: '¿Cuánto es el salario mínimo en la frontera?', html: p('El mínimo de <b>$462.91</b> aplica solo en los municipios de la <b>Zona Libre de la Frontera Norte</b> que lista la CONASAMI. Todo lo demás, incluida la Ciudad de México, Monterrey y Guadalajara, es zona general con <b>$348.12</b>.')
+        + tabla(['Estado', 'Municipios con el salario mínimo de la frontera'], [
+          ['Baja California', 'Ensenada, Playas de Rosarito, Mexicali, Tecate, Tijuana, San Quintín y San Felipe'],
+          ['Sonora', 'San Luis Río Colorado, Puerto Peñasco, General Plutarco Elías Calles, Caborca, Altar, Sáric, Nogales, Santa Cruz, Cananea, Naco y Agua Prieta'],
+          ['Chihuahua', 'Janos, Ascensión, Juárez, Práxedis G. Guerrero, Guadalupe, Coyame del Sotol, Ojinaga y Manuel Benavides'],
+          ['Coahuila', 'Ocampo, Acuña, Zaragoza, Jiménez, Piedras Negras, Nava, Guerrero e Hidalgo'],
+          ['Nuevo León', 'Anáhuac'],
+          ['Tamaulipas', 'Nuevo Laredo, Guerrero, Mier, Miguel Alemán, Camargo, Gustavo Díaz Ordaz, Reynosa, Río Bravo, Valle Hermoso y Matamoros'],
+        ], 'Resolución de la CONASAMI, DOF del 21 de diciembre de 2026, resolutivo primero.') },
+
+      { h2: 'Salario mínimo profesional 2027: ¿tu oficio gana más?', html: p('Para <b>61 oficios</b> hay un mínimo propio, más alto que el general. Si tu trabajo es uno de estos, ese es tu piso. Estos son algunos de los que más se ven en primeros empleos:')
+        + tabla(['Oficio', 'Mínimo diario en zona general', 'Por semana (cálculo nuestro)'], [
+          ['Empleado(a) de góndola, anaquel o sección en tienda de autoservicio', '$353.95', '$2,477.65'],
+          ['Recamarero(a) en hoteles, moteles y hospedaje', '$353.95', '$2,477.65'],
+          ['Dependiente(a) de mostrador en farmacias', '$354.99', '$2,484.93'],
+          ['Costurero(a) en confección de ropa en talleres o fábricas', '$360.65', '$2,524.55'],
+          ['Gasolinero(a), oficial', '$360.65', '$2,524.55'],
+          ['Cajero(a) de máquina registradora', '$361.16', '$2,528.12'],
+          ['Peluquero(a) y cultor(a) de belleza', '$377.27', '$2,640.89'],
+          ['Trabajador(a) del hogar', '$378.43', '$2,649.01'],
+          ['Cocinero(a) mayor en restaurantes y fondas', '$406.70', '$2,846.90'],
+          ['Secretario(a) auxiliar', '$413.93', '$2,897.51'],
+          ['Mecánico(a) en reparación de automóviles, oficial', '$414.76', '$2,903.32'],
+        ], 'Tabla de salarios mínimos 2027 de la CONASAMI. En la frontera norte, todos estos oficios tienen el mínimo de $462.91.')
+        + p('Revisa la <b>tabla completa de los 61 oficios</b> en la página de la CONASAMI (la liga está en las fuentes). La resolución describe qué hace cada oficio. Consejo nuestro: compara lo que tú haces con esa descripción, no con el nombre de tu puesto.') },
+
+      { h2: '¿Cuánto es el salario mínimo por hora?', html: p('Aquí está la trampa más común. La CONASAMI dice que el salario mínimo <b>no puede ser fraccionado por hora</b> para pagar jornadas más cortas que la máxima legal. Y la Ley Federal del Trabajo dice que si te pagan por hora, lo que ganes <b>en ningún caso será inferior al que corresponda a una jornada diaria</b> (artículo 83).')
+        + p('En palabras simples: si trabajas 4 horas en un día, según la CONASAMI ese día no te pueden pagar menos de $348.12.')
+        + p('La hora sí se calcula para pagar las <b>horas extra</b>: se divide el mínimo diario entre las horas de tu jornada (8 si es de día) y se paga al doble.')
+        + tabla(['Concepto', 'Zona general', 'Frontera norte'], [
+          ['Valor de una hora normal (jornada de día, 8 horas)', '$43.52', '$57.86'],
+          ['Hora extra al doble', '<b>$87.03</b>', '<b>$115.73</b>'],
+        ], 'Regla de la resolución de la CONASAMI (resolutivo quinto). Las cifras son cálculo nuestro, redondeadas al centavo.')
+        + p(`En 2027 la jornada máxima baja a 46 horas a la semana sin que te puedan bajar el sueldo. Qué cambia en tu horario y en las horas extra está en ${a(r(S.jornada), 'la guía de la jornada laboral de 40 horas')}.`) },
+
+      { h2: 'Salario mínimo neto: ¿cuánto te descuentan?', html: p('Si en el mes solo ganas un salario mínimo, la ley te protege por dos lados:')
+        + ul([
+          '<b>ISR:</b> no se efectúa retención a quien en el mes únicamente percibe un salario mínimo general de su zona (Ley del ISR, artículo 96).',
+          '<b>IMSS:</b> el patrón paga íntegra la cuota que le tocaría al trabajador cuando este gana el salario mínimo (Ley del Seguro Social, artículo 36).',
+        ])
+        + p('Además, la Ley Federal del Trabajo dice que el salario mínimo <b>no puede tener descuentos</b>, salvo cuatro casos (artículo 97):')
+        + tabla(['Descuento permitido', 'Tope'], [
+          ['Pensión alimenticia ordenada por un juez', 'Lo que fije la autoridad'],
+          ['Renta de una habitación que te da tu patrón', '10 % del salario'],
+          ['Crédito o renta del Infonavit que aceptaste', '20 % para préstamos y 30 % para rentas'],
+          ['Crédito Fonacot que aceptaste', '10 % del salario'],
+        ], 'Ley Federal del Trabajo, artículo 97, texto vigente.')
+        + p(`Uniformes, faltantes de caja, «la comida» o «el gafete» no están en esa lista. Si ganas más que el mínimo y quieres entender cada línea de tu recibo, revisa ${a('/learn/finanzas/cuanto-me-descuentan-de-isr/', 'cuánto te descuentan de ISR e IMSS')}.`) },
+
+      { h2: '¿Cómo saber si me pagan el salario mínimo?', html: p('Te toma 10 minutos con tu último recibo o con lo que te depositaron. Estos pasos son consejo nuestro:')
+        + ol([
+          ['Ubica tu zona', 'Busca tu municipio en la tabla de la frontera. Si no está, tu piso es $348.12 por día.'],
+          ['Busca tu oficio', 'Si aparece en la tabla de salarios profesionales, usa ese monto en lugar del general.'],
+          ['Convierte tu pago a pago por día', 'Divide lo que te pagan entre los días que cubre: 7 si es semanal, 15 si es quincenal. Usa lo que te pagan <b>antes</b> de los descuentos que sí permite la ley (los de la tabla de arriba).'],
+          ['Compara', 'Si tu pago por día es menor que el mínimo de tu zona u oficio, te están pagando de menos desde el 1 de enero.'],
+          ['Guarda la prueba', 'Foto del recibo, del depósito o del sobre, con fecha. La vas a necesitar si reclamas.'],
+        ])
+        + ejemplo('Dani tiene 19 años, acomoda producto en un supermercado de Celaya y le pagan $2,300 a la semana. ¿Está bien?', ul([
+          'Su trabajo es el de <b>empleada de góndola en tienda de autoservicio</b>: su mínimo profesional en 2027 es $353.95 diarios.',
+          'Por semana: $353.95 × 7 = <b>$2,477.65</b>.',
+          'Le pagan $2,300: le faltan <b>$177.65 cada semana</b>, más de $9,200 en un año.',
+          'Si solo hubiera revisado el mínimo general ($2,436.84), también le faltaría dinero, pero menos. Por eso conviene buscar tu oficio.',
+        ]))
+        + p(`El mínimo también cambia tu aguinaldo: con 15 días de salario mínimo, que es lo menos que marca la ley (artículo 87), son <b>$5,221.80</b> en zona general por un año completo. La cuenta paso a paso está en ${a('/learn/finanzas/aguinaldo-cuanto-te-toca/', 'cuánto aguinaldo te toca')}.`) },
+
+      { h2: '¿Qué hacer si me pagan menos del salario mínimo?', html: p('La ley dice que el salario <b>nunca puede ser menor</b> al mínimo (Ley Federal del Trabajo, artículo 85). Estos pasos son consejo nuestro:')
+        + ol([
+          ['Pregunta primero, por escrito', 'Muchas empresas tardan una o dos semanas en ajustar la nómina. Manda el mensaje de abajo y guarda la respuesta.'],
+          ['Si no lo corrigen, llama a la PROFEDET', 'La Procuraduría Federal de la Defensa del Trabajo te orienta y te representa gratis: 800 911 7877 y 800 717 2942. Nadie te puede cobrar por su asesoría.'],
+          ['No dejes pasar el año', 'Tienes <b>un año</b> para reclamar, contado desde el día siguiente a que te debían pagar (artículo 516).'],
+        ])
+        + caja('Mensaje para pedir el ajuste (cópialo y cambia lo que está entre corchetes)', [
+          'Hola, [nombre]. Una duda sobre mi pago de la semana del [fecha]:',
+          'Me depositaron $[monto] por [7 o 15] días. Desde el 1 de enero de 2027 el salario mínimo [general / de mi oficio, «nombre del oficio»] es de $[monto diario] diarios según la CONASAMI, o sea $[monto por semana o quincena].',
+          '¿Me pueden confirmar cuándo se ajusta y si me pagan la diferencia de los días que ya trabajé? Gracias.',
+        ].map(p).join(''))
+        + tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Dar por bueno «te pago por horas» cuando trabajas menos de 8.', 'Según la CONASAMI, el mínimo no se fracciona por hora: tu día vale al menos $348.12.'],
+          ['Comparar contra el mínimo general cuando tu oficio tiene uno más alto.', 'Busca tu oficio en la tabla antes de sacar cuentas.'],
+          ['Aceptar descuentos por uniforme, faltantes o comida sobre el mínimo.', 'Pide por escrito de qué es cada descuento y compáralo con los cuatro que permite la ley.'],
+          ['Esperar meses a ver si lo corrigen.', 'Pregunta en la primera semana de enero y guarda cada recibo.'],
+        ], 'Consejo nuestro, con base en la resolución de la CONASAMI y la Ley Federal del Trabajo.') },
+    ],
+    faq: [
+      { p: '¿Cuánto es el salario mínimo 2027 en México?', r: 'Es de $348.12 diarios en la zona general y de $462.91 en la Zona Libre de la Frontera Norte, desde el 1 de enero de 2027. Al mes, según la CONASAMI, son $10,588.65 y $14,080.18.' },
+      { p: '¿Cuánto es el salario mínimo semanal 2027?', r: 'Por 7 días, que incluyen tu día de descanso pagado, son $2,436.84 en la zona general y $3,240.37 en la frontera norte. Es una multiplicación sobre el monto diario oficial.' },
+      { p: '¿Cuánto es el salario mínimo quincenal 2027?', r: 'Por 15 días son $5,221.80 en la zona general y $6,943.65 en la frontera norte, calculado sobre el monto diario oficial.' },
+      { p: '¿Cuánto subió el salario mínimo 2027?', r: 'Un 10.5 % en la zona general, de $315.04 a $348.12 diarios, y un 5 % en la frontera norte, de $440.87 a $462.91. Lo publicó la CONASAMI en el DOF el 21 de diciembre de 2026.' },
+      { p: '¿Cuánto es el salario mínimo por hora en México?', r: 'La CONASAMI dice que el salario mínimo no se puede fraccionar por hora para pagar jornadas más cortas: si te pagan por hora, lo de un día no puede ser menor a un salario mínimo diario (LFT, artículo 83). Para horas extra de día, la hora vale $43.52 y la extra $87.03.' },
+      { p: '¿Al salario mínimo le descuentan ISR?', r: 'No, si en el mes solo ganas un salario mínimo (Ley del ISR, artículo 96). Tampoco pagas tu cuota del IMSS: la paga tu patrón (Ley del Seguro Social, artículo 36).' },
+    ],
+    fuentes: [F.conasamiDof2027, F.conasamiTabla2027, F.conasami2027, F.lftSalario, F.lisrSalario, F.lssSalario, F.profedet],
+    relacionadas: [S.jornada, S.aumento, S.papeles],
   },
 ];
 
