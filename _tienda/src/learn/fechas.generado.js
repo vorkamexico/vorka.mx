@@ -71,6 +71,7 @@ export const FECHAS_LEARN = {
  "/learn/camino/dias-festivos-oficiales/": "2026-12-22",
  "/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/": "2026-12-24",
  "/learn/camino/cambio-de-domicilio-ine/": "2026-12-23",
+ "/learn/camino/carta-poder-simple/": "2026-12-24",
  "/learn/camino/carta-de-renuncia-voluntaria/": "2026-12-25",
  "/learn/negocio/": "2026-12-17",
  "/learn/negocio/como-hacer-que-tus-clientes-regresen/": "2026-10-31",
