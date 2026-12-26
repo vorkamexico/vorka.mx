@@ -303,9 +303,13 @@ const F = {
   cdcCigElectronicos: { nombre: 'CDC, Centros para el Control y la Prevención de Enfermedades de Estados Unidos: Acerca de los cigarrillos electrónicos', url: 'https://www.cdc.gov/tobacco/basic_information/e-cigarettes/spanish/acerca-de-los-cigarrillos-electronicos.html' },
   imssTabaquismo: { nombre: 'IMSS: Boletín 321/2026, Más de 110 mil personas beneficiadas por el IMSS con servicios preventivos contra el tabaquismo (junio de 2026)', url: 'https://www.imss.gob.mx/node/112661' },
   lgsVapeadores: { nombre: 'Ley General de Salud, texto vigente (última reforma DOF 15-01-2026; artículos 282 Ter, 282 Quater y 282 Quinquies), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGS.pdf' },
+  // Semanas cotizadas del IMSS (revisadas el 26 de diciembre de 2026)
+  imssSemanasTramite: { nombre: 'IMSS: Constancia de semanas cotizadas en el IMSS (IMSS-02-025, modalidad A), requisitos en línea y en ventanilla', url: 'https://www.imss.gob.mx/tramites/imss02025a' },
+  imssAclaracion: { nombre: 'IMSS: Constancia de aclaración de semanas cotizadas en el IMSS (IMSS-02-025, modalidad C)', url: 'https://www.imss.gob.mx/node/1476' },
+  lssSemanas: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículos 15, 97, 102, 109, 151, 154, 162, 191 y 198, y artículo cuarto transitorio del decreto DOF 16-12-2020), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -512,6 +516,10 @@ const LLAMADO = {
   vapearEjercicio: llamadoGuia({ titulo: '¿Ya sabes qué hacer cuando te den ganas?',
     texto: 'Moverte ayuda con las ganas y con el hambre de los primeros días. Empieza con 10 minutos al día, sin pesas ni gimnasio, y sube poco a poco.',
     href: r(S.ejercicio), boton: 'Lee: rutina de ejercicio en casa' }),
+  // Semanas cotizadas: el siguiente paso es saber en qué Afore estás (ahí se pide el retiro por desempleo y se ve el ahorro)
+  semanasAfore: llamadoGuia({ titulo: '¿Ya sabes en qué Afore está tu dinero?',
+    texto: 'Tus semanas viven en el IMSS; tu ahorro para el retiro, en una Afore. Localízala con tu NSS en unos minutos y regístrate gratis.',
+    href: r(S.afore), boton: 'Lee: cómo saber en qué Afore estás' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
     href: r(S.carrera), boton: 'Lee: cómo elegir carrera' }),
@@ -3754,6 +3762,113 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.omsDejarTabaco, F.cdcAbstinencia, F.cdcDejarVapear, F.cdcCigElectronicos, F.lineaVida, F.imssTabaquismo, F.lgsVapeadores],
     relacionadas: [S.estres, S.dormir, S.ejercicio],
+  },
+  // =============== 34. Semanas cotizadas del IMSS (siguiente paso: saber en qué Afore estás) ===============
+  // Revisada el 26 de diciembre de 2026 contra: IMSS, fichas IMSS-02-025-A y del trámite IMSS-02-025 modalidad A (en línea
+  // con CURP, NSS y correo, 24 horas; en ventanilla con identificación oficial vigente en original y NSS, en la subdelegación,
+  // de lunes a viernes de 8:00 a 15:30; gratuito; semanas hasta la fecha de baja o de solicitud; si ya tienes las semanas
+  // para pensionarte, la solicitud va en tu UMF; inconsistencias del NSS se aclaran en la subdelegación); IMSS, comunicado
+  // del 11 de julio de 2025 (portal: «palabras más buscadas» > «semanas cotizadas»; app IMSS Digital con CURP y correo;
+  // qué trae el PDF: semanas, historia laboral, patrones con registro patronal, entidad, descuentos por retiro por
+  // desempleo o reintegro; revisar y aclarar con el patrón; 800 623 2323, opción 1); IMSS, aclaración de semanas
+  // (IMSS-02-025 modalidad C: en línea o en ventanilla, gratis, resolución en máximo 30 días hábiles, avisos afiliatorios
+  // opcionales, denuncia ante el área fiscalizadora si el patrón no te registró); Ley del Seguro Social vigente (artículos
+  // 97, 102, 109, 151, 154, 162, 191 y 198; cuarto transitorio del decreto DOF 16-12-2020: 750 semanas al entrar en vigor
+  // y 25 más cada año hasta 1,000 en 2031, o sea 900 en 2027). Las listas, el mensaje, la tabla de errores y el ejemplo de
+  // Mariana son nuestros y la guía lo dice. Caduca: diciembre de 2027 (en 2028 el requisito de la Ley 97 sube a 925).
+  {
+    slug: S.semanas, llamado: 'semanasAfore', actualizado: '2026-12-26', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Semanas cotizadas IMSS: cómo sacarlas y cuántas necesitas',
+    descripcion: 'Descarga tu constancia de semanas cotizadas del IMSS en línea o sin correo, revisa que estén todos tus patrones y sabe cuántas semanas pide cada trámite.',
+    h1: 'Semanas cotizadas del IMSS: cómo sacar tu constancia, cómo leerla y cuántas semanas necesitas',
+    lead: 'Tus semanas cotizadas se consultan gratis en la página del IMSS con <b>tu CURP, tu número de seguridad social (NSS) y un correo</b>, a cualquier hora. Si no tienes correo, te la dan en tu subdelegación con tu INE. Abajo está cómo sacarla paso a paso, qué revisar en el PDF, qué hacer si falta un trabajo y cuántas semanas te piden para incapacidades, retiro por desempleo y pensión.',
+    secciones: [
+      { h2: '¿Qué son las semanas cotizadas y para qué sirven?', html: caja('Lo esencial', ul([
+          'Cada semana que un patrón te tiene dado de alta en el IMSS y paga tus cuotas cuenta como <b>una semana cotizada</b>. La constancia las suma y te dice con qué patrones.',
+          'Sacarla es <b>gratis</b>: en línea las 24 horas o en ventanilla de lunes a viernes, de 8:00 a 15:30 (IMSS).',
+          'De tus semanas depende si te pagan una incapacidad, si puedes retirar dinero de tu Afore por desempleo y, a la larga, tu pensión: en 2027 la Ley 97 pide <b>900 semanas</b>.',
+          'Si falta un trabajo, lo puedes aclarar gratis. El IMSS tiene hasta <b>30 días hábiles</b> para responder.',
+        ]))
+        + p('Sirve también para comprobar algo que mucha gente no revisa: <b>si tu patrón de verdad te dio de alta</b>. Si en tu recibo de nómina te descuentan IMSS pero en la constancia no aparece esa empresa, algo está mal y conviene saberlo hoy, no en 30 años.') },
+
+      { h2: '¿Cómo sacar mis semanas cotizadas del IMSS en línea?', html: p('Ten a la mano tu CURP, tu NSS (viene en tus recibos de nómina) y un correo al que puedas entrar en ese momento. Si todavía no tienes NSS, primero sácalo: te explicamos cómo en ' + a(r(S.papeles), 'los papeles para tu primer empleo') + '.')
+        + ol([
+          ['Entra a imss.gob.mx', 'En la página del IMSS ve a «palabras más buscadas» y elige «semanas cotizadas», como indica el propio IMSS. También puedes entrar directo al servicio en serviciosdigitales.imss.gob.mx.'],
+          ['Captura tus datos', 'Escribe tu CURP, tu NSS y tu correo electrónico, tal como los tienes registrados.'],
+          ['Abre tu correo', 'El trámite en línea pide correo porque ahí te llega lo que necesitas para descargar la constancia. Si no lo ves, revisa la carpeta de spam.'],
+          ['Descarga el PDF y guárdalo', 'Consejo nuestro: ponle la fecha en el nombre, por ejemplo «Semanas-cotizadas-2026-12.pdf», y guárdalo en tu carpeta de papeles.'],
+        ])
+        + p('<b>Desde el celular:</b> en la app IMSS Digital entra a «Constancia de Semanas Cotizadas» e inicia sesión con tu CURP y tu correo (comunicado del IMSS, julio de 2025).')
+        + caja('Cuidado con los sitios que cobran', p('El trámite es gratuito. Captura tus datos solo en páginas que terminen en <b>imss.gob.mx</b>; no le pagues a nadie por «sacarte las semanas».')) },
+
+      { h2: '¿Cómo saco mis semanas cotizadas sin correo?', html: p('En línea no se puede: el correo es requisito del trámite. Tienes dos salidas:')
+        + tabla(['Opción', 'Qué necesitas', 'Cuándo conviene'], [
+          ['Ir a tu subdelegación del IMSS', '<b>Identificación oficial vigente en original</b> (INE, pasaporte, cartilla militar, cédula profesional o matrícula consular) y tu NSS. De lunes a viernes hábiles, de 8:00 a 15:30.', 'Si no quieres usar correo, o si tu NSS tiene algún error: el IMSS dice que las inconsistencias del NSS se aclaran ahí.'],
+          ['Crear un correo gratis y hacerlo en línea', 'Un celular con internet y 10 minutos.', 'Consejo nuestro: casi siempre es más rápido que ir a ventanilla, y ese correo te va a servir para el SAT, el Infonavit y tu Afore.'],
+        ], 'Requisitos y horario: fichas del trámite IMSS-02-025 en gob.mx e imss.gob.mx. Busca tu subdelegación en imss.gob.mx/directorio.')
+        + p('Si tu duda es otra (no recuerdas tu NSS, te marca error con tu CURP), el IMSS atiende en el <b>800 623 2323, opción 1</b>, de lunes a viernes de 9:00 a 18:00.') },
+
+      { h2: '¿Cómo leer tu constancia de semanas cotizadas?', html: p('Según el IMSS, el PDF trae tu nombre, CURP y NSS, el <b>total de semanas</b>, tu historia laboral, el <b>nombre y registro patronal</b> de cada patrón, el estado donde estaba el centro de trabajo y, si aplica, las semanas que te descontaron por un retiro por desempleo o las que te regresaron por un reintegro.')
+        + caja('Lista para revisarla en 5 minutos', ul([
+          'Tu nombre y tu CURP están bien escritos.',
+          'Aparecen <b>todos</b> los lugares donde trabajaste con recibo de nómina.',
+          'Las fechas de entrada y de baja coinciden con lo que trabajaste.',
+          'El salario registrado se parece a lo que ganabas: de ese salario sale lo que te pagan en una incapacidad (comunicado del IMSS).',
+          'Si alguna vez retiraste dinero de tu Afore por desempleo, ves el descuento de semanas.',
+        ]))
+        + nota('Lista propia de Vorka Learn, con base en lo que el IMSS dice que trae la constancia.')
+        + p('Consejo nuestro: sácala <b>cada vez que cambies de trabajo</b> y unas semanas después de entrar a uno nuevo. Así detectas a tiempo si un patrón no te registró o te registró con menos sueldo.') },
+
+      { h2: '¿Cuántas semanas cotizadas necesito?', html: p('Depende de para qué. Esto dice la Ley del Seguro Social:')
+        + tabla(['Para qué', 'Semanas que pide la ley', 'Dónde lo dice'], [
+          ['Que te paguen una incapacidad por enfermedad', '<b>4 semanas</b> cotizadas justo antes de enfermarte. Si eres eventual, 6 en los últimos 4 meses.', 'Artículo 97'],
+          ['Que te paguen la incapacidad por maternidad', '<b>30 semanas</b> en los 12 meses anteriores a que empiece el pago.', 'Artículo 102'],
+          ['Seguir con servicio médico después de perder el trabajo', 'Si cotizaste al menos <b>8 semanas seguidas</b> antes de la baja, conservas 8 semanas de atención médica, para ti y tus beneficiarios.', 'Artículo 109'],
+          ['Retirar dinero de tu Afore por desempleo', 'Cuenta con <b>al menos 3 años abierta</b> y <b>12 bimestres</b> de cotización (o 5 años o más de cuenta para la otra modalidad), a partir del <b>día 46</b> sin trabajo y sin retiros en los 5 años anteriores.', 'Artículo 191, fracción II'],
+          ['Pensionarte por la Ley 97 (empezaste a cotizar desde el 1 de julio de 1997)', '<b>900 semanas en 2027</b>, más la edad: 60 años para cesantía o 65 para vejez.', 'Artículos 154 y 162, y cuarto transitorio de la reforma de 2020'],
+        ])
+        + p('Lo de la pensión va subiendo: la reforma de 2020 lo bajó a 750 semanas y lo sube <b>25 cada año</b> hasta llegar a las 1,000 que marca la ley en 2031.')
+        + tabla(['Año', 'Semanas para pensionarte por la Ley 97'], [
+          ['2027', '900'], ['2028', '925'], ['2029', '950'], ['2030', '975'], ['2031 en adelante', '1,000'],
+        ], 'Cálculo propio con el cuarto transitorio del decreto publicado en el DOF el 16 de diciembre de 2020: 750 semanas en 2021 y 25 más cada año.')
+        + p('Si empezaste a cotizar <b>antes del 1 de julio de 1997</b>, te tocan las reglas de la ley anterior (la «Ley 73»). Confirma tu caso con el IMSS antes de tomar una decisión.') },
+
+      { h2: 'Ojo: retirar tu Afore por desempleo te quita semanas', html: p('La ley lo dice claro: lo que retiras por desempleo <b>disminuye tus semanas cotizadas</b> en la misma proporción (artículo 198). Se calcula así: el saldo de tu cuenta entre tus semanas da cuánto «vale» cada semana, y lo que retiras entre ese valor da las semanas que pierdes.')
+        + ejemplo('Mariana tiene 24 años. Se quedó sin trabajo en diciembre y lleva 260 semanas cotizadas. En su subcuenta de retiro, cesantía y vejez tiene 52,000 pesos y piensa retirar 6,000 por desempleo.',
+          tabla(['Paso', 'Cuenta', 'Resultado'], [
+            ['1. Valor de cada semana', '52,000 ÷ 260', '200 pesos por semana'],
+            ['2. Semanas que se descuentan', '6,000 ÷ 200', '30 semanas'],
+            ['3. Semanas que le quedan', '260 − 30', '<b>230 semanas</b>'],
+          ])
+          + p('Antes de pedirlo, Mariana revisa si de verdad lo necesita o si le alcanza con su fondo de emergencia. Si lo retira, puede regresar el dinero después y recuperar esas semanas en proporción a lo que reintegre (artículo 198).'))
+        + p('Consejo nuestro: si tienes otra salida, como un ' + a('/learn/finanzas/fondo-de-emergencia/', 'fondo de emergencia') + ', úsala primero. El retiro por desempleo existe para cuando de verdad lo necesitas, y en tu constancia vas a ver el descuento.') },
+
+      { h2: '¿Qué hago si no aparecen mis semanas cotizadas?', html: ol([
+          ['Junta tus pruebas', 'Recibos de nómina, contrato, gafete o cualquier papel con el nombre de la empresa y las fechas. Si tienes avisos de alta o baja del IMSS, guárdalos: el IMSS los acepta como prueba.'],
+          ['Pregúntale primero a tu patrón', 'El IMSS recomienda aclarar con el patrón los salarios registrados y los movimientos. A veces la empresa te dio de alta con otro registro patronal o con un error en tu nombre.'],
+          ['Pide la aclaración de semanas', 'Es el trámite «Constancia de aclaración de semanas cotizadas» (IMSS-02-025, modalidad C). Se hace en línea con tu CURP, NSS y correo, o en tu subdelegación con tu identificación. Es gratis y el IMSS tiene hasta <b>30 días hábiles</b> para resolver.'],
+          ['Si tu patrón nunca te registró', 'El IMSS indica que se presenta una <b>denuncia ante su área fiscalizadora</b>. La empresa tenía que darte de alta en un plazo no mayor de <b>cinco días hábiles</b> (Ley del Seguro Social, artículo 15).'],
+        ])
+        + caja('Mensaje para Recursos Humanos (cópialo y cambia lo que está entre corchetes)', p('Hola, [nombre]. Revisé mi constancia de semanas cotizadas del IMSS del [fecha] y no aparece mi periodo en [empresa], del [fecha de entrada] al [fecha de salida]. Mi NSS es [número]. ¿Me pueden confirmar con qué registro patronal me dieron de alta y mandarme mi aviso de alta? Adjunto mi constancia y mis recibos de nómina. Gracias.'))
+        + p('Consejo nuestro: manda ese mensaje por correo y no solo por WhatsApp, para que te quede constancia con fecha. Si no sabes cómo escribirlo formal, aquí está ' + a(r(S.correo), 'cómo escribir un correo formal') + '.') },
+
+      { h2: '¿Se pierden las semanas cotizadas si dejo de trabajar?', html: p('No se borran. Lo que cambia es cuándo te las vuelven a reconocer al regresar a un trabajo formal (artículo 151 de la Ley del Seguro Social):')
+        + tabla(['Tiempo sin cotizar', 'Cuándo te reconocen las semanas anteriores'], [
+          ['Hasta 3 años', 'Todas, en cuanto te vuelven a dar de alta.'],
+          ['Más de 3 y hasta 6 años', 'Todas, cuando juntes <b>26 semanas</b> nuevas.'],
+          ['Más de 6 años', 'Se te acreditan al reunir <b>52 semanas</b> en tu nuevo trabajo.'],
+        ])
+        + p('Si renunciaste, revisa también qué pasa con tu seguro y tus papeles en ' + a(r(S.renuncia), 'la carta de renuncia voluntaria') + '.') },
+    ],
+    faq: [
+      { p: '¿Cómo saber cuántas semanas cotizadas tengo en el IMSS?', r: 'Descarga tu constancia de semanas cotizadas en la página del IMSS con tu CURP, tu NSS y un correo, o en la app IMSS Digital con tu CURP y tu correo. El total viene en el PDF junto con tus patrones. Es gratis y está disponible las 24 horas.' },
+      { p: '¿Puedo sacar mis semanas cotizadas sin correo?', r: 'En línea no, porque el correo es requisito. Ve a tu subdelegación del IMSS con una identificación oficial vigente en original y tu NSS, de lunes a viernes hábiles de 8:00 a 15:30.' },
+      { p: '¿Cuántas semanas cotizadas necesito para pensionarme en 2027?', r: 'Si empezaste a cotizar desde el 1 de julio de 1997 (Ley 97), 900 semanas en 2027, además de tener 60 años (cesantía) o 65 (vejez). El requisito sube 25 semanas cada año hasta 1,000 en 2031.' },
+      { p: '¿Cuántas semanas cotizadas debo tener para retirar mi Afore por desempleo?', r: 'La ley lo pide en tiempo de cuenta y bimestres: tu cuenta debe tener al menos 3 años abierta y 12 bimestres de cotización, o 5 años o más para la otra modalidad. Lo puedes pedir desde el día 46 sin trabajo, si no hiciste otro retiro en los 5 años anteriores. Ese retiro te descuenta semanas.' },
+      { p: '¿Qué hago si no aparecen mis semanas cotizadas?', r: 'Pregunta a tu patrón con qué registro te dio de alta y pide la aclaración de semanas cotizadas (IMSS-02-025, modalidad C), en línea o en tu subdelegación. Es gratis y el IMSS responde en máximo 30 días hábiles. Si el patrón nunca te registró, el IMSS indica presentar una denuncia ante su área fiscalizadora.' },
+    ],
+    fuentes: [F.imssSemanas, F.imssSemanasTramite, F.imssSemanasPrensa, F.imssAclaracion, F.lssSemanas],
+    relacionadas: [S.papeles, S.afore, S.renuncia],
   },
 ];
 
