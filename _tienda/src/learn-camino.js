@@ -296,9 +296,16 @@ const F = {
   lftSalario: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículos 69, 83, 85, 87, 90, 97 y 516), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
   lisrSalario: { nombre: 'Ley del Impuesto sobre la Renta, texto vigente (última reforma DOF 13-11-2026; artículo 96), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf' },
   lssSalario: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículo 36), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
+  // Cómo dejar de vapear (revisadas el 26 de diciembre de 2026)
+  omsDejarTabaco: { nombre: 'OMS: Abandone el tabaco hoy, guía paso a paso para dejar el tabaco y la nicotina (campaña del Día Mundial Sin Tabaco 2026)', url: 'https://www.who.int/es/campaigns/world-no-tobacco-day/2026/quit-today' },
+  cdcAbstinencia: { nombre: 'CDC, Centros para el Control y la Prevención de Enfermedades de Estados Unidos: 7 síntomas comunes de abstinencia (12 de septiembre de 2023)', url: 'https://www.cdc.gov/tobacco/campaign/tips/spanish/dejar-fumar/medicamentos/7-sintomas-comunes-de-abstinencia/index.html' },
+  cdcDejarVapear: { nombre: 'CDC, Centros para el Control y la Prevención de Enfermedades de Estados Unidos: Vaping and Quitting (15 de mayo de 2024)', url: 'https://www.cdc.gov/tobacco/e-cigarettes/quitting.html' },
+  cdcCigElectronicos: { nombre: 'CDC, Centros para el Control y la Prevención de Enfermedades de Estados Unidos: Acerca de los cigarrillos electrónicos', url: 'https://www.cdc.gov/tobacco/basic_information/e-cigarettes/spanish/acerca-de-los-cigarrillos-electronicos.html' },
+  imssTabaquismo: { nombre: 'IMSS: Boletín 321/2026, Más de 110 mil personas beneficiadas por el IMSS con servicios preventivos contra el tabaquismo (junio de 2026)', url: 'https://www.imss.gob.mx/node/112661' },
+  lgsVapeadores: { nombre: 'Ley General de Salud, texto vigente (última reforma DOF 15-01-2026; artículos 282 Ter, 282 Quater y 282 Quinquies), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGS.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -501,6 +508,10 @@ const LLAMADO = {
   ejercicioTiempo: llamadoGuia({ titulo: '¿Ya sabes en qué horario vas a hacer tu rutina?',
     texto: 'Cuenta tus horas libres y arma en 30 minutos un horario semanal para estudiar, trabajar, moverte y descansar.',
     href: r(S.tiempo), boton: 'Lee: cómo organizar mi tiempo' }),
+  // Dejar de vapear: la siguiente guía es la rutina de ejercicio en casa, que ayuda con las ganas y el hambre (CDC)
+  vapearEjercicio: llamadoGuia({ titulo: '¿Ya sabes qué hacer cuando te den ganas?',
+    texto: 'Moverte ayuda con las ganas y con el hambre de los primeros días. Empieza con 10 minutos al día, sin pesas ni gimnasio, y sube poco a poco.',
+    href: r(S.ejercicio), boton: 'Lee: rutina de ejercicio en casa' }),
   becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
     texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
     href: r(S.carrera), boton: 'Lee: cómo elegir carrera' }),
@@ -3618,6 +3629,131 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.conasamiDof2027, F.conasamiTabla2027, F.conasami2027, F.lftSalario, F.lisrSalario, F.lssSalario, F.profedet],
     relacionadas: [S.jornada, S.aumento, S.papeles],
+  },
+  // =============== 33. Cómo dejar de vapear (siguiente paso: la rutina de ejercicio en casa) ===============
+  // Revisada el 26 de diciembre de 2026 contra: OMS, «Abandone el tabaco hoy» (campaña del Día Mundial Sin Tabaco 2026:
+  // fecha hoy o en las próximas dos semanas, deshacerse de dispositivos y líquidos, equipo de apoyo, desencadenantes,
+  // síntomas que alcanzan su punto álgido en la primera semana, respirar/caminar/beber agua, apoyo profesional y líneas,
+  // evitar lugares donde se vapea, hitos de 24 horas, 3 días, 1 semana y 1 mes, recaer es común y dejarlo es un proceso);
+  // CDC, 7 síntomas comunes de abstinencia (12 de septiembre de 2023: qué hacer con cada uno; nervios los primeros días o
+  // semanas; consultar si el ánimo no mejora en un par de semanas); CDC, Vaping and Quitting (15 de mayo de 2024: se
+  // estudia cómo ayudar a dejar de vapear; probablemente parecido a dejar de fumar; el médico puede sugerir medicamentos;
+  // la FDA no aprobó ningún cigarrillo electrónico para dejar de fumar; usar ambos no protege la salud); CDC, Acerca de
+  // los cigarrillos electrónicos (nicotina altamente adictiva; cerebro en desarrollo hasta los 20 a 25 años; productos con
+  // «0 % de nicotina» que sí la tienen; metales pesados y otras sustancias en el aerosol); CONASAMA, Línea de la Vida
+  // (gratuita, 24 horas, 365 días, apoya para dejar de fumar); IMSS, boletín 321/2026 (servicios en las UMF, incluidos
+  // los terapéuticos para la cesación); Ley General de Salud vigente (reforma DOF 15-01-2026, artículos 282 Ter a 282
+  // Quinquies: prohibida la venta; el consumo y la posesión personal quedan exceptuados). El plan de 14 días, las tablas
+  // de momentos y de errores, el mensaje, la tarjeta y el ejemplo de Diego son consejo nuestro y la guía lo dice.
+  // No da diagnósticos ni recomienda medicamentos: eso se lo deja al médico.
+  {
+    slug: S.vapear, llamado: 'vapearEjercicio', actualizado: '2026-12-26', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo dejar de vapear: plan de 14 días y ayuda gratis',
+    descripcion: 'Elige tu día para dejar el vape, prepárate en 14 días, aguanta las ganas y la ansiedad de la primera semana y sabe dónde pedir ayuda gratis en México.',
+    h1: 'Cómo dejar de vapear: plan de 14 días, qué vas a sentir y dónde pedir ayuda gratis',
+    lead: 'Para dejar de vapear, elige <b>un día para dejarlo por completo, hoy o en las próximas dos semanas</b>, como recomienda la OMS, y usa esos días para prepararte: saber en qué momentos vapeas, tener un plan para cada uno y avisarle a quien te va a echar la mano. Las ganas pegan más fuerte la <b>primera semana</b> y luego bajan. Abajo tienes el plan día por día, qué hacer con cada síntoma y un número gratuito que contesta a cualquier hora.',
+    secciones: [
+      { h2: '¿Cómo dejar de vapear para siempre?', html: caja('Lo esencial', ul([
+          'Pon fecha: tu <b>Día D</b> es hoy o, como máximo, en <b>14 días</b>. Ese día dejas el vape por completo (OMS).',
+          'Las ganas, la irritabilidad y la falta de concentración llegan a su punto más alto en la <b>primera semana</b> y después disminuyen (OMS). Los CDC lo dicen así: las ganas <b>siempre pasan</b>.',
+          'La <b>Línea de la Vida, 800 911 2000</b>, es gratuita, atiende las 24 horas los 365 días del año y apoya para dejar de fumar (CONASAMA).',
+          'Si recaes, no empiezas de cero: ves qué lo provocó, ajustas el plan y vuelves a tu fecha.',
+        ]))
+        + p('Cuesta trabajo por la nicotina. Los CDC explican que la mayoría de los vapes tienen nicotina y que la nicotina es <b>altamente adictiva</b>. Además, el cerebro sigue en desarrollo <b>hasta los 20 a 25 años</b>, y la nicotina lo afecta.')
+        + p('Por eso conviene llegar a tu fecha con un plan para cada momento en que normalmente vapeas.') },
+
+      { h2: '¿Es mejor dejar de vapear de golpe o poco a poco?', html: p('Las dos formas terminan igual: con una fecha en la que lo dejas del todo. La diferencia es cómo llegas a ella. La comparación es consejo nuestro:')
+        + tabla(['Forma', 'Te conviene si…', 'Cuidado con…'], [
+          ['De golpe, hoy', 'Vapeas pocas veces al día o ya intentaste reducir y siempre regresas a lo mismo.', 'Las ganas empiezan hoy mismo: ten listo tu plan de momentos (más abajo) antes de dormir.'],
+          ['Poco a poco hasta tu Día D', 'Vapeas desde que despiertas o casi sin darte cuenta, y quieres llegar con práctica.', 'Que «poco a poco» se vuelva para siempre. Tu fecha no se mueve: como máximo, 14 días.'],
+        ])
+        + p('Lo que no recomendamos es cambiar el vape por cigarro, o usar los dos: los CDC dicen que usar ambos <b>no protege tu salud</b>. Y un vape «sin nicotina» tampoco es salida: los CDC han encontrado productos vendidos con <b>0 % de nicotina que sí la tienen</b>, y el aerosol trae otras sustancias, como metales pesados.') },
+
+      { h2: 'Plan de 14 días para dejar de vapear', html: p('Este plan sigue los pasos de la OMS y los acomoda en dos semanas. Los días y las tareas son consejo nuestro: si eliges dejarlo de golpe, haz hoy lo del día 1, el kit y tirar todo.')
+        + tabla(['Días', 'Qué haces'], [
+          ['Día 1', 'Elige tu Día D (máximo el día 14) y anótalo en el calendario del celular. Que no caiga en semana de exámenes ni el día de una fiesta. Escribe tus 3 razones para dejarlo.'],
+          ['Días 1 a 4', 'Cada vez que vapees, anota en tus notas: hora, dónde, con quién y qué sentías (aburrimiento, estrés, ganas de socializar).'],
+          ['Días 5 a 9', 'Antes de cada uso, espera 10 minutos. Declara zonas sin vape: tu cuarto, el transporte y la escuela o el trabajo.'],
+          ['Días 10 a 12', 'Avisa a 2 o 3 personas (abajo tienes el mensaje). Arma tu kit: botella de agua, chicles sin azúcar, zanahorias o apio y algo para tener las manos ocupadas. Guarda el 800 911 2000.'],
+          ['Un día antes', 'Tira todo: vapes, cartuchos, líquidos y cargadores, de tu cuarto, tu mochila y donde los guardes. Silencia o borra el chat de quien te los consigue.'],
+          ['Día D', 'Cero vape. Desayuna, toma agua y repasa tu plan de momentos. Cuenta las horas.'],
+          ['Después', 'Celebra a las <b>24 horas</b>, a los <b>3 días</b>, a la <b>semana</b> y al <b>mes</b> con algo que te guste.'],
+        ], 'Plan propio de Vorka Learn. La fecha en máximo dos semanas, anotar tus momentos, el equipo de apoyo, tirar todo y los hitos son pasos de la OMS; las botanas bajas en calorías, de los CDC.')
+        + caja('Tu tarjeta para dejar el vape, lista para copiar', ul([
+          'Mi Día D: ___ de ___',
+          'Mis 3 razones: 1) ___ 2) ___ 3) ___',
+          'Mis momentos más difíciles: ___, ___ y ___',
+          'Lo que voy a hacer en cada uno: ___',
+          'Quién me apoya: ___ y ___',
+          'Mi premio a la semana: ___ · Mi premio al mes: ___',
+          'Si tengo ganas fuertes: tomo agua, respiro hondo 4 veces y salgo a caminar 5 minutos. Si no se quitan: Línea de la Vida, 800 911 2000.',
+        ])) + p('Guárdala en tus notas fijadas o como fondo de pantalla.') },
+
+
+      { h2: '¿Qué pasa si dejo de vapear? Síntomas y qué hacer', html: p('Cuando dejas la nicotina, tu cuerpo lo resiente unos días. Estos son los síntomas más comunes que enumeran los CDC y lo que recomiendan para cada uno:')
+        + tabla(['Síntoma', 'Qué hacer'], [
+          ['Ganas o antojo de vapear', 'Mantente ocupado, haz actividad física y pasa tiempo con gente que no vapea. Las ganas siempre pasan aunque no les hagas caso.'],
+          ['Irritabilidad o mal humor', 'Respira hondo y repasa tus 3 razones.'],
+          ['Nervios e inquietud', 'Camina un poco y baja el café, el té y los energéticos. Es normal los primeros días o semanas.'],
+          ['Te cuesta concentrarte', 'No te exijas de más los primeros días: si puedes, no pongas tu Día D en semana de exámenes.'],
+          ['Problemas para dormir', 'Nada de cafeína en la tarde y la noche, y horarios regulares. Mejora con el tiempo; si te sigue molestando, consulta.'],
+          ['Más hambre o subir de peso', 'Ten botanas bajas en calorías (zanahoria, apio, mentas sin azúcar), muévete y come sin pantallas.'],
+          ['Ansiedad o tristeza', 'Mantente activo, organiza tu día y habla con alguien. Si en un par de semanas no te sientes mejor, busca atención médica.'],
+        ], 'Síntomas y recomendaciones de los CDC (7 síntomas comunes de abstinencia).')
+        + p('¿Cuánto duran? La OMS dice que alcanzan su punto más alto <b>durante la primera semana</b> y luego disminuyen. Si en algún momento tienes pensamientos de hacerte daño, no esperes: llama a la Línea de la Vida o al <b>911</b>.')
+        + p(`Para el sueño, nuestra guía de ${a(r(S.dormir), 'cómo dormir mejor')} trae un horario por días que te sirve justo en esta etapa.`) },
+
+      { h2: '¿Cómo controlar la ansiedad por dejar de vapear?', html: p('La OMS recomienda ubicar tus momentos de consumo y tus detonantes. Prepara una respuesta para cada uno antes del Día D. Estas son las que proponemos (consejo nuestro, con lo que sugieren la OMS y los CDC entre paréntesis):')
+        + tabla(['Momento', 'Qué hacer en lugar de vapear'], [
+          ['Al despertar', 'Agua y regadera antes de agarrar el celular. Sal del cuarto en cuanto suene la alarma.'],
+          ['Después de comer', 'Lávate los dientes o sal a caminar 5 minutos (OMS: caminar).'],
+          ['Estrés por tarea, examen o trabajo', 'Respira hondo 4 veces y trabaja 25 minutos seguidos antes de pararte (OMS: respirar profundamente).'],
+          ['Aburrimiento con el celular', 'Manos ocupadas: una pluma, una liga, la botella de agua. Chicle sin azúcar a la mano.'],
+          ['Con amigos que vapean o en una fiesta', 'Avisa antes de llegar, aléjate cuando saquen el vape y ten tu frase lista: «Lo estoy dejando, gracias» (OMS: evitar lugares donde otros vapean y pedirles que no lo hagan frente a ti).'],
+          ['Con café o energético', 'Bájale a la cafeína las primeras semanas (CDC).'],
+        ])
+        + caja('Mensaje para tu equipo de apoyo (cópialo y cambia lo que está entre corchetes)', [
+          'Oye, [nombre]: el [fecha] dejo el vape y quiero que lo sepas porque me puedes ayudar mucho.',
+          'Las primeras semanas: no vapees frente a mí, no me ofrezcas aunque te diga que «uno no pasa nada» y, si te escribo «ganas», contéstame lo que sea, un meme o un audio.',
+          'Gracias. Te aviso cuando cumpla la primera semana.',
+
+        ].map(p).join(''))
+        + p(`Si el estrés de la escuela es tu detonante más fuerte, en nuestra guía de ${a(r(S.estres), 'cómo manejar el estrés académico')} tienes técnicas para bajarlo en el momento.`) },
+
+      { h2: '¿Cuánto dinero ahorras si dejas de vapear?', html: p('Haz la cuenta con tus números: lo que gastas a la semana en vapes, por 52 semanas. Ponerle cifra a lo que vas a ahorrar te da una razón más para tu tarjeta y un premio concreto.')
+        + ejemplo('Diego tiene 19 años, estudia y trabaja medio tiempo. Vapeaba desde que se levantaba y gastaba unos $250 a la semana.', tabla(['Concepto', 'Cuenta', 'Resultado'], [
+          ['Gasto a la semana', '—', '$250'],
+          ['Al mes', '$250 × 52 ÷ 12', '$1,083'],
+          ['Al año', '$250 × 52', '<b>$13,000</b>'],
+        ]) + p('Diego eligió su Día D para dentro de 12 días, un sábado sin exámenes. Después de comer en el trabajo, en vez de vapear, sale a caminar 5 minutos. Cada semana sin vape aparta $250 para unos tenis.'))
+        + p('Si quieres que ese dinero no se vaya en otra cosa, nuestra guía de ' + a('/learn/finanzas/como-ahorrar-si-eres-joven/', 'cómo ahorrar si eres joven') + ' te ayuda a apartarlo cada semana con una meta.') },
+
+      { h2: '¿Dónde pedir ayuda gratis para dejar de vapear en México?', html: p('Los CDC explican que todavía se estudia cuál es la mejor forma de ayudar a dejar de vapear y que probablemente se parece a dejar de fumar, porque en los dos casos hay adicción a la nicotina. Estas son las opciones en México:')
+        + tabla(['Dónde', 'Qué te ofrecen', 'Cómo'], [
+          ['Línea de la Vida (CONASAMA)', 'Orientación en salud mental y adicciones; apoya para dejar de fumar. <b>Gratuita, 24 horas, 365 días.</b>', 'Llama al <b>800 911 2000</b>.'],
+          ['Tu Unidad de Medicina Familiar del IMSS', 'Según el IMSS, información personalizada sobre el daño del tabaco y de otros productos con nicotina, y servicios terapéuticos para dejarlo.', 'Pide consulta con tu médico familiar y dile que quieres dejar de vapear.'],
+          ['Tu médico, en cualquier institución', 'Los CDC dicen que puede sugerir medicamentos para manejar la abstinencia y los antojos.', 'No te automediques: los medicamentos para dejar la nicotina se usan con indicación médica.'],
+        ])
+        + p(`¿Estudias en una escuela pública? Tienes derecho al IMSS sin pagar, pero hay que activarlo: revisa nuestra guía del ${a(r(S.seguro), 'seguro del IMSS para estudiantes')}.`) },
+
+      { h2: '¿Es ilegal vapear en México?', html: p('Desde la reforma a la Ley General de Salud publicada en el DOF el <b>15 de enero de 2026</b>, está prohibido en todo el país fabricar, importar, distribuir, <b>vender y suministrar</b> vapes, incluidos los desechables (artículo 282 Quater). La misma ley <b>exceptúa el consumo y la posesión</b> cuando no son para venderlos.')
+        + p('Para quien lo está dejando, eso significa que ya no hay venta legal de vapes en México. Úsalo a tu favor: corta el contacto de quien te los vende un día antes de tu Día D.') },
+
+      { h2: '¿Qué hacer si vuelves a vapear?', html: p('La OMS dice que recaer es común y que dejarlo es un proceso. Lo que propone: identifica qué lo provocó, ajusta tu plan y retoma tu propósito. Un vape un viernes no borra los días que llevas.')
+        + tabla(['Error común', 'Qué hacer en su lugar'], [
+          ['Guardar «uno por si acaso».', 'Tira todo un día antes, también el de emergencia (OMS).'],
+          ['Pensar «ya la regué, mejor lo dejo después de las fiestas».', 'Anota qué pasó, agrega una respuesta para ese momento y pon una nueva fecha dentro de los siguientes 7 días.'],
+          ['Cambiar el vape por cigarro «solo mientras».', 'Los CDC dicen que usar ambos no protege tu salud. Si fumas también, inclúyelo en tu plan y pide ayuda.'],
+        ], 'Consejo nuestro, salvo lo atribuido a la OMS y los CDC.') },
+    ],
+    faq: [
+      { p: '¿Qué pasa si dejo de vapear de golpe?', r: 'Lo más común es sentir ganas de vapear, irritabilidad, nervios, dificultad para concentrarte, problemas para dormir, más hambre y cambios de ánimo. Son los síntomas de abstinencia que enumeran los CDC. Según la OMS, llegan a su punto más alto la primera semana y después disminuyen.' },
+      { p: '¿Cuánto duran los síntomas de dejar de vapear?', r: 'La OMS dice que alcanzan su punto más alto durante la primera semana y disminuyen con el tiempo. Los CDC dicen que es normal sentir nervios los primeros días o semanas. Si la ansiedad o la tristeza no mejoran en un par de semanas, busca atención médica.' },
+      { p: '¿Dejar de vapear engorda?', r: 'Tener más hambre o subir de peso es uno de los síntomas comunes al dejar la nicotina, según los CDC. Recomiendan botanas bajas en calorías, como zanahoria, apio o mentas sin azúcar, mantenerte activo y comer sin distracciones.' },
+      { p: '¿Vapear ayuda a dejar de fumar?', r: 'Según los CDC, la FDA de Estados Unidos no ha aprobado ningún cigarrillo electrónico para dejar de fumar, y usar vape y cigarro a la vez no protege tu salud. Si quieres dejar los dos, pide ayuda a tu médico o llama a la Línea de la Vida.' },
+    ],
+    fuentes: [F.omsDejarTabaco, F.cdcAbstinencia, F.cdcDejarVapear, F.cdcCigElectronicos, F.lineaVida, F.imssTabaquismo, F.lgsVapeadores],
+    relacionadas: [S.estres, S.dormir, S.ejercicio],
   },
 ];
 
