@@ -49,7 +49,7 @@ const TEMAS = [
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no presenta declaraciones ni hace facturas/, /no da asesoría financiera ni fiscal/] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 32,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 33,
     oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076|1119691)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx|www\.niddk\.nih\.gov)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/learn/camino/como-elegir-carrera/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
@@ -63,7 +63,7 @@ const TEMAS = [
       'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
       'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/', 'como-hablar-en-publico-sin-nervios': '/voluntariado/',
       'como-pedir-aumento-de-sueldo': '/tienda/clara/', 'como-manejar-el-estres-academico': '/learn/camino/como-estudiar-para-un-examen/',
-      'como-organizar-mi-tiempo': '/learn/camino/como-estudiar-para-un-examen/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/', 'rutina-de-ejercicio-en-casa-para-principiantes': '/learn/camino/como-organizar-mi-tiempo/', 'cambio-de-domicilio-ine': '/voluntariado/', 'carta-de-renuncia-voluntaria': '/tienda/clara/', 'carta-poder-simple': '/learn/camino/llave-mx-como-crearla/', 'salario-minimo': '/tienda/clara/' },
+      'como-organizar-mi-tiempo': '/learn/camino/como-estudiar-para-un-examen/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/', 'rutina-de-ejercicio-en-casa-para-principiantes': '/learn/camino/como-organizar-mi-tiempo/', 'cambio-de-domicilio-ine': '/voluntariado/', 'carta-de-renuncia-voluntaria': '/tienda/clara/', 'carta-poder-simple': '/learn/camino/llave-mx-como-crearla/', 'salario-minimo': '/tienda/clara/', 'como-dejar-de-vapear': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/tienda/simuladores/': [/no son el examen oficial/, /no aseguran tu lugar/],
@@ -650,5 +650,35 @@ describe('Vorka Learn › Elegir tu camino: el salario mínimo', () => {
   it('dice qué es cálculo nuestro y qué es consejo', () => {
     expect((t.match(/[Cc]álculo nuestro/g) || []).length).toBeGreaterThanOrEqual(3);
     expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: cómo dejar de vapear', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'como-dejar-de-vapear');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('trae el plan de 14 días, la tarjeta, el mensaje, la tabla de síntomas y el ejemplo marcado de Diego', () => {
+    expect(x.titulo.length).toBeLessThanOrEqual(60);
+    expect(x.descripcion.length).toBeLessThanOrEqual(155);
+    for (const c of ['Lo esencial', 'Tu tarjeta para dejar el vape, lista para copiar', 'Mensaje para tu equipo de apoyo (cópialo y cambia lo que está entre corchetes)']) expect(t).toContain(`<b>${c}</b>`);
+    for (const d of ['Día 1', 'Un día antes', 'Día D']) expect(t).toContain(`<th scope="row">${d}</th>`);
+    for (const s of ['Ganas o antojo de vapear', 'Más hambre o subir de peso', 'Ansiedad o tristeza']) expect(t).toContain(`<th scope="row">${s}</th>`);
+    expect(t).toContain('Ejemplo propio de Vorka Learn, con cifras inventadas');
+    expect(x.secciones.map(y => y.h2)).toContain('¿Es mejor dejar de vapear de golpe o poco a poco?');
+  });
+  it('cita a la OMS, los CDC, la CONASAMA, el IMSS y la Ley General de Salud tal como lo publican', () => {
+    expect(x.lead).toContain('<b>un día para dejarlo por completo, hoy o en las próximas dos semanas</b>');
+    expect(t).toContain('<b>primera semana</b>');
+    expect(t).toContain('<b>Línea de la Vida, 800 911 2000</b>');
+    expect(t).toContain('<b>Gratuita, 24 horas, 365 días.</b>');
+    expect(t).toContain('<b>hasta los 20 a 25 años</b>');
+    expect(t).toContain('<b>0 % de nicotina que sí la tienen</b>');
+    expect(t).toContain('<b>15 de enero de 2026</b>');
+    expect(t).toContain('<b>exceptúa el consumo y la posesión</b>');
+    expect(t).toContain('(artículo 282 Quater)');
+    expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://www.who.int/es/campaigns/world-no-tobacco-day/2026/quit-today', 'https://www.cdc.gov/tobacco/campaign/tips/spanish/dejar-fumar/medicamentos/7-sintomas-comunes-de-abstinencia/index.html', 'https://www.gob.mx/conasama/articulos/linea-de-la-vida-800-911-2000', 'https://www.imss.gob.mx/node/112661', 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGS.pdf']));
+  });
+  it('no receta medicamentos y lo que es consejo nuestro se dice como consejo', () => {
+    expect(t).toContain('No te automediques');
+    expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(4);
   });
 });
