@@ -49,8 +49,8 @@ const TEMAS = [
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no presenta declaraciones ni hace facturas/, /no da asesoría financiera ni fiscal/] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 34,
-    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076|1119691)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx|www\.niddk\.nih\.gov)\//,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 35,
+    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076|1119691)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx|www\.niddk\.nih\.gov|www\.uv\.mx\/bolsadetrabajo|fad\.unam\.mx)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/learn/camino/como-elegir-carrera/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
       'como-hacer-tu-cv-sin-experiencia': '/voluntariado/', 'como-hacer-una-carta-de-motivos-para-una-beca': 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta',
@@ -63,7 +63,7 @@ const TEMAS = [
       'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
       'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/', 'como-hablar-en-publico-sin-nervios': '/voluntariado/',
       'como-pedir-aumento-de-sueldo': '/tienda/clara/', 'como-manejar-el-estres-academico': '/learn/camino/como-estudiar-para-un-examen/',
-      'como-organizar-mi-tiempo': '/learn/camino/como-estudiar-para-un-examen/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/', 'rutina-de-ejercicio-en-casa-para-principiantes': '/learn/camino/como-organizar-mi-tiempo/', 'cambio-de-domicilio-ine': '/voluntariado/', 'carta-de-renuncia-voluntaria': '/tienda/clara/', 'carta-poder-simple': '/learn/camino/llave-mx-como-crearla/', 'salario-minimo': '/tienda/clara/', 'como-dejar-de-vapear': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/', 'semanas-cotizadas-imss': '/learn/camino/afore-como-saber-en-cual-estas/' },
+      'como-organizar-mi-tiempo': '/learn/camino/como-estudiar-para-un-examen/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/', 'rutina-de-ejercicio-en-casa-para-principiantes': '/learn/camino/como-organizar-mi-tiempo/', 'cambio-de-domicilio-ine': '/voluntariado/', 'carta-de-renuncia-voluntaria': '/tienda/clara/', 'carta-poder-simple': '/learn/camino/llave-mx-como-crearla/', 'salario-minimo': '/tienda/clara/', 'como-dejar-de-vapear': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/', 'semanas-cotizadas-imss': '/learn/camino/afore-como-saber-en-cual-estas/', 'carta-de-presentacion-para-empleo': '/voluntariado/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/tienda/simuladores/': [/no son el examen oficial/, /no aseguran tu lugar/],
@@ -708,5 +708,30 @@ describe('Vorka Learn › Elegir tu camino: semanas cotizadas del IMSS', () => {
   });
   it('lo que es consejo nuestro se dice como consejo', () => {
     expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: carta de presentación para empleo', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'carta-de-presentacion-para-empleo');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('trae la plantilla, la versión para correo y WhatsApp, la tabla requisito → prueba, el ejemplo marcado y la lista', () => {
+    expect(x.titulo.length).toBeLessThanOrEqual(60);
+    expect(x.descripcion.length).toBeLessThanOrEqual(155);
+    for (const c of ['Lo esencial', 'Carta de presentación para empleo (sin experiencia laboral)', 'Correo para mandar tu carta y tu CV', 'Mensaje de WhatsApp (corto)', 'Mensaje para pedir los datos a la empresa', 'Ojo con las vacantes falsas']) expect(t).toContain(`<b>${c}</b>`);
+    for (const f of ['Copia los requisitos del anuncio', 'Busca a quién va dirigida', 'Guárdala en PDF con tu nombre']) expect(t).toContain(`<li><b>${f}</b>`);
+    for (const a of ['Atención a clientes', 'Trabajo en equipo', 'Ganas de aprender']) expect(t).toContain(`<th scope="row">${a}</th>`);
+    expect(t).toContain('Ejemplo propio de Vorka Learn, con cifras inventadas');
+    expect(x.secciones.map(y => y.h2)).toEqual(expect.arrayContaining(['¿Cómo hacer una carta de presentación para un empleo?', '¿Qué poner en una carta de presentación si no tengo experiencia?', '¿La carta de presentación para prácticas profesionales o servicio social la hago yo?']));
+  });
+  it('cita a la Universidad Veracruzana, a la FAD UNAM y a la Ley Federal del Trabajo tal como lo dicen', () => {
+    expect(t).toContain('<b>una cuartilla</b>');
+    expect(t).toContain('<b>un ejemplo de tu experiencia por cada requisito</b>');
+    expect(t).toContain('<b>nombre completo y cargo</b>');
+    expect(t).toContain('artículo 133, fracción I)');
+    expect(t).toContain('artículo 133, fracción III');
+    expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://www.uv.mx/bolsadetrabajo/files/2012/12/Como-escribir-carta-presentacion.pdf', 'https://fad.unam.mx/wp-content/uploads/2021/02/carta-presentacion-pp.pdf', 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf']));
+  });
+  it('lo que es consejo nuestro se dice como consejo', () => {
+    expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(6);
   });
 });
