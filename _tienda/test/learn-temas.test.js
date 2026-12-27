@@ -49,8 +49,8 @@ const TEMAS = [
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no presenta declaraciones ni hace facturas/, /no da asesoría financiera ni fiscal/] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 34,
-    oficiales: /^https:\/\/(www\.gob\.mx\/(becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076|1119691)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx|www\.niddk\.nih\.gov)\//,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 35,
+    oficiales: /^https:\/\/(www\.gob\.mx\/(public\/tramites|becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076|1119691|850665)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx|www\.niddk\.nih\.gov)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/tienda/simuladores/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
       'como-hacer-tu-cv-sin-experiencia': '/voluntariado/', 'como-hacer-una-carta-de-motivos-para-una-beca': 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta',
@@ -63,7 +63,7 @@ const TEMAS = [
       'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
       'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/', 'como-hablar-en-publico-sin-nervios': '/voluntariado/',
       'como-pedir-aumento-de-sueldo': '/tienda/clara/', 'como-manejar-el-estres-academico': '/tienda/simuladores/',
-      'como-organizar-mi-tiempo': '/tienda/simuladores/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/', 'rutina-de-ejercicio-en-casa-para-principiantes': '/learn/camino/como-organizar-mi-tiempo/', 'cambio-de-domicilio-ine': '/voluntariado/', 'carta-de-renuncia-voluntaria': '/tienda/clara/', 'carta-poder-simple': '/learn/camino/llave-mx-como-crearla/', 'salario-minimo': '/tienda/clara/', 'como-dejar-de-vapear': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/', 'semanas-cotizadas-imss': '/learn/camino/afore-como-saber-en-cual-estas/' },
+      'como-organizar-mi-tiempo': '/tienda/simuladores/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/', 'rutina-de-ejercicio-en-casa-para-principiantes': '/learn/camino/como-organizar-mi-tiempo/', 'cambio-de-domicilio-ine': '/voluntariado/', 'carta-de-renuncia-voluntaria': '/tienda/clara/', 'carta-poder-simple': '/learn/camino/llave-mx-como-crearla/', 'salario-minimo': '/tienda/clara/', 'como-dejar-de-vapear': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/', 'semanas-cotizadas-imss': '/learn/camino/afore-como-saber-en-cual-estas/', 'constancia-de-situacion-fiscal': '/tienda/clara/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/tienda/simuladores/': [/no son el examen oficial/, /no aseguran tu lugar/],
@@ -708,5 +708,30 @@ describe('Vorka Learn › Elegir tu camino: semanas cotizadas del IMSS', () => {
   });
   it('lo que es consejo nuestro se dice como consejo', () => {
     expect((t.match(/[Cc]onsejo nuestro/g) || []).length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: constancia de situación fiscal', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'constancia-de-situacion-fiscal');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('trae la tabla de las siete vías, los pasos de SAT ID, la tabla para decidir, los errores, la lista y el ejemplo marcado de Luis', () => {
+    expect(x.titulo.length).toBeLessThanOrEqual(60);
+    expect(x.descripcion.length).toBeLessThanOrEqual(155);
+    for (const c of ['Lo esencial', 'Antes de empezar, revisa esto', 'Lista para revisarla en 2 minutos', 'Mensaje para Recursos Humanos si tu régimen no es el que piden (cópialo y cambia lo que está entre corchetes)']) expect(t).toContain(`<b>${c}</b>`);
+    for (const f of ['Entra a SAT ID', 'Toma la foto de tu INE', 'Graba el video', 'Firma la solicitud', 'En SAT Móvil']) expect(t).toContain(`<li><b>${f}</b>`);
+    for (const v of ['Portal del SAT', 'Mi espacio SAT', 'App SAT Móvil', 'SAT ID', 'Oficina Virtual', 'Oficina del SAT', 'Oficina Móvil']) expect(t).toContain(`<th scope="row">${v}</th>`);
+    expect(t).toContain('Ejemplo propio de Vorka Learn, con cifras inventadas');
+    expect(x.secciones.map(y => y.h2)).toEqual(expect.arrayContaining(['¿Cómo sacar la constancia de situación fiscal sin contraseña ni e.firma?', '¿Cómo sacar la constancia de situación fiscal por primera vez?', '¿Por qué rechazan la constancia de situación fiscal en SAT ID?']));
+  });
+  it('cita al SAT tal como lo publica y no inventa una vigencia', () => {
+    expect(x.lead).toContain('<b>máximo cinco días hábiles</b>');
+    expect(x.lead).toContain('<b>sin cita</b>');
+    expect(t).toContain('<b>RFC a 13 posiciones</b>');
+    expect(t).toContain('<b>personas mayores de edad y de nacionalidad mexicana</b>');
+    expect(t).toContain('<b>161 oficinas</b>');
+    expect(t).toContain('<b>no es obligatorio entregar la constancia</b>');
+    expect(t).toContain('no aparece una fecha de vencimiento');
+    expect(t).not.toMatch(/vigencia de (3|tres) meses|30 días de vigencia/);
+    expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://www.gob.mx/sat/articulos/obten-tu-constancia-de-situacion-fiscal-en-linea-o-presencial?idiom=es', 'https://www.gob.mx/public/tramites/detalleTramite.xhtml?homoclave=SAT-2025-271-051-A']));
   });
 });
