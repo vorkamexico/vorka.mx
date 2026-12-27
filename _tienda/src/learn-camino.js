@@ -379,13 +379,6 @@ const LLAMADO = {
     puntos: ['El resumen de tu mes, para ver a dónde se va lo que ganas.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago.', 'Con Clara Pro: metas de ahorro con fecha, por ejemplo para tu próximo viaje, y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
     nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
-  // Tú en Vorka para quien saca su primera credencial: mismos datos que el llamado «tuEnVorka» (página /voluntariado/)
-  tuEnVorkaIne: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
-    titulo: '¿Quieres participar en tu comunidad más allá del día de la elección?',
-    texto: 'Para jóvenes de 16 a 29 años que quieren aprender construyendo proyectos sociales reales, con mentoría.',
-    puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
-    nota: 'Tú en Vorka es un programa de Vorka México: no tiene relación con el INE ni con ningún partido político.',
-    href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
   // Clara para quien acaba de revisar su Afore: lleva su dinero de hoy (src/clara.js); mismos datos de su ficha. Clara no toca la Afore.
   claraAfore: llamadoProducto({ etiqueta: 'Organiza tu sueldo con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
     titulo: '¿Ya tienes en orden tu retiro y ahora quieres ordenar tu mes?',
@@ -393,13 +386,6 @@ const LLAMADO = {
     puntos: ['El resumen de tu mes, para ver a dónde se va lo que ganas.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
     nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas ni a tu Afore y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
-  // Tú en Vorka para quien tramita su cartilla: mismos datos que el llamado «tuEnVorka» (página /voluntariado/)
-  tuEnVorkaCartilla: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
-    titulo: '¿Cumples 18 y quieres sumar experiencia en 2027?',
-    texto: 'Para jóvenes de 16 a 29 años que quieren aprender construyendo proyectos sociales reales, con mentoría.',
-    puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
-    nota: 'Tú en Vorka es un programa de Vorka México: no tiene relación con la Secretaría de la Defensa Nacional y no cuenta como Servicio Militar.',
-    href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
   // Herramienta gratis «Reducir peso» (src/learn/herramientas-nuevas.js): las becas piden archivos de máximo 5 MB
   // Herramienta gratis «Foto para trámites» (src/learn/herramientas-nuevas.js): el alta en la clínica del IMSS pide foto tamaño infantil
   fotoUmf: llamadoProducto({ etiqueta: 'Haz tu foto tamaño infantil', producto: 'Foto para trámites', de: 'Herramienta gratis · Vorka Learn', icono: 'subir', chip: 'Gratis',
@@ -421,13 +407,6 @@ const LLAMADO = {
     puntos: ['Comprime una foto o un PDF para que pese menos de lo que te piden: 2 MB, 1 MB o menos.', 'Funciona en tu navegador y no pide cuenta.', 'Tu archivo se queda en tu dispositivo: no se sube a Vorka.'],
     nota: 'Es una herramienta de Vorka México: no está ligada a RENAPO ni al Registro Civil, no toma datos biométricos y no hace el registro por ti.',
     href: '/learn/herramientas/reducir-peso/', boton: 'Reducir el peso de un archivo' }),
-  // Tú en Vorka para quien renueva su credencial: mismos datos que el llamado «tuEnVorka» (página /voluntariado/)
-  tuEnVorkaRenovar: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
-    titulo: '¿Ya con tu credencial nueva, quieres hacer algo por tu comunidad?',
-    texto: 'Para jóvenes de 16 a 29 años que quieren aprender construyendo proyectos sociales reales, con mentoría.',
-    puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
-    nota: 'Tú en Vorka es un programa de Vorka México: no tiene relación con el INE ni con ningún partido político, y no hace trámites por ti.',
-    href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
   // Tú en Vorka para quien acaba de mudarse: conocer gente y proyectos en su nueva ciudad (mismos datos que «tuEnVorka»)
   tuEnVorkaDomicilio: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
     titulo: '¿Te mudaste y todavía no conoces a nadie en tu nueva ciudad?',
@@ -471,6 +450,26 @@ const LLAMADO = {
     puntos: ['Para entrar a la prepa o a la universidad: ECOEMS, PAA, UNAM, IPN y más.', 'Práctica con tutor y exámenes completos con reloj.', 'Un plan de estudio con recordatorios.'],
     nota: 'Son simuladores de práctica: no son el examen oficial y no aseguran tu lugar.',
     href: '/tienda/simuladores/', boton: 'Ver los simuladores' }),
+  // Los simuladores donde quien lee tiene edad de presentar examen de admisión (17 y 18 años) o está estudiando para uno
+  simuladoresEdad: llamadoProducto({ etiqueta: 'Simuladores de examen', producto: 'Simuladores de examen', de: 'Simuladores de práctica · Vorka México', icono: 'palomita',
+    titulo: '¿También te toca hacer tu examen de admisión?',
+    texto: 'Si este año también buscas entrar a la universidad, practica desde ahora con el formato del examen al que vas.',
+    puntos: ['PAA, UNAM, IPN, EXANI-II y EXCOBA, entre otros.', 'Práctica con tutor y exámenes completos con reloj.', 'Antes de comprar puedes probar 10 preguntas gratis.'],
+    nota: 'Son simuladores de práctica: no son el examen oficial y no aseguran tu lugar.',
+    href: '/tienda/simuladores/', boton: 'Ver los simuladores' }),
+  simuladoresPlan: llamadoProducto({ etiqueta: 'Simuladores de examen', producto: 'Simuladores de examen', de: 'Simuladores de práctica · Vorka México', icono: 'palomita',
+    titulo: '¿Lo que te preocupa es un examen de admisión?',
+    texto: 'Practicar con un examen parecido al real te dice qué ya sabes y qué te falta, para que uses bien las horas que sí tienes.',
+    puntos: ['PAA, UNAM, IPN, ECOEMS, EXANI-II y más.', 'Un plan de estudio con recordatorios.', 'Antes de comprar puedes probar 10 preguntas gratis.'],
+    nota: 'Son simuladores de práctica: no son el examen oficial y no aseguran tu lugar.',
+    href: '/tienda/simuladores/', boton: 'Ver los simuladores' }),
+  // Renovar la INE: quien renueva ya pasó de los 26 a 29 años que pide Tú en Vorka; Clara sirve a cualquier edad desde los 15
+  claraRenovar: llamadoProducto({ etiqueta: 'Lleva tus fechas de pago con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Se te pasan las fechas? Que no te pase con tu tarjeta',
+    texto: 'Clara es una app de finanzas desde los 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['Si tienes tarjeta de crédito, te recuerda el corte y el pago; con 1 tarjeta es gratis.', 'El resumen de tu mes, para ver a dónde se va tu dinero.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no recuerda ni hace trámites del INE, no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   // Tú en Vorka para quien quiere practicar hablar frente a otros: equipo real y mentoría (mismos datos que «tuEnVorka»)
   tuEnVorkaHablar: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
     titulo: '¿Quieres practicar con un equipo de verdad?',
@@ -485,14 +484,6 @@ const LLAMADO = {
     puntos: ['El resumen de tu mes, para ver a dónde se va lo que ganas.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
     nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
-  // Estrés académico: la siguiente guía es la de estudiar mejor en las horas que sí hay
-  estudiarGuia: llamadoGuia({ titulo: '¿Ya ordenaste tus pendientes?',
-    texto: 'Ahora aprovecha las horas que sí tienes: las dos técnicas de estudio con más evidencia y un plan según los días que te quedan.',
-    href: r(S.estudiar), boton: 'Lee: cómo estudiar para un examen' }),
-  // Organizar tu tiempo: la siguiente guía es la de aprovechar los bloques de estudio que ya apartaste
-  tiempoEstudiar: llamadoGuia({ titulo: '¿Ya apartaste tus bloques de estudio?',
-    texto: 'Ahora haz que rindan: las dos técnicas de estudio con más evidencia y cómo repartir un tema en varios días.',
-    href: r(S.estudiar), boton: 'Lee: cómo estudiar para un examen' }),
   // Dormir mejor: la siguiente guía es la de meter tus horas de sueño en un horario semanal que sí se cumple
   // Clara para quien trabaja un día festivo o planea sus puentes (mismos datos de su ficha, src/clara.js)
   claraFestivos: llamadoProducto({ etiqueta: 'Lleva lo que ganas con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
@@ -520,9 +511,6 @@ const LLAMADO = {
   semanasAfore: llamadoGuia({ titulo: '¿Ya sabes en qué Afore está tu dinero?',
     texto: 'Tus semanas viven en el IMSS; tu ahorro para el retiro, en una Afore. Localízala con tu NSS en unos minutos y regístrate gratis.',
     href: r(S.afore), boton: 'Lee: cómo saber en qué Afore estás' }),
-  becas: llamadoGuia({ titulo: '¿Ya sabes qué quieres estudiar?',
-    texto: 'La beca te ayuda a sostener la carrera; elegir bien te ayuda a terminarla. Te damos un método en cinco pasos, con datos de empleo y salario por carrera.',
-    href: r(S.carrera), boton: 'Lee: cómo elegir carrera' }),
 };
 
 // Plantilla de correo para copiar: asunto en negritas y cada renglón en su párrafo (guía del correo formal)
@@ -532,7 +520,7 @@ const correo = (titulo, asunto, renglones) => caja(titulo, p(`<b>Asunto:</b> ${a
 export const ARTICULOS_CAMINO = [
   // =============== 1. Becas ===============
   {
-    slug: S.becas, llamado: 'becas',
+    slug: S.becas, llamado: 'simuladoresPlan',
     titulo: 'Becas para prepa y universidad en México',
     descripcion: 'Las becas federales para prepa y universidad del ciclo 2026-2027: Benito Juárez, Jóvenes Escribiendo el Futuro y Gertrudis Bocanegra, y dónde consultarlas.',
     h1: 'Becas para prepa y universidad en México: cuáles hay y cómo pedirlas',
@@ -976,8 +964,8 @@ export const ARTICULOS_CAMINO = [
   // No hay fecha exacta de reapertura: solo «en enero» (Presidenta). El total anual (12 × $9,582.47) es una cuenta, no un dato nuevo.
   {
     slug: S.jcf, llamado: 'tuEnVorkaJcf', actualizado: '2026-11-09', actualizadoTxt: 'noviembre de 2026',
-    titulo: 'Jóvenes Construyendo el Futuro: cuándo abre y requisitos',
-    descripcion: 'Jóvenes Construyendo el Futuro en 2026: por qué no hay registro, cuándo vuelve, requisitos, cuánto paga, cuánto dura y qué te puede dar de baja.',
+    titulo: 'Jóvenes Construyendo el Futuro 2027: registro y requisitos',
+    descripcion: 'El registro de Jóvenes Construyendo el Futuro vuelve en enero de 2027. Requisitos, documentos que conviene tener listos, cuánto paga y cuánto dura.',
     h1: 'Jóvenes Construyendo el Futuro: cuándo vuelve el registro y cómo prepararte',
     lead: 'Si tienes entre 18 y 29 años, no estudias ni trabajas y buscabas entrar a Jóvenes Construyendo el Futuro, ya viste que la plataforma no abrió en octubre. Aquí está qué dijeron la STPS y la Presidencia, cuándo se espera que vuelva, qué piden, cuánto paga en 2026 y qué cuidar para no perder tu lugar, con lo que dicen las reglas de operación del programa.',
     secciones: [
@@ -1139,9 +1127,9 @@ export const ARTICULOS_CAMINO = [
   // Los salarios de los ejemplos son inventados.
   {
     slug: S.vacaciones, llamado: 'claraVacaciones', actualizado: '2026-11-13', actualizadoTxt: 'noviembre de 2026',
-    titulo: 'Vacaciones: cuántos días te tocan por ley',
-    descripcion: 'Cuántos días de vacaciones te tocan según tus años de trabajo, cómo se paga la prima vacacional y qué pasa si trabajas el 25 de diciembre o el 1 de enero.',
-    h1: 'Vacaciones: cuántos días te tocan, la prima vacacional y los días de descanso de fin de año',
+    titulo: 'Días de vacaciones por año en México: tabla de la ley',
+    descripcion: 'Con 1 año de trabajo te tocan 12 días de vacaciones; con 5, 20. Tabla completa por años, cómo se paga la prima y qué pasa si renuncias antes del año.',
+    h1: 'Días de vacaciones por año en México: cuántos te tocan y cómo se paga la prima',
     lead: 'Al cumplir un año en tu trabajo te tocan por lo menos 12 días de vacaciones pagadas, más una prima de 25 %. Aquí está la tabla completa por años de servicio, cómo se paga, qué pasa si eres menor de edad o si dejas el trabajo antes del año, y qué te deben pagar si trabajas el 25 de diciembre o el 1 de enero, con lo que dicen la Ley Federal del Trabajo y la PROFEDET.',
     secciones: [
       { h2: 'Cuántos días te tocan', html: p('La Ley Federal del Trabajo (artículo 76) dice que, al tener más de un año de servicios, te toca un periodo anual de vacaciones pagadas de <b>por lo menos 12 días laborables</b>. Sube dos días por cada año, hasta llegar a 20; a partir del sexto año, sube dos días por cada cinco años de servicio. Así lo resume la PROFEDET:')
@@ -1209,10 +1197,10 @@ export const ARTICULOS_CAMINO = [
   // No afirmamos cuándo se reabre la inscripción después del 25 de enero de 2027: el INE no lo ha publicado.
   // Lo demás (orden, revisar nombres, ir antes de enero) es consejo nuestro.
   {
-    slug: S.ine, llamado: 'tuEnVorkaIne', actualizado: '2026-11-23', actualizadoTxt: 'noviembre de 2026',
-    titulo: 'Tu primera credencial del INE para votar en 2027',
-    descripcion: 'Si cumples 18 antes del 6 de junio de 2027, tienes hasta el 25 de enero para tramitar tu primera credencial del INE. Requisitos, pasos y fechas.',
-    h1: 'Tu primera credencial del INE: requisitos y fechas para votar en 2027',
+    slug: S.ine, llamado: 'simuladoresEdad', actualizado: '2026-11-23', actualizadoTxt: 'noviembre de 2026',
+    titulo: 'Sacar la INE a los 17 años: requisitos y fecha límite 2027',
+    descripcion: 'Sí puedes sacar la INE a los 17 si cumples 18 a más tardar el 6 de junio de 2027. Tienes hasta el 25 de enero. Qué documentos llevar y cómo tramitarla.',
+    h1: 'Sacar la INE a los 17 años o por primera vez: requisitos y fechas para votar en 2027',
     lead: 'Si cumples 18 años antes de la elección del 6 de junio de 2027 o ese mismo día, puedes tramitar tu primera credencial para votar desde ahora, aunque hoy tengas 17. El plazo cierra el 25 de enero de 2027. Aquí están las fechas, los cuatro documentos, el paso a paso y el error que deja a mucha gente sin votar, con lo que dicen el INE y la ley electoral.',
     secciones: [
       { h2: '¿Te toca? Las fechas que importan', html: p('El Consejo General del INE aprobó en septiembre de 2026 el acuerdo INE/CG519/2026, con el calendario del padrón para las elecciones federales y locales de 2027. Para quien saca su credencial por primera vez, estas son las fechas:')
@@ -1283,8 +1271,8 @@ export const ARTICULOS_CAMINO = [
   // El saldo del ejemplo es inventado; las comisiones son las de CONSAR para 2026.
   {
     slug: S.afore, llamado: 'claraAfore', actualizado: '2026-11-21', actualizadoTxt: 'noviembre de 2026',
-    titulo: 'Afore: cómo saber en cuál estás y cómo registrarte',
-    descripcion: 'Cómo saber en qué Afore estás con tu NSS o CURP, qué es una cuenta asignada, cómo registrarte gratis, cómo elegir y cuándo puedes cambiarte.',
+    titulo: 'En qué Afore estoy: cómo saberlo gratis y registrarte',
+    descripcion: 'Tres formas gratis de saber en qué Afore estás, qué significa que tu cuenta esté asignada, cómo registrarte, cómo elegir bien y cuándo puedes cambiarte.',
     h1: 'Afore: cómo saber en cuál estás, registrarte y elegir bien desde tu primer empleo',
     lead: 'Si ya trabajaste con alta en el IMSS, aunque haya sido un trabajo de temporada, tienes una cuenta para tu retiro en alguna Afore, la hayas elegido o no. Aquí está cómo saber en cuál está, qué significa que esté «asignada», cómo registrarte, cómo comparar y cuándo puedes cambiarte, con lo que dicen la Ley de los Sistemas de Ahorro para el Retiro y la CONSAR.',
     secciones: [
@@ -1466,7 +1454,7 @@ export const ARTICULOS_CAMINO = [
   // encontramos un comunicado federal de 2027), el registro de mujeres voluntarias en 2027, ni que el adiestramiento
   // en dos escalones de tres meses aplique en todo el país (solo lo dijo el representante de la 31 Zona Militar).
   {
-    slug: S.cartilla, llamado: 'tuEnVorkaCartilla', actualizado: '2026-12-21', actualizadoTxt: 'diciembre de 2026',
+    slug: S.cartilla, llamado: 'simuladoresEdad', actualizado: '2026-12-21', actualizadoTxt: 'diciembre de 2026',
     titulo: 'Cartilla militar 2027: requisitos, fechas y trámite',
     descripcion: '¿Naciste en 2009? Tu cartilla se tramita del 2 de enero al 15 de octubre de 2027 y es gratis. Qué documentos y fotos llevar, el sorteo y los remisos.',
     h1: 'Cartilla militar 2027: requisitos, fotos, fechas y qué pasa en el sorteo',
@@ -1685,7 +1673,7 @@ export const ARTICULOS_CAMINO = [
   // (15 de marzo, INE/CG519/2026). No afirmamos: que un banco u otra institución esté obligada a aceptarla, cuánto tarda en
   // estar lista la credencial ni si un módulo atiende sin cita.
   {
-    slug: S.renovarIne, llamado: 'tuEnVorkaRenovar', actualizado: '2026-12-21', actualizadoTxt: 'diciembre de 2026',
+    slug: S.renovarIne, llamado: 'claraRenovar', actualizado: '2026-12-21', actualizadoTxt: 'diciembre de 2026',
     titulo: 'Renovar INE 2026: requisitos y prórroga a junio de 2027',
     descripcion: 'El INE ya aprobó la prórroga: tu credencial 2026 vale hasta el 6 de junio de 2027. Renuévala gratis, con 3 documentos, a más tardar el 25 de enero.',
     h1: 'Renovar la INE que vence en 2026: requisitos, fechas y prórroga',
@@ -2534,7 +2522,7 @@ export const ARTICULOS_CAMINO = [
   // 800 2222 668 opción 4, de lunes a domingo de 8:00 a 20:00), y CONASAMA, Línea de la Vida. El inventario de
   // pendientes, las cuatro decisiones, el correo y los planes son consejo nuestro y se dicen así. Mariana es inventada.
   {
-    slug: S.estres, llamado: 'estudiarGuia', actualizado: '2026-12-16', actualizadoTxt: 'diciembre de 2026',
+    slug: S.estres, llamado: 'simuladoresPlan', actualizado: '2026-12-16', actualizadoTxt: 'diciembre de 2026',
     titulo: 'Cómo manejar el estrés académico: plan para esta semana',
     descripcion: 'Baja el estrés académico esta semana: ordena tus pendientes en 20 minutos, una técnica de 2 minutos de la OMS, qué decirle al profe y cuándo pedir ayuda.',
     h1: 'Cómo manejar el estrés académico: ordena tus pendientes, calma la tensión en 2 minutos y sabe cuándo pedir ayuda',
@@ -2663,7 +2651,7 @@ export const ARTICULOS_CAMINO = [
   // casi 800 personas; quienes dejaron el celular en otro cuarto rindieron significativamente mejor que quienes lo tenían
   // en el escritorio; no importó si estaba apagado ni boca abajo). Lo demás es consejo nuestro y la guía lo dice.
   {
-    slug: S.tiempo, llamado: 'tiempoEstudiar', actualizado: '2026-12-19', actualizadoTxt: 'diciembre de 2026',
+    slug: S.tiempo, llamado: 'simuladoresPlan', actualizado: '2026-12-19', actualizadoTxt: 'diciembre de 2026',
     titulo: 'Cómo organizar mi tiempo: horario semanal que sí se cumple',
     descripcion: 'Arma en 30 minutos un horario semanal para estudiar, trabajar y descansar: cuenta tus horas libres, prioriza tareas y deja de posponer.',
     h1: 'Cómo organizar mi tiempo para estudiar, trabajar y descansar: un horario semanal que sí se cumple',

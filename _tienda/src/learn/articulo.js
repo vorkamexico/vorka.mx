@@ -14,6 +14,7 @@ import { articuloEn, ogArticulo } from './datos.js';
 import { tarjetaArticulo } from './tarjetas.js';
 import { HERRAMIENTAS, RUTA_HERRAMIENTAS } from './herramientas.js';
 import { FLECHA } from '../marco.generado.js';
+import { cajaEnlaces } from './enlaces.js';
 
 // Herramientas gratis que van con el tema de la guía: dinero → calculadoras; negocio, web, apps y fiestas → imágenes y QR;
 // exámenes, becas y lo demás → documentos y trámites (reducir peso, foto, PDF)
@@ -39,7 +40,7 @@ export function compartir(h1, ruta, texto) {
  * Artículo de Learn.
  *  x: { slug, h1, lead, descripcion, secciones: [{ h2, html }], faq?: [{ p, r }], fuentes: [{ nombre, url }], publicado?, actualizado? }
  *  o: { ruta, titulo, lugares, kicker, imagen?, actual (clave de la sección), anuncios, actualizado, actualizadoTxt,
- *       notaFuentes (html), llamado (html del <aside class="lr-final">), compartirTexto, rel: [{ href, h1, descripcion }],
+ *       compra (html de la tarjeta del simulador; solo guías de examen), notaFuentes (html), llamado (html del <aside class="lr-final">), compartirTexto, rel: [{ href, h1, descripcion }],
  *       relTitulo, notaPie (html) }
  */
 export function paginaArticulo(x, o) {
@@ -62,6 +63,10 @@ export function paginaArticulo(x, o) {
   const conIntro = html => { const j = /^\s*<p[ >]/.test(html) ? html.indexOf('</p>') + 4 : html.length; return html.slice(0, j) + intro + html.slice(j); };
   const espacioTras = i => (i === mitad && i > 0 && i < n - 1 ? espacioAnuncio(anuncios, 'mitad') : '');
   const rel = o.rel || [];
+  // «También te sirve» (learn/enlaces.js): tras el segundo apartado, sin quedar pegada al anuncio de la mitad ni repetir
+  // guías que el texto o «Sigue leyendo» ya enlazan. La tarjeta del simulador va antes, al terminar el primer apartado.
+  const enTexto = [...x.secciones.map(y => y.html).join(' ').matchAll(/href="(\/learn\/[^"#?]+)/g)].map(m => m[1]);
+  const tambien = cajaEnlaces(x.slug, [...enTexto, ...rel.map(y => y.href)]), iTambien = mitad > 1 ? 1 : 0;
   const toc = [...x.secciones.map((y, i) => [ids[i], esc(y.h2)]), ...(x.faq?.length ? [['preguntas', 'Preguntas frecuentes']] : []), ['fuentes', 'Fuentes']];
   return paginaLearn({ titulo: o.titulo, ruta, descripcion: x.descripcion, imagen: og, imagenAlt: x.h1, ogTipo: 'article', actual: clave, anuncios, lectura: true,
     head: ld(datos),
@@ -76,7 +81,7 @@ export function paginaArticulo(x, o) {
   </div>
   ${indiceGuia(toc)}
   <article class="lr-art">
-    ${x.secciones.map((y, i) => `<h2 id="${ids[i]}">${esc(y.h2)}</h2>\n${i === 0 ? conIntro(y.html) : y.html}${espacioTras(i)}`).join('\n')}
+    ${x.secciones.map((y, i) => `<h2 id="${ids[i]}">${esc(y.h2)}</h2>\n${i === 0 ? conIntro(y.html) : y.html}${i === 0 ? o.compra || '' : ''}${i === iTambien ? tambien : ''}${espacioTras(i)}`).join('\n')}
     ${cajaHerramientas(clave)}
     ${x.faq?.length ? `<h2 id="preguntas">Preguntas frecuentes</h2><div class="t-faq">${x.faq.map(f => `<details><summary>${esc(f.p)}</summary><div>${esc(f.r)}</div></details>`).join('')}</div>` : ''}
     <h2 id="fuentes">Fuentes</h2>
