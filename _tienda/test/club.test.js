@@ -27,7 +27,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('Club Negocio Lleno', () => {
   it('la página vende el club a $99 al mes con el formulario arriba, sin "agencia" ni llamadas; oculto del catálogo y en el sitemap de Learn', async () => {
     const h = await (await pedir('/learn/club/')).text();
-    for (const x of ['Club Negocio Lleno', '$99', 'Precio de fundador', 'id="form-club"', 'Ordena', 'Atrae', 'Vende', 'Que regresen', 'data-contar=', 'en la comunidad', 'Apple Pay']) expect(h).toContain(x);
+    for (const x of ['Club Negocio Lleno', '$99', 'Precio de fundador', 'id="form-club"', 'Ordena', 'Atrae', 'Vende', 'Que regresen', 'Apple Pay']) expect(h).toContain(x);
     expect(h.indexOf('id="form-club"')).toBeLessThan(h.indexOf('id="como-funciona"'));
     for (const m of MISIONES) expect(h).toContain(esc(m.titulo));   // las 12 misiones a la vista (y para Google)
     for (const x of ['"@type":"Course"', '"@type":"FAQPage"', '"@type":"BreadcrumbList"', 'Así es</span> <b>una misión por dentro', '/learn/club/entrar/', '/learn/negocio/']) expect(h).toContain(x);
@@ -39,6 +39,7 @@ describe('Club Negocio Lleno', () => {
     for (const x of ['104.9', '84.6 %', '95.4 %', '1,444,950', '41.1 %', '20.2 %', 'ENDUTIH_25.pdf', 'CE2024_def.pdf', 'datos de ejemplo']) expect(h).toContain(x);
     for (const f of ['pendientes', 'ruta', 'numeros', 'tabla']) expect(h).toContain(`/assets/learn/club/${f}.webp`);
     for (const x of ['Entrar al club', 'Por ser', '50 % en Vende Pro', 'Tu negocio en la revista']) expect(h).toContain(x);
+    expect(h).not.toMatch(/data-contar=|en la comunidad<|están en la comunidad/);   // con pocos miembros no se muestra el contador
     const cuerpo = h.slice(h.indexOf('<section class="cl-hero"'), h.indexOf('<footer'));   // lo propio del club, sin el marco del sitio
     expect(cuerpo).not.toMatch(/tel:|Llamar|agencia|consultora|«|»/i);
     expect((await pedir('/learn/club')).status).toBe(301);

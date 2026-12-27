@@ -31,6 +31,8 @@ export async function miembrosClub(env) {
 export async function apiMiembrosClub(env) {
   return new Response(JSON.stringify({ miembros: await miembrosClub(env) }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=600' } });
 }
+// En la página del club el número se muestra hasta que anime a entrar; con menos miembros, no sale
+export const CONTADOR_DESDE = 25;
 const frasesMiembros = n => n === 1 ? 'persona ya está en la comunidad' : 'personas ya están en la comunidad';
 
 // Liga del grupo de WhatsApp del club; mientras no exista, el botón le escribe a Vorka para pedirla
@@ -185,7 +187,7 @@ export async function paginaClub(env, req, url) {
     <h1 class="cl-h1"><span>Más clientes para tu negocio,</span> <b>desde tu <em>WhatsApp</em></b></h1>
     <p class="cl-lead">La comunidad de Vorka para dueñas y dueños de negocio pequeño. Cada semana una misión con su plantilla para que te encuentren en Google Maps, te escriban, te compren y regresen, con la IA de tu lado y un grupo que también está creciendo.</p>
     <ul class="cl-incluye">${INCLUYE.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
-    <p class="cl-cuantos"><span class="cl-vivo" aria-hidden="true"></span><b data-contar="${n}">${n}</b> ${frasesMiembros(n)}</p>
+    ${n >= CONTADOR_DESDE ? `<p class="cl-cuantos"><span class="cl-vivo" aria-hidden="true"></span><b data-contar="${n}">${n}</b> ${frasesMiembros(n)}</p>` : ''}
     <p class="cl-miembro">¿Ya eres miembro? <a href="${RUTA_CLUB}entrar/">Entra a tu ruta</a></p>
   </div>
 ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes` : '', href: '#comprar', boton: 'Unirme' })}
@@ -220,13 +222,13 @@ ${barraCompra({ titulo: 'Club Negocio Lleno', detalle: p ? `${precio(p)} al mes`
 <section class="cl-sec cl-cel" id="en-tu-celular" aria-labelledby="cel-t"><div class="marco">
   <h2 class="cl-h2" id="cel-t"><span>Tu app del club,</span> <b>en tu celular</b></h2>
   <p class="cl-intro">Entras con tu correo y un código, y la instalas como cualquier app. Cada lunes te avisa tu misión. Así se ve por dentro.</p>
-  <div class="cl-cels">${CAPTURAS.map(([f, t, d]) => `<figure><div class="cl-tel"><img src="/assets/learn/club/${f}.webp?v=2" width="780" height="1600" alt="${esc(`${t} en el Club Negocio Lleno: ${d}`)}" loading="lazy" decoding="async"></div><figcaption><b>${esc(t)}</b>${esc(d)}</figcaption></figure>`).join('')}</div>
+  <div class="cl-cels">${CAPTURAS.map(([f, t, d]) => `<figure><div class="cl-tel"><img src="/assets/learn/club/${f}.webp?v=3" width="780" height="1600" alt="${esc(`${t} en el Club Negocio Lleno: ${d}`)}" loading="lazy" decoding="async"></div><figcaption><b>${esc(t)}</b>${esc(d)}</figcaption></figure>`).join('')}</div>
   <p class="cl-fuentes">Capturas de la app del club con datos de ejemplo.</p>
 </div></section>
 
 <section class="cl-sec cl-comu" id="comunidad" aria-labelledby="comu-t"><div class="marco">
   <h2 class="cl-h2" id="comu-t"><span>Por ser</span> <b>del club</b></h2>
-  <p class="cl-intro">No es un curso que compras y se queda guardado. Es la comunidad de Vorka para negocios pequeños, con beneficios que solo tienen los miembros. Hoy <b data-contar="${n}">${n}</b> ${frasesMiembros(n)}.</p>
+  <p class="cl-intro">No es un curso que compras y se queda guardado. Es la comunidad de Vorka para negocios pequeños, con beneficios que solo tienen los miembros.${n >= CONTADOR_DESDE ? ` Hoy <b data-contar="${n}">${n}</b> ${frasesMiembros(n)}.` : ''}</p>
   <div class="cl-benef">${BENEFICIOS.map(([t, d], i) => `<div><span class="cl-benef-i">${ICONOS_B[i]}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
   <h3 class="cl-desc-t" id="descuentos">Tus descuentos de miembro</h3>
   <div class="cl-desc">${DESCUENTOS_CLUB.map(d => `<div><b class="cl-desc-p">${esc(d.pct)}</b><h4>${esc(d.titulo)}</h4><p>${esc(d.texto)}</p></div>`).join('')}</div>
