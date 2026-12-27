@@ -310,13 +310,18 @@ const F = {
   imssSemanasTramite: { nombre: 'IMSS: Constancia de semanas cotizadas en el IMSS (IMSS-02-025, modalidad A), requisitos en línea y en ventanilla', url: 'https://www.imss.gob.mx/tramites/imss02025a' },
   imssAclaracion: { nombre: 'IMSS: Constancia de aclaración de semanas cotizadas en el IMSS (IMSS-02-025, modalidad C)', url: 'https://www.imss.gob.mx/node/1476' },
   lssSemanas: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículos 15, 97, 102, 109, 151, 154, 162, 191 y 198, y artículo cuarto transitorio del decreto DOF 16-12-2020), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
+  // Constancia de situación fiscal (revisadas el 27 de diciembre de 2026)
+  satCsf2026: { nombre: 'SAT: Obtén tu Constancia de Situación Fiscal en línea o presencial (gob.mx, 5 de noviembre de 2026)', url: 'https://www.gob.mx/sat/articulos/obten-tu-constancia-de-situacion-fiscal-en-linea-o-presencial?idiom=es' },
+  satCsfFicha: { nombre: 'SAT: ficha del trámite SAT-2025-271-051-A, Constancia de situación fiscal con Cédula de Identificación Fiscal (Catálogo Nacional de Trámites, actualizada el 23 de diciembre de 2026)', url: 'https://www.gob.mx/public/tramites/detalleTramite.xhtml?homoclave=SAT-2025-271-051-A' },
+  satCsfGratis: { nombre: 'SAT: Comunicado 022-2025, Constancia de Situación Fiscal, trámite gratuito que se expide fácilmente (8 de mayo de 2025)', url: 'https://www.gob.mx/sat/prensa/constancia-de-situacion-fiscal-tramite-gratuito-que-se-expide-facilmente-022-2025' },
+  satContrasena: { nombre: 'SAT: Lo que debes saber de la contraseña (ficha 7/CFF, en línea, presencial o por SAT ID)', url: 'https://www.gob.mx/cms/uploads/attachment/file/850665/Dato-8_Contrase_a.pdf' },
   // Carta de presentación para empleo (revisadas el 27 de diciembre de 2026)
   uvCartaPresentacion: { nombre: 'Universidad Veracruzana, Bolsa de Trabajo: Cómo escribir una excelente carta de presentación', url: 'https://www.uv.mx/bolsadetrabajo/files/2012/12/Como-escribir-carta-presentacion.pdf' },
   fadPracticas: { nombre: 'Facultad de Artes y Diseño, UNAM: Requisitos para solicitar carta de presentación para realizar prácticas profesionales', url: 'https://fad.unam.mx/wp-content/uploads/2021/02/carta-presentacion-pp.pdf' },
   lftPresentacion: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículo 133, fracciones I y III), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', presentacion: 'carta-de-presentacion-para-empleo' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -3872,7 +3877,126 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.imssSemanas, F.imssSemanasTramite, F.imssSemanasPrensa, F.imssAclaracion, F.lssSemanas],
     relacionadas: [S.papeles, S.afore, S.renuncia],
   },
-  // =============== 35. Carta de presentación para empleo (Tú en Vorka) ===============
+  // =============== 35. Constancia de situación fiscal (siguiente paso: organizar tu primer sueldo con Clara) ===============
+  // Revisada el 27 de diciembre de 2026 contra: SAT, «Obtén tu Constancia de Situación Fiscal en línea o presencial»
+  // (gob.mx, 5 de noviembre de 2026: siete vías; Portal y Mi espacio SAT con RFC a 13 posiciones y contraseña o e.firma;
+  // SAT Móvil con contraseña; SAT ID con RFC, correo personal, código, foto de la identificación por ambos lados, video
+  // diciendo una frase y firma parecida a la de la identificación, respuesta en máximo cinco días hábiles y PDF al correo;
+  // Oficina Virtual con cita en «Entrega de constancias» e identificación en PDF; oficinas y Oficina Móvil sin cita, con
+  // identificación oficial vigente en original, constancia impresa); SAT, ficha SAT-2025-271-051-A del Catálogo Nacional
+  // de Trámites (actualizada el 23 de diciembre de 2026: por SAT ID, persona física mayor de edad y de nacionalidad
+  // mexicana, con captura de la credencial para votar vigente, que se valida en listanominal.ine.mx; documentos legibles;
+  // gratuito; tiempo de respuesta de 5 días hábiles); SAT, comunicado 022-2025 (qué datos trae: CIF con QR, RFC, CURP,
+  // nombre, lugar y fecha de emisión, domicilio, régimen y obligaciones; 161 oficinas; sin cita; no es obligatorio darla
+  // para pedir facturas o recibos de nómina; todos los trámites son gratuitos); SAT, ficha 7/CFF de la contraseña (se
+  // tramita en línea, en oficina o por SAT ID; RFC activo, identificación vigente y correo; 8 caracteres), y Código Fiscal
+  // de la Federación, artículo 27. La tabla para decidir, la lista de revisión, los errores, el mensaje y el ejemplo de Luis
+  // son nuestros y la guía lo dice. No caduca por año: revisar si el SAT cambia vías o requisitos (próxima revisión: junio de 2027).
+  {
+    slug: S.csf, llamado: 'claraSueldo', actualizado: '2026-12-27', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Constancia de situación fiscal sin contraseña, paso a paso',
+    descripcion: 'Saca gratis tu constancia de situación fiscal sin contraseña ni e.firma (SAT ID u oficina sin cita) o en 2 minutos con contraseña. Qué revisar y errores.',
+    h1: 'Constancia de situación fiscal: cómo sacarla sin contraseña ni e.firma (y en 2 minutos si ya tienes contraseña)',
+    lead: 'Si no tienes contraseña del SAT ni e.firma, tienes dos caminos gratis: pedir tu constancia en <b>SAT ID</b> con tu RFC, un correo y tu INE (te llega al correo en <b>máximo cinco días hábiles</b>), o ir a una oficina del SAT <b>sin cita</b> y salir con ella impresa. Si ya tienes contraseña, la descargas al momento desde el portal o la app SAT Móvil. Abajo está cuál te conviene según para cuándo la necesitas, los pasos y por qué rechazan las solicitudes.',
+    secciones: [
+      { h2: '¿Cómo sacar la constancia de situación fiscal?', html: caja('Lo esencial', ul([
+          'Es <b>gratis</b> por cualquier vía. Si alguien te cobra por «sacártela», no le des tus datos (SAT).',
+          '<b>Sin contraseña ni e.firma:</b> SAT ID (en línea, hasta 5 días hábiles), Oficina Virtual (videollamada con cita) u oficina del SAT y Oficina Móvil (sin cita).',
+          '<b>Con contraseña:</b> en el portal del SAT o en SAT Móvil, y la tienes en un par de minutos.',
+          'Necesitas tu <b>RFC a 13 posiciones</b>. Si nunca te inscribiste al RFC, eso va primero.',
+        ]))
+        + p('El SAT da siete formas de obtenerla. Esto es lo que pide cada una:')
+        + tabla(['Vía', 'Qué necesitas', 'Cuándo la tienes'], [
+          ['Portal del SAT', 'RFC y contraseña, o e.firma', 'Al momento: la generas y la descargas'],
+          ['Mi espacio SAT', 'RFC y contraseña', 'Al momento: se descarga sola'],
+          ['App SAT Móvil', 'RFC y contraseña', 'Al momento, en «Mi RFC» › «Constancia»'],
+          ['SAT ID', 'RFC, correo personal, celular y tu INE vigente', 'En <b>máximo cinco días hábiles</b>, en PDF a tu correo'],
+          ['Oficina Virtual', 'Cita y tu identificación en PDF', 'Al terminar la videollamada, en PDF a tu correo'],
+          ['Oficina del SAT', 'Identificación oficial vigente en original; <b>sin cita</b>', 'Ese mismo día, impresa'],
+          ['Oficina Móvil', 'Identificación oficial vigente; <b>sin cita</b>', 'En la unidad móvil; antes revisa en el portal del SAT si está en tu municipio'],
+        ], 'Fuentes: SAT, «Obtén tu Constancia de Situación Fiscal en línea o presencial» (5 de noviembre de 2026) y ficha SAT-2025-271-051-A (23 de diciembre de 2026).')
+        + p('La constancia trae tu cédula de identificación fiscal con <b>código QR</b>, tu RFC, tu CURP, tu nombre, tu domicilio fiscal, tu régimen y tus obligaciones, además del lugar y la <b>fecha de emisión</b> (comunicado 022-2025 del SAT).') },
+
+      { h2: '¿Cómo sacar la constancia de situación fiscal sin contraseña ni e.firma?', html: p('La vía en línea es <b>SAT ID</b> (satid.sat.gob.mx), desde la compu o el celular. Antes de empezar, ten a la mano tu RFC a 13 posiciones, un correo que sea solo tuyo, tu celular y tu credencial para votar.')
+        + ol([
+          ['Entra a SAT ID', 'Abre satid.sat.gob.mx, elige «Constancia de Situación Fiscal con CIF» y acepta los términos y el aviso de privacidad.'],
+          ['Escribe tu RFC y tu correo', 'El RFC completo, de 13 posiciones, y un correo <b>personal</b>. Si quieres que te la manden cada cierto tiempo, marca la casilla para recibirla de forma periódica.'],
+          ['Confirma el código', 'Te llega un código a tu correo; cópialo en la pantalla. Si no lo ves, revisa spam.'],
+          ['Toma la foto de tu INE', 'Por ambos lados, con buena luz y sin reflejos. La ficha del trámite pide que se lea bien.'],
+          ['Graba el video', 'Enfoca tu cara, muestra los dos lados de tu identificación y di la frase que te aparece.'],
+          ['Firma la solicitud', 'En la pantalla, lo más parecido posible a la firma de tu INE.'],
+          ['Espera el correo', 'El SAT revisa y responde en <b>máximo cinco días hábiles</b>. Si te aprueban, te llega el PDF; si te rechazan, empieza otra vez corrigiendo lo que te digan.'],
+        ])
+        + caja('Antes de empezar, revisa esto', ul([
+          'Por SAT ID el trámite es para <b>personas mayores de edad y de nacionalidad mexicana</b>, con la credencial para votar <b>vigente</b> (ficha SAT-2025-271-051-A).',
+          'Comprueba que tu INE sigue vigente en listanominal.ine.mx, como indica la ficha. Si ya venció, aquí está ' + a(r(S.renovarIne), 'cómo renovar tu INE') + '.',
+          'Si tienes una discapacidad que te impide hacer los pasos, otra persona te puede ayudar: tiene que salir contigo en el video y decir por qué te ayuda (SAT).',
+        ]))
+        + p('<b>Sin internet o con prisa:</b> ve a cualquier oficina del SAT con tu identificación oficial vigente en original. No necesitas cita y te la dan impresa. El SAT tiene <b>161 oficinas</b> en el país, y la Oficina Móvil recorre municipios: en el portal del SAT puedes ver si está en el tuyo.') },
+
+      { h2: '¿Cuál me conviene? Depende de para cuándo la necesitas', html: tabla(['Tu situación', 'Lo que te conviene', 'Por qué'], [
+          ['Ya tienes contraseña', 'Portal del SAT o SAT Móvil', 'La descargas al momento.'],
+          ['No tienes contraseña y la necesitas <b>hoy o mañana</b>', 'Oficina del SAT u Oficina Móvil, sin cita', 'SAT ID puede tardar hasta cinco días hábiles.'],
+          ['No tienes contraseña y puedes esperar una semana', 'SAT ID', 'No sales de tu casa.'],
+          ['Tu INE está vencida o no tienes INE', 'Oficina del SAT con otra identificación oficial vigente, u Oficina Virtual', 'Por SAT ID la ficha pide la credencial para votar vigente.'],
+          ['Te la van a pedir seguido (trabajo, renta, becas)', 'Saca también tu <b>contraseña</b>', 'La próxima vez la bajas desde el celular en dos minutos.'],
+        ], 'Tabla propia de Vorka Learn con los requisitos y tiempos que publica el SAT.')
+        + ejemplo('Luis tiene 19 años. El viernes le dicen que el lunes entra a trabajar a una cafetería y que lleve su constancia de situación fiscal. No tiene contraseña del SAT ni e.firma.',
+          ol([
+            ['Viernes en la noche', 'Revisa que su INE esté vigente en listanominal.ine.mx y busca la oficina del SAT más cercana.'],
+            ['Lunes temprano', 'Como SAT ID podría tardar hasta cinco días hábiles, va a la oficina sin cita con su INE original y sale con la constancia impresa.'],
+            ['Ese mismo día', 'Le manda a Recursos Humanos una foto clara y guarda el PDF o la foto en su carpeta de papeles.'],
+            ['Esa semana', 'Saca su contraseña del SAT para no volver a hacer fila la próxima vez.'],
+          ])
+          + p('Si la cafetería le hubiera dado una semana de plazo, Luis la habría pedido por SAT ID desde su celular.'))
+        + nota('Consejo nuestro: si de plano no llegas a tiempo, avisa antes. El SAT aclara que <b>no es obligatorio entregar la constancia</b> para que te hagan tus recibos de nómina (comunicado 022-2025).') },
+
+      { h2: '¿Cómo sacar la constancia de situación fiscal con contraseña?', html: ol([
+          ['En el portal del SAT', 'Entra a sat.gob.mx, da clic en el búho de la derecha, elige «Constancia de Situación Fiscal» y luego «Obtén la Constancia». Inicia sesión con tu RFC y tu contraseña o e.firma, y da clic en «Generar Constancia». Guárdala y cierra sesión.'],
+          ['En Mi espacio SAT', 'Desde el portal, entra a «Mi espacio SAT» con tu RFC y tu contraseña y da clic en «Constancia de Situación Fiscal»: se descarga sola.'],
+          ['En SAT Móvil', 'Descarga la app (Android o iOS), entra con tu RFC y tu contraseña, y en «Mi RFC» toca «Constancia». La puedes guardar o compartir desde ahí.'],
+        ])
+        + p('<b>¿No tienes contraseña?</b> El SAT indica que se tramita en línea, en una oficina o por SAT ID. Necesitas estar inscrito y activo en el RFC, una identificación oficial vigente y un correo; la contraseña lleva <b>8 caracteres</b> entre letras y números.') },
+
+      { h2: '¿Cómo sacar la constancia de situación fiscal por primera vez?', html: p('Si nunca te inscribiste al RFC, no tienes constancia que descargar: primero te tienes que inscribir. Para una persona con CURP, la inscripción se hace en línea y es gratis; te explicamos los pasos en ' + a(r(S.papeles), 'los papeles para tu primer empleo') + '.')
+        + p('Si vas a vender o a trabajar por tu cuenta, tu inscripción es distinta a la de un empleado: aquí está ' + a('/learn/negocio/como-darse-de-alta-en-el-sat-por-primera-vez/', 'cómo darte de alta en el SAT por primera vez') + '.')
+        + p('Si te inscribiste hace tiempo «sin actividad económica» y ahora te van a contratar, el Código Fiscal (artículo 27) obliga a quien paga salarios a solicitar la inscripción de sus trabajadores. Pregúntale a Recursos Humanos cómo lo van a hacer antes de que te pidan otra constancia.') },
+
+      { h2: '¿Por qué rechazan la constancia de situación fiscal en SAT ID?', html: p('El SAT no publica una lista de motivos de rechazo, pero sí dice qué tiene que cumplir cada paso. Estos son los tropiezos que se evitan revisando eso:')
+        + tabla(['Error', 'Cómo evitarlo'], [
+          ['Usar el correo de alguien más (tu mamá, el ciber, tu trabajo)', 'El SAT pide un correo <b>personal</b>. Si no tienes uno, crea uno gratis antes de empezar.'],
+          ['Escribir el RFC de 10 caracteres', 'Va completo, con homoclave: <b>13 posiciones</b>.'],
+          ['INE vencida', 'Revísala en listanominal.ine.mx. Si venció, ve a una oficina del SAT con otra identificación vigente.'],
+          ['Foto borrosa, con reflejo o cortada', 'La ficha pide documentos legibles. Ponla sobre una mesa oscura, con luz de frente y sin flash.'],
+          ['Firma «rápida» que no se parece a la de tu INE', 'Firma despacio, igual que en tu credencial.'],
+          ['Leer mal la frase del video o salir sin cara', 'Graba en un lugar con luz y sin ruido, y muestra los dos lados de tu INE.'],
+        ], 'Tabla propia de Vorka Learn con los requisitos que publica el SAT.')
+        + p('Si te rechazan, el SAT indica que inicies de nuevo y corrijas lo que falló. Si vas contra el tiempo, ve a la oficina sin cita.') },
+
+      { h2: '¿Qué revisar en tu constancia y cuánto tiempo es válida?', html: caja('Lista para revisarla en 2 minutos', ul([
+          'Tu nombre y tu CURP están bien escritos.',
+          'El <b>código postal</b> de tu domicilio fiscal es el correcto.',
+          'Tu <b>régimen</b> es el que te piden (por ejemplo, el de sueldos y salarios si vas a trabajar en nómina).',
+          'La <b>fecha de emisión</b> es reciente.',
+          'El código QR se ve completo y nítido, sin cortes ni manchas.',
+        ]))
+        + nota('Lista propia de Vorka Learn, con base en los datos que el SAT dice que trae la constancia.')
+        + p('<b>¿Cuánto dura?</b> En las fuentes del SAT que revisamos no aparece una fecha de vencimiento. Lo que sí trae es la fecha de emisión. Consejo nuestro: como muchas empresas, escuelas y arrendadores piden una «reciente», pregunta de cuántos días la aceptan y, si dudas, saca una nueva. Es gratis.')
+        + caja('Mensaje para Recursos Humanos si tu régimen no es el que piden (cópialo y cambia lo que está entre corchetes)', p('Hola, [nombre]. Ya saqué mi constancia de situación fiscal con fecha del [fecha]. Aparece con el régimen [el que dice tu constancia] y entiendo que para la nómina necesitan el de sueldos y salarios. ¿Ustedes solicitan el cambio o me indican qué trámite hago? Mi RFC es [RFC]. Adjunto la constancia. Gracias.'))
+        + p('Consejo nuestro: mándalo por correo para que te quede con fecha; si no sabes cómo escribirlo formal, aquí está ' + a(r(S.correo), 'cómo escribir un correo formal') + '. Y si el portal donde la subes te pide un archivo más ligero, ' + a('/learn/herramientas/reducir-peso/', 'reduce el peso del PDF') + ' sin bajar la calidad.') },
+    ],
+    faq: [
+      { p: '¿Cómo saco mi constancia de situación fiscal sin contraseña ni e.firma?', r: 'En línea con SAT ID (satid.sat.gob.mx): RFC a 13 posiciones, correo personal, foto de tu INE vigente por ambos lados, un video corto y tu firma. El SAT responde en máximo cinco días hábiles y te manda el PDF al correo. Si la necesitas antes, ve a una oficina del SAT sin cita con tu identificación oficial vigente.' },
+      { p: '¿Cuánto tarda la constancia de situación fiscal por SAT ID?', r: 'Máximo cinco días hábiles, según el SAT. Si te la aprueban, llega en PDF al correo que registraste; si la rechazan, tienes que volver a iniciar el trámite.' },
+      { p: '¿Cuánto cuesta la constancia de situación fiscal?', r: 'Nada. Es gratuita por todas las vías: portal, SAT Móvil, SAT ID, Oficina Virtual, oficinas y Oficina Móvil. No le pagues a nadie por sacártela.' },
+      { p: '¿La constancia de situación fiscal y el RFC es lo mismo?', r: 'No. El RFC es tu clave en el Registro Federal de Contribuyentes. La constancia es el documento del SAT que muestra que estás inscrito: trae tu RFC, tu CURP, tu domicilio fiscal, tu régimen y un código QR.' },
+      { p: '¿Cuánto tiempo es válida la constancia de situación fiscal?', r: 'En las fuentes del SAT que revisamos no aparece una fecha de vencimiento; la constancia trae su fecha de emisión. Quien te la pide decide qué tan reciente la quiere. Como es gratis, saca una nueva si tienes duda.' },
+      { p: '¿Puedo sacar la constancia de situación fiscal solo con la CURP?', r: 'No. Todas las vías piden tu RFC o que te identifiques en persona. Si todavía no tienes RFC, con tu CURP te puedes inscribir en línea, y después ya puedes sacar la constancia.' },
+    ],
+    fuentes: [F.satCsf2026, F.satCsfFicha, F.satCsfGratis, F.satContrasena, F.cff],
+    relacionadas: [S.papeles, S.semanas, S.llave],
+  },
+  // =============== 36. Carta de presentación para empleo (Tú en Vorka) ===============
   // Revisada el 27 de diciembre de 2026 contra: Universidad Veracruzana, Bolsa de Trabajo, «Cómo escribir una excelente carta
   // de presentación» (tres partes; en el primer párrafo el puesto y cómo te enteraste; dirigirla a una persona con nombre;
   // un ejemplo de tu experiencia por cada requisito del anuncio; no más de una cuartilla y párrafos de dos a cuatro oraciones;

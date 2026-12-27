@@ -50,8 +50,8 @@ export const ENLACES = {
   // ---------- Elegir tu camino: trabajo ----------
   'carta-de-presentacion-para-empleo': ['como-hacer-tu-cv-sin-experiencia', 'entrevista-de-trabajo-sin-experiencia', 'como-escribir-un-correo-formal', 'papeles-para-tu-primer-empleo', 'jovenes-construyendo-el-futuro', 'salario-minimo'],
   'como-hacer-tu-cv-sin-experiencia': ['carta-de-presentacion-para-empleo', 'entrevista-de-trabajo-sin-experiencia', 'como-escribir-un-correo-formal', 'papeles-para-tu-primer-empleo', 'jovenes-construyendo-el-futuro'],
-  'papeles-para-tu-primer-empleo': ['cartilla-servicio-militar', 'afore-como-saber-en-cual-estas', 'cuanto-me-descuentan-de-isr', 'primera-credencial-ine', 'entrevista-de-trabajo-sin-experiencia'],
-  'jovenes-construyendo-el-futuro': ['cartilla-servicio-militar', 'llave-mx-como-crearla', 'papeles-para-tu-primer-empleo', 'entrevista-de-trabajo-sin-experiencia', 'salario-minimo'],
+  'papeles-para-tu-primer-empleo': ['constancia-de-situacion-fiscal', 'cartilla-servicio-militar', 'afore-como-saber-en-cual-estas', 'cuanto-me-descuentan-de-isr', 'primera-credencial-ine', 'entrevista-de-trabajo-sin-experiencia'],
+  'jovenes-construyendo-el-futuro': ['constancia-de-situacion-fiscal', 'cartilla-servicio-militar', 'llave-mx-como-crearla', 'papeles-para-tu-primer-empleo', 'entrevista-de-trabajo-sin-experiencia', 'salario-minimo'],
   'entrevista-de-trabajo-sin-experiencia': ['carta-de-presentacion-para-empleo', 'como-hablar-en-publico-sin-nervios', 'como-escribir-un-correo-formal', 'salario-minimo', 'como-pedir-aumento-de-sueldo'],
   'como-escribir-un-correo-formal': ['carta-de-presentacion-para-empleo', 'como-hacer-tu-cv-sin-experiencia', 'carta-de-renuncia-voluntaria', 'como-pedir-aumento-de-sueldo', 'como-hacer-una-carta-de-motivos-para-una-beca'],
   'jornada-laboral-40-horas': ['dias-festivos-oficiales', 'vacaciones-cuantos-dias-te-tocan', 'salario-minimo', 'cuanto-me-descuentan-de-isr'],
@@ -62,6 +62,7 @@ export const ENLACES = {
   'carta-de-renuncia-voluntaria': ['aguinaldo-cuanto-te-toca', 'semanas-cotizadas-imss', 'fondo-de-emergencia', 'afore-como-saber-en-cual-estas'],
   'afore-como-saber-en-cual-estas': ['semanas-cotizadas-imss', 'como-invertir-en-cetes', 'cuanto-me-descuentan-de-isr', 'fraude-por-whatsapp'],
   'semanas-cotizadas-imss': ['como-invertir-en-cetes', 'cuanto-me-descuentan-de-isr', 'llave-mx-como-crearla', 'seguro-imss-para-estudiantes'],
+  'constancia-de-situacion-fiscal': ['cuanto-me-descuentan-de-isr', 'jovenes-construyendo-el-futuro', 'afore-como-saber-en-cual-estas', 'fraude-por-whatsapp'],
   // ---------- Elegir tu camino: bienestar ----------
   'como-dormir-mejor': ['rutina-de-ejercicio-en-casa-para-principiantes', 'como-dejar-de-vapear', 'como-prepararte-para-la-paa', 'como-estudiar-para-un-examen'],
   'rutina-de-ejercicio-en-casa-para-principiantes': ['como-dejar-de-vapear', 'como-organizar-mi-tiempo', 'reto-de-ahorro-52-semanas', 'como-dormir-mejor'],
@@ -70,7 +71,7 @@ export const ENLACES = {
   'reto-de-ahorro-52-semanas': ['como-organizar-una-tanda', 'como-ahorrar-si-eres-joven', 'aguinaldo-cuanto-te-toca', 'como-salir-de-deudas'],
   'como-invertir-en-cetes': ['reto-de-ahorro-52-semanas', 'afore-como-saber-en-cual-estas', 'como-ahorrar-si-eres-joven', 'fraude-por-whatsapp'],
   'fondo-de-emergencia': ['como-invertir-en-cetes', 'reto-de-ahorro-52-semanas', 'carta-de-renuncia-voluntaria', 'como-organizar-una-tanda'],
-  'cuanto-me-descuentan-de-isr': ['como-pedir-aumento-de-sueldo', 'salario-minimo', 'semanas-cotizadas-imss', 'como-darse-de-alta-en-el-sat-por-primera-vez'],
+  'cuanto-me-descuentan-de-isr': ['constancia-de-situacion-fiscal', 'como-pedir-aumento-de-sueldo', 'salario-minimo', 'semanas-cotizadas-imss', 'como-darse-de-alta-en-el-sat-por-primera-vez'],
   'como-saber-si-estoy-en-buro-de-credito': ['buen-fin-como-comprar-sin-endeudarte', 'como-hacer-un-presupuesto-personal', 'como-prestar-dinero-a-un-familiar-o-amigo', 'fondo-de-emergencia', 'renovar-ine-2026'],
   'fraude-por-whatsapp': ['como-saber-si-estoy-en-buro-de-credito', 'como-organizar-una-tanda', 'llave-mx-como-crearla', 'como-rentar-un-departamento'],
   'como-funciona-una-tarjeta-de-credito': ['buen-fin-como-comprar-sin-endeudarte', 'como-saber-si-estoy-en-buro-de-credito', 'como-hacer-un-presupuesto-personal', 'fondo-de-emergencia'],
@@ -86,7 +87,7 @@ export const ENLACES = {
   'como-dejar-de-perder-citas': ['como-hacer-una-pagina-web', 'como-darse-de-alta-en-el-sat-por-primera-vez', 'como-organizar-mi-tiempo', 'fraude-por-whatsapp'],
   'como-vender-por-catalogo': ['como-darse-de-alta-en-el-sat-por-primera-vez', 'como-prestar-dinero-a-un-familiar-o-amigo', 'como-organizar-una-tanda', 'como-hacer-una-pagina-web'],
   'como-organizar-un-evento-y-cobrar-entradas': ['invitacion-para-posada-navidena', 'como-hacer-invitaciones-digitales', 'como-darse-de-alta-en-el-sat-por-primera-vez', 'como-hacer-una-pagina-web'],
-  'como-darse-de-alta-en-el-sat-por-primera-vez': ['cuanto-me-descuentan-de-isr', 'como-hacer-que-tus-clientes-regresen', 'como-hacer-una-pagina-web', 'curp-biometrica'],
+  'como-darse-de-alta-en-el-sat-por-primera-vez': ['constancia-de-situacion-fiscal', 'cuanto-me-descuentan-de-isr', 'como-hacer-que-tus-clientes-regresen', 'como-hacer-una-pagina-web', 'curp-biometrica'],
   // ---------- Crea tu app ----------
   'que-es-un-saas-y-como-validar-tu-idea': ['como-programar-una-pagina-web', 'primeros-clientes-y-metricas-saas', 'como-darse-de-alta-en-el-sat-por-primera-vez', 'donde-vender-tu-app-o-producto-digital', 'lo-legal-y-fiscal-de-vender-una-app'],
   'como-construir-tu-primera-version': ['como-programar-una-pagina-web', 'que-es-un-saas-y-como-validar-tu-idea', 'como-publicar-en-app-store-y-google-play', 'donde-vender-tu-app-o-producto-digital'],
