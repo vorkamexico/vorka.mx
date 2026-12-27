@@ -4,7 +4,7 @@ export default {
   titulo: 'Agenda una cita como si fueras tu cliente.',
   texto: 'Reserva en la página de un consultorio de ejemplo y luego cambia a la vista del dueño: ahí aparece tu cita, lista para atenderla.',
   prueba: ['Elegir servicio, día y hora, con las horas ocupadas ya bloqueadas', 'Ver la confirmación que recibe tu cliente', 'Cambiar a «Tu día» y marcar quién vino o mandar un recordatorio'],
-  cta: 'Quiero mi Agenda · 7 días gratis',
+  cta: 'Quiero mi Agenda · 30 días gratis',
   css: `
 .ag-top{display:flex;gap:6px;padding:12px;background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
 .ag-top button{flex:1;min-height:42px;border:0;border-radius:12px;background:#F2F1F3;font-weight:650;font-size:14.5px;color:#5d5860;position:relative}

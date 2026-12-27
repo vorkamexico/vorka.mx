@@ -91,7 +91,7 @@ const esCupo = p => p.contenido?.acceso?.app === 'cupo';
 const AGENDA = {
   nombre: 'Agenda · Citas en línea',
   texto: 'Tu página de citas: tus clientes eligen servicio, profesional, día y hora, y su cita queda confirmada al instante. Recordatorios por correo y tu día en el celular.',
-  incluye: ['Prueba 7 días gratis, sin tarjeta', 'Confirmación al instante y recordatorios', 'Paquete con Vuelve, la tarjeta de lealtad'],
+  incluye: ['Prueba 30 días gratis, sin tarjeta', 'Confirmación al instante y recordatorios', 'Paquete con Vuelve, la tarjeta de lealtad'],
 };
 const esAgenda = p => p.contenido?.acceso?.app === 'agenda';
 // Negocio Completo (página + Agenda + Vuelve): se guarda como paquete Agenda + Vuelve, pero tiene su propia tarjeta y página

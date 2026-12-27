@@ -87,7 +87,7 @@ describe('ficha de Brillo', () => {
     const h = await (await pedir('/tienda/brillo/')).text();
     expect(h).toContain('<title>Brillo: control para estéticas y salones | Prueba 30 días gratis</title>');
     expect(h).toContain('<link rel="canonical" href="https://vorka.mx/tienda/brillo/">');
-    expect(h).toContain('<meta property="og:image" content="https://vorka.mx/assets/tienda/v3/brillo-og.jpg?v=20261216">');
+    expect(h).toContain('<meta property="og:image" content="https://vorka.mx/assets/tienda/v3/brillo-og.jpg?v=20261227">');
     const ld = JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
     const prod = ld.find(x => x['@type'] === 'Product');
     expect(prod.offers).toMatchObject({ '@type': 'AggregateOffer', priceCurrency: 'MXN', lowPrice: '349.00', highPrice: '9990.00', offerCount: 6 });

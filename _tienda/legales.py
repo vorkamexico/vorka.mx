@@ -341,7 +341,7 @@ MIGAS_VUELVE = '<a href="/tienda/">Tienda</a><span>/</span><a href="/tienda/vuel
 VUELVE = [
     ('quien', 'Quién presta el servicio', f'<p>Vuelve es una plataforma de tarjetas de lealtad digitales (sellos o puntos, recompensas, avisos a clientes y métricas) para negocios, desarrollada y prestada por {RESPONSABLE} (en adelante, “Vorka”), con domicilio en {DOMICILIO}. Contacto: <a href="mailto:hola@vorka.mx">hola@vorka.mx</a>.</p><p>Estas condiciones son el contrato entre Vorka y el negocio que usa Vuelve (“tú”). Al crear tu cuenta o suscribirte las aceptas, junto con los <a href="/legal/terminos/">términos de la tienda</a> y el <a href="/legal/vuelve/privacidad/">aviso de privacidad de Vuelve</a>.</p>'),
     ('prueba', 'Prueba gratis', li(
-        'Al crear tu cuenta tienes 7 días naturales con todas las funciones, sin dar una tarjeta. No se te cobra nada al terminar.',
+        'Al crear tu cuenta tienes 14 días naturales con todas las funciones, sin dar una tarjeta. No se te cobra nada al terminar.',
         'Si al terminar la prueba no te suscribes, tu programa queda en pausa: tus clientes conservan su tarjeta y su saldo, pero no se pueden sumar sellos ni salen avisos. Te suscribes cuando quieras y todo sigue donde lo dejaste.')),
     ('suscripcion', 'Suscripción, precio y renovación automática', li(
         'El plan es <b>mensual o anual</b>, en pesos mexicanos con IVA incluido, e incluye una sucursal. Cada sucursal adicional se suma a tu plan con el mismo periodo. El precio vigente se muestra en <a href="/tienda/vuelve/">vorka.mx/tienda/vuelve</a> antes de pagar.',
@@ -389,7 +389,7 @@ PRIVACIDAD_CLIENTES_AGENDA = 'https://agenda.vorka.mx/citas/privacidad-clientes'
 AGENDA = [
     ('quien', 'Quién presta el servicio', f'<p>Agenda es una plataforma de citas en línea (página de reservas, horarios de tu equipo, recordatorios y registro de tus clientes) para consultorios y negocios de servicios, desarrollada y prestada por {RESPONSABLE} (en adelante, “Vorka”), con domicilio en {DOMICILIO}. Contacto: <a href="mailto:hola@vorka.mx">hola@vorka.mx</a>.</p><p>Estas condiciones son el contrato entre Vorka y el negocio que usa Agenda (“tú”). Al crear tu cuenta o suscribirte las aceptas, junto con los <a href="/legal/terminos/">términos de la tienda</a> y el <a href="/legal/agenda/privacidad/">aviso de privacidad de Agenda</a>.</p>'),
     ('prueba', 'Prueba gratis', li(
-        'Al crear tu agenda tienes 7 días naturales con todas las funciones, sin dar una tarjeta. No se te cobra nada al terminar.',
+        'Al crear tu agenda tienes 30 días naturales con todas las funciones, sin dar una tarjeta. No se te cobra nada al terminar.',
         'Si al terminar la prueba no te suscribes, tu agenda queda en pausa: tu página dice que no recibe citas en línea, pero tus citas, tus clientes y tu configuración se quedan guardados. Te suscribes cuando quieras y todo sigue donde lo dejaste.')),
     ('suscripcion', 'Suscripción, precio y renovación automática', li(
         'El plan es <b>mensual o anual</b>, en pesos mexicanos con IVA incluido, e incluye un profesional (la persona que atiende las citas). Cada profesional adicional se suma a tu plan con el mismo periodo. El precio vigente se muestra en <a href="/tienda/agenda/">vorka.mx/tienda/agenda</a> antes de pagar.',

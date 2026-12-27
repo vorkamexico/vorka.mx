@@ -59,13 +59,13 @@ const S = { vuelve: 'como-hacer-que-tus-clientes-regresen', agenda: 'como-dejar-
 
 // Llamados finales: cada app descrita con lo que hace hoy su ficha en la tienda (y lo que no hace)
 const LLAMADO = {
-  vuelve: llamadoProducto({ etiqueta: 'Conoce Vuelve', producto: 'Vuelve', de: 'Tarjeta de lealtad digital · Vorka México', icono: 'estrella', chip: 'Prueba 7 días sin tarjeta',
+  vuelve: llamadoProducto({ etiqueta: 'Conoce Vuelve', producto: 'Vuelve', de: 'Tarjeta de lealtad digital · Vorka México', icono: 'estrella', chip: 'Prueba 14 días sin tarjeta',
     titulo: '¿Quieres tu tarjeta de sellos o puntos sin imprimir nada?',
     texto: 'Tus clientes escanean tu QR, dejan su nombre y su teléfono y guardan su tarjeta en el celular, sin descargar una app.',
     puntos: ['Se guarda en Apple Wallet, Google Wallet o en su navegador.', 'Tú eliges sellos o puntos y tus premios.', 'Felicitación de cumpleaños y «te extrañamos» en la tarjeta de su celular (y por correo, si te lo dieron).', 'Ves cuántos clientes regresaron.'],
     nota: 'No manda WhatsApp: los avisos llegan a la tarjeta del celular o por correo.',
     href: '/tienda/vuelve/', boton: 'Conoce Vuelve' }),
-  agenda: llamadoProducto({ etiqueta: 'Conoce Agenda', producto: 'Agenda', de: 'Citas en línea · Vorka México', icono: 'calendario', chip: 'Prueba 7 días sin tarjeta',
+  agenda: llamadoProducto({ etiqueta: 'Conoce Agenda', producto: 'Agenda', de: 'Citas en línea · Vorka México', icono: 'calendario', chip: 'Prueba 30 días sin tarjeta',
     titulo: '¿Quieres que tus clientes agenden solos?',
     texto: 'Tu página de citas: tus clientes eligen servicio, con quién, día y hora, sin crear cuenta.',
     puntos: ['Confirmación y recordatorios por correo 24 y 2 horas antes.', 'Cada cita tiene un botón que abre el WhatsApp ya escrito y lo mandas tú desde tu número.', 'Ves tu día y tu semana desde el celular.'],

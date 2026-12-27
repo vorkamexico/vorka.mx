@@ -21,7 +21,7 @@ export const MARCAS = {
   cupo: ['#8A2E4A', 'Brindi eventos', 'Tu evento o posada, con registro [y entrada con QR.]', ['**Gratis** hasta 30 personas', 'Cover **sin comisión**', 'Check-in con **QR**']],
   brillo: ['#B4235A', 'Brillo', 'Tu salón en orden, [aunque no estés.]', ['Registro en **segundos**', 'Corte de caja **diario**', 'Prueba **30 días** gratis']],
   agenda: ['#1F5A44', 'Agenda', 'Tus clientes reservan solos, [a cualquier hora.]', ['Confirmación **al instante**', 'Recordatorios **automáticos**', 'Prueba **30 días** gratis']],
-  vuelve: ['#141114', 'Vuelve', 'Que tus clientes [vuelvan solos.]', ['**Sin** descargar app', 'Avisos **automáticos**', 'Prueba **30 días** gratis']],
+  vuelve: ['#141114', 'Vuelve', 'Que tus clientes [vuelvan solos.]', ['**Sin** descargar app', 'Avisos **automáticos**', 'Prueba **14 días** gratis']],
   cuentas: ['#6B2A85', 'Cuentas', 'Lo que prestas, [claro y en orden.]', ['Intereses **claros**', '**PDF** y Excel', 'Prueba **30 días** gratis']],
   vende: ['#A8285F', 'Vende', 'Clientas, pedidos y cobros, [en orden.]', ['Ganancia **real**', '**WhatsApp** listo', '**Gratis** para empezar']],
   'ruta-de-impacto': ['#4338CA', 'Ruta de Impacto', 'Tu proyecto social, [de la idea a la comunidad.]', ['**6** niveles + final', '**Tutor** con pistas', 'Pago único · **1 año**']],

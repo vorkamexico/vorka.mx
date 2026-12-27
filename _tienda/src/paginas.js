@@ -188,7 +188,7 @@ const CSS_COMUNIDAD = `<style>.t-comunidad{padding:clamp(40px,6vw,72px) 0 clamp(
 .t-com-ig{border:1.5px solid var(--line-2,var(--line));color:var(--fg)}.t-com-ig:hover{border-color:var(--fg)}</style>`;
 // Versión de las imágenes para compartir (-og.jpg): al regenerarlas con portadas_v4.py se sube este número, así Facebook,
 // WhatsApp y LinkedIn ven una dirección nueva y vuelven a bajar la imagen en lugar de mostrar la vieja que tienen guardada.
-export const OG_V = '20261216';
+export const OG_V = '20261227';
 export const ogConVersion = u => /\/assets\/tienda\/v3\/[a-z0-9-]+-og\.jpg$/.test(u || '') ? `${u}?v=${OG_V}` : u;
 export function pagina({ titulo, navActual = '', descripcion = '', ruta, cuerpo, head = '', script = '', modulo = '', noindex = false, comunidad = null, status = 200, headers = {}, imagen, stripe = false, frames = [], whatsapp = false, navOscuro = false, entrar = null, whatsappTexto = '', ogTipo = 'website' }) {
   const n = nonce(), temporada = temporadaActual();

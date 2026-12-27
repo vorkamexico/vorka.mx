@@ -1,5 +1,5 @@
 // Agenda (citas en línea para consultorios y negocios de servicios; cuarta app de Diversificación de Vorka México).
-// /tienda/agenda/ → ficha comercial única: prueba de 7 días, plan mensual o anual por profesional, el paquete con Vuelve,
+// /tienda/agenda/ → ficha comercial única: prueba de 30 días, plan mensual o anual por profesional, el paquete con Vuelve,
 // comparación, preguntas y compra. Se cobra por suscripción (ver suscripciones.js). La app vive en agenda.vorka.mx (Vorka OS)
 // y la página de reservas de cada negocio en vorka.mx/citas/<negocio> (→ os /con/<negocio>, ver index.js › citasPublico).
 // Aquí solo se vende.
@@ -48,7 +48,7 @@ const GIROS = [
   ['fisio', 'Fisioterapia', 'Valoración, sesiones y masaje terapéutico con su descanso entre citas.'], ['barberia', 'Barberías', 'Corte, corte y barba, arreglo de barba: cada barbero con su horario.'],
   ['salon', 'Estéticas y salones', 'Corte, tinte, peinado y uñas, con la duración real de cada servicio.'], ['asesoria', 'Asesorías', 'Legal, contable o de negocio: primera asesoría y revisión de documentos.'],
 ];
-const faq = ({ dias = 7, precioProf = PRECIO_BASE } = {}) => [
+const faq = ({ dias = 30, precioProf = PRECIO_BASE } = {}) => [
   ['¿Puedo probar antes de pagar?', `Sí. Armas tu agenda en <a href="${APP}/">agenda.vorka.mx</a> en unos minutos y la usas completa ${dias} días, sin tarjeta. Si te sirve, te suscribes con el mismo correo y todo sigue igual; si no, no pasa nada.`],
   ['¿Mis clientes tienen que descargar una app o crear una cuenta?', 'No. Abren tu liga, eligen el servicio, con quién, el día y la hora, y dejan su nombre y su WhatsApp. El correo es opcional. Su cita queda confirmada al instante y les damos su liga para agregarla a su calendario, ver cómo llegar, cambiarla o cancelarla.'],
   ['¿Cómo les llegan los recordatorios?', 'Si dejaron su correo, les llega su confirmación y un recordatorio 24 horas y 2 horas antes. Además, en tu panel cada cita tiene el botón «Recordar por WhatsApp»: abre WhatsApp en tu celular con el mensaje ya escrito y lo mandas tú, desde tu número, sin costo por mensaje. Agenda todavía no manda mensajes de WhatsApp automáticos.'],
@@ -123,7 +123,7 @@ export async function paginaAgenda(env, req, url) {
   const FAQ = faq({ precioProf });
   const rs = planes.length ? await resenasDe(env, RUTA_AGENDA) : null;
   const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: 'Agenda · Citas en línea para consultorios y negocios de servicios', brand: { '@type': 'Brand', name: 'Agenda' },
-    description: 'Tu página de citas: tus clientes eligen servicio, profesional, día y hora, y su cita queda confirmada al instante. Recordatorios, cambios y cancelaciones solos. Prueba 7 días gratis.',
+    description: 'Tu página de citas: tus clientes eligen servicio, profesional, día y hora, y su cita queda confirmada al instante. Recordatorios, cambios y cancelaciones solos. Prueba 30 días gratis.',
     image: [OG_AGENDA], url: `https://vorka.mx${RUTA_AGENDA}`,
     ...(planes.length ? { offers: ofertas({ ruta: RUTA_AGENDA, centavos: planes.map(x => x.prod.precio_centavos),
       detalle: planes.map(x => ({ centavos: x.prod.precio_centavos, name: `${x.nombre} · plan ${x.periodo.toLowerCase()}` })) }), ...ldResenas(rs) } : {}) },
@@ -137,16 +137,16 @@ export async function paginaAgenda(env, req, url) {
       <ul>${lista.map(i => `<li>${CHECK}<span>${i}</span></li>`).join('')}</ul>
       <a class="ag-btn${rec ? '' : ' ghost oscuro'}" href="?plan=${(m || a).slug}#comprar" data-plan="${(m || a).slug}">Suscribirme</a></article>` : '';
   const res = pagina({ navActual: 'catalogo', entrar: { url: `${APP}/`, app: 'Agenda' },
-    titulo: 'Agenda: citas en línea para tu negocio | Prueba 7 días gratis', ruta: RUTA_AGENDA, imagen: OG_AGENDA,
-    descripcion: `Tu página de citas en línea: tus clientes reservan servicio, día y hora, y los recordatorios salen solos. $${precioProf} al mes por profesional. Prueba 7 días gratis.`,
+    titulo: 'Agenda: citas en línea para tu negocio | Prueba 30 días gratis', ruta: RUTA_AGENDA, imagen: OG_AGENDA,
+    descripcion: `Tu página de citas en línea: tus clientes reservan servicio, día y hora, y los recordatorios salen solos. $${precioProf} al mes por profesional. Prueba 30 días gratis.`,
     head: `<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
     headers: cookie ? { 'set-cookie': cookie } : {},
     script: SCRIPT,
     cuerpo: `<div class="ag">
 ${heroMarca('agenda', {
   apoyo: 'Tu página de citas en línea. Tus clientes eligen el servicio, con quién, el día y la hora, y su cita queda confirmada al instante. Tú ves tu día en el celular, marcas quién vino y los recordatorios salen solos.',
-  botones: `<a class="pm-btn" href="${esc(nuevo)}">Pruébala 7 días gratis ${FLECHA}</a><a class="pm-btn sec" href="#planes">Ver precios</a>`,
-  despues: `<p class="pm-precio"><b>${mensual ? precio(mensual.prod) : `$${precioProf}`}</b> al mes por profesional · prueba 7 días gratis, sin tarjeta</p><p class="t-ya">¿Ya tienes cuenta? <a href="${APP}/">Entra en agenda.vorka.mx</a></p>`,
+  botones: `<a class="pm-btn" href="${esc(nuevo)}">Pruébala 30 días gratis ${FLECHA}</a><a class="pm-btn sec" href="#planes">Ver precios</a>`,
+  despues: `<p class="pm-precio"><b>${mensual ? precio(mensual.prod) : `$${precioProf}`}</b> al mes por profesional · prueba 30 días gratis, sin tarjeta</p><p class="t-ya">¿Ya tienes cuenta? <a href="${APP}/">Entra en agenda.vorka.mx</a></p>`,
 })}
 ${indiceProducto('agenda', [['que-es', 'Qué es'], ['demo', 'Pruébala'], ['como', 'Cómo funciona'], ['incluye', 'Qué incluye'], ['compara', 'Compara'], ['planes', 'Precios'], ['ayuda', 'Preguntas']], `<a class="pm-btn" href="${esc(nuevo)}">Pruébala gratis</a>`)}
 ${seccionQueEs('agenda', { titulo: 'Tu página de citas, con tu logo y tu liga.',
@@ -206,11 +206,11 @@ ${seccionDemo('agenda', demoDe('agenda'))}
     <p>Marcas «vino» en Agenda y la visita se suma sola en la tarjeta de Vuelve de tu cliente, sin escanear nada. Al reservar, tu cliente puede pedir su tarjeta; a quien ya la tiene se le suma solo. <b>¿Te equivocaste?</b> Deshacer también quita el sello.</p></div>
 </div></section>
 
-${barraCompra({ titulo: 'Agenda', detalle: `${mensual ? precio(mensual.prod) : `$${precioProf}`} al mes por profesional · prueba 7 días gratis`, href: '#planes', boton: 'Ver planes' })}
+${barraCompra({ titulo: 'Agenda', detalle: `${mensual ? precio(mensual.prod) : `$${precioProf}`} al mes por profesional · prueba 30 días gratis`, href: '#planes', boton: 'Ver planes' })}
 <section class="ag-sec suave" id="planes"><div class="marco">
-  <div class="ag-cab"><span class="ag-et">Precios</span><h2>Pruébala 7 días. Después, pagas por profesional.</h2><p>En pesos mexicanos con IVA incluido. Sin comisiones por cita ni costo por mensaje. Cancela cuando quieras.</p></div>
+  <div class="ag-cab"><span class="ag-et">Precios</span><h2>Pruébala 30 días. Después, pagas por profesional.</h2><p>En pesos mexicanos con IVA incluido. Sin comisiones por cita ni costo por mensaje. Cancela cuando quieras.</p></div>
   <div class="ag-planes">
-    <article class="ag-plan"><h3>Prueba</h3><p class="ag-para">Todo Agenda, 7 días</p><p class="ag-precio"><b>$0</b></p>
+    <article class="ag-plan"><h3>Prueba</h3><p class="ag-para">Todo Agenda, 30 días</p><p class="ag-precio"><b>$0</b></p>
       <ul>${['Sin tarjeta', 'Todas las funciones', 'Hasta 3 profesionales para probar con tu equipo', 'Si decides seguir, todo se queda como lo dejaste'].map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul>
       <a class="ag-btn ghost oscuro" href="${esc(nuevo)}">Empezar gratis</a></article>
     ${plan(mensual, anual, { titulo: 'Agenda', para: '1 profesional incluido', rec: true,
@@ -221,7 +221,7 @@ ${barraCompra({ titulo: 'Agenda', detalle: `${mensual ? precio(mensual.prod) : `
   ${planes.length ? '' : `<p class="ag-nota" style="text-align:center">La suscripción abre muy pronto. Mientras, <a href="${esc(nuevo)}">empieza tu prueba gratis</a>.</p>`}
 </div></section>
 
-${planes.length ? seccionCompra({ titulo: 'Suscríbete a Agenda', intro: `¿Aún no la pruebas? <a href="${esc(nuevo)}">Empieza gratis 7 días</a>, sin tarjeta. Si ya la estás probando, suscríbete con el mismo correo y tu agenda sigue tal cual.`,
+${planes.length ? seccionCompra({ titulo: 'Suscríbete a Agenda', intro: `¿Aún no la pruebas? <a href="${esc(nuevo)}">Empieza gratis 30 días</a>, sin tarjeta. Si ya la estás probando, suscríbete con el mismo correo y tu agenda sigue tal cual.`,
   pasos: [['Eliges tu plan', 'Agenda o el paquete con Vuelve, mensual o anual, y cuántos profesionales atienden.'], ['Pagas con tarjeta', 'Se renueva solo; lo cancelas cuando quieras.'], ['Te llega tu acceso por correo', 'Con el mismo correo de tu prueba, todo sigue igual.']],
   garantias: ['Pago seguro con Stripe: nunca vemos tu tarjeta', 'Sin contratos ni permanencia', 'Soporte de personas por correo y WhatsApp'],
   form: `<form class="t-form t-compra" id="form-agenda" method="post" action="/api/checkout" novalidate${attrPlanesCarrito(planes.map(x => x.prod))}>
@@ -240,7 +240,7 @@ ${planes.length ? seccionCompra({ titulo: 'Suscríbete a Agenda', intro: `¿Aún
 
 ${seccionResenas(rs)}
 ${seccionFaq({ titulo: 'Antes de empezar', items: FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join(''), pie: '<p class="t-nota t-legal"><a href="/legal/agenda/">Condiciones de Agenda</a> · <a href="/legal/agenda/privacidad/">Aviso de privacidad</a> · <a href="https://agenda.vorka.mx/citas/privacidad-clientes">Privacidad para clientes de cada negocio</a> · Agenda · Powered by vorka.mx</p>' })}
-<section class="pm-sec ag-cierre" style="--pm:${colorDe('agenda')}"><div class="marco"><h2 class="pm-h2">Pruébala 7 días. Después, pagas por profesional.</h2><p>Sin tarjeta para probar. Si te sirve, te suscribes con el mismo correo y todo sigue igual.</p><div class="pm-ctas"><a class="pm-btn" href="${esc(nuevo)}">Pruébala 7 días gratis ${FLECHA}</a></div></div></section>
+<section class="pm-sec ag-cierre" style="--pm:${colorDe('agenda')}"><div class="marco"><h2 class="pm-h2">Pruébala 30 días. Después, pagas por profesional.</h2><p>Sin tarjeta para probar. Si te sirve, te suscribes con el mismo correo y todo sigue igual.</p><div class="pm-ctas"><a class="pm-btn" href="${esc(nuevo)}">Pruébala 30 días gratis ${FLECHA}</a></div></div></section>
 ${await masTienda(env, 'negocios')}
 </div>`,
   });

@@ -242,7 +242,7 @@ describe('páginas y ligas', () => {
     expect(h).toContain('<th scope="row">20 sucursales</th><td>$3,880 MXN<small>ahorras $300 MXN</small></td>');   // 399 + 9×199 + 10×169
     expect(h).not.toMatch(/class="vu-num"|class="vu-et"/);   // sin pasos numerados ni letreritos
     expect(h).toContain('Te lo dejamos listo'); expect(h).toContain('https://wa.me/528117804869?text=');
-    expect(h).toContain('Pruébalo 7 días gratis');
+    expect(h).toContain('Pruébalo 14 días gratis');
     conOS({ '/api/vuelve/publico/directorio': { total: 6, visible: true } });
     expect(await (await pedir('/tienda/vuelve/')).text()).toContain('href="/vuelve/negocios"');
   });
@@ -259,7 +259,7 @@ describe('páginas y ligas', () => {
     expect(h2).toContain('?invita=cafe-la-paloma&amp;o=tarjeta#/nuevo');
     // un negocio que no existe no da 30 días ni se presume
     const h3 = await (await pedir('/tienda/vuelve/?invita=no-existe')).text();
-    expect(h3).not.toContain('class="vu-reco"'); expect(h3).toContain('Pruébalo 7 días gratis'); expect(h3).not.toContain('invita=no-existe');
+    expect(h3).not.toContain('class="vu-reco"'); expect(h3).toContain('Pruébalo 14 días gratis'); expect(h3).not.toContain('invita=no-existe');
   });
   it('de dónde llega: utm_source o el sitio de donde viene', async () => {
     conOS();

@@ -4,7 +4,7 @@
 // La tarjeta de lealtad de Vuelve viene incluida pero va en segundo plano: la página vende el control de la academia.
 // Solo se anuncia lo que la app ya hace (src/vuelve/academia.js en Vorka OS). Aún NO hay credencial del alumno con QR ni pase
 // de lista escaneando: la ficha de la maqueta es la del alumno en la app (grupo, asistencia de 60 días y mensualidad). Se cobra como paquete 'academias-vuelve'
-// (ver PAQUETES en suscripciones.js): Vuelve lo ve como su suscripción y abre Mi academia. Prueba de 7 días sin tarjeta en la app.
+// (ver PAQUETES en suscripciones.js): Vuelve lo ve como su suscripción y abre Mi academia. Prueba de 14 días sin tarjeta en la app.
 // Vuelve no cobra a los alumnos ni mueve dinero: solo lleva el registro.
 import { attrPlanesCarrito } from './carrito.js';
 import { productoPorSlug, registrarAnalitica } from './modelo.js';
@@ -42,7 +42,7 @@ const PARA = [
 ];
 const INCLUYE = ['Grupos con horario, cupo y mensualidad; alumnos adultos o con su tutor', 'Pase de lista y asistencia de los últimos 60 días', 'Mensualidad por grupo y precios especiales o becas', 'Recordatorio de pago por WhatsApp listo para enviar', 'Tu logo en la app', 'Si quieres, tarjeta de lealtad para tus alumnos en Apple y Google Wallet', 'Soporte por WhatsApp, sin llamadas'];
 const FAQ = [
-  ['¿Puedo probarlo antes de pagar?', `Sí. Entra a <a href="${APP}">os.vorka.mx/vuelve</a> con tu correo, elige «Clases o escuela» como tipo de negocio y tienes 7 días con todo, sin tarjeta. Si te sirve, te suscribes aquí con el mismo correo y todo sigue tal cual.`],
+  ['¿Puedo probarlo antes de pagar?', `Sí. Entra a <a href="${APP}">os.vorka.mx/vuelve</a> con tu correo, elige «Clases o escuela» como tipo de negocio y tienes 14 días con todo, sin tarjeta. Si te sirve, te suscribes aquí con el mismo correo y todo sigue tal cual.`],
   ['¿Vuelve cobra las mensualidades por mí?', 'No. Tus alumnos te pagan directo a ti, en efectivo, por transferencia o con tarjeta, como siempre. La app solo lleva el registro de quién pagó y te ayuda a recordarle a quien falta, desde tu WhatsApp.'],
   ['¿Sirve para cualquier academia?', 'Para las que trabajan por grupos con horario y mensualidad: baile, idiomas, música, artes, deportes, regularización o natación. Si cobras por clase suelta, también puedes registrar cada pago con su monto.'],
   ['¿Quién ve los datos de mis alumnos?', 'Solo tú, con tu correo. Ni siquiera el equipo de Vorka los ve cuando te ayuda a configurar tu tarjeta. Los descargas o los das de baja cuando quieras.'],
@@ -93,7 +93,7 @@ export async function paginaAcademias(env, req, url) {
     <nav class="t-volver" aria-label="Ruta"><a href="/tienda/">Tienda</a> / Academias</nav>
     <h1 class="ac-h1">Tu academia en orden: <b>quién vino, quién pagó y quién sigue.</b></h1>
     <p class="t-lead">Para academias de danza, idiomas, deportes, música y escuelas chicas. Grupos con horario, pase de lista en un toque y mensualidades al día, en tu celular y con tu logo.</p>
-    <div class="ac-btns"><a class="btn acento" href="${APP}">Pruébalo 7 días gratis ${FLECHA}</a><a class="btn blanco" href="#precio">Ver precio</a></div>
+    <div class="ac-btns"><a class="btn acento" href="${APP}">Pruébalo 14 días gratis ${FLECHA}</a><a class="btn blanco" href="#precio">Ver precio</a></div>
     <p class="ac-mini">${desde ? `Desde ${desde} al mes · ` : ''}Sin tarjeta para probar · Soporte por WhatsApp</p>
   </div>${VISTA}
 </div></section>
@@ -122,7 +122,7 @@ export async function paginaAcademias(env, req, url) {
       <article class="ac-plan">
         <h3>Los dos planes incluyen</h3>
         <ul>${INCLUYE.map(i => `<li>${CHECK}<span>${esc(i)}</span></li>`).join('')}</ul>
-        <a class="btn acento ac-ancho" href="${APP}">Empieza tus 7 días gratis ${FLECHA}</a>
+        <a class="btn acento ac-ancho" href="${APP}">Empieza tus 14 días gratis ${FLECHA}</a>
         <p class="ac-nota">${planes.length ? 'Sin tarjeta. Si decides seguir, todo lo que capturaste se queda.' : `Muy pronto. Mientras, <a href="${APP}">pruébalo gratis</a> o <a href="${WA}" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.`}</p>
       </article>
     </div>

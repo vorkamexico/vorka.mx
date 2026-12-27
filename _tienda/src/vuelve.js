@@ -31,7 +31,7 @@ const totalCon = (plan, tramos, n) => { let t = plan, r = n; for (const [cabe, c
 // Todo lo que trae el plan (la lista corta va en la tarjeta de precio; lo demás, en «Qué incluye»)
 const INCLUYE = ['Clientes y avisos ilimitados', 'Sellos o puntos, premios y niveles (Bronce, Plata, Oro)', 'Tu tarjeta en Apple Wallet y Google Wallet, con tu logo y tus colores',
   'Avisos de cumpleaños, de «te extrañamos» y al pasar cerca, automáticos', 'Reporte de clientes que regresaron y del dinero que dejaron', 'Escáner para tu equipo con PIN y bitácora', 'Cartel con QR listo para imprimir'];
-const faq = ({ dias = 7 } = {}) => [
+const faq = ({ dias = 14 } = {}) => [
   ['¿Puedo probar antes de pagar?', `Sí. Creas tu programa en <a href="${OS}/vuelve/">os.vorka.mx/vuelve</a> y lo usas completo ${dias} días, sin tarjeta. Si te sirve, te suscribes; si no, no pasa nada. Y si quieres verlo como lo verán tus clientes, <a href="${DEMO}">saca una tarjeta de ejemplo</a>.`],
   ['¿Mis clientes tienen que descargar una app?', 'No. Escanean tu QR, escriben su nombre y teléfono, y su tarjeta queda en Apple Wallet, Google Wallet o como tarjeta en su navegador. Tarda menos de 30 segundos.'],
   ['¿Me ayudan a dejarlo listo?', `Sí, gratis. En una videollamada de 15 minutos lo dejamos funcionando contigo: tu tarjeta con tu logo, tu premio, tu cartel con QR y tu primer cliente registrado. <a href="${WA_LISTO}" target="_blank" rel="noopener">Pídela por WhatsApp</a>.`],
@@ -145,20 +145,20 @@ export async function paginaVuelve(env, req, url) {
   // Quién lo recomendó (prueba de 30 días) y si el directorio ya tiene suficientes negocios para presumirlo
   const fuente = fuenteVisita(req, url);
   const [dir, reco] = await Promise.all([deOS(env, '/api/vuelve/publico/directorio'), fuente.invita ? deOS(env, `/api/vuelve/publico/recomienda/${fuente.invita}`) : null]);
-  const dias = reco?.dias || 7, FAQ = faq({ dias });
+  const dias = reco?.dias || 14, FAQ = faq({ dias });
   const q = new URLSearchParams(Object.entries({ invita: reco ? fuente.invita : null, o: fuente.o }).filter(([, v]) => v)).toString();
   const nuevo = `${OS}/vuelve/${q ? `?${q}` : ''}#/nuevo`;
   const rs = planes.length ? await resenasDe(env, RUTA_VUELVE) : null;
   const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: 'Vuelve · Tarjeta de lealtad digital para tu negocio', brand: { '@type': 'Brand', name: 'Vuelve' },
-    description: 'Tarjeta de lealtad digital con sellos o puntos en Apple Wallet y Google Wallet, sin app. Avisos automáticos de cumpleaños y de regreso, y el dinero que te traen de vuelta, medido. Prueba 7 días gratis.',
+    description: 'Tarjeta de lealtad digital con sellos o puntos en Apple Wallet y Google Wallet, sin app. Avisos automáticos de cumpleaños y de regreso, y el dinero que te traen de vuelta, medido. Prueba 14 días gratis.',
     image: ['https://vorka.mx/assets/tienda/v3/vuelve-og.jpg'],
     ...(planes.length ? { offers: planes.map(x => oferta({ ruta: RUTA_VUELVE, centavos: x.prod.precio_centavos, name: `Plan ${x.nombre.toLowerCase()}` })), ...ldResenas(rs) } : {}) },
   migas('Vuelve', RUTA_VUELVE),
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }];
   const datos = Object.fromEntries(planes.map(x => [x.slug, { p: x.prod.precio_centavos, t: x.precios ? x.precios.map(([cabe, c]) => [cabe === Infinity ? 9999 : cabe, c]) : x.sucursal ? [[9999, x.sucursal.precio_centavos]] : [], cada: x.cada }]));
   const res = pagina({ navActual: 'catalogo', entrar: { url: `${OS}/vuelve/#entrar`, app: 'Vuelve' },
-    titulo: 'Vuelve: tarjeta de lealtad digital | Prueba 7 días gratis', ruta: RUTA_VUELVE, imagen: 'https://vorka.mx/assets/tienda/v3/vuelve-og.jpg',
-    descripcion: 'Tu tarjeta de lealtad digital en Apple Wallet y Google Wallet, sin app ni cartón: sellos o puntos, avisos automáticos y el dinero que regresó, medido. Prueba 7 días gratis, sin tarjeta.',
+    titulo: 'Vuelve: tarjeta de lealtad digital | Prueba 14 días gratis', ruta: RUTA_VUELVE, imagen: 'https://vorka.mx/assets/tienda/v3/vuelve-og.jpg',
+    descripcion: 'Tu tarjeta de lealtad digital en Apple Wallet y Google Wallet, sin app ni cartón: sellos o puntos, avisos automáticos y el dinero que regresó, medido. Prueba 14 días gratis, sin tarjeta.',
     head: `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script><style>${CSS}</style>`,
     headers: cookie ? { 'set-cookie': cookie } : {},
     script: SCRIPT,
@@ -253,7 +253,7 @@ export const RUTA_EMPEZAR = '/tienda/vuelve/empezar/';
 export async function paginaVuelveEmpezar(env, req, url) {
   const fuente = fuenteVisita(req, url);
   const reco = fuente.invita ? await deOS(env, `/api/vuelve/publico/recomienda/${fuente.invita}`) : null;
-  const dias = reco?.dias || 7;
+  const dias = reco?.dias || 14;
   const q = new URLSearchParams(Object.entries({ invita: reco ? fuente.invita : null, o: fuente.o }).filter(([, v]) => v)).toString();
   const res = pagina({ titulo: `Arma tu tarjeta de lealtad digital en un minuto | Vuelve · ${dias} días gratis`, ruta: RUTA_EMPEZAR, noindex: true,
     imagen: 'https://vorka.mx/assets/tienda/v3/vuelve-og.jpg',
