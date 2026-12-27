@@ -94,6 +94,9 @@
 //    La del salario mínimo (resolución de la CONASAMI en el DOF del 21 de diciembre de 2026 y su tabla 2027; boletín 09/2026;
 //    LFT vigente: artículos 69, 83, 85, 87, 90, 97 y 516; LISR, artículo 96; LSS, artículo 36; PROFEDET) se revisó el 25 de
 //    diciembre de 2026. Semana, quincena, hora y aguinaldo son cálculo nuestro. Caduca: diciembre de 2027 (montos de 2028).
+//    La de la carta de presentación para empleo (Universidad Veracruzana, Bolsa de Trabajo; FAD UNAM, carta para prácticas;
+//    LFT vigente, artículo 133, fracciones I y III; Portal del Empleo) se revisó el 27 de diciembre de 2026. Las plantillas,
+//    la tabla, el ejemplo y la lista son consejo nuestro.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -312,9 +315,13 @@ const F = {
   satCsfFicha: { nombre: 'SAT: ficha del trámite SAT-2025-271-051-A, Constancia de situación fiscal con Cédula de Identificación Fiscal (Catálogo Nacional de Trámites, actualizada el 23 de diciembre de 2026)', url: 'https://www.gob.mx/public/tramites/detalleTramite.xhtml?homoclave=SAT-2025-271-051-A' },
   satCsfGratis: { nombre: 'SAT: Comunicado 022-2025, Constancia de Situación Fiscal, trámite gratuito que se expide fácilmente (8 de mayo de 2025)', url: 'https://www.gob.mx/sat/prensa/constancia-de-situacion-fiscal-tramite-gratuito-que-se-expide-facilmente-022-2025' },
   satContrasena: { nombre: 'SAT: Lo que debes saber de la contraseña (ficha 7/CFF, en línea, presencial o por SAT ID)', url: 'https://www.gob.mx/cms/uploads/attachment/file/850665/Dato-8_Contrase_a.pdf' },
+  // Carta de presentación para empleo (revisadas el 27 de diciembre de 2026)
+  uvCartaPresentacion: { nombre: 'Universidad Veracruzana, Bolsa de Trabajo: Cómo escribir una excelente carta de presentación', url: 'https://www.uv.mx/bolsadetrabajo/files/2012/12/Como-escribir-carta-presentacion.pdf' },
+  fadPracticas: { nombre: 'Facultad de Artes y Diseño, UNAM: Requisitos para solicitar carta de presentación para realizar prácticas profesionales', url: 'https://fad.unam.mx/wp-content/uploads/2021/02/carta-presentacion-pp.pdf' },
+  lftPresentacion: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículo 133, fracciones I y III), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -516,6 +523,13 @@ const LLAMADO = {
   semanasAfore: llamadoGuia({ titulo: '¿Ya sabes en qué Afore está tu dinero?',
     texto: 'Tus semanas viven en el IMSS; tu ahorro para el retiro, en una Afore. Localízala con tu NSS en unos minutos y regístrate gratis.',
     href: r(S.afore), boton: 'Lee: cómo saber en qué Afore estás' }),
+  // Tú en Vorka para quien escribe su carta de presentación sin experiencia: ejemplos reales que contar (mismos datos que «tuEnVorka»)
+  tuEnVorkaPresentacion: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
+    titulo: '¿Te faltan ejemplos para el segundo párrafo?',
+    texto: 'Para jóvenes de 16 a 29 años que quieren aprender construyendo proyectos sociales reales, con mentoría.',
+    puntos: ['Áreas como redacción, diseño y redes, eventos y estrategia.', 'De 4 a 8 horas por semana, según tu área.', 'Es sin costo, con constancia y portafolio.', 'Presencial en el Bajío o a distancia desde cualquier parte de México.'],
+    nota: 'Tú en Vorka es un programa de voluntariado de Vorka México: no es una bolsa de trabajo ni da apoyo económico.',
+    href: '/voluntariado/', boton: 'Conoce Tú en Vorka' }),
 };
 
 // Plantilla de correo para copiar: asunto en negritas y cada renglón en su párrafo (guía del correo formal)
@@ -3982,9 +3996,112 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.satCsf2026, F.satCsfFicha, F.satCsfGratis, F.satContrasena, F.cff],
     relacionadas: [S.papeles, S.semanas, S.llave],
   },
+  // =============== 36. Carta de presentación para empleo (Tú en Vorka) ===============
+  // Revisada el 27 de diciembre de 2026 contra: Universidad Veracruzana, Bolsa de Trabajo, «Cómo escribir una excelente carta
+  // de presentación» (tres partes; en el primer párrafo el puesto y cómo te enteraste; dirigirla a una persona con nombre;
+  // un ejemplo de tu experiencia por cada requisito del anuncio; no más de una cuartilla y párrafos de dos a cuatro oraciones;
+  // decir que anexas el CV y poner tu teléfono en el último párrafo; no hablar de salario si el anuncio no lo pide, no repetir
+  // el CV, no generalizar, no dar información personal innecesaria, no incluir lo que no puedas explicar en la entrevista ni
+  // prometer seguimiento sin plan); FAD UNAM, requisitos para pedir la carta de presentación para prácticas profesionales (la
+  // emite la escuela; piden nombre y cargo de la persona y nombre de la empresa); Ley Federal del Trabajo (texto vigente,
+  // reforma DOF 14-05-2026: artículo 133, fracciones I y III), y Portal del Empleo. Las plantillas, la tabla, el ejemplo de
+  // Daniela, los pasos y la lista de revisión son consejo nuestro y se dicen así. No caduca: revisar en diciembre de 2027.
+  {
+    slug: S.presentacion, llamado: 'tuEnVorkaPresentacion', actualizado: '2026-12-27', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Carta de presentación para empleo: ejemplos para copiar',
+    descripcion: 'Copia el ejemplo de carta de presentación para empleo, aunque no tengas experiencia, y mándala hoy por correo o WhatsApp junto con tu CV.',
+    h1: 'Carta de presentación para empleo: ejemplo sin experiencia, versión corta para correo y cómo enviarla',
+    lead: 'Una carta de presentación para empleo es <b>una hoja que acompaña tu CV</b> y explica en tres párrafos por qué tú encajas en esa vacante. Si nunca has trabajado, sirve todavía más: es donde cuentas lo que hiciste en la escuela, en casa o como voluntario. Abajo tienes el ejemplo para copiar, la versión corta para el correo o WhatsApp y una tabla para escribir el párrafo que más pesa.',
+    secciones: [
+      { h2: '¿Cómo hacer una carta de presentación para un empleo?', html: caja('Lo esencial', ul([
+          'Tres párrafos: <b>quién eres y a qué puesto aplicas</b>, <b>por qué encajas</b> (con ejemplos) y <b>un cierre con tu teléfono</b>.',
+          'Máximo <b>una cuartilla</b>, con párrafos de dos a cuatro oraciones, como recomienda la Bolsa de Trabajo de la Universidad Veracruzana.',
+          'Una carta para cada vacante. Cambia el puesto, la empresa y los ejemplos según lo que pide el anuncio.',
+          'Si la mandas por correo, el texto corto va en el cuerpo y la carta completa en PDF junto con tu CV.',
+        ]))
+        + p('Estos pasos son consejo nuestro. Con el anuncio abierto te toman unos 40 minutos:')
+        + ol([
+          ['Copia los requisitos del anuncio', 'Pégalos en una nota. Son tu guion: la carta tiene que responderlos.'],
+          ['Busca a quién va dirigida', 'El nombre de quien recluta suele venir en el anuncio, en LinkedIn o en la página de la empresa. Si no lo encuentras, usa «Equipo de Recursos Humanos de [empresa]».'],
+          ['Llena la plantilla de abajo', 'Cambia todo lo que está entre corchetes. Para el segundo párrafo usa la tabla «requisito → prueba».'],
+          ['Léela en voz alta', 'Así se notan las frases largas y las faltas. Mejor si alguien más la lee antes.'],
+          ['Guárdala en PDF con tu nombre', 'Por ejemplo «Carta-Daniela-Ramirez.pdf», y mándala junto con tu CV.'],
+        ]) },
+
+      { h2: 'Ejemplo de carta de presentación para empleo sin experiencia', html: p('Este formato es consejo nuestro y sigue la estructura de tres partes de la Universidad Veracruzana. Sirve para tienda, oficina, restaurante, call center o almacén. Cambia lo que está entre corchetes y borra los corchetes:')
+        + caja('Carta de presentación para empleo (sin experiencia laboral)', [
+          '[Ciudad], [Estado], a [día] de [mes] de [año].',
+          '[Nombre de quien recluta o «Equipo de Recursos Humanos»]<br>[Nombre de la empresa]',
+          'Presente.',
+          'Me llamo [tu nombre completo] y quiero aplicar a la vacante de <b>[puesto]</b> que vi en [dónde la viste: Portal del Empleo, Indeed, un letrero en la tienda, recomendación de alguien]. Soy [estudiante de 5.º semestre de bachillerato / recién egresada de la carrera de…] y busco mi primer empleo [de medio tiempo / de tiempo completo].',
+          'Aunque todavía no tengo experiencia laboral formal, ya he hecho cosas parecidas a lo que piden: [ejemplo 1 con un dato]. Además, [ejemplo 2 con un dato]. Me interesa trabajar en [empresa] porque [una razón concreta: está cerca y puedo llegar puntual, me gusta el producto, quiero aprender de ventas].',
+          'Adjunto mi CV. Tengo disponibilidad [días y horario] y puedo ir a una entrevista cuando les acomode. Me pueden localizar al [tu celular] o en [tu correo]. Gracias por su tiempo.',
+          'Atentamente,',
+          '[Tu nombre completo]',
+        ].map(p).join(''))
+        + p('Consejo nuestro: si la entregas impresa, fírmala arriba de tu nombre y usa el mismo tipo de letra que tu CV. Si todavía no tienes CV, empieza por ' + a(r(S.cv), 'cómo hacer tu CV sin experiencia') + '.') },
+
+      { h2: '¿Qué poner en una carta de presentación si no tengo experiencia?', html: p('El segundo párrafo es el que decide. La Universidad Veracruzana recomienda escribir la carta según lo que pide el anuncio y dar <b>un ejemplo de tu experiencia por cada requisito</b>. Sin empleo previo, tus ejemplos salen de la escuela, de tu casa, del voluntariado o de lo que haces por tu cuenta. Esta tabla es consejo nuestro:')
+        + tabla(['Si el anuncio pide…', 'Escribe una prueba así'], [
+          ['Atención a clientes', '«Atiendo a clientes y cobro en la tienda de mi familia los fines de semana desde 2024.»'],
+          ['Trabajo en equipo', '«Coordiné a un equipo de 5 compañeros para la feria de ciencias y entregamos a tiempo.»'],
+          ['Manejo de computadora o Excel', '«Llevé en Excel el registro de 120 donaciones de una colecta escolar, con filtros y sumas.»'],
+          ['Responsabilidad y puntualidad', '«En dos años de bachillerato tuve [número] faltas» o «Cuido a mi hermano todas las tardes después de clases».'],
+          ['Redes sociales', '«Manejo el Instagram de una panadería de mi colonia: tres publicaciones por semana desde hace seis meses.»'],
+          ['Ganas de aprender', 'Un curso que terminaste por tu cuenta, con su nombre: suena más fuerte que decir «soy proactivo».'],
+        ], 'Los ejemplos son ilustrativos: pon solo lo que de verdad hiciste y puedas contar en una entrevista.')
+        + ejemplo('Daniela tiene 19 años, vive en Celaya y aplica a «auxiliar de atención a clientes» en una papelería. El anuncio pide trato amable, manejo de caja y disponibilidad por las tardes.', p('Su segundo párrafo queda así: «Aunque no he tenido un empleo formal, desde hace dos años ayudo en la cocina económica de mi tía: tomo pedidos, cobro y cuadro la caja al cierre, unos <b>$3,000</b> en un día normal. En la prepa organicé la venta de pasteles de mi grupo y juntamos <b>$4,500</b> para la graduación. Salgo de clases a la 1:00, así que puedo cubrir el turno de 3:00 a 9:00.» Tres requisitos, tres pruebas con números: quien la lea sabe exactamente qué hizo y a qué hora puede llegar.')) },
+
+      { h2: 'Carta de presentación ejemplos cortos para correo y WhatsApp', html: p('Muchas vacantes se piden por correo o por WhatsApp. Ahí la carta larga va adjunta y el mensaje funciona como una versión corta. Estas plantillas son consejo nuestro:')
+        + correo('Correo para mandar tu carta y tu CV', 'Vacante [puesto] – [tu nombre completo]', [
+          'Buen día, [nombre o «equipo de Recursos Humanos»]:',
+          'Les escribo por la vacante de [puesto] publicada en [dónde la viste]. Soy [estudiante / egresada de…] y tengo disponibilidad [días y horario].',
+          'Les comparto en archivos adjuntos mi carta de presentación y mi CV en PDF. Me pueden localizar al [celular].',
+          'Gracias por su atención.',
+          'Saludos,<br>[Nombre completo]',
+        ])
+        + caja('Mensaje de WhatsApp (corto)', p('Hola, buenas tardes. Soy [nombre] y vi su anuncio de [puesto] en [dónde]. Me interesa mucho. Tengo disponibilidad [días y horario] y les mando mi CV en PDF. ¿Me podrían decir si sigue disponible la vacante y cuál es el siguiente paso? Gracias.'))
+        + p('Consejo nuestro: manda el mensaje en horario de oficina, escribe con mayúsculas y puntos como en un correo y adjunta el PDF en el mismo envío. Para el asunto, el saludo y la firma te sirve ' + a(r(S.correo), 'la guía del correo formal') + '.') },
+
+      { h2: '¿La carta de presentación para prácticas profesionales o servicio social la hago yo?', html: p('Casi siempre <b>la emite tu escuela</b>. En la FAD de la UNAM, por ejemplo, para pedirla te solicitan tu último historial académico, tu credencial y el <b>nombre completo y cargo</b> de la persona a quien va dirigida, con el nombre de la empresa o institución, y la mandan a tu correo.')
+        + p('Consejo nuestro: antes de pedirla en tu escuela, consigue esos datos con la empresa. Si la escuela tarda, puedes mandar tu propia carta de presentación (la plantilla de arriba) y avisar que la carta oficial va en camino.')
+        + caja('Mensaje para pedir los datos a la empresa', p('Hola, [nombre]. Para tramitar mi carta de presentación de prácticas profesionales en [escuela], necesito el nombre completo y el cargo de la persona a quien va dirigida, y el nombre del área o programa. ¿Me los podría compartir? Gracias.')) },
+
+      { h2: 'Errores que te pueden costar la entrevista', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Mandar la misma carta a 20 vacantes, con el nombre de otra empresa.', 'Cambia el puesto, la empresa y los ejemplos. Revisa el nombre de la empresa dos veces.'],
+          ['Repetir tu CV renglón por renglón.', 'La Universidad Veracruzana recomienda no repetir lo que ya está en el CV: elige dos o tres ejemplos y cuéntalos.'],
+          ['Escribir «soy responsable, proactivo y dinámico».', 'Cambia cada adjetivo por algo que hiciste y que se pueda comprobar.'],
+          ['Hablar de cuánto quieres ganar.', 'La misma guía recomienda no hablar de salario si el anuncio no lo pide. Pregúntalo en la entrevista.'],
+          ['Poner edad, estado civil, religión o foto sin que te los pidan.', 'Esos datos no dicen si puedes hacer el trabajo. La Ley Federal del Trabajo prohíbe negarse a aceptar trabajadores por esos motivos (artículo 133, fracción I).'],
+          ['Prometer «les llamaré la próxima semana» y no hacerlo.', 'Si dices que darás seguimiento, anótalo en tu calendario. Si no, mejor no lo prometas.'],
+        ], 'Consejo nuestro, con las recomendaciones de la Bolsa de Trabajo de la Universidad Veracruzana.')
+        + caja('Ojo con las vacantes falsas', p('La Ley Federal del Trabajo prohíbe a quien contrata <b>exigir o aceptar dinero</b> de los trabajadores para admitirlos en el empleo (artículo 133, fracción III). Consejo nuestro: si después de mandar tu carta te piden pagar un curso, un uniforme o un «registro» antes de contratarte, desconfía. Para buscar vacantes, el gobierno tiene el ' + ext('https://www.empleo.gob.mx/', 'Portal del Empleo') + '.')) },
+
+      { h2: 'Antes de enviarla, revisa', html: p('Lista de revisión, consejo nuestro. Si alguna respuesta es «no», corrígela antes de enviar:')
+        + ul([
+          '¿El primer párrafo dice el <b>nombre exacto del puesto</b> y dónde viste la vacante?',
+          '¿El segundo párrafo tiene <b>al menos dos ejemplos con un dato</b> (cuánto, cuántos, desde cuándo)?',
+          '¿El nombre de la empresa y de la persona están bien escritos?',
+          '¿Dice que adjuntas tu CV y trae tu <b>celular y tu correo</b>?',
+          '¿Cabe en una hoja y está en PDF con tu nombre en el archivo?',
+          '¿Podrías explicar en una entrevista todo lo que escribiste?',
+        ])
+        + p('Si te llaman, el siguiente paso es la entrevista: prepárala con ' + a(r(S.entrevista), 'la guía de la entrevista de trabajo sin experiencia') + '.') },
+    ],
+    faq: [
+      { p: '¿Qué es una carta de presentación para empleo?', r: 'Es una hoja que acompaña tu CV y explica por qué encajas en una vacante concreta. Tiene tres partes: quién eres y a qué puesto aplicas, por qué encajas con ejemplos, y un cierre con tu teléfono. No debe pasar de una cuartilla.' },
+      { p: '¿Cómo hacer una carta de presentación si no tengo experiencia laboral?', r: 'Usa ejemplos de la escuela, del negocio de tu familia, del voluntariado o de cursos que terminaste. Por cada requisito del anuncio escribe una prueba con un dato, por ejemplo: «Cobro y cuadro la caja en la tienda de mi familia los fines de semana desde 2024».' },
+      { p: '¿Cómo enviar una carta de presentación por correo?', r: 'Escribe en el asunto el puesto y tu nombre, pon en el cuerpo un mensaje corto con la vacante, tu disponibilidad y tu celular, y adjunta la carta y el CV en PDF con tu nombre en el archivo.' },
+      { p: '¿La carta de presentación va antes o después del CV?', r: 'Antes. Si la entregas impresa, va encima del CV; si la mandas por correo, adjunta los dos archivos y menciona en el mensaje que van la carta y el CV.' },
+      { p: '¿Cuánto debe medir una carta de presentación?', r: 'Máximo una cuartilla, con párrafos de dos a cuatro oraciones. Una carta corta y con ejemplos concretos se lee completa; una larga y general, casi nunca.' },
+      { p: '¿Quién hace la carta de presentación para prácticas profesionales?', r: 'Casi siempre la emite tu escuela. Te piden el nombre completo y el cargo de la persona a quien va dirigida y el nombre de la empresa, así que consigue esos datos antes de solicitarla.' },
+    ],
+    fuentes: [F.uvCartaPresentacion, F.fadPracticas, F.lftPresentacion, F.empleo],
+    relacionadas: [S.cv, S.entrevista, S.correo],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a la OMS, a la OPS, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la Universidad de Texas en Austin, a los CDC, a la FDA, a la American Federation of Teachers ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a la Universidad Veracruzana, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a la OMS, a la OPS, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la Universidad de Texas en Austin, a los CDC, a la FDA, a la American Federation of Teachers ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
