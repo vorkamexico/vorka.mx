@@ -269,10 +269,10 @@ export const ARTICULOS_APPS = [
   // =============== 4. App Store y Google Play ===============
   {
     slug: S.tiendas, llamado: 'creadores',
-    titulo: 'Cómo publicar tu app en App Store y Google Play',
-    descripcion: 'Cuentas de desarrollador y su costo, pruebas que pide Google, privacidad, borrado de cuenta, compras dentro de la app, comisiones y la opción PWA.',
-    h1: 'Cómo publicar tu app en App Store y Google Play',
-    lead: 'Publicar en las tiendas de apps te da confianza y que te encuentren, pero tiene costos, reglas y una comisión sobre lo que vendes dentro de la app. Esto es lo que piden Apple y Google al momento de escribir, y cuándo conviene una PWA en su lugar.',
+    titulo: 'Cuánto cuesta subir una app a Play Store y App Store',
+    descripcion: 'Google Play cobra 25 dólares una sola vez y App Store, 99 dólares al año. Qué comisión se quedan, qué pruebas te piden y cómo publicar tu app.',
+    h1: 'Cuánto cuesta subir una app a Play Store y App Store, y cómo publicarla',
+    lead: '<b>Subir una app a Google Play cuesta 25 dólares, una sola vez; a App Store, 99 dólares al año.</b> Publicar en las tiendas de apps te da confianza y que te encuentren, pero tiene costos, reglas y una comisión sobre lo que vendes dentro de la app. Esto es lo que piden Apple y Google al momento de escribir, y cuándo conviene una PWA en su lugar.',
     secciones: [
       { h2: 'Las cuentas de desarrollador', html: tabla(['', 'Apple (App Store)', 'Google (Google Play)'], [
           ['Costo', '99 dólares por año de membresía, o su equivalente en moneda local donde aplica.', 'Tarifa única de registro de 25 dólares.'],

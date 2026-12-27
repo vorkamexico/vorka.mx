@@ -218,18 +218,24 @@ const LLAMADO = {
     puntos: ['El resumen de tu mes, para saber si la semana que toca te alcanza sin quedarte corto.', 'Con Clara Pro: metas de ahorro con fecha, para seguir tu reto semana a semana; pruébalo 7 días sin poner tarjeta.', 'Si tienes tarjeta de crédito, te recuerda el corte y el pago para no generar intereses.'],
     nota: 'Clara no es un banco, no guarda ni mueve tu dinero, no se conecta a tus cuentas y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
-  // Cuentas no tiene que ver con tarjetas: el siguiente paso útil es la guía de deudas
-  deudas: llamadoGuia({ titulo: '¿Ya traes un saldo que no alcanzas a liquidar?',
-    texto: 'Si tu tarjeta ya se volvió una deuda, te explicamos cómo ordenarla, negociar con tu banco y cuidar tu historial, paso a paso.',
-    href: r(S.deudas), boton: 'Lee: cómo salir de deudas' }),
+  // Tarjeta de crédito: Clara es justo para eso (gratis con 1 tarjeta, avisa corte y pago; ver src/clara.js)
+  claraTarjeta: llamadoProducto({ etiqueta: 'Lleva tu tarjeta con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Quieres que te avisen antes de tu fecha de corte y de pago?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['Con 1 tarjeta de crédito es gratis para siempre, con sus recordatorios de corte y de pago.', 'El resumen de tu mes, para ver a dónde se va tu dinero.', 'Con Clara Pro: tarjetas ilimitadas y con cuál te conviene pagar hoy; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
+  // Tanda: Clara no la organiza ni guarda el dinero; ayuda a apartar tu aportación (metas con fecha, Clara Pro)
+  claraTanda: llamadoProducto({ etiqueta: 'Aparta lo de tu tanda con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Quieres llegar siempre con lo de tu tanda?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['El resumen de tu mes, para saber si la aportación te alcanza antes de comprometerte.', 'Anotas cada aportación y el día que te toca cobrar.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no organiza tandas, no es un banco, no guarda ni mueve tu dinero, no se conecta a tus cuentas y no da asesoría financiera.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   // Ningún producto de Vorka protege contra fraudes: el siguiente paso útil es revisar el estado de cuenta (cargos no reconocidos)
   tarjeta: llamadoGuia({ titulo: '¿Tienes tarjeta de crédito?',
     texto: 'Revisar tu estado de cuenta cada mes es la forma más rápida de detectar un cargo que no hiciste. Te explicamos qué dice cada dato y cómo reclamar a tiempo.',
     href: r(S.tarjeta), boton: 'Lee: cómo funciona una tarjeta de crédito' }),
-  // Cuentas no organiza tandas: el siguiente paso útil es la guía de préstamos entre conocidos
-  prestar: llamadoGuia({ titulo: '¿También te piden prestado?',
-    texto: 'Una tanda y un préstamo entre conocidos tienen el mismo reto: acuerdos claros y por escrito. Te explicamos cómo prestar sin perder la relación.',
-    href: r(S.prestar), boton: 'Lee: cómo prestar sin pleitos' }),
 };
 
 // ---------- los artículos ----------
@@ -934,7 +940,7 @@ export const ARTICULOS_FINANZAS = [
 
   // =============== 1. Tarjeta de crédito ===============
   {
-    slug: S.tarjeta, llamado: 'deudas',
+    slug: S.tarjeta, llamado: 'claraTarjeta',
     titulo: 'Cómo funciona una tarjeta de crédito',
     descripcion: 'Fecha de corte, fecha límite, pago mínimo, pago para no generar intereses, CAT y anualidad, explicados con lo que publican Banxico y CONDUSEF.',
     h1: 'Cómo funciona una tarjeta de crédito: fechas, pagos e intereses',
@@ -1061,10 +1067,10 @@ export const ARTICULOS_FINANZAS = [
 
   // =============== 3. Tanda ===============
   {
-    slug: S.tanda, llamado: 'prestar',
-    titulo: 'Cómo organizar una tanda sin problemas',
-    descripcion: 'Qué es una tanda, por qué no está regulada, sus riesgos y cómo organizarla con reglas claras por escrito y un registro de pagos, con fuentes de CONDUSEF.',
-    h1: 'Cómo organizar una tanda sin problemas: reglas, riesgos y registro',
+    slug: S.tanda, llamado: 'claraTanda',
+    titulo: 'Cómo hacer una tanda de dinero: reglas y cómo funciona',
+    descripcion: 'Cómo funciona una tanda de dinero, qué reglas poner por escrito, cómo repartir los números y qué hacer si alguien deja de pagar. Con un ejemplo completo.',
+    h1: 'Cómo hacer una tanda de dinero: reglas, riesgos y registro de pagos',
     lead: 'La tanda es de las formas de ahorro más comunes en México, y también de las que más pleitos causan. Aquí te explicamos cómo funciona, por qué nadie te protege si algo sale mal y cómo organizarla con reglas claras.',
     secciones: [
       { h2: 'Qué es una tanda', html: p('CONDUSEF la describe así: alguien organiza, todos aportan y cada quien recibe su dinero cuando le toca. Es un ahorro <b>informal</b>: CONDUSEF la cuenta junto con guardar dinero en casa y las cajas de ahorro, a diferencia del ahorro en cuentas bancarias o de nómina.')

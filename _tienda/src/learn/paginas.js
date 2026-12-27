@@ -26,7 +26,9 @@ export { SITIO, ld, ORG, LEARN, SITIO_LEARN, migas, migasLd };
 export { etiqueta, tarjeta, tarjetaArticulo } from './tarjetas.js';
 
 // ---------- guía de un examen ----------
-// El único llamado al producto: al final del artículo (el simulador de ese examen)
+// Dos llamados al producto (decisión de Brandon: la compra arriba en cuanto AdSense aprobara, 18-dic-2026): la tarjeta con
+// precio al terminar el primer apartado (compra; la arma rutasLearn con el precio de D1) y este al final del artículo.
+// Sin barra fija: taparía los anuncios de AdSense, que lo prohíbe.
 const llamadoSim = (sim, s) => llamadoProducto({ etiqueta: 'Practica con el simulador', producto: s.titulo, de: 'Simulador de práctica · Vorka México', icono: 'palomita',
   titulo: s.clave === 'paa' ? '¿Cuántos puntos sacarías hoy en la PAA?' : `¿Quieres saber cuántos aciertos llevas en el examen ${esc(s.examen)}?`,
   texto: 'Haz un examen de práctica con el formato de tu examen y descubre qué te falta antes del día real.',
@@ -34,7 +36,7 @@ const llamadoSim = (sim, s) => llamadoProducto({ etiqueta: 'Practica con el simu
   nota: 'Es un simulador de práctica de Vorka México: sus puntajes y aciertos son estimaciones para orientar tu estudio.',
   href: `/${sim}/`, boton: 'Practicar ahora', ...(GRATIS[sim] ? { href2: `/${sim}/gratis/`, boton2: `Probar ${N_GRATIS} preguntas gratis` } : { href2: rutaIndice(sim), boton2: `Más guías de ${esc(s.examen)}` }) });
 
-export function paginaGuia(sim, slug, anuncios = null) {
+export function paginaGuia(sim, slug, anuncios = null, compra = '') {
   const x = guia(sim, slug), s = SIMS[sim];
   if (!x || !s) return null;
   const ruta = rutaGuia(x);
@@ -46,7 +48,7 @@ export function paginaGuia(sim, slug, anuncios = null) {
     ruta, titulo: tituloGuia(x), lugares: [['Vorka Learn', RUTA_LEARN], [s.examen, rutaIndice(sim)], [x.h1, ruta]],
     kicker: `Guía · ${s.examen}`, imagen: s.og, actual: s.clave, anuncios, actualizado: x.actualizado || ACTUALIZADO, actualizadoTxt: x.actualizadoTxt || ACTUALIZADO_TXT,
     notaFuentes: `<p class="gu-nota">Actualizado: ${x.actualizadoTxt || ACTUALIZADO_TXT}. Revisamos cada dato en estas fuentes; los requisitos y las fechas cambian cada año, así que confírmalos siempre en la convocatoria vigente.</p>`,
-    llamado: llamadoSim(sim, s), compartirTexto: 'Compártela con quien también va a presentar el examen.',
+    compra, llamado: llamadoSim(sim, s), compartirTexto: 'Compártela con quien también va a presentar el examen.',
     rel, relTitulo: 'Guías relacionadas',
     notaPie: `Vorka Learn es la sección de guías de Vorka México. Esta guía es informativa; el ${esc(s.titulo)} es un simulador de práctica con reactivos originales y los puntajes y aciertos que da son estimaciones para orientar el estudio. ${esc(s.aviso)}`,
   });

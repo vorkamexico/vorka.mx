@@ -99,8 +99,8 @@ describe('Vorka Learn › Finanzas personales', () => {
   });
 
   it('un solo llamado final, después de las fuentes; Cuentas solo donde encaja y descrito con lo que hace', async () => {
-    const esperado = { 'como-funciona-una-tarjeta-de-credito': '/learn/finanzas/como-salir-de-deudas/', 'como-prestar-dinero-a-un-familiar-o-amigo': '/tienda/cuentas/',
-      'como-organizar-una-tanda': '/learn/finanzas/como-prestar-dinero-a-un-familiar-o-amigo/', 'como-salir-de-deudas': '/tienda/cuentas/',
+    const esperado = { 'como-funciona-una-tarjeta-de-credito': '/tienda/clara/', 'como-prestar-dinero-a-un-familiar-o-amigo': '/tienda/cuentas/',
+      'como-organizar-una-tanda': '/tienda/clara/', 'como-salir-de-deudas': '/tienda/cuentas/',
       'como-ahorrar-si-eres-joven': '/tienda/clara/', 'aguinaldo-cuanto-te-toca': '/tienda/clara/',
       'buen-fin-como-comprar-sin-endeudarte': '/tienda/clara/', 'como-hacer-un-presupuesto-personal': '/tienda/clara/',
       'fraude-por-whatsapp': '/learn/finanzas/como-funciona-una-tarjeta-de-credito/', 'como-saber-si-estoy-en-buro-de-credito': '/tienda/clara/',

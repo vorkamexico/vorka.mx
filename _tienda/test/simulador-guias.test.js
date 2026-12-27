@@ -83,11 +83,19 @@ describe('Vorka Learn: guías de estudio', () => {
     }
   });
 
-  it('nada de tienda: sin precios, carrito, puntos, tarjeta de venta ni «reactivo gratis»; exactamente un llamado final al simulador', async () => {
+  it('fuera de la tarjeta del simulador, nada de tienda: sin precios, carrito, puntos, tarjeta de venta ni «reactivo gratis»; exactamente un llamado final al simulador', async () => {
     for (const x of GUIAS) {
-      const html = await (await pedir(rutaGuia(x))).text();
-      const main = principal(html), ruta = rutaGuia(x);
-      // Precios nuestros no (los montos del contenido sí: el costo de la cédula de la UG o un problema de porcentajes)
+      const todo = await (await pedir(rutaGuia(x))).text(), ruta = rutaGuia(x);
+      // La tarjeta de compra del simulador (diciembre 2026, ya con AdSense aprobado): una, de su propio examen, con el simulacro
+      // gratis, después del primer apartado (nunca antes de empezar a leer) y sin barra fija que tape los anuncios
+      const CAJA = /<style>\s*\.ca-caja[\s\S]*?<\/style><aside class="ca-caja"[\s\S]*?<\/aside>/g, compra = todo.match(CAJA) || [];
+      expect(compra, ruta).toHaveLength(1);
+      expect(compra[0], ruta).toContain(`href="/${x.sim}/?plan=paquete#comprar"`);
+      expect(compra[0], ruta).toContain(`href="/${x.sim}/gratis/"`);
+      expect(todo.indexOf('<aside class="ca-caja"')).toBeGreaterThan(todo.indexOf('<h2 id="s1">'));
+      expect(todo.indexOf('<aside class="ca-caja"')).toBeLessThan(todo.indexOf('<h2 id="s2">'));
+      const html = todo.replace(CAJA, ''), main = principal(html);
+      // Fuera de esa tarjeta, precios nuestros no (los montos del contenido sí: el costo de la cédula de la UG o un problema de porcentajes)
       const sinEjemplos = html.replace(/<div class="gu-ej">[\s\S]*?<\/details><\/div>/g, '');
       expect(sinEjemplos, ruta).not.toMatch(/MXN|Comprar|carrito|Gana puntos|data-app="tienda"|t-precio|t-barra|class="num"|\/tienda\/puntos|precio/i);
       expect(sinEjemplos.replace(/La cédula de admisión costó \$1,645\./, ''), ruta).not.toMatch(/\$\s?\d/);

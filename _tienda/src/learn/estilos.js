@@ -4,6 +4,7 @@
 // para los exámenes, Finanzas personales o cualquier sección nueva.
 import { cssSecciones } from './secciones.js';
 import { CSS_CTA } from './cta.js';
+import { CSS_ENLACES } from './enlaces.js';
 import { CSS_AVANCE } from './avance.js';
 
 export const cssLearn = () => `<style>
@@ -280,6 +281,7 @@ ${cssSecciones()}
 .lr-meta .lr-dato a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .lr-art ol.gu-fuentes li{display:list-item}.gu-fuentes li::marker{color:var(--sec-t);font-weight:700}
 ${CSS_CTA}
+${CSS_ENLACES}
 ${CSS_AVANCE}
 .gu-compartir{margin:22px 0 8px;padding:18px;border-radius:18px;background:var(--bg-2);display:grid;gap:12px}.lr-art .gu-compartir p{margin:0;font-size:16px}
 .gu-comp-bot{display:flex;flex-wrap:wrap;gap:10px}.lr-art .gu-comp-bot a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}

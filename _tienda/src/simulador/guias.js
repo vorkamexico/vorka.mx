@@ -16,6 +16,7 @@ import { SITIO, RUTA_LEARN, p, ul, ol, tabla, nota, caja, a, ext, textoPlano, co
 import { configAnuncios } from '../anuncios.js';
 import { paginaGuia, paginaIndiceExamen, paginaLearnPortada, paginaIndiceSeccion } from '../learn/paginas.js';
 import { UNIVERSIDADES } from './paa-universidades.js';
+import { compraSimulador, CSS_COMPRA } from './compra-arriba.js';
 import { FINANZAS, ARTICULOS_FINANZAS, rutaArticuloFinanzas, RUTA_FINANZAS, paginaArticuloFinanzas } from '../learn-finanzas.js';
 import { TEMA_NEGOCIO } from '../learn-negocio.js';
 import { TEMA_CAMINO } from '../learn-camino.js';
@@ -1115,6 +1116,11 @@ export function seccionGuias(sim) {
 </div></section>`;
 }
 
+// Tarjeta de compra del simulador dentro de sus guías, con el precio real de D1. Si no hay precio, la guía sale sin tarjeta.
+async function compraGuia(env, sim) {
+  const { tarjeta } = await compraSimulador(env, { app: sim, nombre: SIMS[sim].titulo, para: 'para practicar antes del examen' }).catch(() => ({ tarjeta: '' }));
+  return tarjeta ? `${CSS_COMPRA}${tarjeta}` : '';
+}
 // Rutas de Learn y redirecciones de las URL viejas. 301 directo a la URL final (sin cadenas de redirección).
 //   /learn/  /learn/<examen>/  /learn/<examen>/<guía>/  /learn/<tema>/  /learn/<tema>/<artículo>/  /learn/sitemap.xml
 //   (temas: finanzas, camino, negocio, apps)
@@ -1140,6 +1146,7 @@ export function rutasLearn(req, env, url) {
   else {
     const sim = simDeClave(m[1]);
     if (!sim) return null;
+    if (m[2] && m[3] && guia(sim, m[2])) return compraGuia(env, sim).then(compra => paginaGuia(sim, m[2], anuncios, compra));
     r = m[2] ? paginaGuia(sim, m[2], anuncios) : paginaIndiceExamen(sim, anuncios);
   }
   if (!r) return null;
