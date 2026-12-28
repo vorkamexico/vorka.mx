@@ -34,7 +34,7 @@ export const ENLACES = {
   'como-hacer-una-carta-de-motivos-para-una-beca': ['como-escribir-un-correo-formal', 'como-hablar-en-publico-sin-nervios', 'entrevista-de-trabajo-sin-experiencia', 'que-es-la-paa'],
   'beca-rita-cetina': ['examen-prepa-udg-piense-ii', 'llave-mx-como-crearla', 'curp-biometrica', 'que-viene-en-el-examen-ecoems', 'como-elegir-tus-opciones-ecoems'],
   'como-estudiar-para-un-examen': ['como-prepararte-para-la-paa', 'como-estudiar-para-el-examen-unam', 'como-prepararte-para-el-examen-ipn', 'como-dormir-mejor'],
-  'como-manejar-el-estres-academico': ['como-dormir-mejor', 'rutina-de-ejercicio-en-casa-para-principiantes', 'como-organizar-mi-tiempo', 'como-dejar-de-vapear'],
+  'como-manejar-el-estres-academico': ['como-dormir-mejor', 'rutina-de-ejercicio-en-casa-para-principiantes', 'como-empezar-a-correr-desde-cero', 'como-organizar-mi-tiempo', 'como-dejar-de-vapear'],
   'como-organizar-mi-tiempo': ['como-dormir-mejor', 'rutina-de-ejercicio-en-casa-para-principiantes', 'como-estudiar-para-el-examen-unam', 'como-prepararte-para-la-paa'],
   'como-hablar-en-publico-sin-nervios': ['como-manejar-el-estres-academico', 'como-hacer-una-carta-de-motivos-para-una-beca', 'como-hacer-tu-cv-sin-experiencia', 'como-pedir-aumento-de-sueldo'],
   // ---------- Elegir tu camino: trámites ----------
@@ -64,9 +64,10 @@ export const ENLACES = {
   'semanas-cotizadas-imss': ['como-invertir-en-cetes', 'cuanto-me-descuentan-de-isr', 'llave-mx-como-crearla', 'seguro-imss-para-estudiantes'],
   'constancia-de-situacion-fiscal': ['cuanto-me-descuentan-de-isr', 'jovenes-construyendo-el-futuro', 'afore-como-saber-en-cual-estas', 'fraude-por-whatsapp'],
   // ---------- Elegir tu camino: bienestar ----------
-  'como-dormir-mejor': ['rutina-de-ejercicio-en-casa-para-principiantes', 'como-dejar-de-vapear', 'como-prepararte-para-la-paa', 'como-estudiar-para-un-examen'],
-  'rutina-de-ejercicio-en-casa-para-principiantes': ['como-dejar-de-vapear', 'como-organizar-mi-tiempo', 'reto-de-ahorro-52-semanas', 'como-dormir-mejor'],
-  'como-dejar-de-vapear': ['como-organizar-mi-tiempo', 'como-ahorrar-si-eres-joven', 'seguro-imss-para-estudiantes', 'reto-de-ahorro-52-semanas'],
+  'como-dormir-mejor': ['rutina-de-ejercicio-en-casa-para-principiantes', 'como-empezar-a-correr-desde-cero', 'como-dejar-de-vapear', 'como-prepararte-para-la-paa', 'como-estudiar-para-un-examen'],
+  'rutina-de-ejercicio-en-casa-para-principiantes': ['como-empezar-a-correr-desde-cero', 'como-dejar-de-vapear', 'como-organizar-mi-tiempo', 'como-dormir-mejor'],
+  'como-empezar-a-correr-desde-cero': ['como-dejar-de-vapear', 'como-manejar-el-estres-academico', 'seguro-imss-para-estudiantes', 'reto-de-ahorro-52-semanas'],
+  'como-dejar-de-vapear': ['como-empezar-a-correr-desde-cero', 'como-organizar-mi-tiempo', 'como-ahorrar-si-eres-joven', 'seguro-imss-para-estudiantes', 'reto-de-ahorro-52-semanas'],
   // ---------- Finanzas personales ----------
   'reto-de-ahorro-52-semanas': ['como-organizar-una-tanda', 'como-ahorrar-si-eres-joven', 'aguinaldo-cuanto-te-toca', 'como-salir-de-deudas'],
   'como-invertir-en-cetes': ['reto-de-ahorro-52-semanas', 'afore-como-saber-en-cual-estas', 'como-ahorrar-si-eres-joven', 'fraude-por-whatsapp'],
