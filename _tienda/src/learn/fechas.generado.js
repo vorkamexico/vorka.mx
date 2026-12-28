@@ -79,6 +79,7 @@ export const FECHAS_LEARN = {
  "/learn/camino/constancia-de-situacion-fiscal/": "2026-12-27",
  "/learn/camino/carta-de-presentacion-para-empleo/": "2026-12-27",
  "/learn/camino/como-empezar-a-correr-desde-cero/": "2026-12-28",
+ "/learn/camino/acta-de-nacimiento-en-linea/": "2026-12-28",
  "/learn/negocio/": "2026-12-17",
  "/learn/negocio/como-hacer-que-tus-clientes-regresen/": "2026-10-31",
  "/learn/negocio/como-dejar-de-perder-citas/": "2026-10-31",
