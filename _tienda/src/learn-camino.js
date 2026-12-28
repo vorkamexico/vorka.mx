@@ -258,6 +258,11 @@ const F = {
   cdcSueno: { nombre: 'CDC, Centros para el Control y la Prevención de Enfermedades de Estados Unidos: About Sleep (15 de mayo de 2024)', url: 'https://www.cdc.gov/sleep/about/index.html' },
   nhlbiHabitos: { nombre: 'NHLBI, Institutos Nacionales de Salud de Estados Unidos: Sleep Deprivation and Deficiency, Healthy Sleep Habits (24 de marzo de 2022)', url: 'https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits' },
   nhlbiInsomnio: { nombre: 'NHLBI, Institutos Nacionales de Salud de Estados Unidos: What Is Insomnia? (24 de marzo de 2022)', url: 'https://www.nhlbi.nih.gov/health/insomnia' },
+  // Cómo empezar a correr desde cero (revisadas el 28 de diciembre de 2026)
+  nhsC25Plan: { nombre: 'NHS, Servicio Nacional de Salud del Reino Unido: Couch to 5K running plan (plan semana por semana)', url: 'https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/' },
+  nhsC25: { nombre: 'NHS, Servicio Nacional de Salud del Reino Unido: Get running with Couch to 5K', url: 'https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/' },
+  aapCorrer: { nombre: 'HealthyChildren.org, Academia Americana de Pediatría: Correr (consejos para prevenir lesiones)', url: 'https://www.healthychildren.org/Spanish/healthy-living/sports/Paginas/Running.aspx' },
+  aapEspinilla: { nombre: 'HealthyChildren.org, Academia Americana de Pediatría: Dolor del periostio (dolor de espinilla)', url: 'https://www.healthychildren.org/Spanish/health-issues/injuries-emergencies/sports-injuries/Paginas/Shin-Pain.aspx' },
   medlineHabitos: { nombre: 'MedlinePlus (Biblioteca Nacional de Medicina de Estados Unidos): Cambiar sus hábitos de sueño', url: 'https://medlineplus.gov/spanish/ency/patientinstructions/000757.htm' },
   medlineApnea: { nombre: 'MedlinePlus (Biblioteca Nacional de Medicina de Estados Unidos): Apnea del sueño', url: 'https://medlineplus.gov/spanish/sleepapnea.html' },
   imssDormir: { nombre: 'IMSS: Boletín 131/2025, Dormir bien mejora la salud mental y reduce la probabilidad de padecer enfermedades crónico degenerativas (14 de marzo de 2025)', url: 'https://www.imss.gob.mx/prensa/archivo/202503/131' },
@@ -321,7 +326,7 @@ const F = {
   lftPresentacion: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículo 133, fracciones I y III), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -523,6 +528,10 @@ const LLAMADO = {
   semanasAfore: llamadoGuia({ titulo: '¿Ya sabes en qué Afore está tu dinero?',
     texto: 'Tus semanas viven en el IMSS; tu ahorro para el retiro, en una Afore. Localízala con tu NSS en unos minutos y regístrate gratis.',
     href: r(S.afore), boton: 'Lee: cómo saber en qué Afore estás' }),
+  // Correr desde cero: el siguiente paso son los 2 días de fuerza que piden los CDC, con la rutina en casa sin pesas
+  correrFuerza: llamadoGuia({ titulo: '¿Y los días que no corres?',
+    texto: 'Los CDC piden fuerza al menos 2 días a la semana. Con 6 ejercicios sin pesas y 20 minutos fortaleces piernas, cadera y abdomen, lo que más trabaja al correr.',
+    href: r(S.ejercicio), boton: 'Lee: rutina de ejercicio en casa' }),
   // Tú en Vorka para quien escribe su carta de presentación sin experiencia: ejemplos reales que contar (mismos datos que «tuEnVorka»)
   tuEnVorkaPresentacion: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
     titulo: '¿Te faltan ejemplos para el segundo párrafo?',
@@ -4099,9 +4108,145 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.uvCartaPresentacion, F.fadPracticas, F.lftPresentacion, F.empleo],
     relacionadas: [S.cv, S.entrevista, S.correo],
   },
+  // =============== 37. Cómo empezar a correr desde cero (siguiente paso: rutina de ejercicio en casa, para la fuerza) ===============
+  // Revisada el 28 de diciembre de 2026 contra: NHS, Couch to 5K running plan (9 semanas, 3 carreras por semana con días de
+  // descanso en medio; cada sesión con 5 minutos de caminata para calentar y 5 para enfriar; semana 1: correr 1 minuto y
+  // caminar 1 minuto 30 segundos, 7 veces, y 1 minuto final; semana 5, carrera 3: 20 minutos seguidos; semana 9: 30 minutos
+  // seguidos; «it's totally okay to repeat a week»; botana ligera con carbohidratos 1 a 2 horas antes, como un plátano o un
+  // pan tostado; ropa reflejante y rutas iluminadas si está oscuro; agua en días calurosos; «speak to a GP first if you're
+  // worried about your health») y Get running with Couch to 5K (9 semanas o más, a tu ritmo; atención con audífonos a
+  // peatones, ciclistas y vehículos); HealthyChildren.org (AAP): Correr (aumentar no más del 10 % por semana; cambiar los
+  // tenis cada 6 meses o 300 a 500 millas; lesiones por hacer mucho y muy rápido, pie plano o arco alto, lesiones previas,
+  // terreno o clima; fortalecer cadera, glúteos, abdomen, rodilla y tobillo; superficies blandas y planas) y Dolor del
+  // periostio (la periostitis es la causa más común del dolor de espinilla en corredores; seguir corriendo puede volverla
+  // fractura por estrés; reposo sin correr; aumento máximo de 10 % por semana); OMS (150 a 300 minutos moderados o 75 a 150
+  // vigorosos); CDC (prueba del habla; fuerza al menos 2 días); NIDDK (parar ante dolor u opresión en el pecho, falta de
+  // aliento extrema, mareo o náuseas); NHLBI (consultar al médico si hay una condición de salud). El ejemplo de Diego, la
+  // tabla de tenis, el registro, los pasos de la primera salida y los errores son consejo nuestro y se dicen así. No da
+  // diagnósticos ni promete kilos. No caduca: revisar en diciembre de 2027 que el plan del NHS siga igual.
+  {
+    slug: S.correr, llamado: 'correrFuerza', actualizado: '2026-12-28', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo empezar a correr desde cero: plan de 9 semanas',
+    descripcion: 'Sal a correr esta semana con un plan gratuito de 3 días: de correr 1 minuto a 30 seguidos en 9 semanas, sin cansarte de más ni lastimarte.',
+    h1: 'Cómo empezar a correr desde cero: plan de 9 semanas, 3 días a la semana y sin lastimarte',
+    lead: 'Si nunca has corrido o te ahogas a la primera cuadra, no empieces corriendo: empieza <b>alternando 1 minuto de trote con 1 minuto y medio de caminata</b>, 3 días a la semana. Así arranca el plan gratuito del Servicio Nacional de Salud del Reino Unido (NHS), que en <b>9 semanas</b> te lleva a correr <b>30 minutos seguidos</b>. Abajo lo tienes traducido semana por semana, con lo que necesitas para salir mañana y las señales para parar.',
+    secciones: [
+      { h2: '¿Cómo empezar a correr desde cero?', html: caja('Lo esencial', ul([
+          'Corre <b>3 días a la semana</b> con un día de descanso en medio, por ejemplo lunes, miércoles y viernes (NHS).',
+          'Cada salida dura <b>25 a 40 minutos</b>: 5 de caminata para calentar, los bloques de trote y caminata, y 5 de caminata para enfriar.',
+          'Ve tan lento que <b>puedas hablar</b>. Si no puedes decir una frase completa, baja el ritmo o camina.',
+          'Si una semana te costó mucho, <b>repítela</b>. El NHS lo dice tal cual: está bien repetir una semana.',
+        ]))
+        + p('El error más común es salir a correr «hasta donde aguante»: terminas ahogado, te duelen las piernas dos días y no vuelves. Alternar trote y caminata hace lo contrario, y solo necesitas un cronómetro en el celular y unos tenis cómodos.') },
+
+      { h2: 'Tu primera salida, paso a paso', html: ol([
+          ['Elige tus 3 días y tu hora', 'Apúntalos en el calendario del celular con alarma. Que sean días con descanso en medio.'],
+          ['Elige una ruta plana y segura', 'Un parque, la pista de una unidad deportiva o una calle con banqueta amplia e iluminada. Si sales de noche o muy temprano, usa algo reflejante (NHS).'],
+          ['Come algo ligero 1 a 2 horas antes', 'Por ejemplo, un plátano o un pan tostado (NHS), y lleva agua si hace calor.'],
+          ['Camina 5 minutos', 'A paso firme, para calentar.'],
+          ['Haz 7 veces: trota 1 minuto y camina 1 minuto 30 segundos', 'Al final, trota 1 minuto más.'],
+          ['Camina 5 minutos más', 'Para enfriar. Luego estira las piernas suave. En total: 28 minutos y medio.'],
+          ['Anota', 'Cómo te fue, en el registro que está al final de la guía.'],
+        ])
+        + p('Consejo nuestro: programa el cronómetro de intervalos del celular (o busca «temporizador de intervalos» en tu tienda de apps) para que vibre en cada cambio y no tengas que ir viendo la pantalla. El NHS también tiene su app gratuita Couch to 5K, en inglés.') },
+
+      { h2: 'Plan para correr desde cero: semana por semana', html: p('Este es el plan Couch to 5K del NHS, traducido. Todas las salidas empiezan con 5 minutos de caminata y terminan con otros 5; en la tabla solo va la parte de en medio. Cuando una semana tiene salidas distintas, se indican por separado.')
+        + tabla(['Semana', 'Lo que haces en cada salida (3 por semana)', 'Duración total'], [
+          ['1', 'Trota 1 min y camina 1 min 30 s, <b>7 veces</b>; trota 1 min final', '28 min 30 s'],
+          ['2', 'Trota 1 min 30 s y camina 2 min, <b>5 veces</b>; trota 1 min 30 s final', '29 min'],
+          ['3', 'Trota 1 min 30 s, camina 1 min 30 s, trota 3, camina 3, trota 1 min 30 s, camina 1 min 30 s, trota 3', '25 min'],
+          ['4', 'Trota 3, camina 1 min 30 s, trota 5, camina 2 min 30 s, trota 3, camina 1 min 30 s, trota 5', '31 min 30 s'],
+          ['5', 'Salida 1: trota 5, camina 3, trota 5, camina 3, trota 5 · Salida 2: trota 8, camina 5, trota 8 · Salida 3: <b>trota 20 minutos seguidos</b>', '30 a 31 min'],
+          ['6', 'Salida 1: trota 5, camina 3, trota 8, camina 3, trota 5 · Salida 2: trota 10, camina 3, trota 10 · Salida 3: <b>trota 25 minutos seguidos</b>', '33 a 35 min'],
+          ['7', 'Trota <b>25 minutos</b> seguidos', '35 min'],
+          ['8', 'Trota <b>28 minutos</b> seguidos', '38 min'],
+          ['9', 'Trota <b>30 minutos</b> seguidos', '40 min'],
+        ], 'Plan Couch to 5K del NHS (Servicio Nacional de Salud del Reino Unido). Minutos, salvo donde dice segundos. La duración total incluye el calentamiento y el enfriamiento.')
+        + p('El nombre dice «5K», pero el plan mide <b>tiempo, no distancia</b>: la meta es trotar 30 minutos sin parar. Si en ese tiempo no llegas a 5 kilómetros, vas bien igual. El NHS dice que puedes terminarlo en <b>9 semanas o más</b>, a tu ritmo.') },
+
+      { h2: '¿Cómo empezar a correr y no cansarse tan rápido?', html: p('Cansarte un poco es normal. Ahogarte en el primer minuto casi siempre quiere decir una cosa: vas demasiado rápido.')
+        + tabla(['Lo que sientes', 'Qué quiere decir', 'Qué hacer'], [
+          ['Puedes hablar, pero no cantar', 'Intensidad moderada (CDC)', 'Ese es el ritmo de trote que buscas al empezar.'],
+          ['No puedes decir más de unas palabras sin tomar aire', 'Intensidad vigorosa (CDC)', 'Baja el ritmo. Trotar casi a paso de caminata está bien.'],
+          ['Te dan punzadas en el costado', 'Consejo nuestro: suele pasar al ir rápido o con el estómago lleno', 'Camina, respira hondo y suelta el aire despacio hasta que pase.'],
+          ['No llegas al final de un bloque', 'La semana todavía es mucho para ti', 'Termina caminando y repite esa semana antes de pasar a la siguiente.'],
+        ], 'Prueba del habla de los CDC. Lo demás es consejo nuestro.')
+        + p('Consejo nuestro: haz pasos cortos y ligeros, con la mirada al frente y los hombros sueltos. El NHS da la misma idea en su semana 1: cabeza arriba, espalda recta y hombros relajados.') },
+
+      { h2: '¿Cuánto correr si soy principiante?', html: p('Lo que marca el plan: <b>3 salidas de 25 a 40 minutos por semana</b>. No hace falta más para avanzar.')
+        + p('Para tu salud en general, la OMS recomienda a los adultos de <b>150 a 300 minutos a la semana</b> de actividad moderada o de <b>75 a 150</b> de actividad vigorosa, y los CDC suman ejercicios de fuerza <b>al menos 2 días</b>. Tus 3 salidas son un buen pedazo de eso; los días sin correr puedes caminar o hacer la ' + a(r(S.ejercicio), 'rutina de ejercicio en casa sin pesas') + ', que fortalece las piernas y la cadera que usas al correr.')
+        + p('Cuando termines el plan y quieras correr más, sube poco a poco: la Academia Americana de Pediatría (AAP) recomienda aumentar <b>no más del 10 % por semana</b>. Si esta semana corres 90 minutos en total, la próxima no pases de 99.') },
+
+      { h2: 'Ejemplo: así cabe el plan en una semana con trabajo y escuela', html: ejemplo('Diego tiene 20 años, estudia en la mañana y trabaja de 4 a 9 de la noche en una tienda. Su única hora libre fija es de 6:00 a 7:00 de la mañana. Así arma su semana 1:', tabla(['Día', 'Qué hace', 'Tiempo'], [
+          ['Lunes', 'Salida 1 en el parque que le queda a 5 minutos: camina 5, 7 bloques de trote y caminata, camina 5', '6:10 a 6:40'],
+          ['Martes', 'Descanso. Se va caminando rápido a la escuela en vez de tomar el camión dos paradas', '15 min'],
+          ['Miércoles', 'Salida 2, igual que el lunes', '6:10 a 6:40'],
+          ['Jueves', 'Rutina de fuerza en casa: 2 rondas de 6 ejercicios', '6:15 a 6:35'],
+          ['Viernes', 'Salida 3, igual que el lunes', '6:10 a 6:40'],
+          ['Sábado y domingo', 'Descanso', '—'],
+        ]) + p('El miércoles durmió mal y no pudo trotar el último bloque: lo terminó caminando, y el viernes le salió completo. Para no negociar consigo mismo a las 6 de la mañana, deja la ropa y los tenis listos junto a la cama desde la noche anterior.'))
+        + p('Si no sabes de dónde sacar esa media hora, en la guía de ' + a(r(S.tiempo), 'cómo organizar mi tiempo') + ' cuentas tus horas libres y armas un horario semanal. Y si correr temprano te quita sueño, revisa ' + a(r(S.dormir), 'cómo dormir mejor') + '.') },
+
+      { h2: '¿Qué tenis usar para empezar a correr?', html: p('No necesitas los más caros. Necesitas que te queden bien y que no estén acabados. Esto dice la AAP:')
+        + tabla(['Si tu pie es…', 'Busca tenis de…', 'Cómo saberlo (prueba de la AAP)'], [
+          ['Plano', '<b>Control de movimiento</b>', 'Moja tu pie y písalo sobre un cartón: la huella sale casi completa'],
+          ['De arco normal', '<b>Estabilidad</b>', 'La huella muestra la curva del arco a medias'],
+          ['De arco alto', '<b>Acolchonado</b>', 'Casi solo se marcan el talón y la parte de adelante'],
+        ], 'Tipos de pie y de tenis según HealthyChildren.org (AAP).')
+        + ul([
+          'Que <b>ajusten bien</b>: ni apretados ni flojos. Pruébatelos en la tarde, con los calcetines con los que vas a correr (consejo nuestro).',
+          'Cámbialos <b>cada 6 meses o cada 300 a 500 millas</b> (unos 480 a 800 km), lo que pase primero (AAP).',
+          'Ropa: la que te deje moverte cómodo (NHS). Consejo nuestro: evita playeras de algodón grueso en días de calor, porque se empapan y rozan.',
+        ]) },
+
+      { h2: '¿Cómo empezar a correr con sobrepeso o si nunca has hecho ejercicio?', html: p('El mismo plan sirve, porque empieza con bloques de 1 minuto y mucha caminata. Solo ajusta dos cosas:')
+        + ol([
+          ['Si tienes una condición de salud', 'Por ejemplo presión alta, diabetes, asma o algo del corazón, o si te preocupa tu salud: habla con tu médico antes de empezar (NHLBI y NHS). Si tienes IMSS, ve a tu Unidad de Medicina Familiar.'],
+          ['Si la semana 1 te queda grande', 'Consejo nuestro: haz primero 1 o 2 semanas de caminata rápida de 30 minutos, 3 días, y luego empieza el plan. Repetir semanas no es hacer trampa.'],
+        ])
+        + p('La AAP recomienda correr en <b>superficies blandas y planas</b>, de preferencia tierra o pasto, lo que ayuda si te pesan las rodillas. Y una aclaración honesta: esta guía no promete kilos. Los beneficios que citan la OMS y los CDC son para tu salud; si tu meta es bajar de peso, platícalo con tu médico.') },
+
+      { h2: '¿Cuándo parar? Dolor de espinilla y otras señales', html: tabla(['Señal', 'Qué hacer', 'Fuente'], [
+          ['<b>Dolor u opresión en el pecho</b>, el cuello, el hombro o el brazo', 'Detente y busca ayuda de inmediato.', 'NIDDK'],
+          ['Falta de aliento extrema, mareo o náuseas', 'Detente y busca ayuda de inmediato.', 'NIDDK'],
+          ['Dolor en la orilla de adentro de la espinilla', 'Es la causa más común de dolor de espinilla en corredores (periostitis). Deja de correr y descansa: seguir corriendo puede volverla una fractura por estrés.', 'AAP'],
+          ['Dolor en un punto exacto del hueso, que empeora con los días', 'Consulta al médico.', 'AAP'],
+          ['Piernas cargadas uno o dos días después', 'Es normal al empezar. Camina, estira suave y sigue el plan.', 'Consejo nuestro'],
+        ])
+        + p('El NHS lo resume en una línea: escucha a tu cuerpo, ve a tu ritmo y <b>para si algo no se siente bien</b>.') },
+
+      { h2: 'Errores comunes al empezar a correr', html: tabla(['Error', 'Qué hacer en su lugar'], [
+          ['Salir a correr «hasta donde aguante» el primer día.', 'Semana 1: bloques de 1 minuto. Lo difícil es volver el miércoles, no aguantar el lunes.'],
+          ['Correr diario porque vas motivado.', '3 días con descanso en medio, como marca el NHS. Los otros días, camina o haz fuerza.'],
+          ['Correr con los tenis viejos de la escuela, ya sin suela.', 'Revisa la suela y el tiempo de uso: la AAP pide cambiarlos cada 6 meses o 300 a 500 millas.'],
+          ['Ir con audífonos a todo volumen por calles con tráfico.', 'Volumen bajo o un solo audífono, y atento a peatones, bicis y coches (NHS).'],
+        ], 'Consejo nuestro, salvo lo atribuido a las fuentes.') },
+
+      { h2: 'Registro para copiar', html: p('Cópialo en tus notas y llena una línea por salida (consejo nuestro). Ver las 27 palomitas juntas ayuda más que cualquier frase motivadora.')
+        + caja('Registro de mi plan, listo para copiar', ul([
+          'Mis días: ___, ___ y ___ · Mi hora: ___ · Mi ruta: ___',
+          'Semana ___ · Salida 1: ¿completa? sí / no · ¿Cómo me sentí? (1 a 5): ___',
+          'Semana ___ · Salida 2: ¿completa? sí / no · ¿Cómo me sentí?: ___',
+          'Semana ___ · Salida 3: ¿completa? sí / no · ¿Cómo me sentí?: ___',
+          '¿Paso a la siguiente semana? Sí, si completé las 3 salidas · No, si me faltó alguna: la repito',
+          'Dolor que no se quitó en 2 o 3 días: ___ (si hay, no corro y lo reviso)',
+        ])) },
+    ],
+    faq: [
+      { p: '¿Cómo empezar a correr desde cero?', r: 'Alterna trote y caminata 3 días a la semana, con un día de descanso en medio. La primera semana del plan Couch to 5K del NHS es: 5 minutos caminando, 7 veces 1 minuto de trote y 1 minuto 30 segundos de caminata, 1 minuto más de trote y 5 minutos caminando.' },
+      { p: '¿Cuánto tiempo tarda en correr 5 km un principiante?', r: 'El plan del NHS lleva en 9 semanas a trotar 30 minutos seguidos, y dice que puedes tardar más si lo necesitas. Mide tiempo, no distancia: según tu ritmo, en 30 minutos puedes llegar a 5 km o quedarte un poco antes.' },
+      { p: '¿Cómo empezar a correr y no cansarse?', r: 'Trota tan lento que puedas hablar pero no cantar, que es la intensidad moderada según los CDC, y alterna con caminata. Si te ahogas, baja el ritmo o camina; si no terminas una semana, repítela.' },
+      { p: '¿Cuántos días a la semana debo correr si soy principiante?', r: 'Tres, con un día de descanso entre cada salida, como marca el plan del NHS. Los demás días puedes caminar o hacer ejercicios de fuerza: los CDC recomiendan fuerza al menos 2 días a la semana.' },
+      { p: '¿Es mejor correr en la mañana o en la noche?', r: 'La mejor hora es la que puedes cumplir 3 veces por semana. Si corres de noche o muy temprano, el NHS recomienda usar ropa reflejante y rutas iluminadas. Come algo ligero 1 a 2 horas antes, como un plátano.' },
+      { p: '¿Sirve correr en la caminadora para empezar?', r: 'Sí, puedes seguir el mismo plan de tiempos en caminadora. Consejo nuestro: usa una velocidad a la que puedas hablar y bájala en los bloques de caminata.' },
+      { p: '¿Por qué me duelen las espinillas al correr?', r: 'La causa más común en corredores es la periostitis, casi siempre por aumentar el ejercicio muy rápido, según la Academia Americana de Pediatría. Deja de correr y descansa; si el dolor está en un punto exacto o empeora, consulta al médico.' },
+    ],
+    fuentes: [F.nhsC25Plan, F.nhsC25, F.aapCorrer, F.aapEspinilla, F.omsActividad, F.cdcAdultos, F.cdcIntensidad, F.niddkActivo, F.nhlbiRiesgos],
+    relacionadas: [S.ejercicio, S.tiempo, S.dormir],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a la Universidad Veracruzana, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a la OMS, a la OPS, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la Universidad de Texas en Austin, a los CDC, a la FDA, a la American Federation of Teachers ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a la Universidad Veracruzana, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a la OMS, a la OPS, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la Universidad de Texas en Austin, a los CDC, a la FDA, al NHS del Reino Unido, a la Academia Americana de Pediatría, a la American Federation of Teachers ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
