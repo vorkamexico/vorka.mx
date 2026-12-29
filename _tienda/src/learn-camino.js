@@ -324,9 +324,18 @@ const F = {
   uvCartaPresentacion: { nombre: 'Universidad Veracruzana, Bolsa de Trabajo: Cómo escribir una excelente carta de presentación', url: 'https://www.uv.mx/bolsadetrabajo/files/2012/12/Como-escribir-carta-presentacion.pdf' },
   fadPracticas: { nombre: 'Facultad de Artes y Diseño, UNAM: Requisitos para solicitar carta de presentación para realizar prácticas profesionales', url: 'https://fad.unam.mx/wp-content/uploads/2021/02/carta-presentacion-pp.pdf' },
   lftPresentacion: { nombre: 'Ley Federal del Trabajo, texto vigente (última reforma DOF 14-05-2026; artículo 133, fracciones I y III), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+  // Acta de nacimiento en línea (revisadas el 28 de diciembre de 2026)
+  rcActa: { nombre: 'Plataforma Nacional del Registro Civil: Acta de nacimiento en línea, requisitos (Llave MX, CURP o datos del acta, pago en línea; costo por entidad, respuesta inmediata, sin vigencia)', url: 'https://www.miregistrocivil.gob.mx/public/actas/commons/RequisitosTramites.xhtml?idTramite=1' },
+  rcCaptura: { nombre: 'Plataforma Nacional del Registro Civil: Captura de registro de acta, requisitos', url: 'https://www.miregistrocivil.gob.mx/public/actas/commons/RequisitosTramites.xhtml?idTramite=4' },
+  rcCorreccion: { nombre: 'Plataforma Nacional del Registro Civil: Corrección de registro de acta, requisitos', url: 'https://www.miregistrocivil.gob.mx/public/actas/commons/RequisitosTramites.xhtml?idTramite=5' },
+  rcAclaracion: { nombre: 'Plataforma Nacional del Registro Civil: Aclaración administrativa de acta por error o enmienda, requisitos', url: 'https://www.miregistrocivil.gob.mx/public/actas/commons/RequisitosTramites.xhtml?idTramite=6' },
+  rcInexistencia: { nombre: 'Plataforma Nacional del Registro Civil: Constancia de inexistencia de acta de nacimiento, requisitos', url: 'https://www.miregistrocivil.gob.mx/public/actas/commons/RequisitosTramites.xhtml?idTramite=7' },
+  rcValidez: { nombre: 'Registro Civil (RENAPO): Consulta de validez de acta digital de nacimiento, matrimonio o defunción (eVAR)', url: 'https://cevar.registrocivil.gob.mx/eVAR/ConsultaFolio.jsp' },
+  renapoTramites: { nombre: 'RENAPO (Secretaría de Gobernación): trámites y servicios, expedición de la copia certificada del acta de nacimiento en línea y copia certificada autorizada en una oficina consular', url: 'https://www.gob.mx/segob/renapo' },
+  segobFormatoActa: { nombre: 'SEGOB, Dirección General del RENAPO: Anexo 1, Formato Único del Acta de Nacimiento (diseño, contenido, medidas de seguridad y periodo de transición), publicado por la Cámara de Diputados', url: 'https://www.diputados.gob.mx/documentos/N_Acta_Nacimiento.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -528,6 +537,13 @@ const LLAMADO = {
   semanasAfore: llamadoGuia({ titulo: '¿Ya sabes en qué Afore está tu dinero?',
     texto: 'Tus semanas viven en el IMSS; tu ahorro para el retiro, en una Afore. Localízala con tu NSS en unos minutos y regístrate gratis.',
     href: r(S.afore), boton: 'Lee: cómo saber en qué Afore estás' }),
+  // Acta de nacimiento: la corrección y la captura piden subir la identificación y el acta en PDF, JPG o PNG
+  pesoActa: llamadoProducto({ etiqueta: 'Reduce el peso de tus documentos', producto: 'Reducir peso', de: 'Herramienta gratis · Vorka Learn', icono: 'subir', chip: 'Gratis',
+    titulo: '¿Te piden subir tu acta o tu INE escaneada y el archivo no pasa?',
+    texto: 'La captura, la corrección y la aclaración del acta piden subir tu identificación y tu acta en PDF, JPG o PNG.',
+    puntos: ['Comprime una foto o un PDF para que pese menos de lo que te piden: 2 MB, 1 MB o menos.', 'Funciona en tu navegador y no pide cuenta.', 'Tu archivo se queda en tu dispositivo: no se sube a Vorka.'],
+    nota: 'Es una herramienta de Vorka México: no está ligada a RENAPO ni al Registro Civil y no hace el registro por ti.',
+    href: '/learn/herramientas/reducir-peso/', boton: 'Reducir el peso de un archivo' }),
   // Correr desde cero: el siguiente paso son los 2 días de fuerza que piden los CDC, con la rutina en casa sin pesas
   correrFuerza: llamadoGuia({ titulo: '¿Y los días que no corres?',
     texto: 'Los CDC piden fuerza al menos 2 días a la semana. Con 6 ejercicios sin pesas y 20 minutos fortaleces piernas, cadera y abdomen, lo que más trabaja al correr.',
@@ -4243,6 +4259,114 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.nhsC25Plan, F.nhsC25, F.aapCorrer, F.aapEspinilla, F.omsActividad, F.cdcAdultos, F.cdcIntensidad, F.niddkActivo, F.nhlbiRiesgos],
     relacionadas: [S.ejercicio, S.tiempo, S.dormir],
+  },
+  // =============== 38. Acta de nacimiento en línea (siguiente paso: reducir el peso de los archivos que pide la corrección) ===============
+  // Revisada el 28 de diciembre de 2026 contra: Plataforma Nacional del Registro Civil (miregistrocivil.gob.mx), fichas de
+  // requisitos idTramite=1 (acta de nacimiento en línea: cuenta Llave MX; CURP o, en su lugar, nombre completo, fecha y lugar
+  // de nacimiento; pago en línea; costo diferente por entidad federativa; respuesta inmediata; sin vigencia; copia digital
+  // oficial; validez en cevar.registrocivil.gob.mx), idTramite=4 (captura de registro de acta: Llave MX, identificación
+  // oficial vigente del titular y el acta en PDF, JPG o PNG; 5 días; costo por entidad), idTramite=5 (corrección de datos
+  // generados por error al digitalizar el acta: mismos requisitos; 5 días), idTramite=6 (aclaración administrativa: además,
+  // documentos que comprueben el dato y pago; 5 días) e idTramite=7 (constancia de inexistencia: nombre, fecha y lugar de
+  // nacimiento y nombres de la madre y el padre; inmediata); RENAPO (lista «Expedición de la copia certificada del acta de
+  // nacimiento en línea» y la copia certificada autorizada en una oficina consular); SEGOB-RENAPO, Anexo 1 «Formato Único
+  // del Acta de Nacimiento» (identificador electrónico de 20 dígitos verificable en línea, código de verificación ligado a la
+  // CURP, código QR, firma electrónica avanzada con los mismos efectos jurídicos que la autógrafa, y la impresión en hoja
+  // blanca tipo bond, a color o en blanco y negro, plenamente válida para cualquier trámite), e INE (documentos para la
+  // credencial: el acta no tiene que ser reciente). Los costos no se publican por estado en la fuente oficial: la guía no da
+  // montos. La tabla de errores, la lista, el mensaje y el ejemplo de Fernanda son nuestros y se dicen así.
+  // No caduca por año: revisar en junio de 2027 que la plataforma siga pidiendo lo mismo.
+  {
+    slug: S.acta, llamado: 'pesoActa', actualizado: '2026-12-28', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Acta de nacimiento en línea: paso a paso y si no aparece',
+    descripcion: 'Descarga hoy tu acta de nacimiento en línea en la página oficial, sin pagarle de más a páginas falsas, y qué hacer si no aparece o tiene errores.',
+    h1: 'Acta de nacimiento en línea: cómo sacarla en la página oficial, cuánto cuesta y qué hacer si no aparece',
+    lead: 'Para sacar tu acta de nacimiento en línea necesitas tres cosas: una cuenta de <b>Llave MX</b>, tu <b>CURP</b> (o tu nombre completo, fecha y lugar de nacimiento) y pagar en línea lo que cobra el estado donde te registraron. La página oficial es la <b>Plataforma Nacional del Registro Civil</b> (miregistrocivil.gob.mx) y la descargas <b>al momento</b>. Abajo están los pasos, cómo no caer en páginas que cobran de más y qué hacer si tu acta no aparece o sale con un error.',
+    secciones: [
+      { h2: '¿Cómo sacar el acta de nacimiento en línea?', html: caja('Lo esencial', ul([
+          'La página oficial es <b>miregistrocivil.gob.mx</b>. Si la dirección no termina en <b>.gob.mx</b>, no es del gobierno (consejo nuestro).',
+          'Necesitas <b>Llave MX</b>, tu CURP o tus datos de nacimiento, y pagar en línea. El costo lo pone <b>cada estado</b>.',
+          'La entrega es <b>inmediata</b> y el acta <b>no tiene vigencia</b>, según la plataforma.',
+          'Impresa en <b>hoja blanca</b>, a color o en blanco y negro, es válida para cualquier trámite (SEGOB).',
+        ]))
+        + p('Estos son los pasos tal como los pide la plataforma, con lo que nosotros revisaríamos en cada uno:')
+        + ol([
+          ['Crea tu Llave MX o inicia sesión', `Es la cuenta única del gobierno para trámites en línea. Si no la tienes, en ${a(r(S.llave), 'cómo crear tu Llave MX')} está el paso a paso; tarda unos minutos.`],
+          ['Entra a la Plataforma Nacional del Registro Civil', 'Escribe tú la dirección <b>miregistrocivil.gob.mx</b> en el navegador o entra desde gob.mx, en «Acta de nacimiento». Consejo nuestro: no le des clic a anuncios ni a ligas que te mandan por WhatsApp.'],
+          ['Elige «Acta de nacimiento en línea»', 'Captura la <b>CURP</b> de la persona registrada. Si no la tienes a la mano, usa su nombre completo, fecha y lugar de nacimiento.'],
+          ['Revisa los datos antes de pagar', 'Que sean tu nombre, tus apellidos, tu fecha y tu estado. Si algo no coincide, no pagues todavía: más abajo está qué hacer.'],
+          ['Paga en línea', 'El monto depende del estado donde te registraron y la plataforma te lo muestra antes de cobrar.'],
+          ['Descarga el PDF y guárdalo en dos lugares', 'Consejo nuestro: en tu celular y en tu correo o tu nube, con un nombre claro como «Acta-Nacimiento-Fernanda-Ruiz.pdf». Así no vuelves a pagar la próxima vez.'],
+        ])
+        + p('¿Es tu primera credencial para votar o tu cartilla? Esta es justo la acta que vas a llevar: revisa también los requisitos de ' + a(r(S.ine), 'la primera credencial del INE') + ' y de ' + a(r(S.cartilla), 'la cartilla militar') + '.') },
+
+      { h2: '¿Cuánto cuesta el acta de nacimiento en línea?', html: p('Depende del estado donde te registraron, no de donde vives ahora. La Plataforma Nacional del Registro Civil lo dice así: el costo es <b>diferente por entidad federativa</b>, y no publica una tabla única de montos. Por eso aquí no te damos una cifra que podría estar vieja.')
+        + p('Lo que sí puedes hacer es comparar: si una página te cobra mucho más de lo que te marca la plataforma oficial para tu estado, es un intermediario o un fraude (consejo nuestro).')
+        + caja('Antes de pagar, revisa esto', ul([
+          'La dirección dice <b>miregistrocivil.gob.mx</b> o <b>gob.mx</b>, sin guiones ni palabras extra como «acta-gob» o «tramite-acta».',
+          'Te pidió entrar con <b>Llave MX</b>. Una página que solo pide tu CURP y tu tarjeta no es la oficial.',
+          'Ves tus datos y el monto <b>antes</b> de pagar.',
+          'Nadie te pide pagar por transferencia a una persona ni por WhatsApp.',
+        ]))
+        + nota('Lista propia de Vorka Learn. Si ya le diste tus datos de tarjeta a una página falsa, llama a tu banco y bloquéala; en ' + a('/learn/finanzas/fraude-por-whatsapp/', 'la guía de fraudes') + ' está qué más hacer.') },
+
+      { h2: '¿El acta de nacimiento impresa en hoja blanca es válida?', html: p('Sí. El documento oficial de SEGOB y RENAPO sobre el Formato Único del Acta de Nacimiento dice que las actas impresas en <b>hoja blanca tipo bond</b>, a color o en blanco y negro, son <b>plenamente válidas para realizar cualquier trámite</b>.')
+        + p('Lo que la hace válida no es el papel: es la <b>firma electrónica avanzada</b>, que según ese documento produce los mismos efectos que una firma a mano, y tres datos para verificarla:')
+        + tabla(['Dato', 'Dónde está', 'Para qué sirve'], [
+          ['Identificador electrónico', 'Arriba: una serie de <b>20 dígitos</b>', 'Distingue cada impresión y se verifica en línea'],
+          ['Código de verificación', 'Abajo, junto a la firma', 'Comprueba los datos y liga el acta con tu CURP'],
+          ['Código QR', 'Abajo', 'Permite verificar que el acta es auténtica'],
+        ])
+        + p('Si en una ventanilla dudan de tu acta impresa, la plataforma tiene una consulta de validez en <b>cevar.registrocivil.gob.mx</b>, donde se revisa el folio del acta digital.')
+        + caja('Mensaje si te rechazan el acta impresa (cópialo y cambia lo que está entre corchetes)', p('Buen día. Les entrego mi acta de nacimiento descargada de la Plataforma Nacional del Registro Civil el [fecha]. Trae firma electrónica avanzada, identificador electrónico y código QR, y se puede verificar en cevar.registrocivil.gob.mx. El Formato Único del Acta de Nacimiento de SEGOB señala que la impresión en hoja blanca es válida para cualquier trámite. ¿Me pueden indicar por escrito qué documento necesitan en su lugar? Gracias.'))
+        + p('Consejo nuestro: pide la respuesta por escrito o por correo. Muchas veces el problema se resuelve ahí, y si no, ya sabes exactamente qué te piden.') },
+
+      { h2: '¿Cuánto tiempo es válida el acta de nacimiento?', html: p('La plataforma dice que el acta en línea es <b>sin vigencia</b>: no caduca. Para tu credencial de elector, el INE tampoco pide que sea reciente; basta con que sea legible y no esté maltratada.')
+        + p('Lo que pasa es que algunas escuelas, empresas o dependencias piden un acta «actualizada» o «reciente» por sus propias reglas. Consejo nuestro: pregunta de cuántos meses la aceptan antes de pagar otra. Si ya la tienes en PDF, a veces basta con imprimir de nuevo la que descargaste.')
+        + ejemplo('Fernanda tiene 17 años, vive en Celaya y en enero tiene que entregar su acta para la inscripción de la prepa y, al cumplir 18, para su credencial del INE.', ul([
+          'Crea su Llave MX con su CURP, su celular y su correo un domingo en la noche.',
+          'Entra a miregistrocivil.gob.mx, pone su CURP y ve que la plataforma le muestra el costo de Guanajuato antes de pagar.',
+          'Paga en línea con ayuda de su mamá, descarga el PDF y lo guarda en su celular y en su correo.',
+          'Imprime dos copias en hoja blanca: una para la prepa y otra para la carpeta de papeles del INE.',
+          'Meses después, cuando el INE le pide su acta, no paga otra: imprime la misma, porque no caduca.',
+        ])) },
+
+      { h2: '¿Qué hago si no aparece mi acta de nacimiento en línea?', html: p('Si la plataforma no encuentra tu acta, casi siempre es porque tu registro todavía no está capturado en el sistema nacional o porque buscaste con un dato distinto. Ve en este orden:')
+        + ol([
+          ['Busca de las dos formas', 'Primero con tu CURP y luego con tu nombre completo, fecha y lugar de nacimiento tal como vienen en tu acta en papel, con los mismos acentos y apellidos.'],
+          ['Revisa tu CURP', `Si tu CURP tiene un error, la búsqueda puede fallar. Consúltala gratis; si hay que corregirla, RENAPO lo hace en un módulo CURP con tu identificación y tu acta como documento probatorio. En ${a(r(S.curp), 'la guía de la CURP')} te explicamos cómo prepararte.`],
+          ['Pide la «Captura de registro de acta»', 'Es un trámite de la misma plataforma para que digitalicen tu acta. Pide Llave MX, tu <b>identificación oficial vigente</b> y tu acta en papel escaneada o fotografiada, en <b>PDF, JPG o PNG</b>. La respuesta tarda <b>5 días</b> y el costo depende del estado.'],
+          ['Si nunca te registraron', 'La plataforma tiene una <b>constancia de inexistencia</b> de acta de nacimiento: pide nombre completo, fecha y lugar de nacimiento y los nombres de tu mamá y tu papá. El registro como tal se hace en el Registro Civil de tu estado.'],
+        ])
+        + p('Si naciste fuera de México y te registraron en un consulado, RENAPO tiene un trámite aparte: la copia certificada del acta autorizada en una oficina consular de México.') },
+
+      { h2: '¿Qué hago si mi acta de nacimiento tiene errores?', html: p('Primero identifica de dónde viene el error, porque cada caso tiene su trámite en la misma plataforma, con Llave MX y una respuesta en <b>5 días</b>:')
+        + tabla(['Si el error…', 'Trámite', 'Qué necesitas'], [
+          ['Está en la versión digital, pero tu acta en papel está bien', 'Corrección de registro de acta', 'Identificación oficial vigente y el acta en PDF, JPG o PNG'],
+          ['Viene desde tu acta original (un nombre mal escrito, una fecha)', 'Aclaración administrativa de acta', 'Lo mismo, más los <b>documentos que comprueben</b> el dato correcto y el pago'],
+          ['Es de tu CURP, no del acta', 'Corrección de la CURP con RENAPO, en un módulo CURP', 'Tu identificación y tu acta como documento probatorio'],
+        ])
+        + nota('Tabla propia de Vorka Learn con los trámites que publica la Plataforma Nacional del Registro Civil. Los costos varían por estado.')
+        + p('Consejo nuestro: los portales suelen rechazar archivos pesados o borrosos. Escanea con buena luz, que se lean las cuatro esquinas, y si el PDF pesa mucho, ' + a('/learn/herramientas/reducir-peso/', 'redúcele el peso') + ' antes de subirlo.')
+        + caja('Lista para revisar tu acta en 2 minutos', ul([
+          'Nombre y apellidos, letra por letra, con acentos.',
+          'Fecha y lugar de nacimiento.',
+          'Tu CURP impresa en el acta coincide con la de tu INE o tu escuela.',
+          'Nombres de tu mamá y tu papá.',
+          'Se leen el identificador electrónico, el código de verificación y el QR.',
+        ])) },
+    ],
+    faq: [
+      { p: '¿Cómo sacar el acta de nacimiento en línea?', r: 'En la Plataforma Nacional del Registro Civil (miregistrocivil.gob.mx): entra con tu Llave MX, captura tu CURP o tu nombre completo, fecha y lugar de nacimiento, paga en línea y descarga el PDF al momento.' },
+      { p: '¿Puedo sacar mi acta de nacimiento sin CURP?', r: 'Sí. La plataforma acepta, en lugar de la CURP, el nombre completo, la fecha y el lugar de nacimiento de la persona registrada. Lo que sí necesitas es una cuenta de Llave MX.' },
+      { p: '¿El acta de nacimiento en línea es gratis?', r: 'No en la plataforma oficial: se paga y el costo lo pone cada estado. Desconfía de páginas que prometen el acta «gratis» o que cobran mucho más de lo que muestra la plataforma para tu estado.' },
+      { p: '¿Puedo sacar un acta de nacimiento de otro estado?', r: 'Sí. La plataforma es nacional: buscas tu acta desde donde estés y pagas lo que cobra el estado donde te registraron.' },
+      { p: '¿Cuánto tarda el acta de nacimiento en línea?', r: 'La plataforma indica que la respuesta es inmediata: pagas y descargas. Si tu acta no aparece y pides la captura de registro, ese trámite tarda 5 días.' },
+      { p: 'Pagué mi acta de nacimiento en línea y no aparece, ¿qué hago?', r: 'Primero confirma que pagaste en miregistrocivil.gob.mx y no en una página parecida. Luego entra con tu Llave MX y revisa el estado de tu trámite en la misma plataforma. Si pagaste en una página falsa, avisa a tu banco.' },
+      { p: '¿El acta de nacimiento tiene vigencia?', r: 'No. La plataforma la marca como sin vigencia y el INE no pide que sea reciente. Algunas escuelas o empresas piden una «actualizada» por sus reglas: pregunta de cuántos meses la aceptan.' },
+    ],
+    fuentes: [F.rcActa, F.rcCaptura, F.rcCorreccion, F.rcAclaracion, F.rcInexistencia, F.rcValidez, F.renapoTramites, F.segobFormatoActa, F.ineDocs, F.renapoFaq],
+    relacionadas: [S.ine, S.cartilla, S.llave],
   },
 ];
 
