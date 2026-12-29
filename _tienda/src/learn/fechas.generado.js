@@ -81,6 +81,7 @@ export const FECHAS_LEARN = {
  "/learn/camino/como-empezar-a-correr-desde-cero/": "2026-12-28",
  "/learn/camino/acta-de-nacimiento-en-linea/": "2026-12-28",
  "/learn/camino/como-poner-una-queja-en-profeco/": "2026-12-29",
+ "/learn/camino/ine-robada-o-extraviada/": "2026-12-29",
  "/learn/negocio/": "2026-12-17",
  "/learn/negocio/como-hacer-que-tus-clientes-regresen/": "2026-10-31",
  "/learn/negocio/como-dejar-de-perder-citas/": "2026-10-31",

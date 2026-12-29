@@ -49,7 +49,7 @@ const TEMAS = [
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no presenta declaraciones ni hace facturas/, /no da asesoría financiera ni fiscal/] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 39,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 40,
     oficiales: /^https:\/\/(www\.gob\.mx\/(public\/tramites|becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076|1119691|850665)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx|www\.niddk\.nih\.gov|www\.uv\.mx\/bolsadetrabajo|fad\.unam\.mx|www\.nhs\.uk|www\.healthychildren\.org|www\.miregistrocivil\.gob\.mx|cevar\.registrocivil\.gob\.mx|concilianet\.profeco\.gob\.mx)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/tienda/simuladores/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
@@ -63,7 +63,7 @@ const TEMAS = [
       'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
       'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/', 'como-hablar-en-publico-sin-nervios': '/voluntariado/',
       'como-pedir-aumento-de-sueldo': '/tienda/clara/', 'como-manejar-el-estres-academico': '/tienda/simuladores/',
-      'como-organizar-mi-tiempo': '/tienda/simuladores/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/', 'rutina-de-ejercicio-en-casa-para-principiantes': '/learn/camino/como-organizar-mi-tiempo/', 'cambio-de-domicilio-ine': '/voluntariado/', 'carta-de-renuncia-voluntaria': '/tienda/clara/', 'carta-poder-simple': '/learn/camino/llave-mx-como-crearla/', 'salario-minimo': '/tienda/clara/', 'como-dejar-de-vapear': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/', 'semanas-cotizadas-imss': '/learn/camino/afore-como-saber-en-cual-estas/', 'acta-de-nacimiento-en-linea': '/learn/herramientas/reducir-peso/', 'como-poner-una-queja-en-profeco': '/learn/herramientas/reducir-peso/', 'constancia-de-situacion-fiscal': '/tienda/clara/', 'carta-de-presentacion-para-empleo': '/voluntariado/', 'como-empezar-a-correr-desde-cero': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/' },
+      'como-organizar-mi-tiempo': '/tienda/simuladores/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/', 'rutina-de-ejercicio-en-casa-para-principiantes': '/learn/camino/como-organizar-mi-tiempo/', 'cambio-de-domicilio-ine': '/voluntariado/', 'carta-de-renuncia-voluntaria': '/tienda/clara/', 'carta-poder-simple': '/learn/camino/llave-mx-como-crearla/', 'salario-minimo': '/tienda/clara/', 'como-dejar-de-vapear': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/', 'semanas-cotizadas-imss': '/learn/camino/afore-como-saber-en-cual-estas/', 'acta-de-nacimiento-en-linea': '/learn/herramientas/reducir-peso/', 'como-poner-una-queja-en-profeco': '/learn/herramientas/reducir-peso/', 'ine-robada-o-extraviada': '/learn/finanzas/como-saber-si-estoy-en-buro-de-credito/', 'constancia-de-situacion-fiscal': '/tienda/clara/', 'carta-de-presentacion-para-empleo': '/voluntariado/', 'como-empezar-a-correr-desde-cero': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/tienda/simuladores/': [/no son el examen oficial/, /no aseguran tu lugar/],
@@ -839,5 +839,34 @@ describe('Vorka Learn › Elegir tu camino: cómo poner una queja en Profeco', (
   });
   it('lo que es consejo nuestro se dice como consejo', () => {
     expect((t.match(/[Cc]onsejo nuestro|[Tt]abla propia|[Ll]ista propia/g) || []).length).toBeGreaterThanOrEqual(6);
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: INE robada o extraviada', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'ine-robada-o-extraviada');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('trae lo esencial, los pasos, el guion, la tabla de documentos, el calendario, la lista, el ejemplo marcado y la tabla de errores', () => {
+    expect(x.titulo.length).toBeLessThanOrEqual(60);
+    expect(x.descripcion.length).toBeLessThanOrEqual(155);
+    for (const c of ['Lo esencial', 'Guion para tu llamada a INETEL (guárdalo en tus notas)', 'Es gratis', 'Las primeras 24 horas: lista para palomear']) expect(t).toContain(`<b>${c}</b>`);
+    for (const f of ['Repórtala a INETEL', 'Revisa que el reporte quedó', 'Saca tu cita', 'Ve al módulo dentro de los 30 días', 'Recoge tu credencial']) expect(t).toContain(`<li><b>${f}</b>`);
+    for (const v of ['Acta de nacimiento', 'Identificación con fotografía', 'Comprobante de domicilio', 'Reposición (sin cambiar datos)', 'Reimpresión por robo o extravío', 'Pasaron los 30 días y no fui al módulo']) expect(t).toContain(`<th scope="row">${v}</th>`);
+    expect(t).toContain('Ejemplo propio de Vorka Learn, con cifras inventadas');
+    expect(x.secciones.map(y => y.h2)).toEqual(expect.arrayContaining(['¿Qué hacer si te robaron o perdiste tu INE?', '¿Cómo reportar la INE robada o extraviada?', '¿Qué requisitos piden para la reposición de la INE?', '¿Hasta cuándo puedo reponer mi INE en 2027?']));
+  });
+  it('cita al INE y a la CONDUSEF tal como lo dicen', () => {
+    expect(x.lead).toContain('800 433 2000');
+    expect(x.lead).toContain('<b>30 días</b>');
+    expect(x.lead).toContain('<b>hasta el 8 de febrero de 2027</b>');
+    expect(t).toContain('<b>8 de febrero de 2027</b>');
+    expect(t).toContain('<b>21 de mayo de 2027</b>');
+    expect(t).toContain('<b>25 de enero de 2027</b>');
+    expect(t).toContain('<b>no más de 3 meses</b>');
+    expect(t).toContain('<b>todos los trámites de la credencial son gratuitos</b>');
+    expect(t).toContain('<b>gratis cada 12 meses</b>');
+    expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://ine.mx/reporte-por-robo-extravio-credencial/', 'https://ine.mx/avisos-credencial-para-votar/', 'https://www.gob.mx/condusef/es/articulos/como-minimizar-el-riesgo-de-un-posible-robo-de-identidad?idiom=es']));
+  });
+  it('lo que es consejo nuestro se dice como consejo', () => {
+    expect((t.match(/[Cc]onsejo nuestro|[Tt]abla propia|[Ll]ista propia|[Gg]uion propio/g) || []).length).toBeGreaterThanOrEqual(6);
   });
 });
