@@ -97,6 +97,12 @@
 //    La de la carta de presentación para empleo (Universidad Veracruzana, Bolsa de Trabajo; FAD UNAM, carta para prácticas;
 //    LFT vigente, artículo 133, fracciones I y III; Portal del Empleo) se revisó el 27 de diciembre de 2026. Las plantillas,
 //    la tabla, el ejemplo y la lista son consejo nuestro.
+//    La de cómo poner una queja en Profeco (LFPC vigente, última reforma DOF 12-12-2025: artículos 5, 77, 79, 81, 92, 99,
+//    105 y 111; comunicados de Profeco del 9 de noviembre de 2024, 15 de febrero y 19 de abril de 2025; Teléfono del
+//    Consumidor; páginas de Concilianet: inicio con el periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027,
+//    qué es, requisitos, preguntas frecuentes y proveedores participantes) se revisó el 29 de diciembre de 2026. Las
+//    plantillas, la tabla de vías, la lista, el ejemplo y la tabla de errores son consejo nuestro. Caduca: revisar en
+//    junio de 2027 que Concilianet, los teléfonos y los horarios sigan iguales.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -332,10 +338,21 @@ const F = {
   rcInexistencia: { nombre: 'Plataforma Nacional del Registro Civil: Constancia de inexistencia de acta de nacimiento, requisitos', url: 'https://www.miregistrocivil.gob.mx/public/actas/commons/RequisitosTramites.xhtml?idTramite=7' },
   rcValidez: { nombre: 'Registro Civil (RENAPO): Consulta de validez de acta digital de nacimiento, matrimonio o defunción (eVAR)', url: 'https://cevar.registrocivil.gob.mx/eVAR/ConsultaFolio.jsp' },
   renapoTramites: { nombre: 'RENAPO (Secretaría de Gobernación): trámites y servicios, expedición de la copia certificada del acta de nacimiento en línea y copia certificada autorizada en una oficina consular', url: 'https://www.gob.mx/segob/renapo' },
+  // Cómo poner una queja en Profeco (revisadas el 29 de diciembre de 2026)
+  lfpcQueja: { nombre: 'Ley Federal de Protección al Consumidor, texto vigente (última reforma DOF 12-12-2025; artículos 5, 77, 79, 81, 92, 99, 105 y 111), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf' },
+  profecoComoQueja: { nombre: 'PROFECO: Orienta Profeco a las y los consumidores sobre cómo presentar una queja (comunicado, 9 de noviembre de 2024)', url: 'https://www.gob.mx/profeco/prensa/284069' },
+  profecoTelcon: { nombre: 'PROFECO: Teléfono del Consumidor (55 5568 8722 y 800 468 8722, horarios, Procitel y Buró comercial)', url: 'https://www.gob.mx/profeco/articulos/telefono-del-consumidor?idiom=es' },
+  profecoConciliaexpres: { nombre: 'PROFECO: Conciliaexprés, el mecanismo de intermediación inmediata de Profeco (comunicado, 15 de febrero de 2025)', url: 'https://www.gob.mx/profeco/prensa/conciliaexpres-el-mecanismo-de-intermediacion-inmediata-de-profeco' },
+  profecoCanales: { nombre: 'PROFECO: canales de contacto para interponer quejas y denuncias, 38 ODECO y su horario (comunicado, 19 de abril de 2025)', url: 'https://www.gob.mx/profeco/prensa/en-estas-vacaciones-la-profeco-recuerda-sus-canales-de-contacto-para-interponer-quejas-y-denuncias' },
+  concilianetInicio: { nombre: 'PROFECO, Concilianet: inicio y aviso del periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027', url: 'https://concilianet.profeco.gob.mx/Concilianet/inicio.jsp' },
+  concilianetQue: { nombre: 'PROFECO, Concilianet: ¿Qué es Concilianet? (paso a paso, formatos de archivo y plazos de respuesta)', url: 'https://concilianet.profeco.gob.mx/Concilianet/comoconciliar.jsp' },
+  concilianetRequisitos: { nombre: 'PROFECO, Concilianet: requisitos (documentos en versión electrónica)', url: 'https://concilianet.profeco.gob.mx/Concilianet/requisitos.jsp' },
+  concilianetFaq: { nombre: 'PROFECO, Concilianet: preguntas frecuentes (representante, daños y perjuicios, audiencia y qué pasa si no te conectas)', url: 'https://concilianet.profeco.gob.mx/Concilianet/faq.jsp' },
+  concilianetProveedores: { nombre: 'PROFECO, Concilianet: proveedores participantes (servicios y telecomunicaciones)', url: 'https://concilianet.profeco.gob.mx/Concilianet/proveedores_que_concilian.jsp' },
   segobFormatoActa: { nombre: 'SEGOB, Dirección General del RENAPO: Anexo 1, Formato Único del Acta de Nacimiento (diseño, contenido, medidas de seguridad y periodo de transición), publicado por la Cámara de Diputados', url: 'https://www.diputados.gob.mx/documentos/N_Acta_Nacimiento.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea', profeco: 'como-poner-una-queja-en-profeco' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -543,6 +560,13 @@ const LLAMADO = {
     texto: 'La captura, la corrección y la aclaración del acta piden subir tu identificación y tu acta en PDF, JPG o PNG.',
     puntos: ['Comprime una foto o un PDF para que pese menos de lo que te piden: 2 MB, 1 MB o menos.', 'Funciona en tu navegador y no pide cuenta.', 'Tu archivo se queda en tu dispositivo: no se sube a Vorka.'],
     nota: 'Es una herramienta de Vorka México: no está ligada a RENAPO ni al Registro Civil y no hace el registro por ti.',
+    href: '/learn/herramientas/reducir-peso/', boton: 'Reducir el peso de un archivo' }),
+  // Queja en Profeco: Concilianet pide subir la identificación y los comprobantes en versión electrónica (doc, jpg, pdf…)
+  pesoProfeco: llamadoProducto({ etiqueta: 'Reduce el peso de tus documentos', producto: 'Reducir peso', de: 'Herramienta gratis · Vorka Learn', icono: 'subir', chip: 'Gratis',
+    titulo: '¿Tu ticket o tu INE escaneada no se deja subir?',
+    texto: 'Para quejarte en línea tienes que subir tu identificación por ambos lados y tus comprobantes en archivo: foto o PDF.',
+    puntos: ['Comprime una foto o un PDF para que pese menos y se suba a la primera.', 'Funciona en tu navegador y no pide cuenta.', 'Tu archivo se queda en tu dispositivo: no se sube a Vorka.'],
+    nota: 'Es una herramienta de Vorka México: no está ligada a Profeco y no hace el registro por ti en Concilianet.',
     href: '/learn/herramientas/reducir-peso/', boton: 'Reducir el peso de un archivo' }),
   // Correr desde cero: el siguiente paso son los 2 días de fuerza que piden los CDC, con la rutina en casa sin pesas
   correrFuerza: llamadoGuia({ titulo: '¿Y los días que no corres?',
@@ -4367,6 +4391,114 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.rcActa, F.rcCaptura, F.rcCorreccion, F.rcAclaracion, F.rcInexistencia, F.rcValidez, F.renapoTramites, F.segobFormatoActa, F.ineDocs, F.renapoFaq],
     relacionadas: [S.ine, S.cartilla, S.llave],
+  },
+  // Cómo poner una queja en Profeco (fuentes revisadas el 29 de diciembre de 2026): LFPC vigente (artículos 5, 77, 79, 81, 92,
+  // 99, 105 y 111), comunicados de Profeco (requisitos y vías, Conciliaexprés, 38 ODECO de 8:30 a 15:00), Teléfono del
+  // Consumidor (55 5568 8722 y 800 468 8722; lunes a viernes de 9:00 a 19:00, fines de semana y festivos de 10:00 a 18:00)
+  // y Concilianet (requisitos, formatos, plazos de 10 y 15 días hábiles, audiencia virtual, archivo provisional de 10 días
+  // naturales, sin daños y perjuicios, periodo inhábil del 21 de diciembre de 2026 al 5 de enero de 2027). No nombramos qué
+  // empresas están en Concilianet: la lista oficial cambia y se consulta en su página. Las plantillas, la tabla de vías, la
+  // lista, el ejemplo de Diego y la tabla de errores son nuestros y se dicen así.
+  // Caduca: revisar en junio de 2027 que Concilianet, los teléfonos y los horarios sigan iguales.
+  {
+    slug: S.profeco, llamado: 'pesoProfeco', actualizado: '2026-12-29', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cómo poner una queja en Profeco: en línea y con ejemplo',
+    descripcion: 'Pon tu queja en Profeco esta semana: qué vía usar (en línea, teléfono u oficina), qué documentos juntar y un texto para copiar con tu reclamo.',
+    h1: 'Cómo poner una queja en Profeco: en línea, por teléfono o en oficina, con ejemplo para copiar',
+    lead: 'Si una tienda o empresa no te respeta un precio, una garantía, una entrega o un servicio, puedes poner una queja en Profeco <b>gratis</b>. Se hace <b>en línea por Concilianet</b> si la empresa está inscrita, <b>por teléfono</b> al 55 5568 8722 o al 800 468 8722, o en una <b>Oficina de Defensa del Consumidor</b>. Tienes <b>un año</b> para hacerlo, y aquí está qué vía te conviene, qué juntar y qué escribir.',
+    secciones: [
+      { h2: '¿Cómo poner una queja en Profeco?', html: caja('Lo esencial', ul([
+          'La queja es <b>gratis</b> y la presentas tú. Profeco cita a la empresa a una conciliación para que te cumpla.',
+          'Junta antes: tu <b>identificación oficial</b>, el <b>ticket, factura o contrato</b>, y el nombre y domicilio de la empresa.',
+          'Revisa primero si la empresa está en <b>Concilianet</b> o en <b>Conciliaexprés</b>: ahí todo es en línea o por teléfono.',
+          'Si no está, llama al <b>Teléfono del Consumidor</b> o agenda cita en la oficina de Profeco más cercana.',
+        ]))
+        + p('Estos son los pasos en el orden que nosotros seguiríamos:')
+        + ol([
+          ['Reclámale primero a la empresa, por escrito', 'Por correo, chat o carta, y guarda la captura con fecha: la ley también cuenta tu año desde el último reclamo que puedas probar. Abajo hay un texto para copiar.'],
+          ['Junta tus pruebas en el celular', 'Identificación por ambos lados, comprobante, garantía o contrato y capturas. Concilianet acepta archivos <b>doc, jpg, jpeg, gif, pdf o tiff</b>.'],
+          ['Busca a la empresa en las listas', 'Entra a la lista de <b>proveedores participantes de Concilianet</b> (hay una de servicios y otra de telecomunicaciones) y pregunta en el Teléfono del Consumidor si está en <b>Conciliaexprés</b>.'],
+          ['Presenta la queja por la vía que te toque', 'Usa la tabla de abajo para elegir. En todas te piden lo mismo: quién eres, qué pasó, a quién le reclamas y qué quieres.'],
+          ['Anota tu número de queja y las fechas', 'Profeco revisa si procede y, si la acepta, fija una audiencia de conciliación. Por ley es <b>al menos cuatro días después</b> de avisarle a la empresa.'],
+          ['Conéctate o acude a la audiencia', 'Llega cinco minutos antes: faltar te puede costar la queja (abajo está por qué).'],
+        ]) },
+
+      { h2: '¿Se puede poner una queja en Profeco en línea?', html: p('Sí, con dos condiciones: que la empresa tenga convenio con Profeco para conciliar por internet y que tengas tus documentos en archivo. Esa plataforma se llama <b>Concilianet</b> y su dirección es concilianet.profeco.gob.mx.')
+        + tabla(['Vía', 'Cuándo usarla', 'Cómo es'], [
+          ['Concilianet', 'La empresa aparece en su lista de proveedores participantes', 'Te registras con tu correo, subes tu queja y tus archivos, y la audiencia es en una sala virtual. No vas a ninguna oficina.'],
+          ['Conciliaexprés', 'La empresa está inscrita en ese servicio del Teléfono del Consumidor', 'Llamas y un agente de Profeco contacta a la empresa para llegar a un acuerdo. También se pide por correo a conciliaexpres@profeco.gob.mx con tus comprobantes.'],
+          ['Teléfono del Consumidor', 'No sabes qué vía te toca o quieres asesoría', '<b>55 5568 8722</b> o <b>800 468 8722</b>. De lunes a viernes de <b>9:00 a 19:00</b>, y fines de semana y festivos de <b>10:00 a 18:00</b>. Ahí también agendan tu cita.'],
+          ['Oficina de Defensa del Consumidor (ODECO)', 'La empresa no está en Concilianet ni en Conciliaexprés', 'Hay <b>38</b> en el país, de lunes a viernes de <b>8:30 a 15:00</b>. Llevas impreso el formato de recepción de queja y tus documentos.'],
+        ], 'Tabla propia de Vorka Learn con lo que publica Profeco. Los horarios y la lista de empresas pueden cambiar: confírmalos antes de ir.')
+        + p('En Concilianet te registras con un correo y una contraseña, confirmas en la liga que te llega y eliges «Presentar nueva queja». La cuenta es personal: si la queja es de tu mamá, ella hace la suya.')
+        + p('Si te va a representar otra persona, Profeco acepta una carta poder simple con dos testigos y la credencial de quien va por ti. En ' + a(r(S.cartaPoder), 'la guía de la carta poder simple') + ' tienes un formato listo.') },
+
+      { h2: '¿Qué necesito para poner una queja en Profeco?', html: p('La ley pide cuatro cosas en cualquier queja: tu <b>nombre y domicilio</b>, la <b>descripción</b> de lo que compraste y de lo que pasó, el <b>nombre y domicilio de la empresa</b> tal como vienen en tu comprobante, y <b>cómo quieres que se atienda</b> tu reclamo. Profeco agrega tu <b>identificación oficial</b> y los documentos que tengas.')
+        + caja('Lista antes de presentar tu queja', ul([
+          'Identificación oficial vigente, por ambos lados (INE, pasaporte o la que tengas).',
+          'Ticket, factura, recibo, estado de cuenta o captura del pago.',
+          'Contrato, póliza de garantía o los términos de la compra, si los hay.',
+          'Capturas de tu reclamo a la empresa y de lo que te contestó (o de que no contestó).',
+          'Nombre y domicilio de la empresa: búscalos en el ticket, la factura o el contrato.',
+          'Qué quieres exactamente: cambio, reparación, devolución de tu dinero o que cumplan el servicio.',
+        ]))
+        + nota('Lista propia de Vorka Learn con los requisitos del artículo 99 de la ley y lo que pide Profeco.')
+        + p('Consejo nuestro: escanea con buena luz y que se lean las cuatro esquinas. Si el archivo pesa demasiado para subirlo, ' + a('/learn/herramientas/reducir-peso/', 'redúcele el peso') + ' antes.') },
+
+      { h2: '¿Qué escribo en mi queja de Profeco?', html: p('La ley pide una «relación sucinta de los hechos»: qué pasó, en orden, con fechas y sin adjetivos. Usa estos dos textos.')
+        + caja('1. Reclamo a la empresa (cópialo y cambia lo que está entre corchetes)', p('Buen día. El [fecha] compré [producto o servicio] con número de pedido o ticket [número], por [monto]. El [fecha] [qué falló: no llegó, dejó de funcionar, me cobraron de más, no me respetaron el precio anunciado]. Les pido [cambio, reparación, devolución de mi dinero o que cumplan lo contratado] a más tardar el [fecha, unos 5 días hábiles]. Si no recibo respuesta, presentaré una queja ante Profeco. Adjunto mi comprobante. Gracias, [tu nombre y teléfono].'))
+        + caja('2. Relato de hechos para Profeco (cópialo y cambia lo que está entre corchetes)', p('1. El [fecha] compré a [nombre de la empresa] [producto o servicio] por [monto], con [forma de pago]. Adjunto [ticket, factura o captura].<br>2. El [fecha] [qué pasó].<br>3. El [fecha] reclamé por [correo, chat o en tienda] y [no me respondieron / me respondieron que…]. Adjunto capturas.<br>4. Solicito [la reposición del producto, la devolución de [monto] en la misma forma de pago, la reparación o el cumplimiento del servicio].'))
+        + p('Consejo nuestro: pide una sola cosa concreta y con cifra. «Que me devuelvan $1,299» se concilia más rápido que «que me compensen».')
+        + p('¿Necesitas mandar el reclamo como correo formal a la empresa? En ' + a(r(S.correo), 'cómo escribir un correo formal') + ' tienes el formato de asunto, saludo y cierre.') },
+
+      { h2: '¿Qué puedo reclamar en Profeco y qué no?', html: p('Profeco atiende cuando una empresa no te respeta <b>precios, cantidades, plazos, condiciones, garantías</b> o te da un servicio deficiente. Algunos derechos que vienen directo de la ley:')
+        + ul([
+          'Si un producto viene con garantía, la garantía <b>no puede ser menor a 90 días</b> desde que te lo entregan.',
+          'Si te lo repararon y vuelve a fallar <b>dentro de 90 días</b> por la reparación, te lo tienen que reparar otra vez sin costo.',
+          'Si el producto no es lo que te ofrecieron o la reparación no quedó bien dentro de la garantía, puedes elegir <b>reposición o devolución</b> de tu dinero, más una bonificación.',
+          'La devolución se hace en la <b>misma forma de pago</b> que usaste, salvo que aceptes otra.',
+        ])
+        + p('Y esto <b>no</b> lo ve Profeco, porque la misma ley lo excluye:')
+        + tabla(['Si tu problema es con…', 'A dónde va'], [
+          ['Un banco, una tarjeta, un seguro o tu Afore', 'CONDUSEF, porque son servicios financieros'],
+          ['Tu patrón: sueldo, despido o prestaciones', 'Es un tema laboral, no de consumo'],
+          ['Un reporte en buró de crédito', 'Se aclara con la sociedad de información crediticia; en ' + a('/learn/finanzas/como-saber-si-estoy-en-buro-de-credito/', 'la guía del buró') + ' está cómo'],
+          ['Daños y perjuicios (que te paguen más de lo pactado)', 'Ante un juez; en la queja solo se pide que cumplan lo acordado'],
+        ])
+        + p('Si alguien te escribió por WhatsApp haciéndose pasar por una tienda y ya pagaste, eso es fraude, no una queja de consumo: en ' + a('/learn/finanzas/fraude-por-whatsapp/', 'la guía de fraudes por WhatsApp') + ' está qué hacer primero.') },
+
+      { h2: '¿Cuánto tarda una queja en Profeco?', html: p('Depende de la vía. En Concilianet, si tu queja es de <b>telecomunicaciones</b>, la respuesta llega en <b>10 días hábiles</b>. Si es de <b>servicios</b>, primero tienes <b>15 días hábiles</b> para arreglarte con la empresa en «Preconciliación» y, si no hay acuerdo, Profeco responde en los <b>10 días hábiles</b> siguientes.')
+        + p('La audiencia puede ser por teléfono, en línea o en oficina, y lo que acuerden se puede pedir por escrito. Revisa tu correo y la carpeta de spam cada semana.')
+        + p('Para estas fechas: Profeco tiene días <b>inhábiles del 21 de diciembre de 2026 al 5 de enero de 2027</b>. Concilianet sí recibe quejas en esos días, pero avisa que la respuesta podría llegar <b>a partir del 11 de enero de 2027</b>. Si tu regalo salió mal, preséntala ya para quedar en la fila.')
+        + ejemplo('Diego tiene 20 años y vive en León. El 12 de diciembre compró en línea unos audífonos de $1,299; el 26 dejaron de funcionar y la tienda no le contesta.', ul([
+          '27 de diciembre: manda el reclamo por el chat de la tienda con la plantilla 1, pide la devolución de $1,299 y guarda la captura.',
+          '2 de enero: sin respuesta. Busca la tienda en la lista de Concilianet y sí aparece en la de servicios.',
+          '2 de enero: se registra, sube su INE por ambos lados, la factura y las capturas, y pega el relato de la plantilla 2.',
+          'Enero: recibe respuesta en su correo (revisa también el spam) y pasa la preconciliación sin acuerdo.',
+          'Audiencia virtual: entra cinco minutos antes y la tienda acepta devolverle los $1,299 a la misma tarjeta.',
+        ])) },
+
+      { h2: '¿Qué pasa si la empresa no se presenta o no cumple?', html: p('Si la empresa no se presenta o no entrega su informe, la ley dice que Profeco le impone una medida de apremio y la cita a una segunda audiencia. Lo que sí te puede costar la queja son estos errores:')
+        + tabla(['Error', 'Qué pasa', 'Cómo evitarlo'], [
+          ['Faltar a la audiencia', 'Tu queja va a archivo provisional <b>10 días naturales</b>; si no justificas, se archiva y ya no puedes quejarte por lo mismo', 'Pon alarma un día antes y una hora antes. Si no puedes, manda a alguien con carta poder'],
+          ['Pedir cambio de fecha en Concilianet', 'No se puede: fechas y horas no se modifican', 'Revisa tu agenda antes de aceptar y ten lista la carta poder'],
+          ['Dejar pasar más de un año', 'Se vence el plazo de la ley', 'Presenta la queja en cuanto la empresa no te responda'],
+          ['Pagarle a alguien que «gestiona» tu queja', 'Pierdes dinero: el trámite es gratis', 'Hazlo tú en las páginas que terminan en .gob.mx'],
+        ])
+        + nota('Tabla propia de Vorka Learn con las reglas de Concilianet y de la ley.')
+        + p('Consejo nuestro: antes de una compra grande, pregunta en el Teléfono del Consumidor por el <b>Buró comercial</b>, que muestra cuántas quejas tiene una empresa.') },
+    ],
+    faq: [
+      { p: '¿Cómo poner una queja en Profeco por internet?', r: 'Por Concilianet (concilianet.profeco.gob.mx), si la empresa está en su lista de proveedores participantes: te registras con tu correo, presentas la queja, subes tu identificación y comprobantes, y la audiencia es en una sala virtual.' },
+      { p: '¿Cuál es el teléfono de Profeco para quejas?', r: 'El Teléfono del Consumidor: 55 5568 8722 y 800 468 8722. Atiende de lunes a viernes de 9:00 a 19:00, y fines de semana y días festivos de 10:00 a 18:00.' },
+      { p: '¿Poner una queja en Profeco cuesta?', r: 'No. Los servicios de Profeco son gratuitos y la queja la puedes presentar tú. Desconfía de quien te cobre por «gestionar» tu queja.' },
+      { p: '¿Puedo poner una queja en Profeco sin ticket?', r: 'La ley pide el nombre y domicilio de la empresa que vienen en tu comprobante o, si no lo tienes, el que tú le des. Junta lo que pruebe la compra: el cargo en tu estado de cuenta, el correo de confirmación o los mensajes con el vendedor.' },
+      { p: '¿Cómo poner una queja en Profeco contra Telcel, Telmex u otra compañía de internet?', r: 'Concilianet tiene una lista de proveedores de telecomunicaciones. Si tu compañía aparece, presenta la queja ahí y la respuesta llega en 10 días hábiles. Si no aparece, llama al Teléfono del Consumidor.' },
+      { p: '¿Cómo poner una queja en Profeco contra Mercado Libre o una tienda en línea?', r: 'Busca a la empresa en la lista de Concilianet y pregunta en el Teléfono del Consumidor si está en Conciliaexprés. Si no está en ninguno, ve a una Oficina de Defensa del Consumidor.' },
+      { p: '¿Cuál es la diferencia entre queja y denuncia en Profeco?', r: 'La queja es tu reclamo personal contra una empresa que no te cumplió. La denuncia expone ante Profeco algo que hace una empresa y que afecta a un grupo de la sociedad, no solo a ti.' },
+    ],
+    fuentes: [F.lfpcQueja, F.profecoComoQueja, F.profecoTelcon, F.profecoConciliaexpres, F.profecoCanales, F.concilianetInicio, F.concilianetQue, F.concilianetRequisitos, F.concilianetFaq, F.concilianetProveedores],
+    relacionadas: [S.cartaPoder, S.correo, S.rentar],
   },
 ];
 
