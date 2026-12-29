@@ -349,10 +349,18 @@ const F = {
   concilianetRequisitos: { nombre: 'PROFECO, Concilianet: requisitos (documentos en versión electrónica)', url: 'https://concilianet.profeco.gob.mx/Concilianet/requisitos.jsp' },
   concilianetFaq: { nombre: 'PROFECO, Concilianet: preguntas frecuentes (representante, daños y perjuicios, audiencia y qué pasa si no te conectas)', url: 'https://concilianet.profeco.gob.mx/Concilianet/faq.jsp' },
   concilianetProveedores: { nombre: 'PROFECO, Concilianet: proveedores participantes (servicios y telecomunicaciones)', url: 'https://concilianet.profeco.gob.mx/Concilianet/proveedores_que_concilian.jsp' },
+  // INE robada o extraviada (revisadas el 29 de diciembre de 2026)
+  ineReporte: { nombre: 'INE: Reporte por robo o extravío de tu Credencial para Votar (INETEL, folio temporal de 30 días naturales y verificación del reporte)', url: 'https://ine.mx/reporte-por-robo-extravio-credencial/' },
+  ineFaqRobo: { nombre: 'INE: Preguntas frecuentes sobre la Credencial para Votar (preguntas 2, 8 y 9: robo o extravío, trámite en otro estado y comprobante perdido)', url: 'https://ine.mx/preguntas-frecuentes-credencial-para-votar/' },
+  ineDocsRobo: { nombre: 'INE: Documentos para solicitar tu Credencial para Votar (originales, identificaciones aceptadas, comprobante de no más de 3 meses y testigos)', url: 'https://ine.mx/credencial/documentos-necesarios/' },
+  ineTramiteRobo: { nombre: 'INE: Trámites de la Credencial y Servicios (reposición por robo o extravío, reimpresión en periodo electoral y trámites gratuitos)', url: 'https://ine.mx/credencial/tramite-credencial-tipo/' },
+  ineAvisosRobo: { nombre: 'INE: Avisos de la Credencial para Votar (calendario de trámites del Proceso Electoral Federal y Local 2026-2027; consultado el 29 de diciembre de 2026)', url: 'https://ine.mx/avisos-credencial-para-votar/' },
+  condusefIdentidad: { nombre: 'CONDUSEF: ¿Cómo minimizar el riesgo de un posible robo de identidad? (31 de enero de 2020)', url: 'https://www.gob.mx/condusef/es/articulos/como-minimizar-el-riesgo-de-un-posible-robo-de-identidad?idiom=es' },
+  lrsicIne: { nombre: 'Ley para Regular las Sociedades de Información Crediticia, texto vigente (última reforma DOF 24-01-2024; Reporte de Crédito Especial gratuito cada 12 meses), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LRSIC.pdf' },
   segobFormatoActa: { nombre: 'SEGOB, Dirección General del RENAPO: Anexo 1, Formato Único del Acta de Nacimiento (diseño, contenido, medidas de seguridad y periodo de transición), publicado por la Cámara de Diputados', url: 'https://www.diputados.gob.mx/documentos/N_Acta_Nacimiento.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea', profeco: 'como-poner-una-queja-en-profeco' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea', profeco: 'como-poner-una-queja-en-profeco', ineRobada: 'ine-robada-o-extraviada' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -568,6 +576,10 @@ const LLAMADO = {
     puntos: ['Comprime una foto o un PDF para que pese menos y se suba a la primera.', 'Funciona en tu navegador y no pide cuenta.', 'Tu archivo se queda en tu dispositivo: no se sube a Vorka.'],
     nota: 'Es una herramienta de Vorka México: no está ligada a Profeco y no hace el registro por ti en Concilianet.',
     href: '/learn/herramientas/reducir-peso/', boton: 'Reducir el peso de un archivo' }),
+  // INE robada o extraviada: el siguiente paso, si te la robaron, es revisar que nadie haya sacado créditos a tu nombre
+  buroIne: llamadoGuia({ titulo: '¿Y si alguien ya usó tu INE para pedir un crédito?',
+    texto: 'Pide gratis tu reporte de buró, revisa que todos los créditos sean tuyos y reclama los que no reconozcas con un texto listo.',
+    href: '/learn/finanzas/como-saber-si-estoy-en-buro-de-credito/', boton: 'Lee: cómo saber si estoy en buró' }),
   // Correr desde cero: el siguiente paso son los 2 días de fuerza que piden los CDC, con la rutina en casa sin pesas
   correrFuerza: llamadoGuia({ titulo: '¿Y los días que no corres?',
     texto: 'Los CDC piden fuerza al menos 2 días a la semana. Con 6 ejercicios sin pesas y 20 minutos fortaleces piernas, cadera y abdomen, lo que más trabaja al correr.',
@@ -4499,6 +4511,107 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.lfpcQueja, F.profecoComoQueja, F.profecoTelcon, F.profecoConciliaexpres, F.profecoCanales, F.concilianetInicio, F.concilianetQue, F.concilianetRequisitos, F.concilianetFaq, F.concilianetProveedores],
     relacionadas: [S.cartaPoder, S.correo, S.rentar],
+  },
+  // INE robada o extraviada (29 de diciembre de 2026). Búsquedas: «ine robada o extraviada», «perdí mi ine que hago»,
+  // «me robaron mi ine que hago», «reposición de ine por robo o extravío requisitos», «reportar ine robada por internet»,
+  // «reposición de ine cuánto tarda», «reposición de ine en línea», «me robaron mi ine que pueden hacer con ella».
+  // Fuentes: página del INE de reporte por robo o extravío (INETEL 800 433 2000, folio temporal de 30 días naturales,
+  // cita, módulo dentro de 30 días, la credencial anterior pierde vigencia, verificación del reporte en listanominal.ine.mx),
+  // preguntas frecuentes del INE (2, 8 y 9), documentos necesarios (originales, identificaciones, comprobante de no más de
+  // 3 meses, dos testigos), trámites (reimpresión solo en periodo electoral y trámites gratuitos), avisos del INE con el
+  // calendario 2026-2027 (reposición hasta el 8 de febrero de 2027; reimpresión por robo o extravío hasta el 21 de mayo de
+  // 2027, a recoger hasta el 4 de junio de 2027), CONDUSEF sobre robo de identidad y la LRSIC (reporte gratis cada 12 meses).
+  // El INE no publica en esas páginas cuánto tarda la entrega ni pide denuncia: lo decimos así. El guion, la lista de las
+  // primeras 24 horas, el ejemplo de Mariana y la tabla de errores son nuestros y se dicen así.
+  // Caduca: revisar después del 6 de junio de 2027 (termina el calendario electoral) y cada enero los teléfonos de INETEL.
+  {
+    slug: S.ineRobada, llamado: 'buroIne', actualizado: '2026-12-29', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'INE robada o extraviada: qué hacer y cómo reponerla gratis',
+    descripcion: 'Reporta hoy tu INE robada o perdida, junta los 3 documentos para la reposición y conoce la fecha límite de 2027 para no quedarte sin credencial.',
+    h1: 'INE robada o extraviada: cómo reportarla, qué llevar a la reposición y hasta cuándo hay tiempo',
+    lead: 'Si te robaron o perdiste tu INE, lo primero es <b>reportarla a INETEL al 800 433 2000</b> (llamada gratis): te dan un folio que dura <b>30 días</b>, y en ese plazo vas a un módulo del INE por la nueva. La reposición es <b>gratis</b> y se pide <b>hasta el 8 de febrero de 2027</b>; después queda la reimpresión hasta el 21 de mayo. Aquí está qué llevar, qué decir en la llamada y cómo cuidarte de que alguien use tu credencial.',
+    secciones: [
+      { h2: '¿Qué hacer si te robaron o perdiste tu INE?', html: caja('Lo esencial', ul([
+          '<b>Llama hoy a INETEL: 800 433 2000.</b> Es gratis desde cualquier parte del país, de lunes a viernes de 9:00 a 18:00.',
+          'Anota tu <b>folio</b>: dura <b>30 días naturales</b>. Si no vas al módulo en ese plazo, el reporte se cancela.',
+          'Lleva al módulo <b>acta de nacimiento, identificación con foto y comprobante de domicilio</b>, todo en original.',
+          'Si te la robaron junto con tarjetas, <b>avisa a tu banco</b> el mismo día y revisa tu buró en las siguientes semanas.',
+        ]))
+        + p('Estos son los pasos en orden, con lo que pide el INE:')
+        + ol([
+          ['Repórtala a INETEL', 'Llama al <b>800 433 2000</b>. Si estás en Estados Unidos, al <b>1 866 986 8306</b> (sin costo). Al terminar te dan un folio de reporte temporal.'],
+          ['Revisa que el reporte quedó', `El INE pide verificar que tu credencial aparezca con la alerta de robo o extravío. Se consulta en ${ext('https://listanominal.ine.mx/scpln/', 'listanominal.ine.mx')}.`],
+          ['Saca tu cita', `En ${ext('https://inetel-citas.ine.mx/ReservaCitas/', 'inetel-citas.ine.mx')} o en la misma llamada a INETEL. Puede ser en el módulo que prefieras.`],
+          ['Ve al módulo dentro de los 30 días', 'Con tus tres documentos originales. Ahí haces la solicitud de reposición y te dicen cuándo pasar por la credencial nueva.'],
+          ['Recoge tu credencial', 'En el mismo módulo donde hiciste el trámite. Si pierdes el comprobante, te identifican con tu huella.'],
+        ])
+        + p('Cuando tramitas la nueva, la anterior <b>pierde vigencia</b> y ya no se valida, así que si alguien la tiene, ya no le sirve como credencial vigente ante el INE.') },
+
+      { h2: '¿Cómo reportar la INE robada o extraviada?', html: p('El INE indica que el reporte se hace <b>por teléfono con INETEL</b>. Por internet solo verificas que el reporte quedó registrado. También puedes escribir a <b>inetelmx@ine.mx</b> para dudas de tu caso.')
+        + caja('Guion para tu llamada a INETEL (guárdalo en tus notas)', p('«Buenas tardes. Quiero reportar mi Credencial para Votar por [robo / extravío]. Me llamo [nombre completo como en tu acta], nací el [fecha] en [estado]. Mi domicilio en la credencial es [calle, colonia, municipio]. La perdí el [fecha] en [lugar]. ¿Me da mi folio de reporte? Y de una vez quiero agendar cita para la reposición en el módulo de [ciudad o colonia], de preferencia el [día].»')
+          + p('Antes de colgar, anota: <b>folio</b>, <b>fecha del reporte</b>, <b>fecha límite</b> (30 días después) y <b>día, hora y dirección de tu cita</b>.'))
+        + nota('Guion propio de Vorka Learn. El INE no publica qué datos exactos te piden en la llamada; ten a la mano los que vienen en tu credencial y en tu acta.')
+        + p('Consejo nuestro: pon una alarma en tu celular para el día 25 después del reporte. Si para entonces no has ido al módulo, todavía te da tiempo.') },
+
+      { h2: '¿Qué requisitos piden para la reposición de la INE?', html: p('Los mismos tres documentos que para cualquier trámite de la credencial, <b>en original</b>, sin tachaduras ni enmendaduras:')
+        + tabla(['Documento', 'Qué sirve', 'Si no lo tienes'], [
+          ['Acta de nacimiento', 'Legible, con nombre, fecha y lugar de nacimiento, número de acta, folio o foja, y datos de quien la expide', `Sácala en línea; en ${a(r(S.acta), 'la guía del acta de nacimiento en línea')} está el paso a paso`],
+          ['Identificación con fotografía', 'Pasaporte o licencia vigentes, cédula profesional, cartilla militar, credencial escolar de una escuela con reconocimiento oficial, credencial de trabajo con los datos de la empresa, entre otras', 'Puedes llevar <b>dos testigos</b> con credencial para votar (ver abajo)'],
+          ['Comprobante de domicilio', 'De <b>no más de 3 meses</b>: luz, agua, predial, teléfono, gas, televisión, estado de cuenta, entre otros', 'También se cubre con <b>dos testigos</b>'],
+        ], 'Tabla propia de Vorka Learn con la lista de documentos del INE. La lista completa de identificaciones está en su página.')
+        + p('Lo de los testigos: el primero debe tener su credencial registrada en el <b>mismo municipio o alcaldía</b> de tu domicilio, y el segundo, en el <b>mismo estado</b>. Cada persona puede ser testigo hasta cuatro veces en 120 días.')
+        + p('Si tu identificación no tiene vigencia (como la cartilla o la cédula), el INE pide que tenga <b>menos de 10 años</b> de expedida. Si te robaron la cartera completa y no te queda ninguna, los testigos te sacan del apuro.')
+        + caja('Es gratis', p('El INE recuerda que <b>todos los trámites de la credencial son gratuitos</b>. Nadie te puede cobrar por el reporte, la cita ni la reposición.')) },
+
+      { h2: '¿Hasta cuándo puedo reponer mi INE en 2027?', html: p('Como el 6 de junio de 2027 hay elecciones federales y locales, el INE cerró un calendario. Esto es lo que aplica si te la robaron o la perdiste:')
+        + tabla(['Trámite', 'Último día para pedirlo', 'Último día para recogerla'], [
+          ['Reposición (sin cambiar datos)', '<b>8 de febrero de 2027</b>', '15 de marzo de 2027'],
+          ['Reimpresión por robo o extravío', '<b>21 de mayo de 2027</b>', '4 de junio de 2027'],
+        ], 'Fuente: INE, calendario de trámites de la Credencial para Votar, Proceso Electoral Federal y Local 2026-2027.')
+        + p('La reimpresión solo existe en periodo electoral, cuando ya cerró la reposición. Las dos son <b>sin cambiar datos</b>: si además te mudaste, eso es un cambio de domicilio y su fecha límite es antes, el <b>25 de enero de 2027</b>. En ' + a(r(S.domicilio), 'la guía del cambio de domicilio en la INE') + ' tienes lo que piden.')
+        + p('Consejo nuestro: no esperes a febrero. Si la pides en enero, tienes margen para regresar si te falta un papel, y llegas con credencial a cualquier trámite de inicio de año.') },
+
+      { h2: '¿Qué pueden hacer con mi INE robada?', html: p('Con tu credencial alguien podría intentar hacerse pasar por ti, por ejemplo para pedir un crédito. La CONDUSEF recomienda que, si pierdes tu INE, pasaporte o licencia, <b>denuncies ante la autoridad y tramites la reposición</b>. Y si ya hubo movimientos que no reconoces, te ayuda a presentar una reclamación por robo de identidad.')
+        + caja('Las primeras 24 horas: lista para palomear', ul([
+          'Reporte a INETEL hecho y folio anotado.',
+          'Si traías tarjetas en la cartera: llamada a tu banco para bloquearlas.',
+          'Si te robaron también el celular: aviso a tu compañía para suspender la línea y cambio de contraseñas de tu correo y de tu app del banco desde otro dispositivo.',
+          'Captura o foto de tu folio guardada donde no se pierda.',
+          'Si fue robo: denuncia ante la autoridad de tu estado. Guarda la copia.',
+        ]))
+        + nota('Lista propia de Vorka Learn con las recomendaciones de la CONDUSEF y del INE.')
+        + p('En las semanas siguientes, pide tu <b>Reporte de Crédito Especial</b>: la ley te da uno <b>gratis cada 12 meses</b>. Si aparece un crédito que no es tuyo, repórtalo a la sociedad de información crediticia y acude a la CONDUSEF. En ' + a('/learn/finanzas/como-saber-si-estoy-en-buro-de-credito/', 'cómo saber si estoy en buró de crédito') + ' está cómo pedirlo y un texto para reclamar.')
+        + p('Consejo nuestro: si después te llega un mensaje de «tu INE fue encontrada, paga para recogerla», es un engaño. El INE no cobra; en ' + a('/learn/finanzas/fraude-por-whatsapp/', 'la guía de fraudes por WhatsApp') + ' están las señales.')
+        + ejemplo('Mariana tiene 19 años y vive en León. El 3 de enero le roban la mochila en el camión con su cartera, su INE y una tarjeta de débito.', ul([
+          '3 de enero, 18:30: llama a su banco y bloquea la tarjeta. Es domingo e INETEL atiende de lunes a viernes, así que lo deja para el día siguiente.',
+          '4 de enero, 9:10: llama al 800 433 2000, reporta el robo con el guion y anota el folio. Su fecha límite es el 3 de febrero.',
+          '4 de enero: saca cita para el 8 de enero y pone una alarma para el 29 de enero por si algo falla.',
+          '8 de enero: no tiene otra identificación con foto, así que va con su tía (credencial de León) y su vecino (credencial de Guanajuato) como testigos, más su acta y el recibo de luz de diciembre.',
+          'Febrero: pide su Reporte de Crédito Especial gratis y revisa que todos los créditos sean suyos.',
+        ])) },
+
+      { h2: '¿Qué hago si algo sale mal?', html: tabla(['Lo que pasó', 'Qué hacer'], [
+          ['Pasaron los 30 días y no fui al módulo', 'El INE cancela el reporte. Llama otra vez a INETEL y pregunta cómo seguir'],
+          ['Ya me mudé, incluso a otro estado', 'Puedes ir a cualquier módulo con tu comprobante nuevo; recoges la credencial en ese mismo módulo'],
+          ['Perdí el comprobante para recoger la nueva', 'Ve al módulo donde hiciste el trámite: te identifican con tu huella'],
+          ['No tengo identificación ni comprobante', 'Lleva dos testigos que cumplan los requisitos del INE'],
+          ['Alguien me ofrece «adelantar» la cita por dinero', 'No pagues: los trámites son gratuitos. Saca la cita tú en inetel-citas.ine.mx o al 800 433 2000'],
+          ['Encontré mi INE después de reportarla', 'Llama a INETEL antes de ir al módulo y pregunta qué te conviene en tu caso'],
+        ])
+        + nota('Tabla propia de Vorka Learn con las respuestas del INE; las dos últimas filas incluyen consejo nuestro.')
+        + p('Si estás sacando otros papeles al mismo tiempo, en ' + a(r(S.renovarIne), 'la guía para renovar la INE') + ' y en ' + a(r(S.papeles), 'papeles para tu primer empleo') + ' tienes el resto del camino.') },
+    ],
+    faq: [
+      { p: '¿Cuánto cuesta la reposición de la INE?', r: 'Nada. El INE señala que todos los trámites de la credencial para votar son gratuitos, incluidos el reporte, la cita y la reposición.' },
+      { p: '¿Cómo reportar la INE robada por internet?', r: 'Según el INE, el reporte se hace por teléfono con INETEL, al 800 433 2000. Por internet puedes sacar la cita en inetel-citas.ine.mx y verificar en listanominal.ine.mx que tu credencial aparezca con el reporte.' },
+      { p: '¿Se puede hacer la reposición de la INE en línea?', r: 'No. En línea solo sacas la cita. La solicitud y la entrega de la credencial nueva son en un Módulo de Atención Ciudadana, en persona y con tus documentos originales.' },
+      { p: '¿Cuánto tarda la reposición de la INE?', r: 'Las páginas del INE que revisamos no dan un número fijo de días; el módulo te dice cuándo pasar por ella. Para las elecciones de 2027, la reposición se pide hasta el 8 de febrero y se recoge a más tardar el 15 de marzo.' },
+      { p: '¿Necesito una denuncia para reponer mi INE?', r: 'Los pasos del INE para la reposición no la piden: te piden el reporte a INETEL y tus tres documentos. Aun así, la CONDUSEF recomienda denunciar ante la autoridad si pierdes tu INE, y si fue robo te sirve como prueba si alguien usa tu identidad.' },
+      { p: 'Perdí mi INE y tengo un vuelo, ¿qué hago?', r: 'El folio de INETEL no es una identificación. Consejo nuestro: lleva otra identificación oficial vigente, como pasaporte o licencia, y pregunta a tu aerolínea qué documentos acepta antes de ir al aeropuerto.' },
+      { p: 'Me robaron mi INE en otro estado, ¿qué hago?', r: 'Repórtala a INETEL igual que en tu ciudad. Para la reposición puedes ir al módulo que prefieras; si ya vives en otro estado, lleva tu comprobante de domicilio nuevo y recoge la credencial en ese mismo módulo.' },
+    ],
+    fuentes: [F.ineReporte, F.ineFaqRobo, F.ineDocsRobo, F.ineTramiteRobo, F.ineAvisosRobo, F.condusefIdentidad, F.lrsicIne],
+    relacionadas: [S.domicilio, S.renovarIne, S.acta],
   },
 ];
 
