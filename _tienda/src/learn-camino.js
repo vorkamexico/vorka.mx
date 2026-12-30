@@ -112,6 +112,7 @@
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
 import { crearTema } from './learn/tema.js';
 import { llamadoProducto, llamadoGuia } from './learn/cta.js';
+import { tarjetaPruebasGratis } from './learn/pruebas-gratis.js';
 
 export const ACTUALIZADO_CAM = '2026-10-31';
 const ACTUALIZADO_TXT = 'octubre de 2026';
@@ -2249,6 +2250,7 @@ export const ARTICULOS_CAMINO = [
           'Duerme: estudiar de madrugada te quita justo lo que necesitas para recordar.',
         ]))
         + p('En 2013, cinco investigadores de psicología revisaron cientos de estudios sobre diez técnicas de estudio. Solo dos salieron con <b>utilidad alta</b>: la práctica de evaluación (ponerte a prueba) y la práctica distribuida (repartir el estudio en el tiempo). Funcionaron en estudiantes de distintas edades y con materias muy diferentes.')
+        + tarjetaPruebasGratis()
         + p('Así se ve una sesión con las dos técnicas juntas:')
         + ol([
           ['Lee el tema una vez, con atención', 'Una sola lectura. Si no entiendes algo, resuélvelo ahora: pregunta, busca un video o un ejemplo.'],

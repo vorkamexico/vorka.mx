@@ -3,6 +3,8 @@ import { describe, it, expect } from 'vitest';
 import worker from '../src/index.js';
 import { ENLACES } from '../src/learn/enlaces.js';
 import { articulos } from '../src/learn/datos.js';
+import { PRUEBAS_GRATIS } from '../src/learn/pruebas-gratis.js';
+import { GRATIS, N_GRATIS } from '../src/simulador/gratis.js';
 
 const pedir = ruta => worker.fetch(new Request(`https://vorka.mx${ruta}`), {}, { waitUntil() {}, passThroughOnException() {} });
 const TODAS = articulos(), slugs = new Set(TODAS.map(a => a.slug));
@@ -31,5 +33,21 @@ describe('Vorka Learn: enlaces entre guías', () => {
     }
     const pocas = Object.entries(entran).filter(([, s]) => s.size < 3).map(([r, s]) => `${r} (${s.size})`);
     expect(pocas).toEqual([]);
+  });
+});
+
+describe('Vorka Learn: pruebas gratis en «Cómo estudiar para un examen»', () => {
+  it('la tarjeta va en el primer apartado, lejos del anuncio, con todos los exámenes de admisión que tienen prueba gratis', async () => {
+    const apps = PRUEBAS_GRATIS.flatMap(([, l]) => l.map(([app]) => app));
+    // El de inglés no es de admisión
+    expect([...apps].sort()).toEqual(Object.keys(GRATIS).filter(k => GRATIS[k].examen !== 'inglés').sort());
+    const html = await (await pedir('/learn/camino/como-estudiar-para-un-examen/')).text();
+    const s1 = html.split('<h2 id="s1">')[1].split('<h2 id="s2">')[0];
+    expect(s1.match(/<aside class="lr-pg"/g)).toHaveLength(1);
+    for (const app of apps) expect(s1).toContain(`href="/${app}/gratis/"`);
+    expect(s1).toContain(`contesta ${N_GRATIS} preguntas`);
+    expect(s1).toContain('no el examen oficial');
+    expect(s1.split('</aside>').pop()).toContain('Así se ve una sesión');
+    expect(html).toContain('href="/tienda/simuladores/"');
   });
 });
