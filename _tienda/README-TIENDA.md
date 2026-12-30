@@ -503,3 +503,9 @@ Encender:
 - El aviso va por `CORREO.avisarCobro` (campana y celular en Vorka OS de quien ve las ventas y de Ejecutivo) y lo abierto sale en «Te toca» por `Admin.cobrosPorAtender` con la liga de pago de Stripe (`hosted_invoice_url`) y el mensaje de WhatsApp listo. «Quitar» lo cierra (`Admin.cerrarCobroAlerta`).
 - Red de seguridad en el cron de cada hora: suscripciones atrasadas sin aviso (webhook perdido) y avisos que Vorka OS no recibió.
 - En el entorno de pruebas el título empieza con «Prueba ·» (la tienda de pruebas también avisa al Vorka OS real).
+
+## ¿Qué guía de Learn vende? (dic 2026)
+
+`src/learn/origen.js` (migración 0137). Al pasar de una guía o herramienta de Learn a una página de la tienda o de un simulador se suma un paso al total del día (`learn_pasos`) y queda la cookie `vorka_guia` (30 días). Al abrir el pago, la orden se liga a la última guía (`learn_ordenes`). No se guarda quién visita. No cuenta lo que se abre fuera de este Worker (WhatsApp, clara.vorka.mx y las demás apps). Consulta: `sh scripts/guias-que-venden.sh 30`.
+
+Guías que cambian solas al pasar una fecha: `src/learn/plazo.js` (`conPlazo`). Hoy, las tres de la INE cambian el 26 de enero de 2027.

@@ -33,6 +33,7 @@ import { avisosArranque } from './simulador/arranque.js';
 import { estadoLiga, lugarLiga, rondaLiga, responderLiga, nombreJugadorLiga, salirLiga, terminarRonda, tituloLiga, comunidadLiga, salaLiga, reaccionLiga, retarLiga, retoLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga } from './simulador/liga.js';
 import { rutasLearn } from './simulador/guias.js';
 import { rutasLearnExtra } from './learn/extra.js';
+import { anotarPaso } from './learn/origen.js';
 import { rutasHerramientas } from './learn/herramientas.js';
 import { rutasCursos } from './cursos/index.js';
 import { adsTxt } from './anuncios.js';
@@ -363,7 +364,8 @@ const appWorker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (request.method === 'GET' && !url.pathname.startsWith('/api/')) await cargarTemporada(env);   // el tema de temporada (en memoria un minuto)
-    const res = await atender(request, env, ctx, url);
+    // Si viene de una guía de Learn, cuenta el paso y deja la cookie vorka_guia (learn/origen.js)
+    const res = await anotarPaso(env, request, url, await atender(request, env, ctx, url));
     // Ligas anteriores de Socios Vorka (?socio=CODIGO o ?codigo=CODIGO): ahora son ligas de Puntos Vorka. Dejan la cookie
     // de atribución (30 días) si el código es de una cuenta activa, igual que ?ref=
     if (request.method === 'GET' && !url.pathname.startsWith('/api/') && !url.searchParams.has('ref') && (url.searchParams.has('socio') || url.searchParams.has('codigo'))) {
