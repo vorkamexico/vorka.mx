@@ -385,7 +385,7 @@ export const MOTOR = { CSS, HTML, JS: LOBO_JS + JS };
 function demo({ examen, nombre, titulo, texto, data }) {
   return {
     titulo, texto,
-    prueba: ['El cronómetro al ritmo del examen real, que se pausa mientras lees la pista', 'Si fallas, el tutor te da una pista y otro intento; luego, la solución paso a paso', 'Al final, cómo te fue, qué tema reforzar y un 15 % de descuento por 2 horas'],
+    prueba: ['El cronómetro al ritmo del examen real, que se pausa mientras lees la pista', 'Si fallas, el tutor te da una pista y otro intento; luego, la solución paso a paso', 'Al final, cómo te fue, qué tema reforzar y un 15 % de descuento por 24 horas'],
     cta: `Quiero el ${nombre}`,
     css: CSS, html: HTML,
     js: `window.SD=${JSON.stringify({ examen, ...data, retoPct: RETO.pct, retoPremio: RETO.premioCompras }).replace(/</g, '\\u003c')};` + LOBO_JS + JS,
