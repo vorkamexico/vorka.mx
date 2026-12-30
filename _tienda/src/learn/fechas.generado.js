@@ -1,6 +1,6 @@
 // Generado por _tienda/scripts/fechas-learn.mjs (corre solo antes de npm test): no editar a mano. Fecha de cada página de Learn para el sitemap.
 export const FECHAS_LEARN = {
- "/learn/": "2026-12-29",
+ "/learn/": "2026-12-30",
  "/learn/paa/": "2026-10-31",
  "/learn/unam/": "2026-10-31",
  "/learn/ecoems/": "2026-10-31",
@@ -41,7 +41,7 @@ export const FECHAS_LEARN = {
  "/learn/finanzas/aguinaldo-cuanto-te-toca/": "2026-11-07",
  "/learn/finanzas/buen-fin-como-comprar-sin-endeudarte/": "2026-11-08",
  "/learn/finanzas/como-hacer-un-presupuesto-personal/": "2026-12-05",
- "/learn/camino/": "2026-12-29",
+ "/learn/camino/": "2026-12-30",
  "/learn/camino/becas-para-prepa-y-universidad/": "2026-10-31",
  "/learn/camino/como-elegir-carrera/": "2026-10-31",
  "/learn/camino/que-hacer-si-no-te-quedaste-en-la-unam/": "2026-11-06",
@@ -82,6 +82,7 @@ export const FECHAS_LEARN = {
  "/learn/camino/acta-de-nacimiento-en-linea/": "2026-12-28",
  "/learn/camino/como-poner-una-queja-en-profeco/": "2026-12-29",
  "/learn/camino/ine-robada-o-extraviada/": "2026-12-29",
+ "/learn/camino/menu-semanal-saludable-y-economico/": "2026-12-30",
  "/learn/negocio/": "2026-12-17",
  "/learn/negocio/como-hacer-que-tus-clientes-regresen/": "2026-10-31",
  "/learn/negocio/como-dejar-de-perder-citas/": "2026-10-31",

@@ -103,6 +103,10 @@
 //    qué es, requisitos, preguntas frecuentes y proveedores participantes) se revisó el 29 de diciembre de 2026. Las
 //    plantillas, la tabla de vías, la lista, el ejemplo y la tabla de errores son consejo nuestro. Caduca: revisar en
 //    junio de 2027 que Concilianet, los teléfonos y los horarios sigan iguales.
+//    La del menú semanal saludable y económico (Guías Alimentarias Saludables y Sostenibles para la Población Mexicana,
+//    2a. edición 2025, de la Secretaría de Salud, el INSP y UNICEF, y su aviso en el DOF del 2 de enero de 2026; Profeco,
+//    Quién es Quién en los Precios) se revisó el 30 de diciembre de 2026. El menú, la lista, el ejemplo con precios
+//    inventados y la tabla de errores son consejo nuestro. No da dietas para bajar de peso ni para enfermedades.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -269,6 +273,10 @@ const F = {
   nhsC25: { nombre: 'NHS, Servicio Nacional de Salud del Reino Unido: Get running with Couch to 5K', url: 'https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/' },
   aapCorrer: { nombre: 'HealthyChildren.org, Academia Americana de Pediatría: Correr (consejos para prevenir lesiones)', url: 'https://www.healthychildren.org/Spanish/healthy-living/sports/Paginas/Running.aspx' },
   aapEspinilla: { nombre: 'HealthyChildren.org, Academia Americana de Pediatría: Dolor del periostio (dolor de espinilla)', url: 'https://www.healthychildren.org/Spanish/health-issues/injuries-emergencies/sports-injuries/Paginas/Shin-Pain.aspx' },
+  // Menú semanal saludable y económico (revisadas el 30 de diciembre de 2026)
+  guiasAlimentarias: { nombre: 'Secretaría de Salud, INSP y UNICEF: Guías Alimentarias Saludables y Sostenibles para la Población Mexicana (2a. edición y revisión 2025)', url: 'https://www.gob.mx/cms/uploads/attachment/file/1030919/GUIASALIMENTARIAS2025C.pdf' },
+  dofGuias: { nombre: 'DOF: Aviso mediante el cual se dan a conocer las Guías Alimentarias Saludables y Sostenibles para la Población Mexicana (2 de enero de 2026)', url: 'https://dof.gob.mx/nota_detalle.php?codigo=5777764&fecha=02/01/2026' },
+  profecoQqp: { nombre: 'Profeco: Quién es Quién en los Precios (consulta de precios por tienda y ciudad)', url: 'https://qqp.profeco.gob.mx/' },
   medlineHabitos: { nombre: 'MedlinePlus (Biblioteca Nacional de Medicina de Estados Unidos): Cambiar sus hábitos de sueño', url: 'https://medlineplus.gov/spanish/ency/patientinstructions/000757.htm' },
   medlineApnea: { nombre: 'MedlinePlus (Biblioteca Nacional de Medicina de Estados Unidos): Apnea del sueño', url: 'https://medlineplus.gov/spanish/sleepapnea.html' },
   imssDormir: { nombre: 'IMSS: Boletín 131/2025, Dormir bien mejora la salud mental y reduce la probabilidad de padecer enfermedades crónico degenerativas (14 de marzo de 2025)', url: 'https://www.imss.gob.mx/prensa/archivo/202503/131' },
@@ -360,7 +368,7 @@ const F = {
   segobFormatoActa: { nombre: 'SEGOB, Dirección General del RENAPO: Anexo 1, Formato Único del Acta de Nacimiento (diseño, contenido, medidas de seguridad y periodo de transición), publicado por la Cámara de Diputados', url: 'https://www.diputados.gob.mx/documentos/N_Acta_Nacimiento.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea', profeco: 'como-poner-una-queja-en-profeco', ineRobada: 'ine-robada-o-extraviada' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea', profeco: 'como-poner-una-queja-en-profeco', ineRobada: 'ine-robada-o-extraviada', menu: 'menu-semanal-saludable-y-economico' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -584,6 +592,13 @@ const LLAMADO = {
   correrFuerza: llamadoGuia({ titulo: '¿Y los días que no corres?',
     texto: 'Los CDC piden fuerza al menos 2 días a la semana. Con 6 ejercicios sin pesas y 20 minutos fortaleces piernas, cadera y abdomen, lo que más trabaja al correr.',
     href: r(S.ejercicio), boton: 'Lee: rutina de ejercicio en casa' }),
+  // Clara para quien arma su menú semanal: presupuesto por categoría para la comida (mismos datos de su ficha, src/clara.js)
+  claraSuper: llamadoProducto({ etiqueta: 'Lleva tu gasto del súper con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Quieres saber cuánto se te va en comida cada mes?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['Anota lo del súper, el mercado y la tienda, y ve cuánto gastas en comida al mes.', 'El resumen de tu mes, para ver a dónde se va tu dinero.', 'Con Clara Pro: presupuesto por categoría, por ejemplo para la comida, y metas de ahorro con fecha; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera ni nutricional.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
   // Tú en Vorka para quien escribe su carta de presentación sin experiencia: ejemplos reales que contar (mismos datos que «tuEnVorka»)
   tuEnVorkaPresentacion: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
     titulo: '¿Te faltan ejemplos para el segundo párrafo?',
@@ -4613,9 +4628,127 @@ export const ARTICULOS_CAMINO = [
     fuentes: [F.ineReporte, F.ineFaqRobo, F.ineDocsRobo, F.ineTramiteRobo, F.ineAvisosRobo, F.condusefIdentidad, F.lrsicIne],
     relacionadas: [S.domicilio, S.renovarIne, S.acta],
   },
+  // Menú semanal saludable y económico (30 de diciembre de 2026). Búsquedas (autocompletado de Google México): «menu
+  // semanal saludable economico», «menu semanal saludable y economico mexicano», «menú semanal saludable desayuno comida y
+  // cena», «menu saludable y economico para la semana», «lista de super saludable», «lista de super basica saludable»,
+  // «como comer saludable con poco dinero», «como comer saludable sin gastar tanto dinero», «comidas saludables y baratas
+  // para la semana», «dieta economica y saludable», «guias alimentarias para la poblacion mexicana».
+  // Fuentes: Guías Alimentarias Saludables y Sostenibles para la Población Mexicana (SSA, INSP y UNICEF, 2a. edición 2025,
+  // PDF en gob.mx; aviso en el DOF del 2 de enero de 2026): medio plato de verduras y frutas; porciones diarias de verduras,
+  // frutas, leguminosas, cereales, lácteos y agua; porciones semanales de huevo; ½ a 1 taza de leguminosas al día;
+  // leguminosas con cereal suplen a la carne; una dieta con suficientes leguminosas cuesta menos que la habitual; carne roja
+  // hasta 2 veces por semana o menos; un día sin carne; pescados pequeños como la sardina; cambiar la molida de res por
+  // pollo, pavo o puerco; azúcar de 4 bebidas de 600 ml; sellos; temporada; lista de compras y no ir sin haber comido;
+  // cocinar leguminosas para varios días; medio kilo de alimentos desperdiciados por persona al día (2018). Profeco, Quién es
+  // Quién en los Precios, para comparar precios. El menú, la lista, las cantidades, el ejemplo de Fernanda con precios
+  // inventados y la tabla de errores son consejo nuestro y se dicen así. No da dietas para bajar de peso ni para
+  // enfermedades. No caduca: revisar en enero de 2028 que las Guías sigan vigentes.
+  {
+    slug: S.menu, llamado: 'claraSuper', actualizado: '2026-12-30', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Menú semanal saludable y económico: 7 días y lista del súper',
+    descripcion: 'Arma esta semana un menú mexicano de 7 días con lista del súper, porciones de las Guías Alimentarias y la cuenta de cuánto te va a costar.',
+    h1: 'Menú semanal saludable y económico: 7 días de comida mexicana, lista del súper y cuánto cuesta',
+    lead: 'Sí se puede comer saludable con poco dinero, y en México la base es de lo más barato que hay: <b>frijol, lenteja, tortilla, huevo y verdura de temporada</b>. Las Guías Alimentarias de la Secretaría de Salud lo dicen así: una alimentación con suficientes leguminosas <b>cuesta menos</b> que la alimentación habitual en México. Abajo tienes un menú de 7 días con desayuno, comida y cena, la lista del súper para copiar y la cuenta de una semana real.',
+    secciones: [
+      { h2: '¿Cómo comer saludable con poco dinero?', html: caja('Lo esencial', ul([
+          'Llena <b>la mitad del plato con verduras y frutas</b> en cada comida. Las de temporada cuestan menos.',
+          'Come leguminosas <b>todos los días</b>: de <b>½ a 1 taza</b> de frijol, lenteja, haba o garbanzo. Con tortilla o arroz dan una proteína completa y pueden sustituir a la carne.',
+          'Usa la carne como acompañante y no como plato principal. Si comes carne roja seguido, bájale poco a poco hasta <b>2 veces por semana o menos</b>.',
+          'Toma <b>agua natural</b> en lugar de refresco o jugo, y elige productos <b>sin sellos</b> o con menos sellos.',
+        ]))
+        + p('Todo eso viene de las Guías Alimentarias Saludables y Sostenibles para la Población Mexicana, que la Secretaría de Salud publicó en el DOF. Lo que sigue es consejo nuestro para llevarlo a tu semana sin que se te dispare el gasto.') },
+
+      { h2: '¿Cómo hacer un menú semanal saludable y económico?', html: p('Te toma unos 30 minutos el fin de semana y te ahorra varias vueltas a la tienda. Así lo hacemos nosotros:')
+        + ol([
+          ['Revisa qué ya tienes', 'Abre el refri y la alacena y anota lo que hay que usar pronto. Lo que ya tienes no se compra.'],
+          ['Elige 2 bases para la semana', 'Por ejemplo, una olla de frijoles y una de lentejas. Las Guías recomiendan cocinarlas para varios días y guardarlas en el refri o congeladas en porciones.'],
+          ['Arma cada comida con la regla del plato', 'Media parte de verduras o fruta, una parte de cereal (tortilla, arroz, avena, papa) y una de leguminosa o alimento de origen animal.'],
+          ['Repite sin miedo', 'Lo que sobra de una comida es la cena o la comida de otro día. Las Guías recomiendan reutilizar los sobrantes para no desperdiciar.'],
+          ['Haz la lista y come antes de salir', 'Las Guías lo dicen tal cual: no vayas a comprar sin lista y sin haber comido y bebido algo.'],
+          ['Compara precios', 'En el mercado o tianguis suele haber más alimento fresco. Antes de salir puedes ver precios por tienda en ' + ext('https://qqp.profeco.gob.mx/', 'Quién es Quién en los Precios de Profeco') + '.'],
+        ])
+        + p('Si los frijoles te caen pesados, las Guías sugieren <b>remojarlos la noche anterior</b> y cambiar el agua antes de cocinarlos.') },
+
+      { h2: 'Menú semanal saludable y económico mexicano: desayuno, comida y cena', html: p('Es un menú para una persona adulta, con platillos que las mismas Guías ponen de ejemplo: enfrijoladas, tlacoyos, molletes, sopa de lentejas, tinga y pasta con jitomate. Toma agua natural en todas las comidas.')
+        + tabla(['Día', 'Desayuno', 'Comida', 'Cena'], [
+          ['Lunes (sin carne)', 'Avena cocida con plátano', 'Sopa de lentejas con zanahoria y papa, tortillas y pepino con limón', 'Quesadillas de nopal con salsa'],
+          ['Martes', 'Huevo a la mexicana, frijoles y tortillas', 'Tinga de pollo (poco pollo y mucha cebolla y jitomate), arroz y frijoles', 'Molletes con pico de gallo'],
+          ['Miércoles', 'Licuado de plátano con avena y leche, sin colar', 'Calabacitas a la mexicana, frijoles y tortillas', 'Tacos de frijol con salsa y lechuga'],
+          ['Jueves', 'Enfrijoladas con queso fresco y lechuga', 'Caldo de verduras con pollo deshebrado y arroz', 'Sopa de lentejas que sobró'],
+          ['Viernes', 'Huevo con nopales y tortillas', 'Picadillo de cerdo con papa y zanahoria, y frijoles', 'Tostadas de frijol con jitomate y aguacate'],
+          ['Sábado', 'Chilaquiles con salsa verde, frijoles y huevo (tortilla dorada en comal)', 'Pasta con salsa de jitomate y champiñones', 'Picadillo que sobró en tacos'],
+          ['Domingo', 'Avena con guayaba y cacahuates', 'Ensalada de atún con verduras y tostadas', 'Lo que haya sobrado, con verdura fresca'],
+        ], 'Menú de ejemplo, consejo nuestro. Entre comidas: fruta de temporada, jícama o pepino con limón, o un puño de cacahuates naturales.')
+        + p('Fíjate en lo que tiene: leguminosas todos los días, carne roja ninguna vez, pollo dos, cerdo uno y pescado uno. Si quieres cambiar algo, cambia dentro del mismo grupo: lenteja por frijol, calabacita por chayote, naranja por mandarina.') },
+
+      { h2: 'Lista del súper saludable y básica para una semana', html: p('Estas cantidades alcanzan para el menú de arriba, para una persona. Si son dos o más, multiplica lo fresco y revisa cuánto te dura lo seco.')
+        + caja('Lista del súper, lista para copiar', ul([
+          '<b>Leguminosas:</b> frijol 1 kg · lenteja 500 g',
+          '<b>Cereales y tubérculos:</b> tortilla 1.5 kg · avena 500 g · arroz 500 g · pasta 200 g · 4 bolillos · papa 1 kg',
+          '<b>Origen animal:</b> huevo 12 piezas · pechuga de pollo 500 g · carne molida de cerdo 250 g · 1 lata de atún · leche 1 litro · queso fresco 250 g',
+          '<b>Verduras:</b> jitomate 1.5 kg · cebolla 500 g · chiles · ajo · nopales 1 kg · calabacita 1 kg · zanahoria 1 kg · 2 pepinos · 1 lechuga · champiñones 200 g',
+          '<b>Frutas:</b> plátano 1 kg · mandarina o naranja 2 kg · guayaba 1 kg · 1 jícama',
+          '<b>Grasas saludables:</b> cacahuates naturales 200 g · 2 aguacates · aceite (si no tienes)',
+        ]))
+        + nota('Cantidades aproximadas, consejo nuestro. El frijol, la avena y el arroz suelen durar más de una semana.') },
+
+      { h2: '¿Cuánto cuesta comer saludable a la semana?', html: p('Depende de tu ciudad y de dónde compres, así que no te damos un precio oficial. Lo que sí te damos es la forma de sacar tu cuenta: anota el precio de cada grupo de la lista y súmalo.')
+        + ejemplo('Fernanda tiene 20 años, estudia y trabaja medio tiempo en Querétaro. Come casi siempre en casa y tiene $800 para la comida de la semana. Compra la lista de arriba en el tianguis y en el súper:', tabla(['Grupo', 'Lo que gastó'], [
+            ['Leguminosas', '$60'],
+            ['Cereales, tortilla y papa', '$129'],
+            ['Verduras', '$182'],
+            ['Frutas', '$108'],
+            ['Origen animal', '$234'],
+            ['Grasas saludables', '$50'],
+            ['<b>Total</b>', '<b>$763</b>: unos <b>$36 por comida</b> (21 comidas)'],
+          ])
+          + p('Antes compraba un refresco de 600 ml y una bolsa de papas casi diario, a $20 y $18. Eso eran <b>$266 a la semana</b>, más de lo que ahora gasta en huevo, pollo, carne, atún, leche y queso juntos.'))
+        + p('Si tu presupuesto es menor, recorta primero en origen animal: cambia la pechuga por otra olla de lentejas y más huevo. Las Guías dicen que las leguminosas con cereal pueden suplir a la carne. Para meter este gasto en tu mes completo, sigue los pasos de ' + a('/learn/finanzas/como-hacer-un-presupuesto-personal/', 'cómo hacer un presupuesto personal') + '.') },
+
+      { h2: '¿Cuánto es una porción? Lo que necesitas al día', html: p('Las Guías dan porciones diarias para personas adultas. No tienes que pesar nada: con estas medidas caseras te das una idea.')
+        + tabla(['Grupo', 'Mujeres', 'Hombres', 'Una porción es, por ejemplo'], [
+          ['Verduras', '4', '5', '2 nopales, 1 calabacita o 2 jitomates saladet'],
+          ['Frutas', '2', '2', '½ plátano, 2 mandarinas o 3 guayabas'],
+          ['Leguminosas', '1.5 a 2', '2 a 3', '½ taza de frijoles enteros cocidos'],
+          ['Cereales y tubérculos', '7 a 9', '9 a 11', '1 tortilla de maíz o ½ papa'],
+          ['Lácteos', '1', '1 a 2', '1 taza de leche o de yogurt natural sin azúcar'],
+          ['Agua natural', '9 vasos', '13 vasos', 'Un vaso de 240 ml'],
+        ], 'Porciones diarias para adultos según las Guías Alimentarias Saludables y Sostenibles. Para el huevo marcan 7 porciones a la semana: 1 huevo es una porción.')
+        + p('Las Guías también piden que <b>por lo menos la mitad de los cereales del día sean integrales</b> o de grano entero. La tortilla de maíz de nixtamal cuenta, y es la más barata.') },
+
+      { h2: '¿Qué dejar de comprar para que te alcance?', html: p('Lo que más se lleva tu dinero sin alimentarte casi nunca está en la lista: está en la caja de la tienda.')
+        + ul([
+          '<b>Refrescos, jugos y aguas de sobre.</b> En las 4 bebidas de 600 ml que muestran las Guías hay de <b>27.6 a 45 g de azúcar</b>, de 5½ a 9 cucharaditas de 5 g. Las Guías tampoco recomiendan los refrescos «light».',
+          '<b>Productos con sellos.</b> Los sellos avisan exceso de calorías, azúcares, grasas saturadas, grasas trans o sodio. Si vas a elegir entre dos, toma el que no tiene sellos o tiene menos.',
+          '<b>Embutidos.</b> Jamón, salchicha y chorizo no aparecen en el plato de las Guías. Para tus tortas usa huevo, frijoles, atún o queso.',
+          '<b>Pan dulce, galletas y cereal de caja.</b> En su lugar: avena, fruta o pan tostado con frijol.',
+        ])
+        + p('Verdura enlatada sí se vale si no tienes tiempo: las Guías piden escurrirla y enjuagarla para quitarle sal. La congelada también es buena opción.') },
+
+      { h2: 'Si algo sale mal: errores comunes', html: tabla(['Lo que pasa', 'Qué hacer'], [
+          ['Se te echó a perder la verdura a media semana.', 'Compra lo más delicado (lechuga, jitomate maduro) para los primeros días y deja zanahoria, papa y calabacita para el final. En México se desperdicia cerca de <b>medio kilo de comida por persona al día</b>, según las Guías.'],
+          ['Te aburriste de los frijoles el miércoles.', 'Cambia la forma, no el ingrediente: enfrijoladas, tacos, tostadas, sopa o molletes.'],
+          ['Llegaste con hambre y compraste de más.', 'Come algo antes de salir y compra solo lo de la lista, como piden las Guías.'],
+          ['El súper de la esquina sale carísimo.', 'Compara en Quién es Quién en los Precios y compra lo fresco en mercado o tianguis.'],
+          ['No te da tiempo de cocinar entre semana.', 'Cocina el domingo las dos ollas, el arroz y la tinga. Entre semana solo calientas y armas.'],
+        ], 'Consejo nuestro, salvo lo atribuido a las Guías.')
+        + p('Comer bien es la mitad: las Guías también piden moverte más. Si quieres empezar sin gastar, mira la ' + a(r(S.ejercicio), 'rutina de ejercicio en casa para principiantes') + ' o ' + a(r(S.correr), 'cómo empezar a correr desde cero') + '.') },
+    ],
+    faq: [
+      { p: '¿Es posible comer saludable con poco dinero?', r: 'Sí. Las Guías Alimentarias de la Secretaría de Salud señalan que en México una alimentación con suficientes leguminosas es menos costosa que la alimentación habitual. La base barata es frijol, lenteja, tortilla, huevo y verdura de temporada.' },
+      { p: '¿Qué es un menú semanal saludable y económico?', r: 'Un plan de desayuno, comida y cena para 7 días que sigue el plato de las Guías: mitad verduras y frutas, cereal de preferencia integral y leguminosas diario, con poca carne y agua natural. Se vuelve económico cuando repites bases como una olla de frijoles y aprovechas lo que sobra.' },
+      { p: '¿Cuántas veces a la semana se puede comer carne roja?', r: 'Las Guías dicen que la población adulta no necesita comer carne de res todos los días. A quien la come seguido le recomiendan ir bajando poco a poco hasta 2 veces por semana o menos, y hacer al menos un día sin carne.' },
+      { p: '¿Qué es el plato del bien comer actualizado?', r: 'Es el Plato del Bien Comer Saludable y Sostenible de las Guías Alimentarias. Tiene 5 grupos: verduras y frutas (la mitad del plato), cereales y tubérculos, leguminosas, alimentos de origen animal, y aceites y grasas saludables. Pide elegir frutas y verduras de temporada y evitar productos con sellos.' },
+      { p: '¿Cuánta agua debo tomar al día?', r: 'Las Guías marcan para adultos 9 vasos de 240 ml de agua natural al día en mujeres y 13 en hombres, en lugar de refrescos, jugos, aguas de sobre o bebidas deportivas.' },
+      { p: '¿Este menú sirve para bajar de peso?', r: 'Es un menú para comer saludable, no una dieta para bajar de peso, y no te prometemos kilos. Si tienes una meta de peso, diabetes, estás embarazada o tienes otra condición de salud, pide un plan a tu médico o nutriólogo; si tienes IMSS, ve a tu Unidad de Medicina Familiar.' },
+      { p: '¿Las verduras congeladas o enlatadas son saludables?', r: 'Sí sirven. Las Guías dicen que las enlatadas hay que escurrirlas y enjuagarlas para bajarles la sal, y que prefieras las que no tienen sellos o las congeladas.' },
+    ],
+    fuentes: [F.guiasAlimentarias, F.dofGuias, F.profecoQqp],
+    relacionadas: [S.ejercicio, S.correr, S.tiempo],
+  },
 ];
 
-const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a la Universidad Veracruzana, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a la OMS, a la OPS, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la Universidad de Texas en Austin, a los CDC, a la FDA, al NHS del Reino Unido, a la Academia Americana de Pediatría, a la American Federation of Teachers ni a los registros civiles de los estados.';
+const NOTA_PIE = 'Vorka Learn es la sección de guías de Vorka México. Estas guías son informativas: confirma siempre requisitos, montos y fechas en la convocatoria vigente. No estamos afiliados a la Coordinación Nacional de Becas, a la SEP, a la UNAM, a la UAM, a la UACM, a la Universidad Veracruzana, a las Universidades para el Bienestar, al IMCO, a la Secretaría del Trabajo y Previsión Social, al SAT, al IMSS, a RENAPO, a la PROFEDET, al INE, a la CONSAR, a ninguna Afore, a la ATDT, a la Secretaría de la Defensa Nacional, a la PROFECO, a la CONDUSEF, a la Guardia Nacional, a la CONASAMI, al INEGI, a la Real Academia Española, a la CONASAMA, a la Secretaría de Salud, al INSP, a UNICEF, a la OMS, a la OPS, a los Institutos Nacionales de Salud de Estados Unidos, a la Universidad de Harvard, a la Universidad de Texas en Austin, a los CDC, a la FDA, al NHS del Reino Unido, a la Academia Americana de Pediatría, a la American Federation of Teachers ni a los registros civiles de los estados.';
 
 export const TEMA_CAMINO = crearTema({
   seccion: CAMINO, articulos: ARTICULOS_CAMINO, llamados: LLAMADO, actualizado: ACTUALIZADO_CAM, actualizadoTxt: ACTUALIZADO_TXT,
