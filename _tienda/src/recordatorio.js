@@ -166,6 +166,8 @@ export async function retomarPago(env, id, url) {
   try {
     const cobro = await proveedor(nueva.proveedor).crearCobro(env, nueva, { exito: gracias.toString(), cancelar: cancelar.toString() });
     await guardarSesion(env, nueva.id, cobro.sessionId);
+    // La compra retomada conserva la guía de Learn desde la que llegó la original (learn/origen.js)
+    await run(env, 'INSERT OR IGNORE INTO learn_ordenes (order_id, guia) SELECT ?, guia FROM learn_ordenes WHERE order_id = ?', nueva.id, o.id).catch(e => console.error('retomar: guía', e?.message));
     for (const it of nueva.items) await registrarAnalitica(env, 'begin_checkout', { product_id: it.product_id, order_id: nueva.id, ref_code: nueva.ref_code });
     return Response.redirect(cobro.url, 303);
   } catch (err) {

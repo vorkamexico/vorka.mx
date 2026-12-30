@@ -110,6 +110,7 @@
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
+import { conPlazo } from './learn/plazo.js';
 import { crearTema } from './learn/tema.js';
 import { llamadoProducto, llamadoGuia } from './learn/cta.js';
 import { tarjetaPruebasGratis } from './learn/pruebas-gratis.js';
@@ -1292,7 +1293,7 @@ export const ARTICULOS_CAMINO = [
   // de documentos, trámites y preguntas frecuentes, más el boletín del INE Sinaloa (cualquier módulo, INETEL).
   // No afirmamos cuándo se reabre la inscripción después del 25 de enero de 2027: el INE no lo ha publicado.
   // Lo demás (orden, revisar nombres, ir antes de enero) es consejo nuestro.
-  {
+  conPlazo({
     slug: S.ine, llamado: 'simuladoresEdad', actualizado: '2026-11-23', actualizadoTxt: 'noviembre de 2026',
     titulo: 'Sacar la INE a los 17 años: requisitos y fecha límite 2027',
     descripcion: 'Sí puedes sacar la INE a los 17 si cumples 18 a más tardar el 6 de junio de 2027. Tienes hasta el 25 de enero. Qué documentos llevar y cómo tramitarla.',
@@ -1358,7 +1359,24 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.ineAcuerdo, F.ineActa, F.lgipe, F.ineTramite, F.ineDocs, F.ineFaq, F.ineSinaloa],
     relacionadas: [S.papeles, S.cv, S.becas],
-  },
+  }, {
+    // Desde el 26 de enero de 2027: la inscripción para esta elección ya cerró
+    desde: '2027-01-26',
+    titulo: 'INE por primera vez: qué hacer si ya cerró el plazo 2027',
+    descripcion: 'La inscripción para votar en 2027 cerró el 25 de enero. Si ya hiciste el trámite, recoge tu INE antes del 15 de marzo. Si no, esto puedes hacer.',
+    h1: 'Tu primera credencial del INE: qué hacer después del 25 de enero de 2027',
+    lead: 'El plazo para inscribirte y votar el 6 de junio de 2027 cerró el 25 de enero. Si ya hiciste el trámite, te falta lo más importante: recoger tu credencial a más tardar el 15 de marzo. Si no alcanzaste, aquí están los cuatro documentos para tenerlos listos y a quién preguntarle cuándo se vuelven a recibir trámites, con lo que dicen el INE y la ley electoral.',
+    cambios: [
+      ['<p>El Consejo General del INE aprobó en septiembre', '<div class="gu-caja"><b>El plazo ya cerró</b><p>La inscripción para la elección de 2027 terminó el 25 de enero. El INE no ha publicado, en las fuentes que revisamos, cuándo vuelve a recibir trámites de primera vez: pregúntalo en INETEL, 800 433 2000.</p></div><p>El Consejo General del INE aprobó en septiembre'],
+      ['No entras en este periodo.', 'No entrabas en este periodo.'],
+      ['<b>Haz tu cita</b><span>En ', '<b>Pregunta cuándo se reabre y haz tu cita</b><span>En '],
+      ['En el mismo módulo donde hiciste el trámite, a más tardar el 15 de marzo de 2027.', 'En el mismo módulo donde hiciste el trámite. Si lo hiciste antes del cierre, a más tardar el 15 de marzo de 2027.'],
+      ['<b>No dejes todo para enero</b><span>El 25 de enero es la fecha límite. Si te falta un documento y tienes que regresar, necesitas margen.</span>', '<b>Ten todo listo</b><span>El plazo de esta elección cerró el 25 de enero. Con tus documentos juntos vas en cuanto se reabra el trámite.</span>'],
+      ['Sí, si cumples 18 a más tardar el 6 de junio de 2027, día de la elección. Según el acuerdo INE/CG519/2026, puedes inscribirte y tramitar tu credencial del 1 de septiembre de 2026 al 25 de enero de 2027.', 'Por ahora no. Para la elección de 2027 se podía si cumplías 18 a más tardar el 6 de junio, pero la inscripción cerró el 25 de enero de 2027 (acuerdo INE/CG519/2026). Fuera de ese periodo necesitas tener 18 cumplidos.'],
+      ['¿Cuál es la fecha límite para tramitar mi primera credencial y votar en 2027?', '¿Cuál fue la fecha límite para tramitar mi primera credencial y votar en 2027?'],
+      ['El 25 de enero de 2027. Después tienes hasta el 15 de marzo de 2027 para recogerla en el módulo donde hiciste el trámite.', 'El 25 de enero de 2027. Si alcanzaste a hacer el trámite, tienes hasta el 15 de marzo de 2027 para recogerla en el mismo módulo.'],
+    ],
+  }),
   // =============== 12. Afore ===============
   // Revisada el 21 de noviembre de 2026: LSAR vigente (reforma DOF 14-11-2025: arts. 18-IV, 37-A, 74 y 76), CONSAR (localiza
   // tu Afore, primer acercamiento al SAR, registro, Catálogo de Trámites del SAR: registro y ahorro voluntario, comisiones
@@ -1550,10 +1568,10 @@ export const ARTICULOS_CAMINO = [
   // encontramos un comunicado federal de 2027), el registro de mujeres voluntarias en 2027, ni que el adiestramiento
   // en dos escalones de tres meses aplique en todo el país (solo lo dijo el representante de la 31 Zona Militar).
   {
-    slug: S.cartilla, llamado: 'simuladoresEdad', actualizado: '2026-12-21', actualizadoTxt: 'diciembre de 2026',
-    titulo: 'Cartilla militar 2027: requisitos, fechas y trámite',
+    slug: S.cartilla, llamado: 'simuladoresEdad', actualizado: '2026-12-30', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Cartilla militar 2027: requisitos y fechas (clase 2009)',
     descripcion: '¿Naciste en 2009? Tu cartilla se tramita del 2 de enero al 15 de octubre de 2027 y es gratis. Qué documentos y fotos llevar, el sorteo y los remisos.',
-    h1: 'Cartilla militar 2027: requisitos, fotos, fechas y qué pasa en el sorteo',
+    h1: 'Cartilla militar 2027 (servicio militar): requisitos, fotos, fechas y sorteo',
     lead: 'Si naciste en 2009, en 2027 te toca tramitar tu cartilla militar: <b>del 2 de enero al 15 de octubre, gratis y en persona</b>, en la junta de reclutamiento de tu municipio. Llevas acta de nacimiento, CURP, comprobante de domicilio, comprobante de estudios y cuatro fotos. Aquí está cada requisito y qué hacer si ya se te pasó el año.',
     secciones: [
       { h2: 'Quién la tramita y cuándo', html: p('La Ley del Servicio Militar dice que el servicio de las armas se presta <b>por un año en el activo a los 18 años</b>, y después en la reserva: la primera hasta los 30 años y la segunda hasta los 40 (artículo 5). Todos los mexicanos en edad militar tienen la obligación de inscribirse en su Junta Municipal de Reclutamiento o en un consulado, en las fechas que fije la Defensa (artículo 11).')
@@ -1768,8 +1786,8 @@ export const ARTICULOS_CAMINO = [
   // igual el último día para tramitar (25 de enero de 2027, boletín 009 del INE Aguascalientes), los documentos y la entrega
   // (15 de marzo, INE/CG519/2026). No afirmamos: que un banco u otra institución esté obligada a aceptarla, cuánto tarda en
   // estar lista la credencial ni si un módulo atiende sin cita.
-  {
-    slug: S.renovarIne, llamado: 'claraRenovar', actualizado: '2026-12-21', actualizadoTxt: 'diciembre de 2026',
+  conPlazo({
+    slug: S.renovarIne, llamado: 'claraRenovar', actualizado: '2026-12-30', actualizadoTxt: 'diciembre de 2026',
     titulo: 'Renovar INE 2026: requisitos y prórroga a junio de 2027',
     descripcion: 'El INE ya aprobó la prórroga: tu credencial 2026 vale hasta el 6 de junio de 2027. Renuévala gratis, con 3 documentos, a más tardar el 25 de enero.',
     h1: 'Renovar la INE que vence en 2026: requisitos, fechas y prórroga',
@@ -1780,6 +1798,11 @@ export const ARTICULOS_CAMINO = [
           '<b>Último día para tramitar la nueva: 25 de enero de 2027.</b> Lo que se amplió es la vigencia, no este plazo.',
           '<b>Lleva en original:</b> acta de nacimiento, comprobante de domicilio reciente y tu credencial que dice 2026.',
           '<b>No cuesta nada.</b> Cita en inetel-citas.ine.mx o al 800 433 2000.',
+        ]))
+        + caja('¿Tu trámite es otro?', ul([
+          `<b>Nunca has tenido INE</b> (también si tienes 17): ${a(r(S.ine), 'tu primera credencial')}.`,
+          `<b>Te la robaron o la perdiste:</b> ${a(r(S.ineRobada), 'cómo reportarla y reponerla')}.`,
+          `<b>Te mudaste:</b> ${a(r(S.domicilio), 'cambio de domicilio en la INE')}.`,
         ]))
         + p('La credencial dura <b>10 años</b> desde que se expide (LGIPE, artículo 156). El INE en Aguascalientes lo explica así: vence el 31 de diciembre del año que marca la vigencia. Si la sacaste en 2016, la tuya es de este grupo.')
         + p('El INE contó <b>4,275,605</b> credenciales con esta fecha al 5 de diciembre. Si la tuya es una, no lo dejes para los últimos días de enero.')
@@ -1839,7 +1862,32 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.ineAmplia, F.ineAmpliaTramites, F.ineResumen17, F.ineAgs, F.ineDurango, F.ineAcuerdo, F.lgipe, F.ineTramite, F.ineDocs, F.ineFaq],
     relacionadas: [S.ine, S.papeles, S.curp],
-  },
+  }, {
+    // Desde el 26 de enero de 2027: el trámite ya cerró. No decimos cuándo se reabre (el INE no lo ha publicado): se manda a INETEL.
+    desde: '2027-01-26',
+    titulo: 'Renovar INE 2026: qué hacer si ya cerró el plazo',
+    descripcion: 'El trámite cerró el 25 de enero, pero tu INE 2026 vale hasta el 6 de junio de 2027. Qué puedes hacer ahora y hasta cuándo recoger la nueva.',
+    h1: 'Renovar la INE que vence en 2026: qué hacer después del 25 de enero',
+    lead: 'El plazo para renovar antes de la elección cerró el <b>25 de enero de 2027</b>. Si tu credencial dice «Vigencia 2026» y no alcanzaste, sigue vigente hasta el <b>6 de junio de 2027</b> y con ella puedes votar. Si sí hiciste el trámite, recoge la nueva a más tardar el <b>15 de marzo</b>. Aquí está qué hacer en cada caso.',
+    cambios: [
+      ['<b>Último día para tramitar la nueva: 25 de enero de 2027.</b> Lo que se amplió es la vigencia, no este plazo.', '<b>El plazo para tramitar la nueva cerró el 25 de enero de 2027.</b> El INE no ha publicado, en las fuentes que revisamos, cuándo vuelve a recibir renovaciones. Pregúntalo en INETEL, 800 433 2000.'],
+      ['<b>Lleva en original:</b> acta de nacimiento, comprobante de domicilio reciente y tu credencial que dice 2026.', '<b>¿Ya la tramitaste?</b> Recógela en el mismo módulo a más tardar el 15 de marzo de 2027.'],
+      ['<b>No cuesta nada.</b> Cita en inetel-citas.ine.mx o al 800 433 2000.', '<b>¿La perdiste o te la robaron?</b> La reposición se pide hasta el 8 de febrero de 2027 y la reimpresión, del 9 de febrero al 21 de mayo, sin cambiar datos.'],
+      ['Si la tuya es una, no lo dejes para los últimos días de enero.', 'Si la tuya es una y no la renovaste, apunta el 6 de junio: hasta ese día vale.'],
+      ['Último día para tramitar la nueva', 'Cierre del trámite para renovarla'],
+      ['¿Qué requisitos piden para renovar la INE en 2026?', '¿Qué documentos piden para renovar la INE?'],
+      ['<p>Para renovar por vencimiento, el INE pide', '<p>Te sirven para cuando el INE vuelva a recibir renovaciones. Para renovar por vencimiento pide'],
+      ['¿Cómo renovar mi INE? Paso a paso', '¿Cómo es el trámite para renovar la INE?'],
+      ['<b>Saca tu cita</b><span>En ', '<b>Pregunta cuándo se reabre y saca tu cita</b><span>En '],
+      ['En el mismo módulo, con tu comprobante, a más tardar el <b>15 de marzo de 2027</b>. La credencial nueva', 'En el mismo módulo, con tu comprobante. Si tu trámite fue antes del cierre, a más tardar el <b>15 de marzo de 2027</b>. La credencial nueva'],
+      ['¿Si mi INE vence en 2026 ya la puedo renovar?', '¿Todavía puedo renovar mi INE que vence en 2026?'],
+      ['<p>Sí, desde ahora. En su página de trámites, el INE pone el reemplazo por vigencia para credenciales «próximas a vencer», y sus oficinas en Durango y Aguascalientes piden no esperar a los últimos días del año.</p>', '<p>Para la elección del 6 de junio, ya no: el trámite cerró el 25 de enero de 2027. Tu credencial 2026 vale hasta ese día, y al siguiente sales del padrón si no renovaste. Llama a INETEL para saber desde cuándo puedes renovar y ten listos tus documentos.</p>'],
+      ['Saca cita para los primeros días de enero, lleva su acta, el recibo de luz de diciembre y su credencial vieja, y pregunta en el módulo cuándo pasar por la nueva. Si lo deja para el 25 de enero y le falta un papel, ya no alcanza a regresar.', 'Se le pasó el 25 de enero. Antes de su primer día pregunta al banco si acepta su credencial 2026 con la prórroga, lleva también su pasaporte por si acaso y llama a INETEL para saber desde cuándo puede renovar.'],
+      ['<b>Dejarlo para el 25 de enero.</b> Si te falta un papel ese día, ya no hay tiempo de regresar.', '<b>Creer que ya no puedes votar.</b> Con tu credencial 2026 votas el 6 de junio de 2027, aunque no hayas renovado.'],
+      ['¿Mi INE vence en 2026, cuándo debo renovarla?', '¿Qué hago si no renové mi INE antes del 25 de enero?'],
+      ['Lo antes posible y a más tardar el 25 de enero de 2027, que es el último día para tramitar la nueva. Tu credencial 2026 sigue vigente hasta el 6 de junio de 2027 por la prórroga del INE, pero es temporal.', 'Tu credencial 2026 sigue vigente hasta el 6 de junio de 2027 y con ella puedes votar. El INE no ha publicado, en las fuentes que revisamos, cuándo vuelve a recibir renovaciones: pregúntalo en INETEL, 800 433 2000.'],
+    ],
+  }),
   // =============== 18. Rentar tu primer departamento (Clara) ===============
   // Revisada el 6 de diciembre de 2026: Código Civil Federal (artículos 2406, 2412, 2415, 2416, 2425, 2429, 2442 a 2444,
   // 2448-C, 2448-F, 2478, 2480 y 2487); LFPC, artículo 73 (PROFECO no atiende rentas entre particulares); PROFECO,
@@ -3259,7 +3307,7 @@ export const ARTICULOS_CAMINO = [
   // (artículos 130: aviso en 30 días; 137: lista nominal con quienes ya recogieron; 142: entregar la credencial anterior,
   // que se destruye; 155: cancelación si no la recoges). No afirmamos: cuánto tarda en estar lista, si un comprobante a
   // nombre de otra persona sirve, multas ni horarios de fin de año de los módulos: el INE no lo publica en esas páginas.
-  {
+  conPlazo({
     slug: S.domicilio, llamado: 'tuEnVorkaDomicilio', actualizado: '2026-12-23', actualizadoTxt: 'diciembre de 2026',
     titulo: 'Cambio de domicilio INE: requisitos y fecha límite 2027',
     descripcion: 'Te mudaste: qué documentos llevar al módulo, si se puede por internet, cómo no quedarte sin identificación y el último día para votar en 2027.',
@@ -3347,7 +3395,24 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.ineAvisos, F.ineDocs, F.ineTramite, F.ineFaq, F.lgipeDomicilio, F.ineAcuerdo],
     relacionadas: [S.renovarIne, S.ine, S.rentar],
-  },
+  }, {
+    // Desde el 26 de enero de 2027: el cambio de domicilio para esta elección ya cerró
+    desde: '2027-01-26',
+    titulo: 'Cambio de domicilio INE: qué hacer si ya cerró el plazo',
+    descripcion: 'El cambio de domicilio para votar en 2027 cerró el 25 de enero. Dónde te toca votar, hasta cuándo recoger tu INE nueva y qué documentos piden.',
+    h1: 'Cambio de domicilio en la INE: qué hacer después del 25 de enero de 2027',
+    lead: 'El plazo para cambiar tu domicilio antes de la elección cerró el <b>25 de enero de 2027</b>. Si no alcanzaste, votas el 6 de junio en la casilla de tu domicilio anterior. Si ya hiciste el trámite, recoge tu credencial nueva a más tardar el <b>15 de marzo</b>. Aquí están los documentos y los pasos para cuando se reabra: es <b>gratis</b> y <b>en persona</b>.',
+    cambios: [
+      ['¿Cuál es la fecha límite para el cambio de domicilio del INE?', '¿Cuál fue la fecha límite para el cambio de domicilio del INE?'],
+      ['<b>Último día para tramitarlo: 25 de enero de 2027.</b> Después ya no alcanzas a votar en la casilla de tu domicilio nuevo.', '<b>El plazo cerró el 25 de enero de 2027.</b> Si no lo hiciste, votas en la casilla de tu domicilio anterior. El INE no ha publicado, en las fuentes que revisamos, cuándo vuelve a recibir este trámite: pregúntalo en INETEL, 800 433 2000.'],
+      ['<b>Saca cita o ve por turno</b><span>Agenda en ', '<b>Pregunta cuándo se reabre y saca tu cita</b><span>Agenda en '],
+      ['En el mismo módulo, a más tardar el <b>15 de marzo de 2027</b>. Según el INE', 'En el mismo módulo. Si tu trámite fue antes del cierre, a más tardar el <b>15 de marzo de 2027</b>. Según el INE'],
+      ['aprovecha el mismo viaje: con el cambio de domicilio sale una credencial nueva. Te explicamos la prórroga en', 'vale hasta el 6 de junio de 2027. Te explicamos la prórroga en'],
+      ['consíguelo y regresa. Por eso conviene no dejarlo para la última semana de enero.', 'consíguelo y regresa.'],
+      ['¿Hasta cuándo puedo hacer el cambio de domicilio en el INE para votar en 2027?', '¿Todavía puedo hacer el cambio de domicilio en el INE para votar en 2027?'],
+      ['Hasta el 25 de enero de 2027, según el calendario de trámites del INE. Tienes hasta el 15 de marzo de 2027 para recoger la credencial.', 'No. El plazo cerró el 25 de enero de 2027, según el calendario de trámites del INE. Si lo hiciste a tiempo, tienes hasta el 15 de marzo de 2027 para recoger la credencial.'],
+    ],
+  }),
   // =============== 30. Carta poder simple (siguiente paso: Llave MX, para hacer tú mismo en línea lo que se pueda) ========  },
   // Revisada el 24 de diciembre de 2026 contra: Código Civil Federal vigente (última reforma DOF 14-11-2025), artículos 1o.
   // (rige en asuntos del orden federal), 2546 a 2548 (qué es el mandato, aceptación, actos que no exigen intervención
@@ -3608,14 +3673,15 @@ export const ARTICULOS_CAMINO = [
   // aguinaldo son multiplicaciones nuestras sobre el monto diario oficial y se dicen así. El ejemplo, los pasos y el mensaje
   // son consejo nuestro. Caduca: diciembre de 2027, cuando la CONASAMI publique los montos de 2028.
   {
-    slug: S.salario, llamado: 'claraAumento', actualizado: '2026-12-25', actualizadoTxt: 'diciembre de 2026',
-    titulo: 'Salario mínimo 2027: cuánto es diario, semanal y mensual',
-    descripcion: 'Cuánto es el salario mínimo 2027 por día, semana, quincena y mes, en la frontera y por oficio, y cómo revisar si te lo pagan completo.',
-    h1: 'Salario mínimo 2027 en México: cuánto es por día, semana y mes, y cómo saber si te lo pagan',
-    lead: 'Desde el <b>1 de enero de 2027</b> nadie en México puede ganar menos de <b>$348.12 por día</b>, o <b>$462.91</b> si trabajas en un municipio de la frontera norte. Eso da <b>$2,436.84 a la semana</b> y <b>$10,588.65 al mes</b>. Abajo tienes la tabla para tu forma de pago, el mínimo de tu oficio, por qué no te deben descontar ISR ni IMSS y qué hacer si te pagan menos.',
+    slug: S.salario, llamado: 'claraAumento', actualizado: '2026-12-30', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Salario mínimo 2027 por semana: $2,436.84 (y diario y mes)',
+    descripcion: 'Por semana son $2,436.84; por día, $348.12; por quincena, $5,221.80, y por mes, $10,588.65. También en la frontera, por oficio y si te pagan menos.',
+    h1: 'Salario mínimo 2027 en México: cuánto es por semana, por día y al mes',
+    lead: 'El salario mínimo 2027 es de <b>$2,436.84 por semana</b>, <b>$348.12 por día</b> y <b>$10,588.65 al mes</b> desde el <b>1 de enero</b>. En los municipios de la frontera norte son <b>$3,240.37</b> por semana y <b>$462.91</b> por día. Abajo tienes la tabla para tu forma de pago, el mínimo de tu oficio, por qué no te deben descontar ISR ni IMSS y qué hacer si te pagan menos.',
     secciones: [
       { h2: '¿Cuánto es el salario mínimo 2027 en México?', html: caja('Lo esencial', ul([
-          'Salario mínimo general 2027: <b>$348.12 diarios</b>, 10.5 % más que los $315.04 de 2026.',
+          'Por semana: <b>$2,436.84</b> (7 días, con tu descanso pagado).',
+          'Por día: <b>$348.12</b>, 10.5 % más que los $315.04 de 2026.',
           'En la Zona Libre de la Frontera Norte: <b>$462.91 diarios</b>, 5 % más que en 2026.',
           'Si tu oficio está en la lista de <b>61 salarios mínimos profesionales</b>, te toca un poco más. Abajo está la tabla.',
           'Si solo ganas el mínimo, <b>no te retienen ISR</b> y tu patrón paga tu cuota del IMSS: lo que dice tu contrato es lo que te llega.',
@@ -3629,7 +3695,7 @@ export const ARTICULOS_CAMINO = [
           ['Por mes (oficial)', '<b>$10,588.65</b>', '<b>$14,080.18</b>'],
         ], 'Diario y mensual: resolución de la CONASAMI, DOF del 21 de diciembre de 2026 (mensual = diario × 365 ÷ 12). Semana y quincena: cálculo nuestro sobre el monto diario.') },
 
-      { h2: '¿Cuánto es el salario mínimo en la frontera?', html: p('El mínimo de <b>$462.91</b> aplica solo en los municipios de la <b>Zona Libre de la Frontera Norte</b> que lista la CONASAMI. Todo lo demás, incluida la Ciudad de México, Monterrey y Guadalajara, es zona general con <b>$348.12</b>.')
+      { h2: '¿Cuánto es el salario mínimo en la frontera?', html: p('El mínimo de <b>$462.91</b> aplica solo en los municipios de la <b>Zona Libre de la Frontera Norte</b> que lista la CONASAMI. Todo lo demás, incluidos la Ciudad de México, Monterrey, Guadalajara y todo Guanajuato (Celaya, León, Irapuato), es zona general con <b>$348.12</b>.')
         + tabla(['Estado', 'Municipios con el salario mínimo de la frontera'], [
           ['Baja California', 'Ensenada, Playas de Rosarito, Mexicali, Tecate, Tijuana, San Quintín y San Felipe'],
           ['Sonora', 'San Luis Río Colorado, Puerto Peñasco, General Plutarco Elías Calles, Caborca, Altar, Sáric, Nogales, Santa Cruz, Cananea, Naco y Agua Prieta'],

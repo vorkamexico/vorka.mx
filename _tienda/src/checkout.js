@@ -1,6 +1,7 @@
 // POST /api/checkout · crea la orden (pending) y manda al comprador a pagar a la pasarela.
 // Acepta JSON (fetch desde la página del producto → { url }) o formulario normal (→ 303 a la pasarela),
 // para que la compra funcione aunque el JavaScript no cargue.
+import { anotarOrden } from './learn/origen.js';
 import { z } from 'zod';
 import { json, fail, sha256, correoOculto, one } from './util.js';
 import { crearOrden, aplicarPago, guardarSesion, registrarAnalitica, dentroDelLimite } from './modelo.js';
@@ -246,6 +247,8 @@ export async function checkout(req, env, ctx) {
     return error('No pudimos abrir el pago. Intenta de nuevo en un momento.', 502);
   }
   await guardarSesion(env, orden.id, cobro.sessionId);
+  // Qué guía de Learn trajo la compra (learn/origen.js); si falla, la compra sigue
+  await anotarOrden(env, req, orden.id).catch(e => console.error('checkout: guía', e?.message));
   for (const it of orden.items) await registrarAnalitica(env, 'begin_checkout', { product_id: it.product_id, order_id: orden.id, ref_code: orden.ref_code });
   // Meta: con qué navegador se compró (para atribuir la compra aunque se pague días después) e InitiateCheckout.
   // Nunca detiene la compra: si Meta falla, solo queda en el log.
