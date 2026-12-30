@@ -407,7 +407,7 @@
 .sim-debiles .sim-chip { grid-area: auto; justify-self: auto; }
 .sim-debiles-l { display: flex; flex-wrap: wrap; gap: 6px; }
 .sim-debiles-vacio { margin: 14px 0 18px; }
-.sim-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin: 18px -2px 0; scrollbar-width: thin; }
+.sim-tmats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin: 18px -2px 0; scrollbar-width: thin; }
 .sim-tab { flex: none; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: inherit; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; min-height: 42px; }
 .sim-tab small { font-weight: 800; color: var(--morado); }
 .sim-tab.sel { border-color: var(--fg); background: var(--fg); color: var(--card); }
@@ -1684,3 +1684,28 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 .sim-conf .sim-pe input[type=date], .sim-conf .sim-pe select { max-width: 100%; }
 .sim-conf .sim-pe .sim-link { justify-self: center; min-height: 44px; }
 .sim-conf > .sim-nota { margin-top: 16px; text-align: center; }
+
+/* Botón «Inicio» arriba de cada pantalla interior, y práctica por sección (29-dic) */
+.sim-ini { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); font: inherit; font-size: 14.5px; font-weight: 650; cursor: pointer; }
+.sim-ini svg { width: 19px; height: 19px; color: var(--j-morado, #8B45E8); }
+.sim-ini:hover { border-color: var(--line-2); }
+.sim-intro > .sim-ini, .sim-cam > .sim-ini, .sim-rep > .sim-ini { display: flex; width: max-content; margin: 0 0 16px; }
+.sim-q-top .sim-huellas { gap: 2px; }
+.sim-q-top .sim-hp { min-width: 14px; }
+.sim-porsec > .sim-nota { margin: -4px 0 2px; }
+.sim-cam-solo { display: flex; width: max-content; margin: 0 auto 16px; }
+.sim-lib { border: 0; padding: 0; margin: 20px 0 0; min-width: 0; }
+.sim-lib legend { padding: 0; margin: 0 0 10px; font-size: 15px; font-weight: 750; }
+.sim-lib div { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-lib label { position: relative; cursor: pointer; }
+.sim-lib input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sim-lib span { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 650; }
+.sim-lib input:checked + span { border-color: var(--j-morado, #8B45E8); background: var(--j-morado-t, rgba(139, 69, 232, .14)); }
+.sim-lib input:focus-visible + span { outline: 2px solid var(--j-morado, #8B45E8); outline-offset: 2px; }
+.sim-lib label[hidden] { display: none; }
+.sim-libre .botones { align-items: center; position: sticky; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 5; margin: 20px -16px 0; padding: 12px 16px; background: var(--bg); }
+.sim-lib-res .botones { margin-top: 16px; }
+.sim-lib-res small { font-size: 14px; font-weight: 650; color: var(--fg-2); }
+.sim-lib-res > b { display: block; margin-top: 4px; font-size: 40px; line-height: 1.1; letter-spacing: -.02em; }
+.sim-lib-res p { margin: 4px 0 0; color: var(--fg-2); }
+.sim-porsec .s-rojo { background: var(--j-rojo, #E0524D); }

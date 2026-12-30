@@ -9,7 +9,7 @@ import { simuladorDe } from '../src/simulador/index.js';
 import { materiasLiga, armarEscalera } from '../src/simulador/liga.js';
 import { salaDe } from '../src/simulador/liga-reglas.js';
 import vm from 'node:vm';
-import { LOGICA_JS } from '../src/simulador/cliente.generado.js';
+import { LOGICA_JS, APP_CSS, APP_JS } from '../src/simulador/cliente.generado.js';
 
 let env;
 const pedir = (ruta, { metodo = 'GET', cookie, body } = {}) => worker.fetch(new Request(`https://vorka.mx${ruta}`, {
@@ -108,6 +108,14 @@ describe('simulador de inglés', () => {
     expect(ronda.length).toBeGreaterThan(0);
     // sin niveles (los demás simuladores) la ruta sigue por sección
     expect(L.temasPorNivel({ ...b, config: { ...b.config, niveles: undefined } }, {})).toBeNull();
+    // «Practica por sección»: cada sección da solo sus temas del nivel elegido; con 0 van todos los niveles
+    for (const sec of Object.keys(EXAMEN)) {
+      const todos = L.temasLibres(b, sec, 0);
+      expect(todos.length).toBeGreaterThan(0);
+      expect(todos.every(k => b.temas[k].seccion === sec)).toBe(true);
+      expect([1, 2, 3, 4].flatMap(n => L.temasLibres(b, sec, n)).sort()).toEqual([...todos].sort());
+    }
+    expect(L.temasLibres(b, 'en_gramatica', 1).every(k => b.temas[k].nivel === 1)).toBe(true);
   });
 
   it('modo juego: 4 materias con preguntas cortas, todas en la sala Inglés, y la Escalera sube de nivel', () => {
@@ -127,5 +135,10 @@ describe('simulador de inglés', () => {
     const ids = s.items.flat();
     expect(s.items.map(x => x.length)).toEqual(Object.values(EXAMEN));
     expect(new Set(ids).size).toBe(100);
+  });
+
+  it('las pestañas de materias no comparten clase con la barra de abajo (que se esconde al elegir temas)', () => {
+    expect(APP_JS).toContain('class="sim-tmats" role="tablist"');
+    expect(APP_CSS).toContain('.sim-tmats { display: flex');
   });
 });

@@ -22,7 +22,6 @@
       return '<span class="sim-hp' + (e ? ' e-' + e : '') + '">' + HUELLA + '</span>';
     }).join('') + '</div>';
   }
-  var X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   // Llaves de localStorage por cuenta (se completan al saber quién entró): dos personas en el mismo dispositivo no se mezclan
   var K_LOBO, K_DIAS, K_LOGROS, K_RUN, K_META, K_PEND, K_VISTOS, K_SPARKS, K_AREA, K_UNI, K_INST, K_VISTOS_V, K_GUIA, K_TOUR, K_APARTE;
   var L = window.SIM_LOGICA;   // funciones puras (simulador/logica.js): gráfica, temas y puntaje por universidad
@@ -68,7 +67,19 @@
   function seccion(id) { for (var i = 0; i < B.secciones.length; i++) if (B.secciones[i].id === id) return B.secciones[i]; return { id: id, nombre: 'Práctica', minutos: 0, reactivos: 0 }; }
   // MANTENER: al contestar se vuelve a pintar la misma pregunta; no se brinca hasta arriba
   var MANTENER = false, PARCIAL = false;
-  function h(html) { var y = window.scrollY; if (app.classList.contains('sim-previa')) { app.inert = false; app.classList.remove('sim-previa'); } app.innerHTML = html; app.focus({ preventScroll: true }); window.scrollTo(0, MANTENER ? y : 0); }
+  function h(html) { var y = window.scrollY; if (app.classList.contains('sim-previa')) { app.inert = false; app.classList.remove('sim-previa'); } app.innerHTML = html; ponerInicio(); app.focus({ preventScroll: true }); window.scrollTo(0, MANTENER ? y : 0); }
+  // «Inicio» siempre a la vista (29-dic: «es difícil regresarte a la pantalla de inicio porque no hay botón»). Lo pone h() arriba
+  // de cada pantalla interior; las preguntas y la lección lo traen en su propia barra. Si la pantalla ya tiene su botón
+  // #b-inicio (p. ej. «Pausar y volver»), hace exactamente lo mismo. Sin él: bienvenida (fecha y lobito) y lo que se abre desde el perfil.
+  var CASA_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z"/></svg>';
+  function ponerInicio() {
+    var s = app.firstElementChild;
+    if (!s || location.hash === '#perfil' || !s.matches('.sim-intro, .sim-cam, .sim-rep') || s.matches('.sim-conf, .sim-lobo')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'sim-ini'; b.innerHTML = CASA_SVG + '<span>Inicio</span>';
+    b.onclick = function () { var x = document.getElementById('b-inicio'); if (x) x.click(); else inicio(); };
+    s.insertBefore(b, s.firstChild);
+  }
   // Recarga que siempre va al servidor (el service worker abre Estudiar/Jugar/Comunidad desde su copia; ?fresco= la salta)
   function recargar(olvidar) {
     try { if (olvidar && navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('olvidar'); } catch (e) { }
@@ -330,6 +341,7 @@
   function dejarLibre() {
     if (!run || run.fase === 'fin') return true;
     if (esIntento(run.modo)) { apartar(); return true; }
+    if (!contestadas(run)) return true;   // la abrió y se salió sin contestar: no hay nada que perder
     return confirm('Tienes una práctica sin terminar. ¿Empezar otra y descartarla?');
   }
   // Quita lo apartado que ya se terminó o se descartó en otro dispositivo (solo con la cuenta recién leída)
@@ -509,7 +521,7 @@
       : '<p class="sim-nota sim-debiles-vacio">Cuando termines un simulacro o una práctica, aquí te sugerimos tus temas más débiles.</p>';
     h('<section class="sim-intro sim-tsel"><span class="sim-paso">Práctica libre · no gasta intentos</span><h1>Elige qué temas practicar</h1>' +
       '<p class="sim-lead">Escoge una ' + quien + ' y marca uno o varios temas (puedes mezclar ' + (esPAA() ? 'secciones' : 'materias') + '). Te damos preguntas solo de esos temas, sin cronómetro y con tutor.</p>' + sug +
-      '<div class="sim-tabs" role="tablist" aria-label="' + (esPAA() ? 'Secciones' : 'Materias') + '">' + grupos.map(function (g) {
+      '<div class="sim-tmats" role="tablist" aria-label="' + (esPAA() ? 'Secciones' : 'Materias') + '">' + grupos.map(function (g) {
         return '<button type="button" role="tab" id="tab-' + g.id + '" aria-controls="t-panel" aria-selected="' + (g.id === TS.sec) + '"' + (g.id === TS.sec ? '' : ' tabindex="-1"') + ' class="sim-tab' + (g.id === TS.sec ? ' sel' : '') + '" data-tsec="' + g.id + '">' + esc(g.nombre) + '<small class="num" data-tcuenta="' + g.id + '"></small></button>';
       }).join('') + '</div>' +
       '<div class="sim-card sim-tpanel" id="t-panel" role="tabpanel"></div>' +
@@ -542,6 +554,57 @@
     document.getElementById('t-go').onclick = practicarElegidos;
     document.getElementById('b-inicio').onclick = inicio;
   }
+  // ---------- practicar por sección (29-dic, Inglés): solo preguntas, sin ruta ni huellas ----------
+  // En los bancos por niveles la sección no se veía en ningún lado (la ruta va por nivel). Eliges sección, nivel y cuántas.
+  // run.libre = { sec, nivel, n } marca la práctica: sin pantalla de lección, barra normal y un resultado simple.
+  var LIB = { sec: null, nivel: null, n: 10 };
+  function nivelActual() {
+    var agg = L.desempenoTemas(YO.historial), gs = L.temasPorNivel(B, vistos()) || [];
+    var g = gs.filter(function (x) { return L.caminoSeccion(x, agg, 4).siguiente; })[0] || gs[gs.length - 1];
+    return g ? g.nivel.id : 0;
+  }
+  function seccionesHTML() {
+    var grupos = L.temasPorNivel(B, vistos()) ? L.temasPorSeccion(B, vistos()) : [];
+    if (grupos.length < 2) return '';
+    return '<section class="sim-bloque sim-materias sim-porsec"><h2>Practica por sección</h2><p class="sim-nota">Solo preguntas con tutor, sin ruta ni ranking.</p><div class="sim-mat-l">' + grupos.map(function (g) {
+      return '<button type="button" class="sim-mat" data-libre="' + g.id + '"><span class="sim-mat-cab"><span class="sim-punto s-' + (seccion(g.id).color || 'morado') + '"></span><b>' + esc(g.nombre) + '</b>' + FL + '</span></button>';
+    }).join('') + '</div></section>';
+  }
+  function practicaLibre(sec) {
+    detenerReloj(); pintarBarra();
+    var grupos = L.temasPorSeccion(B, vistos());
+    LIB.sec = sec || LIB.sec || grupos[0].id;
+    if (LIB.nivel == null) LIB.nivel = nivelActual();
+    var ops = function (tit, k, lista, sel) {
+      return '<fieldset class="sim-lib"><legend>' + tit + '</legend><div>' + lista.map(function (x) {
+        return '<label><input type="radio" name="lib-' + k + '" value="' + x[0] + '"' + (String(x[0]) === String(sel) ? ' checked' : '') + '><span>' + esc(x[1]) + '</span></label>';
+      }).join('') + '</div></fieldset>';
+    };
+    var niveles = CFG.niveles.map(function (n) { return [n.id, n.nombre + ' · ' + n.corto]; }).concat([[0, 'Todos']]);
+    h('<section class="sim-intro sim-libre"><h1>Practica por sección</h1><p class="sim-lead">Solo preguntas, con tutor y sin cronómetro.</p>' +
+      ops('Sección', 'sec', grupos.map(function (g) { return [g.id, g.nombre]; }), LIB.sec) + '<div id="lib-nivel">' + ops('Nivel', 'nivel', niveles, LIB.nivel) + '</div>' +
+      ops('Preguntas', 'n', [[10, '10'], [20, '20']], LIB.n) + '<div class="botones"><button class="btn tinta" id="lib-go" type="button">Empezar ' + FL + '</button><button class="sim-link" id="lib-temas" type="button">Elegir temas específicos</button></div></section>');
+    function revisa() {
+      // Solo se ven los niveles que tiene la sección (Lectura y Redacción empiezan en A2); si el tuyo no está, el más cercano
+      var hay = function (n) { return L.temasLibres(B, LIB.sec, n).length > 0; };
+      if (!hay(LIB.nivel)) LIB.nivel = CFG.niveles.map(function (n) { return n.id; }).filter(hay).sort(function (a, b) { return Math.abs(a - LIB.nivel) - Math.abs(b - LIB.nivel); })[0] || 0;
+      app.querySelectorAll('[name="lib-nivel"]').forEach(function (i) { i.parentNode.hidden = !hay(Number(i.value)); i.checked = Number(i.value) === LIB.nivel; });
+    }
+    app.querySelectorAll('.sim-lib input').forEach(function (i) { i.onchange = function () { var k = i.name.slice(4); LIB[k] = k === 'sec' ? i.value : Number(i.value); revisa(); }; });
+    document.getElementById('lib-go').onclick = function () { empezarLibre(LIB); };
+    document.getElementById('lib-temas').onclick = function () { TS.sec = LIB.sec; elegirTemas(); };
+    revisa();
+  }
+  function empezarLibre(o) {
+    if (!puedePracticar()) return comprarPlan('practica');
+    var ids = L.temasLibres(B, o.sec, o.nivel);
+    if (!ids.length || !dejarLibre()) return;
+    practicaN = o.n;
+    run = nuevoRun('practica', [armarPractica(ids)]); run.libre = { sec: o.sec, nivel: o.nivel, n: o.n }; run.fase = 'preguntas';
+    guardar(K_RUN, run); pregunta();
+  }
+  function nombreLibre(o) { var n = (CFG.niveles || []).filter(function (x) { return x.id === o.nivel; })[0]; return seccion(o.sec).nombre + (n ? ' · ' + n.nombre : ''); }
+
   // ---------- práctica por partes (camino de lecciones cortas, un tema a la vez) ----------
   var CAM = { sec: null }, ZIG = [0, 44, 70, 44, 0, -44, -70, -44];
   function camino() {
@@ -578,11 +641,12 @@
       : porNivel && !c.dominados && gi === 0 && AN && AN.intro ? esc(AN.intro) + ' Empieza con <b>' + esc(sig) + '</b>.' : null;
     h('<section class="sim-cam"><div class="sim-cam-hola"><div class="sim-cam-lobo">' + mentor(c.dominados ? 'feliz' : 'tranquilo') + '</div><p class="sim-globo">' + (globo ||
       (sig ? (c.dominados ? 'Llevas <b>' + c.dominados + ' de ' + c.total + '</b> temas con sus 5 huellas. Sigue con <b>' + esc(sig) + '</b>.' : 'Esta es tu ruta: lecciones de <b>5 preguntas</b>, un tema a la vez. Junta 5 huellas en cada tema. Empieza con <b>' + esc(sig) + '</b>.') : '¡Dominas todos los temas de ' + esc(g.nombre) + '! Repasa el que quieras.')) +
-      '</p></div>' + tabs + nivelCaja + '<div class="sim-camino">' + partes + '</div>' + (sigNivel ? '<div class="botones"><button type="button" class="btn tinta" id="c-sig-nivel">Pasar a ' + esc(sigNivel.nombre) + '</button></div>' : '') + consejos +
+      '</p></div><button type="button" class="btn blanco chico sim-cam-solo" id="c-solo">' + (porNivel ? 'Solo practicar por sección' : 'Solo practicar por temas') + '</button>' + tabs + nivelCaja + '<div class="sim-camino">' + partes + '</div>' + (sigNivel ? '<div class="botones"><button type="button" class="btn tinta" id="c-sig-nivel">Pasar a ' + esc(sigNivel.nombre) + '</button></div>' : '') + consejos +
       '<div class="sim-cam-pie"><button type="button" class="sim-link" id="c-mano">Prefiero elegir varios temas a la vez</button><button type="button" class="sim-link" id="b-inicio">Volver al inicio</button></div></section>');
     app.querySelectorAll('[data-csec]').forEach(function (b) { b.onclick = function () { CAM.sec = b.dataset.csec; camino(); }; });
     app.querySelectorAll('[data-leccion]').forEach(function (b) { b.onclick = function () { practicarTemas([b.dataset.leccion], 5); }; });
     document.getElementById('c-mano').onclick = elegirTemas;
+    document.getElementById('c-solo').onclick = function () { if (porNivel) practicaLibre(); else elegirTemas(); };
     var bsn = document.getElementById('c-sig-nivel'); if (bsn) bsn.onclick = function () { CAM.sec = sigNivel.id; camino(); window.scrollTo(0, 0); };
     document.getElementById('b-inicio').onclick = inicio;
     var n = app.querySelector('.sim-nodo.sig'); if (n) setTimeout(function () { n.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 200);
@@ -609,6 +673,7 @@
       { t: 'Hola' + (n ? ', ' + esc(n) : ''), p: 'Te enseño en un minuto cómo sacarle todo el jugo a tu simulador.', lobo: 1 },
       { sel: '.sim-stats', t: 'Tu lobito, tu racha y tu lugar', p: 'Cada día que practicas suma a tu racha. Toca tu lobito para abrir su vestidor; el trofeo te lleva a tus logros y la gráfica a la Liga.' },
       { sel: '.sim-ruta-hero', t: 'Tu lección de hoy', p: 'Lecciones de 5 preguntas, un tema a la vez y con tutor. No gastan intentos. Junta 5 huellas en cada tema.' },
+      { sel: '.sim-porsec', t: '¿Solo quieres practicar?', p: 'Elige una sección, tu nivel y cuántas preguntas. Sin ruta ni ranking.' },
       { sel: '#acc-meta summary', t: 'Tu universidad y tu meta', p: 'Elige a qué universidad vas y el puntaje que quieres. Tus resultados se calculan como lo hace esa universidad.' },
       { sel: '.sim-nivel', t: 'Sube de nivel', p: 'Empieza por Calentamiento. Si fallas, Vorka Wolf te da una pista y otra oportunidad. Cierra con el examen completo, como el día real.' },
       { sel: '.sim-tabs a[href$="/liga/"]', t: 'Jugar', p: 'Rondas cortas, misiones y un ranking que se reinicia cada lunes. Ideal para cuando tienes cinco minutos.' },
@@ -799,8 +864,8 @@
     };
     h(
       '<div class="sim-hoy">' + statsHTML() + '<div id="liga-caja" class="sim-liga-caja">' + ligaCajaHTML(LUGAR) + '</div><div id="av-tarjeta"></div>' + retomar + examenCercaHTML() +
-      '<div class="sim-hoy-i">' + preparacionHTML() +
-      (puedePracticar() && conTemas ? rutaHeroHTML() + materiasHTML() : '') +
+      '<div class="sim-hoy-i">' +
+      (function () { var se = puedePracticar() && conTemas ? seccionesHTML() : ''; return se ? rutaHeroHTML() + se + preparacionHTML() : preparacionHTML() + (puedePracticar() && conTemas ? rutaHeroHTML() + materiasHTML() : ''); })() +
       '<section class="sim-bloque"><h2>Simulacros</h2>' + selArea +
         (!puedePracticar() ? tarjetaPlan('practica', 'Llega al examen con práctica de sobra') : '') +
         (puedePracticar() && hayCal ? nivel({ modo: 'calentamiento', clase: '', tag: 'n1', n: 'Nivel 1', cuenta: ic, titulo: 'Calentamiento', que: 'Para agarrar ritmo con preguntas básicas e intermedias.', datos: caR + ' preguntas · ' + caM + ' min · con tutor' }) : '') +
@@ -834,6 +899,7 @@
     app.querySelectorAll('[data-area]').forEach(function (b) { b.onclick = function () { guardar(K_AREA, b.dataset.area); inicio(); }; });
     app.querySelectorAll('.sim-acc-i').forEach(function (d) { d.addEventListener('toggle', function () { HOY_ABIERTO[d.id] = d.open; }); });
     var hl = document.getElementById('b-hoy-leccion'); if (hl) hl.onclick = function () { practicarTemas([hl.dataset.leccion], 5); };
+    app.querySelectorAll('[data-libre]').forEach(function (b) { b.onclick = function () { practicaLibre(b.dataset.libre); }; });
     app.querySelectorAll('.sim-mat[data-leccion]').forEach(function (b) { b.onclick = function () { practicarTemas([b.dataset.leccion], 5); }; });
     var bp = document.getElementById('b-prep'); if (bp) bp.onclick = function () { var pr = bp.dataset.temas ? bp.dataset.temas.split(',') : L.preparacion({ historial: YO.historial, reactivos: B.reactivos, examen: examenDist() }).prioridad.map(function (t) { return t.id; }).filter(function (id) { return B.temas[id]; }); if (pr.length) practicarTemas(pr, 10); };
     // La invitación a reseñar baja al final del inicio (arriba solo estorbaba)
@@ -1356,7 +1422,7 @@
         .catch(function (e2) { err.textContent = e2.message; err.hidden = false; btn.disabled = false; btn.innerHTML = 'Ir a pagar ' + FL; });
     };
   }
-  function nombreModo(r) { return r.modo === 'examen' ? 'Examen ' + CFG.examen + ' completo' + (r.tutor ? ' · con tutor' : '') : r.modo === 'calentamiento' ? 'Calentamiento' : r.modo === 'completo' ? 'Nivel Medio' : r.modo === 'seccion' ? 'Sección de ' + seccion(r.secciones[0].id).nombre : 'Práctica de temas'; }
+  function nombreModo(r) { return r.modo === 'examen' ? 'Examen ' + CFG.examen + ' completo' + (r.tutor ? ' · con tutor' : '') : r.modo === 'calentamiento' ? 'Calentamiento' : r.modo === 'completo' ? 'Nivel Medio' : r.modo === 'seccion' ? 'Sección de ' + seccion(r.secciones[0].id).nombre : r.libre ? 'Práctica de ' + nombreLibre(r.libre) : 'Práctica de temas'; }
   function totalItems(r) { return r.secciones.reduce(function (a, s) { return a + s.items.length; }, 0); }
   function contestadas(r) { return Object.keys(r.resp).filter(function (id) { return r.resp[id].fase === 'fin'; }).length; }
   function tarjetaResumen(u) {
@@ -1451,17 +1517,17 @@
     run.fase = 'intro'; guardar(K_RUN, run);
     if (practica && s.temas.length === 1 && !s.idx) {
       var tm = B.temas[s.temas[0]].nombre;
-      h('<section class="sim-leccion"><div class="sim-q-top"><button type="button" class="sim-q-x" id="b-inicio" aria-label="Volver a la ruta">' + X_SVG + '</button>' + huellasAvance(s, -1) + '</div>' +
+      h('<section class="sim-leccion"><div class="sim-q-top"><button type="button" class="sim-ini" id="b-inicio">' + CASA_SVG + '<span>Inicio</span></button>' + huellasAvance(s, -1) + '</div>' +
         '<div class="sim-leccion-c"><p class="sim-globo">Lección de <b>' + esc(tm) + '</b>: ' + s.items.length + ' preguntas, una huella por cada una. Si fallas, te doy una pista y lo intentas otra vez.</p><div class="sim-leccion-lobo">' + mentor('feliz') + '</div>' +
         '<div class="sim-vintro">' + cajaVideos(s.temas[0], false) + '</div></div>' +
         '<div class="sim-acc sim-acc-fija"><button class="btn tinta" id="b-go">Empezar</button></div></section>');
       document.getElementById('b-go').onclick = function () { run.fase = 'preguntas'; guardar(K_RUN, run); pregunta(); };
-      document.getElementById('b-inicio').onclick = camino;
+      document.getElementById('b-inicio').onclick = inicio;
       llenarVideos(); return;
     }
     var paso = run.secciones.length > 1 ? '<span class="sim-paso">Sección ' + (run.actual + 1) + ' de ' + run.secciones.length + '</span>' : '';
     h('<section class="sim-intro">' + paso + '<h1>' + (practica ? 'Práctica de tus temas' : esc(info.nombre)) + '</h1>' +
-      '<p class="sim-lead">' + (practica ? esc(s.temas.map(function (t) { return B.temas[t].nombre; }).join(' · ')) + '. Sin límite de tiempo: enfócate en entender el método.' : esc(info.descripcion)) + '</p>' +
+      '<p class="sim-lead">' + (practica ? esc(s.temas.slice(0, 4).map(function (t) { return B.temas[t].nombre; }).join(' · ') + (s.temas.length > 4 ? ' y ' + (s.temas.length - 4) + ' más' : '')) + '. Sin límite de tiempo: enfócate en entender el método.' : esc(info.descripcion)) + '</p>' +
       (practica ? '<div class="sim-vintro">' + s.temas.map(function (t) { return cajaVideos(t, false); }).join('') + '</div>' : '') +
       '<ul class="sim-datos"><li><b class="num">' + s.items.length + '</b><span>reactivos</span></li>' + (s.limite ? '<li><b class="num">' + Math.round(s.limite / 60) + '</b><span>minutos</span></li><li><b class="num">' + Math.round(s.limite / s.items.length) + ' s</b><span>por reactivo</span></li>' : '<li><b>Libre</b><span>tiempo</span></li>') + '</ul>' +
       '<div class="sim-reglas"><h2>Cómo funciona</h2><ol>' +
@@ -1482,7 +1548,7 @@
     var texto = r.texto ? B.textos[r.texto] : null;
     var orden = run.orden[id] || indices(r);
     var progreso = '<div class="sim-prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + s.items.length + '" aria-valuenow="' + (s.idx + 1) + '" aria-label="Reactivo ' + (s.idx + 1) + ' de ' + s.items.length + '"><span style="width:' + pct(s.idx, s.items.length) + '%"></span></div>';
-    var cab = '<div class="sim-q-top"><button type="button" class="sim-q-x" id="b-pausa" aria-label="Pausar y volver al inicio">' + X_SVG + '</button>' + (s.items.length <= 12 ? huellasAvance(s, s.idx) : progreso) + '<span class="sim-q-n num" aria-hidden="true">' + (s.idx + 1) + '/' + s.items.length + '</span><span id="q-reloj"></span></div>' +
+    var cab = '<div class="sim-q-top"><button type="button" class="sim-ini" id="b-pausa" aria-label="Inicio, tu avance se guarda">' + CASA_SVG + '<span>Inicio</span></button>' + (s.items.length <= 12 && !run.libre ? huellasAvance(s, s.idx) : progreso) + '<span class="sim-q-n num" aria-hidden="true">' + (s.idx + 1) + '/' + s.items.length + '</span><span id="q-reloj"></span></div>' +
       '<div class="sim-q-cab"><span class="sim-tema">' + esc(B.temas[r.tema].nombre) + '</span>' + (s.id === 'practica' ? '' : '<span>' + esc(seccion(s.id).nombre) + '</span>') + '</div>';
     var lectura = texto ? '<details class="sim-texto"' + (window.innerWidth >= 960 || s.idx === 0 || !texto.visto ? ' open' : '') + '><summary>' + ICONO.libro + '<span><b>' + esc(texto.titulo) + '</b><small>' + esc(texto.genero) + '</small></span></summary><div class="sim-texto-c' + (texto.verso ? ' verso' : '') + '">' +
       texto.parrafos.map(function (p, i) { return '<p><span class="sim-np" aria-label="' + (texto.verso ? 'Estrofa ' : 'Párrafo ') + (i + 1) + '">' + (i + 1) + '</span>' + rico(p) + '</p>'; }).join('') + '</div></details>' : '';
@@ -1764,6 +1830,7 @@
     }
     var res = { modo: run.modo, tutor: !!run.conTutor || undefined, area: run.area || null, secciones: secs, temas: temas, fallados: fallados, vistos: vistos_, global: global, meta: meta(), fecha: new Date().toISOString(),
       resp: run.resp, orden: run.orden, items: run.secciones.map(function (s) { return s.items; }) };
+    if (run.libre) res.libre = run.libre;
     res.confianza = confianza(res, ultimoCompleto()).total;
     var intento = run.intento || null;
     clearTimeout(SUBE); SUBE = null;
@@ -2012,11 +2079,13 @@
 
     h('<section class="sim-rep">' +
       '<span class="etiqueta">' + esc(res.modo === 'examen' ? 'Resultado del examen completo' + (res.tutor ? ' con tutor' : '') : res.modo === 'calentamiento' ? 'Resultado del calentamiento' : res.modo === 'completo' ? 'Resultado del nivel Medio' : res.modo === 'seccion' ? 'Resultado de ' + seccion(res.secciones[0].id).nombre : 'Resultado de la práctica') + (desdeHistorial ? ' · ' + fecha(res.fecha) : '') + '</span>' +
+      (res.libre ? '<div class="sim-card sim-lib-res"><small>' + esc(nombreLibre(res.libre)) + '</small><b class="num">' + totOk + ' de ' + tot + '</b><p>a la primera' + (totSeg ? ' y ' + totSeg + ' más con la pista del tutor' : '') + '</p>' +
+        '<div class="botones"><button class="btn tinta" type="button" id="lib-otra">Otras ' + res.libre.n + ' preguntas ' + FL + '</button><button class="btn blanco" type="button" id="lib-cambia">Cambiar sección</button></div></div>' :
       '<div class="sim-card sim-hero-rep"><div class="sim-hero-med">' + medidor(c.total, 220) + '<span>Medidor de preparación</span></div>' +
         '<div class="sim-hero-t"><div class="sim-rep-lobo">' + lobo(L.animoMedidor(c.total)) + '<p>' + esc(fraseReporte(c.total)) + '</p></div><b class="sim-estado e-' + e.clase + '">' + e.nombre + '</b>' + (res.global != null ? '<p class="sim-global">' + (esPAA() ? 'Puntaje estimado' : 'Aciertos estimados') + ' <b class="num">' + res.global + '</b><small> / ' + rango().max + (esPAA() ? ' por sección' : '') + ' · meta ' + m + '</small></p>' : '') + ponderadoHTML(res, secs) +
         (function () { var x = esIntento(res.modo) && puntajeUniHTML(res); return x ? '<p class="sim-uni-rep">' + x.detalle + '</p>' : ''; })() +
         (esIntento(res.modo) ? metaTotalHTML(res) : '') +
-        '<p>' + mensaje(res, c) + '</p></div></div>' + (desdeHistorial ? '' : logrosNuevosHTML()) + htmlListo +
+        '<p>' + mensaje(res, c) + '</p></div></div>') + (desdeHistorial || res.libre ? '' : logrosNuevosHTML()) + htmlListo +
       '<p class="sim-aviso-g" id="aviso-guardar" hidden>No pudimos guardar este resultado (sin conexión). Se guardará en tu historial la próxima vez que abras el simulador con internet.</p>' +
       '<div class="sim-grid2' + (htmlSecs ? '' : ' uno') + '">' + htmlSecs + htmlTutor + '</div>' +
       htmlRefuerza +
@@ -2029,6 +2098,7 @@
       '<div class="botones sim-fin"><button class="btn tinta" id="b-inicio">Volver al inicio</button>' + (res.modo === 'practica' && L.hayTemas(B) ? '<button class="btn blanco" id="b-otros-temas">Volver a la ruta</button>' : '') + (esIntento(res.modo) ? '' : '<button class="btn blanco" data-modo-otra="completo">Hacer un simulacro corto</button>') + '</div>' +
       '</section>');
     document.getElementById('b-inicio').onclick = inicio;
+    var lo = document.getElementById('lib-otra'); if (lo) { lo.onclick = function () { empezarLibre(res.libre); }; document.getElementById('lib-cambia').onclick = function () { practicaLibre(); }; }
     var bot = document.getElementById('b-otros-temas'); if (bot) bot.onclick = function () { camino(); };
     app.querySelectorAll('[data-practica]').forEach(function (b) { b.onclick = function () { empezar('practica', b.dataset.practica.split(',')); }; });
     app.querySelectorAll('[data-modo-otra]').forEach(function (o) { o.onclick = function () { empezar(o.dataset.modoOtra); }; });

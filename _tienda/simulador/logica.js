@@ -166,6 +166,11 @@ var SIM_LOGICA = (function () {
         temas: ks.map(function (k) { return { id: k, nombre: B.temas[k].base || B.temas[k].nombre, sec: B.temas[k].seccion, total: cuenta[k].total, vistos: cuenta[k].vistos }; }) };
     }).filter(function (g) { return g.temas.length; });
   }
+  // Temas (con preguntas) de una sección en un nivel; nivel 0 = todos. Para «Practica por sección» en los bancos por niveles
+  function temasLibres(B, sec, nivel) {
+    var hay = {}; B.reactivos.forEach(function (r) { hay[r.tema] = 1; });
+    return Object.keys(B.temas).filter(function (k) { var t = B.temas[k]; return hay[k] && t.seccion === sec && (!nivel || t.nivel === nivel); });
+  }
   // Camino por partes (estilo lecciones): los temas de una sección en partes de «tam», cada uno con su estado
   // (dominado = 70 % o más a la primera con 3+ respuestas; practicado; nuevo) y cuál sigue (el primero sin dominar).
   function caminoSeccion(grupo, agg, tam) {
@@ -507,6 +512,6 @@ var SIM_LOGICA = (function () {
     fechaCorta: fechaCorta, hora: hora, fechaLarga: fechaLarga, tipoDe: tipoDe, miles: miles, pasoRedondo: pasoRedondo, rangoEje: rangoEje, datosGrafica: datosGrafica,
     partesPAA: partesPAA, puntajeUni: puntajeUni, TABLA_LR: TABLA_LR, TABLA_M: TABLA_M, puntajeTabla: puntajeTabla, parteDeSeccion: parteDeSeccion,
     aciertosEquivalentes: aciertosEquivalentes, minimoLR: minimoLR, combinacionesMeta: combinacionesMeta, faltanParaMeta: faltanParaMeta, metaEnEscala: metaEnEscala, cumpleMinimos: cumpleMinimos,
-    textoPlano: textoPlano, temasPorSeccion: temasPorSeccion, temasPorNivel: temasPorNivel, caminoSeccion: caminoSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica,
+    textoPlano: textoPlano, temasPorSeccion: temasPorSeccion, temasPorNivel: temasPorNivel, temasLibres: temasLibres, caminoSeccion: caminoSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica,
     racha: racha, mejorRacha: mejorRacha, diasSemana: diasSemana, logros: logros, LOGROS: LOGROS, preguntasDe: preguntasDe, animoInicio: animoInicio, animoMedidor: animoMedidor, preparacion: preparacion, factorTiempo: factorTiempo };
 })();
