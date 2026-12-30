@@ -43,6 +43,15 @@ describe('de la guía a la tienda', () => {
     await anotarOrden(env, req(`vorka_guia=${GUIA}`), 'o2');
     expect(await anotarOrden(env, req('vorka_guia=/lo/que/sea/'), 'o3')).toBeNull();
     await ver('/simulador-unam/', { referer: `https://vorka.mx${GUIA}` });
-    expect((await ventasPorGuia(env, 30)).map(x => ({ ...x }))).toEqual([{ guia: GUIA, pasos: 1, pagos_abiertos: 2, compras: 1, pesos: 199 }]);
+    // compra de prueba (correo interno) y cortesía: no cuentan
+    env.DB.raw.exec(`INSERT INTO orders (id, email, nombre, monto_centavos, estado, proveedor) VALUES ('o4', 'yo@vorka.mx', 'Y', 19900, 'paid', 'stripe'), ('o5', 'mio@mail.com', 'M', 19900, 'paid', 'stripe'), ('o6', 'b@mail.com', 'B', 0, 'paid', 'cortesia');
+      INSERT INTO learn_ordenes (order_id, guia) VALUES ('o4', '${GUIA}'), ('o5', '${GUIA}'), ('o6', '${GUIA}');
+      INSERT INTO learn_pasos (dia, guia, destino, pasos) VALUES ('2026-01-01', '${GUIA}', '/tienda/clara/', 50)`);
+    const v = await ventasPorGuia(env, { dias: 30, internos: ['Mio@mail.com'] });
+    expect(v.guias).toEqual([{ guia: GUIA, titulo: expect.stringContaining('estudiar'), pasos: 1, destinos: [{ destino: '/simulador-unam/', pasos: 1 }], pagos_abiertos: 2, compras: 1, monto_centavos: 19900 }]);
+    expect(v.total).toEqual({ guias: 1, pasos: 1, pagos_abiertos: 2, compras: 1, monto_centavos: 19900 });
+  });
+  it('sin datos responde vacío', async () => {
+    expect(await ventasPorGuia(env)).toMatchObject({ dias: 30, guias: [], total: { pasos: 0, compras: 0 } });
   });
 });
