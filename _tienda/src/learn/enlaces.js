@@ -68,8 +68,9 @@ export const ENLACES = {
   'constancia-de-situacion-fiscal': ['cuanto-me-descuentan-de-isr', 'jovenes-construyendo-el-futuro', 'afore-como-saber-en-cual-estas', 'fraude-por-whatsapp'],
   // ---------- Elegir tu camino: bienestar ----------
   'como-dormir-mejor': ['rutina-de-ejercicio-en-casa-para-principiantes', 'como-empezar-a-correr-desde-cero', 'como-dejar-de-vapear', 'como-prepararte-para-la-paa', 'como-estudiar-para-un-examen'],
-  'rutina-de-ejercicio-en-casa-para-principiantes': ['como-empezar-a-correr-desde-cero', 'como-dejar-de-vapear', 'como-organizar-mi-tiempo', 'como-dormir-mejor'],
-  'como-empezar-a-correr-desde-cero': ['como-dejar-de-vapear', 'como-manejar-el-estres-academico', 'seguro-imss-para-estudiantes', 'reto-de-ahorro-52-semanas'],
+  'rutina-de-ejercicio-en-casa-para-principiantes': ['como-empezar-a-correr-desde-cero', 'menu-semanal-saludable-y-economico', 'como-dejar-de-vapear', 'como-organizar-mi-tiempo', 'como-dormir-mejor'],
+  'menu-semanal-saludable-y-economico': ['como-hacer-un-presupuesto-personal', 'como-ahorrar-si-eres-joven', 'como-dormir-mejor', 'como-salir-de-deudas', 'fondo-de-emergencia'],
+  'como-empezar-a-correr-desde-cero': ['menu-semanal-saludable-y-economico', 'como-dejar-de-vapear', 'como-manejar-el-estres-academico', 'seguro-imss-para-estudiantes', 'reto-de-ahorro-52-semanas'],
   'como-dejar-de-vapear': ['como-empezar-a-correr-desde-cero', 'como-organizar-mi-tiempo', 'como-ahorrar-si-eres-joven', 'seguro-imss-para-estudiantes', 'reto-de-ahorro-52-semanas'],
   // ---------- Finanzas personales ----------
   'reto-de-ahorro-52-semanas': ['como-organizar-una-tanda', 'como-ahorrar-si-eres-joven', 'aguinaldo-cuanto-te-toca', 'como-salir-de-deudas'],
@@ -82,10 +83,10 @@ export const ENLACES = {
   'como-prestar-dinero-a-un-familiar-o-amigo': ['fraude-por-whatsapp', 'carta-poder-simple', 'fondo-de-emergencia', 'como-vender-por-catalogo'],
   'como-organizar-una-tanda': ['reto-de-ahorro-52-semanas', 'como-ahorrar-si-eres-joven', 'fraude-por-whatsapp', 'como-vender-por-catalogo'],
   'como-salir-de-deudas': ['buen-fin-como-comprar-sin-endeudarte', 'como-saber-si-estoy-en-buro-de-credito', 'como-hacer-un-presupuesto-personal', 'fondo-de-emergencia', 'como-pedir-aumento-de-sueldo'],
-  'como-ahorrar-si-eres-joven': ['reto-de-ahorro-52-semanas', 'como-invertir-en-cetes', 'fondo-de-emergencia', 'como-organizar-una-tanda'],
+  'como-ahorrar-si-eres-joven': ['reto-de-ahorro-52-semanas', 'menu-semanal-saludable-y-economico', 'como-invertir-en-cetes', 'fondo-de-emergencia', 'como-organizar-una-tanda'],
   'aguinaldo-cuanto-te-toca': ['invitacion-para-posada-navidena', 'dias-festivos-oficiales', 'vacaciones-cuantos-dias-te-tocan', 'como-invertir-en-cetes', 'fondo-de-emergencia'],
   'buen-fin-como-comprar-sin-endeudarte': ['como-poner-una-queja-en-profeco', 'invitacion-para-posada-navidena', 'como-hacer-un-presupuesto-personal', 'fraude-por-whatsapp', 'como-saber-si-estoy-en-buro-de-credito', 'reto-de-ahorro-52-semanas'],
-  'como-hacer-un-presupuesto-personal': ['como-rentar-un-departamento', 'fondo-de-emergencia', 'reto-de-ahorro-52-semanas', 'cuanto-me-descuentan-de-isr'],
+  'como-hacer-un-presupuesto-personal': ['menu-semanal-saludable-y-economico', 'como-rentar-un-departamento', 'fondo-de-emergencia', 'reto-de-ahorro-52-semanas', 'cuanto-me-descuentan-de-isr'],
   // ---------- Negocio pequeño ----------
   'como-hacer-que-tus-clientes-regresen': ['como-hacer-una-pagina-web', 'como-darse-de-alta-en-el-sat-por-primera-vez', 'como-hacer-invitaciones-digitales', 'primeros-clientes-y-metricas-saas'],
   'como-dejar-de-perder-citas': ['como-hacer-una-pagina-web', 'como-darse-de-alta-en-el-sat-por-primera-vez', 'como-organizar-mi-tiempo', 'fraude-por-whatsapp'],

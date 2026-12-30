@@ -49,8 +49,8 @@ const TEMAS = [
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no presenta declaraciones ni hace facturas/, /no da asesoría financiera ni fiscal/] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 40,
-    oficiales: /^https:\/\/(www\.gob\.mx\/(public\/tramites|becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076|1119691|850665)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx|www\.niddk\.nih\.gov|www\.uv\.mx\/bolsadetrabajo|fad\.unam\.mx|www\.nhs\.uk|www\.healthychildren\.org|www\.miregistrocivil\.gob\.mx|cevar\.registrocivil\.gob\.mx|concilianet\.profeco\.gob\.mx)\//,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 41,
+    oficiales: /^https:\/\/(www\.gob\.mx\/(public\/tramites|becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076|1119691|850665|1030919)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx|www\.niddk\.nih\.gov|www\.uv\.mx\/bolsadetrabajo|fad\.unam\.mx|qqp\.profeco\.gob\.mx|www\.nhs\.uk|www\.healthychildren\.org|www\.miregistrocivil\.gob\.mx|cevar\.registrocivil\.gob\.mx|concilianet\.profeco\.gob\.mx)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/tienda/simuladores/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
       'como-hacer-tu-cv-sin-experiencia': '/voluntariado/', 'como-hacer-una-carta-de-motivos-para-una-beca': 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta',
@@ -63,7 +63,7 @@ const TEMAS = [
       'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
       'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/', 'como-hablar-en-publico-sin-nervios': '/voluntariado/',
       'como-pedir-aumento-de-sueldo': '/tienda/clara/', 'como-manejar-el-estres-academico': '/tienda/simuladores/',
-      'como-organizar-mi-tiempo': '/tienda/simuladores/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/', 'rutina-de-ejercicio-en-casa-para-principiantes': '/learn/camino/como-organizar-mi-tiempo/', 'cambio-de-domicilio-ine': '/voluntariado/', 'carta-de-renuncia-voluntaria': '/tienda/clara/', 'carta-poder-simple': '/learn/camino/llave-mx-como-crearla/', 'salario-minimo': '/tienda/clara/', 'como-dejar-de-vapear': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/', 'semanas-cotizadas-imss': '/learn/camino/afore-como-saber-en-cual-estas/', 'acta-de-nacimiento-en-linea': '/learn/herramientas/reducir-peso/', 'como-poner-una-queja-en-profeco': '/learn/herramientas/reducir-peso/', 'ine-robada-o-extraviada': '/learn/finanzas/como-saber-si-estoy-en-buro-de-credito/', 'constancia-de-situacion-fiscal': '/tienda/clara/', 'carta-de-presentacion-para-empleo': '/voluntariado/', 'como-empezar-a-correr-desde-cero': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/' },
+      'como-organizar-mi-tiempo': '/tienda/simuladores/', 'como-dormir-mejor': '/learn/camino/como-organizar-mi-tiempo/', 'dias-festivos-oficiales': '/tienda/clara/', 'rutina-de-ejercicio-en-casa-para-principiantes': '/learn/camino/como-organizar-mi-tiempo/', 'cambio-de-domicilio-ine': '/voluntariado/', 'carta-de-renuncia-voluntaria': '/tienda/clara/', 'carta-poder-simple': '/learn/camino/llave-mx-como-crearla/', 'salario-minimo': '/tienda/clara/', 'como-dejar-de-vapear': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/', 'semanas-cotizadas-imss': '/learn/camino/afore-como-saber-en-cual-estas/', 'acta-de-nacimiento-en-linea': '/learn/herramientas/reducir-peso/', 'como-poner-una-queja-en-profeco': '/learn/herramientas/reducir-peso/', 'ine-robada-o-extraviada': '/learn/finanzas/como-saber-si-estoy-en-buro-de-credito/', 'menu-semanal-saludable-y-economico': '/tienda/clara/', 'constancia-de-situacion-fiscal': '/tienda/clara/', 'carta-de-presentacion-para-empleo': '/voluntariado/', 'como-empezar-a-correr-desde-cero': '/learn/camino/rutina-de-ejercicio-en-casa-para-principiantes/' },
     dice: { '/simulador-unam/': [/simulador de práctica/, /estimación/], '/voluntariado/': [/16 a 29 años/, /sin costo/], 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta': [/no asegura la beca/, /Asesoría Express/],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no da asesoría financiera/],
       '/tienda/simuladores/': [/no son el examen oficial/, /no aseguran tu lugar/],
@@ -868,5 +868,30 @@ describe('Vorka Learn › Elegir tu camino: INE robada o extraviada', () => {
   });
   it('lo que es consejo nuestro se dice como consejo', () => {
     expect((t.match(/[Cc]onsejo nuestro|[Tt]abla propia|[Ll]ista propia|[Gg]uion propio/g) || []).length).toBeGreaterThanOrEqual(6);
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: menú semanal saludable y económico', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'menu-semanal-saludable-y-economico');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('trae lo esencial, los pasos, el menú de 7 días, la lista para copiar, la tabla de porciones y el ejemplo marcado de Fernanda', () => {
+    expect(x.titulo.length).toBeLessThanOrEqual(60);
+    expect(x.descripcion.length).toBeLessThanOrEqual(155);
+    for (const c of ['Lo esencial', 'Lista del súper, lista para copiar']) expect(t).toContain(`<b>${c}</b>`);
+    for (const f of ['Revisa qué ya tienes', 'Elige 2 bases para la semana', 'Haz la lista y come antes de salir']) expect(t).toContain(`<li><b>${f}</b>`);
+    for (const d of ['Lunes (sin carne)', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']) expect(t).toContain(`<th scope="row">${d}</th>`);
+    expect(t).toContain('Ejemplo propio de Vorka Learn, con cifras inventadas');
+    expect(t).toContain('<b>$763</b>');
+    expect(x.secciones.map(y => y.h2)).toEqual(expect.arrayContaining(['¿Cómo comer saludable con poco dinero?', '¿Cómo hacer un menú semanal saludable y económico?', 'Lista del súper saludable y básica para una semana', '¿Cuánto cuesta comer saludable a la semana?']));
+  });
+  it('cita las Guías Alimentarias tal como las publica la Secretaría de Salud y no promete kilos', () => {
+    expect(t).toContain('<b>la mitad del plato con verduras y frutas</b>');
+    expect(t).toContain('<b>½ a 1 taza</b>');
+    expect(t).toContain('<b>2 veces por semana o menos</b>');
+    expect(t).toContain('<b>27.6 a 45 g de azúcar</b>');
+    expect(t).toContain('<th scope="row">Agua natural</th><td>9 vasos</td><td>13 vasos</td>');
+    expect(x.faq.map(f => f.r).join(' ')).toContain('no te prometemos kilos');
+    expect(t).not.toMatch(/bajar[aá]s \d+ ?(kg|kilos)|quema \d+ calor/i);
+    expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://www.gob.mx/cms/uploads/attachment/file/1030919/GUIASALIMENTARIAS2025C.pdf', 'https://qqp.profeco.gob.mx/']));
   });
 });
