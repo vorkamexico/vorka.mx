@@ -83,6 +83,7 @@ export const FECHAS_LEARN = {
  "/learn/camino/como-poner-una-queja-en-profeco/": "2026-12-29",
  "/learn/camino/ine-robada-o-extraviada/": "2026-12-29",
  "/learn/camino/menu-semanal-saludable-y-economico/": "2026-12-30",
+ "/learn/camino/retiro-por-desempleo-afore/": "2026-12-30",
  "/learn/negocio/": "2026-12-17",
  "/learn/negocio/como-hacer-que-tus-clientes-regresen/": "2026-10-31",
  "/learn/negocio/como-dejar-de-perder-citas/": "2026-10-31",

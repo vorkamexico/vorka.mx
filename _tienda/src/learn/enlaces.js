@@ -62,9 +62,10 @@ export const ENLACES = {
   'dias-festivos-oficiales': ['aguinaldo-cuanto-te-toca', 'salario-minimo', 'cuanto-me-descuentan-de-isr', 'como-hacer-un-presupuesto-personal'],
   'salario-minimo': ['como-pedir-aumento-de-sueldo', 'cuanto-me-descuentan-de-isr', 'aguinaldo-cuanto-te-toca', 'vacaciones-cuantos-dias-te-tocan', 'como-hacer-un-presupuesto-personal'],
   'como-pedir-aumento-de-sueldo': ['salario-minimo', 'cuanto-me-descuentan-de-isr', 'carta-de-renuncia-voluntaria', 'como-hacer-un-presupuesto-personal'],
-  'carta-de-renuncia-voluntaria': ['aguinaldo-cuanto-te-toca', 'semanas-cotizadas-imss', 'fondo-de-emergencia', 'afore-como-saber-en-cual-estas'],
-  'afore-como-saber-en-cual-estas': ['semanas-cotizadas-imss', 'como-invertir-en-cetes', 'cuanto-me-descuentan-de-isr', 'fraude-por-whatsapp'],
+  'carta-de-renuncia-voluntaria': ['aguinaldo-cuanto-te-toca', 'retiro-por-desempleo-afore', 'semanas-cotizadas-imss', 'fondo-de-emergencia', 'afore-como-saber-en-cual-estas'],
+  'afore-como-saber-en-cual-estas': ['retiro-por-desempleo-afore', 'semanas-cotizadas-imss', 'como-invertir-en-cetes', 'cuanto-me-descuentan-de-isr', 'fraude-por-whatsapp'],
   'semanas-cotizadas-imss': ['como-invertir-en-cetes', 'cuanto-me-descuentan-de-isr', 'llave-mx-como-crearla', 'seguro-imss-para-estudiantes'],
+  'retiro-por-desempleo-afore': ['como-hacer-un-presupuesto-personal', 'fondo-de-emergencia', 'cuanto-me-descuentan-de-isr', 'como-salir-de-deudas', 'llave-mx-como-crearla'],
   'constancia-de-situacion-fiscal': ['cuanto-me-descuentan-de-isr', 'jovenes-construyendo-el-futuro', 'afore-como-saber-en-cual-estas', 'fraude-por-whatsapp'],
   // ---------- Elegir tu camino: bienestar ----------
   'como-dormir-mejor': ['rutina-de-ejercicio-en-casa-para-principiantes', 'como-empezar-a-correr-desde-cero', 'como-dejar-de-vapear', 'como-prepararte-para-la-paa', 'como-estudiar-para-un-examen'],
@@ -75,7 +76,7 @@ export const ENLACES = {
   // ---------- Finanzas personales ----------
   'reto-de-ahorro-52-semanas': ['como-organizar-una-tanda', 'como-ahorrar-si-eres-joven', 'aguinaldo-cuanto-te-toca', 'como-salir-de-deudas'],
   'como-invertir-en-cetes': ['reto-de-ahorro-52-semanas', 'afore-como-saber-en-cual-estas', 'como-ahorrar-si-eres-joven', 'fraude-por-whatsapp'],
-  'fondo-de-emergencia': ['como-invertir-en-cetes', 'reto-de-ahorro-52-semanas', 'carta-de-renuncia-voluntaria', 'como-organizar-una-tanda'],
+  'fondo-de-emergencia': ['como-invertir-en-cetes', 'retiro-por-desempleo-afore', 'reto-de-ahorro-52-semanas', 'carta-de-renuncia-voluntaria', 'como-organizar-una-tanda'],
   'cuanto-me-descuentan-de-isr': ['constancia-de-situacion-fiscal', 'como-pedir-aumento-de-sueldo', 'salario-minimo', 'semanas-cotizadas-imss', 'como-darse-de-alta-en-el-sat-por-primera-vez'],
   'como-saber-si-estoy-en-buro-de-credito': ['buen-fin-como-comprar-sin-endeudarte', 'como-hacer-un-presupuesto-personal', 'como-prestar-dinero-a-un-familiar-o-amigo', 'fondo-de-emergencia', 'renovar-ine-2026'],
   'fraude-por-whatsapp': ['ine-robada-o-extraviada', 'como-poner-una-queja-en-profeco', 'como-saber-si-estoy-en-buro-de-credito', 'como-organizar-una-tanda', 'llave-mx-como-crearla', 'como-rentar-un-departamento'],
