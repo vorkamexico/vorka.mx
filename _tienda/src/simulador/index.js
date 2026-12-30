@@ -28,6 +28,7 @@ import { paginaPienseEscuela } from './piense-escuelas.js';
 import { paginaPienseGuia } from './piense-guia.js';
 import { INGLES } from './ingles.js';
 import { paginaGratis } from './gratis.js';
+import { paginaNivel, RUTA_NIVEL } from './ingles-nivel.js';
 import { paginaLiga, archivoLiga } from './liga.js';
 import { MARCAS } from '../marca-producto.js';
 
@@ -85,6 +86,9 @@ export async function rutasSimulador(req, env, url) {
     const r = sim && await paginaGratis(env, sim);
     if (r) return g[2] ? r : Response.redirect(`${url.origin}/${g[1]}/gratis/`, 301);
   }
+  // Test de nivel de inglés gratis (ingles-nivel.js)
+  if ((url.pathname === RUTA_NIVEL || `${url.pathname}/` === RUTA_NIVEL) && (req.method === 'GET' || req.method === 'HEAD'))
+    return url.pathname === RUTA_NIVEL ? paginaNivel(env, simuladorDe('simulador-ingles')) : Response.redirect(`${url.origin}${RUTA_NIVEL}`, 301);
   // Liga semanal de cada examen (solo con el simulador comprado): /<simulador>/liga/ (liga.js). Antes de las universidades.
   // Dentro de la app: /<simulador>/liga/ es la pestaña Jugar y /<simulador>/liga/comunidad/ la pestaña Comunidad
   const la = url.pathname.match(/^\/(simulador-[a-z0-9-]+)\/liga\.(js|css)$/);

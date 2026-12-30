@@ -93,7 +93,7 @@ export const GRATIS = {
     secciones: 'Gramática, Vocabulario, Conversación, Lectura y Redacción',
     lead: 'Contesta 10 preguntas de inglés de nivel A2 a B2 y ve al instante cómo te fue en gramática, vocabulario, conversación, lectura y redacción. Sin cuenta y sin tarjeta.',
     puntaje: 'Tus aciertos en el examen completo de 100 ejercicios, por sección y por tema, los da el simulador completo.',
-    ligas: [],
+    ligas: [['/simulador-ingles/test-de-nivel/', 'Test de nivel de inglés gratis']],
   },
 };
 

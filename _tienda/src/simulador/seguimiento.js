@@ -32,10 +32,12 @@ export const HORARIO = [9, 20];        // horas del centro de México en que sal
 
 const enHorario = fecha => { const { hora } = enMexico(fecha); return hora >= HORARIO[0] && hora <= HORARIO[1]; };
 const primerNombre = n => String(n || '').trim().split(/\s+/)[0] || '';
-const examenDe = sim => (sim.nombre === 'PAA' ? 'la PAA' : `el examen ${sim.nombre}`);
-const textoResultado = r => (r.prueba ? `${r.global} de ${r.de} a la primera` : r.escala === 'paa' ? `alrededor de ${r.global} puntos (de 200 a 800)` : `alrededor de ${r.global} de ${r.de} aciertos`);
+const examenDe = sim => (sim.nombre === 'Inglés' ? 'inglés' : sim.nombre === 'PAA' ? 'la PAA' : `el examen ${sim.nombre}`);
+// Test de nivel de inglés (ingles-nivel.js): r.nivel va de 0 (antes de A1) a 4 (B2)
+const NIVELES_EN = ['un nivel inicial, antes de A1', 'nivel A1 (principiante)', 'nivel A2 (básico)', 'nivel B1 (intermedio)', 'nivel B2 (intermedio alto)'];
+const textoResultado = r => (NIVELES_EN[r.nivel] ? NIVELES_EN[r.nivel] : r.prueba ? `${r.global} de ${r.de} a la primera` : r.escala === 'paa' ? `alrededor de ${r.global} puntos (de 200 a 800)` : `alrededor de ${r.global} de ${r.de} aciertos`);
 // La prueba gratis de 5 preguntas (página de cada simulador) entra al mismo seguimiento que el diagnóstico (nov 2026)
-const queHiciste = r => (r?.simulacro ? 'tu simulacro gratis' : r?.prueba ? 'tu prueba gratis' : 'tu diagnóstico');
+const queHiciste = r => (NIVELES_EN[r?.nivel] ? 'tu test de nivel' : r?.simulacro ? 'tu simulacro gratis' : r?.prueba ? 'tu prueba gratis' : 'tu diagnóstico');
 
 async function firmar(env, txt) {
   if (!env.DOWNLOAD_TOKEN_SECRET) throw new Error('Falta DOWNLOAD_TOKEN_SECRET');
@@ -419,7 +421,7 @@ export async function registrarPrueba(request, env, sims = []) {
   for (const x of res) if (x.ok !== 1) fallas[x.s] = (fallas[x.s] || 0) + 1;
   for (const x of [...res].sort((a, b) => (fallas[b.s] || 0) - (fallas[a.s] || 0)))
     if (x.ok !== 1 && x.t && !vistos.has(x.t)) { vistos.add(x.t); temas.push({ nombre: x.t, consejo: x.c, seccion: x.s }); }
-  const r = { prueba: true, ...(d.simulacro === true ? { simulacro: true } : {}), global: res.filter(x => x.ok === 1).length, de: res.length, temas, reforzar: temas[0]?.seccion || null };
+  const r = { prueba: true, ...(d.simulacro === true ? { simulacro: true } : {}), ...(sim.APP === 'simulador-ingles' && Number.isInteger(d.nivel) && NIVELES_EN[d.nivel] ? { nivel: d.nivel } : {}), global: res.filter(x => x.ok === 1).length, de: res.length, temas, reforzar: temas[0]?.seccion || null };
   const ahora = ahoraISO();
   const ins = await run(env, `INSERT OR IGNORE INTO simulador_diagnosticos (app, email, nombre, whatsapp, acepto_at, verificado_at, resultado, terminado_at, created_at, updated_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, sim.APP, email, nombre, whatsapp, ahora, ahora, JSON.stringify(r), ahora, ahora, ahora);

@@ -402,6 +402,11 @@ ${heroMarca(clave, {
     <h2 class="sv-h2">Pruébalo gratis</h2>
     <div class="sd-caja">${prueba.html}</div>
     ${GRATIS[sim.APP] ? `<p class="sv-probar-t">¿Quieres más? <a href="${RUTA}/gratis/">Haz el simulacro gratis de 10 preguntas</a> con resultado por sección.</p>` : ''}
+  </div>` : sim.APP === 'simulador-ingles' ? `<div class="sv-probar" id="probar">
+    <h2 class="sv-h2">¿Qué nivel de inglés tienes?</h2>
+    <p class="sv-probar-t">Haz el test gratis y descubre en unos minutos si eres A1, A2, B1 o B2. Sin cuenta y sin tarjeta.</p>
+    <p style="margin:16px 0 0"><a class="btn blanco" href="${RUTA}/test-de-nivel/">Hacer el test de nivel gratis ${FLECHA}</a></p>
+    <p class="sv-probar-t">¿Prefieres ver cómo te ayuda el tutor? <a href="${RUTA}/gratis/">Haz el simulacro gratis de 10 preguntas</a>.</p>
   </div>` : ''}
   </div>
   <aside class="sv-compra" id="comprar" aria-label="Comprar el simulador">

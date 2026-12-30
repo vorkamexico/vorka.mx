@@ -1,7 +1,7 @@
 // Embudo de lo gratis de los simuladores (dic 2026): cuántos empiezan y terminan la prueba de 5, el simulacro de 10 y el
 // reto de un amigo, y cuántos pasan de la prueba al reto. Conteo anónimo por día (centro de México), simulador y paso.
 // Se lee en D1: SELECT paso, SUM(n) FROM simulador_embudo WHERE dia >= ? GROUP BY paso
-export const PASOS = ['prueba_ini', 'prueba_fin', 'prueba_a_reto', 'gratis_ini', 'gratis_fin', 'reto_ini', 'reto_fin'];
+export const PASOS = ['prueba_ini', 'prueba_fin', 'prueba_a_reto', 'gratis_ini', 'gratis_fin', 'reto_ini', 'reto_fin', 'nivel_ini', 'nivel_fin'];
 const diaMX = (ahora = Date.now()) => new Date(ahora - 6 * 36e5).toISOString().slice(0, 10);
 
 // POST /api/simulador/paso { app, paso } → 204. Máx. 60 por IP por hora para que nadie infle los números.
