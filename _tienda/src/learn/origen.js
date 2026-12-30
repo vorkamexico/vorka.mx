@@ -2,10 +2,11 @@
 // tienda o de un simulador, se suma 1 al total del día de esa guía y se deja la cookie vorka_guia (30 días) con la dirección
 // de la guía. Si después compra, la orden queda ligada a la última guía desde la que llegó. No se guarda quién es.
 // Límites: lo que se abre fuera de este Worker (WhatsApp, las apps en su propio dominio) no se cuenta, y si la persona cambia
-// de navegador o borra sus cookies la compra sale sin guía. La consulta: scripts/guias-que-venden.sh
+// de navegador o borra sus cookies la compra sale sin guía. Se ve en Vorka OS › Tienda › Guías que venden (o con scripts/guias-que-venden.sh)
 import { articuloEn } from './datos.js';
 import { HERRAMIENTAS } from './herramientas.js';
 import { run, all } from '../util.js';
+import { esInterno } from '../portafolio.js';
 
 const DIAS = 30;
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i;
@@ -38,11 +39,30 @@ export async function anotarOrden(env, req, orden) {
   return guia;
 }
 
-// Por guía, en los últimos `dias`: pasos a la tienda, pagos abiertos, compras pagadas y lo cobrado
-export const SQL_VENTAS = `SELECT guia, SUM(pasos) AS pasos, SUM(pagos_abiertos) AS pagos_abiertos, SUM(compras) AS compras, SUM(centavos) / 100.0 AS pesos FROM (
-  SELECT guia, pasos, 0 AS pagos_abiertos, 0 AS compras, 0 AS centavos FROM learn_pasos WHERE dia >= date('now', '-6 hours', ?1)
-  UNION ALL
-  SELECT l.guia, 0, 1, o.estado = 'paid', CASE WHEN o.estado = 'paid' THEN o.monto_centavos ELSE 0 END
-    FROM learn_ordenes l JOIN orders o ON o.id = l.order_id WHERE date(o.created_at, '-6 hours') >= date('now', '-6 hours', ?1)
-) GROUP BY guia ORDER BY pesos DESC, compras DESC, pasos DESC`;
-export const ventasPorGuia = (env, dias = 30) => all(env, SQL_VENTAS, `-${Math.max(1, Math.min(366, Math.floor(dias) || 30))} days`);
+// Vorka OS › Tienda › Guías que venden (RPC guiasQueVenden). Por guía, en los últimos `dias`: pasos a la tienda y a dónde,
+// pagos abiertos, compras pagadas y lo cobrado. Sin cortesías, regalos ni correos internos (los mismos del Portafolio).
+export const DESDE_MEDICION = '2026-12-30';
+export async function ventasPorGuia(env, { dias = 30, internos = [] } = {}) {
+  dias = Math.min(365, Math.max(1, Math.floor(Number(dias)) || 30));
+  internos = (Array.isArray(internos) ? internos : []).map(x => String(x || '').trim().toLowerCase()).filter(Boolean).slice(0, 200);
+  const atras = `-${dias - 1} days`;   // hoy cuenta como el primer día
+  const [pasos, ordenes] = await Promise.all([
+    all(env, "SELECT guia, destino, SUM(pasos) n FROM learn_pasos WHERE dia >= date('now', '-6 hours', ?) GROUP BY guia, destino ORDER BY n DESC", atras),
+    all(env, `SELECT l.guia, o.email, o.estado, o.monto_centavos FROM learn_ordenes l JOIN orders o ON o.id = l.order_id
+      WHERE date(o.created_at, '-6 hours') >= date('now', '-6 hours', ?) AND o.proveedor NOT IN ('regalo', 'cortesia')`, atras),
+  ]);
+  const G = new Map();
+  const de = guia => {
+    if (!G.has(guia)) G.set(guia, { guia, titulo: articuloEn(guia)?.x.titulo || HERRAMIENTAS.find(h => h.ruta === guia)?.nombre || guia, pasos: 0, destinos: [], pagos_abiertos: 0, compras: 0, monto_centavos: 0 });
+    return G.get(guia);
+  };
+  for (const p of pasos) { const g = de(p.guia); g.pasos += p.n; g.destinos.push({ destino: p.destino, pasos: p.n }); }
+  for (const o of ordenes) {
+    if (esInterno(o.email, internos)) continue;
+    const g = de(o.guia); g.pagos_abiertos++;
+    if (o.estado === 'paid' && o.monto_centavos > 0) { g.compras++; g.monto_centavos += o.monto_centavos; }
+  }
+  const guias = [...G.values()].sort((a, b) => b.monto_centavos - a.monto_centavos || b.compras - a.compras || b.pagos_abiertos - a.pagos_abiertos || b.pasos - a.pasos);
+  const suma = k => guias.reduce((s, g) => s + g[k], 0);
+  return { dias, medido_desde: DESDE_MEDICION, total: { guias: guias.length, pasos: suma('pasos'), pagos_abiertos: suma('pagos_abiertos'), compras: suma('compras'), monto_centavos: suma('monto_centavos') }, guias };
+}

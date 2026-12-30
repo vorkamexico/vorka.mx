@@ -506,6 +506,6 @@ Encender:
 
 ## ¿Qué guía de Learn vende? (dic 2026)
 
-`src/learn/origen.js` (migración 0137). Al pasar de una guía o herramienta de Learn a una página de la tienda o de un simulador se suma un paso al total del día (`learn_pasos`) y queda la cookie `vorka_guia` (30 días). Al abrir el pago, la orden se liga a la última guía (`learn_ordenes`). No se guarda quién visita. No cuenta lo que se abre fuera de este Worker (WhatsApp, clara.vorka.mx y las demás apps). Consulta: `sh scripts/guias-que-venden.sh 30`.
+`src/learn/origen.js` (migración 0137). Al pasar de una guía o herramienta de Learn a una página de la tienda o de un simulador se suma un paso al total del día (`learn_pasos`) y queda la cookie `vorka_guia` (30 días). Al abrir el pago, la orden se liga a la última guía (`learn_ordenes`). No se guarda quién visita. No cuenta lo que se abre fuera de este Worker (WhatsApp, clara.vorka.mx y las demás apps). Se ve en Vorka OS › Tienda › Guías que venden (RPC `guiasQueVenden({ dias, internos })`, sin cortesías ni correos internos) o con `sh scripts/guias-que-venden.sh 30` (sin quitar internos).
 
 Guías que cambian solas al pasar una fecha: `src/learn/plazo.js` (`conPlazo`). Hoy, las tres de la INE cambian el 26 de enero de 2027.
