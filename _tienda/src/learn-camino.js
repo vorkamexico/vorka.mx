@@ -107,6 +107,10 @@
 //    2a. edición 2025, de la Secretaría de Salud, el INSP y UNICEF, y su aviso en el DOF del 2 de enero de 2026; Profeco,
 //    Quién es Quién en los Precios) se revisó el 30 de diciembre de 2026. El menú, la lista, el ejemplo con precios
 //    inventados y la tabla de errores son consejo nuestro. No da dietas para bajar de peso ni para enfermedades.
+//    La de la constancia de vigencia de derechos del IMSS (ficha IMSS-02-020-B, boletín 347/2025 del IMSS, formulario de
+//    servicios digitales del IMSS consultado el 31 de diciembre de 2026, ficha IMSS-02-066 de alta en clínica y LSS vigente,
+//    última reforma DOF 15-01-2026: artículos 15, 84 y 109) se revisó el 31 de diciembre de 2026. Los pasos con números,
+//    las tablas, la lista, el ejemplo y la tabla de errores son consejo nuestro.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -367,10 +371,15 @@ const F = {
   ineAvisosRobo: { nombre: 'INE: Avisos de la Credencial para Votar (calendario de trámites del Proceso Electoral Federal y Local 2026-2027; consultado el 29 de diciembre de 2026)', url: 'https://ine.mx/avisos-credencial-para-votar/' },
   condusefIdentidad: { nombre: 'CONDUSEF: ¿Cómo minimizar el riesgo de un posible robo de identidad? (31 de enero de 2020)', url: 'https://www.gob.mx/condusef/es/articulos/como-minimizar-el-riesgo-de-un-posible-robo-de-identidad?idiom=es' },
   lrsicIne: { nombre: 'Ley para Regular las Sociedades de Información Crediticia, texto vigente (última reforma DOF 24-01-2024; Reporte de Crédito Especial gratuito cada 12 meses), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LRSIC.pdf' },
+  // Constancia de vigencia de derechos del IMSS (revisadas el 31 de diciembre de 2026)
+  imssVigenciaB: { nombre: 'IMSS: Constancia de vigencia de derechos para recibir servicio médico (IMSS-02-020-B): requisitos, app, ventanilla, horarios y vigencia de un día', url: 'https://www.imss.gob.mx/tramites/imss02020b' },
+  imssVigencia347: { nombre: 'IMSS: Boletín 347/2025, Con servicios digitales IMSS facilita obtención de la constancia de vigencia de derechos (14 de julio de 2025)', url: 'https://www.imss.gob.mx/prensa/archivo/202507/347' },
+  imssVigenciaForm: { nombre: 'IMSS, servicios digitales: Solicitud de constancia de vigencia de derechos (formulario: CURP, NSS y correo asociado a tu CURP; consultado el 31 de diciembre de 2026)', url: 'https://serviciosdigitales.imss.gob.mx/gestionAsegurados-web-externo/vigencia' },
+  lssVigencia: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículos 15, fracción I, 84 y 109), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
   segobFormatoActa: { nombre: 'SEGOB, Dirección General del RENAPO: Anexo 1, Formato Único del Acta de Nacimiento (diseño, contenido, medidas de seguridad y periodo de transición), publicado por la Cámara de Diputados', url: 'https://www.diputados.gob.mx/documentos/N_Acta_Nacimiento.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea', profeco: 'como-poner-una-queja-en-profeco', ineRobada: 'ine-robada-o-extraviada', menu: 'menu-semanal-saludable-y-economico' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea', profeco: 'como-poner-una-queja-en-profeco', ineRobada: 'ine-robada-o-extraviada', menu: 'menu-semanal-saludable-y-economico', vigencia: 'constancia-de-vigencia-de-derechos-imss' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -590,6 +599,13 @@ const LLAMADO = {
   buroIne: llamadoGuia({ titulo: '¿Y si alguien ya usó tu INE para pedir un crédito?',
     texto: 'Pide gratis tu reporte de buró, revisa que todos los créditos sean tuyos y reclama los que no reconozcas con un texto listo.',
     href: '/learn/finanzas/como-saber-si-estoy-en-buro-de-credito/', boton: 'Lee: cómo saber si estoy en buró' }),
+  // Vigencia de derechos: el alta de hijos, pareja o padres como beneficiarios en la UMF pide foto tamaño infantil (IMSS-02-066)
+  fotoBeneficiario: llamadoProducto({ etiqueta: 'Haz tu foto tamaño infantil', producto: 'Foto para trámites', de: 'Herramienta gratis · Vorka Learn', icono: 'subir', chip: 'Gratis',
+    titulo: '¿Vas a registrar a tu hijo, tu pareja o tus papás en el IMSS?',
+    texto: 'Para darlos de alta como beneficiarios, el IMSS pide una fotografía tamaño infantil de cada uno. Puedes recortarla a la medida e imprimir varias en una hoja.',
+    puntos: ['Recorta la foto a tamaño infantil (2.5 × 3 cm) o a la medida que te pidan.', 'Descarga una hoja carta o de 10 × 15 cm lista para imprimir.', 'Funciona en tu navegador y no pide cuenta; la foto no se sube a Vorka.'],
+    nota: 'Es una herramienta de Vorka México: no está ligada al IMSS, no cambia el fondo y no hace el trámite por ti.',
+    href: '/learn/herramientas/foto-tramites/', boton: 'Hacer la foto' }),
   // Correr desde cero: el siguiente paso son los 2 días de fuerza que piden los CDC, con la rutina en casa sin pesas
   correrFuerza: llamadoGuia({ titulo: '¿Y los días que no corres?',
     texto: 'Los CDC piden fuerza al menos 2 días a la semana. Con 6 ejercicios sin pesas y 20 minutos fortaleces piernas, cadera y abdomen, lo que más trabaja al correr.',
@@ -4813,6 +4829,117 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.guiasAlimentarias, F.dofGuias, F.profecoQqp],
     relacionadas: [S.ejercicio, S.correr, S.tiempo],
+  },
+  // Constancia de vigencia de derechos del IMSS (31 de diciembre de 2026). Búsquedas: «constancia de vigencia de derechos
+  // imss», «vigencia de derechos imss sin correo», «vigencia de derechos imss digital», «vigencia de derechos imss
+  // descargar», «vigencia de derechos imss estudiantes», «como sacar la vigencia de derechos del imss de mi hijo»,
+  // «vigencia de derechos imss después de baja», «vigencia de derechos imss cuanto dura», «vigencia de derechos imss sin nss».
+  // Fuentes: ficha IMSS-02-020-B (requisitos, app, UMF, horarios, vale el día de su emisión, carta poder con dos testigos),
+  // boletín 347/2025 (muestra el último patrón y los beneficiarios registrados; app con CURP y correo), el formulario del
+  // IMSS (correo asociado a tu CURP, aviso de otro correo vinculado y regla de Gmail sin «-» ni «+»), ficha IMSS-02-066
+  // (alta de beneficiarios: modalidades A, G y J, en línea con CURP solo para hijos) y LSS (artículos 15-I, 84 y 109).
+  // El IMSS no publica cuánto tarda en llegar el correo: lo decimos así. Caduca: revisar en junio de 2027 la ficha y el
+  // formulario (el IMSS cambia sus servicios digitales sin aviso).
+  {
+    slug: S.vigencia, llamado: 'fotoBeneficiario', actualizado: '2026-12-31', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Constancia de vigencia de derechos IMSS: sácala hoy gratis',
+    descripcion: 'Descarga tu vigencia de derechos del IMSS en línea, en la app o en tu clínica, revisa a tus beneficiarios y resuelve el «no vigente» o el correo.',
+    h1: 'Constancia de vigencia de derechos del IMSS: cómo sacarla, qué significa y qué hacer si sales «no vigente»',
+    lead: 'La constancia de vigencia de derechos te dice si hoy tienes servicio médico en el IMSS. La sacas <b>gratis</b> en la página del IMSS o en la app IMSS Digital con tu <b>CURP</b>, tu <b>NSS</b> y un <b>correo</b>, o en tu clínica con una identificación. Ojo: <b>solo vale el día en que la emites</b>. Aquí está el paso a paso, cómo ver a tus hijos o a tu pareja y qué hacer si te sale que no estás vigente.',
+    secciones: [
+      { h2: '¿Cómo sacar la constancia de vigencia de derechos del IMSS?', html: caja('Lo esencial', ul([
+          'Ten a la mano tu <b>CURP</b>, tu <b>NSS</b> (Número de Seguridad Social) y un <b>correo</b> que sí abras.',
+          'Hazla en línea, en la app <b>IMSS Digital</b> o en tu Unidad de Medicina Familiar (UMF). Las tres son gratis.',
+          'Sácala <b>el mismo día</b> que la vas a entregar: el IMSS dice que vale solo el día de su emisión.',
+          'Si tienes trabajo, ahí aparecen tu <b>último patrón</b> y abajo tus <b>beneficiarios registrados</b>.',
+        ]))
+        + p('En línea, estos son los pasos:')
+        + ol([
+          ['Entra al trámite oficial', `Es ${ext('https://serviciosdigitales.imss.gob.mx/gestionAsegurados-web-externo/vigencia', 'serviciosdigitales.imss.gob.mx')}. También llegas desde imss.gob.mx en «IMSS Digital» y luego «Vigencia de Derechos».`],
+          ['Escribe tu CURP y tu NSS', 'Si no te los sabes, el mismo formulario trae ligas para consultarlos.'],
+          ['Pon tu correo dos veces', 'El IMSS lo asocia a tu CURP. Si ya tenías otro correo ligado, te avisa y te deja cambiarlo ahí mismo.'],
+          ['Acepta el aviso y resuelve el captcha', 'El captcha distingue mayúsculas y minúsculas.'],
+          ['Revisa tu correo', 'Sigue las instrucciones de la pantalla o del correo para descargar tu constancia en PDF. Consejo nuestro: revisa también la carpeta de spam o «no deseado».'],
+        ])
+        + p('En la app <b>IMSS Digital</b> (Android y iOS): inicia sesión con tu CURP y tu correo, entra a «Tramita» y elige «Vigencia de derechos». En persona: ve a tu UMF con tu identificación oficial en original, tu NSS y tu CURP.') },
+
+      { h2: '¿Qué necesito para sacar la vigencia de derechos?', html: p('Depende de por dónde la saques:')
+        + tabla(['Dónde', 'Qué necesitas', 'Cuándo'], [
+          ['Página del IMSS', 'CURP, NSS y correo electrónico', 'Las 24 horas, los 365 días'],
+          ['App IMSS Digital', 'CURP y correo para iniciar sesión; NSS', 'Las 24 horas, los 365 días'],
+          ['Tu UMF (ventanilla)', 'Identificación oficial vigente en original, NSS y CURP', 'Lunes a viernes, días hábiles: de <b>8:00 a 14:00</b> si tu clínica solo tiene turno matutino; de <b>8:00 a 19:30</b> si tiene los dos turnos'],
+        ], 'Tabla propia de Vorka Learn con los datos de la ficha IMSS-02-020-B y del boletín 347/2025 del IMSS.')
+        + p('En ventanilla aceptan credencial para votar, pasaporte, cartilla del Servicio Militar (de no más de 10 años), matrícula consular o forma migratoria con foto. La credencial para votar basta con que esté <b>vigente</b>, aunque no esté actualizada. A los hijos se les pide identificación <b>a partir de los 18 años</b>.')
+        + p(`Si no sabes tu NSS, sácalo o localízalo gratis con tu CURP; en ${a(r(S.papeles), 'papeles para tu primer empleo')} está cómo. Si mandas a otra persona por ti, el IMSS pide una carta poder firmada ante dos testigos con las firmas ratificadas ante autoridad o notario; en ${a(r(S.cartaPoder), 'la guía de la carta poder simple')} te explicamos cómo se hace.`) },
+
+      { h2: '¿Cómo sacar la vigencia de derechos del IMSS sin correo?', html: p('En línea y en la app el correo es <b>obligatorio</b>. Si no tienes uno o ya no puedes entrar al que registraste, tienes dos caminos:')
+        + tabla(['Tu caso', 'Qué hacer'], [
+          ['No tengo correo', 'Ve a tu UMF con tu identificación, tu NSS y tu CURP: ahí no te piden correo. O crea un correo gratis y úsalo en el formulario (consejo nuestro)'],
+          ['Tengo otro correo ligado que ya no abro', 'Llena el formulario con tu correo nuevo. El IMSS avisa que hay otro vinculado y te deja actualizarlo en el mismo trámite'],
+          ['Uso Gmail con «+» o «-»', 'El formulario no acepta correos de Gmail que tengan guion o signo de más antes de la @. Usa otro correo'],
+          ['No me llega nada', 'Revisa spam y espera unos minutos. Si sigue sin llegar, llama al 800 623 2323 o ve a tu UMF (consejo nuestro)'],
+        ], 'Tabla propia de Vorka Learn con lo que dice el formulario del IMSS el 31 de diciembre de 2026.')
+        + p('El IMSS no publica cuánto tarda el correo. Si la necesitas para una cita o un trámite de hoy, no la dejes para el último minuto.') },
+
+      { h2: '¿Para qué sirve la constancia de vigencia de derechos y cuánto dura?', html: p('Según el IMSS, sirve para saber si <b>el día que vas a consulta</b> tienes derecho a la atención médica, y evita que tengas que ir a tu clínica por el sello de vigencia. También te la piden en escuelas, trabajos y otros trámites como prueba de que tienes seguro.')
+        + caja('Dura un solo día', p('La ficha del IMSS dice: «La vigencia de la constancia será válida por el día de su emisión». Si te la piden para el lunes, sácala el lunes. Una de la semana pasada no prueba que hoy sigas vigente.'))
+        + p('Qué revisar cuando la abras (lista propia de Vorka Learn):')
+        + ul([
+          'Que tu <b>nombre, CURP y NSS</b> estén bien escritos.',
+          'Que diga que estás <b>vigente</b> o con derecho al servicio médico.',
+          'Que el <b>patrón</b> sea quien te paga hoy. Si aparece el anterior, tu nuevo trabajo todavía no te da de alta.',
+          'Tu <b>clínica (UMF)</b>: es a donde vas a consulta.',
+          'Que abajo aparezcan los <b>beneficiarios</b> que registraste: hijos, pareja o papás.',
+        ])
+        + p(`Para ver cuántas semanas llevas cotizadas y con qué patrones, el documento es otro: la constancia de semanas cotizadas. En ${a(r(S.semanas), 'semanas cotizadas del IMSS')} te explicamos cómo sacarla y leerla.`) },
+
+      { h2: '¿Cómo sacar la vigencia de derechos del IMSS de mi hijo o un beneficiario?', html: p('Saca <b>tu</b> constancia como titular. El IMSS explica que, si tienes trabajo vigente, en la parte de abajo aparecen los beneficiarios registrados contigo, como padres, hijos o pareja.')
+        + p('Si tu hijo no aparece, es que no está dado de alta. Lo registras con el trámite «Alta en clínica o UMF» (IMSS-02-066):')
+        + tabla(['A quién', 'Qué pide el IMSS', 'Dónde'], [
+          ['Hijos (modalidad J)', 'Copia certificada del acta de nacimiento, adopción o reconocimiento, identificación del titular y fotografía tamaño infantil', 'En la UMF, en línea con CURP o en línea con e.firma'],
+          ['Pareja (modalidad A)', 'Copia certificada del acta de matrimonio, identificación y fotografía tamaño infantil', 'En la UMF o en línea con e.firma'],
+          ['Papás (modalidad G)', 'Copia certificada de tu acta de nacimiento y un escrito bajo protesta de decir verdad de que viven contigo y dependen de ti', 'En la UMF o en línea con e.firma'],
+        ], 'Tabla propia de Vorka Learn con la ficha IMSS-02-066. Confirma la lista completa en la ficha antes de ir.')
+        + p('Quién puede ser beneficiario lo dice la Ley del Seguro Social (artículo 84): los hijos tienen derecho <b>hasta los 16 años</b>, o <b>hasta los 25</b> si estudian en una escuela del sistema educativo nacional. Los papás, si viven en tu casa. En todos los casos deben depender económicamente de ti.')
+        + p(`Si te falta el acta, en ${a(r(S.acta), 'la guía del acta de nacimiento en línea')} está cómo sacar una copia certificada sin ir al Registro Civil.`) },
+
+      { h2: '¿Qué significa si me sale que no estoy vigente?', html: p('Que hoy el IMSS no te tiene con derecho al servicio médico. Casi siempre es por una de estas razones:')
+        + tabla(['Tu situación', 'Por qué pasa', 'Qué hacer'], [
+          ['Acabas de entrar a trabajar', 'La ley le da al patrón hasta <b>5 días hábiles</b> para inscribirte (LSS, artículo 15)', 'Espera esos días y vuelve a consultar. Si sigue igual, pregúntale a Recursos Humanos tu fecha de alta'],
+          ['Dejaste tu trabajo', 'Si cotizaste <b>8 semanas seguidas</b> antes de la baja, conservas el servicio médico <b>8 semanas</b> después (LSS, artículo 109)', 'Pasadas esas 8 semanas sales «no vigente». Si no cotizaste 8 semanas seguidas, ese tiempo extra no aplica'],
+          ['Eres estudiante', 'Tu escuela todavía no te registra en el seguro para estudiantes', `Entrega tu NSS en tu escuela y date de alta en tu clínica. Paso a paso en ${a(r(S.seguro), 'seguro del IMSS para estudiantes')}`],
+          ['Eres beneficiario', 'No te han registrado o el titular ya no tiene trabajo vigente', 'Que el titular revise su constancia y haga el alta en la UMF'],
+          ['Tus datos no coinciden', 'La CURP o el NSS tienen un error', 'Ve a tu UMF con tu identificación y tu CURP impresa para que lo revisen (consejo nuestro)'],
+        ], 'Tabla propia de Vorka Learn con la Ley del Seguro Social y las fichas del IMSS.')
+        + ejemplo('Daniela tiene 22 años. Trabajó 7 meses en una tienda y su último día fue el 30 de noviembre de 2026. En enero empieza la universidad y le piden su vigencia de derechos.', ul([
+          'Cotizó más de 8 semanas seguidas, así que conserva el servicio médico <b>8 semanas</b> después de la baja: hasta el <b>25 de enero de 2027</b>.',
+          'El 10 de enero saca su constancia y sale vigente, con su antiguo patrón. Sirve para ir a consulta ese día.',
+          'Como después del 25 de enero ya no estará vigente por su trabajo, en la inscripción entrega su NSS para que la universidad la registre en el seguro para estudiantes.',
+          'En febrero saca otra constancia el mismo día que se la piden y revisa que ya aparezca vigente.',
+        ])) },
+
+      { h2: '¿Qué hago si la página del IMSS no me deja?', html: tabla(['Lo que pasa', 'Qué hacer'], [
+          ['No sé mi NSS', 'Usa la liga «¿No te sabes tu NSS?» del mismo formulario o sácalo con tu CURP en la página del IMSS'],
+          ['No sé mi CURP', 'Consúltala gratis en gob.mx/curp; el formulario también trae la liga'],
+          ['El captcha no pasa', 'Escríbelo respetando mayúsculas y minúsculas. Si no pasa, recarga la página y prueba con uno nuevo (consejo nuestro)'],
+          ['La página está lenta o no carga', 'Prueba con la app IMSS Digital o más tarde (consejo nuestro)'],
+          ['Me piden la constancia para hoy y nada funciona', 'Ve a tu UMF con tu identificación y tus datos, en su horario'],
+          ['Una página me cobra por sacarla', 'No pagues: el IMSS dice que todos sus trámites son gratuitos. Usa solo imss.gob.mx o la app oficial'],
+        ])
+        + nota('Tabla propia de Vorka Learn con lo que dicen la ficha y el formulario del IMSS; las filas que dicen «consejo nuestro» son eso.')
+        + p('Para dudas de tu caso, el Centro de Contacto del IMSS es el <b>800 623 2323</b>.') },
+    ],
+    faq: [
+      { p: '¿Cuánto cuesta la constancia de vigencia de derechos del IMSS?', r: 'Nada. El IMSS señala que es un trámite gratuito, en línea, en la app IMSS Digital y en ventanilla.' },
+      { p: '¿Cuánto dura la vigencia de derechos del IMSS?', r: 'La constancia vale solo el día en que la emites, según la ficha del IMSS. Si la necesitas otro día, sácala de nuevo; es gratis.' },
+      { p: '¿Cómo descargar la vigencia de derechos en la app IMSS Digital?', r: 'Inicia sesión con tu CURP y tu correo, entra a «Tramita», elige «Vigencia de derechos» y sigue las instrucciones. La app está para Android y iOS.' },
+      { p: '¿Se puede sacar la vigencia de derechos sin NSS?', r: 'No: en línea y en ventanilla el IMSS pide tu NSS y tu CURP. Si no lo sabes, consúltalo o sácalo gratis con tu CURP en la página del IMSS; el formulario de vigencia trae la liga.' },
+      { p: '¿Cuánto tiempo tengo seguro después de que me dan de baja?', r: 'Si cotizaste al menos 8 semanas seguidas antes de quedarte sin trabajo, la Ley del Seguro Social (artículo 109) te da 8 semanas más de asistencia médica, de maternidad, quirúrgica, farmacéutica y hospitalaria. A tus beneficiarios también.' },
+      { p: '¿Cómo saco la vigencia de derechos si soy estudiante?', r: 'Igual que cualquier persona: con tu CURP, tu NSS y un correo. Si sales no vigente, tu escuela todavía no te registra o no te has dado de alta en tu clínica.' },
+      { p: '¿Necesito la constancia de vigencia de derechos para ir a consulta?', r: 'El IMSS explica que la constancia digital sirve para saber si el día de la consulta tienes derecho a la atención y evita ir a la clínica por el sello. Consejo nuestro: si tienes dudas de tu situación, sácala antes de ir.' },
+    ],
+    fuentes: [F.imssVigenciaB, F.imssVigencia347, F.imssVigenciaForm, F.imssUmf, F.lssVigencia, F.imssNss],
+    relacionadas: [S.semanas, S.seguro, S.papeles],
   },
 ];
 

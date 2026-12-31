@@ -49,8 +49,8 @@ const TEMAS = [
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no presenta declaraciones ni hace facturas/, /no da asesoría financiera ni fiscal/] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 41,
-    oficiales: /^https:\/\/(www\.gob\.mx\/(public\/tramites|becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076|1119691|850665|1030919)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx|www\.niddk\.nih\.gov|www\.uv\.mx\/bolsadetrabajo|fad\.unam\.mx|qqp\.profeco\.gob\.mx|www\.nhs\.uk|www\.healthychildren\.org|www\.miregistrocivil\.gob\.mx|cevar\.registrocivil\.gob\.mx|concilianet\.profeco\.gob\.mx)\//,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 42,
+    oficiales: /^https:\/\/(www\.gob\.mx\/(public\/tramites|becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076|1119691|850665|1030919)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx|www\.niddk\.nih\.gov|www\.uv\.mx\/bolsadetrabajo|fad\.unam\.mx|qqp\.profeco\.gob\.mx|www\.nhs\.uk|www\.healthychildren\.org|www\.miregistrocivil\.gob\.mx|cevar\.registrocivil\.gob\.mx|concilianet\.profeco\.gob\.mx|serviciosdigitales\.imss\.gob\.mx)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/tienda/simuladores/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
       'como-hacer-tu-cv-sin-experiencia': '/voluntariado/', 'como-hacer-una-carta-de-motivos-para-una-beca': 'https://os.vorka.mx/agendar/oleynickhdz?s=express&amp;o=learn-carta',
@@ -59,7 +59,7 @@ const TEMAS = [
       'primera-credencial-ine': '/tienda/simuladores/', 'afore-como-saber-en-cual-estas': '/tienda/clara/',
       'llave-mx-como-crearla': '/learn/herramientas/reducir-peso/', 'cartilla-servicio-militar': '/tienda/simuladores/',
       'curp-biometrica': '/learn/herramientas/reducir-peso/',
-      'seguro-imss-para-estudiantes': '/learn/herramientas/foto-tramites/', 'renovar-ine-2026': '/tienda/clara/',
+      'seguro-imss-para-estudiantes': '/learn/herramientas/foto-tramites/', 'constancia-de-vigencia-de-derechos-imss': '/learn/herramientas/foto-tramites/', 'renovar-ine-2026': '/tienda/clara/',
       'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
       'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/', 'como-hablar-en-publico-sin-nervios': '/voluntariado/',
       'como-pedir-aumento-de-sueldo': '/tienda/clara/', 'como-manejar-el-estres-academico': '/tienda/simuladores/',
@@ -893,5 +893,35 @@ describe('Vorka Learn › Elegir tu camino: menú semanal saludable y económico
     expect(x.faq.map(f => f.r).join(' ')).toContain('no te prometemos kilos');
     expect(t).not.toMatch(/bajar[aá]s \d+ ?(kg|kilos)|quema \d+ calor/i);
     expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://www.gob.mx/cms/uploads/attachment/file/1030919/GUIASALIMENTARIAS2025C.pdf', 'https://qqp.profeco.gob.mx/']));
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: constancia de vigencia de derechos del IMSS', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'constancia-de-vigencia-de-derechos-imss');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('trae lo esencial, los pasos, las tablas, la lista, el ejemplo marcado y la tabla de errores', () => {
+    expect(x.titulo.length).toBeLessThanOrEqual(60);
+    expect(x.descripcion.length).toBeLessThanOrEqual(155);
+    for (const c of ['Lo esencial', 'Dura un solo día']) expect(t).toContain(`<b>${c}</b>`);
+    for (const f of ['Entra al trámite oficial', 'Escribe tu CURP y tu NSS', 'Pon tu correo dos veces', 'Acepta el aviso y resuelve el captcha', 'Revisa tu correo']) expect(t).toContain(`<li><b>${f}</b>`);
+    for (const v of ['Página del IMSS', 'App IMSS Digital', 'Tu UMF (ventanilla)', 'No tengo correo', 'Uso Gmail con «+» o «-»', 'Hijos (modalidad J)', 'Dejaste tu trabajo', 'Eres estudiante', 'No sé mi NSS']) expect(t).toContain(`<th scope="row">${v}</th>`);
+    expect(t).toContain('Ejemplo propio de Vorka Learn, con cifras inventadas');
+    expect(x.secciones.map(y => y.h2)).toEqual(expect.arrayContaining(['¿Cómo sacar la constancia de vigencia de derechos del IMSS?', '¿Cómo sacar la vigencia de derechos del IMSS sin correo?', '¿Cómo sacar la vigencia de derechos del IMSS de mi hijo o un beneficiario?', '¿Qué significa si me sale que no estoy vigente?']));
+  });
+  it('cita al IMSS y a la Ley del Seguro Social tal como lo dicen', () => {
+    expect(x.lead).toContain('<b>solo vale el día en que la emites</b>');
+    expect(x.lead).toContain('<b>gratis</b>');
+    expect(t).toContain('«La vigencia de la constancia será válida por el día de su emisión»');
+    expect(t).toContain('<b>8:00 a 14:00</b>');
+    expect(t).toContain('<b>8:00 a 19:30</b>');
+    expect(t).toContain('<b>8 semanas seguidas</b>');
+    expect(t).toContain('<b>5 días hábiles</b>');
+    expect(t).toContain('<b>hasta los 25</b>');
+    expect(t).toContain('<b>25 de enero de 2027</b>');
+    expect(t).toContain('800 623 2323');
+    expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://www.imss.gob.mx/tramites/imss02020b', 'https://www.imss.gob.mx/prensa/archivo/202507/347', 'https://serviciosdigitales.imss.gob.mx/gestionAsegurados-web-externo/vigencia', 'https://www.imss.gob.mx/tramites/registro-umf']));
+  });
+  it('lo que es consejo nuestro se dice como consejo', () => {
+    expect((t.match(/[Cc]onsejo nuestro|[Tt]abla propia|[Ll]ista propia/g) || []).length).toBeGreaterThanOrEqual(6);
   });
 });
