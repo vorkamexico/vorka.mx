@@ -1,0 +1,148 @@
+{
+ "id": "paa-p-R4-pun-5",
+ "reactivo": "R4-pun-5",
+ "tema": "puntuacion",
+ "titulo": "«Sino» frena antes, nunca después",
+ "superficie": "noche",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R4-pun-5.mp3",
+ "pasos": [
+  {
+   "escena": "Un cambio",
+   "voz": "La palabra sino cambia una cosa por otra. No fue por gusto. Fue por obligación.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "por gusto",
+     "x": 80,
+     "y": 230,
+     "en": "No fue",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "por gusto"
+    },
+    {
+     "a": "escribe",
+     "texto": "por obligación",
+     "x": 80,
+     "y": 440,
+     "en": "gusto. Fue",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "El freno",
+   "voz": "Antes del cambio, frenas. Esa es la coma: no asistió por gusto, sino por obligación.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "…por gusto,",
+     "x": 80,
+     "y": 230,
+     "en": "la coma",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "sino por obligación",
+     "x": 80,
+     "y": 440,
+     "en": "sino por",
+     "color": "verde",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.72
+  },
+  {
+   "escena": "Después, nada",
+   "voz": "Después de sino, nunca. Dilo en voz alta: sino por obligación. Sale de corrido.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "sino, por…",
+     "x": 80,
+     "y": 230,
+     "en": "Después de",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "nunca"
+    },
+    {
+     "a": "escribe",
+     "texto": "sino por obligación",
+     "x": 80,
+     "y": 440,
+     "en": "sino por",
+     "color": "verde",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.48
+  },
+  {
+   "escena": "¿Y el punto y coma?",
+   "voz": "El punto y coma frena demasiado. Aquí basta una coma, antes de sino.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "; sino",
+     "x": 80,
+     "y": 230,
+     "en": "El punto",
+     "id": "x",
+     "color": "rojo",
+     "tam": 130
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "demasiado"
+    },
+    {
+     "a": "escribe",
+     "texto": ", sino",
+     "x": 80,
+     "y": 450,
+     "en": "una coma",
+     "id": "r",
+     "color": "verde",
+     "tam": 160
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "antes de"
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.02
+  }
+ ],
+ "duracion": 24.11
+}

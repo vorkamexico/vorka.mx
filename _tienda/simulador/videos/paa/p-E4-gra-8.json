@@ -1,0 +1,133 @@
+{
+ "id": "paa-p-E4-gra-8",
+ "reactivo": "E4-gra-8",
+ "tema": "en_grammar",
+ "titulo": "¿Dejó el café o se paró por uno?",
+ "superficie": "raya",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-E4-gra-8.mp3",
+ "pasos": [
+  {
+   "escena": "Dos Raúles",
+   "voz": "Un Raúl dejó el café para siempre. Otro se detuvo a comprar uno. En inglés, casi se escribe igual.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1. dejó el café",
+     "x": 80,
+     "y": 230,
+     "en": "dejó el",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "2. paró por un café",
+     "x": 80,
+     "y": 430,
+     "en": "se detuvo",
+     "color": "verde",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Con «ing»",
+   "voz": "Stopped buying: dejó de comprar. Se acabó el hábito.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "stopped buying",
+     "x": 80,
+     "y": 230,
+     "en": "Stopped buying",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "= dejó de comprar",
+     "x": 80,
+     "y": 430,
+     "en": "dejó de",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.65
+  },
+  {
+   "escena": "Con «to»",
+   "voz": "Stopped to buy: se detuvo para comprar.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "stopped to buy",
+     "x": 80,
+     "y": 230,
+     "en": "Stopped to",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "= paró para comprar",
+     "x": 80,
+     "y": 430,
+     "en": "se detuvo",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.06
+  },
+  {
+   "escena": "La pista",
+   "voz": "¿Cuál es? La oración termina con diez minutos tarde. Entonces hizo una parada en el camino: to buy.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "10 minutes late",
+     "x": 80,
+     "y": 230,
+     "en": "diez minutos",
+     "id": "p",
+     "color": "amarillo",
+     "tam": 110
+    },
+    {
+     "a": "subraya",
+     "sobre": "p",
+     "color": "amarillo",
+     "en": "Entonces"
+    },
+    {
+     "a": "escribe",
+     "texto": "to buy",
+     "x": 80,
+     "y": 460,
+     "en": "una parada",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "to buy"
+    }
+   ],
+   "limpia": true,
+   "inicio": 14.54
+  }
+ ],
+ "duracion": 21.89
+}

@@ -1,0 +1,147 @@
+{
+ "id": "paa-p-L3-pared-4",
+ "reactivo": "L3-pared-4",
+ "tema": "evidencia",
+ "titulo": "La cuchara contra el pecho",
+ "superficie": "libro",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-L3-pared-4.mp3",
+ "pasos": [
+  {
+   "escena": "¿A quién miras?",
+   "voz": "Te piden probar lo que sintió doña Chayo. Entonces la cita tiene que hablar de ella.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "¿qué sintió?",
+     "x": 80,
+     "y": 230,
+     "en": "lo que sintió",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "→ doña Chayo",
+     "x": 80,
+     "y": 430,
+     "en": "la cita",
+     "color": "azul",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Fuera dos",
+   "voz": "Las letras bajo la pintura son un recuerdo del narrador. Y ustedes la limpian es un regaño: el mural todavía ni existía.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "las letras: el narrador",
+     "x": 80,
+     "y": 220,
+     "en": "Las letras",
+     "id": "a",
+     "tam": 92
+    },
+    {
+     "a": "tacha",
+     "sobre": "a",
+     "color": "rojo",
+     "en": "del narrador"
+    },
+    {
+     "a": "escribe",
+     "texto": "la limpian: un regaño",
+     "x": 80,
+     "y": 420,
+     "en": "ustedes la",
+     "id": "b",
+     "tam": 92
+    },
+    {
+     "a": "tacha",
+     "sobre": "b",
+     "color": "rojo",
+     "en": "el mural"
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.22
+  },
+  {
+   "escena": "El último día",
+   "voz": "Los girasoles de su esposo vuelven a la pared. Una vecina reconoce las flores. ¿Y ella qué hace?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "¡los girasoles!",
+     "x": 80,
+     "y": 230,
+     "en": "Los girasoles",
+     "color": "amarillo",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "¿y ella?",
+     "x": 80,
+     "y": 440,
+     "en": "Una vecina",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.54
+  },
+  {
+   "escena": "El gesto",
+   "voz": "No contesta. Aprieta la cuchara contra el pecho. Nadie hace eso por una pared limpia. Esa es tu prueba.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "aprieta la cuchara",
+     "x": 80,
+     "y": 220,
+     "en": "Aprieta",
+     "id": "r",
+     "color": "verde",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "contra el pecho",
+     "x": 80,
+     "y": 370,
+     "en": "contra",
+     "color": "verde",
+     "tam": 104
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "Nadie"
+    },
+    {
+     "a": "escribe",
+     "texto": "= la conmovió",
+     "x": 80,
+     "y": 530,
+     "en": "por una pared",
+     "color": "azul",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 20.09
+  }
+ ],
+ "duracion": 27.56
+}

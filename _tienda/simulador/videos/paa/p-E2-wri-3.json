@@ -1,0 +1,160 @@
+{
+ "id": "paa-p-E2-wri-3",
+ "reactivo": "E2-wri-3",
+ "tema": "en_writing",
+ "titulo": "However: cuando las ideas chocan",
+ "superficie": "raya",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-E2-wri-3.mp3",
+ "pasos": [
+  {
+   "escena": "¿Amigas o no?",
+   "voz": "Primera idea: muchos estudian de noche. Segunda: dormir es esencial para la memoria. ¿Se ayudan o chocan?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "study late at night",
+     "x": 80,
+     "y": 210,
+     "en": "muchos estudian",
+     "color": "azul",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "sleep is essential",
+     "x": 80,
+     "y": 380,
+     "en": "dormir es",
+     "color": "rosa",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "¿?",
+     "x": 80,
+     "y": 550,
+     "en": "Se ayudan",
+     "color": "rojo",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Chocan",
+   "voz": "Chocan. Una dice lo que hacen. La otra, por qué no les conviene.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "lo que hacen",
+     "x": 80,
+     "y": 230,
+     "en": "Una dice",
+     "color": "azul",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "↔",
+     "x": 650,
+     "y": 330,
+     "en": "La otra",
+     "color": "rojo",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "no les conviene",
+     "x": 80,
+     "y": 440,
+     "en": "por qué",
+     "color": "rosa",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 8.6
+  },
+  {
+   "escena": "El conector",
+   "voz": "Para ideas que chocan se usa however. Significa sin embargo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "However,",
+     "x": 80,
+     "y": 240,
+     "en": "se usa",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Significa"
+    },
+    {
+     "a": "escribe",
+     "texto": "= sin embargo",
+     "x": 80,
+     "y": 470,
+     "en": "Significa",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.87
+  },
+  {
+   "escena": "Dilo en español",
+   "voz": "Therefore es por lo tanto. Estudian de noche, por lo tanto, dormir es esencial. No tiene sentido. Dilo en español y se cae solo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Therefore",
+     "x": 80,
+     "y": 220,
+     "en": "Therefore",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "= por lo tanto",
+     "x": 80,
+     "y": 380,
+     "en": "por lo tanto",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "No tiene"
+    },
+    {
+     "a": "escribe",
+     "texto": "dilo en español",
+     "x": 80,
+     "y": 550,
+     "en": "Dilo en",
+     "color": "amarillo",
+     "tam": 96
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.87
+  }
+ ],
+ "duracion": 28.6
+}

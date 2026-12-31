@@ -1,0 +1,142 @@
+{
+ "id": "paa-p-L3-admision-5",
+ "reactivo": "L3-admision-5",
+ "tema": "evidencia",
+ "titulo": "Sabías todo y te fue mal",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-L3-admision-5.mp3",
+ "pasos": [
+  {
+   "escena": "Un mal día",
+   "voz": "Te sabes todo el tema. Pero dormiste mal, hiciste dos horas de camino y te ganaron los nervios. ¿Sale lo que sabes?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "sabes: 10",
+     "x": 80,
+     "y": 230,
+     "en": "Te sabes",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "sacas: 6",
+     "x": 80,
+     "y": 440,
+     "en": "dos horas",
+     "color": "rojo",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Eso buscas",
+   "voz": "Esa es la idea: salió bajo, y no fue por no saber. Busca la cita que diga por qué.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "¿por qué salió bajo?",
+     "x": 80,
+     "y": 230,
+     "en": "salió bajo",
+     "id": "q",
+     "tam": 100
+    },
+    {
+     "a": "subraya",
+     "sobre": "q",
+     "color": "amarillo",
+     "en": "Busca"
+    },
+    {
+     "a": "escribe",
+     "texto": "→ razones",
+     "x": 80,
+     "y": 440,
+     "en": "la cita",
+     "color": "azul",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.45
+  },
+  {
+   "escena": "Otra idea",
+   "voz": "La de llega con ventaja habla de los años anteriores, de quién pudo prepararse. Es otra idea.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "«con ventaja»",
+     "x": 80,
+     "y": 230,
+     "en": "con ventaja",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "= años antes",
+     "x": 80,
+     "y": 440,
+     "en": "los años",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "Es otra"
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.5
+  },
+  {
+   "escena": "La buena",
+   "voz": "Quédate con la que trae razones de ese día: la mala noche, el viaje largo, los nervios.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "la mala noche",
+     "x": 80,
+     "y": 210,
+     "en": "la mala",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "el viaje",
+     "x": 80,
+     "y": 370,
+     "en": "el viaje",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "los nervios",
+     "x": 80,
+     "y": 530,
+     "en": "largo, los",
+     "color": "verde",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.79
+  }
+ ],
+ "duracion": 25.81
+}
