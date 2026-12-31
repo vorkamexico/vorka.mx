@@ -1,4 +1,6 @@
-# Vorka México · /agenda/: solicitud de diagnóstico por pasos. Los datos llegan a os.vorka.mx (Prospectos).
+# Vorka México · /agenda/: landing del diagnóstico gratis (qué es, situaciones, resultados, cómo sigue, preguntas) con la solicitud
+# en cuatro pasos. Primero el reto y al final los datos de contacto. Llega a os.vorka.mx (Prospectos).
+# Las cifras de «Lo que logramos» salen de datos.PORTAFOLIO: si cambian ahí, cámbialas aquí.
 import json
 from partes import *
 
@@ -12,8 +14,8 @@ FACTURACION = ['Menos de $1 millón al año', '$1 a $10 millones al año', '$10 
 ANTIGUEDAD = ['Menos de 1 año', '1 a 3 años', '3 a 10 años', 'Más de 10 años']
 SECTORES = ['Agroindustria', 'Automotriz y manufactura', 'Banca, finanzas y seguros', 'Comercio y retail', 'Construcción e inmobiliario', 'Educación', 'Energía', 'Gobierno y sector público',
             'Industria alimentaria', 'Logística y transporte', 'Medios y entretenimiento', 'Organizaciones civiles', 'Política', 'Salud', 'Servicios profesionales', 'Tecnología', 'Turismo y hospitalidad', 'Otro']
-AREAS = [('Estrategia y Dirección', 'estrategia', 'Rumbo, prioridades, transformación, gobernanza'), ('Liderazgo y Talento', 'liderazgo', 'Coaching, equipos directivos, programas'),
-         ('Comunicación e Influencia', 'influencia', 'Narrativa, redes, campañas, PR, crisis'), ('Aún no lo sé', 'nose', 'Quiero que me orienten')]
+AREAS = [('Estrategia y Dirección', 'estrategia', 'Rumbo, ventas, procesos, y páginas o apps a la medida'), ('Liderazgo y Talento', 'liderazgo', 'Equipos, mandos medios, formación y coaching'),
+         ('Comunicación e Influencia', 'influencia', 'Redes, contenido, campañas, imagen y prensa'), ('Aún no lo sé', 'nose', 'Quiero que me orienten')]
 MOMENTOS = [('Una decisión que no admite segundo intento', 'A'), ('Un cambio que no está aterrizando', 'B'), ('Influir en un ecosistema', 'C'), ('Otro', '')]
 URGENCIAS = ['Es urgente: esta semana', 'En las próximas semanas', 'En 1 a 3 meses', 'Estoy explorando opciones']
 DECISORES = ['Yo tomo la decisión', 'La tomo con socios o consejo', 'Recomiendo a quien decide']
@@ -47,7 +49,7 @@ def chips(nombre, opciones, multiple=False, clase='chips'):
     return f'<div class="{clase}" role="group">' + ''.join(f'<label class="chip"><input type="{t}" name="{nombre}" value="{e(o)}"><span>{e(o)}</span></label>' for o in opciones) + '</div>'
 
 def pregunta(titulo, ayuda='', req=True):
-    return f'<p class="preg{" req" if req else ""}">{titulo}{f"<small>{ayuda}</small>" if ayuda else ""}</p>'
+    return f'<p class="preg{" req" if req else ""}"><span>{titulo}</span>{f"<small>{ayuda}</small>" if ayuda else ""}</p>'
 
 CSS = '''<style>
 .agenda { --tinta: var(--fg); --tinta-2: var(--fg-2); --tinta-3: var(--fg-3); --hueso: var(--bg); --hueso-2: var(--bg-2); --hueso-3: var(--bg-3); --oro-osc: #8a6a2c;
@@ -69,31 +71,15 @@ CSS = '''<style>
 .casilla input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--fg); flex: none; }
 .casilla a { color: var(--fg); font-weight: 650; }
 .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.ag-lado .art { position: absolute; right: -42%; top: -14%; height: 52%; aspect-ratio: 940 / 909; z-index: -1; opacity: .3; }
-.ag-lado .glow { position: absolute; left: -30%; right: -30%; bottom: -30%; height: 70%; background: radial-gradient(50% 50% at 50% 50%, rgba(214,179,106,.18), transparent 70%); z-index: -1; }
-.ag-lado { background: var(--noche); color: var(--claro); }
-.ag-lado .h1 em, .ag-lado .h1 .metal { background: var(--metal-osc); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.agenda { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100svh; }
-.ag-lado { position: relative; isolation: isolate; padding: 130px clamp(24px, 4vw, 64px) 56px; display: flex; flex-direction: column; overflow: hidden; }
-.ag-lado .foto { position: absolute; inset: 0; z-index: -2; }
-
-.ag-pega { position: sticky; top: 130px; }
-.ag-lado .h1 { font-size: clamp(38px, 3.8vw, 58px); margin: 20px 0 18px; }
-.ag-lado .lead { font-size: 18px; color: rgba(247,245,240,.8); }
-.ag-incluye { margin-top: 36px; display: grid; gap: 14px; }
-.ag-incluye li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; font-size: 15.5px; color: rgba(247,245,240,.85); }
-.ag-incluye svg { width: 34px; height: 34px; padding: 8px; border-radius: 11px; background: rgba(255,255,255,.08); color: var(--oro-claro); }
-.ag-incluye b { color: var(--blanco); display: block; font-weight: 600; }
-.ag-nota { margin-top: 36px; padding: 18px 20px; border: 1px solid var(--linea-o2); border-radius: 14px; font-size: 14px; color: var(--gris); background: rgba(10,10,11,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.ag-form { background: var(--hueso); color: var(--tinta); padding: 120px clamp(20px, 5vw, 80px) 72px; }
+.ag-form { padding: clamp(24px, 4vw, 52px); border-radius: 32px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--sombra-2); scroll-margin-top: 6px; }
 .ag-caja { max-width: 760px; margin: 0 auto; }
-.pasos-ag { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+.pasos-ag { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
 .pasos-ag button { background: none; border: 0; padding: 0; text-align: left; cursor: default; font-size: 12.5px; font-weight: 650; color: var(--tinta-3); }
 .pasos-ag button::before { content: ""; display: block; height: 3px; border-radius: 3px; background: var(--hueso-3); margin-bottom: 10px; transition: background .4s var(--ease); }
 .pasos-ag button.hecho, .pasos-ag button.activo { color: var(--tinta); }
 .pasos-ag button.hecho { cursor: pointer; }
 .pasos-ag button.hecho::before { background: var(--tinta); }
-.pasos-ag button.activo::before { background: var(--oro); }
+.pasos-ag button.activo::before { background: var(--morado); }
 .estado-ag { display: flex; justify-content: space-between; font-size: 13px; color: var(--tinta-3); margin-bottom: 34px; min-height: 20px; }
 .guardado { opacity: 0; transition: opacity .3s; }
 .guardado.si { opacity: 1; }
@@ -110,9 +96,8 @@ CSS = '''<style>
 @keyframes entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .paso-ag h2 { font-weight: 750; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.04; letter-spacing: -.04em; }
 .paso-ag h2 em, .exito h2 em { font-style: normal; background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.paso-ag > p { color: var(--tinta-2); margin: 12px 0 30px; font-size: 16.5px; }
 .preg { font-weight: 600; font-size: 16px; margin: 28px 0 12px; }
-.preg.req::after { content: " *"; color: var(--oro-osc); }
+.preg.req > span::after { content: " *"; color: var(--oro-osc); }
 .preg small { display: block; font-weight: 400; font-size: 13.5px; color: var(--tinta-3); margin-top: 3px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; cursor: pointer; }
@@ -136,7 +121,7 @@ CSS = '''<style>
 .op input:focus-visible + span { outline: 2px solid var(--oro); outline-offset: 2px; }
 @media (max-width: 620px) { .tarjetas-op { grid-template-columns: 1fr; } }
 .contador { font-size: 12.5px; color: var(--tinta-3); text-align: right; margin-top: 6px; }
-.contador.ok { color: #3E7B3A; }
+.contador.bien { color: #3E7B3A; }
 .revision { background: #fff; border: 1px solid var(--linea-c2); border-radius: 16px; padding: 6px 22px; margin-bottom: 22px; }
 .revision h3 { font-size: 13px; font-weight: 650; color: var(--tinta-3); margin: 18px 0 4px; display: flex; justify-content: space-between; }
 .revision h3 button { background: none; border: 0; font: inherit; color: var(--oro-osc); cursor: pointer; letter-spacing: .06em; }
@@ -164,23 +149,88 @@ CSS = '''<style>
 .linea-t li.ya::before { background: var(--tinta); }
 .linea-t b { display: block; font-size: 16px; }
 .linea-t span { font-size: 14.5px; color: var(--tinta-2); }
+@media (max-width: 560px) { .pasos-ag button { font-size: 0; } .pasos-ag button::before { margin-bottom: 0; } .nav-ag .btn { flex: 1; } }
+.mas-ag { margin-top: 26px; border-top: 1px solid var(--line); }
+.mas-ag summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 650; font-size: 15px; color: var(--morado); }
+.mas-ag summary::-webkit-details-marker { display: none; }
+.mas-ag summary::after { content: " +"; }
+.mas-ag[open] summary::after { content: " −"; }
+.paso-ag h2, .exito h2 { font-size: clamp(27px, 3vw, 38px); }
+/* Landing */
+.dg-hero { padding: 132px 0 clamp(64px, 8vw, 110px); }
+.dg-hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 76px); align-items: center; }
+.dg-hero .migas { margin-bottom: 26px; }
+.dg-hero .lead { margin: 24px 0 30px; }
+.dg-datos { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 26px; font-size: 15px; font-weight: 600; }
+.dg-datos li { display: flex; align-items: center; gap: 8px; }
+.dg-datos svg { width: 17px; height: 17px; color: var(--morado); }
+.dg-foto { position: relative; padding-bottom: 92px; }
+.dg-foto > img { width: 100%; height: clamp(300px, 34vw, 440px); object-fit: cover; object-position: 62% 50%; border-radius: 28px; }
+.dg-sesion { position: absolute; left: clamp(16px, 3vw, 40px); right: clamp(16px, 3vw, 40px); bottom: 0; padding: 22px 24px; border-radius: 22px; background: var(--card); box-shadow: var(--sombra-2); }
+.dg-sesion > b { font-size: 16px; font-weight: 700; letter-spacing: -.015em; }
+.dg-sesion li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--fg-2); }
+.dg-sesion svg { width: 20px; height: 20px; margin-top: 1px; color: var(--morado); }
+.dg-sit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.dg-sit button { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; padding: 26px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); cursor: pointer; transition: border-color .2s, transform .25s var(--ease), box-shadow .25s; }
+.dg-sit button:hover { border-color: var(--morado); transform: translateY(-2px); box-shadow: var(--sombra); }
+.dg-sit b { font-size: 19px; line-height: 1.25; letter-spacing: -.022em; font-weight: 700; }
+.dg-sit span { font-size: 15.5px; color: var(--fg-2); }
+.dg-sit small { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 650; color: var(--morado); }
+.dg-sit small svg { width: 15px; height: 15px; }
+.dg-lleva { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 4vw, 56px); }
+.dg-lleva div { border-top: 1px solid var(--fg); padding-top: 20px; }
+.dg-lleva h3, .dg-sigue h3 { font-size: 21px; font-weight: 700; letter-spacing: -.024em; }
+.dg-lleva p, .dg-sigue p { margin-top: 8px; font-size: 16px; color: var(--fg-2); }
+.dg-casos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.dg-casos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; border-radius: 22px; background: var(--bg-3); }
+.dg-casos img.entero { object-fit: contain; object-position: center; padding: 18px; }
+.dg-casos b { display: block; margin-top: 16px; font-size: 25px; font-weight: 750; letter-spacing: -.034em; }
+.dg-casos p { margin-top: 4px; font-size: 15.5px; color: var(--fg-2); }
+.dg-mas { margin-top: 34px; }
+.dg-pide { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(30px, 5vw, 72px); align-items: start; }
+.dg-pide .cab { margin: 0; position: sticky; top: 110px; }
+.dg-pide .cab .h2 { font-size: clamp(32px, 3.6vw, 48px); }
+.dg-wa { margin-top: 24px; font-size: 15.5px; color: var(--fg-2); }
+.dg-wa a { color: var(--morado); font-weight: 650; }
+.dg-sigue { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.dg-sigue li { border-top: 1px solid var(--fg); padding-top: 20px; }
+.dg-sigue small { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 650; color: var(--morado); }
+.dg-quien { display: flex; align-items: center; gap: 18px; margin-top: 54px; padding: 22px 26px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); }
+.dg-quien img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
+.dg-quien p { color: var(--fg-2); font-size: 16px; }
+.dg-quien a { color: var(--morado); font-weight: 650; }
+.dg-barra { display: none; }
 @media (max-width: 960px) {
-  .ag-lado .art { display: none; }
-  .agenda { grid-template-columns: 1fr; }
-  .ag-lado { padding: 120px var(--x) 48px; min-height: 0; }
-  .ag-pega { position: static; }
-  .ag-incluye { grid-template-columns: 1fr 1fr; }
-  .ag-nota { display: none; }
-  .ag-form { padding: 56px var(--x) 64px; }
+  .dg-hero { padding-top: 112px; }
+  .dg-hero-in, .dg-pide { grid-template-columns: minmax(0, 1fr); }
+  .dg-sit { grid-template-columns: 1fr 1fr; }
+  .dg-sigue { grid-template-columns: 1fr 1fr; }
+  .dg-pide .cab { position: static; }
 }
-@media (max-width: 560px) { .ag-incluye { grid-template-columns: 1fr; } .pasos-ag button { font-size: 0; } .pasos-ag button::before { margin-bottom: 0; } }
+@media (max-width: 680px) {
+  .dg-sit, .dg-lleva, .dg-casos, .dg-sigue { grid-template-columns: minmax(0, 1fr); }
+  .dg-casos { gap: 34px; }
+  .dg-sit { gap: 10px; }
+  .dg-sit button { padding: 18px 20px; gap: 6px; }
+  .dg-sit b { font-size: 17.5px; }
+  .dg-sit span { display: none; }
+  .dg-sit small { padding-top: 0; }
+  .dg-casos img { aspect-ratio: 16 / 10; }
+  .dg-hero .btn { width: 100%; }
+  .dg-pide .marco, .marco.dg-pide { padding: 0 12px; }
+  .dg-pide .cab { padding: 0 8px; }
+  .ag-form { padding: 24px 18px; border-radius: 26px; }
+  .dg-barra { display: block; position: fixed; inset: auto 0 0; z-index: 80; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(251, 250, 248, .94); border-top: 1px solid var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transform: translateY(110%); visibility: hidden; transition: transform .3s var(--ease), visibility .3s; }
+  .dg-barra.si { transform: none; visibility: visible; }
+  .dg-barra .btn { width: 100%; }
+}
 </style>
 '''
 
 JS = r'''<script>
 (function () {
   var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://os.vorka.mx';
-  var CLAVE = 'vorka_agenda_v1', TOTAL = 5;
+  var CLAVE = 'vorka_agenda_v2', VIEJA = 'vorka_agenda_v1', TOTAL = 4;
   var f = document.getElementById('ag'), pasos = f.querySelectorAll('.paso-ag'), marcas = document.querySelectorAll('.pasos-ag button');
   var atras = document.getElementById('atras'), sig = document.getElementById('sig'), enviar = document.getElementById('enviar');
   var err = document.getElementById('err'), guard = document.getElementById('guardado'), num = document.getElementById('num-paso');
@@ -192,6 +242,7 @@ JS = r'''<script>
     d.areas = d.areas || [];
     return d;
   }
+  function irForm() { document.querySelector('.ag-form').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
   function mostrar(n, sinScroll) {
     actual = Math.max(1, Math.min(TOTAL, n));
     pasos.forEach(function (p) { p.classList.toggle('activo', +p.dataset.paso === actual); });
@@ -199,9 +250,8 @@ JS = r'''<script>
     num.textContent = 'Paso ' + actual + ' de ' + TOTAL;
     atras.classList.toggle('oculto', actual === 1);
     sig.hidden = actual === TOTAL; enviar.hidden = actual !== TOTAL;
-    if (actual === TOTAL) revisar();
     err.classList.remove('si');
-    if (!sinScroll) { document.querySelector('.ag-form').scrollIntoView({ behavior: 'smooth', block: 'start' }); guardar(); }
+    if (!sinScroll) { irForm(); guardar(); }
   }
   function falla(msg, el) {
     err.textContent = msg; err.classList.add('si');
@@ -212,43 +262,42 @@ JS = r'''<script>
     var d = datos(), q = function (s) { return f.querySelector('[name="' + s + '"]'); };
     f.querySelectorAll('.campo.error').forEach(function (c) { c.classList.remove('error'); });
     if (n === 1) {
-      if (d.nombre.length < 3) return falla('Escribe tu nombre completo.', q('nombre'));
-      if (!d.cargo) return falla('Cuéntanos tu cargo o rol.', q('cargo'));
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo)) return falla('Revisa tu correo: ahí te confirmamos.', q('correo'));
-      if (d.whatsapp.replace(/\D/g, '').length < 10) return falla('Escribe tu WhatsApp a 10 dígitos.', q('whatsapp'));
-      if (!d.estado) return falla('Elige tu estado.', q('estado'));
+      if (!d.areas.length) return falla('Elige al menos una opción. Si no sabes cuál, marca «Aún no lo sé».');
+      if ((d.reto || '').length < 40) return falla('Cuéntanos un poco más de lo que necesitas resolver (mínimo 40 caracteres).', q('reto'));
     }
     if (n === 2) {
-      if (d.organizacion.length < 2) return falla('Escribe el nombre de tu organización, empresa o proyecto.', q('organizacion'));
+      if (d.organizacion.length < 2) return falla('Escribe el nombre de tu negocio, organización o proyecto.', q('organizacion'));
       if (!d.tipo_org) return falla('Elige qué tipo de organización es.');
-      if (!d.tamano) return falla('Elige el tamaño de tu equipo.');
+      if (!d.tamano) return falla('Elige cuántas personas trabajan ahí.');
     }
     if (n === 3) {
-      if (!d.areas.length) return falla('Elige al menos un área en la que te podemos ayudar.');
-      if ((d.reto || '').length < 40) return falla('Cuéntanos tu reto con un poco más de detalle (mínimo 40 caracteres).', q('reto'));
-    }
-    if (n === 4) {
       if (!d.urgencia) return falla('Cuéntanos qué tan pronto necesitas avanzar.');
       if (!d.decisor) return falla('Cuéntanos quién toma la decisión.');
-      if (!d.presupuesto) return falla('Elige un rango de inversión. Nos ayuda a proponerte algo realista.');
+      if (!d.presupuesto) return falla('Elige un rango de inversión. Si no lo tienes, marca «Aún no lo tengo definido».');
+    }
+    if (n === 4) {
+      if (d.nombre.length < 3) return falla('Escribe tu nombre completo.', q('nombre'));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo)) return falla('Revisa tu correo, ahí te confirmamos.', q('correo'));
+      if (d.whatsapp.replace(/\D/g, '').length < 10) return falla('Escribe tu WhatsApp a 10 dígitos.', q('whatsapp'));
+      if (!d.acepta) return falla('Necesitamos que aceptes el aviso de privacidad.', q('acepta'));
     }
     return true;
   }
   sig.addEventListener('click', function () { if (valida(actual)) mostrar(actual + 1); });
   atras.addEventListener('click', function () { mostrar(actual - 1); });
   marcas.forEach(function (b, i) { b.addEventListener('click', function () { if (i + 1 < actual) mostrar(i + 1); }); });
-  f.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && actual < TOTAL) { e.preventDefault(); sig.click(); } });
+  f.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'radio' && actual < TOTAL) { e.preventDefault(); sig.click(); } });
 
   // Contador del reto
   var reto = f.querySelector('[name=reto]'), cont = document.getElementById('cont-reto');
-  function contar() { var n = reto.value.trim().length; cont.textContent = n < 40 ? 'Faltan ' + (40 - n) + ' caracteres' : n < 220 ? n + ' caracteres · entre más contexto, mejor llegamos preparados' : n + ' caracteres · ¡excelente!'; cont.classList.toggle('ok', n >= 40); }
+  function contar() { var n = reto.value.trim().length; cont.textContent = n < 40 ? 'Faltan ' + (40 - n) + ' caracteres' : n < 220 ? n + ' caracteres. Entre más contexto, mejor preparamos tu sesión' : n + ' caracteres, muy bien'; cont.classList.toggle('bien', n >= 40); }
   reto.addEventListener('input', contar);
 
   // Guardado automático en este navegador
   var t;
   var enviado = false;
   function guardar() { if (enviado) return; try { var d = datos(); d._paso = actual; d._t = Date.now(); localStorage.setItem(CLAVE, JSON.stringify(d)); guard.classList.add('si'); clearTimeout(guard._t); guard._t = setTimeout(function () { guard.classList.remove('si'); }, 1400); } catch (e) {} }
-  f.addEventListener('input', function () { clearTimeout(t); t = setTimeout(guardar, 400); });
+  f.addEventListener('input', function () { err.classList.remove('si'); clearTimeout(t); t = setTimeout(guardar, 400); });
   f.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') e.target.classList.toggle('lleno', !!e.target.value); clearTimeout(t); t = setTimeout(guardar, 200); });
   function aplicar(d) {
     Object.keys(d).forEach(function (k) {
@@ -261,17 +310,23 @@ JS = r'''<script>
     });
     contar();
   }
-  var previo = null; try { previo = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) {}
-  if (previo && previo.nombre) {
+  function borrar() { try { localStorage.removeItem(CLAVE); localStorage.removeItem(VIEJA); } catch (e) {} }
+  var previo = null; try {
+    previo = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+    if (!previo && (previo = JSON.parse(localStorage.getItem(VIEJA) || 'null'))) previo._paso = 1;   // borrador del formulario anterior: los pasos iban en otro orden
+  } catch (e) {}
+  if (previo && (previo.reto || previo.organizacion || previo.nombre)) {
+    document.querySelectorAll('[data-pedir]').forEach(function (b) { b.firstChild.textContent = 'Continuar mi solicitud '; });
     var r = document.getElementById('retomar'), min = Math.round((Date.now() - (previo._t || 0)) / 60000);
     document.getElementById('retomar-t').textContent = min < 1 ? 'Guardada hace un momento' : min < 60 ? 'Guardada hace ' + min + ' min' : min < 1440 ? 'Guardada hace ' + Math.round(min / 60) + ' h' : 'Guardada hace ' + Math.round(min / 1440) + ' días';
     r.classList.add('si');
     document.getElementById('retomar-si').onclick = function () { aplicar(previo); r.classList.remove('si'); mostrar(previo._paso || 1); };
-    document.getElementById('retomar-no').onclick = function () { try { localStorage.removeItem(CLAVE); } catch (e) {} r.classList.remove('si'); };
+    document.getElementById('retomar-no').onclick = function () { borrar(); r.classList.remove('si'); };
   }
 
   // Lo que venga en la liga (?area=estrategia&momento=A)
-  var qs = new URLSearchParams(location.search), MAPA = { estrategia: 'Estrategia y Dirección', liderazgo: 'Liderazgo y Talento', influencia: 'Comunicación e Influencia' };
+  var qs = new URLSearchParams(location.search), MAPA = { estrategia: 'Estrategia y Dirección', liderazgo: 'Liderazgo y Talento', influencia: 'Comunicación e Influencia',
+    apps: 'Estrategia y Dirección', 'pagina-web': 'Estrategia y Dirección' };   // apps y páginas entran por Estrategia, igual que en os (INTERESES)
   var MOM = { A: 'Una decisión que no admite segundo intento', B: 'Un cambio que no está aterrizando', C: 'Influir en un ecosistema' };
   if (MAPA[qs.get('area')]) { var a = f.querySelector('[name=areas][value="' + MAPA[qs.get('area')] + '"]'); if (a) a.checked = true; }
   if (MOM[qs.get('momento')]) { var m = f.querySelector('[name=momento][value="' + MOM[qs.get('momento')] + '"]'); if (m) m.checked = true; }
@@ -280,42 +335,45 @@ JS = r'''<script>
   var refV = String(qs.get('ref') || '').toUpperCase();
   if (/^[A-Z0-9_-]{1,30}$/.test(refV)) origen = 'recomendó ' + refV;
 
-  // Revisión
-  var ETQ = [['Tú', 1, [['nombre', 'Nombre'], ['cargo', 'Cargo'], ['correo', 'Correo'], ['whatsapp', 'WhatsApp'], ['linkedin', 'LinkedIn'], ['ciudad', 'Ciudad'], ['estado', 'Estado']]],
-    ['Organización', 2, [['organizacion', 'Organización'], ['tipo_org', 'Tipo'], ['sector', 'Sector'], ['tamano', 'Tamaño'], ['facturacion', 'Facturación'], ['antiguedad', 'Antigüedad'], ['sitio', 'Sitio o redes']]],
-    ['Tu reto', 3, [['areas', 'Áreas'], ['momento', 'Momento'], ['reto', 'Qué necesitas resolver'], ['intentado', 'Qué has intentado']]],
-    ['Decisión y agenda', 4, [['urgencia', 'Urgencia'], ['decisor', 'Decisión'], ['presupuesto', 'Inversión'], ['modalidad', 'Modalidad'], ['horario', 'Horario'], ['como_supo', 'Cómo nos conociste']]]];
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function revisar() {
-    var d = datos();
-    document.getElementById('revision').innerHTML = ETQ.map(function (g) {
-      var filas = g[2].map(function (x) { var v = Array.isArray(d[x[0]]) ? d[x[0]].join(', ') : d[x[0]]; return v ? '<div><dt>' + x[1] + '</dt><dd>' + esc(v) + '</dd></div>' : ''; }).join('');
-      return '<h3>' + g[0] + '<button type="button" data-ir="' + g[1] + '">Editar</button></h3><dl>' + filas + '</dl>';
-    }).join('');
-    document.querySelectorAll('[data-ir]').forEach(function (b) { b.onclick = function () { mostrar(+b.dataset.ir); }; });
+  // Situaciones: marcan el área y llevan al formulario con una pista de qué contar
+  document.querySelectorAll('[data-area]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = f.querySelector('[name=areas][value="' + b.dataset.area + '"]'); if (a) a.checked = true;
+      document.getElementById('pista-reto').textContent = b.dataset.pista;
+      mostrar(1); setTimeout(function () { reto.focus({ preventScroll: true }); }, 700);
+    });
+  });
+  // Barra del celular: visible entre la portada y el formulario, y después de él
+  var barra = document.querySelector('.dg-barra'), caja = document.getElementById('solicitud'), hero = document.querySelector('.dg-hero');
+  if (barra && 'IntersectionObserver' in window) {
+    var ve = new Map(), ob = new IntersectionObserver(function (l) { l.forEach(function (x) { ve.set(x.target, x.isIntersecting); }); barra.classList.toggle('si', !ve.get(caja) && !ve.get(hero) && !enviado); });
+    ob.observe(caja); ob.observe(hero);
   }
 
   // Envío a os.vorka.mx
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (actual !== TOTAL) return;
-    var d = datos();
-    if (!f.querySelector('[name=acepta]').checked) return falla('Necesitamos que aceptes el aviso de privacidad.');
-    d.acepta = true; d.origen = origen;
+    for (var n = 1; n <= TOTAL; n++) if (!valida(n)) { if (n !== actual) { var m = err.textContent; mostrar(n); falla(m); } return; }
+    var d = datos(); d.acepta = true; d.origen = origen;
     enviar.disabled = true; enviar.firstChild.textContent = 'Enviando… ';
     fetch(API + '/api/publico/vorka/diagnostico', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'No se pudo enviar.'); return j; }); })
       .then(function (j) {
         enviado = true; clearTimeout(t);
-        try { localStorage.removeItem(CLAVE); } catch (e) {}
+        borrar();
         document.getElementById('folio').textContent = j.folio;
         document.getElementById('exito-correo').textContent = d.correo;
         document.getElementById('exito-nombre').textContent = d.nombre.split(/\s+/)[0];
-        f.hidden = true; document.querySelector('.cabeza-ag').hidden = true;
+        f.hidden = true; document.querySelector('.cabeza-ag').hidden = true; if (barra) barra.classList.remove('si');
+        if (window.vorkaEvento) window.vorkaEvento('Lead', { content_name: 'Diagnóstico completo' });
         document.getElementById('exito').classList.add('si');
-        document.querySelector('.ag-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        irForm(); document.getElementById('exito').focus({ preventScroll: true });
       })
-      .catch(function (x) { falla(x.message === 'Failed to fetch' ? 'No pudimos conectar. Revisa tu internet e intenta de nuevo.' : x.message); enviar.disabled = false; enviar.firstChild.textContent = 'Enviar solicitud '; });
+      .catch(function (x) {
+        falla(x instanceof TypeError ? 'No pudimos conectar. Tus respuestas siguen aquí, revisa tu internet e intenta de nuevo.' : x.message);
+        enviar.disabled = false; enviar.firstChild.textContent = 'Pedir mi diagnóstico ';
+      });
   });
 
   contar(); mostrar(1, true);
@@ -323,133 +381,209 @@ JS = r'''<script>
 </script>
 '''
 
+# (situación, qué revisamos, área que se marca, pista para el campo del reto)
+SITUACIONES = [
+    ('Vendo, pero no logro crecer', 'Revisamos de dónde vienen tus clientes y qué conviene mover primero.', 'Estrategia y Dirección', 'Cuéntanos qué vendes, a quién y desde cuándo sientes que te estancaste.'),
+    ('Publico en redes y no me llegan clientes', 'Vemos qué comunica hoy tu marca y qué le falta para que te escriban.', 'Comunicación e Influencia', 'Cuéntanos en qué redes estás, qué publicas y cuántos clientes te llegan por ahí.'),
+    ('Todo depende de mí', 'Ubicamos qué puedes soltar y qué necesita tu equipo para resolverlo.', 'Liderazgo y Talento', 'Cuéntanos cuántas personas son y qué se detiene cuando tú no estás.'),
+    ('Llevo el control en libreta o en Excel', 'Vemos si te sirve una herramienta ya hecha o una app a la medida.', 'Estrategia y Dirección', 'Cuéntanos qué llevas a mano hoy y cuánto tiempo te quita.'),
+    ('Tengo una decisión importante enfrente', 'Ponemos en orden las opciones, los riesgos y lo que falta por saber.', 'Estrategia y Dirección', 'Cuéntanos qué tienes que decidir, para cuándo y quién más participa.'),
+    ('No sé por dónde empezar', 'Nos cuentas cómo está todo y te decimos qué atenderíamos primero.', 'Aún no lo sé', 'Cuéntanos a qué te dedicas y qué es lo que más te preocupa hoy.'),
+]
+LLEVAS = [('Lo que vemos en tu caso', 'Te decimos qué está funcionando, qué te está frenando y qué información falta.'),
+          ('Por dónde empezar', 'Lo que atenderíamos primero y en qué orden, para que avances aunque no trabajes con nosotros.'),
+          ('Cómo lo haríamos', 'Si podemos ayudarte, te explicamos el enfoque, el equipo y los tiempos.')]
+CASOS_DG = [('/img/portafolio/inmobiliaria.webp', '', '484 visitas', 'a las fichas del portal propio de una inmobiliaria de Monterrey en sus primeros 18 días.'),
+            ('/img/portafolio/brillo.webp', 'entero', '133 clientas', 'de una estética ya regresaron dos veces o más con su tarjeta de lealtad.'),
+            ('/img/portafolio/alimentos.webp', '', 'Un año', 'llevando el contenido de una empresa de alimentos que vende por pedido.')]
+SIGUE = [('Hoy', 'Recibes tu folio', 'Te llega a tu correo la confirmación de tu solicitud.'),
+         ('Máximo 2 días hábiles', 'Leemos tu caso', 'Lo revisa una persona del equipo y te responde, también si vemos que otra opción te conviene más.'),
+         ('El día que acordemos', 'Platicamos 20 minutos', 'Te llega la invitación a tu calendario, por videollamada o en persona.'),
+         ('Después', 'Tú decides', 'Si tiene sentido trabajar juntos, te mandamos una propuesta con alcance, tiempos e inversión.')]
+PREGUNTAS_DG = [
+    ('¿De verdad es gratis?', 'Sí. La sesión de 20 minutos no tiene costo y no te compromete a contratar nada.'),
+    ('¿Mi negocio es muy chico para pedirlo?', 'No. Lo piden desde proyectos que van empezando hasta empresas, gobiernos y organizaciones. Si te sirve más una herramienta sencilla que un proyecto completo, te lo decimos.'),
+    ('¿Qué necesito tener listo?', 'Nada especial. Con contarnos bien tu reto en la solicitud llegamos preparados. Si tienes ventas, redes o números a la mano, ayudan.'),
+    ('¿Puede ser en persona?', 'Sí, en Monterrey, CDMX, Guadalajara, Querétaro y Celaya, según disponibilidad. Por videollamada atendemos en todo México.'),
+    ('¿Por qué preguntan mi presupuesto?', 'Para recomendarte algo que puedas pagar. Es un rango aproximado y puedes responder que aún no lo tienes definido.'),
+    ('¿Quién ve lo que escribo?', 'Solo el equipo de Vorka que revisa tu solicitud. Usamos tus datos para responderte, como lo explica nuestro aviso de privacidad.'),
+    ('¿Cuánto cuesta trabajar con Vorka después?', 'Depende del alcance. Primero platicamos y después te mandamos una propuesta con la inversión clara, para que la revises con calma.'),
+]
+WA_DG = 'Hola Vorka, quiero pedir mi diagnóstico gratis de 20 minutos.'
+
+def mas(titulo, contenido):
+    return f'<details class="mas-ag"><summary>{titulo}</summary>{contenido}</details>'
+
 def pagina_agenda():
     tipos = ''.join(f'<label class="op"><input type="radio" name="tipo_org" value="{e(t)}"><span><b>{e(t)}</b><small>{e(d)}</small></span></label>' for t, d in TIPOS)
     areas = ''.join(f'<label class="op multi"><input type="checkbox" name="areas" value="{e(t)}"><span><b>{e(t)}</b><small>{e(d)}</small></span></label>' for t, _, d in AREAS)
     momentos = ''.join(f'<label class="op"><input type="radio" name="momento" value="{e(t)}"><span><b>{e(t)}</b></span></label>' for t, _ in MOMENTOS)
-    inc = [('Una lectura honesta', 'Qué vemos en tu caso, dicho con claridad.'), ('Prioridades claras', 'Por dónde empezar y en qué orden avanzar.'),
-           ('Cómo lo haríamos', 'Si podemos ayudarte, el enfoque, el equipo y los tiempos.'), ('Sin costo ni compromiso', '20 minutos, por videollamada o en persona.')]
-    inc_html = ''.join(f'<li>{ICONOS["check"]}<span><b>{t}</b>{d}</span></li>' for t, d in inc)
-    pasos_n = ['Tú', 'Organización', 'Tu reto', 'Decisión', 'Revisar']
-    marcas = ''.join(f'<button type="button" aria-label="Paso {i + 1}: {t}">{t}</button>' for i, t in enumerate(pasos_n))
-    cuerpo = f'''{nav()}
-<main id="contenido" class="agenda">
-  <aside class="ag-lado">
-    {v_metal('art', 'ga')}<div class="glow"></div><div class="grano"></div>
-    <div class="ag-pega">
-      <span class="etiqueta">Diagnóstico sin costo</span>
-      <h1 class="h1">Cuéntanos tu momento. <span class="metal">Te devolvemos un plan.</span></h1>
-      <p class="lead">Una sesión de 20 minutos con nuestro equipo para entender tu reto y decirte, con claridad, cómo lo resolveríamos.</p>
-      <ul class="ag-incluye">{inc_html}</ul>
-      <p class="ag-nota">Damos un número limitado de diagnósticos al mes. Con estas preguntas llegamos preparados a tu sesión; si otro equipo encaja mejor con tu caso, te lo decimos con la misma claridad. Te respondemos en máximo 2 días hábiles.</p>
+    pasos_n = ['Tu reto', 'Tu negocio', 'La sesión', 'Tus datos']
+    marcas = ''.join(f'<button type="button" aria-label="Paso {i + 1}, {t}">{t}</button>' for i, t in enumerate(pasos_n))
+    situaciones = ''.join(f'<button type="button" class="rv" style="--d:{(i % 3) * .05}s" data-area="{e(a)}" data-pista="{e(p)}"><b>{e(t)}</b><span>{e(d)}</span><small>Me pasa esto {FLECHA}</small></button>' for i, (t, d, a, p) in enumerate(SITUACIONES))
+    llevas = ''.join(f'<div class="rv" style="--d:{i * .06}s"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(LLEVAS))
+    casos = ''.join(f'<div class="rv" style="--d:{i * .06}s"><img class="{c}" src="{img_}" alt="" loading="lazy" decoding="async"><b>{e(t)}</b><p>{e(d)}</p></div>' for i, (img_, c, t, d) in enumerate(CASOS_DG))
+    sigue = ''.join(f'<li class="rv" style="--d:{i * .06}s"><small>{e(k)}</small><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (k, t, d) in enumerate(SIGUE))
+    faq = ''.join(f'<details class="rv"><summary>{e(q)}<i aria-hidden="true"></i></summary><p>{e(a)}</p></details>' for q, a in PREGUNTAS_DG)
+    cuerpo = f'''{nav(cta=('#solicitud', 'Pedir mi diagnóstico'))}
+<main id="contenido" class="agenda pf-mix">
+<section class="dg-hero">
+  <div class="marco dg-hero-in">
+    <div>
+      <div class="migas"><a href="/">Inicio</a><span>/</span><span>Diagnóstico gratis</span></div>
+      <h1 class="h1">En 20 minutos te decimos <span class="metal">por dónde empezar.</span></h1>
+      <p class="lead">Cuéntanos qué está frenando a tu negocio u organización. Lo revisamos contigo en un diagnóstico gratis y te decimos qué haríamos primero.</p>
+      <div class="botones"><a class="btn tinta" href="#solicitud" data-pedir>Pedir mi diagnóstico {FLECHA}</a><a class="btn blanco" href="{wa(WA_DG)}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+      <ul class="dg-datos"><li>{ICONOS['check']}Gratis y sin compromiso</li><li>{ICONOS['check']}En línea o en persona</li><li>{ICONOS['check']}Respuesta en 2 días hábiles</li></ul>
     </div>
-  </aside>
-  <section class="ag-form" aria-label="Solicitud de diagnóstico">
-    <div class="ag-caja">
+    <div class="dg-foto">
+      {img('sala-consejo', '(max-width: 960px) 100vw, 560px', alt='', carga='eager', prioridad=True)}
+      <div class="dg-sesion"><b>Así se va tu sesión</b><ul>
+        <li>{ICONOS['voz']}<span>Nos cuentas tu situación y te hacemos preguntas.</span></li>
+        <li>{ICONOS['lupa']}<span>Te decimos qué vemos y qué atenderíamos primero.</span></li>
+        <li>{ICONOS['ruta']}<span>Acordamos si hay un siguiente paso.</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pegada" aria-labelledby="t-sit">
+  <div class="marco">
+    <div class="cab rv"><h2 class="h2" id="t-sit">¿Te pasa <span class="metal">algo de esto?</span></h2><p class="lead">Elige la que más se parezca y empieza tu solicitud desde ahí.</p></div>
+    <div class="dg-sit">{situaciones}</div>
+  </div>
+</section>
+
+<section class="sec pegada" aria-labelledby="t-lleva">
+  <div class="marco">
+    <div class="cab rv"><h2 class="h2" id="t-lleva">Con qué <span class="metal">te quedas</span></h2></div>
+    <div class="dg-lleva">{llevas}</div>
+  </div>
+</section>
+
+<section class="sec suave" aria-labelledby="t-sol">
+  <div class="marco dg-pide">
+    <div class="cab"><h2 class="h2" id="t-sol">Pide tu <span class="metal">diagnóstico</span></h2>
+      <p class="lead">Son cuatro pasos. Tus respuestas nos sirven para llegar a la sesión con tu caso ya leído, y se guardan en este navegador por si sigues después.</p>
+      <p class="dg-wa">¿Prefieres contarnos por mensaje? <a href="{wa(WA_DG)}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p></div>
+    <div class="ag-form" id="solicitud">
       <div class="cabeza-ag">
         <div class="pasos-ag">{marcas}</div>
-        <div class="estado-ag"><span id="num-paso">Paso 1 de 5</span><span class="guardado" id="guardado">✓ Progreso guardado</span></div>
+        <div class="estado-ag"><span id="num-paso">Paso 1 de 4</span><span class="guardado" id="guardado">Guardado</span></div>
         <div class="retomar" id="retomar"><div><b>Tienes una solicitud a medias</b><span id="retomar-t"></span></div><button class="btn tinta" type="button" id="retomar-si">Continuar</button><button class="btn blanco" type="button" id="retomar-no">Empezar de nuevo</button></div>
       </div>
       <form id="ag" novalidate>
         <div class="trampa" aria-hidden="true"><label>No llenar <input name="empresa_web" tabindex="-1" autocomplete="off"></label></div>
 
-        <div class="paso-ag" data-paso="1">
-          <h2>Primero, <em>tú.</em></h2>
-          <p>Con quién vamos a platicar y cómo te contactamos.</p>
-          <div class="campos">
-            {campo('nombre', 'Nombre completo', req=True, auto='name')}
-            {campo('cargo', 'Cargo o rol', req=True, auto='organization-title', ayuda='Ej. Director general, socia fundadora, secretario.')}
-            {campo('correo', 'Correo', 'email', req=True, auto='email')}
-            {campo('whatsapp', 'WhatsApp', 'tel', req=True, auto='tel', extra=' inputmode="tel"')}
-            {campo('linkedin', 'LinkedIn (opcional)', 'url', ancho=True, ayuda='Nos ayuda a conocerte antes de la sesión.')}
-            {selecto('estado', 'Estado', ESTADOS, req=True)}
-            {campo('ciudad', 'Ciudad o municipio', auto='address-level2')}
-          </div>
+        <div class="paso-ag activo" data-paso="1">
+          <h2>¿Qué necesitas resolver?</h2>
+          {pregunta('¿En qué te podemos ayudar?', 'Elige una o varias.')}
+          <div class="tarjetas-op">{areas}</div>
+          {pregunta('Cuéntanos tu reto')}
+          {campo('reto', 'Qué pasa hoy y qué te gustaría lograr', 'textarea', extra=' maxlength="4000" aria-describedby="pista-reto cont-reto" aria-required="true"')}
+          <p class="contador" id="cont-reto"></p>
+          <p class="ayuda-reto" id="pista-reto" style="font-size:14.5px;color:var(--fg-2)">Por ejemplo, a qué te dedicas, qué se detuvo y desde cuándo.</p>
+          {mas('Agregar más contexto (opcional)', pregunta('¿Cuál se parece más a tu momento?', '', req=False) + f'<div class="tarjetas-op">{momentos}</div><div style="margin-top:18px">' + campo('intentado', '¿Qué has intentado hasta ahora?', 'textarea', extra=' maxlength="2000" style="min-height:100px"') + '</div>')}
         </div>
 
         <div class="paso-ag" data-paso="2">
-          <h2>Tu <em>organización.</em></h2>
-          <p>Empresa, institución, proyecto o marca: lo que quieres llevar al siguiente nivel.</p>
-          <div class="campos">
-            {campo('organizacion', 'Nombre de la organización', req=True, ancho=True, auto='organization')}
+          <h2>Tu negocio u organización</h2>
+          <div class="campos" style="margin-top:22px">
+            {campo('organizacion', 'Nombre del negocio, organización o proyecto', req=True, ancho=True, auto='organization')}
           </div>
           {pregunta('¿Qué tipo de organización es?')}
           <div class="tarjetas-op">{tipos}</div>
           {pregunta('¿Cuántas personas trabajan ahí?')}
           {chips('tamano', TAMANOS)}
           <div class="campos" style="margin-top:28px">
-            {selecto('sector', 'Sector', SECTORES)}
-            {selecto('antiguedad', 'Antigüedad', ANTIGUEDAD)}
-            {selecto('facturacion', 'Facturación anual aproximada', FACTURACION, ancho=True)}
-            {campo('sitio', 'Sitio web o redes (opcional)', ancho=True, ayuda='vorka.mx, @tuempresa, etc.')}
+            {campo('sitio', 'Página o redes (opcional)', ancho=True, ayuda='Para verlas antes de la sesión, por ejemplo @tunegocio.')}
+            {selecto('facturacion', 'Ventas al año, aproximado (opcional)', FACTURACION, ancho=True)}
           </div>
+          {mas('Agregar sector y antigüedad (opcional)', '<div class="campos">' + selecto('sector', 'Sector', SECTORES) + selecto('antiguedad', 'Antigüedad', ANTIGUEDAD) + '</div>')}
         </div>
 
         <div class="paso-ag" data-paso="3">
-          <h2>Tu <em>reto.</em></h2>
-          <p>Mientras más claro, mejor llegamos preparados. Nadie fuera de nuestro equipo verá esto.</p>
-          {pregunta('¿En qué te podemos ayudar?', 'Elige una o varias.')}
-          <div class="tarjetas-op">{areas}</div>
-          {pregunta('¿Cuál se parece más a tu momento?', '', req=False)}
-          <div class="tarjetas-op">{momentos}</div>
-          <div class="campos" style="margin-top:28px">
-            <div class="ancho">{campo('reto', '¿Qué necesitas resolver?', 'textarea', req=True, extra=' maxlength="4000"')}<div class="contador" id="cont-reto"></div></div>
-            {campo('intentado', '¿Qué has intentado hasta ahora? (opcional)', 'textarea', ancho=True, extra=' maxlength="2000" style="min-height:100px"')}
-          </div>
-        </div>
-
-        <div class="paso-ag" data-paso="4">
-          <h2>Decisión y <em>agenda.</em></h2>
-          <p>Para proponerte algo realista desde la primera conversación.</p>
+          <h2>Para preparar tu sesión</h2>
           {pregunta('¿Qué tan pronto necesitas avanzar?')}
           {chips('urgencia', URGENCIAS)}
           {pregunta('¿Quién toma la decisión de contratar?')}
           {chips('decisor', DECISORES)}
-          {pregunta('¿Qué inversión tienes contemplada?', 'Un rango aproximado, solo como referencia para proponerte algo a tu medida.')}
+          {pregunta('Si decidieras avanzar, ¿qué inversión tienes contemplada?', 'El diagnóstico es gratis. Esto nos ayuda a recomendarte algo a tu alcance.')}
           {chips('presupuesto', PRESUPUESTOS)}
-          {pregunta('¿Cómo prefieres la sesión?', '', req=False)}
+          {pregunta('¿Cómo prefieres la sesión?', 'Opcional', req=False)}
           {chips('modalidad', MODALIDADES)}
-          {pregunta('¿En qué horario?', '', req=False)}
+          {pregunta('¿En qué horario?', 'Opcional', req=False)}
           {chips('horario', HORARIOS)}
-          <div class="campos" style="margin-top:28px">{selecto('como_supo', '¿Cómo nos conociste?', COMO, ancho=True)}</div>
         </div>
 
-        <div class="paso-ag" data-paso="5">
-          <h2>Revisa y <em>envía.</em></h2>
-          <p>Confirma que todo esté bien. Puedes editar cualquier sección.</p>
-          <div class="revision" id="revision"></div>
-          <label class="casilla"><input type="checkbox" name="acepta" value="1"> <span>Acepto el <a href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a> y que Vorka México me contacte sobre esta solicitud.</span></label>
+        <div class="paso-ag" data-paso="4">
+          <h2>¿A quién le respondemos?</h2>
+          <div class="campos" style="margin-top:22px">
+            {campo('nombre', 'Nombre completo', req=True, ancho=True, auto='name')}
+            {campo('correo', 'Correo', 'email', req=True, auto='email')}
+            {campo('whatsapp', 'WhatsApp a 10 dígitos', 'tel', req=True, auto='tel', extra=' inputmode="tel"')}
+            {campo('cargo', 'Tu puesto (opcional)', auto='organization-title')}
+            {selecto('estado', 'Estado (opcional)', ESTADOS)}
+          </div>
+          {mas('Agregar ciudad, LinkedIn y cómo nos conociste (opcional)', '<div class="campos">' + campo('ciudad', 'Ciudad o municipio', auto='address-level2') + campo('linkedin', 'LinkedIn', 'url') + selecto('como_supo', '¿Cómo nos conociste?', COMO, ancho=True) + '</div>')}
+          <label class="casilla" style="margin-top:22px"><input type="checkbox" name="acepta" value="1"> <span>Acepto el <a href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a> y que Vorka México me contacte sobre esta solicitud.</span></label>
         </div>
 
         <div class="aviso-err" id="err" role="alert"></div>
         <div class="nav-ag">
-          <button type="button" class="atras" id="atras">← Anterior</button>
+          <button type="button" class="atras" id="atras">Anterior</button>
           <button type="button" class="btn tinta" id="sig">Continuar {FLECHA}</button>
-          <button type="submit" class="btn tinta" id="enviar" hidden>Enviar solicitud {FLECHA}</button>
+          <button type="submit" class="btn tinta" id="enviar" hidden>Pedir mi diagnóstico {FLECHA}</button>
         </div>
       </form>
 
-      <div class="exito" id="exito" role="status" aria-live="polite">
-        <div class="sello">{ICONOS['check']}</div>
-        <h2>Gracias, <span id="exito-nombre"></span>. <em>Ya estamos en ello.</em></h2>
+      <div class="exito" id="exito" role="status" aria-live="polite" tabindex="-1" style="outline:none">
+        <h2>Gracias, <span id="exito-nombre"></span>. Ya tenemos tu solicitud.</h2>
         <div class="folio">Folio <b id="folio"></b></div>
-        <p style="color:var(--tinta-2)">Te enviamos la confirmación a <b id="exito-correo"></b>. Guarda tu folio por si necesitas escribirnos.</p>
+        <p style="color:var(--tinta-2)">Te mandamos la confirmación a <b id="exito-correo"></b>. Si no la ves, revisa tu carpeta de spam.</p>
         <ol class="linea-t">
-          <li class="ya"><b>Solicitud recibida</b><span>Tu información llegó directo a nuestro equipo.</span></li>
-          <li><b>Revisión personal · máximo 2 días hábiles</b><span>Leemos tu caso con calma para ver cómo podemos aportarte.</span></li>
-          <li><b>Diagnóstico de 20 minutos</b><span>Si encaja, te llega la invitación a tu calendario con fecha y enlace.</span></li>
-          <li><b>Propuesta a la medida</b><span>Alcance, equipo, tiempos e inversión, en claro.</span></li>
+          <li class="ya"><b>Solicitud recibida</b><span>Ya está con nuestro equipo.</span></li>
+          <li><b>Revisión de tu caso</b><span>Te respondemos en máximo 2 días hábiles.</span></li>
+          <li><b>Diagnóstico de 20 minutos</b><span>Si vemos que podemos ayudarte, te llega la invitación a tu calendario.</span></li>
         </ol>
-        <div class="botones" style="margin-top:28px"><a class="btn tinta" href="/sparks/celaya/">Mientras tanto, lee Sparks {FLECHA}</a><a class="btn blanco" href="/">Volver al inicio</a></div>
+        <div class="botones" style="margin-top:12px"><a class="btn tinta" href="/portafolio/">Ver nuestro trabajo {FLECHA}</a><a class="btn blanco" href="/learn/">Guías gratis para tu negocio</a></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-casos">
+  <div class="marco">
+    <div class="cab rv"><h2 class="h2" id="t-casos">Lo que <span class="metal">logramos</span> con otros negocios</h2><p class="lead">Son clientes reales. No ponemos sus nombres para cuidar su privacidad.</p></div>
+    <div class="dg-casos">{casos}</div>
+    <div class="dg-mas"><a class="btn blanco" href="/portafolio/">Ver más casos {FLECHA}</a></div>
+  </div>
+</section>
+
+<section class="sec pegada" aria-labelledby="t-sigue">
+  <div class="marco">
+    <div class="cab rv"><h2 class="h2" id="t-sigue">Qué pasa <span class="metal">cuando lo pides</span></h2></div>
+    <ol class="dg-sigue">{sigue}</ol>
+    <div class="dg-quien rv"><img src="/img/equipo/brandon-oleynick-360.webp" alt="Brandon Oleynick" width="64" height="64" loading="lazy" decoding="async">
+      <p>Detrás de Vorka está Brandon Oleynick, fundador y CEO, con un equipo que trabaja en estrategia, comunicación, liderazgo y apps. <a href="/nosotros/">Conoce a Vorka</a></p></div>
+  </div>
+</section>
+
+<section class="sec pegada" aria-labelledby="t-faq">
+  <div class="marco">
+    <div class="cab centro rv"><h2 class="h2" id="t-faq">Preguntas <span class="metal">frecuentes</span></h2></div>
+    <div class="faq">{faq}</div>
+    <div class="botones" style="justify-content:center;margin-top:40px"><a class="btn tinta" href="#solicitud" data-pedir>Pedir mi diagnóstico {FLECHA}</a></div>
+  </div>
+</section>
 </main>
+<div class="dg-barra"><a class="btn tinta" href="#solicitud" data-pedir>Pedir mi diagnóstico {FLECHA}</a></div>
 {pie('empresas')}{JS}'''
-    ld = {"@context": "https://schema.org", "@type": "Service", "name": "Diagnóstico estratégico sin costo", "serviceType": "Consultoría",
-          "description": "Sesión de diagnóstico de 20 minutos por videollamada con Vorka México: nos cuentas tu reto y te devolvemos una lectura honesta y un plan.",
-          "url": SITIO + "/agenda/", "areaServed": {"@type": "Country", "name": "México"}, "provider": {"@type": "ProfessionalService", "name": "Vorka México", "url": SITIO + "/"},
-          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN"}}
-    CSS_LD = CSS + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
-    return cabeza('Agenda tu diagnóstico · Vorka México', 'Solicita una sesión de diagnóstico de 20 minutos sin costo con Vorka México. Cuéntanos tu reto y te devolvemos una lectura honesta y un plan.', '/agenda/', og='cdmx-noche', extra=CSS_LD) + cuerpo + '\n</body>\n</html>\n'
+    desc = 'Diagnóstico gratis de 20 minutos para tu negocio u organización. Nos cuentas tu reto y te decimos qué vemos y por dónde empezar. En línea o en persona.'
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": "Diagnóstico gratis para negocios y organizaciones", "serviceType": "Diagnóstico empresarial",
+           "description": desc, "url": SITIO + "/agenda/", "areaServed": {"@type": "Country", "name": "México"},
+           "provider": {"@type": "ProfessionalService", "@id": SITIO + "/#organizacion", "name": "Vorka México", "url": SITIO + "/"},
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN"}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in PREGUNTAS_DG]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"}, {"@type": "ListItem", "position": 2, "name": "Diagnóstico gratis", "item": SITIO + "/agenda/"}]}]
+    extra = CSS + ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
+    return cabeza('Diagnóstico gratis para tu negocio en 20 minutos · Vorka México', desc, '/agenda/', og='sala-consejo', extra=extra) + cuerpo + '\n</body>\n</html>\n'
