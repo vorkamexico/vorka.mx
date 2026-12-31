@@ -23,7 +23,7 @@ print('·', os.path.relpath(salida, os.path.join(AQUI, '..', '..')))
 
 # Videos explicativos: simulador/videos/<simulador>/*.json → src/simulador/videos.generado.js (solo lo que usa la app)
 import glob
-CARPETA_APP = {'paa': 'simulador-paa', 'unam': 'simulador-unam', 'ecoems': 'simulador-ecoems', 'prepa-ug': 'simulador-prepa-ug'}
+CARPETA_APP = {'paa': 'simulador-paa', 'unam': 'simulador-unam', 'ecoems': 'simulador-ecoems', 'prepa-ug': 'simulador-prepa-ug', 'piense-ii': 'simulador-piense-ii'}
 videos = {}
 for carpeta, app in CARPETA_APP.items():
     for ruta in sorted(glob.glob(os.path.join(AQUI, 'videos', carpeta, '*.json'))):

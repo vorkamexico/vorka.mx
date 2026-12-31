@@ -1,0 +1,149 @@
+{
+ "id": "piense-mat_numeros",
+ "tema": "mat_numeros",
+ "titulo": "Sube y baja lo mismo… ¿y queda igual?",
+ "superficie": "pizarra",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/mat_numeros.mp3",
+ "pasos": [
+  {
+   "escena": "Los tenis",
+   "voz": "Unos tenis cuestan mil pesos. Suben diez por ciento y luego bajan diez por ciento. ¿Quedan igual?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "$1,000",
+     "x": 80,
+     "y": 230,
+     "en": "mil pesos",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "+10 %",
+     "x": 80,
+     "y": 420,
+     "en": "Suben",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "−10 %",
+     "x": 420,
+     "y": 420,
+     "en": "bajan",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "¿igual?",
+     "x": 560,
+     "y": 230,
+     "en": "¿Quedan",
+     "color": "amarillo",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Suben",
+   "voz": "Primero suben cien. Ahora cuestan mil cien.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1,000 + 100",
+     "x": 80,
+     "y": 240,
+     "en": "suben cien",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "= $1,100",
+     "x": 80,
+     "y": 420,
+     "en": "mil cien",
+     "color": "verde",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.49
+  },
+  {
+   "escena": "Bajan",
+   "voz": "Pero el segundo diez por ciento es de mil cien. Bajan ciento diez. Quedan en novecientos noventa.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "10 % de 1,100 = 110",
+     "x": 80,
+     "y": 210,
+     "en": "es de mil cien",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "1,100 − 110",
+     "x": 80,
+     "y": 370,
+     "en": "Bajan",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "$990",
+     "x": 80,
+     "y": 545,
+     "en": "Quedan en",
+     "id": "r",
+     "color": "amarillo",
+     "tam": 120
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "noventa."
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.08
+  },
+  {
+   "escena": "¿De cuánto?",
+   "voz": "Un porcentaje siempre es de algo. Antes de calcular, pregunta de cuánto. Con las fracciones, igual.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "10 %… ¿de cuánto?",
+     "x": 80,
+     "y": 260,
+     "en": "es de algo",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "1/3… ¿de cuánto?",
+     "x": 80,
+     "y": 450,
+     "en": "las fracciones",
+     "color": "azul",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.32
+  }
+ ],
+ "duracion": 24.53
+}

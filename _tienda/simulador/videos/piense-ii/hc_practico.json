@@ -1,0 +1,166 @@
+{
+ "id": "piense-hc_practico",
+ "tema": "hc_practico",
+ "titulo": "La fila del cine",
+ "superficie": "pizarra",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/hc_practico.mp3",
+ "pasos": [
+  {
+   "escena": "Dibuja",
+   "voz": "Cuatro amigos en la fila del cine y pistas revueltas. No lo hagas de memoria: dibuja cuatro lugares.",
+   "acciones": [
+    {
+     "a": "caja",
+     "x": 60,
+     "y": 250,
+     "w": 195,
+     "h": 150,
+     "color": "amarillo",
+     "en": "dibuja"
+    },
+    {
+     "a": "caja",
+     "x": 285,
+     "y": 250,
+     "w": 195,
+     "h": 150,
+     "color": "amarillo",
+     "en": "dibuja"
+    },
+    {
+     "a": "caja",
+     "x": 510,
+     "y": 250,
+     "w": 195,
+     "h": 150,
+     "color": "amarillo",
+     "en": "dibuja"
+    },
+    {
+     "a": "caja",
+     "x": 735,
+     "y": 250,
+     "w": 195,
+     "h": 150,
+     "color": "amarillo",
+     "en": "dibuja"
+    },
+    {
+     "a": "escribe",
+     "texto": "1",
+     "x": 135,
+     "y": 480,
+     "en": "cuatro lugares",
+     "tam": 70
+    },
+    {
+     "a": "escribe",
+     "texto": "2",
+     "x": 360,
+     "y": 480,
+     "en": "cuatro lugares",
+     "tam": 70
+    },
+    {
+     "a": "escribe",
+     "texto": "3",
+     "x": 585,
+     "y": 480,
+     "en": "cuatro lugares",
+     "tam": 70
+    },
+    {
+     "a": "escribe",
+     "texto": "4",
+     "x": 810,
+     "y": 480,
+     "en": "cuatro lugares",
+     "tam": 70
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "La pista fija",
+   "voz": "Empieza por la pista fija: Memo es el segundo. Ya tienes de dónde agarrarte.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Memo",
+     "x": 300,
+     "y": 350,
+     "en": "Memo",
+     "color": "verde",
+     "tam": 80
+    }
+   ],
+   "inicio": 6.39
+  },
+  {
+   "escena": "La pareja",
+   "voz": "Luego la pareja: Sofi va justo detrás de Luz. Necesitan dos lugares juntos, y solo quedan el tres y el cuatro.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Luz + Sofi",
+     "x": 80,
+     "y": 180,
+     "en": "Sofi",
+     "color": "azul",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "Luz",
+     "x": 545,
+     "y": 350,
+     "en": "el tres",
+     "color": "azul",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "Sofi",
+     "x": 770,
+     "y": 350,
+     "en": "el cuatro",
+     "color": "azul",
+     "tam": 80
+    }
+   ],
+   "inicio": 12.15
+  },
+  {
+   "escena": "El que sobra",
+   "voz": "El que sobra, Iván, va primero. Ese es el orden: pista fija, parejas y al final los sueltos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Iván",
+     "x": 95,
+     "y": 350,
+     "en": "Iván",
+     "color": "amarillo",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "1 fija · 2 parejas · 3 sueltos",
+     "x": 80,
+     "y": 580,
+     "en": "pista fija",
+     "tam": 70
+    }
+   ],
+   "inicio": 20.36
+  }
+ ],
+ "duracion": 27.72
+}

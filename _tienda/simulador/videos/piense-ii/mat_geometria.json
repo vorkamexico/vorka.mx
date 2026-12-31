@@ -1,0 +1,179 @@
+{
+ "id": "piense-mat_geometria",
+ "tema": "mat_geometria",
+ "titulo": "Tres números y uno sobra",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/mat_geometria.mp3",
+ "pasos": [
+  {
+   "escena": "¿Cuál sobra?",
+   "voz": "Este triángulo trae tres números: seis, cinco y cuatro. Para el área solo sirven dos. ¿Cuál sobra?",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M90 500 L450 500 L270 170 Z",
+     "color": "blanco",
+     "en": "Este triángulo"
+    },
+    {
+     "a": "escribe",
+     "texto": "6",
+     "x": 250,
+     "y": 585,
+     "en": "seis",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "5",
+     "x": 390,
+     "y": 320,
+     "en": "cinco",
+     "tam": 84
+    },
+    {
+     "a": "trazo",
+     "d": "M270 170 V500",
+     "color": "azul",
+     "en": "y cuatro"
+    },
+    {
+     "a": "escribe",
+     "texto": "4",
+     "x": 205,
+     "y": 420,
+     "en": "cuatro",
+     "color": "azul",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "¿sobra?",
+     "x": 600,
+     "y": 330,
+     "en": "¿Cuál",
+     "color": "rojo",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "La altura",
+   "voz": "Busca la altura: la línea que cae derechita y hace esquina de noventa grados. Es el cuatro.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M270 465 H305 V500",
+     "color": "verde",
+     "en": "esquina"
+    },
+    {
+     "a": "escribe",
+     "texto": "90°",
+     "x": 600,
+     "y": 460,
+     "en": "noventa",
+     "color": "verde",
+     "tam": 84
+    }
+   ],
+   "inicio": 7.39
+  },
+  {
+   "escena": "La cuenta",
+   "voz": "El cinco es el lado inclinado. Sirve para el perímetro, no para el área. Seis por cuatro, entre dos: doce.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "5",
+     "x": 80,
+     "y": 210,
+     "en": "El cinco",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "solo perímetro",
+     "x": 260,
+     "y": 210,
+     "en": "el perímetro",
+     "tam": 84
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "no para el área"
+    },
+    {
+     "a": "escribe",
+     "texto": "6 × 4 ÷ 2",
+     "x": 80,
+     "y": 420,
+     "en": "Seis por",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "= 12",
+     "x": 560,
+     "y": 420,
+     "en": "entre dos",
+     "color": "verde",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.98
+  },
+  {
+   "escena": "En los conos, igual",
+   "voz": "En conos y pirámides pasa igual: usa la altura, no el lado inclinado. Y el resultado se divide entre tres.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M120 480 L280 160 L440 480 M120 480 A160 45 0 0 0 440 480 A160 45 0 0 0 120 480",
+     "color": "blanco",
+     "en": "conos"
+    },
+    {
+     "a": "trazo",
+     "d": "M280 160 V480",
+     "color": "azul",
+     "en": "la altura"
+    },
+    {
+     "a": "escribe",
+     "texto": "altura",
+     "x": 560,
+     "y": 280,
+     "en": "la altura",
+     "color": "azul",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "÷ 3",
+     "x": 560,
+     "y": 460,
+     "en": "entre tres",
+     "color": "verde",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 22.22
+  }
+ ],
+ "duracion": 29.39
+}

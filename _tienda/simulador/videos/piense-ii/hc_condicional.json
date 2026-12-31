@@ -1,0 +1,139 @@
+{
+ "id": "piense-hc_condicional",
+ "tema": "hc_condicional",
+ "titulo": "La flecha no tiene reversa",
+ "superficie": "plano",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/hc_condicional.mp3",
+ "pasos": [
+  {
+   "escena": "La cancha",
+   "voz": "Si llueve, la cancha se moja. Hoy la cancha está mojada. ¿Llovió?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "llueve → se moja",
+     "x": 80,
+     "y": 230,
+     "en": "Si llueve",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "está mojada…",
+     "x": 80,
+     "y": 390,
+     "en": "Hoy la cancha",
+     "color": "azul",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "¿llovió?",
+     "x": 80,
+     "y": 530,
+     "en": "está mojada. ¿Llovió",
+     "color": "amarillo",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "No hay reversa",
+   "voz": "No sabes. A lo mejor la regaron. La flecha va de lluvia a mojada, no de regreso.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "¿y si la regaron?",
+     "x": 80,
+     "y": 200,
+     "en": "A lo mejor",
+     "color": "azul",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "lluvia → mojada",
+     "x": 80,
+     "y": 370,
+     "en": "la regaron",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "mojada → lluvia",
+     "x": 80,
+     "y": 530,
+     "en": "lluvia a mojada",
+     "id": "x",
+     "color": "rojo",
+     "tam": 96
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "regreso."
+    }
+   ],
+   "limpia": true,
+   "inicio": 4.31
+  },
+  {
+   "escena": "Lo que sí",
+   "voz": "¿Qué sí puedes asegurar? Que si la cancha está seca, no llovió. Eso nunca falla.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "seca → no llovió",
+     "x": 80,
+     "y": 320,
+     "en": "está seca",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "palomita",
+     "x": 500,
+     "y": 480,
+     "en": "nunca falla"
+    }
+   ],
+   "limpia": true,
+   "inicio": 10.76
+  },
+  {
+   "escena": "«Algunos»",
+   "voz": "Y ojo con la palabra algunos. Si algunos alumnos cantan, no sabes si Leo canta o no.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "algunos cantan",
+     "x": 80,
+     "y": 240,
+     "en": "algunos alumnos",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "¿Leo? no se sabe",
+     "x": 80,
+     "y": 430,
+     "en": "no sabes",
+     "color": "amarillo",
+     "tam": 96
+    }
+   ],
+   "limpia": true,
+   "inicio": 16.45
+  }
+ ],
+ "duracion": 22.6
+}
