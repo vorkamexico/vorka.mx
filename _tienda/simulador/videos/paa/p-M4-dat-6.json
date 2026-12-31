@@ -1,0 +1,133 @@
+{
+ "id": "paa-p-M4-dat-6",
+ "reactivo": "M4-dat-6",
+ "tema": "datos",
+ "titulo": "Cuenta todos y quita los que no",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-M4-dat-6.mp3",
+ "pasos": [
+  {
+   "escena": "El atajo",
+   "voz": "Contar caso por caso es largo. Mejor cuenta todos los comités, y quita los que no sirven.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "todos",
+     "x": 80,
+     "y": 280,
+     "en": "cuenta todos",
+     "color": "azul",
+     "tam": 140
+    },
+    {
+     "a": "escribe",
+     "texto": "− los que no",
+     "x": 430,
+     "y": 280,
+     "en": "quita los",
+     "color": "rojo",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Todos",
+   "voz": "Son nueve personas y eliges tres. Nueve por ocho por siete, entre seis: ochenta y cuatro.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "9 × 8 × 7 = 504",
+     "x": 80,
+     "y": 230,
+     "en": "Nueve por",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "504 ÷ 6 = 84",
+     "x": 80,
+     "y": 440,
+     "en": "entre seis",
+     "color": "azul",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.47
+  },
+  {
+   "escena": "¿Por qué entre 6?",
+   "voz": "¿Por qué entre seis? Porque Ana, Beto y Caro se acomodan de seis formas, y es el mismo comité.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "ABC ACB BAC",
+     "x": 80,
+     "y": 220,
+     "en": "Ana, Beto",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "BCA CAB CBA",
+     "x": 80,
+     "y": 370,
+     "en": "se acomodan",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "= 1 comité",
+     "x": 80,
+     "y": 540,
+     "en": "y es el",
+     "color": "verde",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.35
+  },
+  {
+   "escena": "Los que no",
+   "voz": "Quita los de puras mujeres: diez. Y los de puros hombres: cuatro. Quedan setenta.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "84 − 10 − 4",
+     "x": 80,
+     "y": 240,
+     "en": "Quita los",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "= 70",
+     "x": 80,
+     "y": 450,
+     "en": "puros hombres",
+     "id": "r",
+     "color": "verde",
+     "tam": 160
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Quedan"
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.82
+  }
+ ],
+ "duracion": 24.69
+}

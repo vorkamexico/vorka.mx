@@ -1,0 +1,143 @@
+{
+ "id": "paa-p-R3-ort-3",
+ "reactivo": "R3-ort-3",
+ "tema": "ortografia",
+ "titulo": "Camión lleva acento. ¿Y camiones?",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R3-ort-3.mp3",
+ "pasos": [
+  {
+   "escena": "Camión, camiones",
+   "voz": "Camión lleva acento. Pero dilo en plural: camiones. La fuerza quedó en medio y termina en ese. Ya no lleva.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "camión",
+     "x": 70,
+     "y": 180,
+     "en": "Camión",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "ca · mio · nes",
+     "x": 70,
+     "y": 380,
+     "en": "camiones",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "sin acento",
+     "x": 70,
+     "y": 530,
+     "en": "Ya no lleva",
+     "color": "verde",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Jóvenes",
+   "voz": "Jóvenes es otro caso: la fuerza está en la antepenúltima sílaba. Esas siempre llevan acento.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "JÓ · ve · nes",
+     "x": 70,
+     "y": 230,
+     "en": "Jóvenes",
+     "id": "j",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "esdrújula: siempre",
+     "x": 70,
+     "y": 430,
+     "en": "siempre",
+     "color": "verde",
+     "tam": 96
+    }
+   ],
+   "limpia": true,
+   "inicio": 8.04
+  },
+  {
+   "escena": "Examen y guion",
+   "voz": "Examen termina en ene y suena fuerte en medio: sin acento. Y guion, desde dos mil diez, tampoco lleva.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "e · XA · men",
+     "x": 70,
+     "y": 200,
+     "en": "Examen",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "guión",
+     "x": 70,
+     "y": 420,
+     "en": "Y guion",
+     "id": "g",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "g",
+     "color": "rojo",
+     "en": "desde dos mil"
+    },
+    {
+     "a": "escribe",
+     "texto": "guion",
+     "x": 450,
+     "y": 420,
+     "en": "tampoco",
+     "color": "verde",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 14.95
+  },
+  {
+   "escena": "El atajo",
+   "voz": "En el examen no revises todo. Busca primero la palabra que te hace dudar y descarta con ella.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1. la que te hace dudar",
+     "x": 70,
+     "y": 220,
+     "en": "Busca primero",
+     "color": "amarillo",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "2. descarta",
+     "x": 70,
+     "y": 400,
+     "en": "descarta",
+     "color": "verde",
+     "tam": 84
+    }
+   ],
+   "limpia": true,
+   "inicio": 22.74
+  }
+ ],
+ "duracion": 28.68
+}

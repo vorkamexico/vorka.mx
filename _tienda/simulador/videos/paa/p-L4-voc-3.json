@@ -1,0 +1,133 @@
+{
+ "id": "paa-p-L4-voc-3",
+ "reactivo": "L4-voc-3",
+ "tema": "vocabulario",
+ "titulo": "«Está bien»… ¿eso fue un elogio?",
+ "superficie": "pizarra",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-L4-voc-3.mp3",
+ "pasos": [
+  {
+   "escena": "Tu dibujo",
+   "voz": "Enseñas tu dibujo y te dicen: está bien. ¿Te elogiaron o te criticaron? Ni tú sabes.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "«está bien»",
+     "x": 80,
+     "y": 250,
+     "en": "está bien",
+     "tam": 140
+    },
+    {
+     "a": "escribe",
+     "texto": "¿elogio o crítica?",
+     "x": 80,
+     "y": 460,
+     "en": "Te elogiaron",
+     "color": "amarillo",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Con medida",
+   "voz": "Eso es un elogio mesurado: con medida, sin entusiasmo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "mesurado",
+     "x": 80,
+     "y": 230,
+     "en": "elogio",
+     "id": "r",
+     "color": "verde",
+     "tam": 140
+    },
+    {
+     "a": "escribe",
+     "texto": "= con medida",
+     "x": 80,
+     "y": 440,
+     "en": "con medida",
+     "tam": 120
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "sin entusiasmo"
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.6
+  },
+  {
+   "escena": "La familia",
+   "voz": "Piensa en desmesurado: enorme, exagerado, sin medida. Mesurado es lo contrario.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "desmesurado: enorme",
+     "x": 80,
+     "y": 230,
+     "en": "desmesurado",
+     "color": "rojo",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "mesurado: moderado",
+     "x": 80,
+     "y": 440,
+     "en": "Mesurado",
+     "color": "verde",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.7
+  },
+  {
+   "escena": "¿Breve?",
+   "voz": "Breve engaña, porque está bien es corto. Pero un elogio también puede ser largo y mesurado. Mide el entusiasmo, no las palabras.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "breve",
+     "x": 80,
+     "y": 230,
+     "en": "Breve",
+     "id": "x",
+     "color": "rojo",
+     "tam": 130
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "Pero un"
+    },
+    {
+     "a": "escribe",
+     "texto": "mide el entusiasmo",
+     "x": 80,
+     "y": 440,
+     "en": "Mide el",
+     "color": "verde",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.74
+  }
+ ],
+ "duracion": 28.6
+}

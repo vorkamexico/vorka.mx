@@ -1,0 +1,207 @@
+{
+ "id": "piense-hc_matrices",
+ "tema": "hc_matrices",
+ "titulo": "El cuadro se lee dos veces",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/hc_matrices.mp3",
+ "pasos": [
+  {
+   "escena": "Por filas",
+   "voz": "Un cuadro con un hueco. Empieza por una fila completa: dos, cinco, ocho. Va de tres en tres.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M60 110 H600 V590 H60 Z M240 110 V590 M420 110 V590 M60 270 H600 M60 430 H600",
+     "color": "blanco",
+     "en": "Un cuadro"
+    },
+    {
+     "a": "escribe",
+     "texto": "?",
+     "x": 490,
+     "y": 545,
+     "en": "un hueco",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "2",
+     "x": 125,
+     "y": 225,
+     "en": "dos, cinco",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "5",
+     "x": 305,
+     "y": 225,
+     "en": "cinco, ocho",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "8",
+     "x": 485,
+     "y": 225,
+     "en": "ocho.",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "+3 →",
+     "x": 660,
+     "y": 225,
+     "en": "de tres en tres",
+     "color": "azul",
+     "tam": 84
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "¿Sirve abajo?",
+   "voz": "Revisa otra fila: siete, diez, trece. También. La regla sirve.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "7",
+     "x": 125,
+     "y": 385,
+     "en": "siete",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "10",
+     "x": 290,
+     "y": 385,
+     "en": "diez",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "13",
+     "x": 470,
+     "y": 385,
+     "en": "trece",
+     "tam": 100
+    },
+    {
+     "a": "palomita",
+     "x": 690,
+     "y": 360,
+     "en": "La regla"
+    }
+   ],
+   "inicio": 6.93
+  },
+  {
+   "escena": "El hueco",
+   "voz": "Doce, quince, y falta el dieciocho. Pero no contestes sin comprobar.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "12",
+     "x": 110,
+     "y": 545,
+     "en": "Doce",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "15",
+     "x": 290,
+     "y": 545,
+     "en": "quince",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "¿18?",
+     "x": 660,
+     "y": 545,
+     "en": "dieciocho",
+     "color": "amarillo",
+     "tam": 96
+    }
+   ],
+   "inicio": 12.86
+  },
+  {
+   "escena": "Por columnas",
+   "voz": "Baja por la columna: ocho, trece, dieciocho. De cinco en cinco. Las dos reglas llegan al mismo número. Ese es.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "8",
+     "x": 120,
+     "y": 180,
+     "en": "ocho",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "13",
+     "x": 105,
+     "y": 330,
+     "en": "trece",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "18",
+     "x": 105,
+     "y": 480,
+     "en": "dieciocho",
+     "id": "r",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "+5 ↓",
+     "x": 330,
+     "y": 260,
+     "en": "De cinco",
+     "color": "azul",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "filas y columnas",
+     "x": 330,
+     "y": 400,
+     "en": "Las dos reglas",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "= 18",
+     "x": 330,
+     "y": 540,
+     "en": "mismo número",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Ese es"
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.11
+  }
+ ],
+ "duracion": 26.36
+}

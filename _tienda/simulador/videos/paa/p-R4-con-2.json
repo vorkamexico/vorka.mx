@@ -1,0 +1,154 @@
+{
+ "id": "paa-p-R4-con-2",
+ "reactivo": "R4-con-2",
+ "tema": "concordancia",
+ "titulo": "Una de las que más… ¿qué?",
+ "superficie": "plano",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R4-con-2.mp3",
+ "pasos": [
+  {
+   "escena": "Un equipo",
+   "voz": "En el proyecto, varias personas trabajaron mucho. Mariana es una de ellas.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M130 210 A45 45 0 1 1 129.9 210 M85 370 Q130 240 175 370",
+     "color": "blanco",
+     "en": "varias personas"
+    },
+    {
+     "a": "trazo",
+     "d": "M280 210 A45 45 0 1 1 279.9 210 M235 370 Q280 240 325 370",
+     "color": "verde",
+     "en": "varias personas"
+    },
+    {
+     "a": "trazo",
+     "d": "M430 210 A45 45 0 1 1 429.9 210 M385 370 Q430 240 475 370",
+     "color": "blanco",
+     "en": "varias personas"
+    },
+    {
+     "a": "trazo",
+     "d": "M580 210 A45 45 0 1 1 579.9 210 M535 370 Q580 240 625 370",
+     "color": "blanco",
+     "en": "varias personas"
+    },
+    {
+     "a": "trazo",
+     "d": "M730 210 A45 45 0 1 1 729.9 210 M685 370 Q730 240 775 370",
+     "color": "blanco",
+     "en": "varias personas"
+    },
+    {
+     "a": "escribe",
+     "texto": "Mariana",
+     "x": 170,
+     "y": 480,
+     "en": "Mariana es",
+     "color": "verde",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "¿Quiénes?",
+   "voz": "Ahora la frase: una de las que más trabajaron. ¿Quiénes trabajaron? Las. Son varias.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "una de las que más…",
+     "x": 80,
+     "y": 230,
+     "en": "una de",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "las → trabajaron",
+     "x": 80,
+     "y": 430,
+     "en": "Quiénes",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.0
+  },
+  {
+   "escena": "Por qué engaña",
+   "voz": "El oído se va con una, y dice trabajó. Pero la palabra que está pegada a las, no a una.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "una → trabajó",
+     "x": 80,
+     "y": 230,
+     "en": "se va con",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "Pero la"
+    },
+    {
+     "a": "escribe",
+     "texto": "las que → plural",
+     "x": 80,
+     "y": 440,
+     "en": "está pegada",
+     "color": "verde",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.23
+  },
+  {
+   "escena": "Voltéala",
+   "voz": "Haz la prueba al revés: de las que más trabajaron, Mariana es una. Ahí el plural se oye clarito.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "De las que trabajaron,",
+     "x": 80,
+     "y": 230,
+     "en": "de las que",
+     "id": "r",
+     "color": "verde",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "Mariana es una.",
+     "x": 80,
+     "y": 390,
+     "en": "Mariana es",
+     "tam": 96
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "Ahí el"
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.26
+  }
+ ],
+ "duracion": 26.28
+}

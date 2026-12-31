@@ -1,0 +1,150 @@
+{
+ "id": "paa-p-L3-banquetas-5",
+ "reactivo": "L3-banquetas-5",
+ "tema": "evidencia",
+ "titulo": "¿Para uno o para todos?",
+ "superficie": "plano",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-L3-banquetas-5.mp3",
+ "pasos": [
+  {
+   "escena": "Una palabra",
+   "voz": "Antes de ver las citas, subraya una palabra de la pregunta: comunidad. Es nosotros, no yo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "comunidad",
+     "x": 80,
+     "y": 250,
+     "en": "una palabra",
+     "id": "c",
+     "color": "amarillo",
+     "tam": 150
+    },
+    {
+     "a": "subraya",
+     "sobre": "c",
+     "color": "amarillo",
+     "en": "comunidad"
+    },
+    {
+     "a": "escribe",
+     "texto": "nosotros, no yo",
+     "x": 80,
+     "y": 470,
+     "en": "Es nosotros",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "La que casi",
+   "voz": "La niña que va sola a la secundaria gana autonomía. Muy bueno, pero es para ella. Una persona.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "la niña va sola",
+     "x": 80,
+     "y": 230,
+     "en": "La niña",
+     "id": "x",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "= una persona",
+     "x": 80,
+     "y": 440,
+     "en": "es para",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "Una persona"
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.9
+  },
+  {
+   "escena": "La de todos",
+   "voz": "Más comercio, vecinos que se conocen, ojos atentos. Eso le pasa a toda la calle.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "más comercio",
+     "x": 80,
+     "y": 190,
+     "en": "Más comercio",
+     "color": "verde",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "vecinos",
+     "x": 80,
+     "y": 340,
+     "en": "vecinos",
+     "color": "verde",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "ojos atentos",
+     "x": 80,
+     "y": 490,
+     "en": "ojos",
+     "color": "verde",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "= todos",
+     "x": 640,
+     "y": 340,
+     "en": "Eso le",
+     "color": "amarillo",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 14.28
+  },
+  {
+   "escena": "El filtro",
+   "voz": "Si dos citas te gustan, regresa a la palabra que subrayaste. ¿Habla de uno, o de todos?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "¿uno o todos?",
+     "x": 80,
+     "y": 300,
+     "en": "regresa a",
+     "id": "r",
+     "color": "amarillo",
+     "tam": 140
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "Habla de"
+    }
+   ],
+   "limpia": true,
+   "inicio": 20.72
+  }
+ ],
+ "duracion": 26.91
+}

@@ -1,0 +1,147 @@
+{
+ "id": "paa-p-M4-ari-2",
+ "reactivo": "M4-ari-2",
+ "tema": "aritmetica",
+ "titulo": "Fíjate en lo que no cambia",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-M4-ari-2.mp3",
+ "pasos": [
+  {
+   "escena": "Lo que no cambia",
+   "voz": "Fíjate en lo que no es alcohol, porque eso no cambia. Ochenta por ciento de treinta: veinticuatro litros.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "80 % de 30",
+     "x": 80,
+     "y": 230,
+     "en": "eso no cambia",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "= 24 L",
+     "x": 80,
+     "y": 440,
+     "en": "de treinta",
+     "id": "r",
+     "color": "azul",
+     "tam": 140
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "azul",
+     "en": "veinticuatro"
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Al final",
+   "voz": "Al final quieres cuarenta por ciento de alcohol. Entonces esos veinticuatro litros son el sesenta por ciento.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "alcohol: 40 %",
+     "x": 80,
+     "y": 230,
+     "en": "quieres",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "24 L = 60 %",
+     "x": 80,
+     "y": 440,
+     "en": "Entonces",
+     "color": "azul",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.01
+  },
+  {
+   "escena": "El total",
+   "voz": "Si el sesenta es veinticuatro, el diez es cuatro y el cien es cuarenta. Ese es el total nuevo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "10 % = 4 L",
+     "x": 80,
+     "y": 230,
+     "en": "el diez",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "100 % = 40 L",
+     "x": 80,
+     "y": 440,
+     "en": "el cien",
+     "color": "verde",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 14.32
+  },
+  {
+   "escena": "La resta",
+   "voz": "Tenías treinta. Agregas diez. Si pusiste doce, olvidaste que al echarle alcohol también crece el total.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "40 − 30 =",
+     "x": 80,
+     "y": 230,
+     "en": "Tenías",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "10 L",
+     "x": 620,
+     "y": 230,
+     "en": "treinta.",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "diez"
+    },
+    {
+     "a": "escribe",
+     "texto": "12 L",
+     "x": 80,
+     "y": 460,
+     "en": "doce",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "olvidaste"
+    }
+   ],
+   "limpia": true,
+   "inicio": 21.2
+  }
+ ],
+ "duracion": 28.29
+}

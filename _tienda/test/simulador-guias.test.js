@@ -94,7 +94,7 @@ describe('Vorka Learn: guías de estudio', () => {
       expect(compra[0], ruta).toContain(`href="/${x.sim}/gratis/"`);
       expect(todo.indexOf('<aside class="ca-caja"')).toBeGreaterThan(todo.indexOf('<h2 id="s1">'));
       expect(todo.indexOf('<aside class="ca-caja"')).toBeLessThan(todo.indexOf('<h2 id="s2">'));
-      const html = todo.replace(CAJA, ''), main = principal(html);
+      const html = todo.replace(CAJA, '').replace(/ nonce="[^"]*"/g, ''), main = principal(html);   // el nonce es al azar y a veces trae «mxn»
       // Fuera de esa tarjeta, precios nuestros no (los montos del contenido sí: el costo de la cédula de la UG o un problema de porcentajes)
       const sinEjemplos = html.replace(/<div class="gu-ej">[\s\S]*?<\/details><\/div>/g, '');
       expect(sinEjemplos, ruta).not.toMatch(/MXN|Comprar|carrito|Gana puntos|data-app="tienda"|t-precio|t-barra|class="num"|\/tienda\/puntos|precio/i);

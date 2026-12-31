@@ -1,0 +1,132 @@
+{
+ "id": "piense-p-mat-18",
+ "reactivo": "P2-mat-18",
+ "tema": "mat_numeros",
+ "titulo": "¿Por qué no queda igual?",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-mat-18.mp3",
+ "pasos": [
+  {
+   "escena": "Ponle $100",
+   "voz": "Cuando no te den el precio, invéntalo. Ponle cien pesos y todo se vuelve fácil.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "precio = ¿?",
+     "x": 80,
+     "y": 240,
+     "en": "no te den",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "$100",
+     "x": 80,
+     "y": 440,
+     "en": "Ponle cien",
+     "color": "verde",
+     "tam": 160
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "La subida",
+   "voz": "Sube veinte por ciento: ciento veinte pesos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "100 + 20",
+     "x": 80,
+     "y": 240,
+     "en": "Sube",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "= $120",
+     "x": 80,
+     "y": 430,
+     "en": "ciento veinte",
+     "color": "azul",
+     "tam": 140
+    }
+   ],
+   "limpia": true,
+   "inicio": 4.99
+  },
+  {
+   "escena": "La bajada",
+   "voz": "Ahora baja veinte por ciento, pero de ciento veinte. Son veinticuatro pesos, no veinte. Quedan noventa y seis.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "20 % de 120 = 24",
+     "x": 80,
+     "y": 200,
+     "en": "pero de ciento",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "120 − 24 =",
+     "x": 80,
+     "y": 400,
+     "en": "Son veinticuatro",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "$96",
+     "x": 600,
+     "y": 400,
+     "en": "no veinte",
+     "id": "r",
+     "color": "verde",
+     "tam": 140
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "noventa y seis."
+    }
+   ],
+   "limpia": true,
+   "inicio": 8.48
+  },
+  {
+   "escena": "4 % menos",
+   "voz": "De cien a noventa y seis: cuatro por ciento menos. Bajaste más de lo que subiste.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "100 → 96",
+     "x": 80,
+     "y": 240,
+     "en": "De cien",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "4 % menos",
+     "x": 80,
+     "y": 450,
+     "en": "cuatro por ciento",
+     "color": "verde",
+     "tam": 140
+    }
+   ],
+   "limpia": true,
+   "inicio": 15.72
+  }
+ ],
+ "duracion": 21.24
+}

@@ -1,0 +1,135 @@
+{
+ "id": "paa-p-R2-con-4",
+ "reactivo": "R2-con-4",
+ "tema": "concordancia",
+ "titulo": "¿Le o les? Cuenta personas",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R2-con-4.mp3",
+ "pasos": [
+  {
+   "escena": "¿A cuántos?",
+   "voz": "¿A quién le explicaste la tarea? A mis compañeros. ¿Cuántos son? Varios.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "a mis compañeros",
+     "x": 80,
+     "y": 230,
+     "en": "A mis compañeros",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "= varios",
+     "x": 80,
+     "y": 430,
+     "en": "Cuántos",
+     "color": "azul",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Les",
+   "voz": "Si son varios, el pronombre también va en plural: les expliqué a mis compañeros.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "varios → les",
+     "x": 80,
+     "y": 230,
+     "en": "el pronombre",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "Les expliqué a mis…",
+     "x": 80,
+     "y": 440,
+     "en": "les expliqué",
+     "color": "verde",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 4.59
+  },
+  {
+   "escena": "El oído falla",
+   "voz": "Le expliqué a mis compañeros se oye en todos lados. Por eso engaña. En el examen cuenta como error.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Le expliqué a mis…",
+     "x": 80,
+     "y": 250,
+     "en": "Le expliqué",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "Por eso"
+    },
+    {
+     "a": "escribe",
+     "texto": "se oye, pero no",
+     "x": 80,
+     "y": 440,
+     "en": "En el examen",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 10.97
+  },
+  {
+   "escena": "Y si es uno",
+   "voz": "Y si es uno solo, cambia: le expliqué a mi compañero. Cuenta personas, no tareas.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "uno → le",
+     "x": 80,
+     "y": 200,
+     "en": "uno solo",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "varios → les",
+     "x": 80,
+     "y": 360,
+     "en": "le expliqué",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "cuenta personas",
+     "x": 80,
+     "y": 530,
+     "en": "Cuenta",
+     "color": "amarillo",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.06
+  }
+ ],
+ "duracion": 23.48
+}

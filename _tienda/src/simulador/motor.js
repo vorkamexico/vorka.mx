@@ -364,7 +364,7 @@ export function crearSimulador(c) {
         // Los borradores (sin voz o sin aprobar) solo salen en pruebas locales con VIDEOS_BORRADOR=1 y ?borradores=1
         const vs = (VIDEOS[APP] || []).filter(v => !v.borrador || (env.VIDEOS_BORRADOR === '1' && url.searchParams.get('borradores') === '1'));
         const conEstudio = tieneEstudio((await planDe(env, a.orden.email, { sinOfertas: true, compras: a.compras })).plan);
-        return json(conEstudio ? { videos: vs } : { bloqueado: true, videos: vs.map(v => ({ id: v.id, tema: v.tema, titulo: v.titulo, duracion: v.duracion })) },
+        return json(conEstudio ? { videos: vs } : { bloqueado: true, videos: vs.map(v => ({ id: v.id, tema: v.tema, titulo: v.titulo, duracion: v.duracion, ...(v.reactivo ? { reactivo: v.reactivo } : {}) })) },
           200, { 'cache-control': 'private, max-age=300' });
       }
       const e = await estudio.rutas(req, env, p, a, tieneEstudio((await planDe(env, a.orden.email, { sinOfertas: true, compras: a.compras })).plan));

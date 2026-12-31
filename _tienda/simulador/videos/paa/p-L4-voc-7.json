@@ -1,0 +1,169 @@
+{
+ "id": "paa-p-L4-voc-7",
+ "reactivo": "L4-voc-7",
+ "tema": "vocabulario",
+ "titulo": "El comentario que arruinó la cena",
+ "superficie": "libro",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-L4-voc-7.mp3",
+ "pasos": [
+  {
+   "escena": "La cena",
+   "voz": "Cena familiar. Alguien suelta un comentario. Parecía que no pasaba nada, y revive un pleito de hace años.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "un comentario",
+     "x": 80,
+     "y": 180,
+     "en": "un comentario",
+     "id": "c",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "parecía: nada",
+     "x": 80,
+     "y": 330,
+     "en": "Parecía",
+     "color": "azul",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "pasó: ¡pleito!",
+     "x": 80,
+     "y": 490,
+     "en": "un pleito",
+     "color": "rojo",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "La pista",
+   "voz": "Eso dice la oración: aunque parecía inocuo, reavivó una disputa. Aunque te avisa que pasó lo contrario.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Aunque",
+     "x": 70,
+     "y": 200,
+     "en": "aunque",
+     "id": "a",
+     "color": "verde",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "parecía inocuo,",
+     "x": 320,
+     "y": 200,
+     "en": "parecía inocuo",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "reavivó una disputa",
+     "x": 70,
+     "y": 340,
+     "en": "reavivó",
+     "tam": 90
+    },
+    {
+     "a": "subraya",
+     "sobre": "a",
+     "color": "amarillo",
+     "en": "te avisa"
+    },
+    {
+     "a": "escribe",
+     "texto": "= lo contrario",
+     "x": 70,
+     "y": 510,
+     "en": "lo contrario",
+     "color": "verde",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.81
+  },
+  {
+   "escena": "Dale la vuelta",
+   "voz": "¿Qué pasó? Daño. Entonces, ¿qué parecía? Que no haría daño. Eso es inocuo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "pasó: daño",
+     "x": 70,
+     "y": 180,
+     "en": "Daño",
+     "color": "rojo",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "parecía: sin daño",
+     "x": 70,
+     "y": 340,
+     "en": "Que no haría",
+     "color": "azul",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "inocuo",
+     "x": 70,
+     "y": 520,
+     "en": "Eso es",
+     "id": "r",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "inocuo."
+    }
+   ],
+   "limpia": true,
+   "inicio": 14.07
+  },
+  {
+   "escena": "Su falso gemelo",
+   "voz": "No lo confundas con inocente. Inocente habla de la intención. Inocuo, del efecto.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "inocente → intención",
+     "x": 70,
+     "y": 250,
+     "en": "Inocente habla",
+     "color": "rosa",
+     "tam": 92
+    },
+    {
+     "a": "escribe",
+     "texto": "inocuo → efecto",
+     "x": 70,
+     "y": 430,
+     "en": "Inocuo, del",
+     "color": "verde",
+     "tam": 92
+    }
+   ],
+   "limpia": true,
+   "inicio": 20.6
+  }
+ ],
+ "duracion": 26.36
+}

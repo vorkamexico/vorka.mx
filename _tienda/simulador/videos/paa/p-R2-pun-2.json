@@ -1,0 +1,166 @@
+{
+ "id": "paa-p-R2-pun-2",
+ "reactivo": "R2-pun-2",
+ "tema": "puntuacion",
+ "titulo": "Los dos puntos necesitan un anuncio",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R2-pun-2.mp3",
+ "pasos": [
+  {
+   "escena": "El presentador",
+   "voz": "Los dos puntos son como un presentador: primero anuncia, y luego sale la lista.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "anuncio",
+     "x": 80,
+     "y": 280,
+     "en": "primero",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": ":",
+     "x": 440,
+     "y": 280,
+     "en": "anuncia",
+     "color": "rojo",
+     "tam": 190
+    },
+    {
+     "a": "escribe",
+     "texto": "lista",
+     "x": 560,
+     "y": 280,
+     "en": "sale la",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Sí hay anuncio",
+   "voz": "Necesitas tres documentos. ¿Cuáles? Ahí sí: dos puntos, y la lista.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "tres documentos",
+     "x": 80,
+     "y": 230,
+     "en": "tres documentos",
+     "id": "a",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "subraya",
+     "sobre": "a",
+     "color": "amarillo",
+     "en": "Cuáles"
+    },
+    {
+     "a": "escribe",
+     "texto": ": acta, CURP…",
+     "x": 80,
+     "y": 430,
+     "en": "dos puntos",
+     "color": "verde",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.03
+  },
+  {
+   "escena": "Cortan el verbo",
+   "voz": "Pero necesitas, y luego dos puntos, no. Nadie anunció nada, y cortaste el verbo. Con la palabra son pasa igual.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Necesitas: acta…",
+     "x": 80,
+     "y": 230,
+     "en": "necesitas",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "Nadie"
+    },
+    {
+     "a": "escribe",
+     "texto": "Los documentos son:",
+     "x": 80,
+     "y": 440,
+     "en": "Con la palabra",
+     "id": "y",
+     "color": "rojo",
+     "tam": 100
+    },
+    {
+     "a": "tacha",
+     "sobre": "y",
+     "color": "rojo",
+     "en": "pasa igual"
+    }
+   ],
+   "limpia": true,
+   "inicio": 10.9
+  },
+  {
+   "escena": "Tapa la lista",
+   "voz": "Tapa la lista. Si lo de antes se entiende solo, van los dos puntos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Necesitas tres documentos.",
+     "x": 80,
+     "y": 230,
+     "en": "Si lo de",
+     "color": "verde",
+     "tam": 84
+    },
+    {
+     "a": "palomita",
+     "x": 905,
+     "y": 200,
+     "en": "se entiende"
+    },
+    {
+     "a": "escribe",
+     "texto": "Necesitas…",
+     "x": 80,
+     "y": 430,
+     "en": "van los",
+     "color": "rojo",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "¿qué?",
+     "x": 560,
+     "y": 430,
+     "en": "dos puntos",
+     "color": "rojo",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.36
+  }
+ ],
+ "duracion": 23.95
+}

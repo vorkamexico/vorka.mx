@@ -1557,7 +1557,9 @@
     if (r.tipo === 'multiple') cuerpo = cuerpoMultiple(r, st, orden);
     else if (r.tipo === 'clasificar') cuerpo = cuerpoClasificar(r, st, orden);
     else if (r.tipo === 'abierta' || r.tipo === 'numerica') {
-      cuerpo = '<form class="sim-abierta" id="f-abierta" autocomplete="off"><label for="resp">' + (r.palabras ? 'Escribe lo que va en el espacio' : r.expresion ? 'Escribe la expresión' : 'Tu respuesta') + '</label><div class="sim-abierta-f"><input id="resp" ' + (r.palabras ? 'inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="done"' : r.expresion ? 'inputmode="text" autocapitalize="off" spellcheck="false" maxlength="60" aria-describedby="resp-ayuda"' : 'inputmode="decimal" maxlength="14"') + ' ' + (st.fase === 'fin' ? 'disabled' : '') + ' value="' + esc(st.fase === 'r2' ? '' : (st.sel2 != null ? st.sel2 : st.sel1 != null ? st.sel1 : '')) + '">' + (r.unidad ? '<span class="sim-unidad">' + esc(r.unidad) + '</span>' : '') + '<button class="btn tinta" ' + (st.fase === 'fin' ? 'disabled' : '') + '>Confirmar</button></div>' +
+      cuerpo = '<form class="sim-abierta" id="f-abierta" autocomplete="off"><label for="resp">' + (r.palabras ? 'Escribe lo que va en el espacio' : r.expresion ? 'Escribe la expresión' : 'Tu respuesta') + '</label><div class="sim-abierta-f">' +
+        // El teclado numérico del iPhone no trae signo menos: va en TODAS las de número, para no delatar cuáles son negativas
+        (r.palabras || r.expresion || st.fase === 'fin' ? '' : '<button class="btn blanco sim-signo" id="resp-signo" type="button" aria-label="Cambiar signo, positivo o negativo">±</button>') + '<input id="resp" ' + (r.palabras ? 'inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="done"' : r.expresion ? 'inputmode="text" autocapitalize="off" spellcheck="false" maxlength="60" aria-describedby="resp-ayuda"' : 'inputmode="decimal" maxlength="14"') + ' ' + (st.fase === 'fin' ? 'disabled' : '') + ' value="' + esc(st.fase === 'r2' ? '' : (st.sel2 != null ? st.sel2 : st.sel1 != null ? st.sel1 : '')) + '">' + (r.unidad ? '<span class="sim-unidad">' + esc(r.unidad) + '</span>' : '') + '<button class="btn tinta" ' + (st.fase === 'fin' ? 'disabled' : '') + '>Confirmar</button></div>' +
         (r.expresion && st.fase !== 'fin' ? '<p class="sim-nota" id="resp-ayuda">Usa ^ para potencias (x^2) y * o nada para multiplicar: 3x, 2(x+1).</p>' : '') +
         (st.sel1 != null && st.fase !== 'r1' ? '<p class="sim-nota">Primer intento: <b>' + esc(st.sel1) + '</b>' + (st.sel2 != null ? ' · Segundo intento: <b>' + esc(st.sel2) + '</b>' : '') + '</p>' : '') + '</form>';
     } else {
@@ -1611,7 +1613,7 @@
       '<b>' + titulo + (ok1 && st.racha >= 3 ? ' <span class="sim-seguidas">' + st.racha + ' seguidas</span>' : '') + '</b>' + ritmoHTML(st) + '<p class="sim-correcta">Respuesta: <b>' + correcta + '</b>' + (parcial ? '<small>' + parcial + '</small>' : '') + '</p>' +
       (ok1 ? '' : (st.sel2 !== st.sel1 ? porqueHTML(r, st.sel2, orden) : '') + porqueHTML(r, st.sel1, orden, st.sel2 != null && st.sel2 !== st.sel1 ? 'antes' : '')) +
       '<details' + (ok1 ? '' : ' open') + '><summary>Solución paso a paso</summary><ol class="sim-pasos">' + r.pasos.map(function (p) { return '<li>' + letras(p, orden) + '</li>'; }).join('') + '</ol>' +
-      '<div class="sim-regla"><span>La regla</span><p>' + letras(r.regla, orden) + '</p></div></details>' + (ok1 ? '' : cajaVideos(r.tema, true)) + apunteHTML(r) + '</div></div>' +
+      '<div class="sim-regla"><span>La regla</span><p>' + letras(r.regla, orden) + '</p></div></details>' + (ok1 ? '' : cajaVideos(r.tema, true, r.id)) + apunteHTML(r) + '</div></div>' +
       '<div class="sim-acc"><button class="btn tinta" id="b-sig">' + (ultimo ? 'Terminar sección' : 'Siguiente') + ' ' + FL + '</button></div>';
   }
   // Tu tiempo en el reactivo contra el ritmo del simulacro (límite de la sección entre sus reactivos). Solo con cronómetro.
@@ -1730,6 +1732,11 @@
       responder(r, st, v.trim());
     };
     var inp = document.getElementById('resp'); if (inp) inp.oninput = function () { inp.setCustomValidity(''); };
+    var sg = document.getElementById('resp-signo');
+    if (sg) {
+      sg.onpointerdown = function (e) { e.preventDefault(); };   // no le quita el foco al campo: el teclado se queda abierto
+      sg.onclick = function () { inp.value = L.cambiarSigno(inp.value); inp.setCustomValidity(''); inp.focus(); };
+    }
     var sig = document.getElementById('b-sig');
     if (sig) sig.onclick = function () { var s = secActual(); s.idx++; if (s.idx >= s.items.length) { guardar(K_RUN, run); finSeccion(); } else { pregunta(); setTimeout(function () { guardar(K_RUN, run); }, 0); } };
     conectarApunte(r);
@@ -2152,6 +2159,7 @@
     return EST_CARGANDO;
   }
   function apunteDe(ref) { var a = (EST && EST.apuntes) || []; for (var i = 0; i < a.length; i++) if (a[i].ref === ref) return a[i]; return null; }
+  function seccionDeTema(id) { return B.temas[id] ? B.temas[id].seccion : ''; }
   function nombreTema(id) { return B.temas[id] ? B.temas[id].nombre : 'Tema'; }
   function listaY(n) { return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1]; }
   // "jueves 12 de noviembre"
@@ -2531,7 +2539,9 @@
     VID_CARGANDO = api('videos' + (/[?&]borradores=1/.test(location.search) ? '?borradores=1' : '')).then(function (d) { VID = d; return d; }, function () { VID = { videos: [] }; return VID; });
     return VID_CARGANDO;
   }
-  function videosDeTema(t) { return ((VID && VID.videos) || []).filter(function (v) { return v.tema === t; }); }
+  function videosDeTema(t) { return ((VID && VID.videos) || []).filter(function (v) { return v.tema === t && !v.reactivo; }); }
+  // Videos que resuelven una pregunta concreta: solo salen en su solución (en la pista o en la lista regalarían la respuesta)
+  function videosDePregunta(id) { return ((VID && VID.videos) || []).filter(function (v) { return v.reactivo === id; }); }
   function videoPorId(id) { var l = (VID && VID.videos) || []; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
   function videosVistos() { return leer(K_VISTOS_V) || {}; }
   function minSeg(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
@@ -2541,8 +2551,8 @@
     {
       var visto = videosVistos()[v.id];
       return '<button type="button" class="sim-vbtn' + (chico ? ' chico' : '') + (VID.bloqueado ? ' bloq' : '') + '" data-video="' + esc(v.id) + '">' +
-        '<span class="sim-vbtn-i" aria-hidden="true">' + (VID.bloqueado ? ICONO.candado : ICONO.play) + '</span>' +
-        '<span class="sim-vbtn-t"><b>' + (VID.bloqueado ? 'Video del tema' : 'Video: ' + esc(v.titulo)) + '</b><small>' + (VID.bloqueado ? 'Con el plan Completo · ' : '') + minSeg(v.duracion) + ' min' + (visto ? ' · ya lo viste' : '') + '</small></span></button>';
+        '<span class="sim-vbtn-i' + (VID.bloqueado ? '' : ' sv-s-' + superficieDe(v)) + '" aria-hidden="true">' + (VID.bloqueado ? ICONO.candado : ICONO.play) + '</span>' +
+        '<span class="sim-vbtn-t"><b>' + (VID.bloqueado ? (v.reactivo ? 'Esta pregunta, en video' : 'Video del tema') : (v.reactivo ? '' : 'Video: ') + esc(v.titulo)) + '</b><small>' + (VID.bloqueado ? 'Con el plan Completo · ' : '') + (v.reactivo && !VID.bloqueado ? 'Esta pregunta, en video · ' : '') + minSeg(v.duracion) + ' min' + (visto ? ' · ya lo viste' : '') + '</small></span></button>';
     }
   }
   function conectarBotonesVideo(raiz) {
@@ -2554,10 +2564,12 @@
     });
   }
   // Lugar para los botones de video de un tema; llenarVideos() los pinta cuando ya se sabe qué videos hay
-  function cajaVideos(t, chico) { return '<div class="sim-vcaja" data-tema="' + esc(t) + '"' + (chico ? ' data-chico="1"' : '') + '></div>'; }
+  function cajaVideos(t, chico, reactivo) { return '<div class="sim-vcaja" data-tema="' + esc(t) + '"' + (reactivo ? ' data-reactivo="' + esc(reactivo) + '"' : '') + (chico ? ' data-chico="1"' : '') + '></div>'; }
   function llenarVideos() {
     cargarVideos().then(function () {
-      app.querySelectorAll('.sim-vcaja').forEach(function (c) { c.innerHTML = botonesVideo(c.dataset.tema, c.dataset.chico === '1'); conectarBotonesVideo(c); });
+      app.querySelectorAll('.sim-vcaja').forEach(function (c) { var chico = c.dataset.chico === '1';
+        // Primero el video de esta pregunta; si no tiene, el del tema
+        c.innerHTML = videosDePregunta(c.dataset.reactivo || '-').map(function (v) { return botonVideo(v, chico); }).join('') || botonesVideo(c.dataset.tema, chico); conectarBotonesVideo(c); });
     });
   }
 
@@ -2565,11 +2577,29 @@
   // Cada paso trae acciones (escribe, flecha, circulo, subraya, tacha, caja, relleno, palomita, trazo). Cada acción empieza cuando la
   // voz dice su frase («en») y dura lo que tarda en trazarse. Todo es función del tiempo: pinta(t) deja el pizarrón exacto en
   // el segundo t, así que adelantar, regresar o pausar siempre se ve bien. Un plumón sigue la punta de lo que se está trazando.
-  var GIS = { blanco: '#F5F2E8', amarillo: '#FFD45C', azul: '#7CC8FF', verde: '#86E0A0', rojo: '#FF7A70', rosa: '#F7A8D8', tinta: '#14261F' };
+  // Dic 2026: no todos los videos se ven igual. Cada materia tiene sus propias superficies y se van alternando; cambian el
+  // fondo, los colores y la forma de marcar (subrayado, marcatexto o recuadro). La letra es la misma porque las medidas dependen de ella.
+  var SUPERFICIES = {
+    pizarra: { blanco: '#F5F2E8', amarillo: '#FFD45C', azul: '#7CC8FF', verde: '#86E0A0', rojo: '#FF7A70', rosa: '#F7A8D8', tinta: '#14261F' },
+    plano: { blanco: '#EAF3FF', amarillo: '#FFE07A', azul: '#8FE3FF', verde: '#9BF0C0', rojo: '#FF9C94', rosa: '#FFB8E4', tinta: '#0F2A4D', marca: 'recuadro' },
+    noche: { blanco: '#F6EFFB', amarillo: '#FFCF5A', azul: '#9CC4FF', verde: '#8DEBB4', rojo: '#FF8A8A', rosa: '#F3A6FF', tinta: '#23102F' },
+    cuadricula: { blanco: '#23303F', amarillo: '#9A5B00', azul: '#1F5FBF', verde: '#1E7A45', rojo: '#C62F2F', rosa: '#B02A86', tinta: '#FFFFFF', marca: 'recuadro' },
+    libro: { blanco: '#33261B', amarillo: '#8F5200', azul: '#23548F', verde: '#2C6E3C', rojo: '#B3321F', rosa: '#9C2F6E', tinta: '#FFFFFF', marca: 'marcatexto' },
+    raya: { blanco: '#1F2F6B', amarillo: '#8F5200', azul: '#0B6A8C', verde: '#1E7A45', rojo: '#CC2B2B', rosa: '#B02A86', tinta: '#FFFFFF' },
+    blanco: { blanco: '#22242A', amarillo: '#A65300', azul: '#1B62D1', verde: '#14803F', rojo: '#D22F2F', rosa: '#C2258F', tinta: '#FFFFFF', marca: 'marcatexto' }
+  };
+  var SUPERFICIE_DE = { matematicas: ['pizarra', 'cuadricula', 'plano'], lectura: ['libro', 'noche'], redaccion: ['raya', 'blanco'], ingles: ['noche', 'blanco', 'plano'] };
+  function superficieDe(v) {
+    if (SUPERFICIES[v.superficie]) return v.superficie;
+    var sec = seccionDeTema(v.tema), lista = SUPERFICIE_DE[sec] || Object.keys(SUPERFICIES);
+    var k = ((VID && VID.videos) || []).filter(function (x) { return seccionDeTema(x.tema) === sec && !x.reactivo; }).map(function (x) { return x.id; }).indexOf(v.id);
+    return lista[Math.max(0, k) % lista.length];
+  }
   var SVGNS = 'http://www.w3.org/2000/svg';
   function nodo(tag, at, padre) { var e = document.createElementNS(SVGNS, tag); for (var k in at) e.setAttribute(k, at[k]); if (padre) padre.appendChild(e); return e; }
   function azar(sem) { return function () { sem = (sem * 9301 + 49297) % 233280; return sem / 233280; }; }
   function crearPizarron(v, contenedor) {
+    var GIS = SUPERFICIES[superficieDe(v)], marca = GIS.marca;
     var svg = nodo('svg', { viewBox: '0 0 1000 620', class: 'sv-pz', 'aria-hidden': 'true' }, contenedor);
     var defs = nodo('defs', {}, svg);
     var pat = nodo('pattern', { id: 'sv-rayas', width: 14, height: 14, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
@@ -2623,9 +2653,16 @@
       if (a.a === 'circulo') {
         b = caja(x.refS); var cx = b.x + b.width / 2, cy = b.y + b.height / 2, rx = b.width / 2 + 26, ry = b.height / 2 + 18, pts = [];
         for (var k = 0; k <= 26; k++) { var ang = -0.5 + (Math.PI * 2 + 0.6) * k / 26, f = 1 + (r() - 0.5) * 0.06; pts.push((cx + Math.cos(ang) * rx * f).toFixed(1) + ' ' + (cy + Math.sin(ang) * ry * f).toFixed(1)); }
-        x.el = trazo('M' + pts.join(' L'), a.color);
+        x.el = marca === 'recuadro'
+          ? trazo('M' + (cx - rx) + ' ' + (cy - ry + 3) + ' L' + (cx + rx) + ' ' + (cy - ry) + ' L' + (cx + rx - 2) + ' ' + (cy + ry) + ' L' + (cx - rx + 2) + ' ' + (cy + ry - 2) + ' Z', a.color)
+          : trazo('M' + pts.join(' L'), a.color);
       } else if (a.a === 'subraya') {
         b = caja(x.refS); var y = b.y + b.height + 14;
+        if (marca === 'marcatexto') {   // pasa por encima de la palabra, como marcatexto
+          x.el = trazo('M' + (b.x - 6) + ' ' + (b.y + b.height * 0.56) + ' L' + (b.x + b.width + 8) + ' ' + (b.y + b.height * 0.5), a.color, Math.round(b.height * 0.8));
+          x.el.style.stroke = { verde: '#8FE3A6', azul: '#9CCBFF', rojo: '#FFB1A8', rosa: '#F9B4DE' }[a.color] || '#FFE066';
+          x.el.style.mixBlendMode = 'multiply'; x.el.setAttribute('stroke-linecap', 'butt');
+        } else
         x.el = trazo('M' + (b.x - 4) + ' ' + y + ' Q' + (b.x + b.width / 2) + ' ' + (y + 8) + ' ' + (b.x + b.width + 6) + ' ' + (y - 3), a.color);
       } else if (a.a === 'tacha') {
         b = caja(x.refS);
@@ -2712,8 +2749,8 @@
     caja.className = 'sim-video';
     caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true'); caja.setAttribute('aria-label', 'Video: ' + v.titulo);
     caja.innerHTML = '<div class="sv-panel" style="--sv:' + esc(SIM.color || '#6B2A85') + '">' +
-      '<header class="sv-cab"><div><span class="sv-cab-e">Video del tema · ' + esc(nombreTema(v.tema)) + '</span><b>' + esc(v.titulo) + '</b></div><button type="button" class="sv-x" id="sv-x" aria-label="Cerrar video">✕</button></header>' +
-      '<div class="sv-escenario"><div class="sv-pizarra" id="sv-pizarra"></div><span class="sv-escena-n" id="sv-escena-n"></span>' +
+      '<header class="sv-cab"><div><span class="sv-cab-e">' + (v.reactivo ? 'Esta pregunta' : 'Video del tema') + ' · ' + esc(nombreTema(v.tema)) + '</span><b>' + esc(v.titulo) + '</b></div><button type="button" class="sv-x" id="sv-x" aria-label="Cerrar video">✕</button></header>' +
+      '<div class="sv-escenario sv-s-' + superficieDe(v) + '"><div class="sv-pizarra" id="sv-pizarra"></div><span class="sv-escena-n" id="sv-escena-n"></span>' +
         '<div class="sv-cuenta" id="sv-reloj" hidden><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="sv-reloj-a" cx="22" cy="22" r="19"/></svg><b id="sv-reloj-n"></b><span>Resuélvelo</span></div>' +
         '<button type="button" class="sv-play-g" id="sv-play-g" aria-label="Reproducir">' + ICONO.play + '</button><button type="button" class="sv-saltar" id="sv-saltar" hidden>Ver la respuesta</button></div>' +
       '<p class="sv-sub" id="sv-sub"></p>' +
@@ -2814,13 +2851,13 @@
   function pantallaVideos() {
     detenerReloj(); pintarBarra();
     if (!VID) { h('<div class="sim-cargando"><span class="sim-giro" aria-hidden="true"></span>Cargando los videos…</div>'); cargarVideos().then(pantallaVideos); return; }
-    var grupos = L.temasPorSeccion(B, {}), vistos = videosVistos(), total = VID.videos.length, n = VID.videos.filter(function (v) { return vistos[v.id]; }).length;
+    var grupos = L.temasPorSeccion(B, {}), vistos = videosVistos(), deTema = VID.videos.filter(function (v) { return !v.reactivo; }), total = deTema.length, n = deTema.filter(function (v) { return vistos[v.id]; }).length;
     var listas = grupos.map(function (g) {
-      var vs = VID.videos.filter(function (v) { return g.temas.some(function (t) { return t.id === v.tema; }); });
+      var vs = deTema.filter(function (v) { return g.temas.some(function (t) { return t.id === v.tema; }); });
       return vs.length ? '<section class="sim-vsec"><h2 class="sim-h3">' + esc(g.nombre) + '</h2><div class="sim-vlista">' + vs.map(function (v) { return botonVideo(v); }).join('') + '</div></section>' : '';
     }).join('');
     h('<section class="sim-intro sim-videos"><span class="sim-paso">Plan Completo</span><h1>Videos de los temas</h1>' +
-      '<p class="sim-lead">Explicaciones paso a paso, con voz y subtítulos, de 2 a 3 minutos. También te aparecen junto a la pregunta cuando fallas un tema.</p>' +
+      '<p class="sim-lead">Explicaciones paso a paso, con voz y subtítulos, ' + (deTema.every(function (v) { return v.duracion < 60; }) ? 'de menos de un minuto' : 'de 2 a 3 minutos') + '. También te aparecen junto a la pregunta cuando fallas un tema.</p>' +
       (total ? '<p class="sim-nota">' + n + ' de ' + total + ' vistos.</p>' + listas : '<p class="sim-nota">Muy pronto: estamos terminando los videos de este simulador.</p>') +
       '<div class="botones"><button class="btn blanco" id="b-inicio" type="button">Volver al inicio</button></div></section>');
     document.getElementById('b-inicio').onclick = inicio;

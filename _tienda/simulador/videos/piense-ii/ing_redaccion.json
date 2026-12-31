@@ -1,0 +1,159 @@
+{
+ "id": "piense-ing_redaccion",
+ "tema": "ing_redaccion",
+ "titulo": "La coma que no aguanta sola",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/ing_redaccion.mp3",
+ "pasos": [
+  {
+   "escena": "¿Qué tiene de malo?",
+   "voz": "I like tacos, I eat them every Friday. ¿Qué tiene de malo?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "I like tacos,",
+     "x": 80,
+     "y": 230,
+     "en": "I like",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "I eat them every Friday.",
+     "x": 80,
+     "y": 390,
+     "en": "I eat",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "¿?",
+     "x": 760,
+     "y": 230,
+     "en": "¿Qué",
+     "color": "rojo",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Son dos",
+   "voz": "Que son dos oraciones completas. Una coma sola no puede unirlas.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "oración",
+     "x": 80,
+     "y": 260,
+     "en": "dos oraciones",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "oración",
+     "x": 620,
+     "y": 260,
+     "en": "completas",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": ",",
+     "x": 480,
+     "y": 260,
+     "en": "Una coma",
+     "id": "c",
+     "color": "rojo",
+     "tam": 170
+    },
+    {
+     "a": "tacha",
+     "sobre": "c",
+     "color": "rojo",
+     "en": "no puede"
+    }
+   ],
+   "limpia": true,
+   "inicio": 4.15
+  },
+  {
+   "escena": "Tres arreglos",
+   "voz": "Tienes tres arreglos: un punto, un punto y coma, o una coma con and.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "tacos.  I eat…",
+     "x": 80,
+     "y": 200,
+     "en": "un punto,",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "tacos;  I eat…",
+     "x": 80,
+     "y": 360,
+     "en": "punto y coma",
+     "color": "azul",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "tacos, and I eat…",
+     "x": 80,
+     "y": 520,
+     "en": "punto y coma, o",
+     "color": "verde",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 8.47
+  },
+  {
+   "escena": "Escoge la palabra",
+   "voz": "También sirven but y so. And suma, but contrasta, so da el resultado.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "and → suma",
+     "x": 80,
+     "y": 200,
+     "en": "And suma",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "but → contrasta",
+     "x": 80,
+     "y": 360,
+     "en": "but contrasta",
+     "color": "rosa",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "so → resultado",
+     "x": 80,
+     "y": 520,
+     "en": "so da",
+     "color": "verde",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.89
+  }
+ ],
+ "duracion": 20.27
+}

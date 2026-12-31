@@ -1,0 +1,187 @@
+{
+ "id": "paa-p-M4-ari-12",
+ "reactivo": "M4-ari-12",
+ "tema": "aritmetica",
+ "titulo": "Múltiplos de 4 o de 6: prueba en chiquito",
+ "superficie": "plano",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-M4-ari-12.mp3",
+ "pasos": [
+  {
+   "escena": "En chiquito",
+   "voz": "Antes de contar hasta doscientos, prueba en chiquito: del uno al doce.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1 al 200",
+     "x": 70,
+     "y": 200,
+     "en": "doscientos",
+     "id": "g",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "g",
+     "color": "rojo",
+     "en": "prueba"
+    },
+    {
+     "a": "escribe",
+     "texto": "1 al 12",
+     "x": 70,
+     "y": 430,
+     "en": "del uno al doce",
+     "color": "verde",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "El repetido",
+   "voz": "De cuatro: cuatro, ocho, doce. De seis: seis, doce. ¿Lo viste? El doce salió dos veces.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "de 4:  4  8",
+     "x": 70,
+     "y": 200,
+     "en": "De cuatro",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "12",
+     "x": 510,
+     "y": 200,
+     "en": "doce",
+     "id": "a",
+     "color": "amarillo",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "de 6:  6",
+     "x": 70,
+     "y": 410,
+     "en": "De seis",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "12",
+     "x": 510,
+     "y": 410,
+     "en": "seis, doce",
+     "id": "b",
+     "color": "amarillo",
+     "tam": 110
+    },
+    {
+     "a": "circulo",
+     "sobre": "a",
+     "color": "rosa",
+     "en": "El doce"
+    },
+    {
+     "a": "circulo",
+     "sobre": "b",
+     "color": "rosa",
+     "en": "dos veces"
+    }
+   ],
+   "limpia": true,
+   "inicio": 4.14
+  },
+  {
+   "escena": "La cuenta",
+   "voz": "Tres más dos, cinco. Menos el repetido, cuatro. Esa es toda la idea.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "3 + 2 − 1 = 4",
+     "x": 90,
+     "y": 320,
+     "en": "Tres más dos",
+     "tam": 140
+    }
+   ],
+   "limpia": true,
+   "inicio": 14.03
+  },
+  {
+   "escena": "Ahora en grande",
+   "voz": "Ahora en grande. Doscientos entre cuatro, cincuenta. Entre seis, treinta y tres. Los repetidos van de doce en doce: dieciséis.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "200 ÷ 4 → 50",
+     "x": 70,
+     "y": 170,
+     "en": "entre cuatro",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "200 ÷ 6 → 33",
+     "x": 70,
+     "y": 330,
+     "en": "Entre seis",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "200 ÷ 12 → 16",
+     "x": 70,
+     "y": 490,
+     "en": "de doce en doce",
+     "color": "rosa",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.79
+  },
+  {
+   "escena": "El resultado",
+   "voz": "Cincuenta más treinta y tres, menos dieciséis. Sesenta y siete.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "50 + 33 − 16",
+     "x": 90,
+     "y": 230,
+     "en": "Cincuenta",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "= 67",
+     "x": 90,
+     "y": 450,
+     "en": "dieciséis.",
+     "id": "r",
+     "color": "verde",
+     "tam": 170
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Sesenta y siete"
+    }
+   ],
+   "limpia": true,
+   "inicio": 28.38
+  }
+ ],
+ "duracion": 33.31
+}

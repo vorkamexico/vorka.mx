@@ -1,0 +1,158 @@
+{
+ "id": "paa-p-R3-con-3",
+ "reactivo": "R3-con-3",
+ "tema": "concordancia",
+ "titulo": "Hermano y hermana, falda y pantalón",
+ "superficie": "pizarra",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R3-con-3.mp3",
+ "pasos": [
+  {
+   "escena": "¿De quién es?",
+   "voz": "Falda, femenino. Pantalón, masculino. Y un solo color para los dos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "falda (f)",
+     "x": 80,
+     "y": 230,
+     "en": "Falda",
+     "color": "rosa",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "pantalón (m)",
+     "x": 80,
+     "y": 400,
+     "en": "Pantalón",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "+ un color",
+     "x": 80,
+     "y": 560,
+     "en": "un solo",
+     "color": "amarillo",
+     "tam": 96
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Negro",
+   "voz": "Si pones negro, se lo queda el pantalón, y la falda se queda sin color.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "negro → pantalón",
+     "x": 80,
+     "y": 230,
+     "en": "Si pones",
+     "id": "x",
+     "color": "rojo",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "¿y la falda?",
+     "x": 80,
+     "y": 440,
+     "en": "y la falda",
+     "color": "rosa",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "sin color"
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.45
+  },
+  {
+   "escena": "Negras",
+   "voz": "Negras ya va en plural, pero deja al pantalón en femenino. Tampoco.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "negras",
+     "x": 80,
+     "y": 230,
+     "en": "Negras",
+     "id": "x",
+     "color": "rojo",
+     "tam": 140
+    },
+    {
+     "a": "escribe",
+     "texto": "¿pantalón negras?",
+     "x": 80,
+     "y": 440,
+     "en": "deja al",
+     "tam": 104
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "Tampoco"
+    }
+   ],
+   "limpia": true,
+   "inicio": 10.35
+  },
+  {
+   "escena": "Como hermanos",
+   "voz": "¿Cómo dices hermano y hermana juntos? Hermanos. Aquí igual: negros.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "hermano + hermana",
+     "x": 80,
+     "y": 200,
+     "en": "hermano y",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "= hermanos",
+     "x": 80,
+     "y": 350,
+     "en": "Hermanos",
+     "color": "azul",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "negros",
+     "x": 80,
+     "y": 530,
+     "en": "Aquí igual",
+     "id": "r",
+     "color": "verde",
+     "tam": 140
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "negros"
+    }
+   ],
+   "limpia": true,
+   "inicio": 15.26
+  }
+ ],
+ "duracion": 21.24
+}

@@ -1,0 +1,154 @@
+{
+ "id": "piense-mat_algebra",
+ "tema": "mat_algebra",
+ "titulo": "Gallinas, conejos y 28 patas",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/mat_algebra.mp3",
+ "pasos": [
+  {
+   "escena": "El corral",
+   "voz": "En un corral hay diez animales, entre gallinas y conejos. Cuentas veintiocho patas. ¿Cuántos conejos hay?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "10 animales",
+     "x": 80,
+     "y": 220,
+     "en": "diez animales",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "28 patas",
+     "x": 80,
+     "y": 380,
+     "en": "veintiocho",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "¿conejos?",
+     "x": 80,
+     "y": 540,
+     "en": "¿Cuántos",
+     "color": "rojo",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Imagina",
+   "voz": "Imagina que todos son gallinas. Serían veinte patas. Te faltan ocho.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "10 × 2 = 20",
+     "x": 80,
+     "y": 240,
+     "en": "todos son gallinas",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "28 − 20 = 8",
+     "x": 80,
+     "y": 430,
+     "en": "Te faltan",
+     "color": "rojo",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.26
+  },
+  {
+   "escena": "Cambia una",
+   "voz": "Cada conejo trae dos patas más. Ocho entre dos, cuatro conejos. Y seis gallinas.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "8 ÷ 2 =",
+     "x": 80,
+     "y": 240,
+     "en": "Ocho entre",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "4 conejos",
+     "x": 430,
+     "y": 240,
+     "en": "cuatro conejos",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "6 gallinas",
+     "x": 430,
+     "y": 420,
+     "en": "seis gallinas",
+     "color": "azul",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.05
+  },
+  {
+   "escena": "Con ecuaciones",
+   "voz": "Con ecuaciones es lo mismo: equis más ye, diez. Cuatro equis más dos ye, veintiocho. Y comprueba en las dos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "x + y = 10",
+     "x": 80,
+     "y": 200,
+     "en": "equis más ye",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "4x + 2y = 28",
+     "x": 80,
+     "y": 370,
+     "en": "Cuatro equis",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "x = 4, y = 6",
+     "x": 80,
+     "y": 540,
+     "en": "dos ye",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "palomita",
+     "x": 660,
+     "y": 170,
+     "en": "comprueba"
+    },
+    {
+     "a": "palomita",
+     "x": 660,
+     "y": 340,
+     "en": "en las dos"
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.59
+  }
+ ],
+ "duracion": 27.56
+}

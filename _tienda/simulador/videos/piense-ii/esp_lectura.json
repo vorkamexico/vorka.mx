@@ -1,0 +1,165 @@
+{
+ "id": "piense-esp_lectura",
+ "tema": "esp_lectura",
+ "titulo": "Pon el dedo en la línea",
+ "superficie": "noche",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/esp_lectura.mp3",
+ "pasos": [
+  {
+   "escena": "El boleto",
+   "voz": "Nora guardó el boleto roto. Era lo único que le quedaba de su abuelo. ¿Por qué lo guardó?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Nora guardó el boleto roto.",
+     "x": 70,
+     "y": 200,
+     "en": "Nora guardó",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "Era lo único que le",
+     "x": 70,
+     "y": 320,
+     "en": "Era lo único",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "quedaba de su abuelo.",
+     "x": 70,
+     "y": 420,
+     "en": "quedaba",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "¿por qué?",
+     "x": 70,
+     "y": 560,
+     "en": "¿Por qué",
+     "color": "amarillo",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "La que suena bien",
+   "voz": "Porque pensaba usarlo. Suena lógico, pero el texto no lo dice por ningún lado.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "«pensaba usarlo»",
+     "x": 80,
+     "y": 260,
+     "en": "pensaba",
+     "id": "x",
+     "color": "rojo",
+     "tam": 104
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "Suena lógico"
+    },
+    {
+     "a": "escribe",
+     "texto": "¿dónde lo dice?",
+     "x": 80,
+     "y": 450,
+     "en": "el texto no",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.74
+  },
+  {
+   "escena": "La prueba",
+   "voz": "Pon el dedo en la frase que lo demuestra: lo único que le quedaba. Lo guardó por el recuerdo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "«lo único que",
+     "x": 80,
+     "y": 200,
+     "en": "lo único",
+     "color": "amarillo",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "le quedaba»",
+     "x": 80,
+     "y": 320,
+     "en": "le quedaba",
+     "color": "amarillo",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "→ por el recuerdo",
+     "x": 80,
+     "y": 500,
+     "en": "Lo guardó por",
+     "color": "verde",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.51
+  },
+  {
+   "escena": "Regla del dedo",
+   "voz": "Si no puedes señalar la línea, estás adivinando. Y si hay que concluir, une dos partes del texto, no tu opinión.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "¿en qué línea?",
+     "x": 80,
+     "y": 220,
+     "en": "señalar la línea",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "parte 1 + parte 2",
+     "x": 80,
+     "y": 390,
+     "en": "une dos partes",
+     "color": "verde",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "tu opinión",
+     "x": 80,
+     "y": 540,
+     "en": "partes del texto",
+     "id": "x",
+     "color": "rojo",
+     "tam": 90
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "tu opinión."
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.8
+  }
+ ],
+ "duracion": 25.16
+}

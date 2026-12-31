@@ -1,0 +1,181 @@
+{
+ "id": "piense-ing_lectura",
+ "tema": "ing_lectura",
+ "titulo": "Busca el «please»",
+ "superficie": "libro",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/ing_lectura.mp3",
+ "pasos": [
+  {
+   "escena": "Una carta",
+   "voz": "Dear neighbors, our park is dark at night. Please ask for new lights. ¿Qué quiere quien escribe?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Dear neighbors,",
+     "x": 70,
+     "y": 170,
+     "en": "Dear",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "our park is dark at night.",
+     "x": 70,
+     "y": 290,
+     "en": "our park",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "Please ask for new lights.",
+     "x": 70,
+     "y": 410,
+     "en": "Please",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "¿qué quiere?",
+     "x": 70,
+     "y": 555,
+     "en": "¿Qué quiere",
+     "color": "rojo",
+     "tam": 92
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "No traduzcas todo",
+   "voz": "No traduzcas todo. Busca la petición. Casi siempre está al final, con please, should o we need.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "¡al final!",
+     "x": 560,
+     "y": 370,
+     "en": "al final",
+     "color": "rojo",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "please",
+     "x": 80,
+     "y": 210,
+     "en": "please",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "should",
+     "x": 80,
+     "y": 370,
+     "en": "should",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "we need",
+     "x": 80,
+     "y": 530,
+     "en": "we need",
+     "color": "azul",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.62
+  },
+  {
+   "escena": "La petición",
+   "voz": "Please ask for new lights. Quiere que pidan lámparas. No quiere cerrar el parque.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "ask for new lights",
+     "x": 80,
+     "y": 230,
+     "en": "ask for",
+     "id": "r",
+     "tam": 100
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "new lights"
+    },
+    {
+     "a": "escribe",
+     "texto": "= pedir lámparas",
+     "x": 80,
+     "y": 400,
+     "en": "Quiere que pidan",
+     "color": "verde",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "cerrar el parque",
+     "x": 80,
+     "y": 550,
+     "en": "No quiere",
+     "id": "x",
+     "color": "rojo",
+     "tam": 84
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "parque."
+    }
+   ],
+   "limpia": true,
+   "inicio": 14.21
+  },
+  {
+   "escena": "La palabra repetida",
+   "voz": "Y cuidado con las palabras repetidas. Si una respuesta dice park, pero pide otra cosa, descártala.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "a new park",
+     "x": 80,
+     "y": 280,
+     "en": "dice park",
+     "id": "x",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "pide otra"
+    },
+    {
+     "a": "escribe",
+     "texto": "¿pide lo mismo?",
+     "x": 80,
+     "y": 480,
+     "en": "otra cosa",
+     "color": "verde",
+     "tam": 96
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.75
+  }
+ ],
+ "duracion": 25.97
+}

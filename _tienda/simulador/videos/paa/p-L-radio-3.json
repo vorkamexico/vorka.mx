@@ -1,0 +1,148 @@
+{
+ "id": "paa-p-L-radio-3",
+ "reactivo": "L-radio-3",
+ "tema": "evidencia",
+ "titulo": "La voz dice una cosa, las manos otra",
+ "superficie": "libro",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-L-radio-3.mp3",
+ "pasos": [
+  {
+   "escena": "Lo que esconde",
+   "voz": "La abuela dice que la radio ya no sirve. Pero le duele tirarla. Busca dónde se le nota.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "«ya no sirve»",
+     "x": 80,
+     "y": 230,
+     "en": "ya no",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "le duele",
+     "x": 80,
+     "y": 440,
+     "en": "le duele",
+     "color": "rojo",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "La voz",
+   "voz": "Su voz era firme. Eso es la máscara. Y con la máscara no pruebas lo que hay detrás.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "voz firme",
+     "x": 80,
+     "y": 240,
+     "en": "Su voz",
+     "id": "v",
+     "color": "azul",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "= máscara",
+     "x": 80,
+     "y": 450,
+     "en": "la máscara",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "v",
+     "color": "rojo",
+     "en": "no pruebas"
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.77
+  },
+  {
+   "escena": "Las manos",
+   "voz": "Ahora mira las manos: alisan un mantel que no tiene ni una arruga. ¿Para qué? Para nada. Son nervios.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "alisan un mantel",
+     "x": 80,
+     "y": 210,
+     "en": "alisan",
+     "id": "r",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "sin arrugas",
+     "x": 80,
+     "y": 370,
+     "en": "no tiene",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "= nervios",
+     "x": 80,
+     "y": 540,
+     "en": "Para nada",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.02
+  },
+  {
+   "escena": "A quién creerle",
+   "voz": "Cuando un personaje disimula, no le creas a lo que dice. Créele a lo que hace.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "lo que dice",
+     "x": 80,
+     "y": 230,
+     "en": "no le creas",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "que dice"
+    },
+    {
+     "a": "escribe",
+     "texto": "lo que hace",
+     "x": 80,
+     "y": 440,
+     "en": "Créele",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "palomita",
+     "x": 660,
+     "y": 410,
+     "en": "que hace"
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.77
+  }
+ ],
+ "duracion": 25.0
+}

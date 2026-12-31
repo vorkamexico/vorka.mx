@@ -1,0 +1,132 @@
+{
+ "id": "paa-p-R4-pun-1",
+ "reactivo": "R4-pun-1",
+ "tema": "puntuacion",
+ "titulo": "Dos comas que dejan a todos sin examen",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R4-pun-1.mp3",
+ "pasos": [
+  {
+   "escena": "El salón",
+   "voz": "En un salón hay diez alumnos. Tres llegaron tarde. ¿Quién se quedó sin examen?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "10 alumnos",
+     "x": 80,
+     "y": 230,
+     "en": "diez alumnos",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "3 llegaron tarde",
+     "x": 80,
+     "y": 430,
+     "en": "Tres llegaron",
+     "color": "rojo",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Con comas",
+   "voz": "Con comas, el dato es de todos: los diez llegaron tarde y nadie presentó.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Los alumnos, que…,",
+     "x": 80,
+     "y": 230,
+     "en": "Con comas",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "→ los 10",
+     "x": 80,
+     "y": 440,
+     "en": "los diez",
+     "color": "rojo",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.49
+  },
+  {
+   "escena": "Sin comas",
+   "voz": "Sin comas, solo hablas de los que llegaron tarde: los tres. Justo lo que te piden.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Los alumnos que…",
+     "x": 80,
+     "y": 230,
+     "en": "Sin comas",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "→ solo los 3",
+     "x": 80,
+     "y": 440,
+     "en": "de los que",
+     "id": "r",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Justo"
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.37
+  },
+  {
+   "escena": "Una sola",
+   "voz": "¿Y con una sola coma? Aquí, siempre mal. O van las dos, o no va ninguna.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "una coma",
+     "x": 80,
+     "y": 230,
+     "en": "una sola",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "siempre mal"
+    },
+    {
+     "a": "escribe",
+     "texto": "dos o ninguna",
+     "x": 80,
+     "y": 440,
+     "en": "O van",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.13
+  }
+ ],
+ "duracion": 23.07
+}

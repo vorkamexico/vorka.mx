@@ -1,0 +1,157 @@
+{
+ "id": "piense-p-ing-93",
+ "reactivo": "P2-ing-93",
+ "tema": "ing_redaccion",
+ "titulo": "¿Dónde respiras?",
+ "superficie": "raya",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-ing-93.mp3",
+ "pasos": [
+  {
+   "escena": "Léela en voz alta",
+   "voz": "I love reading novels I read one every month. ¿Dónde tomaste aire? Después de novels.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "I love reading novels",
+     "x": 80,
+     "y": 220,
+     "en": "I love",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "I read one every month",
+     "x": 80,
+     "y": 420,
+     "en": "I read one",
+     "tam": 92
+    },
+    {
+     "a": "escribe",
+     "texto": "aire",
+     "x": 800,
+     "y": 320,
+     "en": "tomaste aire",
+     "color": "azul",
+     "tam": 84
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Son dos",
+   "voz": "Ahí termina una oración y empieza otra. Las dos tienen quién y qué hace.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "I love…",
+     "x": 80,
+     "y": 240,
+     "en": "termina una",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "I read…",
+     "x": 80,
+     "y": 420,
+     "en": "empieza otra",
+     "color": "rosa",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "2 oraciones",
+     "x": 540,
+     "y": 330,
+     "en": "Las dos",
+     "color": "verde",
+     "tam": 88
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.53
+  },
+  {
+   "escena": "La coma no puede",
+   "voz": "Una coma sola es muy débil para dos oraciones. Pero el punto y coma sí aguanta.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "novels, I read",
+     "x": 80,
+     "y": 240,
+     "en": "Una coma",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "muy débil"
+    },
+    {
+     "a": "escribe",
+     "texto": "novels; I read",
+     "x": 80,
+     "y": 440,
+     "en": "el punto y coma",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "palomita",
+     "x": 780,
+     "y": 410,
+     "en": "aguanta"
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.08
+  },
+  {
+   "escena": "Revisa el lugar",
+   "voz": "Y que esté en su lugar: justo después de novels. Si lo mueves, partes la idea.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "reading novels ;",
+     "x": 80,
+     "y": 240,
+     "en": "en su lugar",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "reading, novels",
+     "x": 80,
+     "y": 440,
+     "en": "Si lo mueves",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "partes"
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.54
+  }
+ ],
+ "duracion": 22.99
+}

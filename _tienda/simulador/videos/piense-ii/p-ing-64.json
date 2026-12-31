@@ -1,0 +1,155 @@
+{
+ "id": "piense-p-ing-64",
+ "reactivo": "P2-ing-64",
+ "tema": "ing_lectura",
+ "titulo": "Renata y la biblioteca",
+ "superficie": "libro",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-ing-64.mp3",
+ "pasos": [
+  {
+   "escena": "El título",
+   "voz": "Antes de leer la carta, lee el título. Keep the library open on Saturdays. Ahí ya te dijo todo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Keep the library open",
+     "x": 70,
+     "y": 230,
+     "en": "Keep the library",
+     "id": "r",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "on Saturdays",
+     "x": 70,
+     "y": 370,
+     "en": "on Saturdays",
+     "tam": 96
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "Ahí ya"
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Keep open",
+   "voz": "Keep open es mantener abierta. Renata quiere que no la cierren los sábados.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "keep open",
+     "x": 80,
+     "y": 230,
+     "en": "Keep open",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "= mantener abierta",
+     "x": 80,
+     "y": 420,
+     "en": "mantener",
+     "color": "verde",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.37
+  },
+  {
+   "escena": "Cuidado con el día",
+   "voz": "Una respuesta dice Sundays. Casi igual, pero ella nunca pidió domingos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Saturdays",
+     "x": 80,
+     "y": 240,
+     "en": "Una respuesta",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "palomita",
+     "x": 680,
+     "y": 210,
+     "en": "dice"
+    },
+    {
+     "a": "escribe",
+     "texto": "Sundays",
+     "x": 80,
+     "y": 440,
+     "en": "Sundays",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "nunca pidió"
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.14
+  },
+  {
+   "escena": "Compruébalo",
+   "voz": "Ve al último párrafo: ahí repite su petición. Título y final dicen lo mismo. Stay open on Saturdays.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "título ✓",
+     "x": 80,
+     "y": 180,
+     "en": "último párrafo",
+     "tam": 92
+    },
+    {
+     "a": "escribe",
+     "texto": "final ✓",
+     "x": 480,
+     "y": 180,
+     "en": "repite",
+     "tam": 92
+    },
+    {
+     "a": "escribe",
+     "texto": "stay open",
+     "x": 80,
+     "y": 370,
+     "en": "Título y final",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "on Saturdays",
+     "x": 80,
+     "y": 520,
+     "en": "dicen lo mismo",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.03
+  }
+ ],
+ "duracion": 26.91
+}

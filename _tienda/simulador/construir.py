@@ -23,7 +23,7 @@ print('·', os.path.relpath(salida, os.path.join(AQUI, '..', '..')))
 
 # Videos explicativos: simulador/videos/<simulador>/*.json → src/simulador/videos.generado.js (solo lo que usa la app)
 import glob
-CARPETA_APP = {'paa': 'simulador-paa', 'unam': 'simulador-unam', 'ecoems': 'simulador-ecoems', 'prepa-ug': 'simulador-prepa-ug'}
+CARPETA_APP = {'paa': 'simulador-paa', 'unam': 'simulador-unam', 'ecoems': 'simulador-ecoems', 'prepa-ug': 'simulador-prepa-ug', 'piense-ii': 'simulador-piense-ii'}
 videos = {}
 for carpeta, app in CARPETA_APP.items():
     for ruta in sorted(glob.glob(os.path.join(AQUI, 'videos', carpeta, '*.json'))):
@@ -40,7 +40,7 @@ for carpeta, app in CARPETA_APP.items():
                 t += len(p['voz']) / 14 + 0.9
             v['duracion'] = round(t, 2)
             v['borrador'] = True
-        videos.setdefault(app, []).append({'id': v['id'], 'tema': v['tema'], 'titulo': v['titulo'], 'audio': v['audio'] if con_voz else None, 'duracion': v['duracion'],
+        videos.setdefault(app, []).append({'id': v['id'], **{k: v[k] for k in ('reactivo', 'superficie') if k in v}, 'tema': v['tema'], 'titulo': v['titulo'], 'audio': v['audio'] if con_voz else None, 'duracion': v['duracion'],
             'borrador': bool(v.get('borrador')), 'pasos': [{k: p[k] for k in ('escena', 'voz', 'acciones', 'limpia', 'inicio', 'pausa') if k in p} for p in v['pasos']]})
 salida_v = os.path.join(AQUI, '..', 'src', 'simulador', 'videos.generado.js')
 with open(salida_v, 'w', encoding='utf-8') as f:

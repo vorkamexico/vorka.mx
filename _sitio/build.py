@@ -3,7 +3,7 @@
 # Páginas: / · /servicios/ · /servicios/<slug>/ · /agenda/ · /fc/ · /nosotros/ · /contacto/ · /404.html
 # Diseño: sistema visual v3 (portada con la V y tarjetas flotantes, titulares con degradado metálico, etiquetas «/», bento,
 # secciones oscuras redondeadas, aparición al hacer scroll). El contenido es el corto: tres caminos, cuatro servicios,
-# lo que hemos hecho, Vorka Learn, cifras con respaldo y el formulario corto (#platiquemos) como único CTA.
+# lo que hemos hecho, Vorka Learn, cifras con respaldo y el diagnóstico (/agenda/) como CTA; el formulario corto (#platiquemos) queda al final como opción rápida.
 import os, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 from partes import *
@@ -17,7 +17,6 @@ from anunciate import pagina_anunciate
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 LOGO_DECO = LOGO.replace('<svg ', '<svg class="v-deco" ')
-CTA_FORM = ('#platiquemos', 'Agenda tu diagnóstico')   # en páginas que ya tienen el formulario corto, el botón del menú baja a él
 
 def escribir(ruta, contenido):
     p = os.path.join(RAIZ, ruta)
@@ -142,7 +141,7 @@ def inicio():
     bento = (caja_servicio(est, 'osc c-a', foto_n='monterrey-torres', foco='50% 30%', corto=True)
              + caja_servicio(lid, 'c-b', mini_lid, corto=True) + caja_servicio(inf, 'c-c', mini_inf, corto=True)
              + caja_servicio(apps, 'c-g', corto=True)
-             + f'<a class="caja c-oro c-g rv" href="#platiquemos"><span class="etq">Empieza aquí<span class="ir">{FLECHA}</span></span><h3 class="h3">Diagnóstico sin costo</h3><p>20 minutos para entender tu reto y decirte cómo lo resolveríamos.</p>{LOGO_DECO}</a>')
+             + f'<a class="caja c-oro c-g rv" href="/agenda/"><span class="etq">Empieza aquí<span class="ir">{FLECHA}</span></span><h3 class="h3">Diagnóstico sin costo</h3><p>20 minutos para entender tu reto y decirte cómo lo resolveríamos.</p>{LOGO_DECO}</a>')
     caminos = ''.join(f'''<a class="momento rv" href="{h}" style="--d:{i * .08}s">
         <span class="letra-v">{l}</span><h3 class="h3" style="font-size:22px">{e(t)}</h3><p>{e(d)}</p>
         <span class="para"><span>Ideal para: {e(p)}</span>{FLECHA}</span></a>''' for i, (l, h, t, d, p) in enumerate(CAMINOS))
@@ -179,14 +178,14 @@ def inicio():
         <div class="grafica" style="height:150px">{barras2}</div></div>'''
     caras = ''.join(f'<i style="background-image:url(/img/ciudades/{n}-960.webp)"></i>' for n in ['cdmx-reforma', 'monterrey-silla', 'guadalajara', 'queretaro'])
     cinta = ''.join(f'<span>{s}</span>' for s in SECTORES * 2)
-    cuerpo = f'''{nav(cta=CTA_FORM)}
+    cuerpo = f'''{nav()}
 <main id="contenido">
 <section class="portada" aria-labelledby="t-hero">
   <div class="marco portada-c">
     <a class="aviso entra" href="/tienda/vuelve/empezar/?utm_source=inicio" style="--d:.05s"><b>Nuevo</b>Vuelve: tu tarjeta de lealtad digital{FLECHA}</a>
     <h1 class="h-hero" id="t-hero">{palabras('Definimos el juego con quienes lo juegan.', 5)}</h1>
     <p class="lead entra" style="--d:.75s">Consultora de estrategia, liderazgo, comunicación y apps a la medida. Acompañamos a líderes, empresas y gobiernos en las decisiones que no admiten segundo intento.</p>
-    <div class="botones entra" style="--d:.85s"><a class="btn tinta" href="#platiquemos">Agenda tu diagnóstico {FLECHA}</a><a class="btn blanco" href="/servicios/">Explorar servicios</a></div>
+    <div class="botones entra" style="--d:.85s"><a class="btn tinta" href="/agenda/">Agenda tu diagnóstico {FLECHA}</a><a class="btn blanco" href="/servicios/">Explorar servicios</a></div>
     <div class="prueba entra" style="--d:.95s"><span class="caras">{caras}</span><span><b style="color:var(--fg)" class="num">150+</b> proyectos en <b style="color:var(--fg)">26 estados</b></span></div>
   </div>
   <div class="marco">{escena()}</div>
@@ -324,7 +323,7 @@ def servicios_hub():
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in PREGUNTAS_CORTAS]}
     migas_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"}, {"@type": "ListItem", "position": 2, "name": "Servicios", "item": SITIO + "/servicios/"}]}
-    cuerpo = f'''{nav('/servicios/', cta=CTA_FORM)}
+    cuerpo = f'''{nav('/servicios/')}
 <main id="contenido">
 <section class="cabecera">
   {v_metal('v-fondo', 'gh', oscuro=False)}
@@ -333,7 +332,7 @@ def servicios_hub():
     <span class="etiqueta">Servicios</span>
     <h1 class="h1" style="margin-top:18px">Todo para decidir, ejecutar y <span class="metal">hacerte escuchar.</span></h1>
     <p class="lead">Una solución integral en cuatro piezas, para empresas, gobiernos y organizaciones en México.</p>
-    <div class="botones"><a class="btn tinta" href="#platiquemos">Agenda tu diagnóstico {FLECHA}</a><a class="btn blanco" href="/portafolio/">Ver portafolio</a></div>
+    <div class="botones"><a class="btn tinta" href="/agenda/">Agenda tu diagnóstico {FLECHA}</a><a class="btn blanco" href="/portafolio/">Ver portafolio</a></div>
   </div>
 </section>
 <section class="sec pegada" aria-label="Servicios"><div class="marco"><div class="elegir">{elegir}</div></div></section>
@@ -392,7 +391,7 @@ def servicio(s):
     {propios}
   </div>
 </section>'''
-    cuerpo = f'''{nav('/servicios/', cta=CTA_FORM)}
+    cuerpo = f'''{nav('/servicios/', cta=(f"/agenda/?area={s['slug']}", 'Agenda tu diagnóstico'))}
 <main id="contenido">
 <section class="cabecera cab-servicio">
   {v_foto(s['cabecera'], s['cab_foco'])}
@@ -406,7 +405,7 @@ def servicio(s):
       <div><dt>Para quién</dt><dd>{e(s['quien'])}</dd></div>
       <div><dt>Primer paso</dt><dd>Diagnóstico de 20 minutos, sin costo.</dd></div>
     </dl>
-    <div class="botones"><a class="btn tinta" href="#platiquemos">Agenda tu diagnóstico {FLECHA}</a><a class="btn blanco" href="#incluye">Qué incluye</a></div>
+    <div class="botones"><a class="btn tinta" href="/agenda/?area={s['slug']}">Agenda tu diagnóstico {FLECHA}</a><a class="btn blanco" href="#incluye">Qué incluye</a></div>
     {datos}
   </div>
 </section>
@@ -446,7 +445,7 @@ def servicio(s):
     ld = {"@context": "https://schema.org", "@type": "Service", "name": s['area'], "serviceType": s['area'], "description": f"{s['promesa']} {s['para']}",
           "url": f"{SITIO}/servicios/{s['slug']}/", "areaServed": {"@type": "Country", "name": "México"},
           "provider": {"@type": "ProfessionalService", "name": "Vorka México", "url": SITIO + "/"},
-          "potentialAction": {"@type": "ReserveAction", "name": "Agenda tu diagnóstico sin costo", "target": f"{SITIO}/servicios/{s['slug']}/#platiquemos"}}
+          "potentialAction": {"@type": "ReserveAction", "name": "Agenda tu diagnóstico sin costo", "target": f"{SITIO}/agenda/?area={s['slug']}"}}
     migas = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"}, {"@type": "ListItem", "position": 2, "name": "Servicios", "item": SITIO + "/servicios/"},
         {"@type": "ListItem", "position": 3, "name": s['area'], "item": f"{SITIO}/servicios/{s['slug']}/"}]}
@@ -578,7 +577,7 @@ def portafolio():
     marcar = sorted({x for c in PORTAFOLIO for x in c[7]})
     migas_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"}, {"@type": "ListItem", "position": 2, "name": "Portafolio", "item": SITIO + "/portafolio/"}]}
-    cuerpo = f"""{nav('/portafolio/', cta=CTA_FORM)}
+    cuerpo = f"""{nav('/portafolio/')}
 <main id="contenido" class="pf-mix">
 <section class="cabecera pf-cab">
   <div class="marco pf-cab-in">

@@ -1,0 +1,151 @@
+{
+ "id": "piense-p-hc-57",
+ "reactivo": "P2-hc-57",
+ "tema": "hc_secuencias",
+ "titulo": "Sube, baja, sube: son dos",
+ "superficie": "pizarra",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-hc-57.mp3",
+ "pasos": [
+  {
+   "escena": "Brinca",
+   "voz": "Uno, tres, dos, seis, cuatro, doce, ocho. Sube y baja. Eso huele a dos series revueltas.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1  3  2  6  4  12  8",
+     "x": 70,
+     "y": 280,
+     "en": "Uno, tres",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "¿2 series?",
+     "x": 80,
+     "y": 480,
+     "en": "Sube y baja",
+     "color": "amarillo",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Colores",
+   "voz": "Pinta una sí y una no. Quedan uno, dos, cuatro, ocho. Y aparte, tres, seis, doce.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1   2   4   8",
+     "x": 80,
+     "y": 240,
+     "en": "Quedan",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "3   6   12   ¿?",
+     "x": 80,
+     "y": 440,
+     "en": "Y aparte",
+     "color": "rosa",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 8.33
+  },
+  {
+   "escena": "El doble",
+   "voz": "Las dos van al doble. ¿Y a cuál le toca? El ocho fue azul, así que sigue la rosa.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "× 2",
+     "x": 760,
+     "y": 240,
+     "en": "al doble",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "× 2",
+     "x": 760,
+     "y": 440,
+     "en": "a cuál",
+     "color": "rosa",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "¡te toca!",
+     "x": 80,
+     "y": 570,
+     "en": "El ocho fue",
+     "color": "amarillo",
+     "tam": 88
+    }
+   ],
+   "inicio": 16.52
+  },
+  {
+   "escena": "El que sigue",
+   "voz": "Doce por dos, veinticuatro. Si pusiste dieciséis, le diste el turno a la otra.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "12 × 2 =",
+     "x": 80,
+     "y": 250,
+     "en": "Doce por",
+     "color": "rosa",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "24",
+     "x": 540,
+     "y": 250,
+     "en": "por dos",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Si pusiste"
+    },
+    {
+     "a": "escribe",
+     "texto": "16",
+     "x": 80,
+     "y": 460,
+     "en": "dieciséis",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "a la otra"
+    }
+   ],
+   "limpia": true,
+   "inicio": 21.79
+  }
+ ],
+ "duracion": 26.67
+}

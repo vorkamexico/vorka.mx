@@ -1,0 +1,132 @@
+{
+ "id": "paa-p-L3-magueyero-3",
+ "reactivo": "L3-magueyero-3",
+ "tema": "inferencia",
+ "titulo": "Una ruta de restaurantes abiertos",
+ "superficie": "noche",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-L3-magueyero-3.mp3",
+ "pasos": [
+  {
+   "escena": "De viaje",
+   "voz": "Imagina un viaje larguísimo donde solo comes en los restaurantes del camino. ¿Y si están cerrados?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "un viaje largo",
+     "x": 80,
+     "y": 230,
+     "en": "un viaje",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "¿cerrado?",
+     "x": 80,
+     "y": 430,
+     "en": "del camino",
+     "color": "rojo",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Dato uno",
+   "voz": "El murciélago magueyero come néctar y polen. O sea, come de las flores.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "come néctar y polen",
+     "x": 80,
+     "y": 230,
+     "en": "come néctar",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "= flores",
+     "x": 80,
+     "y": 430,
+     "en": "come de las",
+     "color": "rosa",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.99
+  },
+  {
+   "escena": "Dato dos",
+   "voz": "Y en el párrafo tres, las hembras viajan hasta Sonora comiendo de las plantas que van floreciendo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "viajan a Sonora",
+     "x": 80,
+     "y": 230,
+     "en": "las hembras",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "y comen en el camino",
+     "x": 80,
+     "y": 430,
+     "en": "comiendo",
+     "color": "azul",
+     "tam": 96
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.63
+  },
+  {
+   "escena": "Júntalos",
+   "voz": "Junta los dos: sin flores en la ruta, no hay viaje. Eso es inferir. Las lluvias y las cuevas, el texto ni las menciona.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "sin flores → sin viaje",
+     "x": 80,
+     "y": 220,
+     "en": "sin flores",
+     "id": "r",
+     "color": "verde",
+     "tam": 100
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "Eso es"
+    },
+    {
+     "a": "escribe",
+     "texto": "lluvias, cuevas",
+     "x": 80,
+     "y": 430,
+     "en": "Las lluvias",
+     "id": "x",
+     "color": "rojo",
+     "tam": 100
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "el texto"
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.63
+  }
+ ],
+ "duracion": 26.91
+}

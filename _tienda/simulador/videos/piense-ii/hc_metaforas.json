@@ -1,0 +1,139 @@
+{
+ "id": "piense-hc_metaforas",
+ "tema": "hc_metaforas",
+ "titulo": "Nadie está buscando la toalla",
+ "superficie": "raya",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/hc_metaforas.mp3",
+ "pasos": [
+  {
+   "escena": "El gimnasio",
+   "voz": "Tu primo dice: ya tiré la toalla con el gimnasio. ¿Buscas la toalla en el piso?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "«ya tiré la toalla»",
+     "x": 80,
+     "y": 240,
+     "en": "ya tiré",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "¿en el piso?",
+     "x": 80,
+     "y": 430,
+     "en": "¿Buscas",
+     "color": "rojo",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Lo que quiso decir",
+   "voz": "Claro que no. Quiso decir que se rindió. Viene del boxeo: si te tiran la toalla, se acaba la pelea.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "tirar la toalla",
+     "x": 80,
+     "y": 200,
+     "en": "Quiso decir",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "= rendirse",
+     "x": 80,
+     "y": 350,
+     "en": "se rindió",
+     "id": "r",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "Viene del"
+    },
+    {
+     "a": "escribe",
+     "texto": "viene del boxeo",
+     "x": 80,
+     "y": 520,
+     "en": "boxeo",
+     "color": "azul",
+     "tam": 80
+    }
+   ],
+   "limpia": true,
+   "inicio": 4.81
+  },
+  {
+   "escena": "Dos preguntas",
+   "voz": "Con cualquier refrán, hazte dos preguntas. ¿Qué imagen pinta? ¿Y qué enseña sobre la vida?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1. ¿qué imagen pinta?",
+     "x": 80,
+     "y": 240,
+     "en": "¿Qué imagen",
+     "tam": 88
+    },
+    {
+     "a": "escribe",
+     "texto": "2. ¿qué enseña?",
+     "x": 80,
+     "y": 420,
+     "en": "qué enseña",
+     "color": "verde",
+     "tam": 88
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.01
+  },
+  {
+   "escena": "Desconfía",
+   "voz": "Si una respuesta habla de toallas, de ríos o de animales, desconfía: se quedó en el dibujo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "toallas, ríos, animales",
+     "x": 80,
+     "y": 240,
+     "en": "toallas",
+     "id": "x",
+     "tam": 88
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "o de animales"
+    },
+    {
+     "a": "escribe",
+     "texto": "se quedó en el dibujo",
+     "x": 80,
+     "y": 430,
+     "en": "desconfía",
+     "color": "rojo",
+     "tam": 88
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.14
+  }
+ ],
+ "duracion": 24.69
+}

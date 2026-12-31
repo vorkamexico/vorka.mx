@@ -1,0 +1,177 @@
+{
+ "id": "piense-hc_secuencias",
+ "tema": "hc_secuencias",
+ "titulo": "Eran dos series disfrazadas",
+ "superficie": "noche",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/hc_secuencias.mp3",
+ "pasos": [
+  {
+   "escena": "Un desastre",
+   "voz": "Cinco, uno, seis, tres, siete, nueve. Baja, sube, baja. Parece un desastre.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "5  1  6  3  7  9",
+     "x": 90,
+     "y": 290,
+     "en": "Cinco",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "¿?",
+     "x": 440,
+     "y": 480,
+     "en": "un desastre",
+     "color": "rojo",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Sepáralas",
+   "voz": "Cuando los números brincan así, sepáralos: uno sí y uno no.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "5",
+     "x": 90,
+     "y": 220,
+     "en": "sepáralos",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "6",
+     "x": 390,
+     "y": 220,
+     "en": "sepáralos",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "7",
+     "x": 690,
+     "y": 220,
+     "en": "sepáralos",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "1",
+     "x": 240,
+     "y": 420,
+     "en": "uno sí",
+     "color": "rosa",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "3",
+     "x": 540,
+     "y": 420,
+     "en": "uno sí",
+     "color": "rosa",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "9",
+     "x": 840,
+     "y": 420,
+     "en": "uno sí",
+     "color": "rosa",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.23
+  },
+  {
+   "escena": "Cada una con su regla",
+   "voz": "Arriba, cinco, seis, siete: suma uno. Abajo, uno, tres, nueve: multiplica por tres.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "+1",
+     "x": 480,
+     "y": 310,
+     "en": "suma uno",
+     "color": "azul",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "× 3",
+     "x": 480,
+     "y": 540,
+     "en": "multiplica",
+     "color": "rosa",
+     "tam": 84
+    }
+   ],
+   "inicio": 11.53
+  },
+  {
+   "escena": "¿A quién le toca?",
+   "voz": "¿A quién le toca? A la de arriba. Sigue el ocho. Si pusiste veintisiete, seguiste la otra serie.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "5  6  7",
+     "x": 90,
+     "y": 240,
+     "en": "la de arriba",
+     "color": "azul",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "8",
+     "x": 560,
+     "y": 240,
+     "en": "el ocho",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "ocho."
+    },
+    {
+     "a": "escribe",
+     "texto": "27",
+     "x": 90,
+     "y": 470,
+     "en": "veintisiete",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "la otra serie"
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.82
+  }
+ ],
+ "duracion": 24.84
+}

@@ -1,0 +1,149 @@
+{
+ "id": "piense-p-mat-20",
+ "reactivo": "P2-mat-20",
+ "tema": "mat_numeros",
+ "titulo": "El dinero de Andrés, en cuadritos",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-mat-20.mp3",
+ "pasos": [
+  {
+   "escena": "Tres cuadros",
+   "voz": "Dibuja su dinero como tres cuadros iguales. Uno se fue en libros. Quedan dos.",
+   "acciones": [
+    {
+     "a": "caja",
+     "x": 80,
+     "y": 200,
+     "w": 250,
+     "h": 150,
+     "color": "azul",
+     "en": "tres cuadros"
+    },
+    {
+     "a": "caja",
+     "x": 350,
+     "y": 200,
+     "w": 250,
+     "h": 150,
+     "color": "azul",
+     "en": "tres cuadros"
+    },
+    {
+     "a": "caja",
+     "x": 620,
+     "y": 200,
+     "w": 250,
+     "h": 150,
+     "color": "azul",
+     "en": "tres cuadros"
+    },
+    {
+     "a": "escribe",
+     "texto": "libros",
+     "x": 125,
+     "y": 295,
+     "en": "en libros",
+     "color": "rojo",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "quedan 2",
+     "x": 420,
+     "y": 480,
+     "en": "Quedan dos",
+     "color": "verde",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Un cuarto de esos dos",
+   "voz": "La comida fue un cuarto de lo que quedaba. Parte esos dos cuadros en cuatro mitades y quita una.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M475 200 V350 M745 200 V350",
+     "color": "rosa",
+     "en": "en cuatro"
+    },
+    {
+     "a": "escribe",
+     "texto": "×",
+     "x": 385,
+     "y": 300,
+     "en": "quita una",
+     "color": "rojo",
+     "tam": 100
+    }
+   ],
+   "inicio": 5.49
+  },
+  {
+   "escena": "¿Cuánto vale?",
+   "voz": "Quedan tres mitades, y son trescientos sesenta. Cada mitad vale ciento veinte.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "3 mitades = $360",
+     "x": 80,
+     "y": 240,
+     "en": "tres mitades",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "1 mitad = $120",
+     "x": 80,
+     "y": 430,
+     "en": "Cada mitad",
+     "color": "azul",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.19
+  },
+  {
+   "escena": "Todo junto",
+   "voz": "Al principio eran seis mitades. Seis por ciento veinte, setecientos veinte pesos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "6 × $120",
+     "x": 80,
+     "y": 240,
+     "en": "seis mitades",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "= $720",
+     "x": 80,
+     "y": 450,
+     "en": "Seis por",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "veinte pesos."
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.0
+  }
+ ],
+ "duracion": 23.95
+}

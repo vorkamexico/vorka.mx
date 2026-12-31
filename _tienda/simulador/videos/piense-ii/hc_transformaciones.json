@@ -1,0 +1,184 @@
+{
+ "id": "piense-hc_transformaciones",
+ "tema": "hc_transformaciones",
+ "titulo": "¿Qué le hicieron al número?",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/hc_transformaciones.mp3",
+ "pasos": [
+  {
+   "escena": "Compara",
+   "voz": "Cuatro, uno, siete, se volvió ocho, dos, cinco. ¿Qué le pasó? No adivines: compara cifra por cifra.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "4 1 7",
+     "x": 110,
+     "y": 300,
+     "en": "Cuatro",
+     "id": "a",
+     "tam": 140
+    },
+    {
+     "a": "escribe",
+     "texto": "8 2 5",
+     "x": 600,
+     "y": 300,
+     "en": "ocho",
+     "id": "b",
+     "color": "azul",
+     "tam": 140
+    },
+    {
+     "a": "flecha",
+     "de": "a",
+     "hacia": "b",
+     "color": "amarillo",
+     "en": "¿Qué le pasó"
+    },
+    {
+     "a": "escribe",
+     "texto": "¿?",
+     "x": 440,
+     "y": 220,
+     "en": "¿Qué le pasó",
+     "color": "rojo",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Suma uno",
+   "voz": "Suma uno a cada cifra: cinco, dos, ocho. Casi. Son las mismas cifras que buscas, pero al revés.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "4 1 7",
+     "x": 90,
+     "y": 200,
+     "en": "Suma uno",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "+1 a cada una",
+     "x": 420,
+     "y": 200,
+     "en": "a cada cifra",
+     "color": "amarillo",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "5 2 8",
+     "x": 90,
+     "y": 380,
+     "en": "cinco, dos",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "8 2 5",
+     "x": 520,
+     "y": 380,
+     "en": "las mismas",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "al revés",
+     "x": 330,
+     "y": 540,
+     "en": "al revés",
+     "color": "rosa",
+     "tam": 96
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.87
+  },
+  {
+   "escena": "Dos pasos",
+   "voz": "Entonces son dos pasos: sumar uno y voltear. Con dos, cero, seis queda tres, uno, siete. Y volteado: siete, uno, tres.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1. sumar  2. voltear",
+     "x": 80,
+     "y": 170,
+     "en": "sumar uno",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "2 0 6 → 3 1 7",
+     "x": 80,
+     "y": 340,
+     "en": "dos, cero",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "7 1 3",
+     "x": 80,
+     "y": 520,
+     "en": "siete, uno, tres",
+     "id": "r",
+     "color": "verde",
+     "tam": 140
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "uno, tres."
+    }
+   ],
+   "limpia": true,
+   "inicio": 15.9
+  },
+  {
+   "escena": "¿Ya acabaste?",
+   "voz": "El error más común es hacer un solo paso. Si tu regla no convierte el ejemplo completo, todavía falta algo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "un solo paso",
+     "x": 80,
+     "y": 240,
+     "en": "un solo paso",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "Si tu regla"
+    },
+    {
+     "a": "escribe",
+     "texto": "prueba el ejemplo completo",
+     "x": 80,
+     "y": 430,
+     "en": "el ejemplo completo",
+     "color": "verde",
+     "tam": 80
+    }
+   ],
+   "limpia": true,
+   "inicio": 25.36
+  }
+ ],
+ "duracion": 32.68
+}

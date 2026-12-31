@@ -1,0 +1,173 @@
+{
+ "id": "piense-p-mat-22",
+ "reactivo": "P2-mat-22",
+ "tema": "mat_numeros",
+ "titulo": "Dos trampas en una línea",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-mat-22.mp3",
+ "pasos": [
+  {
+   "escena": "Son dos",
+   "voz": "Esta cuenta esconde dos trampas: un decimal al cuadrado y un exponente negativo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "(0.2)² ÷ 0.04 + 2⁻¹",
+     "x": 60,
+     "y": 260,
+     "en": "Esta cuenta",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "1",
+     "x": 180,
+     "y": 420,
+     "en": "un decimal",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "2",
+     "x": 740,
+     "y": 420,
+     "en": "un exponente",
+     "color": "rojo",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "El decimal",
+   "voz": "Cero punto dos por cero punto dos no es cero punto cuatro. Son dos decimales: cero punto cero cuatro.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "0.2 × 0.2",
+     "x": 80,
+     "y": 200,
+     "en": "Cero punto dos",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "0.4",
+     "x": 80,
+     "y": 380,
+     "en": "no es",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "cero punto cuatro. Son"
+    },
+    {
+     "a": "escribe",
+     "texto": "0.04",
+     "x": 460,
+     "y": 380,
+     "en": "dos decimales",
+     "color": "verde",
+     "tam": 140
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.23
+  },
+  {
+   "escena": "El negativo",
+   "voz": "Dos a la menos uno no es menos dos. El signo voltea el número: un medio.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "2⁻¹",
+     "x": 80,
+     "y": 220,
+     "en": "Dos a la",
+     "tam": 140
+    },
+    {
+     "a": "escribe",
+     "texto": "−2",
+     "x": 80,
+     "y": 430,
+     "en": "no es",
+     "id": "x",
+     "color": "rojo",
+     "tam": 130
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "menos dos"
+    },
+    {
+     "a": "escribe",
+     "texto": "= 1/2",
+     "x": 460,
+     "y": 430,
+     "en": "voltea",
+     "color": "verde",
+     "tam": 140
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.19
+  },
+  {
+   "escena": "Junta",
+   "voz": "Cero punto cero cuatro entre lo mismo, uno. Más un medio, uno punto cinco.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "0.04 ÷ 0.04 = 1",
+     "x": 80,
+     "y": 220,
+     "en": "Cero punto",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "1 + 0.5 =",
+     "x": 80,
+     "y": 430,
+     "en": "Más un medio",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "1.5",
+     "x": 580,
+     "y": 430,
+     "en": "un medio",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "uno punto"
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.23
+  }
+ ],
+ "duracion": 25.08
+}

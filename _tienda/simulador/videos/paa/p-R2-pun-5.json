@@ -1,0 +1,160 @@
+{
+ "id": "paa-p-R2-pun-5",
+ "reactivo": "R2-pun-5",
+ "tema": "puntuacion",
+ "titulo": "¿Coma o punto y coma? Tápala con el dedo",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R2-pun-5.mp3",
+ "pasos": [
+  {
+   "escena": "Tapa la derecha",
+   "voz": "Tapa con el dedo la segunda parte. Llovió toda la noche. ¿Se entiende sola? Sí.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Llovió toda la noche",
+     "x": 70,
+     "y": 180,
+     "en": "Llovió",
+     "id": "a",
+     "tam": 84
+    },
+    {
+     "a": "palomita",
+     "x": 760,
+     "y": 150,
+     "en": "Sí"
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Tapa la izquierda",
+   "voz": "Ahora tapa la primera. Las calles amanecieron inundadas. También se entiende sola.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "las calles amanecieron inundadas",
+     "x": 70,
+     "y": 340,
+     "en": "Las calles",
+     "id": "b",
+     "tam": 66
+    },
+    {
+     "a": "palomita",
+     "x": 890,
+     "y": 300,
+     "en": "También"
+    }
+   ],
+   "inicio": 5.64
+  },
+  {
+   "escena": "Une las dos",
+   "voz": "Son dos oraciones completas. Una coma es muy débil para unirlas. Aquí va punto y coma.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "oración",
+     "x": 80,
+     "y": 220,
+     "en": "dos oraciones",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "oración",
+     "x": 620,
+     "y": 220,
+     "en": "completas",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": ",",
+     "x": 460,
+     "y": 215,
+     "en": "Una coma",
+     "id": "c",
+     "color": "rojo",
+     "tam": 150
+    },
+    {
+     "a": "tacha",
+     "sobre": "c",
+     "color": "rojo",
+     "en": "muy débil"
+    },
+    {
+     "a": "escribe",
+     "texto": ";",
+     "x": 470,
+     "y": 440,
+     "en": "punto y coma",
+     "color": "verde",
+     "tam": 190
+    },
+    {
+     "a": "escribe",
+     "texto": "aquí sí",
+     "x": 570,
+     "y": 430,
+     "en": "punto y coma",
+     "color": "verde",
+     "tam": 76
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.87
+  },
+  {
+   "escena": "¿Y cuándo sí coma?",
+   "voz": "La coma sí funciona cuando pones un conector: llovió toda la noche, así que las calles amanecieron inundadas.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Llovió toda la noche,",
+     "x": 70,
+     "y": 180,
+     "en": "llovió",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "así que",
+     "x": 70,
+     "y": 320,
+     "en": "así que",
+     "id": "q",
+     "color": "verde",
+     "tam": 90
+    },
+    {
+     "a": "subraya",
+     "sobre": "q",
+     "color": "verde",
+     "en": "así que"
+    },
+    {
+     "a": "escribe",
+     "texto": "las calles amanecieron…",
+     "x": 330,
+     "y": 320,
+     "en": "las calles",
+     "tam": 70
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.15
+  }
+ ],
+ "duracion": 25.47
+}

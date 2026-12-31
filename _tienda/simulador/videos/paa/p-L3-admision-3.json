@@ -1,0 +1,158 @@
+{
+ "id": "paa-p-L3-admision-3",
+ "reactivo": "L3-admision-3",
+ "tema": "proposito_tono",
+ "titulo": "Está de acuerdo… pero a medias",
+ "superficie": "noche",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-L3-admision-3.mp3",
+ "pasos": [
+  {
+   "escena": "Dos amigos",
+   "voz": "Uno dice: el examen es justo. El otro: sí, pero que no decida solo. ¿Están en contra? No del todo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1: es justo",
+     "x": 80,
+     "y": 230,
+     "en": "el examen es",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "2: sí, pero…",
+     "x": 80,
+     "y": 430,
+     "en": "pero que",
+     "color": "rosa",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "La frase",
+   "voz": "El segundo texto lo dice claro: no quiere eliminar los exámenes. Quiere que dejen de ser el juez único.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "¿eliminarlos?",
+     "x": 80,
+     "y": 230,
+     "en": "no quiere",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "los exámenes"
+    },
+    {
+     "a": "escribe",
+     "texto": "no como juez único",
+     "x": 80,
+     "y": 440,
+     "en": "Quiere que",
+     "color": "verde",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 8.27
+  },
+  {
+   "escena": "Uno más",
+   "voz": "Propone sumar la trayectoria y el contexto. O sea, el examen es un criterio más.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "examen",
+     "x": 80,
+     "y": 190,
+     "en": "Propone",
+     "color": "azul",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "+ trayectoria",
+     "x": 80,
+     "y": 330,
+     "en": "la trayectoria",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "+ contexto",
+     "x": 80,
+     "y": 470,
+     "en": "el contexto",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "uno más",
+     "x": 620,
+     "y": 330,
+     "en": "es un",
+     "color": "verde",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 15.97
+  },
+  {
+   "escena": "Las extremas",
+   "voz": "Desconfía de las respuestas extremas: ambos quieren eliminar, o único criterio. El texto casi nunca llega tan lejos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "ambos eliminan",
+     "x": 80,
+     "y": 230,
+     "en": "ambos quieren",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "único criterio",
+     "x": 80,
+     "y": 430,
+     "en": "único criterio",
+     "id": "y",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "El texto"
+    },
+    {
+     "a": "tacha",
+     "sobre": "y",
+     "color": "rojo",
+     "en": "casi nunca"
+    }
+   ],
+   "limpia": true,
+   "inicio": 22.6
+  }
+ ],
+ "duracion": 30.75
+}

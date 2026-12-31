@@ -1,0 +1,152 @@
+{
+ "id": "paa-p-M4-geo-8",
+ "reactivo": "M4-geo-8",
+ "tema": "geometria",
+ "titulo": "Crece a lo largo, a lo ancho y a lo alto",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-M4-geo-8.mp3",
+ "pasos": [
+  {
+   "escena": "Un cubito",
+   "voz": "Toma un cubito y haz cada lado el doble. ¿Cuántos cubitos caben adentro? No son dos. Son ocho.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M100 380 h110 v110 h-110 Z M100 380 l45 -45 h110 l-45 45 M255 335 v110 l-45 45",
+     "color": "azul",
+     "en": "un cubito"
+    },
+    {
+     "a": "trazo",
+     "d": "M400 270 h220 v220 h-220 Z M400 270 l80 -80 h220 l-80 80 M700 190 v220 l-80 80 M510 270 v220 M400 380 h220",
+     "color": "azul",
+     "en": "el doble"
+    },
+    {
+     "a": "escribe",
+     "texto": "8",
+     "x": 780,
+     "y": 400,
+     "en": "No son",
+     "color": "verde",
+     "tam": 190
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Tres veces",
+   "voz": "Porque creció a lo largo, a lo ancho y a lo alto. Por eso el volumen va al cubo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "2 × 2 × 2 = 8",
+     "x": 80,
+     "y": 240,
+     "en": "a lo largo",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "volumen → al cubo",
+     "x": 80,
+     "y": 450,
+     "en": "Por eso",
+     "color": "verde",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.3
+  },
+  {
+   "escena": "Tus frascos",
+   "voz": "En tus frascos, cada medida crece tres medios. Multiplícalo tres veces: veintisiete octavos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "3/2 × 3/2 × 3/2",
+     "x": 80,
+     "y": 240,
+     "en": "tres medios",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "= 27/8",
+     "x": 80,
+     "y": 450,
+     "en": "tres veces",
+     "color": "azul",
+     "tam": 140
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.28
+  },
+  {
+   "escena": "La cuenta",
+   "voz": "Cuarenta entre ocho, cinco. Por veintisiete, ciento treinta y cinco. Si te dio sesenta, solo lo creciste una vez.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "40 ÷ 8 = 5",
+     "x": 80,
+     "y": 200,
+     "en": "Cuarenta",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "5 × 27 =",
+     "x": 80,
+     "y": 370,
+     "en": "Por veintisiete",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "135",
+     "x": 520,
+     "y": 370,
+     "en": "ciento treinta",
+     "id": "r",
+     "color": "verde",
+     "tam": 140
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Si te"
+    },
+    {
+     "a": "escribe",
+     "texto": "60",
+     "x": 80,
+     "y": 550,
+     "en": "sesenta",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "solo lo"
+    }
+   ],
+   "limpia": true,
+   "inicio": 20.17
+  }
+ ],
+ "duracion": 27.72
+}
