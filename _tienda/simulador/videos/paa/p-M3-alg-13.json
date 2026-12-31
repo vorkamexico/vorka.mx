@@ -1,0 +1,161 @@
+{
+ "id": "paa-p-M3-alg-13",
+ "reactivo": "M3-alg-13",
+ "tema": "algebra",
+ "titulo": "f(3): la máquina de números",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-M3-alg-13.mp3",
+ "pasos": [
+  {
+   "escena": "La máquina",
+   "voz": "Efe de equis es una máquina: le metes un número y te regresa otro. Hoy le metemos el tres.",
+   "acciones": [
+    {
+     "a": "caja",
+     "x": 370,
+     "y": 170,
+     "w": 260,
+     "h": 190,
+     "color": "amarillo",
+     "en": "una máquina"
+    },
+    {
+     "a": "escribe",
+     "texto": "f(x)",
+     "x": 415,
+     "y": 300,
+     "en": "una máquina",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "3",
+     "x": 130,
+     "y": 310,
+     "en": "el tres",
+     "color": "azul",
+     "tam": 150
+    },
+    {
+     "a": "flecha",
+     "de": [
+      220,
+      265
+     ],
+     "hacia": [
+      350,
+      265
+     ],
+     "color": "amarillo",
+     "en": "el tres"
+    },
+    {
+     "a": "flecha",
+     "de": [
+      650,
+      265
+     ],
+     "hacia": [
+      780,
+      265
+     ],
+     "color": "amarillo",
+     "en": "el tres"
+    },
+    {
+     "a": "escribe",
+     "texto": "?",
+     "x": 820,
+     "y": 310,
+     "en": "el tres",
+     "color": "rojo",
+     "tam": 150
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Cambia la x",
+   "voz": "Donde veas equis, pon tres. Tres al cuadrado, menos cuatro por tres, más uno.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "x² − 4x + 1",
+     "x": 70,
+     "y": 200,
+     "en": "Donde veas",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "3² − 4(3) + 1",
+     "x": 70,
+     "y": 400,
+     "en": "Tres al cuadrado",
+     "color": "azul",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.04
+  },
+  {
+   "escena": "Te toca",
+   "voz": "Queda nueve, menos doce, más uno. ¿Cuánto da?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "9 − 12 + 1 = ?",
+     "x": 70,
+     "y": 300,
+     "en": "nueve",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "pausa": 5,
+   "inicio": 12.39
+  },
+  {
+   "escena": "El signo",
+   "voz": "Menos dos. Si te salió dos, se te escapó el signo. En el celular, ponlo con el botón de más menos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "−2",
+     "x": 380,
+     "y": 290,
+     "en": "Menos dos",
+     "id": "r",
+     "color": "verde",
+     "tam": 220
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Menos dos"
+    },
+    {
+     "a": "escribe",
+     "texto": "usa el botón ±",
+     "x": 270,
+     "y": 520,
+     "en": "con el botón",
+     "color": "amarillo",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 16.95
+  }
+ ],
+ "duracion": 23.48
+}

@@ -1,0 +1,174 @@
+{
+ "id": "paa-p-M4-alg-18",
+ "reactivo": "M4-alg-18",
+ "tema": "algebra",
+ "titulo": "La mezcla de café, sin ecuación",
+ "superficie": "pizarra",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-M4-alg-18.mp3",
+ "pasos": [
+  {
+   "escena": "En la cafetería",
+   "voz": "Una cafetería mezcla café de ciento veinte con café de ciento ochenta, y vende a ciento sesenta. ¿De cuál usó más?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "$120",
+     "x": 90,
+     "y": 200,
+     "en": "ciento veinte",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "$180",
+     "x": 640,
+     "y": 200,
+     "en": "ciento ochenta",
+     "color": "rosa",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "$160",
+     "x": 370,
+     "y": 430,
+     "en": "ciento sesenta",
+     "color": "amarillo",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "¿de cuál más?",
+     "x": 330,
+     "y": 560,
+     "en": "¿De cuál",
+     "tam": 76
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Ponlos en fila",
+   "voz": "Ponlos en una línea. Ciento sesenta queda más cerca de ciento ochenta. Entonces usó más del caro.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M100 300 L900 300",
+     "color": "blanco",
+     "en": "en una línea"
+    },
+    {
+     "a": "escribe",
+     "texto": "120",
+     "x": 60,
+     "y": 390,
+     "en": "en una línea",
+     "color": "azul",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "160",
+     "x": 590,
+     "y": 390,
+     "en": "Ciento sesenta",
+     "color": "amarillo",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "180",
+     "x": 850,
+     "y": 390,
+     "en": "ciento ochenta",
+     "color": "rosa",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "más del caro",
+     "x": 330,
+     "y": 530,
+     "en": "usó más",
+     "color": "verde",
+     "tam": 84
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.82
+  },
+  {
+   "escena": "Mide",
+   "voz": "Mide las distancias: cuarenta hasta el barato, veinte hasta el caro. El doble. Por eso va el doble de café caro.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "40",
+     "x": 330,
+     "y": 250,
+     "en": "cuarenta",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "20",
+     "x": 720,
+     "y": 250,
+     "en": "veinte",
+     "tam": 100
+    }
+   ],
+   "inicio": 15.18
+  },
+  {
+   "escena": "Reparte 30",
+   "voz": "Entonces son tres partes de diez kilos: una del barato y dos del caro. Diez kilos del de ciento veinte.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "30 kg = 10 + 10 + 10",
+     "x": 70,
+     "y": 200,
+     "en": "tres partes",
+     "tam": 92
+    },
+    {
+     "a": "escribe",
+     "texto": "barato: 10",
+     "x": 70,
+     "y": 400,
+     "en": "una del barato",
+     "id": "r",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "caro: 20",
+     "x": 560,
+     "y": 400,
+     "en": "dos del caro",
+     "color": "rosa",
+     "tam": 110
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Diez kilos del"
+    }
+   ],
+   "limpia": true,
+   "inicio": 23.69
+  }
+ ],
+ "duracion": 31.24
+}

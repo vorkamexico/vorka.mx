@@ -1,0 +1,139 @@
+{
+ "id": "paa-p-M4-dat-12",
+ "reactivo": "M4-dat-12",
+ "tema": "datos",
+ "titulo": "¿Quién vive más lejos del 10?",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-M4-dat-12.mp3",
+ "pasos": [
+  {
+   "escena": "Imagina una casa",
+   "voz": "Imagina que el diez es tu casa, y cada dato es un amigo. La desviación te dice qué tan lejos viven.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "10",
+     "x": 420,
+     "y": 270,
+     "en": "el diez",
+     "id": "c",
+     "color": "amarillo",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "c",
+     "color": "azul",
+     "en": "tu casa"
+    },
+    {
+     "a": "escribe",
+     "texto": "desviación = qué tan lejos",
+     "x": 90,
+     "y": 500,
+     "en": "La desviación",
+     "tam": 84
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "El que engaña",
+   "voz": "Dos, diez, diez, dieciocho. Dos amigos viven lejos, a ocho. Pero los otros dos están en tu casa.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "2   10   10   18",
+     "x": 90,
+     "y": 200,
+     "en": "Dos, diez",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "8    0     0     8",
+     "x": 90,
+     "y": 400,
+     "en": "a ocho",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "distancias",
+     "x": 640,
+     "y": 540,
+     "en": "Pero los otros",
+     "tam": 60
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.96
+  },
+  {
+   "escena": "Todos lejos",
+   "voz": "Cuatro, cuatro, dieciséis, dieciséis. Aquí los cuatro viven a seis. Nadie está cerca.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "4   4   16   16",
+     "x": 90,
+     "y": 200,
+     "en": "Cuatro, cuatro",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "6   6    6     6",
+     "x": 90,
+     "y": 400,
+     "en": "a seis",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 15.02
+  },
+  {
+   "escena": "¿Quién gana?",
+   "voz": "Las distancias se elevan al cuadrado y se suman. El primero da ciento veintiocho. El segundo, ciento cuarenta y cuatro. Gana el segundo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "8² + 8² = 128",
+     "x": 70,
+     "y": 230,
+     "en": "El primero",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "6²+6²+6²+6² = 144",
+     "x": 70,
+     "y": 430,
+     "en": "El segundo",
+     "id": "r",
+     "color": "verde",
+     "tam": 100
+    },
+    {
+     "a": "palomita",
+     "x": 850,
+     "y": 400,
+     "en": "Gana"
+    }
+   ],
+   "limpia": true,
+   "inicio": 22.04
+  }
+ ],
+ "duracion": 30.43
+}

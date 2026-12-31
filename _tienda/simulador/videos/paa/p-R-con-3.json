@@ -1,0 +1,154 @@
+{
+ "id": "paa-p-R-con-3",
+ "reactivo": "R-con-3",
+ "tema": "concordancia",
+ "titulo": "Blusa y pantalón… ¿blanco?",
+ "superficie": "raya",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R-con-3.mp3",
+ "pasos": [
+  {
+   "escena": "Suena bien",
+   "voz": "Compró una blusa y un pantalón blanco. Suena bien, ¿no? Pues ahí está la trampa.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "una blusa y un pantalón",
+     "x": 80,
+     "y": 200,
+     "en": "una blusa",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "blanco",
+     "x": 80,
+     "y": 340,
+     "en": "blanco",
+     "id": "b",
+     "color": "amarillo",
+     "tam": 100
+    },
+    {
+     "a": "subraya",
+     "sobre": "b",
+     "color": "rojo",
+     "en": "la trampa"
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "¿Y la blusa?",
+   "voz": "Si dices blanco, solo hablas del pantalón. ¿Y la blusa, de qué color es?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "pantalón → blanco",
+     "x": 80,
+     "y": 220,
+     "en": "solo hablas",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "blusa → ¿?",
+     "x": 80,
+     "y": 400,
+     "en": "la blusa",
+     "color": "rojo",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.77
+  },
+  {
+   "escena": "Prueba «ellos»",
+   "voz": "Haz esta prueba: cambia las dos prendas por ellos. Ellos son blancos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "blusa + pantalón",
+     "x": 80,
+     "y": 200,
+     "en": "las dos prendas",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "= ellos",
+     "x": 620,
+     "y": 200,
+     "en": "por ellos",
+     "color": "azul",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "son blancos",
+     "x": 80,
+     "y": 420,
+     "en": "son blancos",
+     "id": "r",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "blancos"
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.44
+  },
+  {
+   "escena": "Quédate con esto",
+   "voz": "Son dos cosas, entonces va en plural. Y si una es masculina, gana el masculino. Blancos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "dos cosas → plural",
+     "x": 80,
+     "y": 180,
+     "en": "dos cosas",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "fem. + masc. → masc.",
+     "x": 80,
+     "y": 320,
+     "en": "una es masculina",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "blancos",
+     "x": 80,
+     "y": 500,
+     "en": "Blancos",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "palomita",
+     "x": 480,
+     "y": 470,
+     "en": "Blancos"
+    }
+   ],
+   "limpia": true,
+   "inicio": 16.93
+  }
+ ],
+ "duracion": 23.8
+}

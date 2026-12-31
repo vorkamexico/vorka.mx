@@ -1,0 +1,177 @@
+{
+ "id": "paa-p-R4-pun-4",
+ "reactivo": "R4-pun-4",
+ "tema": "puntuacion",
+ "titulo": "¿Fueron tres personas o seis?",
+ "superficie": "noche",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R4-pun-4.mp3",
+ "pasos": [
+  {
+   "escena": "¿Cuántos fueron?",
+   "voz": "¿Cuántas personas fueron? Con puras comas, parecen seis: Ana, Puebla, Luis, Toluca, Marta y León.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Ana, de Puebla, Luis, de",
+     "x": 70,
+     "y": 200,
+     "en": "Con puras comas",
+     "tam": 76
+    },
+    {
+     "a": "escribe",
+     "texto": "Toluca, y Marta, de León",
+     "x": 70,
+     "y": 310,
+     "en": "parecen seis",
+     "tam": 76
+    },
+    {
+     "a": "escribe",
+     "texto": "¿6?",
+     "x": 420,
+     "y": 510,
+     "en": "Marta y",
+     "color": "rojo",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Haz cajitas",
+   "voz": "Haz cajitas. Ana con su ciudad. Luis con la suya. Marta con la suya. Son tres.",
+   "acciones": [
+    {
+     "a": "caja",
+     "x": 60,
+     "y": 90,
+     "w": 420,
+     "h": 110,
+     "color": "amarillo",
+     "en": "Ana"
+    },
+    {
+     "a": "escribe",
+     "texto": "Ana, de Puebla",
+     "x": 90,
+     "y": 170,
+     "en": "Ana",
+     "tam": 70
+    },
+    {
+     "a": "caja",
+     "x": 60,
+     "y": 250,
+     "w": 420,
+     "h": 110,
+     "color": "amarillo",
+     "en": "Luis"
+    },
+    {
+     "a": "escribe",
+     "texto": "Luis, de Toluca",
+     "x": 90,
+     "y": 330,
+     "en": "Luis",
+     "tam": 70
+    },
+    {
+     "a": "caja",
+     "x": 60,
+     "y": 410,
+     "w": 420,
+     "h": 110,
+     "color": "amarillo",
+     "en": "Marta"
+    },
+    {
+     "a": "escribe",
+     "texto": "Marta, de León",
+     "x": 90,
+     "y": 490,
+     "en": "Marta",
+     "tam": 70
+    },
+    {
+     "a": "escribe",
+     "texto": "3",
+     "x": 680,
+     "y": 370,
+     "en": "Son tres",
+     "color": "verde",
+     "tam": 220
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.87
+  },
+  {
+   "escena": "Dentro y entre",
+   "voz": "Dentro de cada cajita va coma. Entre una caja y otra, punto y coma.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "dentro →  ,",
+     "x": 80,
+     "y": 220,
+     "en": "Dentro",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "entre →  ;",
+     "x": 80,
+     "y": 430,
+     "en": "Entre una",
+     "color": "verde",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 14.36
+  },
+  {
+   "escena": "La otra trampa",
+   "voz": "Y ojo con esta: después de asistieron no van dos puntos. El verbo y su lista van pegados.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Asistieron:",
+     "x": 80,
+     "y": 220,
+     "en": "asistieron",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "no van"
+    },
+    {
+     "a": "escribe",
+     "texto": "Asistieron Ana, de Puebla;…",
+     "x": 80,
+     "y": 420,
+     "en": "El verbo",
+     "color": "verde",
+     "tam": 76
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.61
+  }
+ ],
+ "duracion": 26.2
+}

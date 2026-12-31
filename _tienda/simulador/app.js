@@ -1613,7 +1613,7 @@
       '<b>' + titulo + (ok1 && st.racha >= 3 ? ' <span class="sim-seguidas">' + st.racha + ' seguidas</span>' : '') + '</b>' + ritmoHTML(st) + '<p class="sim-correcta">Respuesta: <b>' + correcta + '</b>' + (parcial ? '<small>' + parcial + '</small>' : '') + '</p>' +
       (ok1 ? '' : (st.sel2 !== st.sel1 ? porqueHTML(r, st.sel2, orden) : '') + porqueHTML(r, st.sel1, orden, st.sel2 != null && st.sel2 !== st.sel1 ? 'antes' : '')) +
       '<details' + (ok1 ? '' : ' open') + '><summary>Solución paso a paso</summary><ol class="sim-pasos">' + r.pasos.map(function (p) { return '<li>' + letras(p, orden) + '</li>'; }).join('') + '</ol>' +
-      '<div class="sim-regla"><span>La regla</span><p>' + letras(r.regla, orden) + '</p></div></details>' + (ok1 ? '' : cajaVideos(r.tema, true)) + apunteHTML(r) + '</div></div>' +
+      '<div class="sim-regla"><span>La regla</span><p>' + letras(r.regla, orden) + '</p></div></details>' + (ok1 ? '' : cajaVideos(r.tema, true, r.id)) + apunteHTML(r) + '</div></div>' +
       '<div class="sim-acc"><button class="btn tinta" id="b-sig">' + (ultimo ? 'Terminar sección' : 'Siguiente') + ' ' + FL + '</button></div>';
   }
   // Tu tiempo en el reactivo contra el ritmo del simulacro (límite de la sección entre sus reactivos). Solo con cronómetro.
@@ -2539,7 +2539,9 @@
     VID_CARGANDO = api('videos' + (/[?&]borradores=1/.test(location.search) ? '?borradores=1' : '')).then(function (d) { VID = d; return d; }, function () { VID = { videos: [] }; return VID; });
     return VID_CARGANDO;
   }
-  function videosDeTema(t) { return ((VID && VID.videos) || []).filter(function (v) { return v.tema === t; }); }
+  function videosDeTema(t) { return ((VID && VID.videos) || []).filter(function (v) { return v.tema === t && !v.reactivo; }); }
+  // Videos que resuelven una pregunta concreta: solo salen en su solución (en la pista o en la lista regalarían la respuesta)
+  function videosDePregunta(id) { return ((VID && VID.videos) || []).filter(function (v) { return v.reactivo === id; }); }
   function videoPorId(id) { var l = (VID && VID.videos) || []; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
   function videosVistos() { return leer(K_VISTOS_V) || {}; }
   function minSeg(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
@@ -2550,7 +2552,7 @@
       var visto = videosVistos()[v.id];
       return '<button type="button" class="sim-vbtn' + (chico ? ' chico' : '') + (VID.bloqueado ? ' bloq' : '') + '" data-video="' + esc(v.id) + '">' +
         '<span class="sim-vbtn-i' + (VID.bloqueado ? '' : ' sv-s-' + superficieDe(v)) + '" aria-hidden="true">' + (VID.bloqueado ? ICONO.candado : ICONO.play) + '</span>' +
-        '<span class="sim-vbtn-t"><b>' + (VID.bloqueado ? 'Video del tema' : 'Video: ' + esc(v.titulo)) + '</b><small>' + (VID.bloqueado ? 'Con el plan Completo · ' : '') + minSeg(v.duracion) + ' min' + (visto ? ' · ya lo viste' : '') + '</small></span></button>';
+        '<span class="sim-vbtn-t"><b>' + (VID.bloqueado ? (v.reactivo ? 'Esta pregunta, en video' : 'Video del tema') : (v.reactivo ? '' : 'Video: ') + esc(v.titulo)) + '</b><small>' + (VID.bloqueado ? 'Con el plan Completo · ' : '') + (v.reactivo && !VID.bloqueado ? 'Esta pregunta, en video · ' : '') + minSeg(v.duracion) + ' min' + (visto ? ' · ya lo viste' : '') + '</small></span></button>';
     }
   }
   function conectarBotonesVideo(raiz) {
@@ -2562,10 +2564,12 @@
     });
   }
   // Lugar para los botones de video de un tema; llenarVideos() los pinta cuando ya se sabe qué videos hay
-  function cajaVideos(t, chico) { return '<div class="sim-vcaja" data-tema="' + esc(t) + '"' + (chico ? ' data-chico="1"' : '') + '></div>'; }
+  function cajaVideos(t, chico, reactivo) { return '<div class="sim-vcaja" data-tema="' + esc(t) + '"' + (reactivo ? ' data-reactivo="' + esc(reactivo) + '"' : '') + (chico ? ' data-chico="1"' : '') + '></div>'; }
   function llenarVideos() {
     cargarVideos().then(function () {
-      app.querySelectorAll('.sim-vcaja').forEach(function (c) { c.innerHTML = botonesVideo(c.dataset.tema, c.dataset.chico === '1'); conectarBotonesVideo(c); });
+      app.querySelectorAll('.sim-vcaja').forEach(function (c) { var chico = c.dataset.chico === '1';
+        // Primero el video de esta pregunta; si no tiene, el del tema
+        c.innerHTML = videosDePregunta(c.dataset.reactivo || '-').map(function (v) { return botonVideo(v, chico); }).join('') || botonesVideo(c.dataset.tema, chico); conectarBotonesVideo(c); });
     });
   }
 
@@ -2586,8 +2590,9 @@
   };
   var SUPERFICIE_DE = { matematicas: ['pizarra', 'cuadricula', 'plano'], lectura: ['libro', 'noche'], redaccion: ['raya', 'blanco'], ingles: ['noche', 'blanco', 'plano'] };
   function superficieDe(v) {
+    if (SUPERFICIES[v.superficie]) return v.superficie;
     var sec = seccionDeTema(v.tema), lista = SUPERFICIE_DE[sec] || Object.keys(SUPERFICIES);
-    var k = ((VID && VID.videos) || []).filter(function (x) { return seccionDeTema(x.tema) === sec; }).map(function (x) { return x.id; }).indexOf(v.id);
+    var k = ((VID && VID.videos) || []).filter(function (x) { return seccionDeTema(x.tema) === sec && !x.reactivo; }).map(function (x) { return x.id; }).indexOf(v.id);
     return lista[Math.max(0, k) % lista.length];
   }
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -2744,7 +2749,7 @@
     caja.className = 'sim-video';
     caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true'); caja.setAttribute('aria-label', 'Video: ' + v.titulo);
     caja.innerHTML = '<div class="sv-panel" style="--sv:' + esc(SIM.color || '#6B2A85') + '">' +
-      '<header class="sv-cab"><div><span class="sv-cab-e">Video del tema · ' + esc(nombreTema(v.tema)) + '</span><b>' + esc(v.titulo) + '</b></div><button type="button" class="sv-x" id="sv-x" aria-label="Cerrar video">✕</button></header>' +
+      '<header class="sv-cab"><div><span class="sv-cab-e">' + (v.reactivo ? 'Esta pregunta' : 'Video del tema') + ' · ' + esc(nombreTema(v.tema)) + '</span><b>' + esc(v.titulo) + '</b></div><button type="button" class="sv-x" id="sv-x" aria-label="Cerrar video">✕</button></header>' +
       '<div class="sv-escenario sv-s-' + superficieDe(v) + '"><div class="sv-pizarra" id="sv-pizarra"></div><span class="sv-escena-n" id="sv-escena-n"></span>' +
         '<div class="sv-cuenta" id="sv-reloj" hidden><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="sv-reloj-a" cx="22" cy="22" r="19"/></svg><b id="sv-reloj-n"></b><span>Resuélvelo</span></div>' +
         '<button type="button" class="sv-play-g" id="sv-play-g" aria-label="Reproducir">' + ICONO.play + '</button><button type="button" class="sv-saltar" id="sv-saltar" hidden>Ver la respuesta</button></div>' +
@@ -2846,9 +2851,9 @@
   function pantallaVideos() {
     detenerReloj(); pintarBarra();
     if (!VID) { h('<div class="sim-cargando"><span class="sim-giro" aria-hidden="true"></span>Cargando los videos…</div>'); cargarVideos().then(pantallaVideos); return; }
-    var grupos = L.temasPorSeccion(B, {}), vistos = videosVistos(), total = VID.videos.length, n = VID.videos.filter(function (v) { return vistos[v.id]; }).length;
+    var grupos = L.temasPorSeccion(B, {}), vistos = videosVistos(), deTema = VID.videos.filter(function (v) { return !v.reactivo; }), total = deTema.length, n = deTema.filter(function (v) { return vistos[v.id]; }).length;
     var listas = grupos.map(function (g) {
-      var vs = VID.videos.filter(function (v) { return g.temas.some(function (t) { return t.id === v.tema; }); });
+      var vs = deTema.filter(function (v) { return g.temas.some(function (t) { return t.id === v.tema; }); });
       return vs.length ? '<section class="sim-vsec"><h2 class="sim-h3">' + esc(g.nombre) + '</h2><div class="sim-vlista">' + vs.map(function (v) { return botonVideo(v); }).join('') + '</div></section>' : '';
     }).join('');
     h('<section class="sim-intro sim-videos"><span class="sim-paso">Plan Completo</span><h1>Videos de los temas</h1>' +

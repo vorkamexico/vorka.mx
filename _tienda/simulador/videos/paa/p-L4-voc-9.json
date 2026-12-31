@@ -1,0 +1,167 @@
+{
+ "id": "paa-p-L4-voc-9",
+ "reactivo": "L4-voc-9",
+ "tema": "vocabulario",
+ "titulo": "Es bueno porque es antiguo… ¿seguro?",
+ "superficie": "pizarra",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-L4-voc-9.mp3",
+ "pasos": [
+  {
+   "escena": "¿Te convence?",
+   "voz": "Es buena, porque es antigua. ¿Te convence? Entonces operar sin anestesia también es bueno. También es antiguo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "antigua → buena",
+     "x": 80,
+     "y": 200,
+     "en": "Es buena",
+     "id": "x",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "operar sin anestesia",
+     "x": 80,
+     "y": 380,
+     "en": "operar",
+     "color": "rojo",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "→ ¿¿buena??",
+     "x": 80,
+     "y": 510,
+     "en": "también es bueno",
+     "color": "rojo",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "¿Dónde falla?",
+   "voz": "Suena absurdo. Y nadie mintió: sí es antiguo. Lo que falla es la conclusión.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "el dato: cierto",
+     "x": 80,
+     "y": 220,
+     "en": "nadie mintió",
+     "color": "verde",
+     "tam": 100
+    },
+    {
+     "a": "palomita",
+     "x": 660,
+     "y": 190,
+     "en": "sí es antiguo"
+    },
+    {
+     "a": "escribe",
+     "texto": "la conclusión",
+     "x": 80,
+     "y": 420,
+     "en": "la conclusión",
+     "id": "c",
+     "color": "rojo",
+     "tam": 100
+    },
+    {
+     "a": "tacha",
+     "sobre": "c",
+     "color": "rojo",
+     "en": "conclusión."
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.8
+  },
+  {
+   "escena": "La palabra",
+   "voz": "Eso es una falacia: un argumento que parece válido, pero no lo es. No es lo mismo que una mentira.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "falacia",
+     "x": 80,
+     "y": 190,
+     "en": "una falacia",
+     "id": "f",
+     "color": "amarillo",
+     "tam": 140
+    },
+    {
+     "a": "escribe",
+     "texto": "parece válido, no lo es",
+     "x": 80,
+     "y": 350,
+     "en": "parece válido",
+     "tam": 92
+    },
+    {
+     "a": "escribe",
+     "texto": "≠ mentira",
+     "x": 80,
+     "y": 510,
+     "en": "No es lo mismo",
+     "color": "rosa",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 14.15
+  },
+  {
+   "escena": "Dónde estaba la pista",
+   "voz": "La pista estaba en los dos puntos. Lo que viene después casi siempre explica la palabra difícil.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "falacia",
+     "x": 80,
+     "y": 280,
+     "en": "La pista",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": ":",
+     "x": 400,
+     "y": 280,
+     "en": "los dos puntos",
+     "id": "p",
+     "color": "amarillo",
+     "tam": 170
+    },
+    {
+     "a": "circulo",
+     "sobre": "p",
+     "color": "amarillo",
+     "en": "los dos puntos"
+    },
+    {
+     "a": "escribe",
+     "texto": "aquí se explica",
+     "x": 480,
+     "y": 280,
+     "en": "Lo que viene",
+     "color": "verde",
+     "tam": 84
+    }
+   ],
+   "limpia": true,
+   "inicio": 21.07
+  }
+ ],
+ "duracion": 27.64
+}
