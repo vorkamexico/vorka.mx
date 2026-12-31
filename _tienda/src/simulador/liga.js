@@ -52,10 +52,31 @@ export function materiasLiga(sim) {
   for (const x of B.REACTIVOS) if (corta(x)) n[x.seccion] = (n[x.seccion] || 0) + 1;
   return B.SECCIONES.filter(s => (n[s.id] || 0) >= LIGA.preguntas).map(s => ({ id: s.id, nombre: s.nombre || s.id, preguntas: n[s.id] }));
 }
+// Lo que ya le salió a esta persona en sus últimas partidas de ese simulador: cuándo vio cada pregunta (0 = la partida más
+// reciente) y con qué materias abrieron las dos últimas del mismo modo.
+const PARTIDAS_VISTAS = 40, POCAS = 40;
+async function vistasDe(env, jugadorId, app, modo) {
+  const filas = await all(env, 'SELECT modo, preguntas FROM liga_rondas WHERE jugador_id = ? AND app = ? ORDER BY creado DESC LIMIT ?', jugadorId, app, PARTIDAS_VISTAS);
+  const hace = new Map(), inicios = [];
+  filas.forEach((f, k) => {
+    let q; try { q = JSON.parse(f.preguntas); } catch { return; }
+    for (const x of q) if (!hace.has(x.id)) hace.set(x.id, k);
+    if (f.modo === modo && inicios.length < 2 && q[0]) inicios.push(q[0].sec);
+  });
+  return { hace, inicios };
+}
+// Primero las que no ha visto; si ya las vio todas, la mitad que vio hace más tiempo
+function masFrescas(lista, vistas) {
+  if (!vistas?.hace.size) return lista;
+  const nuevas = lista.filter(x => !vistas.hace.has(x.id));
+  if (nuevas.length) return nuevas;
+  return [...lista].sort((a, b) => vistas.hace.get(b.id) - vistas.hace.get(a.id)).slice(0, Math.ceil(lista.length / 2));
+}
 // Una ronda: lo que ve el navegador (sin respuesta) y lo que guarda el servidor (con respuesta). Sección al azar con el peso
 // del examen real (o solo la materia pedida); dentro de ella, una pregunta corta que no haya salido en la ronda.
 // secs: varias materias (las de una sala en ese simulador). ids: las mismas preguntas de otra ronda (reto del mismo simulador).
-export function armarRonda(sim, { azar = Math.random, n = LIGA.preguntas, sec = null, secs = null, ids = null } = {}) {
+// vistas: lo que ya le salió a esa persona (ver vistasDe), para que cada partida sea distinta y no empiece igual.
+export function armarRonda(sim, { azar = Math.random, n = LIGA.preguntas, sec = null, secs = null, ids = null, vistas = null } = {}) {
   const B = sim.BANCO, pesos = pesosExamen(B);
   if (ids) {
     const fijos = ids.map(id => B.REACTIVOS.find(x => x.id === id)).filter(Boolean);
@@ -65,26 +86,32 @@ export function armarRonda(sim, { azar = Math.random, n = LIGA.preguntas, sec = 
   for (const x of B.REACTIVOS) if (corta(x) && (!sec || x.seccion === sec) && (!secs || secs.includes(x.seccion))) (pool[x.seccion] ||= []).push(x);
   const hay = Object.keys(pool);
   if (!hay.length) throw new Error(`Liga ${sim.APP}: no hay preguntas cortas`);
-  const peso = s => pesos[s] ?? 1, total = hay.reduce((t, s) => t + peso(s), 0);
+  // Una materia con pocas preguntas cortas pesa menos: Lectura del PAA vale 25 % del examen, pero solo tiene 9 cortas y
+  // salían las mismas en casi todas las partidas (dic 2026)
+  const peso = s => (pesos[s] ?? 1) * Math.min(1, pool[s].length / POCAS);
   const elegidos = [], usados = new Set();
   for (let guarda = 0; elegidos.length < n && guarda < n * 30; guarda++) {
-    let r = azar() * total, s = hay[hay.length - 1];
-    for (const c of hay) { r -= peso(c); if (r <= 0) { s = c; break; } }
-    const libres = pool[s].filter(x => !usados.has(x.id));
-    if (!libres.length) continue;
-    const x = libres[Math.floor(azar() * libres.length)];
+    const libres = Object.fromEntries(hay.map(s => [s, pool[s].filter(x => !usados.has(x.id))]).filter(([, l]) => l.length));
+    let con = Object.keys(libres);
+    if (!con.length) break;
+    // La primera no abre con la materia de las últimas partidas
+    if (!elegidos.length) { const otras = con.filter(s => !vistas?.inicios.includes(s)); if (otras.length) con = otras; }
+    let r = azar() * con.reduce((t, s) => t + peso(s), 0), s = con[con.length - 1];
+    for (const c of con) { r -= peso(c); if (r <= 0) { s = c; break; } }
+    const frescas = masFrescas(libres[s], vistas), x = frescas[Math.floor(azar() * frescas.length)];
     elegidos.push(x); usados.add(x.id);
   }
   return empaquetar(B, elegidos, azar);
 }
 // Escalera: preguntas cortas que suben de nivel (porNivel de dificultad 1, luego 2, luego 3), de materias al azar con el peso
 // del examen. Si un nivel no alcanza, se completa con el nivel más cercano para que la ronda siempre tenga 12.
-export function armarEscalera(sim, { azar = Math.random, porNivel = JUEGO.escalera.porNivel } = {}) {
+export function armarEscalera(sim, { azar = Math.random, porNivel = JUEGO.escalera.porNivel, vistas = null } = {}) {
   const B = sim.BANCO, pesos = pesosExamen(B), peso = s => pesos[s] ?? 1;
   const cortas = B.REACTIVOS.filter(corta), usados = new Set(), elegidos = [];
   const una = lista => {
-    const libres = lista.filter(x => !usados.has(x.id));
+    let libres = masFrescas(lista.filter(x => !usados.has(x.id)), vistas);
     if (!libres.length) return null;
+    if (!elegidos.length) { const otras = libres.filter(x => !vistas?.inicios.includes(x.seccion)); if (otras.length) libres = otras; }
     const total = libres.reduce((t, x) => t + peso(x.seccion), 0);
     let r = azar() * total;
     for (const x of libres) { r -= peso(x.seccion); if (r <= 0) return x; }
@@ -424,7 +451,7 @@ export async function retarLiga(req, env, sims, dentroDelLimite, ahora = Date.no
   if ((hoyN?.n || 0) >= RETOS.maxDia) return fail(`Ya mandaste ${RETOS.maxDia} retos hoy. Mañana mandas más.`, 429);
   if (dentroDelLimite && !(await dentroDelLimite(env, `liga-ronda:${jugador.id}`, LIGA.rondasDia, 86400))) return fail('Ya jugaste muchas rondas hoy. Descansa y regresa mañana.', 429);
   await asegurarSemana(env, jugador, sim.APP, ahora);
-  const { cliente, clave } = armarRonda(sim, { n: RETOS.preguntas, secs: mia.secs.map(x => x.id) });
+  const { cliente, clave } = armarRonda(sim, { n: RETOS.preguntas, secs: mia.secs.map(x => x.id), vistas: await vistasDe(env, jugador.id, sim.APP, 'materia') });
   const ronda = `${jugador.id}${azarTexto(10)}`, id = azarTexto(12);
   await env.DB.batch([
     env.DB.prepare('INSERT INTO liga_rondas (id, jugador_id, app, preguntas, modo, sec, creado) VALUES (?,?,?,?,?,?,?)').bind(ronda, jugador.id, sim.APP, JSON.stringify(clave), 'materia', mia.secs[0].id, new Date(ahora).toISOString()),
@@ -453,7 +480,7 @@ export async function retoLiga(req, env, sims, dentroDelLimite, ahora = Date.now
   if (!mia) return fail('Tu simulador no trae esa materia.', 403);
   // Mismo simulador: las mismas preguntas (otro orden de opciones). Distinto: las de esa materia en su propio banco.
   const deClave = x.para_app === x.de_app ? JSON.parse((await one(env, 'SELECT preguntas FROM liga_rondas WHERE id = ?', x.de_ronda))?.preguntas || '[]') : null;
-  const { cliente, clave } = deClave?.length ? armarRonda(sim, { ids: deClave.map(q => q.id) }) : armarRonda(sim, { n: RETOS.preguntas, secs: mia.secs.map(y => y.id) });
+  const { cliente, clave } = deClave?.length ? armarRonda(sim, { ids: deClave.map(q => q.id) }) : armarRonda(sim, { n: RETOS.preguntas, secs: mia.secs.map(y => y.id), vistas: await vistasDe(env, jugador.id, sim.APP, 'materia') });
   await asegurarSemana(env, jugador, sim.APP, ahora);
   const ronda = `${jugador.id}${azarTexto(10)}`;
   const u = await run(env, "UPDATE liga_retos SET estado = 'jugando', para_ronda = ? WHERE id = ? AND estado = 'pendiente'", ronda, x.id);
@@ -505,8 +532,9 @@ export async function rondaLiga(req, env, sims, dentroDelLimite, ahora = Date.no
   if (dentroDelLimite && !(await dentroDelLimite(env, `liga-ronda:${jugador.id}`, LIGA.rondasDia, 86400)))
     return fail('Ya jugaste muchas rondas hoy. Descansa y regresa mañana.', 429);
   await asegurarSemana(env, jugador, sim.APP, ahora);
+  const vistas = await vistasDe(env, jugador.id, sim.APP, modo);
   const n = modo === 'relampago' ? JUEGO.relampago.preguntas : modo === 'aguante' ? JUEGO.aguante.max : LIGA.preguntas;
-  const { cliente, clave } = modo === 'escalera' ? armarEscalera(sim) : armarRonda(sim, { n, sec });
+  const { cliente, clave } = modo === 'escalera' ? armarEscalera(sim, { vistas }) : armarRonda(sim, { n, sec, vistas });
   const id = `${jugador.id}${azarTexto(10)}`;
   await run(env, 'INSERT INTO liga_rondas (id, jugador_id, app, preguntas, modo, sec, creado) VALUES (?,?,?,?,?,?,?)', id, jugador.id, sim.APP, JSON.stringify(clave), modo, sec, new Date(ahora).toISOString());
   return json({ ronda: id, modo, preguntas: conClave(cliente, clave), ...(modo === 'relampago' ? { segundos: JUEGO.relampago.segundos } : {}),
