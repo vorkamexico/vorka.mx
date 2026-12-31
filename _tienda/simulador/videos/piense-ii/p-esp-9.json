@@ -1,0 +1,148 @@
+{
+ "id": "piense-p-esp-9",
+ "reactivo": "P2-esp-9",
+ "tema": "esp_lengua",
+ "titulo": "El piano que no se movió",
+ "superficie": "noche",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-esp-9.mp3",
+ "pasos": [
+  {
+   "escena": "Prueba una",
+   "voz": "Todavía no llega el camión. Todavía no termina. Todavía vive en Puebla. Las tres suenan bien.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "todavía no llega",
+     "x": 80,
+     "y": 200,
+     "en": "Todavía no llega",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "todavía no termina",
+     "x": 80,
+     "y": 350,
+     "en": "Todavía no termina",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "todavía vive en Puebla",
+     "x": 80,
+     "y": 500,
+     "en": "Todavía vive",
+     "tam": 92
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Les falta algo",
+   "voz": "Si puedes decir todavía, lleva acento. Y en esas tres se lo quitaron. Fuera.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "aún = todavía",
+     "x": 80,
+     "y": 240,
+     "en": "lleva acento",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "aun no llega",
+     "x": 80,
+     "y": 440,
+     "en": "en esas tres",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "quitaron"
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.22
+  },
+  {
+   "escena": "«Aun así»",
+   "voz": "Aun así quiere decir incluso así. No es todavía, entonces va sin acento. Ahí se lo pusieron de más.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "aun así = incluso así",
+     "x": 80,
+     "y": 230,
+     "en": "Aun así",
+     "color": "azul",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "aún así",
+     "x": 80,
+     "y": 440,
+     "en": "sin acento",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "de más"
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.82
+  },
+  {
+   "escena": "La buena",
+   "voz": "Ni aun con ayuda pudimos mover el piano. O sea, ni siquiera con ayuda. Sin acento, y está perfecta.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Ni aun con ayuda",
+     "x": 80,
+     "y": 230,
+     "en": "Ni aun",
+     "id": "r",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "= ni siquiera",
+     "x": 80,
+     "y": 420,
+     "en": "ni siquiera",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "palomita",
+     "x": 720,
+     "y": 400,
+     "en": "está perfecta"
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.07
+  }
+ ],
+ "duracion": 26.28
+}

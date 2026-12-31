@@ -1,0 +1,147 @@
+{
+ "id": "piense-p-esp-25",
+ "reactivo": "P2-esp-25",
+ "tema": "esp_lengua",
+ "titulo": "Satisfacer es primo de hacer",
+ "superficie": "raya",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-esp-25.mp3",
+ "pasos": [
+  {
+   "escena": "Primos",
+   "voz": "Satisfacer termina en facer. Es hacer, pero en antiguo. Por eso se portan igual.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "satis | facer",
+     "x": 80,
+     "y": 240,
+     "en": "Satisfacer",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "facer = hacer",
+     "x": 80,
+     "y": 440,
+     "en": "Es hacer",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Usa el fácil",
+   "voz": "Entonces conjuga el fácil. El partido no me hizo feliz. Hizo, no hació.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "hizo",
+     "x": 80,
+     "y": 240,
+     "en": "no me hizo",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "palomita",
+     "x": 420,
+     "y": 210,
+     "en": "feliz"
+    },
+    {
+     "a": "escribe",
+     "texto": "hació",
+     "x": 80,
+     "y": 440,
+     "en": "Hizo, no",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "hació."
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.74
+  },
+  {
+   "escena": "Pégalo",
+   "voz": "Cambia la hache por efe y pégale satis. Te queda satisfizo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "hizo → fizo",
+     "x": 80,
+     "y": 230,
+     "en": "la hache",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "satisfizo",
+     "x": 80,
+     "y": 440,
+     "en": "pégale",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "satisfizo."
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.54
+  },
+  {
+   "escena": "¿Con acento?",
+   "voz": "Hizo no lleva acento, y satisfizo tampoco. Y funciona con todos: haré, satisfaré.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "satisfizó",
+     "x": 80,
+     "y": 220,
+     "en": "no lleva",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "tampoco"
+    },
+    {
+     "a": "escribe",
+     "texto": "haré → satisfaré",
+     "x": 80,
+     "y": 440,
+     "en": "con todos",
+     "color": "verde",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.49
+  }
+ ],
+ "duracion": 24.45
+}

@@ -1,0 +1,158 @@
+{
+ "id": "piense-p-mat-89",
+ "reactivo": "P2-mat-89",
+ "tema": "mat_estadistica",
+ "titulo": "Dos rojas seguidas",
+ "superficie": "libro",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-mat-89.mp3",
+ "pasos": [
+  {
+   "escena": "Saca una",
+   "voz": "Hay cinco pelotas y tres son rojas. La primera sale roja tres de cada cinco veces.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M75 220 A55 55 0 1 1 185 220 A55 55 0 1 1 75 220",
+     "color": "rojo",
+     "en": "cinco pelotas"
+    },
+    {
+     "a": "trazo",
+     "d": "M225 220 A55 55 0 1 1 335 220 A55 55 0 1 1 225 220",
+     "color": "rojo",
+     "en": "cinco pelotas"
+    },
+    {
+     "a": "trazo",
+     "d": "M375 220 A55 55 0 1 1 485 220 A55 55 0 1 1 375 220",
+     "color": "rojo",
+     "en": "cinco pelotas"
+    },
+    {
+     "a": "trazo",
+     "d": "M525 220 A55 55 0 1 1 635 220 A55 55 0 1 1 525 220",
+     "color": "azul",
+     "en": "cinco pelotas"
+    },
+    {
+     "a": "trazo",
+     "d": "M675 220 A55 55 0 1 1 785 220 A55 55 0 1 1 675 220",
+     "color": "azul",
+     "en": "cinco pelotas"
+    },
+    {
+     "a": "escribe",
+     "texto": "3/5",
+     "x": 80,
+     "y": 470,
+     "en": "La primera",
+     "tam": 150
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Ya no está",
+   "voz": "Esa pelota no regresa. Ahora quedan cuatro, y solo dos son rojas.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M75 275 L185 165",
+     "color": "blanco",
+     "en": "no regresa"
+    },
+    {
+     "a": "escribe",
+     "texto": "2/4 = 1/2",
+     "x": 420,
+     "y": 470,
+     "en": "quedan cuatro",
+     "color": "rojo",
+     "tam": 120
+    }
+   ],
+   "inicio": 6.26
+  },
+  {
+   "escena": "Multiplica",
+   "voz": "Tres quintos por un medio: tres décimos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "3/5 × 1/2 =",
+     "x": 80,
+     "y": 320,
+     "en": "Tres quintos",
+     "tam": 125
+    },
+    {
+     "a": "escribe",
+     "texto": "3/10",
+     "x": 680,
+     "y": 320,
+     "en": "un medio",
+     "id": "r",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "tres décimos"
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.14
+  },
+  {
+   "escena": "El 9/25",
+   "voz": "¿Te salió nueve veinticincoavos? Es que la regresaste a la caja. Lee bien: sin regresar.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "9/25",
+     "x": 80,
+     "y": 230,
+     "en": "nueve",
+     "id": "x",
+     "color": "rojo",
+     "tam": 130
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "la regresaste"
+    },
+    {
+     "a": "escribe",
+     "texto": "3/5 × 3/5",
+     "x": 480,
+     "y": 230,
+     "en": "la regresaste",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "sin regresar",
+     "x": 80,
+     "y": 450,
+     "en": "Lee bien",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 15.54
+  }
+ ],
+ "duracion": 22.13
+}

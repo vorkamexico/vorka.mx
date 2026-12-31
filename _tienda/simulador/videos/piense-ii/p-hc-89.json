@@ -1,0 +1,192 @@
+{
+ "id": "piense-p-hc-89",
+ "reactivo": "P2-hc-89",
+ "tema": "hc_diagramas",
+ "titulo": "Quita el cruce y listo",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-hc-89.mp3",
+ "pasos": [
+  {
+   "escena": "Ilumina",
+   "voz": "Ilumina todo lo que toca al periódico o a la cuenta. Son las regiones uno, dos, cuatro, cinco, seis y siete.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M56 220 A147 147 0 1 1 350 220 A147 147 0 1 1 56 220",
+     "color": "azul",
+     "en": "al periódico"
+    },
+    {
+     "a": "trazo",
+     "d": "M224 220 A147 147 0 1 1 518 220 A147 147 0 1 1 224 220",
+     "color": "rosa",
+     "en": "a la cuenta"
+    },
+    {
+     "a": "trazo",
+     "d": "M140 367 A147 147 0 1 1 434 367 A147 147 0 1 1 140 367",
+     "color": "blanco",
+     "en": "Son las regiones"
+    },
+    {
+     "a": "escribe",
+     "texto": "3",
+     "x": 274,
+     "y": 488,
+     "en": "Son las regiones",
+     "color": "blanco",
+     "tam": 64
+    },
+    {
+     "a": "escribe",
+     "texto": "1",
+     "x": 116,
+     "y": 205,
+     "en": "uno, dos",
+     "color": "verde",
+     "tam": 64
+    },
+    {
+     "a": "escribe",
+     "texto": "2",
+     "x": 432,
+     "y": 205,
+     "en": "uno, dos",
+     "color": "verde",
+     "tam": 64
+    },
+    {
+     "a": "escribe",
+     "texto": "4",
+     "x": 274,
+     "y": 180,
+     "en": "uno, dos",
+     "color": "verde",
+     "tam": 64
+    },
+    {
+     "a": "escribe",
+     "texto": "5",
+     "x": 192,
+     "y": 350,
+     "en": "uno, dos",
+     "color": "verde",
+     "tam": 64
+    },
+    {
+     "a": "escribe",
+     "texto": "6",
+     "x": 354,
+     "y": 350,
+     "en": "uno, dos",
+     "color": "verde",
+     "tam": 64
+    },
+    {
+     "a": "escribe",
+     "texto": "7",
+     "x": 274,
+     "y": 285,
+     "en": "uno, dos",
+     "color": "verde",
+     "tam": 64
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Quita el cruce",
+   "voz": "Pero no las dos cosas. Entonces borra donde se enciman: el cuatro y el siete.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M255 190 L320 140",
+     "color": "rojo",
+     "en": "borra donde"
+    },
+    {
+     "a": "trazo",
+     "d": "M255 295 L320 245",
+     "color": "rojo",
+     "en": "borra donde"
+    },
+    {
+     "a": "escribe",
+     "texto": "fuera 4 y 7",
+     "x": 580,
+     "y": 300,
+     "en": "se enciman",
+     "color": "rojo",
+     "tam": 88
+    }
+   ],
+   "inicio": 8.16
+  },
+  {
+   "escena": "Lo que queda",
+   "voz": "Quedan uno, dos, cinco y seis.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1, 2, 5 y 6",
+     "x": 580,
+     "y": 440,
+     "en": "Quedan",
+     "id": "r",
+     "color": "verde",
+     "tam": 92
+    }
+   ],
+   "inicio": 14.08
+  },
+  {
+   "escena": "¿Y asambleas?",
+   "voz": "Muchos dejan solo el uno y el dos. Pero nadie te habló de asambleas, así que el cinco y el seis también cuentan.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "solo 1 y 2",
+     "x": 80,
+     "y": 220,
+     "en": "solo el uno",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "Pero nadie"
+    },
+    {
+     "a": "escribe",
+     "texto": "no hablan de asambleas",
+     "x": 80,
+     "y": 390,
+     "en": "asambleas",
+     "tam": 88
+    },
+    {
+     "a": "escribe",
+     "texto": "→ 5 y 6 cuentan",
+     "x": 80,
+     "y": 540,
+     "en": "el cinco",
+     "color": "verde",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.69
+  }
+ ],
+ "duracion": 24.92
+}

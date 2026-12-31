@@ -1,0 +1,148 @@
+{
+ "id": "piense-p-hc-42",
+ "reactivo": "P2-hc-42",
+ "tema": "hc_analogias",
+ "titulo": "El dibujo y lo dibujado",
+ "superficie": "libro",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-hc-42.mp3",
+ "pasos": [
+  {
+   "escena": "En tu mano",
+   "voz": "Un mapa cabe en tu mano. El territorio, no. ¿Qué tienen que ver?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "mapa",
+     "x": 80,
+     "y": 240,
+     "en": "Un mapa",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "territorio",
+     "x": 540,
+     "y": 240,
+     "en": "El territorio",
+     "color": "azul",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "¿?",
+     "x": 440,
+     "y": 450,
+     "en": "Qué tienen",
+     "color": "rojo",
+     "tam": 150
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "La frase",
+   "voz": "El mapa es el dibujo de un territorio. Usa esa misma frase con el plano.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "el dibujo de…",
+     "x": 80,
+     "y": 230,
+     "en": "el dibujo",
+     "id": "r",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "un territorio"
+    },
+    {
+     "a": "escribe",
+     "texto": "plano = dibujo de ¿?",
+     "x": 80,
+     "y": 430,
+     "en": "esa misma frase",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 4.54
+  },
+  {
+   "escena": "Complétala",
+   "voz": "El plano es el dibujo de un edificio. Embona perfecto.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "plano → edificio",
+     "x": 80,
+     "y": 300,
+     "en": "El plano",
+     "id": "r",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Embona"
+    }
+   ],
+   "limpia": true,
+   "inicio": 9.72
+  },
+  {
+   "escena": "Las que se parecen",
+   "voz": "El arquitecto lo hace, el papel lo carga, la escala lo mide. Todos tienen que ver, pero ninguno es lo dibujado.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "arquitecto: lo hace",
+     "x": 80,
+     "y": 190,
+     "en": "El arquitecto",
+     "tam": 92
+    },
+    {
+     "a": "escribe",
+     "texto": "papel: lo carga",
+     "x": 80,
+     "y": 330,
+     "en": "el papel",
+     "tam": 92
+    },
+    {
+     "a": "escribe",
+     "texto": "escala: lo mide",
+     "x": 80,
+     "y": 470,
+     "en": "la escala",
+     "tam": 92
+    },
+    {
+     "a": "escribe",
+     "texto": "no",
+     "x": 780,
+     "y": 350,
+     "en": "ninguno",
+     "color": "rojo",
+     "tam": 150
+    }
+   ],
+   "limpia": true,
+   "inicio": 14.33
+  }
+ ],
+ "duracion": 21.71
+}

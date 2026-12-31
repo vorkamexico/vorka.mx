@@ -1,0 +1,154 @@
+{
+ "id": "piense-p-mat-49",
+ "reactivo": "P2-mat-49",
+ "tema": "mat_algebra",
+ "titulo": "Vías de tren que no se tocan",
+ "superficie": "plano",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-mat-49.mp3",
+ "pasos": [
+  {
+   "escena": "Las vías",
+   "voz": "Dos rectas paralelas son como las vías del tren: misma inclinación, distinto lugar.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M120 520 L420 160",
+     "color": "blanco",
+     "en": "Dos rectas"
+    },
+    {
+     "a": "trazo",
+     "d": "M300 520 L600 160",
+     "color": "azul",
+     "en": "vías del tren"
+    },
+    {
+     "a": "escribe",
+     "texto": "misma",
+     "x": 680,
+     "y": 280,
+     "en": "misma inclinación",
+     "color": "verde",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "pendiente",
+     "x": 680,
+     "y": 400,
+     "en": "distinto lugar",
+     "color": "verde",
+     "tam": 76
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "El 3 se queda",
+   "voz": "Entonces el tres se queda. La nueva empieza así: ye igual a tres equis más be.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "y = 3x − 2",
+     "x": 80,
+     "y": 230,
+     "en": "el tres",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "y = 3x + b",
+     "x": 80,
+     "y": 430,
+     "en": "La nueva",
+     "color": "verde",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.22
+  },
+  {
+   "escena": "Usa el punto",
+   "voz": "Mete el punto uno, cinco. Cinco es igual a tres por uno, más be. Be vale dos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "(1, 5)",
+     "x": 80,
+     "y": 190,
+     "en": "el punto",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "5 = 3(1) + b",
+     "x": 80,
+     "y": 360,
+     "en": "Cinco es igual",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "b = 2",
+     "x": 80,
+     "y": 530,
+     "en": "más be",
+     "color": "verde",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.87
+  },
+  {
+   "escena": "La trampa",
+   "voz": "Queda tres equis más dos. Mucha gente pone más cinco, pero ese cinco es la altura del punto, no be.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "y = 3x + 2",
+     "x": 80,
+     "y": 220,
+     "en": "Queda",
+     "id": "r",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Mucha gente"
+    },
+    {
+     "a": "escribe",
+     "texto": "y = 3x + 5",
+     "x": 80,
+     "y": 460,
+     "en": "más cinco",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "la altura"
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.78
+  }
+ ],
+ "duracion": 26.28
+}

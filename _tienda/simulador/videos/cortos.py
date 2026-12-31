@@ -55,6 +55,16 @@ def escribir(VIDEOS, ruta, datos):
 
 def texto(VIDEOS, r): return ' [pause] '.join(p['voz'] for p in VIDEOS[r][3])
 
+def al_silencio(mp3, t):
+    """Si el corte cae junto a una pausa y no dentro, lo lleva a la mitad de esa pausa."""
+    import re
+    o = subprocess.run(['ffmpeg', '-i', mp3, '-af', 'silencedetect=n=-35dB:d=0.4', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    Z = list(zip(map(float, re.findall(r'silence_start: ([\d.-]+)', o)), map(float, re.findall(r'silence_end: ([\d.]+)', o))))
+    if not Z or any(a <= t <= b for a, b in Z): return t
+    a, b = min(Z, key=lambda z: min(abs(z[0] - t), abs(z[1] - t)))
+    return round((a + b) / 2, 2) if min(abs(a - t), abs(b - t)) < 0.6 else t
+
+
 def armar(VIDEOS, ruta, carpeta, cuales=()):
     """Cada <reactivo>.mp3 trae el video de corrido, con una pausa entre pasos. Whisper dice en qué segundo cae cada
     palabra y el paso nuevo empieza a la mitad del silencio. Necesita faster-whisper (~/venv-voz/bin/python)."""
@@ -77,7 +87,7 @@ def armar(VIDEOS, ruta, carpeta, cuales=()):
         for i, p in enumerate(v['pasos']):
             if not i: p['inicio'] = 0; continue
             a = max(k for k in par if k < cortes[i]); b = min(k for k in par if k >= cortes[i])
-            p['inicio'] = round((W[par[a]][2] + W[par[b]][1]) / 2, 2)
+            p['inicio'] = al_silencio(mp3, round(float(W[par[a]][2] + W[par[b]][1]) / 2, 2))
             if a < cortes[i] - 1 or b > cortes[i]: print('  revisar corte', r, i, D[a:b + 1])
         v['duracion'] = round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3])), 2)
         json.dump(v, open(ruta(r), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
