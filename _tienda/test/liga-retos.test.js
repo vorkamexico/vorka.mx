@@ -94,6 +94,23 @@ describe('retos 1 a 1', () => {
     expect((await api('reto', { app: 'simulador-unam', reto: x.id, accion: 'jugar' }, eco)).status).toBe(401);
   });
 
+  it('reto general, sin sala: varias materias y cada quien con su banco', async () => {
+    const paa = await comprar('Ana López'), unam = await comprar('Beto Ruiz', 'simulador-unam');
+    expect((await api('estado', { app: 'simulador-unam' }, unam)).status).toBe(200);
+    expect((await api('retar', { app: 'simulador-paa', para: idDe('Beto') }, paa)).status).toBe(404);   // no ha jugado esta semana
+    await entrena(unam, 'simulador-unam', 'geografia');
+    const reto = await api('retar', { app: 'simulador-paa', para: idDe('Beto') }, paa);
+    expect(reto.status).toBe(200);
+    expect(new Set(clave(reto.j.ronda).map(q => q.sec)).size).toBeGreaterThan(1);
+    expect((await api('retar', { app: 'simulador-paa', para: idDe('Beto') }, paa)).status).toBe(409);
+    await contestar(paa, 'simulador-paa', reto.j, 6);
+    const x = (await api('comunidad', { app: 'simulador-unam' }, unam)).j.retos.paraMi[0];
+    expect(x).toMatchObject({ rivalEx: 'PAA', miEx: 'UNAM', sala: 'todas las materias', suyo: 6 });
+    const j = (await api('reto', { app: 'simulador-unam', reto: x.id, accion: 'jugar' }, unam)).j;
+    expect(env.DB.raw.prepare('SELECT app FROM liga_rondas WHERE id = ?').get(j.ronda).app).toBe('simulador-unam');
+    expect((await contestar(unam, 'simulador-unam', j, 8)).reto).toMatchObject({ estado: 'terminado', resultado: 'ganaste' });
+  });
+
   it('nadie reta en una materia que su simulador no trae, ni a sí mismo, ni a quien no juega esa sala', async () => {
     const paa = await comprar('Carla Díaz'), unam = await comprar('Ana López', 'simulador-unam');
     await entrena(unam, 'simulador-unam', 'geografia');

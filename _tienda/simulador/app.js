@@ -783,12 +783,14 @@
   }
   function statsHTML() {
     var d = diasPractica(), h0 = hoy(), ra = L.racha(d, h0), lg = L.logros(YO.historial, d, meta()), ok = lg.filter(function (x) { return x.ok; }).length;
-    var hizo = d.indexOf(h0) >= 0, n = esc(nombreLobo());
-    return '<div class="sim-stats">' +
+    var hizo = d.indexOf(h0) >= 0, n = esc(nombreLobo()), nom = (SIM.nombre || '').split(' ')[0];
+    // Igual que en Mi perfil: primero quién eres y luego cada número con su nombre (antes eran íconos sueltos)
+    return '<div class="sim-saludo"><h1>Hola' + (nom ? ', ' + esc(nom) : '') + '</h1><p>' + (hizo ? 'Ya practicaste hoy. Lo que sigas haciendo suma.' : ra ? 'Practica hoy para no perder tu racha.' : 'Empieza con tu lección de hoy.') + '</p></div>' +
+      '<div class="sim-stats">' +
       '<button type="button" class="sim-st-lobo" id="b-lobo" aria-label="Tu lobito ' + n + ': abrir el vestidor">' + lobo(L.animoInicio(d, h0)) + '</button>' +
-      '<button type="button" class="sim-st r' + (hizo ? ' hoy' : '') + '" id="b-logros-r" aria-label="' + ra + (ra === 1 ? ' día' : ' días') + ' de racha' + (hizo ? ', ya practicaste hoy' : ', hoy te toca') + '">' + IC_HOY.racha + '<b class="num">' + ra + '</b></button>' +
-      '<button type="button" class="sim-st l" id="b-logros" aria-label="' + ok + ' de ' + lg.length + ' logros">' + IC_HOY.logro + '<b class="num">' + ok + '</b><small>/' + lg.length + '</small></button>' +
-      '<a class="sim-st g" href="' + RUTA + '/liga/" aria-label="Tu lugar en la Liga de la semana">' + IC_HOY.liga + '<b class="num" id="liga-lugar">–</b></a>' +
+      '<button type="button" class="sim-st r' + (hizo ? ' hoy' : '') + '" id="b-logros-r" aria-label="' + ra + (ra === 1 ? ' día' : ' días') + ' de racha' + (hizo ? ', ya practicaste hoy' : ', hoy te toca') + '">' + '<span>' + IC_HOY.racha + '<b class="num">' + ra + '</b></span><small>' + (ra === 1 ? 'día' : 'días') + ' de racha</small></button>' +
+      '<button type="button" class="sim-st l" id="b-logros" aria-label="' + ok + ' de ' + lg.length + ' logros">' + '<span>' + IC_HOY.logro + '<b class="num">' + ok + '</b></span><small>de ' + lg.length + ' logros</small></button>' +
+      '<a class="sim-st g" href="' + RUTA + '/liga/" aria-label="Tu lugar en la Liga de la semana">' + '<span>' + IC_HOY.liga + '<b class="num" id="liga-lugar">–</b></span><small>tu lugar</small></a>' +
       '</div>';
   }
   // Lo primero que ves: tu siguiente lección de la ruta, con un solo botón grande
@@ -802,12 +804,11 @@
       if (g.nivel && elegido && elegido.g === g) elegido.nivelTxt = c.dominados + ' de ' + c.total + ' temas de ' + g.nivel.nombre;
       if (CAM.sec === g.id && c.siguiente && !g.nivel) elegido = { g: g, c: c };
     });
-    var nom = (SIM.nombre || '').split(' ')[0];
     if (!elegido) return '<section class="sim-ruta-hero listo"><div class="sim-ruta-lobo">' + mentor('festejo') + '</div><div class="sim-ruta-t"><small>Tu ruta</small><b>Dominaste los ' + tot + ' temas</b><p>Ahora mídete con un simulacro completo.</p></div><button type="button" class="sim-ruta-btn" id="b-temas" data-sec="">Ver mi ruta</button></section>';
     var t = B.temas[elegido.c.siguiente], hechas = 0;
     elegido.c.partes.forEach(function (p) { p.temas.forEach(function (x) { if (x.id === elegido.c.siguiente) hechas = x.huellas; }); });
     return '<section class="sim-ruta-hero">' +
-      '<div class="sim-ruta-cab"><div class="sim-ruta-lobo">' + mentor(dom ? 'feliz' : 'tranquilo') + '</div><div class="sim-ruta-t"><small>' + (nom ? 'Hola, ' + esc(nom) + ' · ' : '') + 'Hoy te toca</small><b>' + esc(t ? (t.base || t.nombre) : '') + '</b><span>' + esc(elegido.g.nombre) + ' · 5 preguntas con tutor</span></div></div>' +
+      '<div class="sim-ruta-cab"><div class="sim-ruta-lobo">' + mentor(dom ? 'feliz' : 'tranquilo') + '</div><div class="sim-ruta-t"><small>Hoy te toca</small><b>' + esc(t ? (t.base || t.nombre) : '') + '</b><span>' + esc(elegido.g.nombre) + ' · 5 preguntas con tutor</span></div></div>' +
       '<div class="sim-ruta-h" aria-label="' + hechas + ' de 5 huellas en este tema">' + [0, 1, 2, 3, 4].map(function (i) { return '<i class="' + (i < hechas ? 'si' : '') + '">' + HUELLA + '</i>'; }).join('') + '<em>' + (elegido.nivelTxt || dom + ' de ' + tot + ' temas dominados') + '</em></div>' +
       '<button type="button" class="sim-ruta-btn" id="b-hoy-leccion" data-leccion="' + elegido.c.siguiente + '">Empezar lección</button>' +
       '<button type="button" class="sim-link sim-ruta-ver" id="b-temas" data-sec="' + elegido.g.id + '">Ver toda la ruta ' + FL + '</button>' +
@@ -860,12 +861,12 @@
     // Inicio calmado (dic 2026): una tira de datos, tu siguiente lección en grande, los simulacros y lo demás plegado.
     var acc = function (id, t, sub, cuerpo, abierto) {
       var ab = HOY_ABIERTO[id] != null ? HOY_ABIERTO[id] : abierto;
-      return '<details class="sim-acc-i" id="' + id + '"' + (ab ? ' open' : '') + '><summary><span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><i aria-hidden="true">' + FL + '</i></summary><div class="sim-acc-c">' + cuerpo + '</div></details>';
+      return '<details class="sim-acc-i" id="' + id + '"' + (ab ? ' open' : '') + '><summary>' + icono({ 'acc-meta': 'estrella', 'acc-res': 'trofeo', 'acc-est': 'calendario', 'acc-avisos': 'rayo', 'acc-tuyo': 'hoja' }[id]) + '<span class="sim-acc-t"><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><i aria-hidden="true">' + FL + '</i></summary><div class="sim-acc-c">' + cuerpo + '</div></details>';
     };
     h(
-      '<div class="sim-hoy">' + statsHTML() + '<div id="liga-caja" class="sim-liga-caja">' + ligaCajaHTML(LUGAR) + '</div><div id="av-tarjeta"></div>' + retomar + examenCercaHTML() +
+      '<div class="sim-hoy">' + statsHTML() + retomar + examenCercaHTML() +
       '<div class="sim-hoy-i">' +
-      (function () { var se = puedePracticar() && conTemas ? seccionesHTML() : ''; return se ? rutaHeroHTML() + se + preparacionHTML() : preparacionHTML() + (puedePracticar() && conTemas ? rutaHeroHTML() + materiasHTML() : ''); })() +
+      (function () { var se = puedePracticar() && conTemas ? seccionesHTML() : ''; return (puedePracticar() && conTemas ? rutaHeroHTML() : '') + (se || (puedePracticar() && conTemas ? materiasHTML() : '')) + preparacionHTML(); })() +
       '<section class="sim-bloque"><h2>Simulacros</h2>' + selArea +
         (!puedePracticar() ? tarjetaPlan('practica', 'Llega al examen con práctica de sobra') : '') +
         (puedePracticar() && hayCal ? nivel({ modo: 'calentamiento', clase: '', tag: 'n1', n: 'Nivel 1', cuenta: ic, titulo: 'Calentamiento', que: 'Para agarrar ritmo con preguntas básicas e intermedias.', datos: caR + ' preguntas · ' + caM + ' min · con tutor' }) : '') +
@@ -880,7 +881,9 @@
         (puedePracticar() && debiles.length ? '<button class="sim-op sim-op-practica" data-modo="practica" data-temas="' + debiles.map(function (t) { return t.id; }).join(',') + '"><span class="sim-op-i">' + ICONO.foco + '</span><span class="sim-op-t"><b>Practicar mis temas débiles</b><small>' + esc(debiles.map(function (t) { return t.nombre; }).join(' · ')) + '</small></span><span class="sim-op-f">' + FL + '</span></button>' : '') +
       '</section>' +
       '</div>' +
-      '<section class="sim-bloque sim-bloque-mas"><h2>Lo demás</h2>' +
+      // Celular: el ranking va justo después de tu lección (lo acomoda el CSS). Compu: columna derecha.
+      '<div class="sim-hoy-l"><div id="liga-caja" class="sim-liga-caja">' + ligaCajaHTML(LUGAR) + '</div><div id="av-tarjeta"></div>' +
+      '<section class="sim-bloque sim-bloque-mas"><h2>Tu examen y tu plan</h2>' +
         acc('acc-meta', esPAA() ? 'Tu universidad y tu meta' : 'Tu meta de aciertos', esPAA() ? (uniInfo() ? esc(uniInfo().nombre) + ' · ' + m + ' por sección' : 'Elige tu universidad') : m + ' de ' + CFG.examenReactivos,
           (esPAA() ? '<div class="sim-meta' + (unis().length && !uniId() ? ' sim-meta-pend' : '') + '">' + uniHTML() + '<span class="etiqueta">Tu meta por sección</span><div class="sim-meta-v"><b class="num" id="meta-v">' + m + '</b><small>de 800 por sección</small></div>' +
             '<input type="range" id="meta" min="400" max="800" step="10" value="' + m + '" aria-label="Meta de puntaje por sección (200 a 800)">' +
@@ -894,7 +897,7 @@
         acc('acc-tuyo', 'Tu simulador', 'Lo que incluye tu plan', '<div id="tuyo-card">' + tarjetaTuyo() + '</div>') +
         '<div id="mis-sims"></div>' +
         '<div id="hoy-resena"></div>' +
-      '</section></div>'
+      '</section></div></div>'
     );
     app.querySelectorAll('[data-area]').forEach(function (b) { b.onclick = function () { guardar(K_AREA, b.dataset.area); inicio(); }; });
     app.querySelectorAll('.sim-acc-i').forEach(function (d) { d.addEventListener('toggle', function () { HOY_ABIERTO[d.id] = d.open; }); });
@@ -1142,7 +1145,7 @@
     // Productos de Vorka: la «V» de la marca en el color de cada uno (los mismos de sus portadas, marca-producto.js)
     var eco = [
       { href: RUTA + '/liga/', i: icono('rayo'), t: 'Liga semanal', s: 'Racha, misiones y ranking cada semana' },
-      { href: RUTA + '/liga/comunidad/', i: icono('grupo'), t: 'Comunidad', s: 'Quién estudia hoy, salas y retos 1 a 1' },
+      { href: RUTA + '/liga/comunidad/', i: icono('grupo'), t: 'Comunidad', s: 'Quién juega esta semana y retos 1 a 1' },
       { href: '/test-vocacional/', ext: 1, i: vk('#5B1F7A'), t: 'Test vocacional', s: 'Qué carreras van contigo' },
       { href: '/que-proyecto-social/', ext: 1, i: vk('#A8501F'), t: '¿Qué proyecto social hago?', s: 'Encuentra el tuyo; suma en tu solicitud' },
       { href: 'https://liderazgo.vorka.mx/', ext: 1, i: vk('#5B2A63'), t: 'Evaluación de liderazgo', s: 'Descubre tu estilo y cómo crecerlo' },
