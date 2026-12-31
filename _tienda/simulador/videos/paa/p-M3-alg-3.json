@@ -1,0 +1,156 @@
+{
+ "id": "paa-p-M3-alg-3",
+ "reactivo": "M3-alg-3",
+ "tema": "algebra",
+ "titulo": "Ese menos les toca a los dos",
+ "superficie": "pizarra",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-M3-alg-3.mp3",
+ "pasos": [
+  {
+   "escena": "Un menos pegado",
+   "voz": "¿Ves ese menos pegado al paréntesis? Le cambia el signo a todo lo que está adentro.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "−(x − 4)",
+     "x": 80,
+     "y": 280,
+     "en": "ese menos",
+     "id": "m",
+     "tam": 170
+    },
+    {
+     "a": "circulo",
+     "sobre": "m",
+     "color": "rosa",
+     "en": "Le cambia"
+    },
+    {
+     "a": "escribe",
+     "texto": "a todo",
+     "x": 80,
+     "y": 500,
+     "en": "a todo",
+     "color": "amarillo",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Voltea los dos",
+   "voz": "Equis se vuelve menos equis. Y menos cuatro se vuelve más cuatro. Los dos, no solo el primero.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "x → −x",
+     "x": 80,
+     "y": 230,
+     "en": "Equis se",
+     "color": "azul",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "−4 → +4",
+     "x": 80,
+     "y": 430,
+     "en": "menos cuatro",
+     "color": "azul",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.55
+  },
+  {
+   "escena": "Reparte el 3",
+   "voz": "En el otro paréntesis, reparte el tres: seis equis menos tres.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "3(2x − 1)",
+     "x": 80,
+     "y": 230,
+     "en": "En el otro",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "= 6x − 3",
+     "x": 80,
+     "y": 430,
+     "en": "reparte",
+     "color": "rosa",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.52
+  },
+  {
+   "escena": "Todo junto",
+   "voz": "Seis equis menos equis, cinco equis. Menos tres más cuatro, uno. Si te dio menos siete, al cuatro no le cambiaste el signo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "6x − x = 5x",
+     "x": 80,
+     "y": 180,
+     "en": "Seis equis",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "−3 + 4 = 1",
+     "x": 80,
+     "y": 330,
+     "en": "Menos tres",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "5x + 1",
+     "x": 80,
+     "y": 510,
+     "en": "uno. Si",
+     "id": "r",
+     "color": "verde",
+     "tam": 140
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "te dio"
+    },
+    {
+     "a": "escribe",
+     "texto": "5x − 7",
+     "x": 580,
+     "y": 510,
+     "en": "menos siete",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "al cuatro"
+    }
+   ],
+   "limpia": true,
+   "inicio": 16.98
+  }
+ ],
+ "duracion": 25.81
+}

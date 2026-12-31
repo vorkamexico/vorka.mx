@@ -1,0 +1,146 @@
+{
+ "id": "paa-p-L4-voc-4",
+ "reactivo": "L4-voc-4",
+ "tema": "vocabulario",
+ "titulo": "Si no lo esquiva, lo cuenta",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-L4-voc-4.mp3",
+ "pasos": [
+  {
+   "escena": "Un «no» chiquito",
+   "voz": "Ojo con esa palabrita: la novela no soslaya. Te están diciendo lo que no hace.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "no",
+     "x": 80,
+     "y": 280,
+     "en": "la novela",
+     "id": "n",
+     "color": "rojo",
+     "tam": 150
+    },
+    {
+     "a": "escribe",
+     "texto": "soslaya",
+     "x": 270,
+     "y": 280,
+     "en": "soslaya",
+     "tam": 130
+    },
+    {
+     "a": "circulo",
+     "sobre": "n",
+     "color": "rojo",
+     "en": "lo que"
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Lo que sí",
+   "voz": "¿Y qué sí hace? Narra la guerra con crudeza. De frente, sin suavizar.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "narra con crudeza",
+     "x": 80,
+     "y": 230,
+     "en": "Narra",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "= de frente",
+     "x": 80,
+     "y": 430,
+     "en": "De frente",
+     "color": "azul",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.86
+  },
+  {
+   "escena": "Lo contrario",
+   "voz": "Entonces soslayar es lo contrario de contarlo de frente. Es esquivarlo, sacarle la vuelta.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "de frente",
+     "x": 80,
+     "y": 220,
+     "en": "lo contrario",
+     "id": "d",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "d",
+     "color": "rojo",
+     "en": "Es esquivarlo"
+    },
+    {
+     "a": "escribe",
+     "texto": "soslayar = esquivar",
+     "x": 80,
+     "y": 440,
+     "en": "Es esquivarlo",
+     "color": "verde",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.45
+  },
+  {
+   "escena": "Pruébala",
+   "voz": "Prueba con esquivar: no los esquiva, los narra con crudeza. Embona. Con exagerar, no.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "no los esquiva: los narra",
+     "x": 80,
+     "y": 230,
+     "en": "no los",
+     "color": "verde",
+     "tam": 84
+    },
+    {
+     "a": "palomita",
+     "x": 860,
+     "y": 200,
+     "en": "Embona"
+    },
+    {
+     "a": "escribe",
+     "texto": "no los exagera",
+     "x": 80,
+     "y": 440,
+     "en": "Con exagerar",
+     "id": "x",
+     "color": "rojo",
+     "tam": 100
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "exagerar, no"
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.72
+  }
+ ],
+ "duracion": 24.76
+}

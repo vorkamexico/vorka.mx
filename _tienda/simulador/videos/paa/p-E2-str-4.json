@@ -1,0 +1,151 @@
+{
+ "id": "paa-p-E2-str-4",
+ "reactivo": "E2-str-4",
+ "tema": "en_structure",
+ "titulo": "Parece pregunta, pero no lo es",
+ "superficie": "noche",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-E2-str-4.mp3",
+ "pasos": [
+  {
+   "escena": "¿Pregunta?",
+   "voz": "Have I seen. Suena a pregunta, ¿no? Pues aquí es una afirmación.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "have I seen",
+     "x": 80,
+     "y": 260,
+     "en": "Have I",
+     "tam": 140
+    },
+    {
+     "a": "escribe",
+     "texto": "¿?",
+     "x": 80,
+     "y": 480,
+     "en": "Suena a",
+     "id": "x",
+     "color": "rojo",
+     "tam": 130
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "una afirmación"
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "El culpable",
+   "voz": "La culpa es de rarely, que es casi nunca. Cuando abre la oración, el auxiliar brinca antes del sujeto.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Rarely…",
+     "x": 80,
+     "y": 220,
+     "en": "rarely",
+     "color": "amarillo",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "have ↔ I",
+     "x": 80,
+     "y": 440,
+     "en": "el auxiliar",
+     "color": "verde",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.31
+  },
+  {
+   "escena": "El cambio",
+   "voz": "Normal sería: I have rarely seen. Pero si rarely va primero: rarely have I seen.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "I have rarely seen",
+     "x": 80,
+     "y": 230,
+     "en": "I have",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "Rarely have I seen",
+     "x": 80,
+     "y": 440,
+     "en": "va primero",
+     "id": "r",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "have I seen"
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.48
+  },
+  {
+   "escena": "La familia",
+   "voz": "Pasa igual con never, seldom y hardly. Si una de esas empieza, busca la que parece pregunta.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "never",
+     "x": 80,
+     "y": 210,
+     "en": "never",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "seldom",
+     "x": 380,
+     "y": 210,
+     "en": "seldom",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "hardly",
+     "x": 700,
+     "y": 210,
+     "en": "hardly",
+     "color": "azul",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "→ parece pregunta",
+     "x": 80,
+     "y": 430,
+     "en": "busca la",
+     "color": "verde",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 20.25
+  }
+ ],
+ "duracion": 26.83
+}

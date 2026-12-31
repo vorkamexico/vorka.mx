@@ -1,0 +1,160 @@
+{
+ "id": "paa-p-M3-geo-10",
+ "reactivo": "M3-geo-10",
+ "tema": "geometria",
+ "titulo": "El lado grande no mide 6",
+ "superficie": "plano",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-M3-geo-10.mp3",
+ "pasos": [
+  {
+   "escena": "Uno dentro de otro",
+   "voz": "Hay un triángulo chico adentro de uno grande. Tienen la misma forma.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M300 110 L560 540 H60 Z",
+     "color": "blanco",
+     "en": "un triángulo"
+    },
+    {
+     "a": "trazo",
+     "d": "M204 282 H404",
+     "color": "azul",
+     "en": "uno grande"
+    },
+    {
+     "a": "escribe",
+     "texto": "4",
+     "x": 175,
+     "y": 220,
+     "en": "Tienen",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "6",
+     "x": 60,
+     "y": 430,
+     "en": "Tienen",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "5",
+     "x": 285,
+     "y": 265,
+     "en": "la misma",
+     "color": "azul",
+     "tam": 70
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "El lado entero",
+   "voz": "El lado del chico mide cuatro. ¿Y el del grande? No es seis. Seis es solo el pedazo de abajo. Cuatro más seis, diez.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "chico: 4",
+     "x": 600,
+     "y": 230,
+     "en": "mide cuatro",
+     "color": "azul",
+     "tam": 88
+    },
+    {
+     "a": "escribe",
+     "texto": "grande: 6",
+     "x": 600,
+     "y": 380,
+     "en": "el del grande",
+     "id": "x",
+     "color": "rojo",
+     "tam": 88
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "No es"
+    },
+    {
+     "a": "escribe",
+     "texto": "4 + 6 = 10",
+     "x": 600,
+     "y": 530,
+     "en": "Cuatro más",
+     "color": "verde",
+     "tam": 84
+    }
+   ],
+   "inicio": 4.38
+  },
+  {
+   "escena": "¿Cuántas veces?",
+   "voz": "¿Cuántas veces cabe cuatro en diez? Dos y media. El grande es dos veces y media el chico.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "10 ÷ 4 = 2.5",
+     "x": 80,
+     "y": 250,
+     "en": "cabe cuatro",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "todo × 2.5",
+     "x": 80,
+     "y": 460,
+     "en": "El grande",
+     "color": "amarillo",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.43
+  },
+  {
+   "escena": "La base",
+   "voz": "Entonces la base también. Cinco por dos punto cinco, doce punto cinco.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "5 × 2.5 =",
+     "x": 80,
+     "y": 300,
+     "en": "Cinco por",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "12.5",
+     "x": 560,
+     "y": 300,
+     "en": "punto cinco, doce",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "doce"
+    }
+   ],
+   "limpia": true,
+   "inicio": 20.21
+  }
+ ],
+ "duracion": 25.73
+}

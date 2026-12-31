@@ -1,0 +1,140 @@
+{
+ "id": "paa-p-R4-pun-3",
+ "reactivo": "R4-pun-3",
+ "tema": "puntuacion",
+ "titulo": "Si abres con raya, cierra con raya",
+ "superficie": "raya",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R4-pun-3.mp3",
+ "pasos": [
+  {
+   "escena": "Quita el dato",
+   "voz": "Quítale el dato extra a la oración. ¿Qué queda? El autor murió en mil novecientos cincuenta.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "El autor",
+     "x": 80,
+     "y": 230,
+     "en": "El autor",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "murió en 1950",
+     "x": 80,
+     "y": 430,
+     "en": "murió",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Las puertas",
+   "voz": "Lo que quitaste va encerrado. Las rayas son como puertas: si abres con una, cierras con otra igual.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "— dato extra —",
+     "x": 80,
+     "y": 260,
+     "en": "encerrado",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "abre",
+     "x": 80,
+     "y": 440,
+     "en": "si abres",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "cierra",
+     "x": 510,
+     "y": 440,
+     "en": "cierras",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.78
+  },
+  {
+   "escena": "Puerta cambiada",
+   "voz": "Abrir con raya y cerrar con coma no se vale. Es otra puerta.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "— dato extra ,",
+     "x": 80,
+     "y": 300,
+     "en": "Abrir",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "no se vale"
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.1
+  },
+  {
+   "escena": "El verbo, afuera",
+   "voz": "Y murió se queda afuera. Si lo encierras, el autor se queda sin verbo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "El autor — … — murió",
+     "x": 80,
+     "y": 230,
+     "en": "se queda afuera",
+     "id": "r",
+     "color": "verde",
+     "tam": 100
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "Si lo"
+    },
+    {
+     "a": "escribe",
+     "texto": "El autor — … murió —",
+     "x": 80,
+     "y": 440,
+     "en": "encierras",
+     "id": "x",
+     "color": "rojo",
+     "tam": 100
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "sin verbo"
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.88
+  }
+ ],
+ "duracion": 22.75
+}

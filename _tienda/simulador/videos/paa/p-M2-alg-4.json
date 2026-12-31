@@ -1,0 +1,150 @@
+{
+ "id": "paa-p-M2-alg-4",
+ "reactivo": "M2-alg-4",
+ "tema": "algebra",
+ "titulo": "Los dos pedazos que se te olvidan",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-M2-alg-4.mp3",
+ "pasos": [
+  {
+   "escena": "Un cuadrado",
+   "voz": "Dibuja un cuadrado. Cada lado mide equis más cuatro.",
+   "acciones": [
+    {
+     "a": "caja",
+     "x": 120,
+     "y": 130,
+     "w": 400,
+     "h": 400,
+     "color": "azul",
+     "en": "un cuadrado"
+    },
+    {
+     "a": "escribe",
+     "texto": "x + 4",
+     "x": 230,
+     "y": 105,
+     "en": "Cada lado",
+     "color": "azul",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "x + 4",
+     "x": 545,
+     "y": 350,
+     "en": "mide equis",
+     "color": "azul",
+     "tam": 80
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Pártelo",
+   "voz": "Pártelo donde acaba la equis. Salen cuatro pedazos, no dos.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M380 130 V530 M120 390 H520",
+     "color": "rosa",
+     "en": "Pártelo"
+    },
+    {
+     "a": "escribe",
+     "texto": "4 pedazos",
+     "x": 580,
+     "y": 500,
+     "en": "Salen",
+     "color": "amarillo",
+     "tam": 92
+    }
+   ],
+   "inicio": 3.89
+  },
+  {
+   "escena": "Cada pedazo",
+   "voz": "Equis cuadrada, dieciséis, y dos rectángulos de cuatro equis. Esos son los que se olvidan.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "x²",
+     "x": 215,
+     "y": 285,
+     "en": "Equis cuadrada",
+     "color": "verde",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "16",
+     "x": 415,
+     "y": 485,
+     "en": "dieciséis",
+     "color": "verde",
+     "tam": 76
+    },
+    {
+     "a": "escribe",
+     "texto": "4x",
+     "x": 415,
+     "y": 285,
+     "en": "dos rectángulos",
+     "color": "rojo",
+     "tam": 76
+    },
+    {
+     "a": "escribe",
+     "texto": "4x",
+     "x": 215,
+     "y": 485,
+     "en": "cuatro equis",
+     "color": "rojo",
+     "tam": 76
+    }
+   ],
+   "inicio": 9.13
+  },
+  {
+   "escena": "Suma",
+   "voz": "Cuatro equis más cuatro equis, ocho equis. Equis cuadrada, más ocho equis, más dieciséis.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "4x + 4x = 8x",
+     "x": 80,
+     "y": 230,
+     "en": "Cuatro equis",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "x² + 8x + 16",
+     "x": 80,
+     "y": 440,
+     "en": "Equis cuadrada",
+     "id": "r",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "más dieciséis"
+    }
+   ],
+   "limpia": true,
+   "inicio": 15.31
+  }
+ ],
+ "duracion": 22.52
+}

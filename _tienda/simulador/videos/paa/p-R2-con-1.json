@@ -1,0 +1,148 @@
+{
+ "id": "paa-p-R2-con-1",
+ "reactivo": "R2-con-1",
+ "tema": "concordancia",
+ "titulo": "Cuarenta turistas, un solo grupo",
+ "superficie": "libro",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R2-con-1.mp3",
+ "pasos": [
+  {
+   "escena": "El camión",
+   "voz": "Llega un camión lleno. Cuarenta turistas, pero un solo grupo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "40 turistas",
+     "x": 80,
+     "y": 230,
+     "en": "Cuarenta",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "1 grupo",
+     "x": 80,
+     "y": 440,
+     "en": "un solo",
+     "color": "verde",
+     "tam": 140
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "¿Quién manda?",
+   "voz": "La oración dice el grupo de turistas. Manda grupo, no turistas. Y grupo es uno.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "El grupo",
+     "x": 80,
+     "y": 260,
+     "en": "el grupo",
+     "id": "g",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "de turistas",
+     "x": 480,
+     "y": 260,
+     "en": "de turistas",
+     "tam": 100
+    },
+    {
+     "a": "subraya",
+     "sobre": "g",
+     "color": "amarillo",
+     "en": "Manda grupo"
+    },
+    {
+     "a": "escribe",
+     "texto": "→ uno",
+     "x": 80,
+     "y": 460,
+     "en": "Y grupo",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 4.26
+  },
+  {
+   "escena": "Tápalo",
+   "voz": "Tapa lo de en medio: el grupo visitó el museo. Suena perfecto.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "El grupo (…)",
+     "x": 80,
+     "y": 230,
+     "en": "Tapa lo",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "visitó el museo",
+     "x": 80,
+     "y": 440,
+     "en": "visitó",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 10.79
+  },
+  {
+   "escena": "Pegado al hueco",
+   "voz": "Turistas está pegadito al hueco y te jala al plural. No le hagas caso. Y visitarán tampoco: ya pasó.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "visitaron",
+     "x": 80,
+     "y": 230,
+     "en": "te jala",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "No le"
+    },
+    {
+     "a": "escribe",
+     "texto": "visitarán",
+     "x": 80,
+     "y": 440,
+     "en": "visitarán",
+     "id": "y",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "y",
+     "color": "rojo",
+     "en": "ya pasó"
+    }
+   ],
+   "limpia": true,
+   "inicio": 15.37
+  }
+ ],
+ "duracion": 21.97
+}

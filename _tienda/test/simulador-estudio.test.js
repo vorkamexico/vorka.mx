@@ -395,7 +395,7 @@ describe('videos explicativos', async () => {
 
   it('los videos por pregunta apuntan a una pregunta vigente de su tema, sin letras de opción y con arranques distintos', () => {
     const P = VIDEOS['simulador-paa'].filter(v => v.reactivo), B = simuladores().find(s => s.APP === 'simulador-paa').BANCO;
-    expect(P.length).toBeGreaterThanOrEqual(12);
+    expect(P.length).toBeGreaterThanOrEqual(38);
     for (const v of P) {
       expect(B.REACTIVOS.find(r => r.id === v.reactivo)?.tema, v.id).toBe(v.tema);
       expect(v.borrador, `${v.id}: sin voz`).toBeFalsy();

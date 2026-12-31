@@ -1,0 +1,146 @@
+{
+ "id": "paa-p-R-ort-4",
+ "reactivo": "R-ort-4",
+ "tema": "ortografia",
+ "titulo": "Cámbialo todo por «eso»",
+ "superficie": "raya",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R-ort-4.mp3",
+ "pasos": [
+  {
+   "escena": "Una palabra mágica",
+   "voz": "¿Con de o sin de? No adivines. Cambia todo lo que sigue por la palabra eso.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "¿de que o que?",
+     "x": 80,
+     "y": 230,
+     "en": "Con de",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "… eso",
+     "x": 80,
+     "y": 450,
+     "en": "No adivines",
+     "id": "r",
+     "color": "verde",
+     "tam": 160
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "la palabra"
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Pienso",
+   "voz": "¿Pienso eso, o pienso de eso? Pienso eso. Entonces, el de sobra.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "pienso eso",
+     "x": 80,
+     "y": 230,
+     "en": "Pienso eso",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "pienso de que",
+     "x": 80,
+     "y": 440,
+     "en": "pienso de",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "el de"
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.98
+  },
+  {
+   "escena": "Me di cuenta",
+   "voz": "¿Me di cuenta eso? No: me di cuenta de eso. Ahí, el de falta.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "me di cuenta que",
+     "x": 80,
+     "y": 230,
+     "en": "Me di",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "No: me"
+    },
+    {
+     "a": "escribe",
+     "texto": "me di cuenta de que",
+     "x": 80,
+     "y": 440,
+     "en": "cuenta de",
+     "color": "verde",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.24
+  },
+  {
+   "escena": "Estoy seguro",
+   "voz": "Estoy seguro de eso. Suena bien, y la oración sí trae su de. Esa es la correcta.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "seguro de eso",
+     "x": 80,
+     "y": 230,
+     "en": "Estoy",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "seguro de que…",
+     "x": 80,
+     "y": 440,
+     "en": "la oración",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "palomita",
+     "x": 760,
+     "y": 410,
+     "en": "la correcta"
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.98
+  }
+ ],
+ "duracion": 23.72
+}
