@@ -313,6 +313,8 @@ var SIM_LOGICA = (function () {
     var f = v.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if (f && Number(f[2])) return Number(f[1]) / Number(f[2]);
     return v === '' || isNaN(Number(v)) ? NaN : Number(v);
   }
+  // Botón «±» de las respuestas con número: pone o quita el signo menos del principio
+  function cambiarSigno(v) { v = String(v == null ? '' : v).trim(); return /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, '') : '-' + v; }
   // Expresión algebraica → función de sus variables (una letra cada una). Acepta + − · × * / ÷ ^ ² ³, paréntesis, √,
   // multiplicación implícita (2x, 3(x+1), (x+1)(x−1)) y π. Devuelve null si no se puede leer.
   function expresion(s) {
@@ -507,7 +509,7 @@ var SIM_LOGICA = (function () {
   }
   function nivelPrep(p) { return p >= 85 ? 'Muy preparado' : p >= 70 ? 'Listo para competir' : p >= 50 ? 'Ya casi' : p >= 25 ? 'En camino' : p > 0 ? 'Empezando' : 'Sin empezar'; }
 
-  return { numero: numero, expresion: expresion, mismaExpresion: mismaExpresion, calificar: calificar, puntos2: puntos2,
+  return { numero: numero, cambiarSigno: cambiarSigno, expresion: expresion, mismaExpresion: mismaExpresion, calificar: calificar, puntos2: puntos2,
     diaDe: diaDe, masDias: masDias, semanaDe: semanaDe, diasEntre: diasEntre, planEstudio: planEstudio, sesionesHechas: sesionesHechas,
     fechaCorta: fechaCorta, hora: hora, fechaLarga: fechaLarga, tipoDe: tipoDe, miles: miles, pasoRedondo: pasoRedondo, rangoEje: rangoEje, datosGrafica: datosGrafica,
     partesPAA: partesPAA, puntajeUni: puntajeUni, TABLA_LR: TABLA_LR, TABLA_M: TABLA_M, puntajeTabla: puntajeTabla, parteDeSeccion: parteDeSeccion,

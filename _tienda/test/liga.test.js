@@ -5,7 +5,7 @@ import { d1 } from './d1.js';
 import worker from '../src/index.js';
 import { simuladores, simuladorDe, cookieAcceso } from '../src/simulador/index.js';
 import { GRATIS } from '../src/simulador/gratis.js';
-import { armarRonda, corta, cerrarLigas, ligasPanel, ocultarJugadorLiga, materiasLiga } from '../src/simulador/liga.js';
+import { armarRonda, armarEscalera, corta, cerrarLigas, ligasPanel, ocultarJugadorLiga, materiasLiga } from '../src/simulador/liga.js';
 import { LIGA, JUEGO, MISIONES, semanaDe, diaMX, cierreDe, pesosExamen, xpRespuesta, movimientos, cerrarGrupo, nombreLiga, nombreGrosero,
   nivelDe, avanzarRacha, rachaHoy, misionesDe, logrosDe, nuevosLogros, tituloValido, textoTitulo, horaLobo, dominioDe } from '../src/simulador/liga-reglas.js';
 import { crearOrden, aplicarPago } from '../src/modelo.js';
@@ -62,6 +62,23 @@ describe('reglas de la liga', () => {
 });
 
 describe('modo juego', () => {
+  it('cada partida es distinta: sin repetir lo reciente, sin abrir con la misma materia y sin abusar de una materia con pocas cortas', () => {
+    for (const s of simuladores()) for (const arma of [armarRonda, armarEscalera]) {
+      const hace = new Map(), inicios = [];
+      for (let k = 0; k < 4; k++) {
+        const { clave } = arma(s, { vistas: { hace, inicios } });
+        if (inicios.length) expect(inicios, s.APP).not.toContain(clave[0].sec);
+        inicios.unshift(clave[0].sec); inicios.length = Math.min(2, inicios.length);
+        if (s.APP !== 'simulador-paa') expect(clave.some(c => hace.has(c.id)), s.APP).toBe(false);
+        clave.forEach(c => hace.set(c.id, 0));
+      }
+    }
+    let lectura = 0; for (let k = 0; k < 300; k++) lectura += armarRonda(simuladorDe('simulador-paa')).clave.filter(c => c.sec === 'lectura').length;
+    expect(lectura / 3000).toBeLessThan(0.14);   // antes, 1 de cada 4 preguntas salía de las mismas 9
+    // Con todo visto, la ronda se arma igual y completa
+    const paa = simuladorDe('simulador-paa'), hace = new Map(paa.BANCO.REACTIVOS.map((x, i) => [x.id, i % 40]));
+    expect(armarRonda(paa, { vistas: { hace, inicios: [] } }).clave).toHaveLength(LIGA.preguntas);
+  });
   it('rondas de 10 preguntas cortas, sin lecturas, sin tutor y sin la respuesta en el navegador, en los 8 simuladores', () => {
     for (const s of simuladores()) {
       const g = armarRonda(s);

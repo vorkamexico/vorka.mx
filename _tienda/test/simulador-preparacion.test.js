@@ -45,3 +45,11 @@ describe('preparación para el examen', () => {
     expect(p.prioridad[0].id).toBe('c');
   });
 });
+
+describe('botón «±» de las respuestas con número', () => {
+  it('pone y quita el menos; lo que arma se califica bien', () => {
+    expect(['', '2', '-2', '−2', ' 3/4 ', '-'].map(L.cambiarSigno)).toEqual(['-', '-2', '2', '2', '-3/4', '']);
+    const r = { tipo: 'abierta', respuestas: ['-2'] };
+    expect([L.calificar(r, L.cambiarSigno('2')), L.calificar(r, L.cambiarSigno('') + '2'), L.calificar(r, '2')]).toEqual([1, 1, 0]);
+  });
+});
