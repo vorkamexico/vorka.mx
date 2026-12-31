@@ -76,6 +76,38 @@ describe('comunidad de la liga', () => {
     expect(c.every(q => q.sec === 'ingles')).toBe(true);
   });
 
+  it('Jugar enseña a la gente real de la semana: máximo 5, con tu lugar verdadero y sin quien pidió no salir', async () => {
+    const app = 'simulador-paa', nombres = ['Ana Uno', 'Beto Dos', 'Carla Tres', 'Dana Cuatro', 'Eva Cinco', 'Fer Seis'], c = [];
+    for (const x of nombres) { const k = await comprar(x); c.push(k); await jugar(k, app); }
+    const yo = await comprar('Zoe Siete');
+    const r = await (await pedir('/api/liga/ronda', { app }, yo)).json(); avanzar(6);
+    await pedir('/api/liga/responder', { app, ronda: r.ronda, i: 0, opcion: clave(r.ronda)[0].k }, yo);
+    let { j } = await api('estado', { app }, yo);
+    expect(j.gente).toHaveLength(5);
+    expect(j.gente[4]).toMatchObject({ yo: true, k: 7 });
+    expect(j.gente[0].cuando).toBe('jugó hoy');
+    expect(j.gentePasada).toEqual([]);
+    expect(JSON.stringify(j.gente)).not.toMatch(/@/);
+    await api('salir', { app }, c[0]);
+    ({ j } = await api('estado', { app }, yo));
+    expect(j.gente.some(f => f.n === 'Ana U.')).toBe(false);
+    // Lunes: nadie ha jugado todavía; se ve cómo terminó la semana anterior, aparte y sin decir que jugaron hoy
+    avanzar(7 * 86400);
+    ({ j } = await api('estado', { app }, c[1]));
+    expect(j.gente).toEqual([]);
+    expect(j.gentePasada).toHaveLength(3);
+    expect(j.gentePasada.every(f => f.cuando === '')).toBe(true);
+  });
+
+  it('Comunidad enseña a quien jugó en la semana aunque hoy no haya jugado nadie', async () => {
+    const yo = await comprar('Ana López'), otra = await comprar('Dana Paz');
+    await jugar(otra, 'simulador-paa');
+    avanzar(86400);
+    const { j } = await api('comunidad', { app: 'simulador-paa' }, yo);
+    expect(j.hoy).toEqual([]);
+    expect(j.gente.map(f => [f.n, f.cuando])).toEqual([['Dana P.', 'jugó ayer']]);
+  });
+
   it('hoy en tu simulador, reacciones fijas una vez al día y salas recomendadas por la materia más floja', async () => {
     const yo = await comprar('Ana López'), otra = await comprar('Dana Paz'), callada = await comprar('Eva Gil');
     await jugar(otra, 'simulador-paa', { modo: 'materia', sec: 'matematicas' });
