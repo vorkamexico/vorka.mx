@@ -377,9 +377,16 @@ const F = {
   imssVigenciaForm: { nombre: 'IMSS, servicios digitales: Solicitud de constancia de vigencia de derechos (formulario: CURP, NSS y correo asociado a tu CURP; consultado el 31 de diciembre de 2026)', url: 'https://serviciosdigitales.imss.gob.mx/gestionAsegurados-web-externo/vigencia' },
   lssVigencia: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículos 15, fracción I, 84 y 109), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
   segobFormatoActa: { nombre: 'SEGOB, Dirección General del RENAPO: Anexo 1, Formato Único del Acta de Nacimiento (diseño, contenido, medidas de seguridad y periodo de transición), publicado por la Cámara de Diputados', url: 'https://www.diputados.gob.mx/documentos/N_Acta_Nacimiento.pdf' },
+  // Retiro por desempleo de la Afore (revisadas el 30 de diciembre de 2026)
+  consarDesempleoImss: { nombre: 'CONSAR: Catálogo de Trámites del SAR, Retiro Parcial por Desempleo IMSS (requisitos, modalidades A y B, documentos en sucursal y plazo máximo de 15 días hábiles)', url: 'https://www.consar.gob.mx/gobmx/aplicativo/catsar/Principal/TramiteExt.aspx?idTramite=13' },
+  consarDesempleoMovil: { nombre: 'CONSAR: Catálogo de Trámites del SAR, Retiro Parcial por Desempleo en AforeMóvil (pasos en la app, trámite gratuito y descuento de semanas)', url: 'https://www.consar.gob.mx/gobmx/aplicativo/catsar/Principal/TramiteExt.aspx?idTramite=14' },
+  consarRetirosImss: { nombre: 'CONSAR: Retiros parciales IMSS (desempleo y matrimonio; cita en AforeWeb, Clave Única de Servicio y pago en máximo 5 días hábiles tras validar la solicitud en AforeMóvil)', url: 'https://www.gob.mx/consar/articulos/retiros-parciales-97089' },
+  consarDesempleoIssste: { nombre: 'CONSAR: Retiro parcial por desempleo para trabajadores ISSSTE (certificado del ISSSTE desde el día 46 y montos; 7 de agosto de 2015)', url: 'https://www.gob.mx/consar/articulos/retiro-por-desempleo-para-trabajadores-issste?idiom=es' },
+  lssDesempleo: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículos 15, fracción I, 109, 191, fracción II, y 198), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
+  inegiUma2026: { nombre: 'INEGI: Unidad de Medida y Actualización 2026 (comunicado 1/26: $117.31 diarios y $3,566.22 mensuales desde el 1 de febrero de 2026)', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea', profeco: 'como-poner-una-queja-en-profeco', ineRobada: 'ine-robada-o-extraviada', menu: 'menu-semanal-saludable-y-economico', vigencia: 'constancia-de-vigencia-de-derechos-imss' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea', profeco: 'como-poner-una-queja-en-profeco', ineRobada: 'ine-robada-o-extraviada', menu: 'menu-semanal-saludable-y-economico', vigencia: 'constancia-de-vigencia-de-derechos-imss', desempleo: 'retiro-por-desempleo-afore' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -616,6 +623,13 @@ const LLAMADO = {
     texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
     puntos: ['Anota lo del súper, el mercado y la tienda, y ve cuánto gastas en comida al mes.', 'El resumen de tu mes, para ver a dónde se va tu dinero.', 'Con Clara Pro: presupuesto por categoría, por ejemplo para la comida, y metas de ahorro con fecha; pruébalo 7 días sin poner tarjeta.'],
     nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas y no da asesoría financiera ni nutricional.',
+    href: '/tienda/clara/', boton: 'Conoce Clara' }),
+  // Clara para quien se quedó sin trabajo: que el retiro de la Afore (o lo que tenga) le dure hasta el siguiente sueldo
+  claraDesempleo: llamadoProducto({ etiqueta: 'Que tu dinero te dure con Clara', producto: 'Clara', de: 'Finanzas para jóvenes · Vorka México', icono: 'cartera', chip: 'Gratis para empezar',
+    titulo: '¿Quieres que ese dinero te dure hasta tu siguiente trabajo?',
+    texto: 'Clara es una app de finanzas para jóvenes desde 15 años: anotas tus gastos y antes de comprar te dice «¿me alcanza?».',
+    puntos: ['Registra lo que te depositó tu Afore y cada gasto para ver cuántas semanas te dura.', 'El resumen de tu mes, para ver a dónde se va tu dinero.', 'Con Clara Pro: metas de ahorro con fecha y presupuesto por categoría; pruébalo 7 días sin poner tarjeta.'],
+    nota: 'Clara no es un banco, no mueve dinero, no se conecta a tus cuentas ni a tu Afore y no da asesoría financiera.',
     href: '/tienda/clara/', boton: 'Conoce Clara' }),
   // Tú en Vorka para quien escribe su carta de presentación sin experiencia: ejemplos reales que contar (mismos datos que «tuEnVorka»)
   tuEnVorkaPresentacion: llamadoProducto({ etiqueta: 'Tú en Vorka', producto: 'Tú en Vorka', de: 'Programa para jóvenes · Vorka México', icono: 'personas', chip: 'Sin costo',
@@ -4008,7 +4022,7 @@ export const ARTICULOS_CAMINO = [
             ['3. Semanas que le quedan', '260 − 30', '<b>230 semanas</b>'],
           ])
           + p('Antes de pedirlo, Mariana revisa si de verdad lo necesita o si le alcanza con su fondo de emergencia. Si lo retira, puede regresar el dinero después y recuperar esas semanas en proporción a lo que reintegre (artículo 198).'))
-        + p('Consejo nuestro: si tienes otra salida, como un ' + a('/learn/finanzas/fondo-de-emergencia/', 'fondo de emergencia') + ', úsala primero. El retiro por desempleo existe para cuando de verdad lo necesitas, y en tu constancia vas a ver el descuento.') },
+        + p('Consejo nuestro: si tienes otra salida, como un ' + a('/learn/finanzas/fondo-de-emergencia/', 'fondo de emergencia') + ', úsala primero. El retiro por desempleo existe para cuando de verdad lo necesitas, y en tu constancia vas a ver el descuento. Si ya lo decidiste, aquí está ' + a(r(S.desempleo), 'cómo pedir el retiro por desempleo de la Afore') + ', con requisitos y cuánto te dan.') },
 
       { h2: '¿Qué hago si no aparecen mis semanas cotizadas?', html: ol([
           ['Junta tus pruebas', 'Recibos de nómina, contrato, gafete o cualquier papel con el nombre de la empresa y las fechas. Si tienes avisos de alta o baja del IMSS, guárdalos: el IMSS los acepta como prueba.'],
@@ -4940,6 +4954,127 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.imssVigenciaB, F.imssVigencia347, F.imssVigenciaForm, F.imssUmf, F.lssVigencia, F.imssNss],
     relacionadas: [S.semanas, S.seguro, S.papeles],
+  },
+  // =============== 44. Retiro por desempleo de la Afore (siguiente paso: que el dinero dure, con Clara) ===============
+  // Revisada el 30 de diciembre de 2026 contra: Ley del Seguro Social vigente (artículo 191, fracción II: día 46 natural,
+  // modalidad A con 3 años de cuenta y 12 bimestres, 30 días del último SBC con límite de 10 salarios mínimos mensuales,
+  // que tras la desindexación se calcula en UMA; modalidad B con 5 años de cuenta, lo menor entre 90 días de SBC de las
+  // últimas 250 semanas o 11.5 % de la subcuenta RCV; sin retiros en los 5 años anteriores; artículo 198: descuento
+  // proporcional de semanas, fórmula y reintegro; artículo 109: 8 semanas de servicio médico); CONSAR, Catálogo de
+  // Trámites del SAR, trámites 13 (sucursal: requisitos, expediente de identificación con biométricos, documentos, la
+  // Afore gestiona ante el IMSS en no más de 10 días hábiles, plazo máximo de 15 días hábiles, pago en una sola
+  // exhibición, CLABE rechazada: 30 días naturales y se reinvierte) y 14 (AforeMóvil: 9 pasos, gratis, semanas
+  // recuperables al reintegrar); CONSAR, «Retiros parciales IMSS» (cita en AforeWeb con CUS, «2 años cotizados», límite
+  // en UMA, pago en máximo 5 días hábiles tras validar en AforeMóvil); CONSAR, retiro por desempleo ISSSTE (75 días de
+  // sueldo básico o 10 %, certificado del ISSSTE); INEGI, UMA 2026 ($3,566.22 mensuales desde el 1 de febrero de 2026,
+  // así que el tope de la modalidad A es $35,662.20). El ejemplo de Daniel, la calculadora, la lista y la tabla de errores
+  // son nuestros y se dicen así. Caduca: febrero de 2027 (cambia la UMA y con ella el tope; actualizar con el comunicado
+  // del INEGI de enero de 2027).
+  {
+    slug: S.desempleo, llamado: 'claraDesempleo', actualizado: '2026-12-30', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Retiro por desempleo Afore: requisitos y cuánto te dan',
+    descripcion: 'Calcula cuánto puedes retirar de tu Afore por desempleo, elige entre la modalidad A o B y pídelo en AforeMóvil sin pagarle a nadie.',
+    h1: 'Retiro por desempleo de la Afore: requisitos, cuánto puedes sacar y cómo pedirlo en línea',
+    lead: 'Si te quedaste sin trabajo y cotizabas en el IMSS, puedes sacar una parte de tu Afore a partir del <b>día 46 sin empleo</b>, una vez cada <b>5 años</b>. Con una cuenta de 3 años o más y 2 años cotizados te dan <b>30 días de tu último salario</b>, con tope de <b>$35,662.20</b> en 2026; con 5 años o más puedes elegir otra modalidad. Abajo calculas tu monto, lo pides gratis en AforeMóvil y ves cuántas semanas te cuesta.',
+    secciones: [
+      { h2: '¿Qué es el retiro por desempleo de la Afore?', html: caja('Lo esencial', ul([
+          'Es dinero <b>tuyo</b>: sale de tu subcuenta de retiro, cesantía en edad avanzada y vejez (RCV), la que junta para tu pensión. No es un préstamo ni un apoyo del gobierno.',
+          'Lo pides desde el <b>día 46 natural</b> después de tu baja, si no hiciste otro retiro por desempleo en los <b>5 años anteriores</b> (Ley del Seguro Social, artículo 191).',
+          'El trámite es <b>gratis</b> y se hace en tu Afore: en la app AforeMóvil, en AforeWeb o en sucursal. La CONSAR marca un plazo máximo de <b>15 días hábiles</b>.',
+          'Te <b>descuenta semanas cotizadas</b> en proporción a lo que sacas (artículo 198). Las recuperas si después regresas el dinero.',
+        ]))
+        + p('Esta guía es para quien cotizaba en el <b>IMSS</b>. Si eras trabajador del gobierno y cotizabas en el ISSSTE, el trámite empieza con un certificado del ISSSTE y los montos son otros; lo explicamos al final.') },
+
+      { h2: 'Retiro por desempleo Afore: requisitos', html: p('Hay dos modalidades. Las dos piden lo mismo de base y cambian en la antigüedad de tu cuenta:')
+        + tabla(['Requisito', 'Modalidad A', 'Modalidad B'], [
+          ['Días sin trabajo', 'Al menos <b>46 días naturales</b>', 'Al menos <b>46 días naturales</b>'],
+          ['Antigüedad de tu cuenta en la Afore', '<b>3 años</b> o más', '<b>5 años</b> o más'],
+          ['Cotización al IMSS', 'Mínimo <b>12 bimestres</b> (2 años) acreditados en tu cuenta', 'La ley no pide un mínimo aparte'],
+          ['Retiros anteriores', 'Ninguno en los últimos 5 años', 'Ninguno en los últimos 5 años'],
+        ], 'Ley del Seguro Social, artículo 191, fracción II, y ficha del trámite de la CONSAR. Si cumples la modalidad B, también puedes elegir la A.')
+        + p('Además, la CONSAR pide tener tu <b>expediente de identificación</b> actualizado, con tus <b>huellas digitales</b> (enrolamiento biométrico). Lo hace tu Afore con tu identificación oficial y tu comprobante de domicilio. Sin él, la app no te deja seguir.')
+        + caja('Lo que tienes que tener a la mano', ul([
+          'Identificación oficial vigente: INE, pasaporte o matrícula consular.',
+          'Un documento con tu <b>NSS</b>, como un recibo de nómina o tu constancia de semanas cotizadas.',
+          'Estado de cuenta bancario <b>a tu nombre</b>, con tu CLABE de 18 dígitos.',
+          'Para hacerlo en sucursal: la solicitud que te da la Afore, llenada y firmada.',
+        ]))
+        + p('¿No sabes en qué Afore estás? Lo averiguas en minutos con ' + a(r(S.afore), 'cómo saber en qué Afore estás') + '. Te piden tu NSS y solo se permite una consulta al día.') },
+
+      { h2: '¿Cuánto puedo retirar de mi Afore por desempleo?', html: tabla(['Modalidad', 'Cuánto te dan', 'Cómo te lo pagan'], [
+          ['A', '<b>30 días de tu último salario base de cotización</b>, con tope de 10 UMA mensuales: <b>$35,662.20</b> desde el 1 de febrero de 2026.', 'En una sola exhibición.'],
+          ['B', 'Lo que salga <b>menor</b> entre <b>90 días</b> de tu salario base de cotización de las últimas 250 semanas y el <b>11.5 %</b> de tu subcuenta RCV.', 'En una sola exhibición, según la ficha vigente de la CONSAR.'],
+        ], 'Ley del Seguro Social (artículo 191) y fichas de la CONSAR. Tope: 10 × $3,566.22, la UMA mensual del INEGI. La ley habla de salarios mínimos; la CONSAR lo aplica en UMA. La UMA cambia cada 1 de febrero.')
+        + p('El <b>salario base de cotización</b> es el salario diario con el que tu patrón te registró en el IMSS. Lo ves en tu constancia de semanas cotizadas; si no la tienes, sácala gratis con ' + a(r(S.semanas), 'semanas cotizadas del IMSS') + '.')
+        + caja('Calculadora en 3 cuentas (llénala con tus datos)', ol([
+          ['Modalidad A', 'Tu último salario diario de cotización × 30 = ____. Si pasa de $35,662.20, te dan $35,662.20.'],
+          ['Modalidad B', 'Tu saldo RCV × 0.115 = ____. Tu salario diario promedio × 90 = ____. Te dan la menor de las dos.'],
+          ['Semanas que pierdes', 'Tu saldo RCV ÷ tus semanas cotizadas = valor de cada semana. Lo que vas a retirar ÷ ese valor = semanas que te descuentan.'],
+        ]))
+        + nota('Calculadora propia de Vorka Learn con las fórmulas de los artículos 191 y 198 de la Ley del Seguro Social. Tu saldo RCV viene en tu estado de cuenta de la Afore o en AforeMóvil.')
+        + ejemplo('Daniel tiene 27 años y vive en León. Lo despidieron el 2 de enero. Su cuenta en la Afore se abrió en 2018, tiene 410 semanas cotizadas y $95,000 en su subcuenta RCV. Su último salario diario de cotización era de $450, y su promedio de las últimas 250 semanas, de $400.',
+          tabla(['', 'Modalidad A', 'Modalidad B'], [
+            ['Cuenta', '$450 × 30', 'Menor entre $400 × 90 = $36,000 y $95,000 × 11.5 % = $10,925'],
+            ['Le dan', '<b>$13,500</b>', '<b>$10,925</b>'],
+            ['Semanas que pierde', '$13,500 ÷ $231.71 = <b>58 semanas</b>', '$10,925 ÷ $231.71 = <b>47 semanas</b>'],
+          ])
+          + p('Cada semana suya «vale» $95,000 ÷ 410 = $231.71. Con la A recibe $2,575 más, pero pierde 11 semanas más. Daniel elige la B porque con $10,925 y su fondo de emergencia le alcanza para dos meses mientras busca trabajo.'))
+        + p('Consejo nuestro: en cuentas jóvenes, la cifra menor de la modalidad B casi siempre es el 11.5 % del saldo, así que la A suele darte más dinero y la B te cuesta menos semanas. La app te muestra a cuál tienes derecho antes de elegir.') },
+
+      { h2: '¿Cómo retirar mi Afore por desempleo en línea?', html: p('La forma más rápida es la app <b>AforeMóvil</b> (Android, iPhone y Huawei). Primero actívala con tu CURP, tu celular, tu correo y una contraseña. Luego, según la CONSAR:')
+        + ol([
+          ['Entra al menú Servicios', 'Elige «Retiro por Desempleo IMSS». La app te muestra los requisitos.'],
+          ['Tómate una foto', 'Es una validación facial para confirmar que eres tú.'],
+          ['Elige tu modalidad', 'La app te dice a cuál tienes derecho. Si cumples las dos, compara con la calculadora de arriba antes de tocar.'],
+          ['Lee las implicaciones', 'Ahí te avisan del descuento de semanas. Léelo completo: es lo que firmas.'],
+          ['Captura tu forma de pago y tus documentos', 'Sube tu identificación oficial vigente y tu estado de cuenta con CLABE.'],
+          ['Firma con tu contraseña', 'Es la que creaste al activar la app. Guarda captura de pantalla del folio.'],
+        ])
+        + p('Según la CONSAR, una vez validada tu solicitud, el dinero llega <b>a más tardar en 5 días hábiles</b>. Si el banco rechaza la CLABE, la Afore debe contactarte para corregirla; si en <b>30 días naturales</b> no se pudo depositar, el dinero regresa a tu cuenta y tendrás que volver a pedirlo.')
+        + p('<b>¿Prefieres ir a sucursal?</b> Entra a AforeWeb, ve a «Mis trámites» > «Generación de citas», elige «Retiro por desempleo IMSS» y la sucursal. Te llega por correo tu Clave Única de Servicio (CUS). Lleva tus documentos y firma ahí la solicitud.')
+        + caja('No le pagues a nadie', p('El trámite es <b>gratuito</b> (CONSAR). Si alguien te ofrece «sacarte la Afore» a cambio de una comisión o te pide tu contraseña de AforeMóvil, es fraude. Más señales en ' + a('/learn/finanzas/fraude-por-whatsapp/', 'cómo detectar un fraude por WhatsApp') + '.')) },
+
+      { h2: '¿Cuánto tarda el retiro por desempleo de la Afore?', html: tabla(['Etapa', 'Plazo oficial'], [
+          ['Esperar desde tu baja', '<b>46 días naturales</b> (cuentan fines de semana y festivos)'],
+          ['Tu Afore pide al IMSS el certificado de tu derecho (sucursal)', 'No más de <b>10 días hábiles</b>'],
+          ['Todo el trámite, de la solicitud al pago', 'Máximo <b>15 días hábiles</b>'],
+          ['Pago después de validar tu solicitud en AforeMóvil', 'A más tardar <b>5 días hábiles</b>'],
+        ], 'Ley del Seguro Social (artículo 191) y fichas de la CONSAR.')
+        + p('Ejemplo de calendario: si tu baja fue el <b>2 de enero</b>, el día 46 cae a mediados de febrero. Consejo nuestro: usa esas semanas para sacar tu constancia de semanas cotizadas, revisar que tu baja ya aparezca y, si te falta, ir a tu Afore a hacer el expediente con huellas. Así el día 46 solo firmas.')
+        + p('Y no te quedas sin doctor: si cotizaste al menos <b>8 semanas seguidas</b> antes de la baja, conservas <b>8 semanas</b> de atención médica en el IMSS, para ti y tus beneficiarios (artículo 109).') },
+
+      { h2: '¿Conviene hacer el retiro por desempleo?', html: p('Depende de qué tan apretado estés. El dinero te ayuda hoy, pero te cuesta semanas para tu pensión. La CONSAR recomienda analizarlo bien porque <b>podría afectar el monto de tu pensión</b>.')
+        + caja('Antes de pedirlo, palomea', ul([
+          '¿Ya cobraste tu finiquito o liquidación y sabes cuánto te dura?',
+          '¿Tienes un fondo de emergencia o algo de ahorro que puedas usar primero?',
+          '¿Hiciste la cuenta de cuántas semanas pierdes con cada modalidad?',
+          '¿Te faltan pocas semanas para algún trámite que las pida? Revisa tu constancia antes.',
+          '¿Sabes en qué lo vas a usar? Renta, comida y transporte, no compras que puedan esperar.',
+        ]))
+        + nota('Lista propia de Vorka Learn: es consejo, no asesoría financiera.')
+        + p('Si decides retirarlo y luego vuelves a trabajar, puedes <b>reintegrar</b> el dinero, completo o en partes, y la ley te regresa las semanas en proporción a lo que devuelves (artículo 198). Pregunta en tu Afore cómo hacer el depósito. Y si todavía no tienes un colchón para la próxima, empieza con ' + a('/learn/finanzas/fondo-de-emergencia/', 'tu fondo de emergencia') + '.') },
+
+      { h2: 'Si algo sale mal: errores comunes', html: tabla(['Lo que pasa', 'Qué hacer'], [
+          ['La app no te deja seguir o te dice que falta tu expediente.', 'Ve a una sucursal de tu Afore con tu INE y tu comprobante de domicilio para que hagan tu expediente con huellas. Es requisito de la CONSAR.'],
+          ['Te rechazan porque no han pasado 46 días.', 'Revisa en tu constancia de semanas cotizadas qué fecha de baja registró tu patrón. Si no coincide con tu último día de trabajo, pídele por escrito que la corrija.'],
+          ['Tu patrón no te ha dado de baja.', 'Tiene <b>5 días hábiles</b> para avisarla al IMSS (Ley del Seguro Social, artículo 15, fracción I). Pídesela por escrito a Recursos Humanos.'],
+          ['Ya hiciste un retiro por desempleo hace menos de 5 años.', 'No procede. Revisa en tu estado de cuenta la fecha del anterior y calcula cuándo se cumplen los 5 años.'],
+          ['El dinero no llega porque tu CLABE estaba mal.', 'Tu Afore debe contactarte para corregirla. Si pasan 30 días naturales sin depósito, el dinero regresa a tu cuenta.'],
+          ['Cotizabas en el ISSSTE.', 'Pide el certificado de desempleo en tu delegación del ISSSTE desde el día 46. Según la CONSAR, te dan lo menor entre 75 días de tu sueldo básico de los últimos 5 años o el 10 % de tu subcuenta RCV.'],
+        ], 'Consejo nuestro, salvo lo atribuido a la ley y a la CONSAR.')
+        + p('¿Renunciaste en lugar de que te despidieran? La ley habla de dejar de estar sujeto a una relación laboral y no distingue la causa; si tu Afore te dice otra cosa, pídele que te lo muestre por escrito. Para el resto de tus papeles al salir, revisa ' + a(r(S.renuncia), 'la carta de renuncia voluntaria') + '.') },
+    ],
+    faq: [
+      { p: '¿Cuánto puedo retirar de mi Afore por desempleo?', r: 'En la modalidad A, 30 días de tu último salario base de cotización, con tope de $35,662.20 desde el 1 de febrero de 2026 (10 UMA mensuales). En la modalidad B, lo menor entre 90 días de tu salario de las últimas 250 semanas y el 11.5 % de tu subcuenta RCV.' },
+      { p: '¿Cuáles son los requisitos para el retiro por desempleo de la Afore?', r: 'Llevar al menos 46 días naturales sin trabajo, no haber hecho otro retiro por desempleo en los últimos 5 años, tener tu expediente de identificación con huellas en tu Afore y una cuenta de al menos 3 años con 12 bimestres cotizados (modalidad A) o de 5 años o más (modalidad B).' },
+      { p: '¿Cuánto tarda el retiro por desempleo de la Afore?', r: 'La CONSAR marca un plazo máximo de 15 días hábiles para todo el trámite. Si lo haces en AforeMóvil, una vez validada tu solicitud el dinero llega a más tardar en 5 días hábiles.' },
+      { p: '¿Cada cuánto tiempo se puede hacer el retiro por desempleo?', r: 'Una vez cada 5 años: la ley pide que no hayas hecho otro retiro por desempleo en los cinco años anteriores a tu solicitud.' },
+      { p: '¿Puedo hacer el retiro por desempleo de mi Afore en línea?', r: 'Sí, en la app AforeMóvil o en AforeWeb, siempre que tu Afore ya tenga tu expediente de identificación con huellas. En la app entra a Servicios y elige «Retiro por Desempleo IMSS».' },
+      { p: '¿El retiro por desempleo afecta mis semanas cotizadas?', r: 'Sí, en proporción a lo que retiras (Ley del Seguro Social, artículo 198). Las recuperas si después reintegras el dinero.' },
+      { p: '¿El retiro por desempleo afecta mi Infonavit?', r: 'El dinero sale de tu subcuenta de retiro, cesantía y vejez, no de tu subcuenta de vivienda. Si tienes o vas a pedir un crédito Infonavit, confirma directamente con el Infonavit cómo te afecta, porque las fuentes de la CONSAR no lo explican.' },
+    ],
+    fuentes: [F.lssDesempleo, F.consarDesempleoImss, F.consarDesempleoMovil, F.consarRetirosImss, F.consarDesempleoIssste, F.inegiUma2026],
+    relacionadas: [S.semanas, S.afore, S.renuncia],
   },
 ];
 
