@@ -1,0 +1,178 @@
+{
+ "id": "piense-ing_uso",
+ "tema": "ing_uso",
+ "titulo": "La pregunta que dejó de ser pregunta",
+ "superficie": "noche",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/ing_uso.mp3",
+ "pasos": [
+  {
+   "escena": "Suena bien",
+   "voz": "What time is it? Perfecto. Do you know what time is it? Suena igual de bien, pero está mal.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "What time is it?",
+     "x": 80,
+     "y": 200,
+     "en": "What time",
+     "tam": 100
+    },
+    {
+     "a": "palomita",
+     "x": 830,
+     "y": 170,
+     "en": "Perfecto"
+    },
+    {
+     "a": "escribe",
+     "texto": "Do you know",
+     "x": 80,
+     "y": 370,
+     "en": "Do you know",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "what time is it?",
+     "x": 80,
+     "y": 500,
+     "en": "what time is it? Suena",
+     "id": "x",
+     "color": "rojo",
+     "tam": 100
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "está mal"
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Ya no se voltea",
+   "voz": "Cuando la pregunta va adentro de otra frase, deja de ser pregunta. Ya no se voltea.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Do you know",
+     "x": 80,
+     "y": 200,
+     "en": "adentro",
+     "tam": 100
+    },
+    {
+     "a": "caja",
+     "x": 70,
+     "y": 270,
+     "w": 640,
+     "h": 160,
+     "color": "amarillo",
+     "en": "otra frase"
+    },
+    {
+     "a": "escribe",
+     "texto": "…",
+     "x": 330,
+     "y": 370,
+     "en": "otra frase",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "aquí no se voltea",
+     "x": 80,
+     "y": 540,
+     "en": "deja de ser",
+     "color": "amarillo",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.48
+  },
+  {
+   "escena": "El orden",
+   "voz": "Do you know what time it is? Primero it, luego is. Sujeto y después verbo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Do you know",
+     "x": 80,
+     "y": 200,
+     "en": "Do you know",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "what time",
+     "x": 80,
+     "y": 340,
+     "en": "what time",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "it is?",
+     "x": 510,
+     "y": 340,
+     "en": "it is",
+     "id": "r",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "Primero it"
+    },
+    {
+     "a": "escribe",
+     "texto": "sujeto + verbo",
+     "x": 80,
+     "y": 530,
+     "en": "Sujeto",
+     "color": "azul",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.51
+  },
+  {
+   "escena": "Do y does se van",
+   "voz": "Con do, does y did pasa lo mismo: se van. Where does she live? I know where she lives.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Where does she live?",
+     "x": 80,
+     "y": 220,
+     "en": "Where does",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "I know where she lives.",
+     "x": 80,
+     "y": 420,
+     "en": "I know",
+     "color": "verde",
+     "tam": 92
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.6
+  }
+ ],
+ "duracion": 25.63
+}

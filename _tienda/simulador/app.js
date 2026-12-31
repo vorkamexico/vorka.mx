@@ -2857,7 +2857,7 @@
       return vs.length ? '<section class="sim-vsec"><h2 class="sim-h3">' + esc(g.nombre) + '</h2><div class="sim-vlista">' + vs.map(function (v) { return botonVideo(v); }).join('') + '</div></section>' : '';
     }).join('');
     h('<section class="sim-intro sim-videos"><span class="sim-paso">Plan Completo</span><h1>Videos de los temas</h1>' +
-      '<p class="sim-lead">Explicaciones paso a paso, con voz y subtítulos, de 2 a 3 minutos. También te aparecen junto a la pregunta cuando fallas un tema.</p>' +
+      '<p class="sim-lead">Explicaciones paso a paso, con voz y subtítulos, ' + (deTema.every(function (v) { return v.duracion < 60; }) ? 'de menos de un minuto' : 'de 2 a 3 minutos') + '. También te aparecen junto a la pregunta cuando fallas un tema.</p>' +
       (total ? '<p class="sim-nota">' + n + ' de ' + total + ' vistos.</p>' + listas : '<p class="sim-nota">Muy pronto: estamos terminando los videos de este simulador.</p>') +
       '<div class="botones"><button class="btn blanco" id="b-inicio" type="button">Volver al inicio</button></div></section>');
     document.getElementById('b-inicio').onclick = inicio;

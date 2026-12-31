@@ -1,0 +1,135 @@
+{
+ "id": "piense-hc_diagramas",
+ "tema": "hc_diagramas",
+ "titulo": "¿Dentro o fuera del círculo?",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/hc_diagramas.mp3",
+ "pasos": [
+  {
+   "escena": "El centro",
+   "voz": "Dos círculos: los que bailan y los que juegan futbol. ¿Quién vive en medio? Los que hacen las dos cosas.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M150 380 A190 190 0 1 1 530 380 A190 190 0 1 1 150 380",
+     "color": "azul",
+     "en": "Dos círculos"
+    },
+    {
+     "a": "escribe",
+     "texto": "bailan",
+     "x": 120,
+     "y": 175,
+     "en": "bailan",
+     "color": "azul",
+     "tam": 84
+    },
+    {
+     "a": "trazo",
+     "d": "M410 380 A190 190 0 1 1 790 380 A190 190 0 1 1 410 380",
+     "color": "rosa",
+     "en": "los que juegan"
+    },
+    {
+     "a": "escribe",
+     "texto": "futbol",
+     "x": 640,
+     "y": 175,
+     "en": "futbol",
+     "color": "rosa",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "2",
+     "x": 450,
+     "y": 415,
+     "en": "las dos cosas",
+     "color": "verde",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "«Pero no»",
+   "voz": "Ahora lee despacio: bailan, pero no juegan. Ese pero no te saca del centro. Te quedas de un solo lado.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "sí",
+     "x": 220,
+     "y": 410,
+     "en": "bailan",
+     "color": "azul",
+     "tam": 100
+    },
+    {
+     "a": "trazo",
+     "d": "M425 440 L520 330",
+     "color": "rojo",
+     "en": "te saca"
+    }
+   ],
+   "inicio": 6.8
+  },
+  {
+   "escena": "Una u otra",
+   "voz": "¿Y si dice una u otra, pero no ambas? Entonces son los dos lados, sin el centro.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "sí",
+     "x": 660,
+     "y": 410,
+     "en": "los dos lados",
+     "color": "rosa",
+     "tam": 100
+    }
+   ],
+   "inicio": 15.55
+  },
+  {
+   "escena": "Uno por uno",
+   "voz": "Por cada círculo pregunta: ¿dentro o fuera? Y si la pregunta no menciona uno, no lo descartes: valen las dos opciones.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "¿dentro o fuera?",
+     "x": 80,
+     "y": 230,
+     "en": "¿dentro",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "¿no lo menciona?",
+     "x": 80,
+     "y": 390,
+     "en": "no menciona",
+     "color": "rojo",
+     "tam": 88
+    },
+    {
+     "a": "escribe",
+     "texto": "→ cuentan las dos",
+     "x": 80,
+     "y": 520,
+     "en": "valen las dos",
+     "color": "verde",
+     "tam": 88
+    }
+   ],
+   "limpia": true,
+   "inicio": 21.85
+  }
+ ],
+ "duracion": 29.96
+}

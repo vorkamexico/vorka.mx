@@ -1,0 +1,145 @@
+{
+ "id": "piense-hc_analogias",
+ "tema": "hc_analogias",
+ "titulo": "Arma la frase puente",
+ "superficie": "pizarra",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/hc_analogias.mp3",
+ "pasos": [
+  {
+   "escena": "Espera",
+   "voz": "Guante es a mano como calcetín es a… No contestes todavía.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "guante : mano",
+     "x": 80,
+     "y": 230,
+     "en": "Guante",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "calcetín : ¿?",
+     "x": 80,
+     "y": 420,
+     "en": "calcetín",
+     "color": "amarillo",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "El puente",
+   "voz": "Primero une las dos palabras con una frase: el guante cubre la mano.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "guante",
+     "x": 80,
+     "y": 300,
+     "en": "con una frase",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "cubre",
+     "x": 400,
+     "y": 300,
+     "en": "guante cubre",
+     "id": "r",
+     "color": "verde",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "la mano",
+     "x": 660,
+     "y": 300,
+     "en": "cubre la",
+     "tam": 104
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "verde",
+     "en": "mano."
+    }
+   ],
+   "limpia": true,
+   "inicio": 4.9
+  },
+  {
+   "escena": "Repite la frase",
+   "voz": "Ahora repítela igual: el calcetín cubre el pie. Zapato suena cerca, pero el calcetín no cubre al zapato.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "calcetín cubre el pie",
+     "x": 80,
+     "y": 230,
+     "en": "el calcetín cubre",
+     "color": "verde",
+     "tam": 96
+    },
+    {
+     "a": "palomita",
+     "x": 860,
+     "y": 200,
+     "en": "el pie"
+    },
+    {
+     "a": "escribe",
+     "texto": "zapato",
+     "x": 80,
+     "y": 430,
+     "en": "Zapato",
+     "id": "z",
+     "color": "rojo",
+     "tam": 100
+    },
+    {
+     "a": "tacha",
+     "sobre": "z",
+     "color": "rojo",
+     "en": "no cubre"
+    }
+   ],
+   "limpia": true,
+   "inicio": 10.45
+  },
+  {
+   "escena": "Cuida el orden",
+   "voz": "Y cuida el orden. Si la primera pareja va de la prenda al cuerpo, la segunda también.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "prenda → cuerpo",
+     "x": 80,
+     "y": 240,
+     "en": "de la prenda",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "prenda → cuerpo",
+     "x": 80,
+     "y": 420,
+     "en": "la segunda",
+     "color": "verde",
+     "tam": 100
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.79
+  }
+ ],
+ "duracion": 24.61
+}

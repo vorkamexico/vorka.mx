@@ -404,6 +404,13 @@ describe('videos explicativos', async () => {
     expect(new Set(P.map(v => v.pasos[0].escena)).size).toBe(P.length);
   });
 
+  it('PIENSE II: cada tema tiene su video con voz, y ninguno arranca igual que otro', () => {
+    const V = VIDEOS['simulador-piense-ii'], B = simuladores().find(s => s.APP === 'simulador-piense-ii').BANCO;
+    expect(V.map(v => v.tema).sort()).toEqual(Object.keys(B.TEMAS).sort());
+    expect(V.filter(v => v.borrador || v.reactivo)).toEqual([]);
+    expect(new Set(V.map(v => v.pasos[0].escena)).size).toBe(V.length);
+  });
+
   it('con plan Completo llegan completos; sin él, solo el título (para ofrecerlos)', async () => {
     const completo = await comprar('simulador-paa-paquete');
     const d = await (await pedir('/api/simulador-paa/videos', { cookie: completo })).json();

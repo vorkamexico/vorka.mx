@@ -1,0 +1,146 @@
+{
+ "id": "piense-esp_lengua",
+ "tema": "esp_lengua",
+ "titulo": "¿Aún o aun? Cámbiala por otra",
+ "superficie": "libro",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/esp_lengua.mp3",
+ "pasos": [
+  {
+   "escena": "Dos iguales",
+   "voz": "Aún no ceno. Y aun cansado, salí a correr. ¿Por qué una lleva acento y la otra no?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Aún no ceno.",
+     "x": 80,
+     "y": 220,
+     "en": "Aún no",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "Aun cansado, salí.",
+     "x": 80,
+     "y": 400,
+     "en": "aun cansado",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "¿por qué?",
+     "x": 80,
+     "y": 550,
+     "en": "¿Por qué",
+     "color": "rojo",
+     "tam": 84
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Todavía",
+   "voz": "Cambia la primera por todavía. Todavía no ceno. Funciona: lleva acento.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "todavía no ceno",
+     "x": 80,
+     "y": 230,
+     "en": "Todavía no",
+     "color": "azul",
+     "tam": 104
+    },
+    {
+     "a": "palomita",
+     "x": 850,
+     "y": 200,
+     "en": "Funciona"
+    },
+    {
+     "a": "escribe",
+     "texto": "aún",
+     "x": 80,
+     "y": 440,
+     "en": "lleva acento",
+     "color": "verde",
+     "tam": 150
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.23
+  },
+  {
+   "escena": "Incluso",
+   "voz": "Cambia la segunda por incluso. Incluso cansado, salí a correr. Funciona: va sin acento.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "incluso cansado, salí",
+     "x": 80,
+     "y": 230,
+     "en": "Incluso cansado",
+     "color": "azul",
+     "tam": 96
+    },
+    {
+     "a": "palomita",
+     "x": 890,
+     "y": 200,
+     "en": "Funciona"
+    },
+    {
+     "a": "escribe",
+     "texto": "aun",
+     "x": 80,
+     "y": 440,
+     "en": "sin acento",
+     "color": "verde",
+     "tam": 150
+    }
+   ],
+   "limpia": true,
+   "inicio": 12.16
+  },
+  {
+   "escena": "Sirve para más",
+   "voz": "El truco sirve con otras parejas. Cambia la palabra y revisa si la oración dice lo mismo.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "aún = todavía",
+     "x": 80,
+     "y": 200,
+     "en": "El truco",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "aun = incluso",
+     "x": 80,
+     "y": 350,
+     "en": "otras parejas",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "¿dice lo mismo?",
+     "x": 80,
+     "y": 520,
+     "en": "y revisa",
+     "color": "verde",
+     "tam": 96
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.75
+  }
+ ],
+ "duracion": 24.27
+}

@@ -1,0 +1,155 @@
+{
+ "id": "piense-esp_redaccion",
+ "tema": "esp_redaccion",
+ "titulo": "La oración que se coló",
+ "superficie": "raya",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/esp_redaccion.mp3",
+ "pasos": [
+  {
+   "escena": "Una se coló",
+   "voz": "Andar en bici mejora tu condición. Ahorra dinero. Mi bici es roja. Y no contamina. ¿Cuál se coló?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "mejora tu condición",
+     "x": 80,
+     "y": 170,
+     "en": "mejora",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "ahorra dinero",
+     "x": 80,
+     "y": 290,
+     "en": "Ahorra",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "mi bici es roja",
+     "x": 80,
+     "y": 410,
+     "en": "Mi bici",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "no contamina",
+     "x": 80,
+     "y": 530,
+     "en": "no contamina",
+     "tam": 84
+    },
+    {
+     "a": "escribe",
+     "texto": "¿?",
+     "x": 760,
+     "y": 350,
+     "en": "¿Cuál",
+     "color": "rojo",
+     "tam": 150
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "La trampa",
+   "voz": "Todas hablan de bicis, y por eso engaña. Mejor pregunta: ¿qué quiere demostrar el párrafo?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "todas dicen «bici»",
+     "x": 80,
+     "y": 240,
+     "en": "Todas hablan",
+     "id": "x",
+     "tam": 96
+    },
+    {
+     "a": "subraya",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "engaña"
+    },
+    {
+     "a": "escribe",
+     "texto": "¿qué quiere demostrar?",
+     "x": 80,
+     "y": 430,
+     "en": "¿qué quiere",
+     "color": "azul",
+     "tam": 88
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.42
+  },
+  {
+   "escena": "La idea",
+   "voz": "Que la bici trae beneficios. Y ser roja no es un beneficio. Esa sobra.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "la bici trae beneficios",
+     "x": 80,
+     "y": 230,
+     "en": "la bici trae",
+     "color": "verde",
+     "tam": 88
+    },
+    {
+     "a": "escribe",
+     "texto": "es roja",
+     "x": 80,
+     "y": 430,
+     "en": "Y ser roja",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "un beneficio. Esa"
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.58
+  },
+  {
+   "escena": "También al revés",
+   "voz": "Con esa idea también encuentras la oración que abre: la que anuncia todo lo demás.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "La bici tiene ventajas:",
+     "x": 80,
+     "y": 200,
+     "en": "también encuentras",
+     "color": "verde",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "salud, ahorro, aire limpio",
+     "x": 80,
+     "y": 400,
+     "en": "que abre",
+     "tam": 80
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.36
+  }
+ ],
+ "duracion": 23.72
+}
