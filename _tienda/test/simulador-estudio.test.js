@@ -393,6 +393,17 @@ describe('videos explicativos', async () => {
     expect((VIDEOS['simulador-paa'] || []).map(v => v.id)).toContain('paa-01');
   });
 
+  it('los videos por pregunta apuntan a una pregunta vigente de su tema, sin letras de opción y con arranques distintos', () => {
+    const P = VIDEOS['simulador-paa'].filter(v => v.reactivo), B = simuladores().find(s => s.APP === 'simulador-paa').BANCO;
+    expect(P.length).toBeGreaterThanOrEqual(12);
+    for (const v of P) {
+      expect(B.REACTIVOS.find(r => r.id === v.reactivo)?.tema, v.id).toBe(v.tema);
+      expect(v.borrador, `${v.id}: sin voz`).toBeFalsy();
+      expect(v.pasos.map(p => p.voz).join(' '), v.id).not.toMatch(/\b(opción|inciso) [a-e]\b/i);   // las opciones salen revueltas
+    }
+    expect(new Set(P.map(v => v.pasos[0].escena)).size).toBe(P.length);
+  });
+
   it('con plan Completo llegan completos; sin él, solo el título (para ofrecerlos)', async () => {
     const completo = await comprar('simulador-paa-paquete');
     const d = await (await pedir('/api/simulador-paa/videos', { cookie: completo })).json();

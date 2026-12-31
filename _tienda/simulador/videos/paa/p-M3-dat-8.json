@@ -1,0 +1,190 @@
+{
+ "id": "paa-p-M3-dat-8",
+ "reactivo": "M3-dat-8",
+ "tema": "datos",
+ "titulo": "Moneda y dado: ¿sumas o multiplicas?",
+ "superficie": "plano",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-M3-dat-8.mp3",
+ "pasos": [
+  {
+   "escena": "¿Tan fácil?",
+   "voz": "Cinco sextos. Eso te sale si sumas, y es más del ochenta por ciento. ¿De verdad es tan fácil?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "5/6",
+     "x": 90,
+     "y": 230,
+     "en": "Cinco sextos",
+     "id": "m",
+     "color": "rojo",
+     "tam": 150
+    },
+    {
+     "a": "escribe",
+     "texto": "1/2 + 1/3",
+     "x": 420,
+     "y": 220,
+     "en": "si sumas",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "¡más de 80 %!",
+     "x": 90,
+     "y": 440,
+     "en": "más del ochenta",
+     "color": "amarillo",
+     "tam": 90
+    },
+    {
+     "a": "tacha",
+     "sobre": "m",
+     "color": "rojo",
+     "en": "¿De verdad"
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Águila",
+   "voz": "Piénsalo por partes. La mitad de las veces cae águila.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "águila",
+     "x": 70,
+     "y": 160,
+     "en": "La mitad",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "1/2",
+     "x": 420,
+     "y": 160,
+     "en": "cae águila",
+     "color": "azul",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.12
+  },
+  {
+   "escena": "Mayor que 4",
+   "voz": "Y además, el dado tiene que ser mayor que cuatro. Solo sirven el cinco y el seis: dos de seis, o sea, un tercio.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1  2  3  4",
+     "x": 70,
+     "y": 350,
+     "en": "el dado",
+     "id": "no",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "5  6",
+     "x": 460,
+     "y": 350,
+     "en": "el cinco",
+     "id": "si",
+     "color": "verde",
+     "tam": 90
+    },
+    {
+     "a": "circulo",
+     "sobre": "si",
+     "color": "verde",
+     "en": "el seis"
+    },
+    {
+     "a": "escribe",
+     "texto": "2/6 = 1/3",
+     "x": 70,
+     "y": 530,
+     "en": "dos de seis",
+     "color": "azul",
+     "tam": 100
+    }
+   ],
+   "inicio": 10.02
+  },
+  {
+   "escena": "Las dos cosas",
+   "voz": "Quieres un tercio de esa mitad. Se multiplica: un medio por un tercio, un sexto.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1/2 × 1/3 =",
+     "x": 80,
+     "y": 230,
+     "en": "Se multiplica",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "1/6",
+     "x": 700,
+     "y": 235,
+     "en": "un sexto",
+     "id": "r",
+     "color": "verde",
+     "tam": 140
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "un sexto"
+    }
+   ],
+   "limpia": true,
+   "inicio": 17.52
+  },
+  {
+   "escena": "Para no caer",
+   "voz": "Si te piden que pasen las dos cosas, la probabilidad nunca sube. Si te subió, sumaste.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "las dos cosas →",
+     "x": 70,
+     "y": 220,
+     "en": "las dos cosas",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "×",
+     "x": 640,
+     "y": 225,
+     "en": "nunca sube",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "escribe",
+     "texto": "¿subió? sumaste",
+     "x": 70,
+     "y": 440,
+     "en": "Si te subió",
+     "color": "rojo",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 23.09
+  }
+ ],
+ "duracion": 28.68
+}

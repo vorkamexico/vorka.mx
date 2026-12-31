@@ -1,0 +1,144 @@
+{
+ "id": "paa-p-R4-con-5",
+ "reactivo": "R4-con-5",
+ "tema": "concordancia",
+ "titulo": "Se buscan meseros, pero se busca a…",
+ "superficie": "libro",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/paa/p-R4-con-5.mp3",
+ "pasos": [
+  {
+   "escena": "Dos letreros",
+   "voz": "Un letrero dice: se buscan meseros. Otro dice: se busca a los responsables. Los dos están bien. ¿Por qué?",
+   "acciones": [
+    {
+     "a": "caja",
+     "x": 60,
+     "y": 80,
+     "w": 700,
+     "h": 130,
+     "color": "amarillo",
+     "en": "se buscan"
+    },
+    {
+     "a": "escribe",
+     "texto": "Se buscan meseros",
+     "x": 100,
+     "y": 170,
+     "en": "se buscan",
+     "tam": 90
+    },
+    {
+     "a": "caja",
+     "x": 60,
+     "y": 290,
+     "w": 860,
+     "h": 130,
+     "color": "amarillo",
+     "en": "se busca a"
+    },
+    {
+     "a": "escribe",
+     "texto": "Se busca a los responsables",
+     "x": 90,
+     "y": 380,
+     "en": "se busca a",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "¿por qué?",
+     "x": 340,
+     "y": 550,
+     "en": "¿Por qué?",
+     "color": "rojo",
+     "tam": 90
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "La letra que manda",
+   "voz": "Todo depende de una letra: la a.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "a",
+     "x": 420,
+     "y": 400,
+     "en": "la a.",
+     "color": "rojo",
+     "tam": 340
+    }
+   ],
+   "limpia": true,
+   "inicio": 7.94
+  },
+  {
+   "escena": "Sin «a» y con «a»",
+   "voz": "Sin la a, el verbo sigue a los meseros: buscan. Con la a, ya no sigue a nadie y se queda en singular: busca.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "sin «a» → buscan",
+     "x": 70,
+     "y": 230,
+     "en": "Sin la a",
+     "color": "azul",
+     "tam": 104
+    },
+    {
+     "a": "escribe",
+     "texto": "con «a» → busca",
+     "x": 70,
+     "y": 430,
+     "en": "Con la a",
+     "color": "verde",
+     "tam": 104
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.29
+  },
+  {
+   "escena": "En pasado, igual",
+   "voz": "Y en pasado pasa lo mismo. No es se buscaron a los culpables, es se buscó a los culpables.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "se buscaron a los…",
+     "x": 70,
+     "y": 230,
+     "en": "se buscaron",
+     "id": "x",
+     "color": "rojo",
+     "tam": 96
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "los culpables"
+    },
+    {
+     "a": "escribe",
+     "texto": "se buscó a los…",
+     "x": 70,
+     "y": 430,
+     "en": "se buscó",
+     "color": "verde",
+     "tam": 96
+    }
+   ],
+   "limpia": true,
+   "inicio": 19.58
+  }
+ ],
+ "duracion": 26.67
+}

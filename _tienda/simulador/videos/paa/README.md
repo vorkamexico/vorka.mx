@@ -7,7 +7,8 @@ Videos cortos tipo pizarrón animado: aparecen junto a la pregunta cuando el est
 ## Formato de cada guion
 
 - **Duración:** de 2:30 a 3:30: entre 250 y 350 palabras de voz, más las pausas para que se vea cada paso de la animación y los 5 s de «Tu turno». Los tiempos de cada escena son una guía y se ajustan al generar la voz.
-- **Estructura fija**, para que el estudiante sepa siempre dónde está:
+- **Videos por pregunta** (`p-<reactivo>.json`, se generan con `simulador/videos/preguntas.py`): 25 a 35 s, resuelven una sola pregunta y cada uno arranca distinto. Solo salen en la solución de esa pregunta, nunca en la pista ni en la lista.
+- **Estructura fija de los videos de tema**, para que el estudiante sepa siempre dónde está:
   1. **Gancho** (10 s): una pregunta tipo examen en pantalla.
   2. **La idea clave**: la regla en una frase.
   3. **El método**: de 3 a 4 pasos, aplicados al ejemplo y animados uno por uno.
