@@ -1,0 +1,169 @@
+{
+ "id": "piense-p-mat-76",
+ "reactivo": "P2-mat-76",
+ "tema": "mat_geometria",
+ "titulo": "Mientras más lejos, más cerrado",
+ "superficie": "pizarra",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-mat-76.mp3",
+ "pasos": [
+  {
+   "escena": "En el centro",
+   "voz": "Párate en el centro del círculo y mira el arco. Lo ves completo: ciento cuarenta grados.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M90 340 A210 210 0 1 1 510 340 A210 210 0 1 1 90 340",
+     "color": "blanco",
+     "en": "el centro"
+    },
+    {
+     "a": "trazo",
+     "d": "M103 268 L300 340 L497 268",
+     "color": "azul",
+     "en": "mira el arco"
+    },
+    {
+     "a": "escribe",
+     "texto": "140°",
+     "x": 235,
+     "y": 285,
+     "en": "completo",
+     "color": "azul",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "centro = arco",
+     "x": 580,
+     "y": 340,
+     "en": "ciento cuarenta",
+     "color": "azul",
+     "tam": 76
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "En la orilla",
+   "voz": "Ahora camina hasta la orilla de enfrente. Estás más lejos y el ángulo se cierra a la mitad.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M103 268 L300 550 L497 268",
+     "color": "verde",
+     "en": "la orilla"
+    },
+    {
+     "a": "escribe",
+     "texto": "¿?",
+     "x": 262,
+     "y": 490,
+     "en": "más lejos",
+     "color": "verde",
+     "tam": 80
+    },
+    {
+     "a": "escribe",
+     "texto": "orilla = la mitad",
+     "x": 540,
+     "y": 470,
+     "en": "más lejos",
+     "color": "verde",
+     "tam": 62
+    }
+   ],
+   "inicio": 5.91
+  },
+  {
+   "escena": "La mitad",
+   "voz": "Ese es el ángulo inscrito. Ciento cuarenta entre dos, setenta grados.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "inscrito",
+     "x": 80,
+     "y": 200,
+     "en": "inscrito",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "140° ÷ 2 =",
+     "x": 80,
+     "y": 410,
+     "en": "Ciento cuarenta",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "70°",
+     "x": 620,
+     "y": 410,
+     "en": "entre dos",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "grados."
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.52
+  },
+  {
+   "escena": "Apréndelo así",
+   "voz": "Vértice en el centro, el arco completo. Vértice en la orilla, la mitad. Nunca el doble.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "centro → 140°",
+     "x": 80,
+     "y": 200,
+     "en": "Vértice en el centro",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "orilla → 70°",
+     "x": 80,
+     "y": 360,
+     "en": "en la orilla",
+     "color": "verde",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "280°",
+     "x": 80,
+     "y": 530,
+     "en": "la mitad",
+     "id": "x",
+     "color": "rojo",
+     "tam": 110
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "el doble"
+    }
+   ],
+   "limpia": true,
+   "inicio": 16.71
+  }
+ ],
+ "duracion": 23.25
+}

@@ -1,0 +1,160 @@
+{
+ "id": "piense-p-hc-12",
+ "reactivo": "P2-hc-12",
+ "tema": "hc_transformaciones",
+ "titulo": "Primero voltea, luego suma",
+ "superficie": "raya",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-hc-12.mp3",
+ "pasos": [
+  {
+   "escena": "Una pista",
+   "voz": "Mira el tres mil sesenta y dos. Al revés es dos, seis, cero, tres. Y el resultado es tres, siete, uno, cuatro.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "3 0 6 2",
+     "x": 80,
+     "y": 190,
+     "en": "tres mil",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "2 6 0 3",
+     "x": 80,
+     "y": 350,
+     "en": "Al revés",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "3 7 1 4",
+     "x": 80,
+     "y": 520,
+     "en": "el resultado",
+     "color": "verde",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "¿Lo ves?",
+   "voz": "Compáralos de arriba abajo. Dos y tres, seis y siete, cero y uno. A cada cifra le sumaron uno.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "2 6 0 3",
+     "x": 80,
+     "y": 220,
+     "en": "Compáralos",
+     "color": "azul",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "3 7 1 4",
+     "x": 80,
+     "y": 420,
+     "en": "Dos y tres",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "+1",
+     "x": 560,
+     "y": 320,
+     "en": "cero y uno",
+     "color": "rosa",
+     "tam": 170
+    }
+   ],
+   "limpia": true,
+   "inicio": 8.69
+  },
+  {
+   "escena": "Tu número",
+   "voz": "Van los dos pasos con mil quinientos ochenta y cuatro. Volteado: cuatro, ocho, cinco, uno. Más uno: cinco, nueve, seis, dos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "1 5 8 4",
+     "x": 80,
+     "y": 190,
+     "en": "mil quinientos",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "4 8 5 1",
+     "x": 80,
+     "y": 350,
+     "en": "Volteado",
+     "color": "azul",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "5 9 6 2",
+     "x": 80,
+     "y": 520,
+     "en": "Más uno",
+     "id": "r",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "seis, dos."
+    }
+   ],
+   "limpia": true,
+   "inicio": 16.77
+  },
+  {
+   "escena": "A medias",
+   "voz": "Si te quedaste en cuatro, ocho, cinco, uno, te faltó sumar. Hiciste la mitad del camino.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "4 8 5 1",
+     "x": 80,
+     "y": 240,
+     "en": "cuatro, ocho",
+     "id": "x",
+     "color": "rojo",
+     "tam": 130
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "te faltó"
+    },
+    {
+     "a": "escribe",
+     "texto": "¡faltó sumar 1!",
+     "x": 80,
+     "y": 450,
+     "en": "te faltó",
+     "color": "amarillo",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 27.11
+  }
+ ],
+ "duracion": 33.15
+}

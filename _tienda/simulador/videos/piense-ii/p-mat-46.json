@@ -1,0 +1,149 @@
+{
+ "id": "piense-p-mat-46",
+ "reactivo": "P2-mat-46",
+ "tema": "mat_algebra",
+ "titulo": "La taquilla del teatro",
+ "superficie": "plano",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-mat-46.mp3",
+ "pasos": [
+  {
+   "escena": "Todos niños",
+   "voz": "Haz de cuenta que los treinta boletos fueron de niño. A cincuenta pesos, son mil quinientos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "30 × $50",
+     "x": 80,
+     "y": 240,
+     "en": "los treinta boletos",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "= $1,500",
+     "x": 80,
+     "y": 420,
+     "en": "A cincuenta",
+     "color": "azul",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Lo que falta",
+   "voz": "Pero en la caja hay mil novecientos veinte. Te faltan cuatrocientos veinte pesos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "$1,920 − $1,500",
+     "x": 80,
+     "y": 240,
+     "en": "en la caja",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "= $420",
+     "x": 80,
+     "y": 420,
+     "en": "Te faltan",
+     "color": "rojo",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.82
+  },
+  {
+   "escena": "La diferencia",
+   "voz": "¿Quién los puso? Los adultos: cada uno paga treinta pesos más que un niño. Cuatrocientos veinte entre treinta, catorce adultos.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "$80 − $50 = $30",
+     "x": 80,
+     "y": 200,
+     "en": "Los adultos",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "420 ÷ 30 =",
+     "x": 80,
+     "y": 400,
+     "en": "Cuatrocientos veinte",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "14",
+     "x": 600,
+     "y": 400,
+     "en": "entre treinta",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "adultos."
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.44
+  },
+  {
+   "escena": "¿Qué te piden?",
+   "voz": "Ojo: dieciséis también sale, pero son los niños. Antes de marcar, vuelve a leer qué te preguntan.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "14 adultos",
+     "x": 80,
+     "y": 230,
+     "en": "Ojo",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "16 niños",
+     "x": 80,
+     "y": 400,
+     "en": "dieciséis",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "son los niños"
+    },
+    {
+     "a": "escribe",
+     "texto": "¿qué te preguntan?",
+     "x": 80,
+     "y": 550,
+     "en": "Antes de marcar",
+     "color": "amarillo",
+     "tam": 88
+    }
+   ],
+   "limpia": true,
+   "inicio": 20.27
+  }
+ ],
+ "duracion": 27.09
+}

@@ -1,0 +1,148 @@
+{
+ "id": "piense-p-mat-35",
+ "reactivo": "P2-mat-35",
+ "tema": "mat_algebra",
+ "titulo": "Haz que la ye desaparezca",
+ "superficie": "blanco",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-mat-35.mp3",
+ "pasos": [
+  {
+   "escena": "Mira la ye",
+   "voz": "Arriba dice más ye. Abajo, menos ye. ¿Y si las sumas?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "x + y = 12",
+     "x": 80,
+     "y": 230,
+     "en": "Arriba",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "x − y = 4",
+     "x": 80,
+     "y": 410,
+     "en": "Abajo",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "+",
+     "x": 700,
+     "y": 330,
+     "en": "si las sumas",
+     "color": "verde",
+     "tam": 170
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "¡Se fue!",
+   "voz": "Las ye se cancelan. Quedan dos equis igual a dieciséis. Equis vale ocho.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "+y − y = 0",
+     "x": 80,
+     "y": 200,
+     "en": "se cancelan",
+     "color": "rosa",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "2x = 16",
+     "x": 80,
+     "y": 370,
+     "en": "Quedan",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "x = 8",
+     "x": 80,
+     "y": 540,
+     "en": "a dieciséis",
+     "color": "verde",
+     "tam": 130
+    }
+   ],
+   "limpia": true,
+   "inicio": 5.36
+  },
+  {
+   "escena": "La otra",
+   "voz": "Ocho más cuánto da doce. Cuatro. Ye vale cuatro.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "8 + y = 12",
+     "x": 80,
+     "y": 260,
+     "en": "Ocho más",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "y = 4",
+     "x": 80,
+     "y": 450,
+     "en": "Cuatro. Ye",
+     "color": "verde",
+     "tam": 140
+    }
+   ],
+   "limpia": true,
+   "inicio": 11.8
+  },
+  {
+   "escena": "¿En qué orden?",
+   "voz": "Si los volteas, falla: cuatro menos ocho no da cuatro. Prueba siempre en la resta.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "4 − 8 = −4",
+     "x": 80,
+     "y": 220,
+     "en": "cuatro menos",
+     "id": "x",
+     "color": "rojo",
+     "tam": 120
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "no da"
+    },
+    {
+     "a": "escribe",
+     "texto": "8 − 4 = 4",
+     "x": 80,
+     "y": 430,
+     "en": "Prueba",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "palomita",
+     "x": 700,
+     "y": 400,
+     "en": "la resta"
+    }
+   ],
+   "limpia": true,
+   "inicio": 16.73
+  }
+ ],
+ "duracion": 22.83
+}

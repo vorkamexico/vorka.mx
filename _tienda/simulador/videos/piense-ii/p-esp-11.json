@@ -1,0 +1,142 @@
+{
+ "id": "piense-p-esp-11",
+ "reactivo": "P2-esp-11",
+ "tema": "esp_lengua",
+ "titulo": "Cámbiala por «motivo»",
+ "superficie": "pizarra",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-esp-11.mp3",
+ "pasos": [
+  {
+   "escena": "Un hueco",
+   "voz": "Nadie entendió el motivo de su decisión. ¿Verdad que suena bien?",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "Nadie entendió el",
+     "x": 80,
+     "y": 200,
+     "en": "Nadie",
+     "tam": 100
+    },
+    {
+     "a": "escribe",
+     "texto": "motivo",
+     "x": 80,
+     "y": 350,
+     "en": "motivo",
+     "id": "r",
+     "color": "verde",
+     "tam": 130
+    },
+    {
+     "a": "escribe",
+     "texto": "de su decisión",
+     "x": 80,
+     "y": 500,
+     "en": "de su decisión",
+     "tam": 100
+    },
+    {
+     "a": "subraya",
+     "sobre": "r",
+     "color": "amarillo",
+     "en": "suena bien"
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Es una cosa",
+   "voz": "Si la puedes cambiar por motivo, es una cosa, un sustantivo. Se escribe junta y con acento.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "el motivo",
+     "x": 80,
+     "y": 220,
+     "en": "por motivo",
+     "color": "azul",
+     "tam": 110
+    },
+    {
+     "a": "escribe",
+     "texto": "= el porqué",
+     "x": 80,
+     "y": 420,
+     "en": "es una cosa",
+     "id": "r",
+     "color": "verde",
+     "tam": 140
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "con acento"
+    }
+   ],
+   "limpia": true,
+   "inicio": 3.94
+  },
+  {
+   "escena": "La pista",
+   "voz": "La pista es el artículo. Antes de la palabra dice el. Y si dice los, se vuelve porqués.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "el porqué",
+     "x": 80,
+     "y": 240,
+     "en": "el artículo",
+     "color": "verde",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "los porqués",
+     "x": 80,
+     "y": 430,
+     "en": "si dice los",
+     "color": "azul",
+     "tam": 120
+    }
+   ],
+   "limpia": true,
+   "inicio": 10.77
+  },
+  {
+   "escena": "Las otras",
+   "voz": "¿Por qué? pregunta, y va separado. Porque responde, y va junto sin acento.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "¿por qué? → pregunta",
+     "x": 80,
+     "y": 240,
+     "en": "pregunta",
+     "color": "amarillo",
+     "tam": 96
+    },
+    {
+     "a": "escribe",
+     "texto": "porque → responde",
+     "x": 80,
+     "y": 430,
+     "en": "Porque responde",
+     "color": "rosa",
+     "tam": 96
+    }
+   ],
+   "limpia": true,
+   "inicio": 18.24
+  }
+ ],
+ "duracion": 24.69
+}

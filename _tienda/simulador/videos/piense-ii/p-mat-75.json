@@ -1,0 +1,172 @@
+{
+ "id": "piense-p-mat-75",
+ "reactivo": "P2-mat-75",
+ "tema": "mat_geometria",
+ "titulo": "Tres conos llenan un vaso",
+ "superficie": "cuadricula",
+ "publicado": true,
+ "voz": {
+  "voice_id": "1xS79gv6DdMmXOOsmZFg",
+  "nombre": "Brandon",
+  "modelo": "eleven_v4"
+ },
+ "audio": "/assets/tienda/simulador-videos/piense-ii/p-mat-75.mp3",
+ "pasos": [
+  {
+   "escena": "El vaso",
+   "voz": "Imagina un vaso y un cono con la misma boca y la misma altura. ¿Cuántos conos de agua lo llenan? Tres.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M100 200 V500 A130 34 0 0 0 360 500 V200 M100 200 A130 34 0 0 0 360 200 A130 34 0 0 0 100 200",
+     "color": "azul",
+     "en": "un vaso"
+    },
+    {
+     "a": "trazo",
+     "d": "M480 200 L600 520 L720 200 M480 200 A120 32 0 0 0 720 200 A120 32 0 0 0 480 200",
+     "color": "blanco",
+     "en": "un cono"
+    },
+    {
+     "a": "escribe",
+     "texto": "× 3",
+     "x": 790,
+     "y": 380,
+     "en": "Cuántos conos",
+     "color": "verde",
+     "tam": 110
+    }
+   ],
+   "limpia": true,
+   "inicio": 0
+  },
+  {
+   "escena": "Un tercio",
+   "voz": "Por eso el cono lleva un tercio: pi por radio al cuadrado, por altura, entre tres.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "π r² h",
+     "x": 80,
+     "y": 260,
+     "en": "pi por radio",
+     "tam": 140
+    },
+    {
+     "a": "escribe",
+     "texto": "÷ 3",
+     "x": 520,
+     "y": 260,
+     "en": "por altura",
+     "id": "r",
+     "color": "verde",
+     "tam": 150
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "entre tres"
+    }
+   ],
+   "limpia": true,
+   "inicio": 6.99
+  },
+  {
+   "escena": "¿Cuál altura?",
+   "voz": "Te dan cuatro y cinco. El cinco va por la orilla inclinada. La altura cae derecha: es el cuatro.",
+   "acciones": [
+    {
+     "a": "trazo",
+     "d": "M120 500 L300 170 L480 500 M120 500 A180 46 0 0 0 480 500 A180 46 0 0 0 120 500",
+     "color": "blanco",
+     "en": "Te dan"
+    },
+    {
+     "a": "escribe",
+     "texto": "5",
+     "x": 420,
+     "y": 340,
+     "en": "El cinco",
+     "id": "x",
+     "color": "rojo",
+     "tam": 90
+    },
+    {
+     "a": "tacha",
+     "sobre": "x",
+     "color": "rojo",
+     "en": "inclinada"
+    },
+    {
+     "a": "trazo",
+     "d": "M300 170 V500",
+     "color": "azul",
+     "en": "La altura"
+    },
+    {
+     "a": "escribe",
+     "texto": "4",
+     "x": 240,
+     "y": 400,
+     "en": "La altura",
+     "color": "azul",
+     "tam": 90
+    },
+    {
+     "a": "escribe",
+     "texto": "altura = 4",
+     "x": 600,
+     "y": 340,
+     "en": "cae derecha",
+     "color": "verde",
+     "tam": 88
+    }
+   ],
+   "limpia": true,
+   "inicio": 13.04
+  },
+  {
+   "escena": "La cuenta",
+   "voz": "Tres al cuadrado, nueve. Por cuatro, treinta y seis. Entre tres, doce pi.",
+   "acciones": [
+    {
+     "a": "escribe",
+     "texto": "3² × 4 = 36",
+     "x": 80,
+     "y": 230,
+     "en": "Tres al cuadrado",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "36 ÷ 3 =",
+     "x": 80,
+     "y": 440,
+     "en": "treinta y seis",
+     "tam": 120
+    },
+    {
+     "a": "escribe",
+     "texto": "12π",
+     "x": 580,
+     "y": 440,
+     "en": "Entre tres",
+     "id": "r",
+     "color": "verde",
+     "tam": 140
+    },
+    {
+     "a": "circulo",
+     "sobre": "r",
+     "color": "verde",
+     "en": "doce"
+    }
+   ],
+   "limpia": true,
+   "inicio": 20.1
+  }
+ ],
+ "duracion": 25.89
+}
