@@ -129,8 +129,9 @@ MENU = [('/servicios/', 'Servicios'), ('/portafolio/', 'Portafolio'), ('/tienda/
 
 # Vorka FC es para familias de Celaya: su menú habla de la academia, Sparks y la comunidad, no de consultoría ni de la tienda
 MENU_FC = [('/fc/#programa', 'Programa'), ('/fc/#costo', 'Costo'), ('/fc/#celaya', 'Dónde'), ('/sparks/celaya/', 'Noticias de Celaya'), ('/sparks/', 'Revista Sparks'), ('/voluntariado', 'Tú en Vorka')]
-# CTA único del sitio: el texto de siempre (v3) y lleva al formulario corto (4 datos). El diagnóstico largo de /agenda/ queda como paso opcional después.
-CTA = {'general': ('/servicios/#platiquemos', 'Agenda tu diagnóstico'), 'fc': ('/fc/#inscripcion', 'Inscribir a mi hijo o hija')}
+# CTA único del sitio: lleva a la landing del diagnóstico (/agenda/; decisión de Brandon, 30-dic-2026). El formulario corto (#platiquemos) sigue al final
+# de inicio, servicios y portafolio como opción rápida.
+CTA = {'general': ('/agenda/', 'Agenda tu diagnóstico'), 'fc': ('/fc/#inscripcion', 'Inscribir a mi hijo o hija')}
 
 def nav(actual='', oscuro=False, publico='general', cta=None, menu=None):
     cur = ' aria-current="page"'
@@ -203,7 +204,7 @@ def pie(publico='general'):
         <li><a href="/tienda/#eventos">Eventos e invitaciones</a></li>
         <li><a href="/tienda/#finanzas">Finanzas personales</a></li></ul></div>
       <div><h4>Contacto</h4><ul>
-        <li><a href="/servicios/#platiquemos">Agenda tu diagnóstico</a></li>
+        <li><a href="/agenda/">Agenda tu diagnóstico</a></li>
         <li><a href="mailto:{CORREO}">{CORREO}</a></li>
         <li><a class="sin-corte" href="{wa()}" target="_blank" rel="noopener">WhatsApp 81 1780 4869</a></li></ul></div>'''
         lema, base = 'Definimos el juego con quienes lo juegan.', BASE_PIE
@@ -278,7 +279,7 @@ def platiquemos(pagina='/', marcar=(), area='', titulo='Tu próxima gran decisi�
         <h3 class="h3">Listo,<span data-nombre></span>. Ya tenemos tus datos.</h3>
         <p>Te escribimos a <b data-correo></b> en máximo 2 días hábiles. Revisa también tu carpeta de spam.</p>
         <p class="v4-folio" hidden>Tu folio: <b data-folio></b></p>
-        <p class="v4-opc"><b>Opcional:</b> si quieres llegar con todo listo a la primera llamada, <a href="{e(largo)}">llena el diagnóstico completo</a> (5 pasos).</p>
+        <p class="v4-opc"><b>Opcional:</b> si quieres llegar con todo listo a la sesión, <a href="{e(largo)}">llena el diagnóstico completo</a> (4 pasos).</p>
       </div>
     </div>
   </div>
