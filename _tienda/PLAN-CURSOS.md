@@ -61,13 +61,20 @@ Sin `vista` se usa la sesión real. `todo=1` simula que ya se grabaron todas las
 - Migración 0134: 6 productos de Imagen Masculina y el nombre nuevo «Imagen Personal» en los del curso de mujeres.
 - **Por confirmar con Ana Laura:** el temario del curso de hombres (borrador), si la certificación SDES 479 aplica igual, y fotos propias para la portada del curso de hombres (hoy usa la de Ana Laura).
 
-## Entrega 3 (pendiente)
+## Entrega 3a: reproductor, unidad 1 y pase de invitada (1-ene-2027)
 
-1. `cursos_progreso` y `cursos_constancias`.
-2. Video con Cloudflare Stream y URLs firmadas.
-3. Constancias con folio verificable y PDF.
-4. Reparto con Ana Laura vía Stripe Connect (porcentaje por definir).
-5. Cupón de fundadoras (30 lugares, 30 %) y subir de nivel en línea.
+- Videos en R2 privado (`vorka-productos`, `cursos/videos/<clave>.mp4` y `.vtt`), servidos por partes desde el Worker (`src/cursos/medios.js`) con el mismo permiso que la clase. La presentación es pública: `/learn/cursos/video/presentacion.mp4`. Portadas en `assets/learn/cursos/videos/`.
+- Sesión 1 de Ana Laura = clase gratis de los dos cursos (mismo video). Publicar otro video: subirlo a R2 (≤300 MB con wrangler), agregarlo en `VIDEOS` y poner `video: 'clave'` en la primera lección de la unidad en `catalogo.js`.
+- Lectura, ejercicio y examen de la Bienvenida y la unidad 1 en `src/cursos/contenido.js`. Falta el visto bueno de Ana Laura y el video de la unidad 1.
+- Avance por alumna en `cursos_avance` (migración 0138). El examen se califica en el servidor: 10 preguntas, aprueba con 8, sin límite de intentos.
+- Pase de invitada: `app/pase/<código>/` da un nivel por unos días sin pago. Alta: `INSERT INTO cursos_pases (codigo_hash, nota, nivel, dias, usos_max, vence_at)` con `codigo_hash = sha256('cursos:pase:' || código)`; código de 24 a 64 letras minúsculas y números. Quitar: borrar sus filas de `cursos_invitadas`.
+
+## Entrega 3b (pendiente)
+
+1. `cursos_constancias`: emitir la constancia al terminar.
+2. Constancias con folio verificable y PDF.
+3. Reparto con Ana Laura vía Stripe Connect (porcentaje por definir).
+4. Cupón de fundadoras (30 lugares, 30 %) y subir de nivel en línea.
 
 ## Pendientes de decisión
 
