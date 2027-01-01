@@ -7,6 +7,7 @@ import { esc } from '../paginas.js';
 import { pesos } from '../util.js';
 import { listaCursos, leccionGratis, materialesDe, precioMeses, ORDEN_NIVELES } from './catalogo.js';
 import { unidadesDeNivel, diaDeUnidad } from './acceso.js';
+import { VIDEOS } from './medios.js';
 import { BASE, APP, I, landing, LOGO_OC } from './vista.js';
 
 const sinMXN = cent => pesos(cent).replace(' MXN', '');
@@ -23,7 +24,7 @@ export const portada = (c, grande = false) => {
 };
 
 // Preventa honesta mientras se graban los videos
-export const PREVENTA = c => `Preventa: los videos se están grabando. Al inscribirte entras a la app con tu nivel activo y cada unidad se publica en cuanto ${c.instructora.nombre} la graba; te avisamos por correo.`;
+export const PREVENTA = c => `Preventa: hoy está disponible la sesión 1 en video y la unidad 1 con lectura, ejercicio y examen. El video de la unidad 1 y las demás unidades se publican en cuanto ${c.instructora.nombre} las graba; te avisamos por correo.`;
 
 const quien = i => `<div class="w ana-b">
   <img src="${i.foto}" alt="${esc(i.nombre)}" width="506" height="633" loading="lazy">
@@ -87,7 +88,7 @@ const FAQ = (c, venta) => [
   ['¿La primera clase de verdad es gratis?', 'Sí. Creas tu cuenta solo con tu correo (te llega un código de 6 dígitos) y la ves completa. No te pedimos tarjeta ni ningún pago.'],
   ...(venta ? [['¿Ya están los videos?', esc(PREVENTA(c))]] : []),
   ['¿Dónde veo el curso?', 'En la app de Vorka Learn, desde tu celular o tu computadora. Entras con tu correo, sin contraseña, y es la misma cuenta para todos los cursos.'],
-  ['¿Cómo funciona el nivel Esencial?', `Al inscribirte se abren la Bienvenida y la unidad 1. Cada ${diaDeUnidad(2)} días se libera la siguiente, hasta completar las ${unidadesDeNivel(c, 'esencial')}. En Profesional y Certificación todas las unidades están abiertas desde el primer día.`],
+  ['¿Cómo funciona el nivel Esencial?', `Al inscribirte se abren la Bienvenida y la unidad 1. Cada ${diaDeUnidad(2)} días se libera la siguiente, hasta completar las ${unidadesDeNivel(c, 'esencial')}. En Profesional y Certificación no esperas esos días: tienes abiertas desde el inicio todas las unidades ya publicadas.`],
   ['¿Cuánto tiempo tengo acceso?', `${c.acceso_meses} meses desde tu inscripción.`],
   ['¿Puedo pagar a meses?', `Sí, en cualquier nivel, a 3 o 6 meses con tarjeta de crédito mexicana. El precio a meses incluye el costo que cobra el banco por diferir el pago (por ejemplo, Profesional: ${sinMXN(c.niveles.profesional.precio)} de contado o ${sinMXN(precioMeses(c.niveles.profesional.precio))} a meses: 6 pagos de ${sinMXN(precioMeses(c.niveles.profesional.precio) / 6)}). De contado puedes pagar con tarjeta de crédito o débito, u OXXO.`],
   ['¿Qué incluye Certificación?', `Todo lo de Profesional, las ${unidadesDeNivel(c, 'certificacion')} unidades (las 8 del curso y 8 avanzadas) y la preparación para la evaluación de SDES 479. <b>El precio no incluye el costo de la certificación</b>: ese pago se hace aparte, directo a la entidad que certifica.`],
@@ -102,7 +103,7 @@ export function paginaLanding(c, { sesion, inscripcion, venta = false, vista } =
   const tiene = inscripcion?.nivel;
   const otro = listaCursos().find(x => x.slug !== c.slug);
   const unidad = u => `<details class="ue${u.lecciones.some(l => l.gratis) ? ' gratis' : ''}">
-    <summary><span class="k">${u.n === 0 ? '·' : String(u.n).padStart(2, '0')}</span><span class="ut"><b>${esc(u.titulo)}</b><small>${esc(u.resumen)}</small></span><span class="t">${u.lecciones.length ? (u.lecciones[0].gratis ? 'Gratis' : '1 video') : 'Por grabar'}</span></summary>
+    <summary><span class="k">${u.n === 0 ? '·' : String(u.n).padStart(2, '0')}</span><span class="ut"><b>${esc(u.titulo)}</b><small>${esc(u.resumen)}</small></span><span class="t">${u.lecciones.length ? (u.lecciones[0].gratis ? 'Gratis' : u.grabada ? 'Disponible' : 'Próximamente') : 'Por grabar'}</span></summary>
     ${u.temas.length ? `<div class="ue-in"><p>${u.temas.map(esc).join(' · ')}</p><p class="ue-m">Incluye ${materialesDe(u).map(t => esc(t.toLowerCase())).join(', ')}.</p></div>` : ''}
   </details>`;
   const pagar = k => `${APP}/${c.slug}/pagar/?nivel=${k}`;
@@ -130,6 +131,10 @@ export function paginaLanding(c, { sesion, inscripcion, venta = false, vista } =
 </section>
 
 <section class="cita-e${osc(c)}"><div class="w"><blockquote>${esc(c.gancho)}</blockquote><p>${esc(c.instructora.nombre)}, ${esc(c.marca)}</p></div></section>
+
+<section class="sec-e" id="video"><div class="w"><div class="pres-v">
+  <video controls playsinline preload="none" poster="${VIDEOS.presentacion.poster}" src="${BASE}/video/presentacion.mp4" aria-label="De qué trata el curso, con ${esc(c.instructora.nombre)}"></video></div>
+</div></section>
 
 <section class="sec-e"><div class="w">
   <h2 class="h2e">¿Para <em>quién</em> es?</h2>

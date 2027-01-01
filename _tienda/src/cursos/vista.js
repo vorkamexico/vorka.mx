@@ -29,6 +29,7 @@ export const I = {
   correo: ic('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>'),
   regalo: ic('<rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3.5 8 4.2C5.8 4.8 7 8 12 8Zm0 0s1.5-4.5 4-3.8C18.2 4.8 17 8 12 8Z"/>'),
   doc: ic('<path d="M6 3h9l4 4v14H6Z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'),
+  lapiz: ic('<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17Z"/><path d="m14.5 7.5 3 3"/>'),
   medalla: ic('<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/>'),
   escudo: ic('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),
   instalar: ic('<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v7M9 11.5l3 3 3-3"/>'),
@@ -244,6 +245,33 @@ svg{flex:none}
 .info-u ul{display:grid;gap:6px;margin-top:8px;font-size:14.5px}.info-u li{display:flex;gap:8px}.info-u ul:not(.mat) li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--mo);margin-top:8px}
 .info-u .mat li{align-items:center}.info-u .mat svg{width:17px;height:17px;flex:none;color:var(--fg3)}.info-u .mat small{margin-left:auto;font-size:12px;color:var(--fg3)}
 .subir{margin-top:12px;padding:14px;border-radius:16px;background:var(--oro-s);font-size:13.5px;color:var(--fg2);display:grid;gap:6px}.subir b{color:var(--fg);font-size:14px}.subir .btn{justify-self:start}
+/* video */
+.pant.rep{padding:0;aspect-ratio:16/9;min-height:0;background:#000}.pant.rep video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.rep-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.rep-b select{min-height:44px;border-radius:999px;border:1.5px solid var(--line2);background:var(--card);padding:0 14px;font-size:16px;font-weight:650}
+.rep-b .btn2{min-height:44px}
+.caps{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:18px}.caps summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:15px}
+.caps ol{padding:0 8px 8px}.caps button{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;text-align:left;border:0;background:none;padding:11px 8px;border-radius:12px;font-size:15px;cursor:pointer}
+.caps button:hover{background:var(--s2)}.caps button[aria-current=true]{background:var(--mo-s);color:var(--mo-t);font-weight:700}.caps small{font-size:13.5px;color:var(--fg3);font-variant-numeric:tabular-nums}
+/* partes de la unidad, lectura, ejercicio y examen */
+.partes{display:grid;gap:10px;margin-top:10px}@media (min-width:800px){.partes{grid-template-columns:1fr 1fr}}
+.parte{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:64px;padding:12px 16px;border-radius:18px;border:1px solid var(--line2);background:var(--card);text-decoration:none;color:inherit}
+a.parte:hover{border-color:var(--mo2)}.parte svg{width:21px;height:21px;color:var(--mo-t)}.parte b{font-size:15.5px;letter-spacing:-.01em}.parte small{font-size:13px;color:var(--fg2);white-space:nowrap}
+.parte.hecha small{color:var(--ok);font-weight:700}.parte.cerrada{color:var(--fg3);background:transparent}.parte.cerrada svg{color:var(--fg3)}
+.fu .hecha{width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}.fu .hecha svg{width:12px;height:12px}
+.mat-p{max-width:720px;margin:0 auto}.mat-p .volver{display:flex}.sig-p{margin-top:18px}.bts{display:flex;flex-wrap:wrap;gap:10px}
+.lectura{margin-top:20px;padding:24px 22px;font-size:17px;line-height:1.65}.lectura section+section{margin-top:28px}.lectura h2{font-size:21px;font-weight:780;letter-spacing:-.025em;line-height:1.2;margin-bottom:8px}
+.lectura p+p{margin-top:12px}.lectura ul{display:grid;gap:9px;margin-top:12px}.lectura li{display:flex;gap:12px}.lectura li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--mo2);margin-top:11px}
+.lectura .cierre-l{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-weight:650}
+.ejer{display:grid;gap:22px;margin-top:20px}.ejer label{font-weight:700;font-size:16px;line-height:1.35}.ejer .nota{margin:0}.ejer textarea.in{min-height:112px;padding:12px 14px;line-height:1.5;resize:vertical;width:100%}
+.aviso{margin-top:16px;padding:13px 16px;border-radius:16px;background:var(--oro-s);color:var(--oro-t);font-weight:650;font-size:15px}.aviso.ok{background:var(--ok-s);color:var(--ok)}.aviso.mal{background:#FBE7E7;color:#9C2A2A}
+@media (prefers-color-scheme:dark){.aviso.mal{background:#351A1C;color:#F2A9A9}}
+.examen{display:grid;gap:14px;margin-top:20px}.preg{margin:0;min-width:0;display:grid;gap:8px}.preg legend{float:left;width:100%;font-weight:750;font-size:17px;line-height:1.35;letter-spacing:-.01em;padding:0;margin-bottom:6px}
+.preg label{clear:both;display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:center;min-height:50px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line2);font-size:15.5px;line-height:1.35;cursor:pointer}
+.preg input{width:20px;height:20px;margin:0;accent-color:var(--mo2)}.preg label:has(input:checked){border-color:var(--mo2);background:var(--mo-s)}
+.result{text-align:center;padding:34px 22px}.result .et,.result .bts{justify-content:center}.result .bts{margin-top:20px}.result .pag-s{margin-left:auto;margin-right:auto}.nota-g{font-size:18px;color:var(--fg2);margin-top:14px}.nota-g b{font-size:54px;font-weight:800;letter-spacing:-.05em;color:var(--mo-t)}.result.ok .nota-g b{color:var(--ok)}
+.revisa li{display:grid;gap:4px;padding:16px 0 16px 16px;border-left:3px solid var(--oro);font-size:15px}.revisa li.bien{border-color:var(--ok)}.revisa li+li{margin-top:14px}.revisa span,.revisa p{color:var(--fg2);font-size:14.5px}
+.pres-v{max-width:960px;margin:0 auto}.pres-v video{width:100%;aspect-ratio:16/9;background:#000;display:block}
 /* entrar */
 
 .solo-lado{display:none}
@@ -658,7 +686,7 @@ export function barraVista(v) {
 }
 
 // tab: 'inicio' | 'cursos' | 'cuenta' | '' (sin pestañas: entrar)
-export function documento({ titulo, tab = 'inicio', cuerpo, sesion = null, vista = null, ancho = false, descripcion = '', status = 200, headers = {} }) {
+export function documento({ titulo, tab = 'inicio', cuerpo, sesion = null, vista = null, ancho = false, descripcion = '', script = '', status = 200, headers = {} }) {
   const n = nonce();
   const marca = `<a class="marca" href="${APP}/"><img src="${ICONO}/icono-192.png" alt="" width="34" height="34"><span><b>Vorka Learn</b><small>Cursos en video</small></span></a>`;
   const tabs = TABS.map(([k, t, href]) => k === 'cuenta' && !sesion ? [k, 'Entrar', `${APP}/entrar/`] : [k, t, href]);
@@ -700,7 +728,7 @@ ${cuerpo}
 </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script nonce="${n}">${SCRIPT}</script>
+<script nonce="${n}">${SCRIPT}${script}</script>
 </body>
 </html>`;
   return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...seguridad(n), ...headers } });
