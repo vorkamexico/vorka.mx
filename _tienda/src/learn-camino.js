@@ -10,8 +10,8 @@
 //    La guía del CV cita la Ley Federal del Trabajo (texto vigente, reforma DOF 14-05-2026: artículos 22, 22 Bis y 133)
 //    la Constitución (artículo 123, apartado A, fracción III; reforma DOF 07-10-2026) y el Portal del Empleo;
 //    revisadas el 6 de noviembre de 2026. La guía de la carta de motivos cita cuatro convocatorias (CIESAS, FCA UNAM,
-//    SECIHTI y COMEXUS) y la de la Beca Rita Cetina (reglas de operación 2026 en el DOF, SEP, Programas para el Bienestar y
-//    CONDUSEF) se revisaron el 7 de noviembre de 2026. Lo demás de esa guía se dice como consejo nuestro.
+//    SECIHTI y COMEXUS) se revisó el 7 de noviembre de 2026; la de la Beca Rita Cetina (Programas para el Bienestar,
+//    preguntas frecuentes de la Coordinación en gob.mx, SEP, reglas de operación 2026 en el DOF y CONDUSEF), el 1 de enero de 2027. Lo demás de esa guía se dice como consejo nuestro.
 //    La guía de los papeles para tu primer empleo cita la LFT (artículos 24, 25, 26, 39-A, 101 y 132), la Ley del Seguro
 //    Social (artículos 12 y 15), el Código Fiscal (artículo 27), la Ley del ISR (artículo 99), dos fichas de trámite del SAT,
 //    el SAT sobre la Constancia de Situación Fiscal, dos fichas del IMSS (IMSS-02-008 e IMSS-02-025-A), un comunicado del IMSS y RENAPO (CURP);
@@ -154,7 +154,10 @@ const F = {
   ritaReglas: { nombre: 'DOF: Acuerdo 39/12/25, reglas de operación del Programa Beca Universal de Educación Básica Rita Cetina 2026 (31 de diciembre de 2025)', url: 'https://www.dof.gob.mx/nota_detalle.php?codigo=5777733&fecha=31/12/2025' },
   ritaModif: { nombre: 'DOF: Acuerdo 06/07/26, que modifica las reglas de operación de la Beca Rita Cetina 2026 (13 de julio de 2026)', url: 'https://dof.gob.mx/nota_detalle_popup.php?codigo=5793386' },
   ritaSep: { nombre: 'SEP: Boletín 353, arranca el registro para la Beca Rita Cetina para primaria y secundaria (25 de octubre de 2026)', url: 'https://www.gob.mx/sep/prensa/boletin-353-este-lunes-arranca-el-registro-para-obtener-la-beca-rita-cetina-para-primaria-y-secundaria-mario-delgado' },
-  ritaBienestar: { nombre: 'Programas para el Bienestar: Beca Rita Cetina (requisitos, cobro y calendarios de pago 2026)', url: 'https://www.programasparaelbienestar.gob.mx/programas/infancias/beca-rita-cetina/' },
+  ritaBienestar: { nombre: 'Programas para el Bienestar: Beca Rita Cetina (montos, requisitos y documentos del ciclo 2026-2027)', url: 'https://www.programasparaelbienestar.gob.mx/programas/infancias/beca-rita-cetina/' },
+  ritaDic: { nombre: 'Programas para el Bienestar: La Beca Rita Cetina cierra el año con depósitos del 15 al 23 de diciembre (14 de diciembre de 2026)', url: 'https://www.programasparaelbienestar.gob.mx/noticias-y-comunicados/noticia/la-beca-rita-cetina-para-secundaria-cierra-el-ano-con-depositos-del-15-al-23-de-diciembre/' },
+  ritaPresencial: { nombre: 'Programas para el Bienestar: ¿No registraste a tu hija o hijo a la Beca Rita Cetina? Hazlo presencialmente del 12 al 22 de noviembre (14 de noviembre de 2026)', url: 'https://www.programasparaelbienestar.gob.mx/noticias-y-comunicados/noticia/no-registraste-a-tu-hija-o-hijo-a-la-beca-rita-cetina-hazlo-presencialmente-del-12-al-22-de-noviembre/' },
+  ritaFaq: { nombre: 'Coordinación Nacional de Becas para el Bienestar Benito Juárez: ¿Ya eres beneficiaria o beneficiario de una Beca Rita Cetina? Preguntas frecuentes (gob.mx)', url: 'https://www.gob.mx/becasbenitojuarez/es/articulos/ya-eres-beneficiaria-o-beneficiario-de-una-beca-de-educacion-basica-consulta-las-preguntas-frecuentes' },
   condusefBeca: { nombre: 'CONDUSEF, revista Proteja su Dinero: ¿Te dieron una beca? (agosto de 2026)', url: 'https://revista.condusef.gob.mx/credito/2026/08/te-dieron-una-beca/' },
   cff: { nombre: 'Código Fiscal de la Federación, texto vigente (última reforma DOF 09-04-2026; artículo 27), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf' },
   lss: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículos 12 y 15), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
@@ -659,7 +662,7 @@ export const ARTICULOS_CAMINO = [
           ['Beca Universal de Educación Media Superior «Benito Juárez»', 'Prepa o bachillerato público, en modalidad escolarizada o mixta.'],
           ['Beca «Jóvenes Escribiendo el Futuro»', 'Licenciatura o técnico superior universitario, en escuelas consideradas prioritarias.'],
           ['Beca de Transporte «Gertrudis Bocanegra»', 'Educación superior, en algunos estados.'],
-        ], `La Coordinación también tiene la beca de educación básica Rita Cetina; la explicamos en ${a(r(S.rita), 'Beca Rita Cetina: monto, registro y pagos')}.`) },
+        ], `La Coordinación también tiene la beca de educación básica Rita Cetina; la explicamos en ${a(r(S.rita), 'Beca Rita Cetina: cuánto da y cuándo pagan')}.`) },
       { h2: 'Para la prepa: Beca Universal «Benito Juárez»', html: p('Según la ficha de la Coordinación, actualizada en septiembre de 2026:')
         + ul([
           '<b>A quién va:</b> estudiantes inscritos en el ciclo 2026-2027 en un bachillerato o prepa <b>pública</b>, en modalidad <b>escolarizada o mixta</b>, de hasta 25 años cumplidos.',
@@ -959,57 +962,113 @@ export const ARTICULOS_CAMINO = [
   },
 
   // =============== 6. Beca Rita Cetina ===============
-  // Revisada el 7 de noviembre de 2026: reglas de operación 2026 (Acuerdo 39/12/25, DOF 31-12-2025, y su modificación,
-  // Acuerdo 06/07/26, DOF 13-07-2026), SEP (boletín 353, 25-10-2026), Programas para el Bienestar (registro y calendarios)
-  // y CONDUSEF (agosto de 2026). No publicado: fechas del pago de noviembre-diciembre 2026 ni prórroga del registro.
+  // Revisada el 1 de enero de 2027: Programas para el Bienestar (página del programa con montos del ciclo 2026-2027;
+  // comunicado del 14-11-2026 sobre el registro presencial del 12 al 22 de noviembre; comunicado del 14-12-2026 con el
+  // pago del 15 al 23 de diciembre por letra), preguntas frecuentes de la Coordinación en gob.mx (buscadores de folio y de
+  // estatus, horario del 55 1162 0300), SEP (boletín 353) y reglas de operación 2026 (Acuerdo 39/12/25 y su modificación,
+  // Acuerdo 06/07/26) para cobro y bajas. No publicado al 1-ene-2027: fecha del pago de enero-febrero, primer pago y entrega
+  // de tarjetas de quienes se registraron en octubre-noviembre. El DOF no respondió ese día, así que las reglas 2027 no se
+  // pudieron consultar: revisarlas antes de publicar y de nuevo cuando salga el calendario de enero-febrero.
   {
-    slug: S.rita, llamado: 'testFamilia', actualizado: '2026-11-07', actualizadoTxt: 'noviembre de 2026',
-    titulo: 'Beca Rita Cetina 2026: monto, registro y pagos',
-    descripcion: 'La Beca Rita Cetina explicada: para quién es (primaria y secundaria públicas), cuánto da en 2026, cómo fue el registro, cómo se cobra y cómo consultarla.',
-    h1: 'Beca Rita Cetina: quién la recibe, cuánto da y cómo registrarte',
-    lead: 'La Beca Rita Cetina es el apoyo del gobierno federal para las familias con hijos en primaria y secundaria públicas. Aquí está cuánto da en 2026, cómo fue el último registro, cómo se cobra y cómo consultar tu estatus, con lo que dicen sus reglas de operación y la SEP.',
+    slug: S.rita, llamado: 'testFamilia', actualizado: '2027-01-01', actualizadoTxt: 'enero de 2027',
+    titulo: 'Beca Rita Cetina 2027: cuándo pagan, monto y cómo consultar',
+    descripcion: 'Cuánto da la Beca Rita Cetina en primaria y secundaria, qué pagos hubo en el ciclo 2026-2027, cuándo sigue y cómo consultar tu folio y tu fecha.',
+    h1: 'Beca Rita Cetina: cuánto da, cuándo pagan y cómo consultar tu folio',
+    lead: 'En secundaria, la Beca Rita Cetina da <b>$1,900 cada bimestre por familia</b>, más $700 por cada hijo extra en secundaria; en primaria, <b>$2,500 en un solo pago al año</b> por alumno. El último depósito fue del <b>15 al 23 de diciembre de 2026</b> y, al 1 de enero de 2027, la fecha del pago de enero-febrero todavía no se publica. Aquí está el calendario del ciclo, cómo ver tu fecha exacta y qué hacer si te registraste hace poco o no te llegó.',
     secciones: [
-      { h2: 'Qué es y quién la recibe', html: p('Es el Programa Beca Universal de Educación Básica Rita Cetina, que opera la Coordinación Nacional de Becas para el Bienestar Benito Juárez, de la SEP. Es para familias con hijas e hijos inscritos en <b>escuelas públicas de educación básica</b>, en modalidad escolarizada.')
-        + ul([
-          'En 2026 cubre <b>primaria y secundaria</b> públicas, y mantiene a las familias de preescolar y primaria que ya la recibían desde antes.',
-          'La beca se pierde cuando el alumno cumple 18 años o termina tercero de secundaria, si deja la escuela pública o si se pide la baja.',
-        ]) + nota('Fuente: reglas de operación 2026 (Acuerdo 39/12/25, DOF 31-12-2025) y su modificación (Acuerdo 06/07/26).') },
-      { h2: 'Cuánto da en 2026', html: tabla(['Nivel', 'Monto según las reglas 2026'], [
-          ['Secundaria', '<b>$1,900 bimestrales por familia</b>, más $700 bimestrales por cada hija o hijo en secundaria a partir del segundo. En 2026 se pagan hasta 5 bimestres.'],
-          ['Primaria', '<b>$2,500 en un pago único al año</b> por cada alumna o alumno.'],
-          ['Familias de preescolar y primaria que ya la recibían', '$1,900 bimestrales.'],
-        ], 'Fuente: reglas de operación 2026, numeral 3.4. El apoyo adicional por cada hijo en secundaria dura como máximo 30 meses.')
-        + caja('No la confundas', p('En secundaria, los $1,900 son <b>por familia</b>, no por alumno. La beca de prepa (Beca Universal Benito Juárez) es otra; la explicamos en nuestra guía de becas para prepa y universidad.')) },
-      { h2: 'Cómo fue el registro 2026-2027', html: p('Según la SEP, el registro para el ciclo 2026-2027 fue del <b>26 de octubre al 6 de noviembre de 2026</b>, en becaritacetina.gob.mx. Lo hace la madre, el padre o el tutor, con:')
-        + ul([
-          'Su cuenta <b>Llave MX</b>.',
-          'Su <b>CURP</b> y la de cada hija o hijo.',
-          'Identificación oficial, comprobante de domicilio, celular y correo.',
-          'La <b>Clave de Centro de Trabajo (CCT)</b> de la escuela de cada alumno.',
+      { h2: '¿Cuánto da la Beca Rita Cetina?', html: caja('Lo esencial', ul([
+          'Secundaria: <b>$1,900 bimestrales por familia</b>, más <b>$700</b> por cada hija o hijo adicional en secundaria. Se paga en hasta 5 bimestres del ciclo escolar.',
+          'Primaria: <b>$2,500 por alumno</b>, en un pago al año, para útiles y uniformes.',
+          'Tu fecha exacta de depósito aparece en el <b>buscador de estatus</b> de Becas Benito Juárez, con la CURP del alumno.',
+          'Todo es gratis. Nadie te puede cobrar por registrarte, por «acelerar» el pago o por darte tu tarjeta.',
+        ]))
+        + tabla(['Nivel', 'Cuánto', 'Cada cuándo'], [
+          ['Secundaria', '<b>$1,900 por familia</b> + $700 por cada alumno extra en secundaria', 'Bimestral'],
+          ['Primaria', '<b>$2,500 por alumno</b>', 'Una vez al año'],
+        ], 'Fuente: Programas para el Bienestar (página del programa y comunicados del 14 de noviembre y del 14 de diciembre de 2026).')
+        + ejemplo('Laura tiene dos hijos en secundaria y una hija en primaria. ¿Cuánto recibe en el ciclo 2026-2027?', ul([
+          'Por bimestre, en secundaria: $1,900 + $700 = <b>$2,600</b>.',
+          'En los 5 bimestres del ciclo: $2,600 × 5 = <b>$13,000</b>.',
+          'Más el pago anual de primaria: $2,500. Total del ciclo: <b>$15,500</b>.',
+        ]))
+        + caja('No la confundas', p(`En secundaria, los $1,900 son <b>por familia</b>, no por alumno. La beca de prepa (Beca Universal Benito Juárez) es otra; está en ${a(r(S.becas), 'becas para prepa y universidad')}.`)) },
+
+      { h2: '¿Cuándo pagan la Beca Rita Cetina? Calendario del ciclo 2026-2027', html: tabla(['Pago', 'Fechas', 'Estado'], [
+          ['Primaria, pago anual de $2,500', '3 al 14 de agosto de 2026', 'Pagado'],
+          ['Secundaria, septiembre-octubre', '5 al 16 de octubre de 2026', 'Pagado'],
+          ['Secundaria, noviembre-diciembre', '<b>15 al 23 de diciembre de 2026</b>', 'Pagado'],
+          ['Secundaria, enero-febrero 2027', 'Sin fecha oficial al 1 de enero de 2027', 'Pendiente'],
+          ['Los bimestres que siguen', 'Sin fecha oficial', 'Pendiente'],
+        ], 'Fuente: comunicados de Programas para el Bienestar. Actualizamos esta tabla cuando se publique el siguiente calendario.')
+        + p('El pago de diciembre se hizo por la letra inicial del <b>primer apellido de quien tiene la tarjeta</b> (la mamá, el papá o el tutor, no el alumno). Los calendarios anteriores usaron el mismo orden:')
+        + tabla(['Primer apellido del titular', 'Día de depósito (diciembre de 2026)'], [
+          ['A y B', 'Martes 15'],
+          ['C, D y E', 'Miércoles 16'],
+          ['F y G', 'Jueves 17'],
+          ['H, I, J, K y L', 'Viernes 18'],
+          ['M, N, Ñ y O', 'Lunes 21'],
+          ['P, Q y R', 'Martes 22'],
+          ['S a Z', 'Miércoles 23'],
+        ], 'Fuente: Programas para el Bienestar, comunicado del 14 de diciembre de 2026.')
+        + p('Según ese mismo comunicado, el dinero <b>se queda en tu cuenta</b> desde el día del depósito: no tienes que correr al cajero ese día. El de diciembre fue para las familias que ya venían cobrando; el comunicado no habla de las que se registraron en octubre o noviembre.') },
+
+      { h2: '¿Cómo consultar tu folio y tu fecha de depósito?', html: p('La Coordinación de Becas tiene dos buscadores distintos. Usa el que corresponde a tu caso:')
+        + ol([
+          ['Si apenas te registraste: buscador de folios', `Entra a ${ext('https://buscador.becasbenitojuarez.gob.mx/folio', 'buscador.becasbenitojuarez.gob.mx/folio')} con el folio que te dio el registro. Ahí ves en qué va tu solicitud.`],
+          ['Si ya tienes tarjeta: buscador de estatus', `Entra a ${ext('https://buscador.becasbenitojuarez.gob.mx/consulta', 'buscador.becasbenitojuarez.gob.mx/consulta')} con la <b>CURP del alumno</b>. Según la Coordinación, ahí aparece la fecha exacta de tu depósito.`],
+          ['Si no sabes dónde recoger la tarjeta: buscador de escuelas', `En ${ext('https://buscador.becasbenitojuarez.gob.mx/escuelas', 'buscador.becasbenitojuarez.gob.mx/escuelas')} buscas la escuela y ves los avisos de fechas, sedes y papeles para la entrega.`],
+          ['Toma captura', 'Consejo nuestro: guarda una captura con la fecha. Si algo sale mal, es lo primero que te van a pedir.'],
         ])
-        + p('Ese periodo ya cerró. Si no alcanzaste a registrarte, revisa en los canales oficiales si se abre un nuevo periodo: no encontramos un anuncio de prórroga al 7 de noviembre de 2026.') },
-      { h2: 'Cómo se cobra y cuándo pagan', html: ul([
-          'Se cobra con la <b>tarjeta del Banco del Bienestar</b>, que recoge en persona la madre, el padre o el tutor registrado.',
-          'En secundaria, los depósitos del bimestre septiembre-octubre de 2026 fueron del 5 al 16 de octubre, según la letra inicial del primer apellido de quien tiene la tarjeta.',
-          'En primaria, el pago anual de $2,500 se hizo del 3 al 14 de agosto de 2026.',
-          'Si no cobras un apoyo, puedes recogerlo en las dos emisiones siguientes; después se cancela.',
-        ]) + nota('Fuentes: Programas para el Bienestar (calendarios de pago) y Acuerdo 06/07/26. Las fechas del pago de noviembre-diciembre de 2026 no se habían publicado al 7 de noviembre.') },
-      { h2: 'Cómo consultar tu estatus', html: p('Las reglas de operación indican el <b>buscador de folios</b> de la Coordinación (buscador.becasbenitojuarez.gob.mx), donde consultas con la CURP del alumno. También puedes escribir a atencionciudadana@becasbenitojuarez.gob.mx o llamar al 55 1162 0300.') },
+        + nota('Fuente: preguntas frecuentes de la Coordinación Nacional de Becas para el Bienestar Benito Juárez en gob.mx. Los avisos de fechas y sedes también salen en sus redes verificadas (palomita azul): Facebook, X @becasbenito, Instagram, YouTube y TikTok.') },
+
+      { h2: 'Me registré en octubre o noviembre: ¿cuándo me pagan?', html: p('El registro del ciclo 2026-2027 fue en línea del <b>26 de octubre al 6 de noviembre de 2026</b> y, para quien no alcanzó, en persona del <b>12 al 22 de noviembre</b> en las sedes de Becas Bienestar. Al 1 de enero de 2027 no hay fecha oficial para el primer pago ni para la entrega de tarjetas de esas familias.')
+        + p('La Coordinación aclara que registrarte <b>no garantiza</b> la beca: primero revisan que cumplas los requisitos. Mientras sale la fecha, esto sí lo puedes hacer hoy:')
+        + ul([
+          'Busca tu <b>folio</b> (en tu correo o en la captura del registro) y revísalo en el buscador de folios.',
+          'Confirma que la <b>CURP</b> del alumno y la <b>CCT</b> de su escuela sean correctas. Un error ahí frena todo.',
+          'Sigue las redes verificadas de Becas Benito Juárez: ahí avisan la entrega de tarjetas.',
+          'La tarjeta del Banco del Bienestar la recoge <b>en persona</b> quien hizo el registro. Como consejo, ten en un sobre tu identificación oficial vigente, tu CURP, la CURP del alumno y tu comprobante de domicilio, que fueron los papeles del registro presencial.',
+        ])
+        + p(`Si todavía no tienes Llave MX, sácala ya: el registro en línea la pidió y la vas a necesitar para la siguiente convocatoria. Te explicamos cómo en ${a(r(S.llave), 'cómo crear tu Llave MX')}.`) },
+
+      { h2: 'No me llegó el pago de la Beca Rita Cetina: qué hacer', html: ol([
+          ['Revisa tu fecha', 'Busca tu letra en la tabla y, sobre todo, tu fecha en el buscador de estatus. Puede que simplemente no te tocara todavía.'],
+          ['Consulta el saldo', 'Revisa el saldo de tu tarjeta del Banco del Bienestar. El depósito se queda ahí aunque no lo retires ese día.'],
+          ['Llama a la Coordinación', 'Al <b>55 1162 0300</b>, de lunes a viernes de 8:00 a 22:00 y sábados de 9:00 a 14:00 (hora del centro), o escribe a atencionciudadana@becasbenitojuarez.gob.mx.'],
+          ['No dejes pasar el cobro', 'Según las reglas 2026, si no cobras un apoyo puedes recibirlo en las dos emisiones siguientes; después se cancela.'],
+        ])
+        + caja('Ten esto a la mano antes de llamar', ul([
+          'CURP del alumno y la tuya (de quien tiene la tarjeta).',
+          'Folio del registro y CCT de la escuela.',
+          'Nivel y grado del alumno, y qué bimestre no te llegó.',
+          'La captura del buscador de estatus.',
+        ]) + p('Para empezar puedes decir: «Llamo por la Beca Rita Cetina de mi hijo, CURP [tu dato]. El buscador dice que me depositaban el [fecha] y no veo el pago en mi tarjeta del Banco del Bienestar. ¿Me pueden decir en qué estatus está?». Anota la fecha, la hora y el nombre de quien te atendió.')) },
+
+      { h2: '¿Quién puede recibir la Beca Rita Cetina?', html: p('Es el Programa Beca Universal de Educación Básica Rita Cetina, de la Coordinación Nacional de Becas para el Bienestar Benito Juárez (SEP). Es para familias con hijas e hijos inscritos en <b>primaria o secundaria públicas</b>, en modalidad escolarizada, que no reciban otra beca federal para lo mismo.')
+        + ul([
+          'Sí es compatible con becas de otro tipo (de excelencia o deportivas) y con becas estatales, locales o privadas.',
+          'Según las reglas 2026, la beca se pierde cuando el alumno cumple 18 años o termina tercero de secundaria, si deja la escuela pública o si se pide la baja.',
+          'Mantén al corriente tu correo y tus datos: es obligación de quien recibe la beca, y por ahí llegan los avisos.',
+        ]) + nota('Fuentes: Programas para el Bienestar, preguntas frecuentes de la Coordinación en gob.mx y reglas de operación 2026 (Acuerdo 39/12/25 y Acuerdo 06/07/26).') },
+
       { h2: 'Cuidado con los fraudes', html: ul([
-          'Los trámites de la beca son <b>gratuitos</b> y, según sus reglas, la atención es sin condicionamientos.',
+          'Los trámites son <b>gratuitos</b> y, según sus reglas, la atención es sin condicionamientos.',
           'CONDUSEF advierte que las convocatorias oficiales <b>no piden depósitos</b> para registrarte.',
-          'No compartas tu Llave MX ni tus datos con quien te ofrezca «registrarte» o «acelerar el pago». Para quejas, las reglas dan el 800 11 28 700 de la Secretaría Anticorrupción y Buen Gobierno.',
+          `No compartas tu Llave MX, tu NIP ni fotos de tu tarjeta con quien te ofrezca «registrarte» o «adelantar el pago». Las señales para reconocer el engaño están en ${a('/learn/finanzas/fraude-por-whatsapp/', 'cómo detectar un fraude por WhatsApp')}.`,
+          'Para quejas, las reglas dan el 800 11 28 700 de la Secretaría Anticorrupción y Buen Gobierno.',
         ]) },
+
       { h2: 'Y después de la secundaria', html: p(`Al terminar tercero de secundaria termina la Rita Cetina, pero empieza la beca de prepa. Lo explicamos en ${a(r(S.becas), 'becas para prepa y universidad')}. Y si tu hija o tu hijo va en secundaria, este es buen momento para pensar qué prepa le conviene: ${a(r(S.carrera), 'cómo elegir carrera')} te da un método.`) },
     ],
     faq: [
-      { p: '¿Cuánto da la Beca Rita Cetina en 2026?', r: 'Según sus reglas de operación 2026: en secundaria, 1,900 pesos bimestrales por familia más 700 pesos por cada hijo adicional en secundaria; en primaria, un pago único anual de 2,500 pesos por alumno.' },
-      { p: '¿Cuándo fue el registro de la Beca Rita Cetina 2026?', r: 'Para el ciclo 2026-2027, del 26 de octubre al 6 de noviembre de 2026, en becaritacetina.gob.mx, con Llave MX y las CURP del tutor y de cada alumno.' },
-      { p: '¿Cómo sé si ya soy beneficiario de la Rita Cetina?', r: 'En el buscador de folios de la Coordinación Nacional de Becas (buscador.becasbenitojuarez.gob.mx), con la CURP del alumno.' },
-      { p: '¿La Beca Rita Cetina es por alumno o por familia?', r: 'Depende del nivel: en secundaria es por familia (con un monto extra por cada hijo adicional en secundaria); en primaria, el pago anual es por alumno.' },
+      { p: '¿Cuándo pagan la Beca Rita Cetina en enero 2027?', r: 'Al 1 de enero de 2027 no se había publicado la fecha del pago del bimestre enero-febrero. El anterior fue del 15 al 23 de diciembre de 2026, por la letra del primer apellido de quien tiene la tarjeta. Tu fecha exacta sale en el buscador de estatus de Becas Benito Juárez.' },
+      { p: '¿Cuánto da la Beca Rita Cetina en secundaria y primaria?', r: 'En secundaria, 1,900 pesos bimestrales por familia más 700 pesos por cada hijo adicional en secundaria. En primaria, 2,500 pesos por alumno en un solo pago al año.' },
+      { p: '¿Cómo consultar el folio de la Beca Rita Cetina?', r: 'En buscador.becasbenitojuarez.gob.mx/folio, con el folio que te dio el registro. Si ya tienes tarjeta, usa buscador.becasbenitojuarez.gob.mx/consulta con la CURP del alumno.' },
+      { p: '¿La Beca Rita Cetina es por alumno o por familia?', r: 'En secundaria es por familia, con 700 pesos extra por cada hijo adicional en secundaria. En primaria, el pago anual es por alumno.' },
+      { p: '¿Qué pasa si no cobro la Beca Rita Cetina?', r: 'El depósito se queda en tu tarjeta. Según las reglas 2026, un apoyo no cobrado se puede recibir en las dos emisiones siguientes; después se cancela.' },
     ],
-    fuentes: [F.ritaReglas, F.ritaModif, F.ritaSep, F.ritaBienestar, F.condusefBeca],
-    relacionadas: [S.becas, S.carrera, S.carta],
+    fuentes: [F.ritaBienestar, F.ritaDic, F.ritaPresencial, F.ritaFaq, F.ritaSep, F.ritaReglas, F.ritaModif, F.condusefBeca],
+    relacionadas: [S.becas, S.llave, S.carta],
   },
   // =============== 7. Papeles para tu primer empleo ===============
   // Revisada el 9 de noviembre de 2026 en la LFT, la LSS, el CFF y la LISR (textos vigentes en diputados.gob.mx), las fichas
