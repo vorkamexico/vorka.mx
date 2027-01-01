@@ -111,6 +111,10 @@
 //    servicios digitales del IMSS consultado el 31 de diciembre de 2026, ficha IMSS-02-066 de alta en clínica y LSS vigente,
 //    última reforma DOF 15-01-2026: artículos 15, 84 y 109) se revisó el 31 de diciembre de 2026. Los pasos con números,
 //    las tablas, la lista, el ejemplo y la tabla de errores son consejo nuestro.
+//    La del número de seguro social (fichas IMSS-02-008 en gob.mx e imss.gob.mx, formulario de asignación o localización
+//    del NSS consultado el 1 de enero de 2027, preguntas frecuentes del IMSS sobre el NSS y el alta, ficha IMSS-02-012 de
+//    corrección de datos, ficha IMSS-02-066 y LSS vigente, artículos 12 y 15) se revisó el 1 de enero de 2027. Los pasos
+//    con números, las tablas de errores, el mensaje para copiar y el ejemplo son consejo nuestro.
 //  - Lo que no pudimos verificar en una fuente oficial no se afirma (p. ej. fechas 2027, otras universidades).
 //  - Un solo llamado final por artículo.
 import { p, ul, ol, tabla, nota, caja, a, ext } from './learn/piezas.js';
@@ -384,9 +388,16 @@ const F = {
   consarDesempleoIssste: { nombre: 'CONSAR: Retiro parcial por desempleo para trabajadores ISSSTE (certificado del ISSSTE desde el día 46 y montos; 7 de agosto de 2015)', url: 'https://www.gob.mx/consar/articulos/retiro-por-desempleo-para-trabajadores-issste?idiom=es' },
   lssDesempleo: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículos 15, fracción I, 109, 191, fracción II, y 198), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
   inegiUma2026: { nombre: 'INEGI: Unidad de Medida y Actualización 2026 (comunicado 1/26: $117.31 diarios y $3,566.22 mensuales desde el 1 de febrero de 2026)', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf' },
+  // Número de seguro social por primera vez (revisadas el 1 de enero de 2027)
+  imssNssTramite: { nombre: 'IMSS: Asignación o localización del Número de Seguridad Social (IMSS-02-008): en línea, app IMSS Digital, ventanilla, documentos e identificaciones para menores', url: 'https://www.imss.gob.mx/tramites/imss02008' },
+  imssNssForm: { nombre: 'IMSS, servicios digitales: Asignación o localización de NSS (formulario en 3 pasos: CURP y correo, domicilio, finalizar; consultado el 1 de enero de 2027)', url: 'https://serviciosdigitales.imss.gob.mx/gestionAsegurados-web-externo/asignacionNSS' },
+  imssNssFaq: { nombre: 'IMSS: Preguntas frecuentes sobre servicios digitales, ¿Cómo obtengo mi NSS?', url: 'https://www.imss.gob.mx/node/95507' },
+  imssAltaFaq: { nombre: 'IMSS: Preguntas frecuentes sobre servicios digitales, ¿Cómo darme de alta en el IMSS?', url: 'https://www.imss.gob.mx/faq/como-darme-alta-imss' },
+  imssCorreccion: { nombre: 'IMSS: Solicitud de corrección de datos del asegurado (IMSS-02-012): regularizar nombre, CURP o NSS, en línea o en la subdelegación', url: 'https://www.imss.gob.mx/tramites/imss02012' },
+  lssNss: { nombre: 'Ley del Seguro Social, texto vigente (última reforma DOF 15-01-2026; artículos 12 y 15, fracción I), Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf' },
 };
 
-const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea', profeco: 'como-poner-una-queja-en-profeco', ineRobada: 'ine-robada-o-extraviada', menu: 'menu-semanal-saludable-y-economico', vigencia: 'constancia-de-vigencia-de-derechos-imss', desempleo: 'retiro-por-desempleo-afore' };
+const S = { becas: 'becas-para-prepa-y-universidad', carrera: 'como-elegir-carrera', unam: 'que-hacer-si-no-te-quedaste-en-la-unam', cv: 'como-hacer-tu-cv-sin-experiencia', carta: 'como-hacer-una-carta-de-motivos-para-una-beca', rita: 'beca-rita-cetina', papeles: 'papeles-para-tu-primer-empleo', jcf: 'jovenes-construyendo-el-futuro', jornada: 'jornada-laboral-40-horas', vacaciones: 'vacaciones-cuantos-dias-te-tocan', ine: 'primera-credencial-ine', afore: 'afore-como-saber-en-cual-estas', llave: 'llave-mx-como-crearla', cartilla: 'cartilla-servicio-militar', curp: 'curp-biometrica', seguro: 'seguro-imss-para-estudiantes', renovarIne: 'renovar-ine-2026', rentar: 'como-rentar-un-departamento', entrevista: 'entrevista-de-trabajo-sin-experiencia', correo: 'como-escribir-un-correo-formal', estudiar: 'como-estudiar-para-un-examen', hablar: 'como-hablar-en-publico-sin-nervios', aumento: 'como-pedir-aumento-de-sueldo', estres: 'como-manejar-el-estres-academico', tiempo: 'como-organizar-mi-tiempo', dormir: 'como-dormir-mejor', festivos: 'dias-festivos-oficiales', ejercicio: 'rutina-de-ejercicio-en-casa-para-principiantes', domicilio: 'cambio-de-domicilio-ine', cartaPoder: 'carta-poder-simple', renuncia: 'carta-de-renuncia-voluntaria', salario: 'salario-minimo', vapear: 'como-dejar-de-vapear', semanas: 'semanas-cotizadas-imss', csf: 'constancia-de-situacion-fiscal', presentacion: 'carta-de-presentacion-para-empleo', correr: 'como-empezar-a-correr-desde-cero', acta: 'acta-de-nacimiento-en-linea', profeco: 'como-poner-una-queja-en-profeco', ineRobada: 'ine-robada-o-extraviada', menu: 'menu-semanal-saludable-y-economico', vigencia: 'constancia-de-vigencia-de-derechos-imss', desempleo: 'retiro-por-desempleo-afore', nss: 'numero-de-seguro-social' };
 const r = slug => `/learn/camino/${slug}/`;
 // Ejemplo con cifras inventadas (mismo marcado que en Finanzas y en la guía de la jornada)
 const ejemplo = (titulo, html) => `<div class="gu-ej"><span class="gu-ej-t">Ejemplo propio de Vorka Learn, con cifras inventadas</span>
@@ -1061,7 +1072,8 @@ export const ARTICULOS_CAMINO = [
           '<b>En persona</b>, en la subdelegación del IMSS que te corresponda, de lunes a viernes de 8:00 a 15:30: copia certificada de tu acta de nacimiento, identificación oficial vigente y copia de tu CURP.',
           'Si tienes menos de 18, el IMSS acepta como identificación tu certificado o constancia de estudios, tu credencial escolar o tu boleta, siempre que tengan foto y el número de incorporación a la SEP.',
         ])
-        + caja('Tener NSS no es estar dado de alta', p('El IMSS aclara que sacar tu número <b>no te da derechos</b> ni te registra en una clínica. Lo que te da el servicio médico y las demás prestaciones es que tu patrón te inscriba.')) },
+        + caja('Tener NSS no es estar dado de alta', p('El IMSS aclara que sacar tu número <b>no te da derechos</b> ni te registra en una clínica. Lo que te da el servicio médico y las demás prestaciones es que tu patrón te inscriba.'))
+        + p(`Los pasos en pantalla, qué hacer si la página no te deja y un mensaje para mandárselo a Recursos Humanos están en ${a(r(S.nss), 'número de seguro social por primera vez')}.`) },
       { h2: 'Ya empezaste: revisa que todo esté en orden', html: ol([
           ['Tu contrato por escrito', 'Pide tu ejemplar. Debe decir, entre otras cosas, si el trabajo es por tiempo indeterminado, por temporada o por obra, tu jornada, tu salario y el día y lugar de pago (LFT, artículo 25). Si no te lo dan, no pierdes tus derechos: la ley se lo imputa al patrón (artículo 26).'],
           ['Tu alta en el IMSS', 'Descarga tu constancia de semanas cotizadas en línea con tu CURP, tu NSS y un correo. Según el IMSS, ahí aparecen tus semanas, tu historia laboral y el nombre de tus patrones con su registro patronal. Consejo nuestro: hazlo después de tus primeras dos semanas; la ley le da al patrón hasta cinco días hábiles para inscribirte.'],
@@ -5075,6 +5087,102 @@ export const ARTICULOS_CAMINO = [
     ],
     fuentes: [F.lssDesempleo, F.consarDesempleoImss, F.consarDesempleoMovil, F.consarRetirosImss, F.consarDesempleoIssste, F.inegiUma2026],
     relacionadas: [S.semanas, S.afore, S.renuncia],
+  },
+  // Número de seguro social por primera vez (1 de enero de 2027). Búsquedas: «numero de seguro social por primera vez»,
+  // «nss por primera vez en linea», «como sacar mi numero de seguro social», «numero de seguro social con curp», «numero de
+  // seguro social descargar pdf», «numero de seguro social requisitos», «numero de seguro social menor de edad», «como sacar
+  // mi numero de seguro social si lo olvide», «imss digital tramitar numero de seguro social», «cuanto tardan en darme mi
+  // numero de seguro social», «cuanto tarda en activarse el numero de seguro social», «donde viene el numero de seguro social».
+  // Fuentes: fichas IMSS-02-008 (gob.mx: respuesta inmediata al correo en línea y no mayor a una hora en ventanilla; poder
+  // notarial para representante. imss.gob.mx: app, carta poder simple para un tercero, CURP impresa en papel bond como
+  // original), formulario del IMSS (3 pasos; captcha con mayúsculas y minúsculas), preguntas frecuentes del IMSS, ficha
+  // IMSS-02-012 (corregir o regularizar el NSS) y LSS (artículos 12 y 15-I). El dato de los 11 dígitos viene de la página
+  // de preguntas frecuentes del IMSS sobre el alta. Caduca: revisar en julio de 2027 la ficha y el formulario.
+  {
+    slug: S.nss, llamado: 'claraSueldo', actualizado: '2027-01-01', actualizadoTxt: 'enero de 2027',
+    titulo: 'Número de seguro social por primera vez: sácalo hoy gratis',
+    descripcion: 'Saca tu número de seguro social en línea con tu CURP y un correo, guárdalo en PDF, entrégalo en tu trabajo o escuela y resuelve los errores.',
+    h1: 'Número de seguro social por primera vez: cómo sacarlo en línea, qué hacer con él y cómo resolver los errores',
+    lead: 'Si te lo piden en tu primer trabajo o en tu escuela, lo sacas <b>gratis</b> en la página del IMSS con solo tu <b>CURP</b> y un <b>correo</b>. El IMSS dice que en línea la respuesta llega a tu correo <b>de inmediato</b>. Aquí están los pasos, qué hacer si ya tenías uno y qué sigue para que de verdad tengas seguro.',
+    secciones: [
+      { h2: '¿Cómo sacar mi número de seguro social por primera vez?', html: caja('Lo esencial', ul([
+          'Solo necesitas tu <b>CURP</b> y un <b>correo</b> que sí abras. Es gratis y funciona las 24 horas.',
+          'El mismo trámite sirve para <b>sacarlo o para localizarlo</b> si ya tenías uno. El NSS es para toda la vida.',
+          'El número solo <b>no te da servicio médico</b>: eso pasa cuando tu patrón o tu escuela te dan de alta.',
+          'Nadie te puede cobrar por él. Usa solo imss.gob.mx o la app IMSS Digital.',
+        ]))
+        + p('En línea, estos son los pasos:')
+        + ol([
+          ['Entra al trámite oficial', `Es ${ext('https://serviciosdigitales.imss.gob.mx/gestionAsegurados-web-externo/asignacionNSS', 'serviciosdigitales.imss.gob.mx')}. También llegas desde imss.gob.mx buscando «Asignación o localización del Número de Seguridad Social».`],
+          ['Escribe tu CURP y tu correo dos veces', 'El IMSS asocia ese correo a tu CURP y te servirá para otros trámites digitales, así que usa uno tuyo, no el de tu escuela ni el de un familiar.'],
+          ['Resuelve el captcha', 'Distingue mayúsculas y minúsculas. Si no pasa, pide uno nuevo.'],
+          ['Captura tu domicilio', 'Es el paso 2 del formulario. Pon la dirección donde vives hoy, con código postal.'],
+          ['Finaliza y revisa tu correo', 'Ahí llega tu número. Consejo nuestro: revisa también spam o «no deseado» y guarda el documento en PDF en tu celular.'],
+        ])
+        + p('En la app <b>IMSS Digital</b> (Android y iOS) es igual: te das de alta con tus datos y eliges el trámite para obtener o consultar tu NSS. En persona, ve a la Subdelegación u Oficina Auxiliar de Afiliación y Cobranza del IMSS que te toque, de lunes a viernes hábiles de <b>8:00 a 15:30</b>.') },
+
+      { h2: '¿Qué requisitos me piden para el número de seguro social?', html: tabla(['Dónde', 'Qué necesitas', 'Cuánto tarda'], [
+          ['Página del IMSS', 'CURP y correo electrónico', 'Inmediato, a tu correo'],
+          ['App IMSS Digital', 'CURP y correo para darte de alta en la app', 'Al terminar el trámite'],
+          ['Subdelegación (ventanilla)', 'Acta de nacimiento, identificación oficial vigente y CURP (impresa en hoja blanca cuenta como original)', 'No más de <b>una hora</b> después de entregar todo'],
+        ], 'Tabla propia de Vorka Learn con las fichas IMSS-02-008 de gob.mx y de imss.gob.mx.')
+        + p('Como identificación aceptan credencial para votar vigente, pasaporte, cartilla del Servicio Militar, matrícula consular o documento migratorio vigente. Los documentos no deben tener errores, tachaduras ni enmendaduras.')
+        + p('<b>Si tienes menos de 18 años</b>, el IMSS acepta tu certificado de estudios, constancia de estudios, credencial escolar o boleta, siempre que tengan <b>foto</b> y el <b>número de incorporación a la SEP</b>. En línea no te piden identificación: basta tu CURP y tu correo.')
+        + p(`¿Te falta el acta para ir a ventanilla? En ${a(r(S.acta), 'la guía del acta de nacimiento en línea')} está cómo sacar una copia certificada sin ir al Registro Civil. Si mandas a otra persona, la ficha de imss.gob.mx pide su identificación y una carta poder simple, y la de gob.mx habla de poder notarial; llama antes al 800 623 2323 para saber cuál te van a pedir.`) },
+
+      { h2: '¿Cómo saber mi número de seguro social si ya tengo uno o lo olvidé?', html: p('Haz el mismo trámite en línea. Si el IMSS ya te había asignado un número, te <b>localiza el que ya tienes</b> en lugar de darte otro.')
+        + p('Antes de eso, búscalo donde suele venir (lista propia de Vorka Learn):')
+        + ul([
+          'En tus <b>recibos de nómina</b> de cualquier trabajo formal que hayas tenido.',
+          'En el correo o PDF que te mandó el IMSS la primera vez: busca «Número de Seguridad Social» en tu bandeja.',
+          'En tu escuela, si te registraron en el seguro para estudiantes.',
+        ])
+        + caja('Cuidado con tener dos', p('Si por error tienes dos NSS, tus semanas y tu ahorro pueden quedar repartidos. El IMSS lo arregla con el trámite «Solicitud de corrección de datos del asegurado» (IMSS-02-012), gratis, en línea o en la subdelegación, con tu acta, tu identificación, tu CURP y un documento que traiga el NSS.')) },
+
+      { h2: '¿Cuánto tarda en activarse el número de seguro social?', html: p('El número queda listo en cuanto te llega, pero el IMSS aclara que el trámite <b>no genera derechos</b> ni te registra en una clínica. Para tener servicio médico faltan dos cosas:')
+        + tabla(['Tu caso', 'Quién te da de alta', 'Qué haces tú'], [
+          ['Vas a trabajar', 'Tu patrón, en un plazo no mayor de <b>5 días hábiles</b> (Ley del Seguro Social, artículo 15)', 'Entrega tu NSS a Recursos Humanos el primer día'],
+          ['Estudias en escuela pública', 'Tu escuela, con el seguro para estudiantes', `Entrega tu NSS en tu escuela. Paso a paso en ${a(r(S.seguro), 'seguro del IMSS para estudiantes')}`],
+          ['Ya te dieron de alta', 'Nadie más: ahora te toca a ti', 'Date de alta en tu clínica (UMF) con el trámite IMSS-02-066, en la app IMSS Digital o en la clínica'],
+        ], 'Tabla propia de Vorka Learn con las fichas del IMSS y la Ley del Seguro Social.')
+        + p(`Para comprobar que ya estás dado de alta, saca tu constancia de vigencia de derechos; en ${a(r(S.vigencia), 'esta guía')} te explicamos cómo sacarla y cómo leerla.`) },
+
+      { h2: '¿Qué hago con mi número de seguro social cuando ya lo tengo?', html: ol([
+          ['Guárdalo bien', 'Descarga el documento en PDF y mándatelo a ti por WhatsApp o guárdalo en tu nube. Consejo nuestro: anótalo también en tus contactos del celular.'],
+          ['Entrégalo', 'A Recursos Humanos si vas a trabajar, o a Servicios Escolares si es para el seguro de estudiante.'],
+          ['Pregunta tu fecha de alta', 'Así sabes desde cuándo revisar.'],
+          ['Revisa que sí te dieron de alta', 'Después de esa fecha saca tu constancia de vigencia o tu constancia de semanas cotizadas.'],
+        ])
+        + caja('Mensaje para copiar', p('«Hola, soy [tu nombre], entro el [fecha] como [puesto]. Te mando mi Número de Seguridad Social: [tus 11 dígitos]. Adjunto el comprobante del IMSS. ¿Me podrías decir en qué fecha quedaría mi alta? Gracias.»'))
+        + ejemplo('Valeria tiene 17 años y la contrataron en una cafetería. Empieza el lunes 11 de enero y el domingo le piden su NSS.', ul([
+          'El domingo en la noche hace el trámite en línea con su CURP y su correo personal. Le llega el número al correo y guarda el PDF.',
+          'El lunes le manda el mensaje a Recursos Humanos con el PDF adjunto. Le contestan que la dan de alta esa semana.',
+          'El lunes 18 saca su constancia de vigencia: ya aparece la cafetería como patrón.',
+          'Ese mismo día se da de alta en su clínica desde la app IMSS Digital. Listo: ya puede ir a consulta.',
+        ])) },
+
+      { h2: '¿Qué hago si la página del IMSS no me deja sacar mi NSS?', html: tabla(['Lo que pasa', 'Qué hacer'], [
+          ['No sé mi CURP', 'Consúltala gratis en gob.mx/curp; el formulario del IMSS trae la liga'],
+          ['Me dice que mi CURP no es válida', 'Revisa que no tenga errores en gob.mx/curp. Si tu CURP tiene un dato mal, corrígela primero con RENAPO (consejo nuestro)'],
+          ['No me llega el correo', 'Revisa spam, confirma que lo escribiste bien y vuelve a intentarlo más tarde (consejo nuestro)'],
+          ['El captcha no pasa', 'Respeta mayúsculas y minúsculas o pide uno nuevo'],
+          ['La página no carga', 'Prueba con la app IMSS Digital o ve a la subdelegación en su horario (consejo nuestro)'],
+          ['Me salieron dos números', 'Pide la corrección de datos del asegurado (IMSS-02-012); no uses los dos'],
+          ['Una página me cobra', 'No pagues: el IMSS dice que todos sus trámites son gratuitos'],
+        ], 'Tabla propia de Vorka Learn con lo que dicen las fichas y el formulario del IMSS; las filas con «consejo nuestro» son eso.')
+        + p(`Para dudas de tu caso, el Centro de Contacto del IMSS es el <b>800 623 2323</b>. Si apenas estás juntando tus papeles para trabajar, en ${a(r(S.papeles), 'papeles para tu primer empleo')} están la CURP, el RFC y la constancia fiscal.`) },
+    ],
+    faq: [
+      { p: '¿Cuánto cuesta sacar el número de seguro social?', r: 'Nada. El IMSS señala que es un trámite gratuito en línea, en la app IMSS Digital y en ventanilla.' },
+      { p: '¿Puedo sacar mi número de seguro social siendo menor de edad?', r: 'Sí. En línea solo te piden tu CURP y un correo. En ventanilla, si tienes menos de 18, aceptan como identificación tu certificado o constancia de estudios, credencial escolar o boleta con foto y número de incorporación a la SEP.' },
+      { p: '¿Se puede sacar el número de seguro social sin correo?', r: 'En línea y en la app el correo es obligatorio. En ventanilla no lo piden: lleva tu acta de nacimiento, tu identificación oficial vigente y tu CURP a la subdelegación del IMSS.' },
+      { p: '¿Cuántos dígitos tiene el número de seguro social?', r: 'Once. El IMSS lo describe como un número de 11 dígitos, personal e intransferible, que te sirve durante toda tu vida laboral.' },
+      { p: '¿Cuánto tardan en darme mi número de seguro social?', r: 'En línea, la respuesta llega a tu correo de inmediato, según la ficha del IMSS. En ventanilla, no más de una hora después de entregar todos tus documentos.' },
+      { p: '¿Dónde viene mi número de seguro social?', r: 'En el correo o documento que te mandó el IMSS al sacarlo y en tus recibos de nómina. Si no lo encuentras, haz otra vez el trámite en línea: te localiza el que ya tienes.' },
+      { p: '¿Con el número de seguro social ya tengo servicio médico?', r: 'No. El IMSS aclara que el trámite no genera derechos ni te registra en una clínica. Necesitas que tu patrón o tu escuela te den de alta y luego registrarte en tu Unidad de Medicina Familiar.' },
+    ],
+    fuentes: [F.imssNssTramite, F.imssNss, F.imssNssForm, F.imssNssFaq, F.imssAltaFaq, F.imssCorreccion, F.imssUmf, F.lssNss],
+    relacionadas: [S.papeles, S.vigencia, S.seguro],
   },
 ];
 

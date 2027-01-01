@@ -49,7 +49,7 @@ const TEMAS = [
       '/tienda/vende/': [/no mueve dinero, no presta y no cobra por ti/, /gratis con hasta 10 clientas/i], '/tienda/brindi/#eventos-abiertos': [/no cobra comisión/, /te paga directo a ti/, /gratis hasta 30 personas/i],
       '/tienda/clara/': [/no es un banco, no mueve dinero/, /no presenta declaraciones ni hace facturas/, /no da asesoría financiera ni fiscal/] },
     aviso: AVISO_NEGOCIO, sinPesos: true },
-  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 43,
+  { S: CAMINO, X: ARTICULOS_CAMINO, T: TEMA_CAMINO, n: 44,
     oficiales: /^https:\/\/(www\.gob\.mx\/(public\/tramites|becasbenitojuarez|sep|sat|imss|curp|stps|presidencia|profedet|consar|pensionissste|defensa|condusef|profeco|gncertmx|conasama|conasami|cms\/uploads\/attachment\/file\/(1047249|1041076|1119691|850665|1030919)|segob|segob%7Crenapo)|www\.sat\.gob\.mx|www\.consar\.gob\.mx|comparacarreras\.imco\.org\.mx|repositorio\.dgae\.unam\.mx|oferta\.unam\.mx|admision\.uam\.mx|uacm\.edu\.mx|www\.diputados\.gob\.mx|www\.empleo\.gob\.mx|ciesas\.edu\.mx|www\.fca\.unam\.mx|secihti\.mx|comexus\.org\.mx|www\.dof\.gob\.mx|dof\.gob\.mx|www\.gob\.mx\/sep|www\.programasparaelbienestar\.gob\.mx|revista\.condusef\.gob\.mx|ine\.mx|centralelectoral\.ine\.mx|repositoriodocumental\.ine\.mx|cilab\.centrolaboral\.gob\.mx|www\.sancristobal\.gob\.mx|playadelcarmen\.gob\.mx|registrocivil\.slp\.gob\.mx|www\.yucatan\.gob\.mx|www\.chihuahua\.gob\.mx|www\.imss\.gob\.mx|escolar\.ingenieria\.unam\.mx|bibliotecadelconsumidor\.profeco\.gob\.mx|www\.rae\.es|journals\.sagepub\.com|www\.aft\.org|www\.ninds\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.nimh\.nih\.gov|www\.who\.int\/es|www\.paho\.org\/es|unamglobal\.unam\.mx|www\.inegi\.org\.mx|cancercontrol\.cancer\.gov|news\.utexas\.edu|www\.cdc\.gov|www\.nhlbi\.nih\.gov|medlineplus\.gov|www\.fda\.gov|educacionbasica\.sep\.gob\.mx|www\.niddk\.nih\.gov|www\.uv\.mx\/bolsadetrabajo|fad\.unam\.mx|qqp\.profeco\.gob\.mx|www\.nhs\.uk|www\.healthychildren\.org|www\.miregistrocivil\.gob\.mx|cevar\.registrocivil\.gob\.mx|concilianet\.profeco\.gob\.mx|serviciosdigitales\.imss\.gob\.mx)\//,
     // Sin Test vocacional en main todavía: «elegir carrera» apunta a Practica (TODO en src/learn-camino.js)
     llamado: { 'becas-para-prepa-y-universidad': '/tienda/simuladores/', 'como-elegir-carrera': '/test-vocacional/', 'que-hacer-si-no-te-quedaste-en-la-unam': '/simulador-unam/',
@@ -59,7 +59,7 @@ const TEMAS = [
       'primera-credencial-ine': '/tienda/simuladores/', 'afore-como-saber-en-cual-estas': '/tienda/clara/',
       'llave-mx-como-crearla': '/learn/herramientas/reducir-peso/', 'cartilla-servicio-militar': '/tienda/simuladores/',
       'curp-biometrica': '/learn/herramientas/reducir-peso/',
-      'seguro-imss-para-estudiantes': '/learn/herramientas/foto-tramites/', 'constancia-de-vigencia-de-derechos-imss': '/learn/herramientas/foto-tramites/', 'renovar-ine-2026': '/tienda/clara/',
+      'seguro-imss-para-estudiantes': '/learn/herramientas/foto-tramites/', 'constancia-de-vigencia-de-derechos-imss': '/learn/herramientas/foto-tramites/', 'numero-de-seguro-social': '/tienda/clara/', 'renovar-ine-2026': '/tienda/clara/',
       'como-rentar-un-departamento': '/tienda/clara/', 'entrevista-de-trabajo-sin-experiencia': '/voluntariado/',
       'como-escribir-un-correo-formal': '/voluntariado/', 'como-estudiar-para-un-examen': '/tienda/simuladores/', 'como-hablar-en-publico-sin-nervios': '/voluntariado/',
       'como-pedir-aumento-de-sueldo': '/tienda/clara/', 'como-manejar-el-estres-academico': '/tienda/simuladores/',
@@ -953,5 +953,34 @@ describe('Vorka Learn › Elegir tu camino: retiro por desempleo de la Afore', (
   });
   it('lo que es consejo nuestro se dice como consejo', () => {
     expect((t.match(/[Cc]onsejo nuestro|[Cc]alculadora propia|[Ll]ista propia/g) || []).length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('Vorka Learn › Elegir tu camino: número de seguro social por primera vez', () => {
+  const x = ARTICULOS_CAMINO.find(y => y.slug === 'numero-de-seguro-social');
+  const t = x.secciones.map(y => y.html).join(' ');
+  it('trae lo esencial, los pasos, las tablas, el mensaje para copiar, el ejemplo marcado y la tabla de errores', () => {
+    expect(x.titulo.length).toBeLessThanOrEqual(60);
+    expect(x.descripcion.length).toBeLessThanOrEqual(155);
+    for (const c of ['Lo esencial', 'Cuidado con tener dos', 'Mensaje para copiar']) expect(t).toContain(`<b>${c}</b>`);
+    for (const f of ['Entra al trámite oficial', 'Escribe tu CURP y tu correo dos veces', 'Resuelve el captcha', 'Captura tu domicilio', 'Finaliza y revisa tu correo', 'Entrégalo']) expect(t).toContain(`<li><b>${f}</b>`);
+    for (const v of ['Página del IMSS', 'App IMSS Digital', 'Subdelegación (ventanilla)', 'Vas a trabajar', 'Estudias en escuela pública', 'Me dice que mi CURP no es válida', 'Me salieron dos números', 'Una página me cobra']) expect(t).toContain(`<th scope="row">${v}</th>`);
+    expect(t).toContain('Ejemplo propio de Vorka Learn, con cifras inventadas');
+    expect(x.secciones.map(y => y.h2)).toEqual(expect.arrayContaining(['¿Cómo sacar mi número de seguro social por primera vez?', '¿Qué requisitos me piden para el número de seguro social?', '¿Cómo saber mi número de seguro social si ya tengo uno o lo olvidé?', '¿Cuánto tarda en activarse el número de seguro social?']));
+  });
+  it('cita al IMSS y a la Ley del Seguro Social tal como lo dicen', () => {
+    expect(x.lead).toContain('<b>gratis</b>');
+    expect(x.lead).toContain('<b>de inmediato</b>');
+    expect(t).toContain('<b>8:00 a 15:30</b>');
+    expect(t).toContain('<b>una hora</b>');
+    expect(t).toContain('<b>no genera derechos</b>');
+    expect(t).toContain('<b>5 días hábiles</b>');
+    expect(t).toContain('<b>número de incorporación a la SEP</b>');
+    expect(t).toContain('IMSS-02-012');
+    expect(t).toContain('800 623 2323');
+    expect(x.fuentes.map(f => f.url)).toEqual(expect.arrayContaining(['https://www.imss.gob.mx/tramites/imss02008', 'https://www.gob.mx/imss/articulos/homoclave-imss-02-008', 'https://serviciosdigitales.imss.gob.mx/gestionAsegurados-web-externo/asignacionNSS', 'https://www.imss.gob.mx/tramites/imss02012']));
+  });
+  it('lo que es consejo nuestro se dice como consejo', () => {
+    expect((t.match(/[Cc]onsejo nuestro|[Tt]abla propia|[Ll]ista propia/g) || []).length).toBeGreaterThanOrEqual(6);
   });
 });
