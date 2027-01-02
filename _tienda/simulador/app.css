@@ -1768,3 +1768,10 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 .sim-tab-p { position: absolute; top: 4px; left: calc(50% + 7px); min-width: 17px; height: 17px; box-sizing: border-box; padding: 0 4px; border-radius: 99px; background: #D6336C; color: #fff; font: 700 11px/17px Inter, system-ui, sans-serif; text-align: center; }
 .sim-ves-fin.primera { position: sticky; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 5; padding: 12px 0; background: var(--bg, #FBFAF8); }
 .sim-ves-fin.primera #b-lobo-no { display: none; }
+
+/* Las 3 primeras preguntas de alguien nuevo */
+.sim-hola { display: flex; align-items: center; gap: 12px; margin: 0 auto 18px; max-width: 720px; }
+.sim-hola > div { flex: none; }
+.sim-hola .lobo { width: 64px !important; height: 64px !important; object-fit: contain; max-width: none; }
+.sim-hola p { margin: 0; padding: 12px 16px; border: 1.5px solid var(--line-2); border-radius: 18px; background: var(--card); font-size: 15.5px; line-height: 1.45; color: var(--fg); }
+.sim-primeras-fin h1 { margin: 0; }

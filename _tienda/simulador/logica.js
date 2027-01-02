@@ -234,6 +234,22 @@ var SIM_LOGICA = (function () {
     return out.sort(function (a, b) { return a.dificultad - b.dificultad; });
   }
 
+  // Las 3 preguntas con las que empieza alguien nuevo, antes de pedirle nada: de opción múltiple, sin lectura, de las más
+  // fáciles y cortas, y de materias distintas. Con áreas (UNAM, IPN), solo de materias que llevan todas: todavía no dice la suya.
+  function primeras(reactivos, secciones, areas, azar) {
+    azar = azar || Math.random;
+    var ids = secciones.map(function (s) { return s.id; }).filter(function (id) {
+      return !areas || areas.every(function (a) { return (a.materias || []).some(function (m) { return m.id === id; }); });
+    });
+    var porSec = ids.map(function (id) {
+      var l = reactivos.filter(function (r) { return r.seccion === id && !r.retirado && !r.texto && !r.tabla && !r.figura && r.opciones && (!r.tipo || r.tipo === 'opcion') && typeof r.correcta === 'number' && r.enunciado.length <= 220; });
+      var min = Math.min.apply(null, l.map(function (r) { return r.dificultad || 1; }));
+      return barajar(l.filter(function (r) { return (r.dificultad || 1) === min; }), azar);
+    }).filter(function (l) { return l.length; }), out = [];
+    while (out.length < 3 && porSec.some(function (l) { return l.length; })) porSec.forEach(function (l) { if (out.length < 3 && l.length) out.push(l.shift()); });
+    return out.length === 3 ? out : [];
+  }
+
   // ---------- plan de estudio (plan Completo) ----------
   // 'AAAA-MM-DD' de una fecha en la zona dada (o la del dispositivo)
   function diaDe(fecha, tz) {
@@ -514,6 +530,6 @@ var SIM_LOGICA = (function () {
     fechaCorta: fechaCorta, hora: hora, fechaLarga: fechaLarga, tipoDe: tipoDe, miles: miles, pasoRedondo: pasoRedondo, rangoEje: rangoEje, datosGrafica: datosGrafica,
     partesPAA: partesPAA, puntajeUni: puntajeUni, TABLA_LR: TABLA_LR, TABLA_M: TABLA_M, puntajeTabla: puntajeTabla, parteDeSeccion: parteDeSeccion,
     aciertosEquivalentes: aciertosEquivalentes, minimoLR: minimoLR, combinacionesMeta: combinacionesMeta, faltanParaMeta: faltanParaMeta, metaEnEscala: metaEnEscala, cumpleMinimos: cumpleMinimos,
-    textoPlano: textoPlano, temasPorSeccion: temasPorSeccion, temasPorNivel: temasPorNivel, temasLibres: temasLibres, caminoSeccion: caminoSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica,
+    textoPlano: textoPlano, temasPorSeccion: temasPorSeccion, temasPorNivel: temasPorNivel, temasLibres: temasLibres, caminoSeccion: caminoSeccion, hayTemas: hayTemas, desempenoTemas: desempenoTemas, avancePorSeccion: avancePorSeccion, temasDebiles: temasDebiles, elegirPractica: elegirPractica, primeras: primeras,
     racha: racha, mejorRacha: mejorRacha, diasSemana: diasSemana, logros: logros, LOGROS: LOGROS, preguntasDe: preguntasDe, animoInicio: animoInicio, animoMedidor: animoMedidor, preparacion: preparacion, factorTiempo: factorTiempo };
 })();
