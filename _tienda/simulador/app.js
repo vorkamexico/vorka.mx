@@ -190,7 +190,7 @@
     var s = res.secciones[0], n = (YO.nombre || SIM.nombre || '').split(' ')[0];
     guardar(K_PRIMERAS, 1); pintarBarra();
     h('<section class="sim-leccion sim-primeras-fin"><div class="sim-leccion-c"><div class="sim-leccion-lobo">' + lobo('festejo') + '</div><h1>Ya empezaste' + (n ? ', ' + esc(n) : '') + '</h1>' +
-      '<p class="sim-lead"><b>' + s.aciertos + ' de ' + s.total + '</b> a la primera' + (s.segundo ? ' y ' + s.segundo + ' más con la pista' : '') + '. Hoy ya cuenta como día de práctica.</p>' +
+      '<p class="sim-lead">' + (s.aciertos ? '<b>' + s.aciertos + ' de ' + s.total + '</b> a la primera' + (s.segundo ? ' y ' + s.segundo + ' más con la pista' : '') + '.' : s.segundo ? '<b>' + s.segundo + ' de ' + s.total + '</b> con ayuda de la pista.' : 'Estas 3 no salieron, y está bien. Para eso es practicar.') + ' Hoy ya cuenta como día de práctica.</p>' +
       '<p class="sim-aviso-g" id="aviso-guardar" hidden>No hay conexión. Tu resultado se guardará la próxima vez que entres con internet.</p></div>' +
       '<div class="sim-acc sim-acc-fija"><button class="btn tinta" id="b-go" type="button">Seguir ' + FL + '</button></div></section>');
     document.getElementById('b-go').onclick = bienvenida;

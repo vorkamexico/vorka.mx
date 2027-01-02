@@ -28,4 +28,7 @@ describe('simulador: las 3 primeras preguntas', () => {
     expect(L.primeras([], [{ id: 'x' }], null)).toEqual([]);
     expect(APP_JS).toContain('if (!primerasPreguntas()) bienvenida()');
   });
+  it('a quien no le salió ninguna no le decimos «0 de 3»', () => {
+    expect(APP_JS).toContain('Estas 3 no salieron, y está bien. Para eso es practicar.');
+  });
 });

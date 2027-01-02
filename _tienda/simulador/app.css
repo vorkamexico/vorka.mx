@@ -510,6 +510,8 @@ body.sim:has(.sim-tpie) .sim-tabs, body.sim:has(.sim-q) .sim-tabs, body.sim:has(
   font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line-2); background: var(--card); color: var(--fg); width: 100%; max-width: 100%; min-height: 48px; }
 .sim-pe input[type=date] { max-width: 260px; }
 .sim-pe select { max-width: 220px; }
+/* Safari de compu ignora el alto y el fondo de un select con su estilo propio y lo deja aplastado */
+.sim-pe select, .sim-ap-nuevo select { -webkit-appearance: none; appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 6px 6px; background-position: right 21px center, right 15px center; background-repeat: no-repeat; }
 textarea { resize: vertical; line-height: 1.5; }
 .sim-pe-dias { display: flex; flex-wrap: wrap; gap: 8px; }
 .sim-pe-dia { position: relative; }
