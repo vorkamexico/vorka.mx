@@ -1233,10 +1233,18 @@
         return '<li' + (f.yo ? ' class="yo"' : '') + '><span class="k num">' + f.k + '.º</span><span class="n">' + (f.yo ? 'Tú' : esc(f.n)) + '</span><span class="x num">' + f.xp + ' XP</span></li>';
       }).join('') + '</ol>' : '') + '</a>';
   }
+  // Punto en la pestaña Comunidad: retos, ánimo o resultados que no ha visto
+  function puntoComunidad(n) {
+    var a = document.querySelector('.sim-tabs a[href$="/liga/comunidad/"]'), p = a && a.querySelector('.sim-tab-p');
+    if (!a) return; if (!n) { if (p) p.remove(); return; }
+    if (!p) { p = document.createElement('i'); p.className = 'sim-tab-p'; a.appendChild(p); }
+    p.textContent = n > 9 ? '9+' : n; p.setAttribute('aria-label', n + ' sin ver');
+  }
   function pintarLugar() {
     var poner = function () {
       var e = document.getElementById('liga-lugar'); if (e && LUGAR) e.textContent = LUGAR.lugar ? LUGAR.lugar + '.º' : 'Jugar';
       var c = document.getElementById('liga-caja'); if (c && LUGAR) c.innerHTML = ligaCajaHTML(LUGAR);
+      puntoComunidad(LUGAR && LUGAR.sinVer);
     };
     var quitar = function () { var c = document.getElementById('liga-caja'); if (c && !LUGAR) c.innerHTML = ''; };
     if (LUGAR) return poner();
@@ -2003,12 +2011,12 @@
       app.querySelectorAll('.sim-ves-t').forEach(function (b) { var on = b.dataset.t === tab; b.classList.toggle('sel', on); b.setAttribute('aria-selected', String(on)); b.classList.toggle('puesto', !!x[b.dataset.t] && !!LB.PRENDAS[b.dataset.t]); });
     };
     h('<section class="sim-intro sim-lobo">' +
-      '<div class="sim-lobo-cab">' + (primera ? mentor('feliz') : '') + '<div><h1>' + (primera ? 'Bienvenido a la manada' : 'El vestidor') + '</h1><p class="sim-lead">' + (primera ? 'Soy Vorka Wolf. Te voy a dar pistas cuando falles. Antes, arma al lobito que te va a acompañar en cada práctica.' : 'Vístelo como quieras. Te acompaña en todos los simuladores de Vorka.') + '</p></div></div>' +
+      '<div class="sim-lobo-cab">' + (primera ? mentor('feliz') : '') + '<div><h1>' + (primera ? 'Bienvenido a la manada' : 'El vestidor') + '</h1><p class="sim-lead">' + (primera ? 'Soy Vorka Wolf. Te voy a dar pistas cuando falles. Este lobito te acompaña en cada práctica. Vístelo ahora o empieza ya y lo cambias después.' : 'Vístelo como quieras. Te acompaña en todos los simuladores de Vorka.') + '</p></div></div>' +
       '<div class="sim-ves"><div class="sim-ves-l"><button type="button" class="sim-lobo-ver" id="lobo-ver" aria-label="Ver otra cara de tu lobito"></button>' +
       '<div class="sim-ves-b"><button type="button" id="b-lobo-azar">Sorpréndeme</button><button type="button" id="b-lobo-nada">Quitar todo</button></div><div id="ves-color"></div></div>' +
       '<div class="sim-ves-r"><div class="sim-ves-ts" role="tablist" aria-label="Vestidor">' + PESTANAS.map(function (p) { return '<button type="button" role="tab" class="sim-ves-t" data-t="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div><div id="ves-panel" role="tabpanel"></div>' +
       '<label class="sim-lobo-n" for="lobo-nombre">Ponle nombre <small>(opcional)</small></label><input id="lobo-nombre" maxlength="20" autocomplete="off" placeholder="Ej. Toto" value="' + esc(x.nombre) + '">' +
-      '</div></div><div class="botones sim-ves-fin"><button class="btn tinta" id="b-lobo-ok">' + (primera ? 'Empezar' : 'Guardar') + ' ' + FL + '</button><button class="btn blanco" id="b-lobo-no">' + (primera ? 'Después' : 'Cancelar') + '</button></div></section>');
+      '</div></div><div class="botones sim-ves-fin' + (primera ? ' primera' : '') + '"><button class="btn tinta" id="b-lobo-ok">' + (primera ? 'Empezar' : 'Guardar') + ' ' + FL + '</button><button class="btn blanco" id="b-lobo-no">' + (primera ? 'Después' : 'Cancelar') + '</button></div></section>');
     panel(); pinta();
     app.querySelector('.sim-ves-ts').onclick = function (e) { var b = e.target.closest('.sim-ves-t'); if (!b) return; tab = b.dataset.t; panel(); b.scrollIntoView({ block: 'nearest', inline: 'center' }); };
     document.getElementById('ves-panel').onclick = document.getElementById('ves-color').onclick = function (e) {
@@ -2412,7 +2420,7 @@
     var ios = esIOS() && !standalone(), bloq = pushPosible() && Notification.permission === 'denied', puede = pushPosible() && !ios && !bloq;
     var no = leer(K_AV_NO);
     if (tj) tj.innerHTML = !aqui && puede && !(no && Date.now() - no < 7 * 864e5) ?
-      '<div class="sim-av"><div class="sim-av-l">' + lobo('uy') + '</div><div class="sim-av-t"><b>¿Te aviso para que no pierdas tu racha?</b><span>' + N + ' te manda un aviso cuando no hayas practicado. Nada más, prometido.</span>' +
+      '<div class="sim-av"><div class="sim-av-l">' + lobo('uy') + '</div><div class="sim-av-t"><b>¿Te aviso para que no pierdas tu racha?</b><span>' + N + ' te manda un aviso cuando no hayas practicado. Máximo dos al día.</span>' +
       '<div class="botones"><button type="button" class="btn tinta chico" id="av-si">Activar avisos</button><button type="button" class="sim-link" id="av-no">Ahora no</button></div></div></div>' : '';
     if (caja) caja.innerHTML =
       '<p class="sim-nota">Si un día no practicas, ' + n + ' te avisa a la hora en que sueles estudiar, y en la Hora del lobo si tu racha está en peligro. Máximo dos al día y nunca de noche.</p>' +

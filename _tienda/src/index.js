@@ -28,7 +28,7 @@ import { apiCarrito, paginaCarrito } from './carrito.js';
 import { rutasSimulador, simuladores } from './simulador/index.js';
 import { crearReto, jugarReto, miReto, correoReto, paginaReto, paginaRetoInicio, premiosRetos } from './simulador/reto.js';
 import { recordatoriosEstudio } from './simulador/estudio.js';
-import { avisosRacha, bajaAvisos } from './simulador/avisos.js';
+import { avisosRacha, avisosComunidad, bajaAvisos } from './simulador/avisos.js';
 import { avisosArranque } from './simulador/arranque.js';
 import { estadoLiga, lugarLiga, rondaLiga, responderLiga, nombreJugadorLiga, salirLiga, terminarRonda, tituloLiga, comunidadLiga, salaLiga, reaccionLiga, retarLiga, retoLiga, cerrarLigas, ligasPanel, ocultarJugadorLiga } from './simulador/liga.js';
 import { rutasLearn } from './simulador/guias.js';
@@ -423,6 +423,7 @@ const appWorker = {
     ctx.waitUntil(recordatoriosEstudio(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: recordatorios', JSON.stringify(r)); }).catch(e => console.error('simulador: recordatorios', e?.message)));
     // Simuladores: seguimiento del diagnóstico gratis (retomar, tema débil, 10 % personal) y, después de la reseña, el puntaje real
     ctx.waitUntil(avisosRacha(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: avisos de racha', JSON.stringify(r)); }).catch(e => console.error('simulador: avisos de racha', e?.message)));
+    ctx.waitUntil(avisosComunidad(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: avisos de comunidad', JSON.stringify(r)); }).catch(e => console.error('simulador: avisos de comunidad', e?.message)));
     // Compró y no ha entrado: un solo correo por compra (src/simulador/arranque.js)
     ctx.waitUntil(avisosArranque(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: arranque', JSON.stringify(r)); }).catch(e => console.error('simulador: arranque', e?.message)));
     ctx.waitUntil(seguimientoDiagnosticos(env, new Date(event?.scheduledTime ?? Date.now()), simuladores()).then(r => { if (r.revisados) console.log('simulador: seguimiento', JSON.stringify(r)); }).catch(e => console.error('simulador: seguimiento', e?.message)));
@@ -537,11 +538,11 @@ async function atender(request, env, ctx, url) {
       if (a === 'responder') return await responderLiga(request, env, simuladores());
       if (a === 'nombre') return await nombreJugadorLiga(request, env, simuladores());
       if (a === 'salir') return await salirLiga(request, env, simuladores());
-      if (a === 'terminar') return await terminarRonda(request, env, simuladores());
+      if (a === 'terminar') return await terminarRonda(request, env, simuladores(), Date.now(), ctx);
       if (a === 'titulo') return await tituloLiga(request, env, simuladores());
       if (a === 'comunidad') return await comunidadLiga(request, env, simuladores());
       if (a === 'sala') return await salaLiga(request, env, simuladores());
-      if (a === 'reaccion') return await reaccionLiga(request, env, simuladores(), dentroDelLimite);
+      if (a === 'reaccion') return await reaccionLiga(request, env, simuladores(), dentroDelLimite, Date.now(), ctx);
       if (a === 'retar') return await retarLiga(request, env, simuladores(), dentroDelLimite);
       if (a === 'reto') return await retoLiga(request, env, simuladores(), dentroDelLimite);
     }

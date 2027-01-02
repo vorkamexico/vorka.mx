@@ -1762,3 +1762,9 @@ body.sim:has(.sim-hoy) > .sim-resena, body.sim:has(.sim-hoy) .sim-barra + .sim-r
 .lg-en-app .lg-lugar .lg-vercom { grid-column: 1; justify-self: start; padding: 6px 2px; }
 .lg-en-app .lg-lugar .lg-presume { grid-column: 2; }
 .lg-en-app .lg-lugar .lg-ver + .lg-presume:last-child { grid-column: 1 / -1; justify-self: start; }
+
+/* Comunidad con novedades (punto en la pestaña) y «Empezar» siempre a la vista en la bienvenida (31-dic-2026) */
+.sim-tabs a { position: relative; }
+.sim-tab-p { position: absolute; top: 4px; left: calc(50% + 7px); min-width: 17px; height: 17px; box-sizing: border-box; padding: 0 4px; border-radius: 99px; background: #D6336C; color: #fff; font: 700 11px/17px Inter, system-ui, sans-serif; text-align: center; }
+.sim-ves-fin.primera { position: sticky; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 5; padding: 12px 0; background: var(--bg, #FBFAF8); }
+.sim-ves-fin.primera #b-lobo-no { display: none; }

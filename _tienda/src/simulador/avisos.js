@@ -21,7 +21,7 @@ import { pagina } from '../paginas.js';
 import { GRATIS } from './gratis.js';
 import { RUTA_MANADA, PELAJES, PLAYERAS } from './lobo.js';
 import { enMexico } from './estudio.js';
-import { LIGA, movimientos } from './liga-reglas.js';
+import { LIGA, movimientos, nombreVisible } from './liga-reglas.js';
 
 const HORA_BASE = 18, HORA_LOBO = 20, HORA_LIGA = 18, MIN = 9, MAX = 21, VENTANA = 30;
 export const ESCALONES = [3, 5, 7, 14, 21];
@@ -279,6 +279,45 @@ async function enviarSub(env, v, sub, datos) {
   } catch (e) { console.error('avisos: push', e?.message); return false; }
 }
 
+// ---------- Comunidad: te mandaron ánimo, te retaron o te contestaron un reto ----------
+// Solo a quien lo activó en Comunidad (simulador_avisos.comunidad) y tiene push. De 8:00 a 21:59; lo que llega de noche sale
+// a las 9 de la mañana (avisosComunidad). El ánimo avisa una vez al día (la primera); cada reto, una vez.
+const DESDE_COM = 8, HASTA_COM = 21, MANANA = 9;
+export async function avisarComunidad(env, sims, { para, app, titulo, cuerpo, tag }, ahora = Date.now()) {
+  try {
+    const { hora } = enMexico(new Date(ahora));
+    if (hora < DESDE_COM || hora > HASTA_COM) return 0;
+    const j = await one(env, 'SELECT lower(j.email) email, l.datos lobo FROM liga_jugadores j JOIN simulador_avisos a ON a.email = lower(j.email) AND a.comunidad = 1 LEFT JOIN simulador_lobos l ON l.email = lower(j.email) WHERE j.id = ?', para);
+    const sim = j && (sims.find(s => s.APP === app) || sims[0]);
+    if (!sim) return 0;
+    const subs = await all(env, 'SELECT * FROM simulador_push WHERE lower(email) = ?', j.email);
+    if (!subs.length) return 0;
+    let lb = null; try { lb = JSON.parse(j.lobo || 'null'); } catch { }
+    const v = await llavesPush(env), datos = { titulo: titulo.slice(0, 80), cuerpo: cuerpo.slice(0, 220), url: `${sim.RUTA}/liga/comunidad/`, tag, icono: caraLobo(lb, 'liga') };
+    let n = 0; for (const s of subs) if (await enviarSub(env, v, s, datos)) n++;
+    return n;
+  } catch (e) { console.error('avisos: comunidad', e?.message); return 0; }
+}
+// 9 de la mañana: lo que llegó entre las 22:00 de ayer y las 8:00 de hoy y siga sin verse
+export async function avisosComunidad(env, fecha = new Date(), sims = []) {
+  const { dia, hora } = enMexico(fecha), out = { revisados: 0, push: 0 };
+  if (hora !== MANANA) return out;
+  const hasta = `${dia}T14:00:00.000Z`, desde = `${dia}T04:00:00.000Z`;   // 8:00 de hoy y 22:00 de ayer, centro de México
+  const [retos, animos] = await Promise.all([
+    all(env, `SELECT r.para_id para, r.para_app app, r.de_aciertos, d.nombre, d.inicial FROM liga_retos r JOIN liga_jugadores d ON d.id = r.de_id JOIN liga_jugadores j ON j.id = r.para_id
+      JOIN simulador_avisos a ON a.email = lower(j.email) AND a.comunidad = 1 JOIN liga_rondas o ON o.id = r.de_ronda
+      WHERE r.estado = 'pendiente' AND o.terminada_at >= ? AND o.terminada_at < ? AND COALESCE(j.comunidad_vista, '') < o.terminada_at LIMIT 200`, desde, hasta),
+    all(env, `SELECT r.para_id para, d.nombre, d.inicial, (SELECT s.app FROM liga_semanas s WHERE s.jugador_id = r.para_id ORDER BY s.actualizado DESC LIMIT 1) app FROM liga_reacciones r
+      JOIN liga_jugadores d ON d.id = r.de_id JOIN liga_jugadores j ON j.id = r.para_id JOIN simulador_avisos a ON a.email = lower(j.email) AND a.comunidad = 1
+      WHERE r.creado >= ? AND r.creado < ? AND COALESCE(j.comunidad_vista, '') < r.creado GROUP BY r.para_id LIMIT 200`, desde, hasta),
+  ]);
+  const conReto = new Set(retos.map(r => r.para));
+  for (const r of retos) { out.revisados++; out.push += await avisarComunidad(env, sims, { para: r.para, app: r.app, ...textoReto(nombreVisible(r), r.de_aciertos) }, fecha.getTime()); }
+  for (const r of animos) if (!conReto.has(r.para)) { out.revisados++; out.push += await avisarComunidad(env, sims, { para: r.para, app: r.app, titulo: `${nombreVisible(r)} te mandó ánimo`, cuerpo: 'Entra a Comunidad y regrésaselo.', tag: 'animo' }, fecha.getTime()); }
+  return out;
+}
+export const textoReto = (rival, aciertos) => ({ titulo: `${rival} te retó`, cuerpo: `Sacó ${aciertos ?? 0} de 10. Tienes 48 horas para superarle.`, tag: 'reto' });
+
 // ---------- correo ----------
 async function firmar(env, txt) {
   if (!env.DOWNLOAD_TOKEN_SECRET) throw new Error('Falta DOWNLOAD_TOKEN_SECRET');
@@ -321,9 +360,10 @@ export async function bajaAvisos(request, env, url) {
 export async function rutaAvisos(req, env, email) {
   if (req.method === 'POST') {
     const b = await req.json().catch(() => ({}));
-    await run(env, `INSERT INTO simulador_avisos (email, correo_baja, actualizado) VALUES (?,?,?) ON CONFLICT(email) DO UPDATE SET correo_baja = excluded.correo_baja, actualizado = excluded.actualizado`,
-      email, b.correo ? 0 : 1, new Date().toISOString());
+    const t = new Date().toISOString();
+    if (typeof b.comunidad === 'boolean') await run(env, `INSERT INTO simulador_avisos (email, comunidad, actualizado) VALUES (?,?,?) ON CONFLICT(email) DO UPDATE SET comunidad = excluded.comunidad, actualizado = excluded.actualizado`, email, b.comunidad ? 1 : 0, t);
+    if ('correo' in b || !('comunidad' in b)) await run(env, `INSERT INTO simulador_avisos (email, correo_baja, actualizado) VALUES (?,?,?) ON CONFLICT(email) DO UPDATE SET correo_baja = excluded.correo_baja, actualizado = excluded.actualizado`, email, b.correo ? 0 : 1, t);
   } else if (req.method !== 'GET') return fail('Método no permitido', 405);
-  const [st, n] = await Promise.all([one(env, 'SELECT correo_baja FROM simulador_avisos WHERE email = ?', email), one(env, 'SELECT COUNT(*) n FROM simulador_push WHERE email = ?', email)]);
-  return json({ pub: (await llavesPush(env)).pub, suscripciones: n.n, correo: !st?.correo_baja }, 200, { 'cache-control': 'no-store' });
+  const [st, n] = await Promise.all([one(env, 'SELECT correo_baja, comunidad FROM simulador_avisos WHERE email = ?', email), one(env, 'SELECT COUNT(*) n FROM simulador_push WHERE email = ?', email)]);
+  return json({ pub: (await llavesPush(env)).pub, suscripciones: n.n, correo: !st?.correo_baja, comunidad: !!st?.comunidad }, 200, { 'cache-control': 'no-store' });
 }
