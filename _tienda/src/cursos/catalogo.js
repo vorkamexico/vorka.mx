@@ -7,7 +7,8 @@
 // - Esencial: la unidad 1 se abre al inscribirse y cada unidad siguiente 15 días después de la anterior.
 // - Profesional y Certificación: todas las unidades del curso base desde el primer día.
 // - Las unidades `avanzada` (8 a 15) solo las ve Certificación.
-// - Una unidad con `grabada: false` sale como «Próximamente» para todas, sin importar el nivel.
+// - Una unidad con `grabada: false` sale como «Próximamente» para todas, sin importar el nivel. `grabada: true` la abre aunque
+//   su video siga pendiente (video: null): ya tiene lectura, ejercicio y examen en contenido.js. Videos: medios.js.
 // - El precio de Certificación NO incluye lo que cobra la entidad certificadora (SDES 479); ese pago va aparte.
 
 export const DIAS_ENTRE_UNIDADES = 15;
@@ -71,7 +72,7 @@ export const CURSOS = {
     fundadoras: { lugares: 30, descuento: 30 },
     unidades: [
       { n: 0, titulo: 'Bienvenida', resumen: 'Qué es la imagen personal y cómo funciona el curso.', grabada: true, lecciones: [
-        L('0-1', 'La imagen personal como herramienta de comunicación', 11, { gratis: true }),
+        L('0-1', 'La imagen personal como herramienta de comunicación', 15, { gratis: true, video: 'sesion-1' }),
         L('0-2', 'Cómo funciona el curso y la certificación', 5),
       ] },
       { n: 1, titulo: 'Imagen personal', resumen: 'Identidad, mensaje y propósito; la entrevista de asesoría.', grabada: true, lecciones: [
@@ -133,10 +134,10 @@ export const CURSOS = {
     fundadoras: { lugares: 30, descuento: 30 },
     unidades: [
       { n: 0, titulo: 'Bienvenida', resumen: 'Qué es la imagen masculina y cómo funciona el curso.', grabada: true, lecciones: [
-        L('0-1', 'La imagen masculina como herramienta de comunicación', 10, { gratis: true }),
+        L('0-1', 'La imagen masculina como herramienta de comunicación', 15, { gratis: true, video: 'sesion-1' }),
         L('0-2', 'Cómo funciona el curso y la certificación', 5),
       ] },
-      { n: 1, titulo: 'Imagen personal masculina', resumen: 'Identidad, mensaje y propósito; la entrevista de asesoría.', grabada: false, lecciones: [
+      { n: 1, titulo: 'Imagen personal masculina', resumen: 'Identidad, mensaje y propósito; la entrevista de asesoría.', grabada: true, lecciones: [
         L('1-1', 'Identidad, mensaje y propósito', 9), L('1-2', 'Qué hace un asesor de imagen masculina', 8), L('1-3', 'La entrevista de asesoría', 10),
         L('1-4', 'Cómo leer a un cliente', 9), L('1-5', 'Confidencialidad y ética', 7),
       ] },
@@ -191,7 +192,7 @@ for (const c of Object.values(CURSOS)) {
   c.unidades = c.unidades.map(u => {
     if (!u.lecciones.length) return { ...u, temas: [] };
     const primera = u.lecciones[0];
-    return { ...u, temas: u.lecciones.map(l => l.titulo), lecciones: [L(`${u.n}-1`, u.n === 0 ? primera.titulo : u.titulo, null, u.n === 0 ? { gratis: true } : {})] };
+    return { ...u, temas: u.lecciones.map(l => l.titulo), lecciones: [L(`${u.n}-1`, u.n === 0 ? primera.titulo : u.titulo, null, { video: primera.video, ...(u.n === 0 ? { gratis: true } : {}) })] };
   });
 }
 

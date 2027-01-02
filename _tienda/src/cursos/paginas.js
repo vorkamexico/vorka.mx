@@ -3,10 +3,13 @@
 // y preguntas viven en la landing (landing.js); desde aquí solo se enlaza a ella o al pago.
 import { esc } from '../paginas.js';
 import { pesos } from '../util.js';
-import { listaCursos, leccionGratis, materialesDe, ORDEN_NIVELES } from './catalogo.js';
+import { listaCursos, leccionGratis, ORDEN_NIVELES } from './catalogo.js';
 import { mapaCurso, unidadesDeNivel, diaDeUnidad } from './acceso.js';
 import { BASE, APP, I, documento } from './vista.js';
 import { portada } from './landing.js';
+import { VIDEOS } from './medios.js';
+import { partesDe, unidadHecha } from './avance.js';
+import { rutaParte, NOMBRE_PARTE } from './materiales.js';
 
 export { BASE, APP };
 const rutaApp = c => `${APP}/${c.slug}/`;
@@ -27,16 +30,17 @@ const estU = u => {
   return `<small>${I.candado}${u.avanzada ? ' Certificación' : ''}</small>`;
 };
 // Una unidad = un video: una fila por unidad
-const filaU = (c, u, actual) => u.lecciones.map(l => `<a class="fu${l.ok ? '' : ' cerrada'}" href="${rutaClase(c, l.id)}"${l.id === actual ? ' aria-current="page"' : ''}>${l.ok ? '<span class="bola"></span>' : I.candado}<span><b>${u.n === 0 ? 'Bienvenida' : `Unidad ${u.n}`}</b>${esc(u.n === 0 ? l.titulo : u.titulo)}</span>${l.gratis ? '<small>Gratis</small>' : estU(u)}</a>`).join('')
+const filaU = (c, u, actual) => u.lecciones.map(l => `<a class="fu${l.ok ? '' : ' cerrada'}" href="${rutaClase(c, l.id)}"${l.id === actual ? ' aria-current="page"' : ''}>${u.hecha ? `<span class="hecha" role="img" aria-label="Terminada">${I.check}</span>` : l.ok ? '<span class="bola"></span>' : I.candado}<span><b>${u.n === 0 ? 'Bienvenida' : `Unidad ${u.n}`}</b>${esc(u.n === 0 ? l.titulo : u.titulo)}</span>${l.gratis ? '<small>Gratis</small>' : estU(u)}</a>`).join('')
   || `<div class="fu cerrada">${I.candado}<span><b>Unidad ${u.n}</b>${esc(u.titulo)}</span><small>En grabación</small></div>`;
 
 // Avance de una inscripción en un curso
-function avance(c, insc, hoy) {
+function avance(c, insc, hoy, filas = {}) {
   const m = mapaCurso(c, insc, hoy);
+  m.unidades.forEach(u => { u.hecha = unidadHecha(c, u, filas[u.n]); });
   const vis = m.unidades.filter(u => u.lecciones.length);
   const total = vis.reduce((s, u) => s + u.lecciones.length, 0), abiertas = vis.reduce((s, u) => s + u.lecciones.filter(l => l.ok).length, 0);
-  const sigue = m.unidades.flatMap(u => u.lecciones).find(l => l.ok) || leccionGratis(c).leccion;
-  return { m, total, abiertas, sigue, nivel: insc?.nivel ? c.niveles[insc.nivel].nombre : 'Cuenta gratis' };
+  const sigue = m.unidades.filter(u => !u.hecha).flatMap(u => u.lecciones).find(l => l.ok) || m.unidades.flatMap(u => u.lecciones).find(l => l.ok) || leccionGratis(c).leccion;
+  return { m, total, abiertas, sigue, nivel: insc?.nivel ? `${c.niveles[insc.nivel].nombre}${insc.invitada ? ' · acceso de invitada' : ''}` : 'Cuenta gratis' };
 }
 
 const tarjeta = (c, insc, hoy) => {
@@ -120,8 +124,8 @@ function desbloquear(c, insc, venta) {
   </div></section>`;
 }
 
-export function paginaCursoApp(c, { sesion, inscripcion, hoy, vista, venta = false } = {}) {
-  const a = avance(c, inscripcion, hoy);
+export function paginaCursoApp(c, { sesion, inscripcion, hoy, vista, venta = false, filas = {} } = {}) {
+  const a = avance(c, inscripcion, hoy, filas);
   const n = inscripcion?.nivel ? c.niveles[inscripcion.nivel] : null;
   const temario = a.m.unidades.filter(u => u.lecciones.length || inscripcion?.nivel === 'certificacion').map(u => filaU(c, u)).join('');
   const cuerpo = `<div class="entra">
@@ -147,10 +151,38 @@ export function paginaCursoApp(c, { sesion, inscripcion, hoy, vista, venta = fal
 }
 
 // ---------- clase ----------
-function pantalla(c, l, ver, insc) {
+const reloj = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+// Reproductor: controles del navegador (pantalla completa, AirPlay, subtítulos), más capítulos, velocidad y «sigue donde te quedaste»
+function reproductor(c, l, fila) {
+  const v = VIDEOS[l.video], ruta = rutaClase(c, l.id);
+  const desde = fila?.video_seg > 10 && fila.video_seg < v.dur * 0.95 ? fila.video_seg : 0;
+  return `<div class="pant rep"><video id="video" controls playsinline preload="metadata" controlslist="nodownload" poster="${v.poster}" src="${ruta}video" data-avance="${ruta}avance" data-desde="${desde}" aria-label="${esc(l.titulo)}">
+      ${v.vtt ? `<track kind="captions" srclang="es" label="Español" src="${ruta}subtitulos.vtt">` : ''}</video></div>
+    <p class="aviso mal" id="video-err" role="alert" hidden>No pudimos cargar el video. Revisa tu internet y vuelve a abrir la clase.</p>
+    <div class="rep-b"><label class="sr" for="vel">Velocidad</label><select id="vel">${[['0.75', '0.75×'], ['1', 'Velocidad normal'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']].map(([x, t]) => `<option value="${x}"${x === '1' ? ' selected' : ''}>${t}</option>`).join('')}</select>
+      ${desde ? `<button class="btn2" type="button" id="inicio-v">Ver desde el principio</button><span class="nota">Sigue en ${reloj(desde)}</span>` : ''}</div>
+    ${v.capitulos ? `<details class="caps"><summary>Temas del video</summary><ol>${v.capitulos.map(([s, t]) => `<li><button type="button" data-seg="${s}"><small>${reloj(s)}</small><span>${esc(t)}</span></button></li>`).join('')}</ol></details>` : ''}`;
+}
+const SCRIPT_VIDEO = `(function(){var v=document.getElementById('video');if(!v)return;
+var desde=+v.dataset.desde||0,ult=0,visto=false,listo=false,caps=[].slice.call(document.querySelectorAll('[data-seg]'));
+function manda(fin){if(!listo)return;var s=Math.floor(v.currentTime||0);if(!fin&&Math.abs(s-ult)<5)return;ult=s;var d=JSON.stringify({seg:s,visto:visto});
+if(navigator.sendBeacon)navigator.sendBeacon(v.dataset.avance,new Blob([d],{type:'application/json'}));else fetch(v.dataset.avance,{method:'POST',headers:{'content-type':'application/json'},body:d,keepalive:true}).catch(function(){});}
+function pos(){if(desde&&v.currentTime<1)v.currentTime=desde;}
+if(v.readyState>0)pos();else v.addEventListener('loadedmetadata',pos,{once:true});
+v.addEventListener('play',function(){listo=true;});
+v.addEventListener('timeupdate',function(){var t=v.currentTime;if(listo&&!visto&&v.duration&&t>=v.duration-25){visto=true;manda(true);}else if(t-ult>=15||t<ult)manda(false);
+var k=-1;caps.forEach(function(b,i){if(+b.dataset.seg<=t+.3)k=i;});caps.forEach(function(b,i){if(i===k&&listo)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});});
+v.addEventListener('pause',function(){manda(false);});addEventListener('pagehide',function(){manda(false);});
+v.addEventListener('error',function(){document.getElementById('video-err').hidden=false;});
+caps.forEach(function(b){b.addEventListener('click',function(){listo=true;v.currentTime=+b.dataset.seg;v.play();v.scrollIntoView({behavior:'smooth',block:'center'});});});
+document.getElementById('vel').addEventListener('change',function(e){v.playbackRate=v.defaultPlaybackRate=+e.target.value;});
+var i=document.getElementById('inicio-v');if(i)i.addEventListener('click',function(){desde=0;listo=true;v.currentTime=0;v.play();});
+})();`;
+
+function pantalla(c, l, ver, insc, fila) {
   if (ver.ok) {
-    if (l.video) return `<div class="pant" data-video="${esc(l.video)}"><span class="ic">${I.play}</span></div>`;
-    return `<div class="pant"><div><span class="ic">${I.cam}</span><b>Video en grabación</b><p>Aquí va el video de esta unidad en cuanto ${esc(c.instructora.nombre)} lo grabe. Ya tienes acceso.</p></div></div>`;
+    if (l.video && VIDEOS[l.video]) return reproductor(c, l, fila);
+    return `<div class="pant"><div><span class="ic">${I.cam}</span><b>Video en grabación</b><p>${esc(c.instructora.nombre)} está grabando el video de esta unidad. Mientras, ya puedes hacer la lectura, el ejercicio y el examen.</p></div></div>`;
   }
   if (ver.motivo === 'cuenta') return `<div class="pant gratis"><div>
     <span class="chip ok">${I.regalo} Clase gratis</span>
@@ -181,19 +213,31 @@ function lado(c, a, actual, insc) {
 </aside>`;
 }
 
-export function paginaClase(c, unidad, leccion, { sesion, inscripcion, hoy, vista } = {}) {
-  const a = avance(c, inscripcion, hoy);
+// Lectura, ejercicio y examen de la unidad, con su estado. Cerradas si no tiene acceso; «En preparación» si aún no existen.
+function partes(c, u, l, fila) {
+  const IC = { lectura: I.doc, ejercicio: I.lapiz, examen: I.medalla };
+  return partesDe(c, u, fila).filter(p => p.clave !== 'video').map(p => {
+    const t = `<b>${NOMBRE_PARTE[p.clave]}</b>`;
+    if (!p.hay) return `<div class="parte cerrada">${IC[p.clave]}${t}<small>En preparación</small></div>`;
+    if (!l.ok) return `<div class="parte cerrada">${I.candado}${t}<small></small></div>`;
+    const est = p.listo ? (p.clave === 'examen' ? `Aprobado, ${fila.examen_mejor} de 10` : 'Hecho') : p.clave === 'examen' && fila?.examen_intentos ? `${fila.examen_mejor} de 10` : p.clave === 'ejercicio' && fila?.ejercicio ? 'A medias' : 'Abrir';
+    return `<a class="parte${p.listo ? ' hecha' : ''}" href="${rutaParte(c, u.n, p.clave)}">${IC[p.clave]}${t}<small>${est}</small></a>`;
+  }).join('');
+}
+
+export function paginaClase(c, unidad, leccion, { sesion, inscripcion, hoy, vista, filas = {} } = {}) {
+  const a = avance(c, inscripcion, hoy, filas), fila = filas[unidad.n];
   const u = a.m.unidades.find(x => x.n === unidad.n), l = u.lecciones.find(x => x.id === leccion.id);
   const todas = a.m.unidades.flatMap(x => x.lecciones), i = todas.findIndex(x => x.id === l.id);
   const ant = todas[i - 1], sig = todas[i + 1];
   const cuerpo = `<div class="clase">
   <div>
     <a class="volver" href="${rutaApp(c)}">${I.atras} ${esc(c.titulo)}</a>
-    ${pantalla(c, l, l, inscripcion)}
+    ${pantalla(c, l, l, inscripcion, fila)}
     <h1>${esc(l.titulo)}</h1>
     <p class="meta">${u.n === 0 ? 'Bienvenida' : `Unidad ${u.n}`} · Video con ${esc(c.instructora.nombre)}${l.gratis ? ' · Gratis' : ''}</p>
-    ${u.temas?.length ? `<div class="card info-u"><div><p class="et">Qué verás</p><ul>${u.temas.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
-    <div><p class="et">Material de la unidad</p><ul class="mat">${materialesDe(u).slice(1).map(t => `<li>${I.doc}<span>${esc(t)}</span><small>En preparación</small></li>`).join('')}</ul></div></div>` : ''}
+    <div class="partes">${partes(c, u, l, fila)}</div>
+    ${u.temas?.length ? `<div class="card info-u" style="grid-template-columns:1fr"><div><p class="et">Qué verás</p><ul>${u.temas.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></div>` : ''}
     <div class="navc">
       ${ant ? `<a class="btn2" href="${rutaClase(c, ant.id)}">${I.atras} Anterior</a>` : '<span></span>'}
       ${sig ? `<a class="btn chico" href="${rutaClase(c, sig.id)}">Siguiente ${I.flecha}</a>` : ''}
@@ -201,5 +245,5 @@ export function paginaClase(c, unidad, leccion, { sesion, inscripcion, hoy, vist
   </div>
   ${lado(c, a, l.id, inscripcion)}
 </div>`;
-  return documento({ titulo: l.titulo, tab: 'cursos', sesion, vista, cuerpo, ancho: true });
+  return documento({ titulo: l.titulo, tab: 'cursos', sesion, vista, cuerpo, ancho: true, script: l.ok && l.video ? SCRIPT_VIDEO : '' });
 }
