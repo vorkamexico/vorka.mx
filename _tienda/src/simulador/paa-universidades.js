@@ -59,6 +59,8 @@ export const UNIVERSIDADES = {
     lead: 'El Tec usa la Prueba de Aptitud Académica (PAA) para entrar a profesional, dentro de una evaluación integral de tu expediente. Aquí está lo que dice su Reglamento de Admisiones, con el artículo de cada regla, y un plan para prepararte.',
     fuentes: [{ nombre: 'Reglamento de Admisiones para los Niveles de Preparatoria y Profesional del Tecnológico de Monterrey (edición febrero 2025)', url: 'https://tec.mx/sites/default/files/inline-files/reglamento-admisiones-preparatoria-profesional-2025.pdf' }],
     verificado: '25 de octubre de 2026',
+    // Search Console dic 2026: la mitad de las búsquedas con «prepa tec» salen con esta página, que es la de profesional
+    otra: { texto: '¿Vas a la prepa? PrepaTec pide otro examen, el PIENSE II.', liga: 'Ver el simulador de PrepaTec', url: '/simulador-piense-ii/prepatec/' },
     pideEtiqueta: 'Requisitos',
     pide: [
       ['La PAA, para profesional', 'Es la prueba institucional de admisión a profesional. Para preparatoria, el Tec usa otra: la Prueba PIENSE II (Art. 3).'],
@@ -84,7 +86,7 @@ export const UNIVERSIDADES = {
       { p: '¿Puedo usar la PAA que presenté en otra universidad?', r: 'No. El Artículo 43 dice que la PAA solo es válida para el dictamen si la aplicó un campus o sede del Tecnológico de Monterrey. Lo que sí aceptan como equivalente es el SAT o el ACT (Artículo 3).' },
       { p: '¿Cuánto tiempo vale mi PAA en el Tec?', r: 'Tres semestres consecutivos e inmediatos a partir del periodo para el que solicitaste admisión (Artículo 44). El SAT y el ACT valen dos años desde que los presentas (Artículo 47).' },
       { p: '¿Cuántas veces puedo presentar la PAA?', r: 'Máximo tres: la segunda con al menos un mes de diferencia y la tercera con al menos tres meses después de la segunda (Artículo 46).' },
-      { p: '¿Qué examen pide el Tec para la prepa?', r: 'Para preparatoria, la prueba institucional es la PIENSE II, no la PAA (Artículo 3). Este simulador es de la PAA, para entrar a profesional; para PrepaTec tenemos el Simulador PIENSE II, en vorka.mx/simulador-piense-ii.' },
+      { p: '¿Qué examen pide el Tec para la prepa?', r: 'Para preparatoria, la prueba institucional es la PIENSE II, no la PAA (Artículo 3). Este simulador es de la PAA, para entrar a profesional; para PrepaTec tenemos el Simulador PIENSE II, en vorka.mx/simulador-piense-ii/prepatec.' },
       { p: '¿El simulador de Vorka es la PAA oficial?', r: 'No. Es un simulador de práctica con reactivos originales y un puntaje estimado para orientar tu estudio. La PAA es una prueba del College Board. No estamos afiliados al Tecnológico de Monterrey ni al College Board.' },
     ],
   },
@@ -214,6 +216,7 @@ export const CSS = `<style>
 .pu-hero{padding:clamp(12px,3vw,40px) 0 clamp(32px,4vw,56px)}
 .pu-hero h1{margin-top:14px;max-width:820px}.pu-hero .t-lead{margin-top:14px;max-width:720px}
 .pu-fuente{margin-top:16px;font-size:14px;color:var(--fg-2);max-width:720px}.pu-fuente a{color:var(--morado)}
+.pu-otra{margin-top:14px;max-width:720px;font-size:16px;line-height:1.45;color:var(--fg)}.pu-otra a{display:inline-block;padding:6px 0;font-weight:650;color:var(--morado)}
 .pu-botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .pu-tabla{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sombra)}
 .pu-tabla th,.pu-tabla td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
@@ -289,7 +292,7 @@ export async function paginaPaaUniversidad(env, clave) {
   <nav class="t-volver" aria-label="Ruta"><a href="${RUTA}/">Simulador PAA</a> / PAA ${esc(u.nombre)}</nav>
   <h1 class="t-h1">${esc(u.h1)}</h1>
   <p class="t-lead">${esc(u.lead)}</p>
-  ${tarjeta}
+  ${u.otra ? `<p class="pu-otra">${esc(u.otra.texto)} <a href="${u.otra.url}">${esc(u.otra.liga)}</a></p>` : ''}${tarjeta}
   <p class="pu-fuente">${u.fuentes.length > 1 ? 'Fuentes' : 'Fuente'}: ${u.fuentes.map(x => `<a href="${esc(x.url)}" rel="noopener">${esc(x.nombre)}</a>`).join('; ')}. Revisado el ${esc(u.verificado)}. Confirma siempre los requisitos vigentes con ${de(u)}.</p>
   <div class="pu-botones"><a class="btn blanco" href="${RUTA}/calculadora/">${clave === 'udeg' ? 'Calcular mi puntaje UdeG' : 'Calcular mi puntaje'}</a></div>
 </div></section>

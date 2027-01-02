@@ -16,9 +16,10 @@ export const ESCUELAS_PIENSE = {
   prepatec: {
     nombre: 'PrepaTec', completo: 'Tec de Monterrey (PrepaTec)', art: '', al: 'al Tec de Monterrey', con: 'con el Tec de Monterrey',
     puntos: 'Para la Beca al Talento Académico, al menos 134 puntos; para la beca socioeconómica, al menos 107.',
-    titulo: 'Examen de admisión PrepaTec 2027: PIENSE II y puntaje de beca | Vorka México',
-    descripcion: `El examen de admisión de PrepaTec es la prueba PIENSE II: ${EXAMEN_REACTIVOS} ejercicios en ${HORAS}. Puntaje para beca: 134 (Talento Académico) y 107 (socioeconómica). Temario, fechas y simulador.`,
-    h1: 'Examen de admisión PrepaTec: el PIENSE II, qué viene y cuántos puntos piden',
+    // Search Console dic 2026: «simulador prepa tec», «prepa tec simulador» (lugar 5 a 7, CTR 1.7 %): el título anterior no decía «simulador»
+    titulo: 'Simulador examen PrepaTec 2027: PIENSE II y puntaje de beca | Vorka México',
+    descripcion: `Practica el examen de admisión de PrepaTec (PIENSE II) con 10 preguntas gratis. Puntaje para beca: 134 (Talento Académico) y 107 (socioeconómica). Qué viene y fechas 2027.`,
+    h1: 'Simulador del examen PrepaTec: el PIENSE II, qué viene y cuántos puntos piden',
     lead: 'El Tec de Monterrey usa la prueba PIENSE II del College Board para entrar a PrepaTec. El examen es el mismo para todos; los puntos cuentan sobre todo para las becas.',
     resp: 'PrepaTec pide la prueba PIENSE II. Para la Beca al Talento Académico necesitas al menos <b>134 puntos</b>; para la beca socioeconómica, al menos <b>107</b>.',
     fuentes: [
@@ -32,7 +33,15 @@ export const ESCUELAS_PIENSE = {
       ['134 puntos para la Beca al Talento Académico', 'Con hasta dos oportunidades en la convocatoria nacional. En Cumbres, Eugenio Garza Sada y Eugenio Garza Lagüera, una sola oportunidad.'],
       ['107 puntos para la beca socioeconómica', 'Es el puntaje mínimo de la PIENSE II que pide el Tec para la beca socioeconómica, además de los requisitos económicos.'],
     ],
-    fechas: 'Según la página de becas del Tec, la convocatoria nacional cierra el 22 de enero de 2027 y la de los campus de Monterrey cerró el 23 de noviembre de 2026. Revisa las fechas de tu campus en tec.mx/prepatec.',
+    fechas: 'Según la página de becas del Tec, la convocatoria nacional de la Beca al Talento Académico (todos los campus menos Monterrey) cierra el 22 de enero de 2027. Antes, a más tardar el 20 de enero, ya debes estar admitido, y si vas a presentar la PIENSE II por segunda vez, el límite es el 16 de enero. La de los campus de Monterrey cerró el 23 de noviembre de 2026. Revisa las fechas de tu campus en tec.mx/prepatec.',
+    // Fechas de tec.mx/es/prepatec/becas (revisadas el 1-ene-2027). Cada renglón se quita solo cuando pasa su día.
+    calendario: { titulo: 'Fechas para entrar en agosto de 2027', fuente: 'https://tec.mx/es/prepatec/becas', revisado: '1 de enero de 2027', nota: 'La convocatoria de los campus de Monterrey cerró el 23 de noviembre de 2026.', dias: [
+      ['2027-01-16', 'Beca al Talento Académico, campus fuera de Monterrey', 'Último día para presentar la PIENSE II por segunda vez'],
+      ['2027-01-20', 'Beca al Talento Académico, campus fuera de Monterrey', 'Último día para estar admitido'],
+      ['2027-01-21', 'Beca socioeconómica', 'Cierre de la tercera fecha de solicitud'],
+      ['2027-01-22', 'Beca al Talento Académico, campus fuera de Monterrey', 'Cierre de la convocatoria'],
+      ['2027-02-18', 'Beca socioeconómica', 'Cierre de la última fecha de solicitud'],
+    ] },
     faqExtra: [{ p: '¿Cuál es el puntaje máximo del PIENSE II?', r: 'Ni el Tec de Monterrey ni la guía de estudio del College Board que revisamos publican la escala ni el puntaje máximo de la PIENSE II. Lo que sí publica el Tec son los mínimos de sus becas de PrepaTec: 134 puntos para la Beca al Talento Académico y 107 para la beca socioeconómica. El simulador te da tus aciertos por prueba, de 154, para que midas tu avance.' },],
     nota: 'El Tec no publica en su página un mínimo de puntos para la admisión ni cómo se convierten los aciertos en puntos. Confirma con Admisiones de tu campus.',
   },
@@ -85,11 +94,27 @@ export const ESCUELAS_PIENSE = {
   },
 };
 
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+/** Tabla de fechas que siguen por venir (hora de CDMX); sin fechas por venir no sale nada. */
+export function tablaFechas(c, ahora = new Date()) {
+  const hoy = ahora.toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
+  const dias = (c?.dias || []).filter(([d]) => d >= hoy);
+  if (!dias.length) return '';
+  return `
+<section class="t-sec"><div class="marco">
+  <div class="cab"><h2 class="h2">${esc(c.titulo)}</h2></div>
+  <table class="pu-tabla"><thead><tr><th scope="col">Fecha</th><th scope="col">Beca</th><th scope="col">Qué pasa ese día</th></tr></thead><tbody>${dias.map(([d, beca, que]) => `<tr><th scope="row">${Number(d.slice(8))} de ${MESES[Number(d.slice(5, 7)) - 1]}</th><td data-c="Beca">${esc(beca)}</td><td data-c="Qué pasa ese día">${esc(que)}</td></tr>`).join('')}</tbody></table>
+  <p class="pu-nota">${esc(c.nota)} Fuente: <a href="${esc(c.fuente)}" rel="noopener">página de becas de PrepaTec</a>, revisada el ${esc(c.revisado)}. El Tec puede cambiarlas: confírmalas con Admisiones de tu campus.</p>
+</div></section>
+`;
+}
+
 export async function paginaPienseEscuela(env, clave) {
   const u = ESCUELAS_PIENSE[clave];
   if (!u) return null;
   const { tarjeta, barra } = await compraSimulador(env, { app: 'simulador-piense-ii', nombre: 'Simulador PIENSE II', para: `para ${u.corto || u.nombre}` });
   const ruta = `${RUTA}/${clave}/`;
+  const fechas = tablaFechas(u.calendario);
   const faq = [
     { p: `¿Qué examen pide ${u.nombre}?`, r: `La prueba PIENSE II del College Board: ${EXAMEN_REACTIVOS} ejercicios de opción múltiple en ${HORAS}, en cuatro pruebas (Habilidad cognoscitiva, Español, Matemáticas e Inglés).` },
     { p: `¿Cuántos puntos necesito en el PIENSE II para ${u.nombre}?`, r: `${u.puntos} ${u.nota}` },
@@ -121,11 +146,11 @@ export async function paginaPienseEscuela(env, clave) {
 <section class="t-sec suave"><div class="marco">
   <div class="cab"><h2 class="h2">Lo que pide ${esc(u.nombre)}</h2></div>
   <div class="pu-grid">${u.pide.map(([t, p]) => `<div class="pu-card"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
-  <p class="pu-nota">${CHECK.replace('<svg', '<svg style="width:14px;height:14px;vertical-align:-2px"')} ${esc(u.fechas)}</p>
+  ${fechas ? '' : `<p class="pu-nota">${CHECK.replace('<svg', '<svg style="width:14px;height:14px;vertical-align:-2px"')} ${esc(u.fechas)}</p>`}
   <p class="pu-nota">${esc(u.nota)}</p>
 </div></section>
 
-${seccionDentro('Simulador PIENSE II', IMAGENES_PIENSE)}
+${fechas}${seccionDentro('Simulador PIENSE II', IMAGENES_PIENSE)}
 
 <section class="t-sec"><div class="marco">
   <div class="cab"><h2 class="h2">Qué viene en el PIENSE II</h2>

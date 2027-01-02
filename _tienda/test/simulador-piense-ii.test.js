@@ -6,6 +6,7 @@ import worker from '../src/index.js';
 import { crearOrden, aplicarPago } from '../src/modelo.js';
 import { crearToken } from '../src/entrega.js';
 import { sitemapTienda } from '../src/tienda.js';
+import { ESCUELAS_PIENSE, tablaFechas } from '../src/simulador/piense-escuelas.js';
 
 let env;
 const pedir = (ruta, { metodo = 'GET', cookie, body } = {}) => worker.fetch(new Request(`https://vorka.mx${ruta}`, {
@@ -75,7 +76,7 @@ describe('simulador PIENSE II', () => {
 
   it('páginas por escuela con títulos de "examen de admisión" y el reto entre amigos', async () => {
     const tec = await (await pedir('/simulador-piense-ii/prepatec/')).text();
-    expect(tec).toContain('<title>Examen de admisión PrepaTec 2027');
+    expect(tec).toContain('<title>Simulador examen PrepaTec 2027');
     expect(tec).toContain('¿Quién de tu salón saca más en el PIENSE II?');
     const udeg = await (await pedir('/simulador-piense-ii/udeg/')).text();
     expect(udeg).toContain('<title>Examen prepa UdeG 2027');
@@ -112,7 +113,7 @@ describe('simulador PIENSE II', () => {
     const r = await pedir('/simulador-piense-ii/prepatec/');
     expect(r.status).toBe(200);
     const html = await r.text();
-    expect(html).toContain('<title>Examen de admisión PrepaTec 2027');
+    expect(html).toContain('<title>Simulador examen PrepaTec 2027');
     expect(html).toContain('rel="canonical" href="https://vorka.mx/simulador-piense-ii/prepatec/"');
     for (const d of ['134 puntos', '107', 'tec.mx/es/prepatec/becas', 'reglamento-admisiones', '"@type":"BreadcrumbList"']) expect(html).toContain(d);
     expect((await pedir('/simulador-piense-ii/prepatec')).status).toBe(301);
@@ -137,5 +138,17 @@ describe('simulador PIENSE II', () => {
     }
     const venta = await (await pedir('/simulador-piense-ii/')).text();
     for (const k of ['prepatec', 'cetys', 'udeg']) expect(venta).toContain(`href="/simulador-piense-ii/${k}/"`);
+  });
+});
+
+describe('PrepaTec: fechas por venir', () => {
+  const c = ESCUELAS_PIENSE.prepatec.calendario;
+  it('muestra las cinco fechas antes del 16 de enero y las quita conforme pasan', () => {
+    const el2 = tablaFechas(c, new Date('2027-01-02T12:00:00-06:00'));
+    for (const t of ['16 de enero', '20 de enero', '21 de enero', '22 de enero', '18 de febrero']) expect(el2).toContain(t);
+    const el22 = tablaFechas(c, new Date('2027-01-22T23:30:00-06:00'));
+    expect(el22).not.toContain('21 de enero'); expect(el22).toContain('22 de enero');
+    expect(tablaFechas(c, new Date('2027-02-19T08:00:00-06:00'))).toBe('');
+    expect(tablaFechas(undefined)).toBe('');
   });
 });
