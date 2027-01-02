@@ -322,7 +322,10 @@ export function crearSimulador(c) {
       if (p === RUTA) return Response.redirect(`${url.origin}${RUTA}/`, 301);
       const a = await accesoDe(env, req);
       if (a?.cerrada) return sesionCerrada(a.motivo);
-      if (a) { const resena = await mostrarResena(env, a); return appShell(a, resena, resena ? null : await franjaSiguiente(env, a)); }
+      if (a) { // A quien apenas llega no se le pide reseña ni se le ofrece otra cosa: primero que practique 3 días
+        const dias = (await one(env, 'SELECT COUNT(DISTINCT dia) n FROM simulador_dias WHERE lower(email) = ?', String(a.orden?.email || '').toLowerCase()).catch(() => null))?.n || 0;
+        if (dias < 3) return appShell(a);
+        const resena = await mostrarResena(env, a); return appShell(a, resena, resena ? null : await franjaSiguiente(env, a)); }
       // Solo con la Liga vigente (el simulador venció): su app abre la Liga. Con ?plan= ve la venta para volver a comprarlo.
       if (!url.searchParams.has('plan')) { const l = await accesoLigaDe(env, req); if (l?.soloLiga) return irAlSimulador(null, true); }
       // La app instalada abre con ?app=1: sin sesión va a «Entrar con mi correo», no a la página de venta

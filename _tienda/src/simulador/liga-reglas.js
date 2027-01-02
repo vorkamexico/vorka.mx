@@ -150,16 +150,16 @@ export function rachaHoy({ racha = 0, racha_dia = null, escudos = 0 }, hoy) {
 // Misiones del día: 3 (una fácil, una media, una difícil), iguales todo el día para cada quien
 export const MISIONES = {
   xp: { t: 'Gana 60 XP', meta: 60, premio: 10, nivel: 1, campo: 'xp' },
-  rondas: { t: 'Termina 2 rondas', meta: 2, premio: 10, nivel: 1, campo: 'rondas' },
-  aciertos: { t: 'Contesta bien 15 preguntas', meta: 15, premio: 10, nivel: 1, campo: 'aciertos' },
+  rondas: { t: 'Termina una ronda', meta: 1, premio: 10, nivel: 1, campo: 'rondas' },
+  aciertos: { t: 'Contesta bien 10 preguntas', meta: 10, premio: 10, nivel: 1, campo: 'aciertos' },
   combo: { t: 'Logra 5 aciertos seguidos', meta: 5, premio: 15, nivel: 2, campo: 'mejor_seguidas' },
   relampago: { t: 'Acierta 8 en un Relámpago', meta: 8, premio: 15, nivel: 2, campo: 'mejor_relampago' },
   materia: { t: 'Termina una ronda de Entrena una materia', meta: 1, premio: 15, nivel: 2, campo: 'materias' },
   escalera: { t: 'Termina una Escalera', meta: 1, premio: 10, nivel: 1, campo: 'escaleras' },
-  aguante: { t: 'Aguanta 6 seguidas en Hasta fallar', meta: 6, premio: 15, nivel: 2, campo: 'mejor_aguante' },
-  aguante12: { t: 'Aguanta 12 seguidas en Hasta fallar', meta: 12, premio: 20, nivel: 3, campo: 'mejor_aguante' },
-  perfecta: { t: 'Haz una ronda perfecta', meta: 1, premio: 20, nivel: 3, campo: 'perfectas' },
-  combo8: { t: 'Logra 8 aciertos seguidos', meta: 8, premio: 20, nivel: 3, campo: 'mejor_seguidas' },
+  aguante: { t: 'Aguanta 4 seguidas en Hasta fallar', meta: 4, premio: 15, nivel: 2, campo: 'mejor_aguante' },
+  // La difícil pide constancia, no suerte: con 51 % de aciertos en promedio, «12 seguidas» no le salía a nadie (dic 2026)
+  rondas3: { t: 'Termina 3 rondas', meta: 3, premio: 20, nivel: 3, campo: 'rondas' },
+  aciertos25: { t: 'Contesta bien 25 preguntas', meta: 25, premio: 20, nivel: 3, campo: 'aciertos' },
 };
 const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 export function misionesDe(jugadorId, dia) {
