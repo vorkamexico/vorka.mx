@@ -138,10 +138,16 @@ export const CAMINO = {
 
 // ---------- fuentes (todas revisadas el 31 de octubre de 2026) ----------
 const F = {
-  becas: { nombre: 'Coordinación Nacional de Becas para el Bienestar Benito Juárez: página principal (gob.mx)', url: 'https://www.gob.mx/becasbenitojuarez/' },
+  becas: { nombre: 'Becas Bienestar Coordinación Nacional (antes Coordinación Nacional de Becas para el Bienestar Benito Juárez): página principal (gob.mx)', url: 'https://www.gob.mx/becasbenitojuarez/' },
   becaMs: { nombre: 'Coordinación Nacional de Becas: Conoce todo sobre la Beca Universal de Educación Media Superior Benito Juárez (actualizada el 14 de septiembre de 2026)', url: 'https://www.gob.mx/becasbenitojuarez/es/articulos/conoce-todo-sobre-la-beca-universal-de-educacion-media-superior-benito-juarez' },
   becaJef: { nombre: 'Coordinación Nacional de Becas: Conoce todo sobre la Beca Jóvenes Escribiendo el Futuro (actualizada en septiembre de 2026)', url: 'https://www.gob.mx/becasbenitojuarez/es/articulos/conoce-todo-sobre-la-beca-jovenes-escribiendo-el-futuro' },
   becaGb: { nombre: 'Coordinación Nacional de Becas: Beca de Transporte «Gertrudis Bocanegra» (actualizada el 23 de septiembre de 2026)', url: 'https://www.gob.mx/becasbenitojuarez/articulos/beca-de-transporte-gertrudis-bocanegra' },
+  // Reglas de operación 2027 de las becas federales de prepa y universidad (DOF 29-dic-2026; el anexo con las reglas es un PDF escaneado)
+  dofBj: { nombre: 'DOF: Acuerdo 13/12/26, Reglas de Operación del Programa Beca Universal de Educación Media Superior Benito Juárez 2027 (29 de diciembre de 2026)', url: 'https://dof.gob.mx/nota_detalle.php?codigo=5809166&fecha=29/12/2026' },
+  dofBjAnexo: { nombre: 'DOF: Anexo del Acuerdo 13/12/26, texto de las Reglas de Operación de la Beca Benito Juárez 2027 (PDF)', url: 'https://dof.gob.mx/2026/SEP/ANEXO_DEL_ACUERDO_13_12_26.pdf' },
+  dofJef: { nombre: 'DOF: Acuerdo 14/12/26, Reglas de Operación del Programa Jóvenes Escribiendo el Futuro 2027, con la Beca Gertrudis Bocanegra (29 de diciembre de 2026)', url: 'https://dof.gob.mx/nota_detalle.php?codigo=5809167&fecha=29/12/2026' },
+  dofJefAnexo: { nombre: 'DOF: Anexo del Acuerdo 14/12/26, texto de las Reglas de Operación de Jóvenes Escribiendo el Futuro 2027 (PDF)', url: 'https://dof.gob.mx/2026/SEP/ANEXO_DEL_ACUERDO_14_12_26.pdf' },
+  dofElisa: { nombre: 'DOF: Acuerdo 18/12/26, Reglas de Operación del Programa de Becas Elisa Acuña 2027 (31 de diciembre de 2026)', url: 'https://dof.gob.mx/nota_detalle.php?codigo=5810090&fecha=31/12/2026' },
   imco: { nombre: 'IMCO: Compara Carreras', url: 'https://comparacarreras.imco.org.mx/' },
   imcoMet: { nombre: 'IMCO: Compara Carreras, metodología (fuentes e indicadores de la edición 2026)', url: 'https://comparacarreras.imco.org.mx/metodologia' },
   unamInstr: { nombre: 'DGAE UNAM: Instructivo del Concurso de Selección Ingreso a Licenciatura 2026', url: 'https://repositorio.dgae.unam.mx/Licenciatura2026/instructivo_licenciatura2026.pdf' },
@@ -661,52 +667,105 @@ const correo = (titulo, asunto, renglones) => caja(titulo, p(`<b>Asunto:</b> ${a
 export const ARTICULOS_CAMINO = [
   // =============== 1. Becas ===============
   {
-    slug: S.becas, llamado: 'simuladoresPlan',
-    titulo: 'Becas para prepa y universidad en México',
-    descripcion: 'Las becas federales para prepa y universidad del ciclo 2026-2027: Benito Juárez, Jóvenes Escribiendo el Futuro y Gertrudis Bocanegra, y dónde consultarlas.',
-    h1: 'Becas para prepa y universidad en México: cuáles hay y cómo pedirlas',
-    lead: 'El gobierno federal tiene becas para estudiantes de prepa y de universidad, y cada una tiene reglas distintas: a quién va, cuánto da y cuándo se pide. Aquí están las vigentes en el ciclo 2026-2027, con lo que publica la Coordinación Nacional de Becas.',
+    slug: S.becas, llamado: 'simuladoresPlan', actualizado: '2026-12-31', actualizadoTxt: 'diciembre de 2026',
+    titulo: 'Becas para prepa y universidad 2027: montos y requisitos',
+    descripcion: 'La Beca Benito Juárez sube a 2,000 pesos en 2027. Revisa si tu prepa o universidad entra (también privadas y en línea), qué juntar y cómo no perder pagos.',
+    h1: 'Becas para prepa y universidad 2027: cuánto dan, quién entra y cómo pedirlas',
+    lead: 'En 2027 la beca federal de prepa (Benito Juárez) sube a <b>2,000 pesos bimestrales</b>, la de universidad (Jóvenes Escribiendo el Futuro) se queda en <b>5,800</b> y la de transporte Gertrudis Bocanegra sube a <b>2,000</b>. Lo dicen sus reglas de operación, publicadas en el DOF el 29 de diciembre de 2026. Que te toque depende sobre todo de <b>tu escuela</b>: aquí ves cómo revisarlo en cinco minutos y qué papeles tener listos antes del próximo registro.',
     secciones: [
-      { h2: 'Quién da las becas federales', html: p(`Las becas federales para estudiantes las opera la <b>Coordinación Nacional de Becas para el Bienestar Benito Juárez</b>. Su página oficial es ${ext('https://www.gob.mx/becasbenitojuarez', 'gob.mx/becasbenitojuarez')}: ahí están las fichas de cada beca, sus calendarios de pago y los avisos.`)
-        + p('En octubre de 2026, su página lista estas becas para prepa y universidad:')
-        + tabla(['Beca', 'Para quién'], [
-          ['Beca Universal de Educación Media Superior «Benito Juárez»', 'Prepa o bachillerato público, en modalidad escolarizada o mixta.'],
-          ['Beca «Jóvenes Escribiendo el Futuro»', 'Licenciatura o técnico superior universitario, en escuelas consideradas prioritarias.'],
-          ['Beca de Transporte «Gertrudis Bocanegra»', 'Educación superior, en algunos estados.'],
-        ], `La Coordinación también tiene la beca de educación básica Rita Cetina; la explicamos en ${a(r(S.rita), 'Beca Rita Cetina: cuánto da y cuándo pagan')}.`) },
-      { h2: 'Para la prepa: Beca Universal «Benito Juárez»', html: p('Según la ficha de la Coordinación, actualizada en septiembre de 2026:')
-        + ul([
-          '<b>A quién va:</b> estudiantes inscritos en el ciclo 2026-2027 en un bachillerato o prepa <b>pública</b>, en modalidad <b>escolarizada o mixta</b>, de hasta 25 años cumplidos.',
-          '<b>Cuánto da:</b> 1,900 pesos bimestrales durante los 10 meses del ciclo escolar, hasta un máximo de 40 meses (julio y agosto no cuentan).',
-          '<b>Qué necesitas:</b> CURP certificada, una cuenta Llave MX y un comprobante de domicilio. Si eres menor de edad, también los datos, la CURP y la identificación de tu mamá, papá o tutor.',
-          '<b>Cuándo se pidió:</b> para el ciclo 2026-2027, la solicitud en línea fue del 17 al 30 de septiembre, en becabenitojuarez.gob.mx, con la Clave de Centro de Trabajo (CCT) de tu escuela.',
+      { h2: '¿Qué becas hay para prepa y universidad en 2027?', html: caja('Lo esencial', ul([
+          'Prepa: <b>2,000 pesos cada bimestre</b>, hasta 5 pagos en 2027 y un máximo de 40 meses en total.',
+          'Universidad: <b>5,800 pesos</b> si tu escuela es prioritaria; <b>2,000</b> (Gertrudis Bocanegra) si es pública escolarizada y no prioritaria.',
+          'Lo primero es buscar tu escuela con su <b>CCT</b> en el Buscador de Escuelas: ahí ves si entra.',
+          'Al 31 de diciembre de 2026 todavía no hay fecha del siguiente registro. Junta hoy tus papeles para no correr.',
+        ]))
+        + p('Las tres becas las da <b>Becas Bienestar Coordinación Nacional</b>, el nuevo nombre de la Coordinación Nacional de Becas Benito Juárez desde julio de 2026. Esto dicen sus reglas de operación 2027:')
+        + tabla(['Beca', 'Para quién', 'Cuánto da en 2027', 'Máximo'], [
+          ['Beca Universal de Educación Media Superior Benito Juárez', 'Prepa, bachillerato o profesional técnico bachiller, hasta <b>25 años</b> cumplidos al 31 de diciembre de 2026.', '<b>$2,000 bimestrales</b>, hasta 5 bimestres en 2027.', '40 meses'],
+          ['Beca Jóvenes Escribiendo el Futuro', 'Licenciatura, TSU o profesional asociado escolarizado en una escuela pública <b>prioritaria</b>, hasta <b>29 años</b>.', '<b>$5,800 bimestrales</b>, hasta 5 bimestres en 2027.', '45 meses (más en medicina y enfermería)'],
+          ['Beca Gertrudis Bocanegra', 'Licenciatura, TSU o profesional asociado escolarizado en una escuela pública <b>no prioritaria</b> («susceptible de atención»), hasta <b>29 años</b>.', '<b>$2,000 bimestrales</b>, hasta 5 bimestres en 2027.', '45 meses'],
+        ], 'En Jóvenes Escribiendo el Futuro, licenciatura en medicina llega a 55 meses; medicina y enfermería en las Universidades para el Bienestar Benito Juárez García, a 65 y 50 meses. Ninguna se puede juntar con otra beca federal para lo mismo.')
+        + p(`Si tienes hermanos en primaria o secundaria, su beca es otra: la explicamos en ${a(r(S.rita), 'Beca Rita Cetina: cuánto da y cuándo pagan')}.`) },
+
+      { h2: '¿Cuánto da la Beca Benito Juárez en 2027?', html: p('Las reglas 2027 fijan <b>2,000 pesos por bimestre</b> (antes eran 1,900). Se paga en bimestres del ciclo escolar, hasta 5 en el año, y nadie la recibe más de <b>40 meses</b>.')
+        + ejemplo('Cuánto junta Dani en un año de prepa', ul([
+          'Dani, 16 años, estudia en un CBTIS de León y recibe los 5 pagos de 2027.',
+          '<b>5 × 2,000 = 10,000 pesos</b> en el año.',
+          'Si guarda 500 de cada pago para inscripción y útiles, en diciembre tiene <b>2,500 pesos</b> apartados sin pedir prestado.',
+        ]) + p('En universidad, con Jóvenes Escribiendo el Futuro, los mismos 5 pagos serían <b>5 × 5,800 = 29,000 pesos</b> en el año.'))
+        + nota('Los montos de años futuros los fijan las reglas de cada año: no supongas que se quedan igual.') },
+
+      { h2: '¿Hay becas para preparatoria privada, abierta o en línea?', html: p('Sí puede haber, y casi nadie lo explica bien. Las reglas 2027 de la Beca Benito Juárez clasifican cada escuela en tres grupos. Primero se da la beca en las <b>prioritarias</b>; si queda presupuesto, sigue con las <b>susceptibles de atención</b>.')
+        + tabla(['Tu escuela', '¿Entra a la Beca Benito Juárez?'], [
+          ['Prepa pública escolarizada o mixta', '<b>Sí</b>: es escuela prioritaria.'],
+          ['Telebachillerato', '<b>Sí</b>: es escuela prioritaria.'],
+          ['Prepa privada escolarizada', '<b>Solo si está en el listado</b> de escuelas privadas autorizadas, y depende de que alcance el presupuesto.'],
+          ['Prepa pública abierta o en línea (no escolarizada)', '<b>Puede</b>, si aprobaste al menos <b>dos módulos o materias</b> en los seis meses antes de que tu escuela reporte la matrícula. También depende del presupuesto.'],
+          ['Centro de Atención para Estudiantes con Discapacidad', '<b>Puede</b>: es susceptible de atención.'],
+          ['Cualquier otra (por ejemplo, privada fuera del listado)', '<b>No</b>: no participa en la selección.'],
         ])
-        + nota('Los detalles (quién la recibe, cuánto y cuándo se paga) los fijan sus reglas de operación de cada año y el calendario de pagos que la Coordinación publica cada bimestre.') },
-      { h2: 'Para la universidad: «Jóvenes Escribiendo el Futuro»', html: p('Según la ficha de la Coordinación (septiembre de 2026):')
-        + ul([
-          '<b>A quién va:</b> estudiantes de licenciatura, técnico superior universitario o equivalentes, en escuelas que la Coordinación considera prioritarias. La ficha menciona, entre otras, las universidades interculturales, las escuelas normales rurales, indígenas e interculturales, las Universidades para el Bienestar Benito Juárez García y escuelas de educación superior en localidades prioritarias.',
-          '<b>Cuánto da:</b> 5,800 pesos bimestrales.',
-          '<b>Cómo saber si te toca:</b> busca tu escuela con su CCT en el buscador de escuelas de la Coordinación; tiene que aparecer como «Susceptible de ser atendida».',
-          '<b>Cuándo se pidió:</b> para 2026-2027, del 18 al 30 de septiembre, en becajovenesescribiendoelfuturo.gob.mx.',
-        ]) },
-      { h2: 'Transporte: Beca «Gertrudis Bocanegra»', html: p('Según su ficha, actualizada el 23 de septiembre de 2026, es para estudiantes de educación superior de <b>Michoacán, Campeche, Chiapas, Sonora y Zacatecas</b>, de hasta 29 años, en escuelas que aparecen como elegibles en el buscador. Da 1,900 pesos bimestrales durante los 10 meses del ciclo, hasta un máximo de 40 meses. Para 2026-2027, la solicitud en línea fue del 21 de septiembre al 9 de octubre.') },
-      { h2: 'Cómo prepararte para el siguiente registro', html: p('Los periodos de registro son cortos (dos o tres semanas en 2026), así que conviene tener todo listo antes. Esto es consejo nuestro:')
+        + p('En universidad es más estricto: las reglas de Jóvenes Escribiendo el Futuro dejan fuera a las escuelas <b>privadas</b> y a las públicas <b>mixtas o no escolarizadas</b>. Si estudias en una privada, pregunta en servicios escolares por las becas de la propia escuela y por las de tu estado.') },
+
+      { h2: '¿Cómo saber si mi escuela tiene beca?', html: p('Te toma cinco minutos y te dice si vale la pena preparar todo:')
         + ol([
-          ['Saca tu Llave MX', 'Todas las becas de arriba la piden para registrarte.'],
-          ['Revisa que tu CURP esté certificada', 'Si no lo está, la Coordinación indica acudir al Registro Civil.'],
-          ['Ten la CCT de tu escuela', 'Viene en tu credencial o te la dan en control escolar.'],
-          ['Escanea tu comprobante de domicilio', 'En PDF o imagen; la ficha de la beca de prepa pide un máximo de 3 MB.'],
-          ['Sigue los canales oficiales', 'Las fechas se anuncian en gob.mx/becasbenitojuarez y en las asambleas informativas de tu escuela.'],
+          ['Consigue la CCT de tu escuela', 'Es la Clave de Centro de Trabajo. Viene en tu credencial o en tu boleta, o te la dan en control escolar.'],
+          ['Entra al Buscador de Escuelas', `Está en ${ext('https://buscador.becasbienestar.gob.mx/', 'buscador.becasbienestar.gob.mx')}, la dirección que dan las reglas 2027.`],
+          ['Lee cómo está clasificada', '«Prioritaria» o «susceptible de atención» quiere decir que sí participa. «No susceptible de atención» quiere decir que esa beca no aplica en tu escuela.'],
+          ['Pregunta quién es el enlace de becas', 'Cada escuela tiene un enlace que reporta la matrícula a Becas Bienestar. Si tu escuela no te reporta, no avanzas.'],
         ])
-        + caja('Otras becas', p('Tu estado, tu municipio y tu propia escuela pueden tener becas aparte de las federales. Pregunta en servicios escolares de tu plantel y en la página de educación de tu estado. Y desconfía de quien te ofrezca «meterte» a una beca a cambio de dinero.')) },
+        + caja('Mensaje para mandar a control escolar', [
+          'Hola, buen día. Soy [tu nombre], de [grado y grupo], matrícula [número].',
+          'Quiero solicitar la beca federal [Benito Juárez / Jóvenes Escribiendo el Futuro / Gertrudis Bocanegra] en el próximo registro. ¿Me pueden confirmar la CCT de la escuela y quién es el enlace de becas?',
+          'También quiero saber si la escuela ya está reportando la matrícula a Becas Bienestar y si debo entregar algún documento aquí.',
+          'Muchas gracias. [Tu nombre y teléfono]',
+        ].map(p).join('')) },
+
+      { h2: '¿Cuándo es el registro de la Beca Benito Juárez 2027?', html: p('Al 31 de diciembre de 2026 <b>no hay fecha oficial</b>. Las reglas 2027 dicen que Becas Bienestar publica un <b>Comunicado de Inicio cada semestre</b>, con los requisitos y la plataforma para registrarte. Desconfía de cualquier página que hoy te dé fechas «confirmadas».')
+        + p('Como referencia, estos fueron los registros del ciclo 2026-2027, según las fichas oficiales:')
+        + tabla(['Beca', 'Registro de 2026'], [
+          ['Benito Juárez (prepa)', 'Del 17 al 30 de septiembre, en becabenitojuarez.gob.mx.'],
+          ['Jóvenes Escribiendo el Futuro', 'Del 18 al 30 de septiembre, en becajovenesescribiendoelfuturo.gob.mx.'],
+          ['Gertrudis Bocanegra', 'Del 21 de septiembre al 9 de octubre.'],
+        ], 'Duraron de dos a tres semanas. Si no alcanzaste a registrarte, las reglas te dejan pedirla en el siguiente procedimiento, siempre que tu escuela participe.')
+        + p('Consejo nuestro: revisa cada semana gob.mx/becasbenitojuarez y las redes oficiales de Becas Benito Juárez, y pregunta en tu escuela si ya llegó el comunicado.') },
+
+      { h2: '¿Qué necesito para registrarme a la beca?', html: p('Esta es la lista del Anexo 3 de las reglas 2027. Guárdala y ve marcando:')
+        + ul([
+          '<b>CURP certificada</b> tuya y, si eres menor de edad, la de tu mamá, papá o tutor. Si no está certificada, la ficha oficial indica ir al Registro Civil.',
+          '<b>Nombre y CCT</b> de tu escuela.',
+          'Un <b>correo y un teléfono</b> que sí revises. Las reglas te piden darlos y mantenerlos al día.',
+          '<b>Identificación oficial</b> vigente: credencial para votar, pasaporte, cartilla del Servicio Militar, matrícula consular, Tarjeta Única de Identidad Militar o documento migratorio. Si eres menor, la de quien te representa.',
+          '<b>Comprobante de domicilio</b>: luz, teléfono fijo, internet o estado de cuenta de máximo <b>3 meses</b>; constancia de residencia de máximo <b>6 meses</b>; o gas, agua o predial de máximo <b>1 año</b>.',
+        ])
+        + p(`En 2026 el registro también pidió una cuenta <b>Llave MX</b>; créala desde ahora con ${a(r(S.llave), 'nuestra guía de Llave MX')}. Y si tu comprobante escaneado pesa demasiado (la ficha 2026 pedía máximo 3 MB), achícalo con la herramienta gratis para ${a('/learn/herramientas/reducir-peso/', 'reducir el peso de un archivo')}.`) },
+
+      { h2: '¿Por qué te pueden dar de baja o hacerte perder un pago?', html: p('Las reglas 2027 enlistan las causas de baja. Las que más le pasan a un estudiante:')
+        + tabla(['Lo que pasa', 'Cómo evitarlo'], [
+          ['Tu escuela reporta que dejaste de estudiar', 'Si te vas a cambiar de escuela, pregunta antes en control escolar cómo queda tu registro.'],
+          ['En prepa abierta o en línea, no aprobaste dos módulos en seis meses', 'Lleva un ritmo de al menos un módulo cada tres meses.'],
+          ['Tienes otra beca federal para lo mismo', 'Elige una: si te detectan en dos padrones, te dan de baja.'],
+          ['Ya cobraste los 40 meses o terminaste la prepa', 'Es el final normal: la de universidad es otra beca y se pide aparte.'],
+          ['No cobraste un pago', 'Tienes hasta <b>las dos emisiones siguientes</b> para cobrarlo; después el dinero se regresa a la Tesorería.'],
+        ])
+        + caja('Nadie te «mete» a la beca', p('El trámite es gratis. Si alguien te pide dinero para registrarte o para «liberar» un pago, es fraude. Las dudas se resuelven en las oficinas de Becas Bienestar o en el <b>079</b>, gratis, las 24 horas.')) },
+
+      { h2: '¿Qué hago si no me salió la beca?', html: ol([
+          ['Revisa tu resultado', 'Las reglas indican el Buscador de Folios, en el mismo buscador.becasbienestar.gob.mx.'],
+          ['Pide una aclaración', 'En una oficina de Becas Bienestar o al 079. Tienen hasta 3 meses para responderte; lleva tus documentos completos para que no te pidan corregir.'],
+          ['Revisa tu escuela', 'Si salió «no susceptible de atención», esa beca no aplica ahí. Si es otra causa, pregunta al enlace si te reportaron bien.'],
+          ['Prepárate para el siguiente registro', 'Quien no alcanzó a registrarse o no cumplió puede pedirla en el siguiente procedimiento, si su escuela participa.'],
+        ])
+        + p(`Mientras, busca otras: tu estado, tu municipio y tu escuela pueden tener becas propias, y para posgrado o titulación existe el Programa de Becas Elisa Acuña, cuyas reglas 2027 salieron en el DOF el 31 de diciembre de 2026. Para las que piden escribir por qué la mereces, usa ${a(r(S.carta), 'cómo hacer una carta de motivos para una beca')}.`) },
     ],
     faq: [
-      { p: '¿Cuánto da la Beca Benito Juárez de prepa?', r: 'Según la ficha de la Coordinación Nacional de Becas para el ciclo 2026-2027, 1,900 pesos bimestrales durante los 10 meses del ciclo escolar, hasta un máximo de 40 meses.' },
-      { p: '¿La Beca Benito Juárez es para prepas privadas?', r: 'No. Según su ficha, es para estudiantes de bachilleratos o prepas públicas en modalidad escolarizada o mixta, de hasta 25 años, inscritos en el ciclo vigente.' },
-      { p: '¿Qué beca federal hay para la universidad?', r: 'La beca «Jóvenes Escribiendo el Futuro», de 5,800 pesos bimestrales en 2026, para estudiantes de licenciatura o TSU en escuelas consideradas prioritarias. En cinco estados existe además la beca de transporte «Gertrudis Bocanegra».' },
-      { p: '¿Necesito Llave MX para pedir la beca?', r: 'Sí. Las fichas de la Beca Benito Juárez, Jóvenes Escribiendo el Futuro y Gertrudis Bocanegra piden una cuenta Llave MX y una CURP certificada para registrarte.' },
+      { p: '¿Cuánto da la beca Benito Juárez en 2027?', r: 'Según sus reglas de operación 2027, publicadas en el DOF el 29 de diciembre de 2026, 2,000 pesos bimestrales, hasta 5 bimestres en 2027 y hasta 40 meses en total por estudiante.' },
+      { p: '¿Hay becas para preparatoria privada?', r: 'Puede haber. Las reglas 2027 de la Beca Benito Juárez incluyen como escuelas susceptibles de atención a las prepas privadas escolarizadas que estén en el listado de escuelas autorizadas, aunque primero se atiende a las escuelas prioritarias. Busca la tuya con su CCT en el Buscador de Escuelas.' },
+      { p: '¿La beca Benito Juárez es para prepa abierta o en línea?', r: 'Las prepas públicas no escolarizadas pueden participar si el estudiante aprobó al menos dos módulos o materias en los seis meses previos al reporte de la matrícula, y siempre que alcance el presupuesto.' },
+      { p: '¿Qué becas hay para universitarios en 2027?', r: 'Jóvenes Escribiendo el Futuro, de 5,800 pesos bimestrales, para escuelas públicas prioritarias, y Gertrudis Bocanegra, de 2,000 pesos bimestrales, para el resto de las escuelas públicas escolarizadas. Las dos son para estudiantes de hasta 29 años y no aplican en universidades privadas.' },
+      { p: '¿Cuándo es el registro de la beca Benito Juárez 2027?', r: 'Al 31 de diciembre de 2026 no hay fecha oficial. Las reglas 2027 dicen que Becas Bienestar publica un Comunicado de Inicio cada semestre. En 2026 el registro de prepa fue del 17 al 30 de septiembre.' },
+      { p: '¿Necesito Llave MX para pedir la beca?', r: 'En el registro de 2026, las fichas de las tres becas pidieron una cuenta Llave MX y una CURP certificada. Conviene crearla antes de que abra el siguiente registro.' },
     ],
-    fuentes: [F.becas, F.becaMs, F.becaJef, F.becaGb],
+    fuentes: [F.dofBj, F.dofBjAnexo, F.dofJef, F.dofJefAnexo, F.becas, F.becaMs, F.becaJef, F.becaGb, F.dofElisa],
     relacionadas: [S.carrera, S.unam],
   },
 
