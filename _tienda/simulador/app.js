@@ -23,13 +23,13 @@
     }).join('') + '</div>';
   }
   // Llaves de localStorage por cuenta (se completan al saber quién entró): dos personas en el mismo dispositivo no se mezclan
-  var K_LOBO, K_DIAS, K_LOGROS, K_RUN, K_META, K_PEND, K_VISTOS, K_SPARKS, K_AREA, K_UNI, K_INST, K_VISTOS_V, K_GUIA, K_TOUR, K_APARTE;
+  var K_LOBO, K_DIAS, K_LOGROS, K_RUN, K_META, K_PEND, K_VISTOS, K_SPARKS, K_AREA, K_UNI, K_INST, K_VISTOS_V, K_GUIA, K_TOUR, K_APARTE, K_PRIMERAS;
   var L = window.SIM_LOGICA;   // funciones puras (simulador/logica.js): gráfica, temas y puntaje por universidad
   function llaves(email) {
     var h = 0; String(email || '').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) >>> 0; });
     var x = ':' + h.toString(36);
     var p = APP === 'simulador-paa' ? 'vk_paa' : 'vk_' + APP.replace('simulador-', '');
-    K_RUN = p + '_run' + x; K_META = p + '_meta' + x; K_PEND = p + '_pendiente' + x; K_VISTOS = p + '_vistos' + x; K_SPARKS = p + '_sparks' + x; K_AREA = p + '_area' + x; K_UNI = p + '_universidad' + x; K_INST = p + '_instalar_no' + x; K_VISTOS_V = p + '_videos_vistos' + x; K_GUIA = p + '_guia_vista' + x; K_TOUR = p + '_recorrido' + x; K_APARTE = p + '_aparte' + x;
+    K_RUN = p + '_run' + x; K_META = p + '_meta' + x; K_PEND = p + '_pendiente' + x; K_VISTOS = p + '_vistos' + x; K_SPARKS = p + '_sparks' + x; K_AREA = p + '_area' + x; K_UNI = p + '_universidad' + x; K_INST = p + '_instalar_no' + x; K_VISTOS_V = p + '_videos_vistos' + x; K_GUIA = p + '_guia_vista' + x; K_TOUR = p + '_recorrido' + x; K_APARTE = p + '_aparte' + x; K_PRIMERAS = p + '_primeras' + x;
     // La manada: el lobito es uno por cuenta en todos los simuladores; los días y logros vistos, por simulador
     K_LOBO = 'vk_lobo' + x; K_DIAS = p + '_dias' + x; K_LOGROS = p + '_logros' + x;
   }
@@ -169,8 +169,31 @@
     uniPendiente();
     subirManada();
     if (YO.lobo && !leer(K_LOBO + '_p') && !YO_VIEJO) guardar(K_LOBO, YO.lobo);
-    if (!miLobo()) pantallaLobo(true); else if (location.hash === '#perfil') perfil(false); else entrada();
+    if (location.hash === '#perfil' && miLobo()) perfil(false); else if (!primerasPreguntas()) bienvenida();
     repetirToque();
+  }
+  // ---------- lo primero que ve alguien nuevo: 3 preguntas. El lobito, la fecha y el recorrido van después ----------
+  function bienvenida() { if (!miLobo()) pantallaLobo(true); else entrada(); }
+  function primerasPreguntas() {
+    if (run && run.fase !== 'fin') { if (!run.primera) return false; pregunta(); return true; }
+    if (YO_VIEJO || leer(K_PRIMERAS) || !puedePracticar() || YO.historial.length || diasPractica().length || (miLobo() && !YO.fechaPendiente)) return false;
+    var l = L.primeras(B.reactivos, B.secciones, B.areas); if (!l.length) return false;
+    var temas = []; l.forEach(function (r) { if (temas.indexOf(r.tema) < 0) temas.push(r.tema); });
+    run = nuevoRun('practica', [{ id: 'practica', temas: temas, items: l.map(function (r) { return r.id; }), idx: 0, limite: 0, usado: 0, cerrada: false }]);
+    run.primera = true; run.fase = 'preguntas'; guardar(K_RUN, run); pregunta(); return true;
+  }
+  function saltarPrimeras() {
+    guardar(K_PRIMERAS, 1); run = contestadas(run) ? run : null; if (run) delete run.primera;
+    guardar(K_RUN, run); bienvenida();
+  }
+  function finPrimeras(res) {
+    var s = res.secciones[0], n = (YO.nombre || SIM.nombre || '').split(' ')[0];
+    guardar(K_PRIMERAS, 1); pintarBarra();
+    h('<section class="sim-leccion sim-primeras-fin"><div class="sim-leccion-c"><div class="sim-leccion-lobo">' + lobo('festejo') + '</div><h1>Ya empezaste' + (n ? ', ' + esc(n) : '') + '</h1>' +
+      '<p class="sim-lead"><b>' + s.aciertos + ' de ' + s.total + '</b> a la primera' + (s.segundo ? ' y ' + s.segundo + ' más con la pista' : '') + '. Hoy ya cuenta como día de práctica.</p>' +
+      '<p class="sim-aviso-g" id="aviso-guardar" hidden>No hay conexión. Tu resultado se guardará la próxima vez que entres con internet.</p></div>' +
+      '<div class="sim-acc sim-acc-fija"><button class="btn tinta" id="b-go" type="button">Seguir ' + FL + '</button></div></section>');
+    document.getElementById('b-go').onclick = bienvenida;
   }
   function cargarDatos() {
     var pB = api('banco' + (SIM.bv ? '?v=' + SIM.bv : '')), pY = api('yo'), previo = B ? null : yoGuardado();
@@ -406,7 +429,7 @@
     detenerReloj(); pintarBarra();
     var AT = CFG.areaTexto || {}, u = unis(), ar = areas(), hy = hoyMx();
     var sel = function (id, titulo, ops, val, vacio) { return '<label class="sim-pe-campo"><span>' + titulo + '</span><select id="' + id + '">' + (vacio ? '<option value="">' + vacio + '</option>' : '') + ops.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>'; };
-    h('<section class="sim-intro sim-conf"><h1>' + (primera ? 'Antes de empezar' : 'La fecha de tu examen') + '</h1><p class="sim-lead">Con la fecha te decimos cuántos días te quedan y cuándo te conviene hacer tu examen completo.</p>' +
+    h('<section class="sim-intro sim-conf"><h1>' + (primera ? (YO.historial.length ? 'Ahora, tu examen' : 'Antes de empezar') : 'La fecha de tu examen') + '</h1><p class="sim-lead">Con la fecha te decimos cuántos días te quedan y cuándo te conviene hacer tu examen completo.</p>' +
       '<form class="sim-card sim-pe" id="f-conf" novalidate>' +
         '<label class="sim-pe-campo"><span>¿Cuándo es tu examen?</span><input type="date" id="cf-fecha" min="' + hy + '" value="' + esc(YO.fechaExamen >= hy ? YO.fechaExamen : '') + '"></label>' +
         (primera && u.length ? sel('cf-uni', '¿A qué universidad quieres entrar?', u.map(function (x) { return [x.id, x.nombre]; }).concat([['otra', 'Otra o aún no sé']]), uniId(), 'Elige una') : '') +
@@ -1559,8 +1582,9 @@
     var texto = r.texto ? B.textos[r.texto] : null;
     var orden = run.orden[id] || indices(r);
     var progreso = '<div class="sim-prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + s.items.length + '" aria-valuenow="' + (s.idx + 1) + '" aria-label="Reactivo ' + (s.idx + 1) + ' de ' + s.items.length + '"><span style="width:' + pct(s.idx, s.items.length) + '%"></span></div>';
-    var cab = '<div class="sim-q-top"><button type="button" class="sim-ini" id="b-pausa" aria-label="Inicio, tu avance se guarda">' + CASA_SVG + '<span>Inicio</span></button>' + (s.items.length <= 12 && !run.libre ? huellasAvance(s, s.idx) : progreso) + '<span class="sim-q-n num" aria-hidden="true">' + (s.idx + 1) + '/' + s.items.length + '</span><span id="q-reloj"></span></div>' +
+    var cab = '<div class="sim-q-top">' + (run.primera ? '<button type="button" class="sim-ini" id="b-pausa"><span>Saltar</span></button>' : '<button type="button" class="sim-ini" id="b-pausa" aria-label="Inicio, tu avance se guarda">' + CASA_SVG + '<span>Inicio</span></button>') + (s.items.length <= 12 && !run.libre ? huellasAvance(s, s.idx) : progreso) + '<span class="sim-q-n num" aria-hidden="true">' + (s.idx + 1) + '/' + s.items.length + '</span><span id="q-reloj"></span></div>' +
       '<div class="sim-q-cab"><span class="sim-tema">' + esc(B.temas[r.tema].nombre) + '</span>' + (s.id === 'practica' ? '' : '<span>' + esc(seccion(s.id).nombre) + '</span>') + '</div>';
+    if (run.primera && !s.idx && st.fase === 'r1') { var nm = (YO.nombre || SIM.nombre || '').split(' ')[0]; cab += '<div class="sim-hola"><div>' + mentor('feliz') + '</div><p>Hola' + (nm ? ', <b>' + esc(nm) + '</b>' : '') + '. Empecemos con 3 preguntas cortas. Si fallas, te doy una pista.</p></div>'; }
     var lectura = texto ? '<details class="sim-texto"' + (window.innerWidth >= 960 || s.idx === 0 || !texto.visto ? ' open' : '') + '><summary>' + ICONO.libro + '<span><b>' + esc(texto.titulo) + '</b><small>' + esc(texto.genero) + '</small></span></summary><div class="sim-texto-c' + (texto.verso ? ' verso' : '') + '">' +
       texto.parrafos.map(function (p, i) { return '<p><span class="sim-np" aria-label="' + (texto.verso ? 'Estrofa ' : 'Párrafo ') + (i + 1) + '">' + (i + 1) + '</span>' + rico(p) + '</p>'; }).join('') + '</div></details>' : '';
     var tabla = r.tabla ? '<table class="sim-tabla"><thead><tr>' + r.tabla[0].map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + r.tabla.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '';
@@ -1600,7 +1624,7 @@
     if (texto) texto.visto = true;
     if (st.fase === 'r1') st.t0 = Date.now();
     conectarPregunta(r, st, orden);
-    document.getElementById('b-pausa').onclick = function () { if (st.fase === 'r1' && st.t0) { st.acum = (st.acum || 0) + Date.now() - st.t0; st.t0 = null; } detenerReloj(); guardar(K_RUN, run); subirProgreso(true); inicio(); };
+    document.getElementById('b-pausa').onclick = run.primera ? saltarPrimeras : function () { if (st.fase === 'r1' && st.t0) { st.acum = (st.acum || 0) + Date.now() - st.t0; st.t0 = null; } detenerReloj(); guardar(K_RUN, run); subirProgreso(true); inicio(); };
     if (s.limite && st.fase === 'r1') correrReloj(); else { detenerReloj(); pintarBarra(s.limite ? relojHTML(s, true) : ''); }
   }
   // Las pistas y pasos usan {A}…{D} = posición de la opción en el banco; aquí se cambian por la letra que se ve
@@ -1625,7 +1649,7 @@
       (ok1 ? '' : (st.sel2 !== st.sel1 ? porqueHTML(r, st.sel2, orden) : '') + porqueHTML(r, st.sel1, orden, st.sel2 != null && st.sel2 !== st.sel1 ? 'antes' : '')) +
       '<details' + (ok1 ? '' : ' open') + '><summary>Solución paso a paso</summary><ol class="sim-pasos">' + r.pasos.map(function (p) { return '<li>' + letras(p, orden) + '</li>'; }).join('') + '</ol>' +
       '<div class="sim-regla"><span>La regla</span><p>' + letras(r.regla, orden) + '</p></div></details>' + (ok1 ? '' : cajaVideos(r.tema, true, r.id)) + apunteHTML(r) + '</div></div>' +
-      '<div class="sim-acc"><button class="btn tinta" id="b-sig">' + (ultimo ? 'Terminar sección' : 'Siguiente') + ' ' + FL + '</button></div>';
+      '<div class="sim-acc"><button class="btn tinta" id="b-sig">' + (ultimo ? (run.primera ? 'Ver cómo me fue' : 'Terminar sección') : 'Siguiente') + ' ' + FL + '</button></div>';
   }
   // Tu tiempo en el reactivo contra el ritmo del simulacro (límite de la sección entre sus reactivos). Solo con cronómetro.
   function ritmoHTML(st) {
@@ -1850,7 +1874,7 @@
       resp: run.resp, orden: run.orden, items: run.secciones.map(function (s) { return s.items; }) };
     if (run.libre) res.libre = run.libre;
     res.confianza = confianza(res, ultimoCompleto()).total;
-    var intento = run.intento || null;
+    var intento = run.intento || null, primera = run.primera;
     clearTimeout(SUBE); SUBE = null;
     marcarVistos(vistos_);
     run.fase = 'fin'; guardar(K_RUN, null); run = null;
@@ -1862,7 +1886,7 @@
       // Sin conexión: se guarda y se reintenta al volver a abrir el simulador
       if (!e.status) { guardar(K_PEND, envio); var a = document.getElementById('aviso-guardar'); if (a) a.hidden = false; }
     });
-    reporte(res, false);
+    if (primera) finPrimeras(res); else reporte(res, false);
   }
 
   // Medidor de preparación: combina nivel frente a la meta, tiempo, consistencia por tema, aprendizaje con el tutor y tendencia
@@ -2011,12 +2035,12 @@
       app.querySelectorAll('.sim-ves-t').forEach(function (b) { var on = b.dataset.t === tab; b.classList.toggle('sel', on); b.setAttribute('aria-selected', String(on)); b.classList.toggle('puesto', !!x[b.dataset.t] && !!LB.PRENDAS[b.dataset.t]); });
     };
     h('<section class="sim-intro sim-lobo">' +
-      '<div class="sim-lobo-cab">' + (primera ? mentor('feliz') : '') + '<div><h1>' + (primera ? 'Bienvenido a la manada' : 'El vestidor') + '</h1><p class="sim-lead">' + (primera ? 'Soy Vorka Wolf. Te voy a dar pistas cuando falles. Este lobito te acompaña en cada práctica. Vístelo ahora o empieza ya y lo cambias después.' : 'Vístelo como quieras. Te acompaña en todos los simuladores de Vorka.') + '</p></div></div>' +
+      '<div class="sim-lobo-cab">' + (primera ? mentor('feliz') : '') + '<div><h1>' + (primera ? 'Bienvenido a la manada' : 'El vestidor') + '</h1><p class="sim-lead">' + (primera ? (YO.historial.length ? 'Este lobito te acompaña en cada práctica. Vístelo ahora o sigue y lo cambias después.' : 'Soy Vorka Wolf. Te voy a dar pistas cuando falles. Este lobito te acompaña en cada práctica. Vístelo ahora o empieza ya y lo cambias después.') : 'Vístelo como quieras. Te acompaña en todos los simuladores de Vorka.') + '</p></div></div>' +
       '<div class="sim-ves"><div class="sim-ves-l"><button type="button" class="sim-lobo-ver" id="lobo-ver" aria-label="Ver otra cara de tu lobito"></button>' +
       '<div class="sim-ves-b"><button type="button" id="b-lobo-azar">Sorpréndeme</button><button type="button" id="b-lobo-nada">Quitar todo</button></div><div id="ves-color"></div></div>' +
       '<div class="sim-ves-r"><div class="sim-ves-ts" role="tablist" aria-label="Vestidor">' + PESTANAS.map(function (p) { return '<button type="button" role="tab" class="sim-ves-t" data-t="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div><div id="ves-panel" role="tabpanel"></div>' +
       '<label class="sim-lobo-n" for="lobo-nombre">Ponle nombre <small>(opcional)</small></label><input id="lobo-nombre" maxlength="20" autocomplete="off" placeholder="Ej. Toto" value="' + esc(x.nombre) + '">' +
-      '</div></div><div class="botones sim-ves-fin' + (primera ? ' primera' : '') + '"><button class="btn tinta" id="b-lobo-ok">' + (primera ? 'Empezar' : 'Guardar') + ' ' + FL + '</button><button class="btn blanco" id="b-lobo-no">' + (primera ? 'Después' : 'Cancelar') + '</button></div></section>');
+      '</div></div><div class="botones sim-ves-fin' + (primera ? ' primera' : '') + '"><button class="btn tinta" id="b-lobo-ok">' + (primera ? (YO.historial.length ? 'Seguir' : 'Empezar') : 'Guardar') + ' ' + FL + '</button><button class="btn blanco" id="b-lobo-no">' + (primera ? 'Después' : 'Cancelar') + '</button></div></section>');
     panel(); pinta();
     app.querySelector('.sim-ves-ts').onclick = function (e) { var b = e.target.closest('.sim-ves-t'); if (!b) return; tab = b.dataset.t; panel(); b.scrollIntoView({ block: 'nearest', inline: 'center' }); };
     document.getElementById('ves-panel').onclick = document.getElementById('ves-color').onclick = function (e) {
