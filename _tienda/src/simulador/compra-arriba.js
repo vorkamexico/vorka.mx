@@ -19,7 +19,8 @@ export async function compraSimulador(env, { app, nombre, para = '', puntos = []
   const comprar = `${ruta}/?plan=paquete${uni ? `&uni=${encodeURIComponent(uni)}` : ''}#comprar`;
   if (!paquete) return { tarjeta: '', barra: '' };
   const desde = practica && practica.precio_centavos < paquete.precio_centavos ? practica.precio_centavos : null;
-  const lista = (puntos.length ? puntos : ['Exámenes como el real, con cronómetro', 'Tutor con pistas cuando fallas', 'Tu resultado estimado y qué reforzar']);
+  // PAA: «como el real» no, mientras su Redacción no traiga las cinco operaciones del College Board (ene 2027)
+  const lista = (puntos.length ? puntos : [app === 'simulador-paa' ? 'Exámenes de 175 preguntas, con cronómetro' : 'Exámenes como el real, con cronómetro', 'Tutor con pistas cuando fallas', 'Tu resultado estimado y qué reforzar']);
   const tarjeta = `<aside class="ca-caja" aria-label="Comprar el ${esc(nombre)}">
   <div class="ca-txt">
     <div class="ca-cab"><div class="ca-lobo">${loboSVG({ mentor: true, animo: 'feliz', titulo: 'Vorka Wolf' })}</div>
@@ -29,7 +30,7 @@ export async function compraSimulador(env, { app, nombre, para = '', puntos = []
   <div class="ca-precio">
     <p><b class="num">${pesos(paquete.precio_centavos)}</b> <small>MXN · plan Completo${desde ? `, o desde ${pesos(desde)}` : ''}</small></p>
     <a class="btn acento" href="${comprar}">Comprar el simulador ${FLECHA}</a>
-    ${gratis ? '' : `<a class="ca-gratis" href="${ruta}/gratis/">Antes, haz el simulacro gratis de 10 preguntas</a>`}
+    ${gratis ? '' : `<a class="btn ca-gratis" href="${ruta}/gratis/">Probar 10 preguntas gratis</a>`}
   </div>
 </aside>`;
   const barra = `<div class="t-barra" id="barra-compra"><div><b class="num">${pesos(paquete.precio_centavos)}</b><small>${esc(nombre)}</small></div><div class="sv-barra-b"><a class="btn acento chico" href="${comprar}">Comprar</a></div></div>`;
@@ -45,6 +46,6 @@ export const CSS_COMPRA = `<style>
 .ca-txt ul{margin:10px 0 0;padding-left:18px;color:var(--fg-2);font-size:15px;display:grid;gap:4px}
 .ca-precio p{margin:0 0 10px}.ca-precio b{font-size:28px;font-weight:800;letter-spacing:-.03em}.ca-precio small{color:var(--fg-2);font-size:14px}
 .ca-precio .btn{width:100%;justify-content:center}
-.ca-gratis{display:block;margin-top:10px;text-align:center;font-size:14.5px;color:var(--morado);font-weight:600}
+.ca-precio .ca-gratis{margin-top:10px;background:transparent;color:var(--morado);border:1.5px solid var(--morado);box-shadow:none}
 .sv-barra-b{display:flex;gap:6px}.t-barra b,.t-barra small{white-space:nowrap}.t-barra .sv-barra-b .btn{padding-inline:12px;font-size:14px}@media(max-width:370px){.t-barra small{display:none}}
 </style>`;

@@ -382,9 +382,10 @@ ${heroMarca(clave, {
   titular: TITULAR[clave],
   datos: [],
   apoyo: q.apoyo || v.hero.lead,
-  botones: prod ? `<a class="pm-btn sv-btn-grande" href="#comprar">Comprar ${FLECHA}</a>` : (prueba ? `<a class="pm-btn" href="#probar">Prueba 5 preguntas ${FLECHA}</a>` : ''),
+  // ene 2027: el simulacro gratis es un botón, junto a Comprar y antes del precio (antes era una liga chica al final y solo ~11 % de las visitas al PAA empezaba algo gratis)
+  botones: prod ? `<a class="pm-btn sv-btn-grande" href="#comprar">Comprar ${FLECHA}</a>${GRATIS[sim.APP] ? `<a class="pm-btn sec sv-btn-grande" href="${RUTA}/gratis/">Probar 10 preguntas gratis</a>` : ''}` : (prueba ? `<a class="pm-btn" href="#probar">Prueba 5 preguntas ${FLECHA}</a>` : ''),
   antes: '',
-  despues: `<p class="pm-precio">${precioHero}</p>${rs?.total ? `<p class="sv-estrellas"><a href="#resenas"><b aria-hidden="true">★★★★★</b> ${String(rs.promedio).replace('.', '.')} · ${rs.total === 1 ? '1 reseña verificada' : `${rs.total} reseñas verificadas`}</a></p>` : ''}${prod && GRATIS[sim.APP] ? `<p class="sv-o-prueba">¿Quieres verlo antes? <a href="${RUTA}/gratis/">Haz el simulacro gratis de 10 preguntas</a></p>` : prueba && prod ? '<p class="sv-o-prueba">¿Quieres verlo antes? <a href="#probar">Contesta 5 preguntas gratis</a></p>' : ''}<a class="sv-hero-lobos" href="#dentro">${loboSVG({ mentor: true, animo: 'feliz', ansioso: true })}${loboSVG({ pelaje: 'canela', playera: 'morado', animo: 'festejo', ansioso: true })}<span>Vorka Wolf y tu lobito te acompañan en cada práctica</span></a>`,
+  despues: `<p class="pm-precio">${precioHero}</p>${rs?.total ? `<p class="sv-estrellas"><a href="#resenas"><b aria-hidden="true">★★★★★</b> ${String(rs.promedio).replace('.', '.')} · ${rs.total === 1 ? '1 reseña verificada' : `${rs.total} reseñas verificadas`}</a></p>` : ''}${prod && GRATIS[sim.APP] ? '<p class="sv-o-prueba">Las 10 preguntas gratis no piden cuenta ni tarjeta.</p>' : prueba && prod ? '<p class="sv-o-prueba">¿Quieres verlo antes? <a href="#probar">Contesta 5 preguntas gratis</a></p>' : ''}<a class="sv-hero-lobos" href="#dentro">${loboSVG({ mentor: true, animo: 'feliz', ansioso: true })}${loboSVG({ pelaje: 'canela', playera: 'morado', animo: 'festejo', ansioso: true })}<span>Vorka Wolf y tu lobito te acompañan en cada práctica</span></a>`,
 })}
 
 <section class="sv-zona"><div class="marco sv-hero-g">
@@ -392,7 +393,7 @@ ${heroMarca(clave, {
   <div class="sv-valor" id="valor">
     <h2 class="sv-h2">Lo que te llevas</h2>
     <ul class="sv-valor-l">
-      <li>${CHECK}<span><b>Exámenes como el real.</b> Simulacros completos con cronómetro y preguntas distintas en cada intento.</span></li>
+      <li>${CHECK}<span><b>${esc(v.valorExamen || 'Exámenes como el real.')}</b> Simulacros completos con cronómetro y preguntas distintas en cada intento.</span></li>
       <li>${CHECK}<span><b>Un tutor que te enseña.</b> Si fallas te da una pista; si vuelves a fallar, la solución paso a paso.</span></li>
       <li>${CHECK}<span><b>Sabes cuánto te falta.</b> Medidor de preparación de 0 a 100 y tu resultado por sección y tema.</span></li>
       <li>${CHECK}<span><b>Practicas acompañado.</b> Vorka Wolf te guía, tu lobito festeja tus avances y ves tu racha de días${conVideos ? '. Cada tema trae su video explicado' : ''}.</span></li>

@@ -52,7 +52,7 @@ export async function paginaAreaUnam(env, a) {
   ].filter(Boolean);
   return pagina({
     titulo: `Simulador UNAM Área ${a} 2027: ${corto} | Vorka México`, ruta,
-    descripcion: `Examen de práctica UNAM del Área ${a} (${nombre}): 120 preguntas en 3 horas con el peso de ${yFuertes}, tutor con pistas y aciertos por materia. Prueba 5 preguntas gratis.`,
+    descripcion: `Examen de práctica UNAM del Área ${a} (${nombre}): 120 preguntas en 3 horas con el peso de ${yFuertes}, tutor con pistas y aciertos por materia. Prueba 10 preguntas gratis.`,
     imagen: `${SITIO}/assets/tienda/v3/simulador-unam-og.jpg`,
     head: ld(faq, [['Simulador UNAM', `${RUTA}/`], [`Área ${a}`, ruta]]) + CSS + CSS_UA + CSS_AREA + CSS_COMPRA,
     cuerpo: `

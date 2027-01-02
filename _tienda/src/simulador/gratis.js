@@ -180,6 +180,14 @@ export async function paginaGratis(env, sim) {
   <nav class="t-volver" aria-label="Ruta"><a href="${RUTA}/">${esc(g.nombre)}</a> / Simulacro gratis</nav>
   <h1 class="t-h1">${esc(g.frase)}: ${n} preguntas con resultado al instante</h1>
   <p class="t-lead">${esc(g.lead)}</p>
+</div></section>
+
+<section class="sg-zona"><div class="marco sg-g">
+  <div class="sg-quiz"><div class="sd-caja">${MOTOR.HTML}</div></div>
+  <div class="sg-lado">${tarjeta}</div>
+</div></section>
+
+<section class="sg-zona"><div class="marco">
   <div class="sg-esencial">
     <h2>Lo esencial</h2>
     <ul>
@@ -189,11 +197,6 @@ export async function paginaGratis(env, sim) {
       <li><b>Resultado al instante</b> por sección, con los temas que te conviene reforzar.</li>
     </ul>
   </div>
-</div></section>
-
-<section class="sg-zona"><div class="marco sg-g">
-  <div class="sg-quiz"><div class="sd-caja">${MOTOR.HTML}</div></div>
-  <div class="sg-lado">${tarjeta}</div>
 </div></section>
 
 <section class="t-sec suave"><div class="marco">
