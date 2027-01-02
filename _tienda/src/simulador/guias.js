@@ -33,6 +33,10 @@ const F = {
   cbPaa: { nombre: 'College Board Puerto Rico y América Latina: página de la PAA', url: 'https://latam.collegeboard.org/paa/' },
   tecBecas: { nombre: 'Tec de Monterrey: becas de Profesional, requisitos para agosto de 2027 (consultada el 21 de diciembre de 2026)', url: 'https://tec.mx/es/profesional/becas' },
   cb2020: { nombre: 'College Board: PAA, preguntas y respuestas (2020)', url: 'https://latam.collegeboard.org/wp-content/uploads/2020/04/2020-PAA-Preguntas-y-Respuestas.pdf' },
+  // Temario de la PAA (revisadas el 2 de enero de 2027)
+  cbGuia2021: { nombre: 'College Board: Guía de estudio de la PAA en línea, 2021 (publicada por la UDEM)', url: 'https://www.udem.edu.mx/sites/default/files/2021-10/Guia-de-Estudio-e-PAA.pdf' },
+  cbGuia2020: { nombre: 'College Board: Guía de estudio de la PAA, 2020 (publicada por la UMIP)', url: 'https://www.umip.ac.pa/documents/guia-estudio-paa.pdf' },
+  cbPractica: { nombre: 'College Board: Prueba de práctica de la PAA, 2018 (página de la UdeG para aspirantes)', url: 'https://escolar.udg.mx/guia-de-estudios-paa-licenciaturas-y-tecnico-superior-universitario' },
   unamInstr: { nombre: 'DGAE UNAM: Instructivo del Concurso de Selección Ingreso a Licenciatura 2026', url: 'https://repositorio.dgae.unam.mx/Licenciatura2026/instructivo_licenciatura2026.pdf' },
   unamOferta: { nombre: 'UNAM: Oferta académica de licenciatura por área', url: 'https://oferta.unam.mx/' },
   unamComision: { nombre: 'Gaceta UNAM: Recomendación de la Comisión Técnica sobre el examen de control presencial (agosto de 2026)', url: 'https://www.gaceta.unam.mx/wp-content/uploads/2026/08/260803-recomendacion-comision-tecnica-de-la-unam.pdf' },
@@ -180,6 +184,7 @@ export const GUIAS = [
           ['Matemáticas', 'Aritmética, álgebra, geometría, y análisis de datos y probabilidad, con énfasis en problemas de situaciones comunes.', '55'],
           ['Inglés', 'Lengua y vocabulario, lectura y redacción indirecta.', '50'],
         ], 'Número de ejercicios: guía de preguntas y respuestas del College Board de 2020. Es la versión más reciente que publica esos datos; confirma con tu universidad si cambió.')
+        + p(`¿Buscas la lista tema por tema? Está en ${a(g('simulador-paa', 'temario-paa'), 'el temario de la PAA')}.`)
         + p('Los ejercicios son de selección múltiple con <b>cuatro opciones</b>, y algunos de Matemáticas te piden escribir tú la respuesta. La misma guía dice que todos los de Matemáticas se pueden resolver sin calculadora y que no se usa calculadora en esa parte (salvo acomodo razonable).') },
       { h2: 'Cómo se califica', html: p('Cada parte se califica en una escala de <b>200 a 800 puntos</b>. Además, cada subárea tiene una subpuntuación de 10 a 40 que sirve para ver tus fortalezas, pero no se suma para dar un total. Tu reporte también trae el <b>percentil</b>: el porcentaje de personas que sacaron lo mismo o menos que tú.')
         + p(`Cada universidad decide cómo usa ese resultado: unas suman las partes y piden un mínimo, otras lo combinan con tu promedio. Lo explicamos a detalle en ${a(g('simulador-paa', 'puntaje-paa'), 'cómo se calcula el puntaje de la PAA')}.`) },
@@ -199,6 +204,94 @@ export const GUIAS = [
     ],
     fuentes: [F.cbPaa, F.cb2020],
     relacionadas: [g('simulador-paa', 'puntaje-paa'), g('simulador-paa', 'como-prepararte-para-la-paa'), g('simulador-paa', 'paa-vs-examen-unam')],
+  },
+  {
+    // Temario de la PAA. Los temas de cada parte salen de la guía de estudio del College Board (2020 en papel y 2021 en línea:
+    // traen la misma lista). Los conteos por tipo de pregunta son nuestros, sobre su prueba de práctica de 2018, que la UdeG
+    // sigue entregando a sus aspirantes: se dicen como conteo nuestro. Sin reactivos copiados: los ejemplos son propios.
+    sim: 'simulador-paa', slug: 'temario-paa', busqueda: 'temario PAA / temas de la PAA / cuántas preguntas tiene el PAA del Tec / qué viene de geometría en la PAA',
+    actualizado: '2027-01-02', actualizadoTxt: 'enero de 2027',
+    titulo: 'Temario de la PAA 2027: todos los temas por parte | Vorka México',
+    descripcion: 'Temario de la PAA del College Board: 175 preguntas de Lectura, Redacción, Matemáticas e Inglés, con los temas de álgebra y geometría que sí vienen.',
+    h1: 'Temario de la PAA: todos los temas que vienen en el examen',
+    lead: 'La PAA trae <b>175 preguntas</b> de Lectura, Redacción, Matemáticas e Inglés. No pregunta historia, física, química ni biología. Aquí está la lista completa de temas de cada parte, según la guía de estudio del College Board, y lo que más se repite en su prueba de práctica.',
+    secciones: [
+      { h2: '¿Qué viene en la PAA? El temario en corto', html: p('Es la misma prueba para el Tec, la UDEM, la UdeG y las demás universidades que piden la PAA. Lo que cambia es cómo usa cada una tu puntaje.')
+        + tabla(['Parte', 'Preguntas', 'Qué evalúa'], [
+          ['Lectura', '45', 'Entender, interpretar y analizar textos, poemas y gráficas.'],
+          ['Redacción', '25', 'Ordenar y mejorar un texto: qué sobra, qué lo resume, qué le da estilo.'],
+          ['Matemáticas', '55', 'Aritmética, álgebra, geometría, y datos y probabilidad.'],
+          ['Inglés', '50', 'Gramática y vocabulario, lectura y redacción en inglés.'],
+          ['<b>Total</b>', '<b>175</b>', ''],
+        ], 'Número de preguntas de la prueba de práctica del College Board, que dice tener la misma cantidad que la prueba real. Confirma con tu universidad por si tu aplicación cambia.')
+        + p('Lectura y Redacción se califican juntas, de 200 a 800. Según la guía, <b>no se restan puntos por error</b>, así que no dejes ninguna en blanco.') },
+      { h2: 'Temario de Lectura', html: p('Te dan textos literarios (un cuento, un poema) y no literarios (de ciencia, historia o arte). A veces son dos textos sobre el mismo tema y tienes que compararlos. La guía los divide en cinco grupos:')
+        + tabla(['Tema', 'Qué tienes que saber hacer'], [
+          ['Vocabulario en contexto', 'Decir qué significa una palabra dentro de ese texto, no en general.'],
+          ['Ideas explícitas e implícitas', 'Encontrar datos, el tema, el propósito y el mejor resumen.'],
+          ['Análisis, interpretación e inferencias', 'Concluir algo que el texto sugiere y señalar la línea que lo demuestra. Causa y efecto, comparación y tipo de discurso.'],
+          ['Información en gráficas', 'Leer una tabla o un diagrama que acompaña al texto.'],
+          ['Análisis literario', 'Género, narrador, versos y estrofas, y figuras como metáfora, símil, personificación e hipérbole.'],
+        ])
+        + p('<b>Lo que más se repite:</b> el vocabulario. En la prueba de práctica contamos unas 15 de 45 preguntas sobre el significado de una palabra o frase. También vienen parejas: primero te piden una inferencia y luego la cita que la prueba.') },
+      { h2: 'Temario de Redacción: no es ortografía', html: p('Esta parte sorprende a muchos. No te pide poner acentos ni comas. Te da un texto con los enunciados numerados y te pregunta qué hace cada uno. La guía nombra cinco operaciones:')
+        + tabla(['Operación', 'Cómo te lo preguntan', 'En la práctica'], [
+          ['Elisión', '¿Qué se puede quitar sin perder información necesaria?', '7'],
+          ['Generalización', '¿Qué enunciado recoge mejor la idea de todos?', '5'],
+          ['Integración', '¿Qué título o frase resume todo el texto?', '5'],
+          ['Adición', '¿Cuál enriquece el texto con estilo, por ejemplo con una metáfora?', '4'],
+          ['Particularización', '¿Cuál dice algo de forma indirecta?', '4'],
+        ], 'La última columna es nuestro conteo de las 25 preguntas de la prueba de práctica.')
+        + ejemplo('«(1) El mercado abre antes de que salga el sol. (2) A esa hora, todavía de noche, llegan las camionetas con fruta. (3) Los pasillos bostezan mientras alguien prende la primera luz. (4) A las siete ya no cabe nadie.» ¿Qué fragmento se puede quitar sin perder información necesaria?', ['«antes de que salga el sol» (1)', '«todavía de noche» (2)', '«con fruta» (2)', '«A las siete» (4)'], 1, 'El enunciado 1 ya dijo que es antes de que salga el sol, así que «todavía de noche» repite. Eso es elisión. Y fíjate en el 3: los pasillos no bostezan de verdad; ese es el que le da estilo (adición).') },
+      { h2: 'Temario de Matemáticas', html: p('Son cuatro áreas. Las preguntas salen de problemas cortos, muchos con figura, tabla o gráfica:')
+        + tabla(['Área', 'Temas'], [
+          ['Aritmética (12)', 'Operaciones con números reales; razones, proporciones y porcentajes; patrones numéricos; divisibilidad, números primos, múltiplos, máximo común divisor y mínimo común múltiplo.'],
+          ['Álgebra (17)', 'Simplificar, evaluar y factorizar expresiones; polinomios; ecuaciones y desigualdades lineales; ecuaciones cuadráticas, racionales y con raíces; sistemas de ecuaciones; exponentes y radicales; variación; rectas y pendiente; funciones (dominio, rango, gráfica), lineales, cuadráticas y exponenciales.'],
+          ['Geometría (16)', 'Ángulos y rectas; triángulos y cuadriláteros; Pitágoras; semejanza y congruencia; círculos y polígonos; volumen y superficie; plano cartesiano, distancia y punto medio; traslaciones y reflexiones.'],
+          ['Datos y probabilidad (10)', 'Media, mediana y moda; medidas de dispersión; tablas y gráficas; población y muestra; probabilidad, también condicional; combinaciones y permutaciones.'],
+        ], 'Entre paréntesis, cuántas de las 55 preguntas de la prueba de práctica contamos de cada área. Algunas mezclan dos, así que tómalo como aproximado.')
+        + p('De esas 55, <b>45 son de opción múltiple</b> y en <b>10 escribes tú el resultado</b>. Ahí no hay respuestas negativas ni con raíz, y los números mixtos se ponen como fracción impropia o decimal.') },
+      { h2: '¿Qué preguntas de geometría vienen en la PAA?', html: p('Casi 3 de cada 10 preguntas de Matemáticas son de geometría. En la prueba de práctica encontramos estas 16:')
+        + ul(['<b>Círculos (5):</b> área, circunferencia, arcos, qué pasa con el área si crece el radio y áreas sombreadas.',
+          '<b>Ángulos y triángulos (5):</b> ángulos complementarios, rectas paralelas cortadas por otra, triángulos isósceles y triángulos rectángulos.',
+          '<b>Volumen (4):</b> prismas, cilindros y conos.',
+          '<b>Áreas de figuras (1):</b> un cuadrado y un paralelogramo relacionados entre sí.',
+          '<b>Plano cartesiano (1):</b> coordenadas de un punto después de moverte.'])
+        + p('La pendiente de una recta también viene, pero la guía la pone en álgebra. Si tienes poco tiempo, empieza por círculos, ángulos y volumen: juntos son 14 de las 16.')
+        + ejemplo('Un jardín rectangular mide 12 m de largo y 9 m de ancho. Se va a trazar un camino recto de una esquina a la esquina opuesta. ¿Cuántos metros mide el camino?', ['10.5', '13', '15', '21'], 2, 'El camino es la hipotenusa de un triángulo rectángulo: 12² + 9² = 144 + 81 = 225, y la raíz de 225 es 15. Ojo con la D: 21 es rodear el jardín por la orilla, no cruzarlo.') },
+      { h2: 'Temario de Inglés', html: p('Va de frases muy simples a lecturas largas. Las instrucciones de la prueba de práctica están en español y las preguntas en inglés:')
+        + tabla(['Sección', 'Qué repasar'], [
+          ['Lengua y vocabulario (20)', 'Posesivos y pronombres, tiempos verbales, orden de la oración, negaciones, cantidades y vocabulario de todos los días.'],
+          ['Lectura (15)', 'Un anuncio, un artículo corto, un relato y una biografía: idea principal, detalles, vocabulario, tono y propósito.'],
+          ['Redacción indirecta (15)', 'Corregir un error, unir oraciones sin cambiar el sentido y ordenar un texto.'],
+        ], 'Entre paréntesis, cuántas de las 50 preguntas trae cada sección en la prueba de práctica.')
+        + p('Inglés se califica aparte. Pregunta si tu universidad lo usa para admitirte o solo para ubicarte en un nivel.') },
+      { h2: 'Lo que no viene y lo que no tienes que memorizar', html: ul([
+          '<b>No vienen</b> historia, geografía, física, química ni biología. Si un texto habla de ciencia, todo lo que necesitas está en el texto.',
+          '<b>No hace falta calculadora.</b> La guía dice que los ejercicios se resuelven sin ella.',
+          '<b>Algunas fórmulas te las dan.</b> La prueba de práctica trae al inicio de Matemáticas el área y la circunferencia del círculo, la suma de los ángulos de un triángulo, el área del triángulo y Pitágoras. El volumen del prisma y el del cilindro no aparecen ahí, así que esos sí apréndetelos.',
+        ]) },
+      { h2: 'Cómo estudiar con este temario', html: p('Esto ya es consejo nuestro:') + ol([
+          ['Marca cada tema', 'Ponle «lo sé», «más o menos» o «ni idea» a cada renglón de las tablas. Sé honesto: esa es tu lista de estudio.'],
+          ['Mide antes de estudiar', `Contesta ${a('/simulador-paa/gratis/', '10 preguntas gratis tipo PAA')}, sin cuenta, para ver en qué parte fallas más.`],
+          ['Empieza por lo que más pesa', 'En Lectura, vocabulario en contexto. En Matemáticas, álgebra, círculos y ángulos. Es de lo que más encontramos en la prueba de práctica.'],
+          ['Practica Redacción con el formato real', 'Haz la prueba de práctica del College Board, que es gratuita. Es la mejor forma de acostumbrarte a las cinco operaciones.'],
+          ['Ponle fecha', `Reparte los temas con ${a(g('simulador-paa', 'como-prepararte-para-la-paa'), 'el plan de 4 semanas para la PAA')}.`],
+        ])
+        + p(`Nuestro simulador también está ordenado por temas y puedes ver ${a('/simulador-paa/#temario', 'cuáles trae')}. Su Redacción entrena las bases (concordancia, puntuación, conectores y orden de ideas). Para las cinco operaciones, complétalo con la prueba de práctica del College Board.`) },
+      { h2: '¿Dónde descargo la guía y la prueba de práctica en PDF?', html: p(`El College Board publica una guía de estudio y una prueba de práctica. La UdeG tiene ${ext('https://escolar.udg.mx/guia-de-estudios-paa-licenciaturas-y-tecnico-superior-universitario', 'la prueba de práctica para descargar')} y la UDEM comparte ${ext('https://www.udem.edu.mx/sites/default/files/2021-10/Guia-de-Estudio-e-PAA.pdf', 'la guía de estudio de la PAA en línea')}. Las dos son gratis.`)
+        + p(`Cuando termines la práctica, revisa ${a(g('simulador-paa', 'puntaje-paa'), 'cuánto pide cada universidad')} para saber qué tan lejos estás de tu meta.`) },
+    ],
+    faq: [
+      { p: '¿Cuántas preguntas tiene la PAA?', r: 'La prueba de práctica del College Board trae 175: 45 de Lectura, 25 de Redacción, 55 de Matemáticas y 50 de Inglés, y dice que es la misma cantidad que en la prueba real.' },
+      { p: '¿Cuántas preguntas tiene la PAA del Tec de Monterrey?', r: 'El Tec usa la PAA del College Board, que según su prueba de práctica tiene 175 preguntas. Confirma el formato de tu aplicación con el campus donde la vas a presentar.' },
+      { p: '¿El temario de la PAA es distinto en cada universidad?', r: 'No. La prueba la hace el College Board. Lo que cambia es el puntaje que pide cada universidad y si toma en cuenta la parte de Inglés.' },
+      { p: '¿Viene trigonometría o cálculo en la PAA?', r: 'Cálculo no aparece en el temario. La guía menciona razones trigonométricas dentro de álgebra, pero en la prueba de práctica no encontramos ninguna pregunta que las pida.' },
+      { p: '¿La PAA trae fórmulas?', r: 'La prueba de práctica trae unas cuantas al inicio de Matemáticas: área y circunferencia del círculo, suma de ángulos de un triángulo, área del triángulo y teorema de Pitágoras.' },
+      { p: '¿Hay un temario nuevo para 2027?', r: 'No encontramos uno. Las guías de 2020 y 2021 del College Board traen los mismos temas de Matemáticas, y la UdeG sigue entregando la prueba de práctica de 2018. Si tu universidad te da una guía más reciente, usa esa.' },
+    ],
+    fuentes: [F.cbGuia2021, F.cbGuia2020, F.cbPractica, F.cb2020],
+    relacionadas: [g('simulador-paa', 'como-prepararte-para-la-paa'), g('simulador-paa', 'puntaje-paa'), g('simulador-paa', 'que-es-la-paa')],
   },
   {
     sim: 'simulador-paa', slug: 'puntaje-paa', busqueda: 'cómo se calcula el puntaje de la PAA / puntaje PAA para entrar a <universidad>',
@@ -266,7 +359,7 @@ export const GUIAS = [
       { h2: 'Semana 1: mide y entiende el formato', html: ol([
         ['Mide tu punto de partida', `Contesta preguntas con tiempo y anota en qué parte fallas más; no necesitas que sea largo.`],
         ['Haz una lista de tus 3 temas más débiles', 'No «Matemáticas» en general: «porcentajes», «conectores», «inferencias».'],
-        ['Lee cómo es cada parte', `Repasa ${a(g('simulador-paa', 'que-es-la-paa'), 'qué viene en la PAA')} para que nada del formato te tome por sorpresa.`],
+        ['Lee cómo es cada parte', `Repasa ${a(g('simulador-paa', 'que-es-la-paa'), 'qué viene en la PAA')} y marca lo que no dominas en ${a(g('simulador-paa', 'temario-paa'), 'el temario')}, para que nada te tome por sorpresa.`],
       ]) },
       { h2: 'Semana 2: Lectura y Redacción', html: p('Practica textos literarios y no literarios. Al contestar, ubica en el texto la frase que justifica tu respuesta: la PAA pide inferencias, no opiniones.')
         + ejemplo('Elige el conector que mejor completa la oración: «El equipo entrenó todo el mes; ______, perdió la final por un gol».', ['por lo tanto', 'sin embargo', 'además', 'es decir'], 1, 'La segunda idea contradice lo que esperarías de la primera (entrenar mucho y aun así perder), así que necesitas un conector de contraste: «sin embargo».') },

@@ -11,7 +11,8 @@ import { articulos } from './datos.js';
 export const ENLACES = {
   // ---------- exámenes de admisión ----------
   'que-es-la-paa': ['excoba-guia-y-temario', 'como-elegir-carrera', 'becas-para-prepa-y-universidad', 'como-estudiar-para-un-examen', 'como-estudiar-para-el-exani-ii'],
-  'puntaje-paa': ['como-prepararte-para-la-paa', 'becas-para-prepa-y-universidad', 'como-estudiar-para-un-examen', 'como-elegir-carrera'],
+  'temario-paa': ['como-estudiar-para-un-examen', 'becas-para-prepa-y-universidad', 'como-organizar-mi-tiempo', 'como-elegir-carrera'],
+  'puntaje-paa': ['temario-paa', 'como-prepararte-para-la-paa', 'becas-para-prepa-y-universidad', 'como-estudiar-para-un-examen', 'como-elegir-carrera'],
   'como-prepararte-para-la-paa': ['como-estudiar-para-un-examen', 'como-organizar-mi-tiempo', 'como-manejar-el-estres-academico', 'como-dormir-mejor'],
   'paa-vs-examen-unam': ['como-elegir-carrera', 'que-viene-en-el-examen-ipn', 'puntaje-paa', 'como-estudiar-para-el-exani-ii'],
   'examen-unam-por-area': ['como-elegir-carrera', 'que-viene-en-el-examen-ipn', 'como-estudiar-para-un-examen', 'becas-para-prepa-y-universidad'],
@@ -33,7 +34,7 @@ export const ENLACES = {
   'que-hacer-si-no-te-quedaste-en-la-unam': ['cuantos-aciertos-para-entrar-a-la-unam', 'como-estudiar-para-el-exani-ii', 'que-viene-en-el-examen-ipn', 'como-manejar-el-estres-academico'],
   'como-hacer-una-carta-de-motivos-para-una-beca': ['como-escribir-un-correo-formal', 'como-hablar-en-publico-sin-nervios', 'entrevista-de-trabajo-sin-experiencia', 'que-es-la-paa'],
   'beca-rita-cetina': ['examen-prepa-udg-piense-ii', 'llave-mx-como-crearla', 'curp-biometrica', 'que-viene-en-el-examen-ecoems', 'como-elegir-tus-opciones-ecoems'],
-  'como-estudiar-para-un-examen': ['como-prepararte-para-la-paa', 'como-estudiar-para-el-examen-unam', 'como-prepararte-para-el-examen-ipn', 'como-dormir-mejor'],
+  'como-estudiar-para-un-examen': ['temario-paa', 'como-estudiar-para-el-examen-unam', 'como-prepararte-para-el-examen-ipn', 'como-dormir-mejor'],
   'como-manejar-el-estres-academico': ['como-dormir-mejor', 'rutina-de-ejercicio-en-casa-para-principiantes', 'como-empezar-a-correr-desde-cero', 'como-organizar-mi-tiempo', 'como-dejar-de-vapear'],
   'como-organizar-mi-tiempo': ['como-dormir-mejor', 'rutina-de-ejercicio-en-casa-para-principiantes', 'como-estudiar-para-el-examen-unam', 'como-prepararte-para-la-paa'],
   'como-hablar-en-publico-sin-nervios': ['como-manejar-el-estres-academico', 'como-hacer-una-carta-de-motivos-para-una-beca', 'como-hacer-tu-cv-sin-experiencia', 'como-pedir-aumento-de-sueldo'],

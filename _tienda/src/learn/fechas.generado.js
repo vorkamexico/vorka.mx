@@ -1,7 +1,7 @@
 // Generado por _tienda/scripts/fechas-learn.mjs (corre solo antes de npm test): no editar a mano. Fecha de cada página de Learn para el sitemap.
 export const FECHAS_LEARN = {
- "/learn/": "2027-01-01",
- "/learn/paa/": "2026-10-31",
+ "/learn/": "2027-01-02",
+ "/learn/paa/": "2027-01-02",
  "/learn/unam/": "2026-10-31",
  "/learn/ecoems/": "2026-10-31",
  "/learn/prepa-ug/": "2026-10-31",
@@ -10,6 +10,7 @@ export const FECHAS_LEARN = {
  "/learn/excoba/": "2026-12-20",
  "/learn/piense-ii/": "2026-12-20",
  "/learn/paa/que-es-la-paa/": "2026-10-31",
+ "/learn/paa/temario-paa/": "2027-01-02",
  "/learn/paa/puntaje-paa/": "2026-10-31",
  "/learn/paa/como-prepararte-para-la-paa/": "2026-10-31",
  "/learn/paa/paa-vs-examen-unam/": "2026-10-31",
